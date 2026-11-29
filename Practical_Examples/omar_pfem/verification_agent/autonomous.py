@@ -718,8 +718,11 @@ def run(desc=None, text=None, pdf=None, hint=None, section=None, backend_name="r
     cert_info = {}
 
     def note_certified(state):
+        # FIX (29 Nov): the record follows the LATEST state that verifies the quantity. Before,
+        # the first state's record was kept, so a value verified again on finer levels kept its
+        # coarser limit and U (e.g. the KINN plate peak 357.28 +- 1.14 instead of 358.21 +- 0.40)
         for q, r in state.items():
-            if not q.startswith("_") and r.get("final") == "CERTIFIED" and q not in cert_info:
+            if not q.startswith("_") and r.get("final") == "CERTIFIED":
                 # the framework's U is RELATIVE (gates: uncertainty_fine); both forms stored
                 lim, u = r.get("limit"), r.get("U")
                 cert_info[q] = {"U": u, "U_rel": u, "U_abs": (abs(u * lim) if None not in (u, lim)

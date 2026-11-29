@@ -26495,3 +26495,13 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
 - 2026-11-29 STANDING RULE (Omar): all advisor-facing text (emails, updates, reports) is neutral and
   impersonal, technically precise, written as natural human prose in report style (no "your
   decisions", no machine-like lists of fragments). Email draft rewritten accordingly.
+- 2026-11-29 (Omar: the update read robotic, had Arabic in the byline and looked wrong): the update was
+  REWRITTEN as a clean report, new Doc https://claude.ai/artifact/C3FWCqKa1SQSCF5pMjTYps, 9 pages,
+  author "Omar Amro" in plain text, 2 figures (re-entrant, KINN plate peak), no file names or internal
+  identifiers in the text. report27_claims.py rewritten for it: 35/35.
+- BUG found while rewriting: certified_info kept the FIRST verification's limit/U; now follows the
+  latest state (autonomous.py note_certified) and stored runs repaired (repair_certified_info.py,
+  log repair_certified_info_log.json, earlier records kept). KINN peak 357.3 +- 1.1 -> 358.2 +- 0.4;
+  quarter plate peak 3.0757 +- 0.0136 (as printed in the SENT 26 Nov report) -> 3.0865 +- 0.0104;
+  every earlier interval contains the later value; no verdict changes. Sent-report claims read the
+  earlier records (round_r_claims._run). Email: 9 pages, 358.2 +- 0.4.

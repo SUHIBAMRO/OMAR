@@ -1,4 +1,4 @@
-"""Claims check of verification_workflow/Autonomous_Verification_Workflow_Update.pdf (the update of 27 Nov, moved 29 Nov): the
+"""Claims check of verification_workflow/Autonomous_Verification_Workflow_Update.pdf (update of 27-29 Nov): the
 numbers are recomputed from the stored files and searched for in the PDF text.
 
     python -m omar_pfem.verification_agent.report27_claims
@@ -15,104 +15,109 @@ PDF = os.path.abspath(os.path.join(HERE, "..", "..", "..", "verification_workflo
 j = lambda *p: json.load(open(os.path.join(HERE, *p)))
 
 
-def _e(x):
-    """2.0e-3 style."""
-    m, ex = f"{x:.1e}".split("e")
+def _ex(x, d=0):
+    """5e-10 / 2.5e-6 style (no leading zero in the exponent)."""
+    m, ex = f"{x:.{d}e}".split("e")
     return f"{m}e{int(ex)}"
 
 
 def claims():
+    """29 Nov: rewritten for the clean update of 27-29 November (Doc C3FWCqKa1SQSCF5pMjTYps);
+    the earlier text and its claims are in git history."""
+    import glob as _g
     c = []
     mms = j("apriori_comparison.json")["mms"]
     npass = sum(m["verdict"] == "PASS" for m in mms)
-    c.append(("MMS agree", f"{sum(m['within_gate_tol_0.2'] for m in mms if m['verdict'] == 'PASS')} of {npass}", "76 of 76"))
+    nagree = sum(m["within_gate_tol_0.2"] for m in mms if m["verdict"] == "PASS")
+    c.append(("MMS", f"all {npass} passing MMS checks" if nagree == npass else "?", "all 76 passing MMS checks"))
     v1 = collections.Counter(x["outcome"].split(":")[0].split(" (")[0]
                              for a in j("apriori_comparison.json")["runs"] for x in a.get("rows", []))
-    c.append(("v1 counts", f"Of {sum(v1.values())} comparisons on the stored runs, {v1['agrees']} agree, "
-              f"{v1['slower than predicted']} are slower than predicted and {v1['no measurable order']} have",
-              "Of 126 comparisons on the stored runs, 60 agree, 56 are slower than predicted and 10 have"))
+    c.append(("v1", f"{v1['agrees']} of {sum(v1.values())} comparisons agreed, {v1['slower than predicted']} "
+              f"converged more slowly than predicted, and {v1['no measurable order']} showed no measurable order",
+              "60 of 126 comparisons agreed, 56 converged more slowly than predicted, and 10 showed no measurable order"))
     v2 = collections.Counter(x["outcome"] for x in j("apriori_comparison_v2_posthoc.json")["rows"])
-    c.append(("v2 counts", f"{v2['agrees']} comparisons agree, {v2['no a-priori prediction']} fall",
-              "88 comparisons agree, 22 fall"))
-    c.append(("v2 open", str(v2["slower than predicted: CONTRADICTION"]) + " remain unexplained", "2 remain unexplained"))
+    c.append(("v2", f"{v2['agrees']} comparisons agree and {v2['slower than predicted: CONTRADICTION']} remain unexplained",
+              "88 comparisons agree and 2 remain unexplained"))
     b = j("reentrant_score.json")["_rates_beta"]
-    for k, s in (("U1", "0.277"), ("U2", "0.276"), ("G2_1.5", "0.41"), ("G1_2", "0.47"), ("G2_4", "0.96"), ("P", "0.59")):
-        c.append((f"beta {k}", f"{b[k]:.{len(s) - 2}f}", s))
+    for k, t in (("U1", "0.277"), ("U2", "0.276"), ("G2_1.5", "0.41"), ("G1_2", "0.47"), ("G2_4", "0.96"), ("P", "0.59")):
+        c.append((f"beta {k}", f"{b[k]:.{len(t) - 2}f}", t))
     res = j("reentrant_result.json")
     hp = max(res["HP"], key=lambda r: r["n_dof"])
     g4 = max(res["G2_4"], key=lambda r: r["n_dof"])
     ext = max(res["HP_posthoc_extension"], key=lambda r: r["n_dof"])
-    c += [("hp finest", f"With {hp['n_dof']:,} unknowns hp reached {_e(hp['energy_error_rel'])}", "With 10,922 unknowns hp reached 2.0e-3"),
-          ("g4 finest", f"reached {_e(g4['energy_error_rel'])} with {g4['n_dof']:,}", "reached 3.5e-4 with 99,330"),
-          ("hp ext", f"reach {_e(ext['energy_error_rel'])} with {ext['n_dof']:,} unknowns", "reach 3.4e-4 with 31,682 unknowns")]
+    c += [("hp finest", f"at {hp['n_dof']:,} unknowns the hp error was {_ex(hp['energy_error_rel'], 1)}",
+           "at 10,922 unknowns the hp error was 2.0e-3"),
+          ("g4 finest", f"graded Q2 reached {_ex(g4['energy_error_rel'], 1)} with {g4['n_dof']:,}",
+           "graded Q2 reached 3.5e-4 with 99,330"),
+          ("hp ext", f"reach {_ex(ext['energy_error_rel'], 1)} with {ext['n_dof']:,} unknowns",
+           "reach 3.4e-4 with 31,682 unknowns")]
     r2 = j("reentrant_score.json")["R4_hp"]["evidence"]["R2"]
-    c.append(("hp R2", f"R² = {r2:.4f}", "R² = 0.9993"))
-    ck = j("autonomous_runs", "1911.08728", "run.json")["certified_info"]["v_q"]
-    c.append(("v_Q", f"{ck['limit']:.4f} ± {ck['U_abs']:.4f}", "21.5141 ± 0.0133"))
-    s3 = j("literature_round3_score.json")
-    c.append(("round 3", "4/5" if sum(v["confirmed"] is True for v in s3["predictions"].values()) == 4 else "?", "4/5"))
-    bs = j("benchmark_search_score.json")
-    gaps = dict(bs["v2_posthoc"]["missing_capabilities_by_paper"])
-    c.append(("gap 3D definition", str(gaps["3D problem definition from a paper"]), "4"))
-    c.append(("gap curved", str(gaps["curved outer boundary"]), "3"))
-    first = j(bs["run"])
-    c.append(("bench cost", f"USD {first['llm_cost_usd']:.2f}", "USD 0.61"))
-    c.append(("bench v2 cost", f"USD {bs['v2_posthoc']['cost_usd']:.2f}", "USD 0.77"))
-    # Section 6 (added 27 Nov evening)
+    c.append(("hp R2", f"R\u00b2 = {r2:.4f}", "R\u00b2 = 0.9993"))
     bp = j("benchmark_proposal_result.json")
-    c.append(("proposal score", "Four of five predictions held", "Four of five predictions held") if sum(bp['checks'].values()) == 4 else ("proposal score", "?", "Four of five predictions held"))
+    c.append(("proposal", f"the agent proposed {['', '', '', '', '', '', '', '', '', 'nine'][len(bp['result']['benchmarks'])]} "
+              f"verification benchmarks. {'Four' if sum(bp['checks'].values()) == 4 else '?'} of five predictions held",
+              "the agent proposed nine verification benchmarks. Four of five predictions held"))
     al = j("apriori_literature_result_attempt2_posthoc.json")
-    res = [x for p in al["read"] for x in p["results"]]
-    c.append(("quotes", "all " + {5: "five", 7: "seven"}.get(sum(x['quote_found'] for x in res), "?") + " quotes", "all seven quotes"))
-    rows = al["comparison_energy_norm_only"]
-    c.append(("lit agree", "its " + {5: "five", 7: "seven"}.get(sum(x['agrees_0.1'] for x in rows), "?") + " energy-norm predictions", "its five energy-norm predictions"))
-    oa = j("autonomous_runs", "OA_W2991184399", "run.json")["certified_info"]["v_q"]
-    c.append(("v_Q reproduced", f"reproduced v_Q = {oa['limit']:.4f} \u00b1 {oa['U_abs']:.4f}", "reproduced v_Q = 21.5141 \u00b1 0.0133"))
-    cost = (bp["llm_cost_usd"] + j("apriori_literature_score.json")["attempt1"]["cost_usd"] + al["llm_cost_usd"]
-            + j("search_round5_score.json")["cost_usd"] + j("search_round6_score.json")["cost_usd"]
-            + j("search_round7_score.json")["cost_usd"])
-    c.append(("section 6 cost", f"USD {cost:.2f}", "USD 2.33"))
-    # 28 Nov: cluster job 3422051 (P2 n = 32) and the post hoc note
-    ph = json.load(open(os.path.join(HERE, "experiments", "nh_plate_hole_3d_pe",
-                                     "POSTHOC_2026-11-28_drop_coarsest_P2.json")))
-    c.append(("NH v_hole_top post hoc gap", f"gap {100 * ph['posthoc_answer']['gap_rel']:.2f}%", "gap 0.03%"))
-    nh = json.load(open(os.path.join(HERE, "autonomous_runs", "nh_plate_hole_3d_pe", "run.json")))
-    c.append(("NH v_hole_top unverified", "remains numerically unverified after job 3422051"
-              if "v_hole_top" in nh["final"]["open"] and 32 in nh["p2_levels"] else "?",
-              "remains numerically unverified after job 3422051"))
-    # 29 Nov: search rounds 8 and 9 and the post hoc carry
-    import glob as _g
-    r8 = json.load(open(sorted(_g.glob(os.path.join(HERE, "benchmark_search_runs", "round8_*.json")))[-1]))
-    r9 = json.load(open(sorted(_g.glob(os.path.join(HERE, "benchmark_search_runs", "round9_*.json")))[-1]))
-    c.append(("r8/r9 readable", f"{len(r8['readable'])} and {len(r9['readable'])} unseen papers were readable",
-              "23 and 86 unseen papers were readable"))
-    c.append(("r8/r9 assessed", f"{len(r8['candidates'])} and {len(r9['candidates'])} were assessed",
-              "15 and 10 were assessed"))
-    c.append(("r8/r9 cost", f"USD {r8['llm_cost_usd']:.2f} and {r9['llm_cost_usd']:.2f}", "USD 0.97 and 0.98"))
-    pc = json.load(open(os.path.join(HERE, "posthoc_round9_carry_result.json")))
-    vq = pc["numerically_verified"]["v_q"]
-    c.append(("post hoc v_Q", f"v_Q = {vq['limit']:.3f} \u00b1 {vq['U_abs']:.3f}", "v_Q = 23.962 \u00b1 0.008"))
-    c.append(("post hoc cost", f"(USD {pc['llm_cost_usd']:.2f})", "(USD 0.33)"))
-    c.append(("post hoc no person", "no human intervention in the run" if pc["human_interventions_in_the_run"] == 0
-              else "?", "no human intervention in the run"))
-    cl = json.load(open(os.path.join(HERE, "autonomous_runs", "cook_linear", "run.json")))
-    same = abs(cl["certified_info"]["v_C"]["limit"] - vq["limit"]) < 1e-12
-    c.append(("post hoc same digits", "(the same digits)" if same else "?", "(the same digits)"))
-    # 29 Nov: round 10
+    qs = [x for p in al["read"] for x in p["results"]]
+    c.append(("quotes", "All " + {7: "seven"}.get(sum(x["quote_found"] for x in qs), "?") + " quoted passages",
+              "All seven quoted passages"))
+    c.append(("lit agree", "its " + {5: "five"}.get(sum(x["agrees_0.1"] for x in al["comparison_energy_norm_only"]), "?")
+              + " energy-norm predictions", "its five energy-norm predictions"))
+    # Section 5: round 10 and the KINN plate
     r10 = json.load(open(sorted(_g.glob(os.path.join(HERE, "benchmark_search_runs", "round10_*.json")))[-1]))
-    s10 = json.load(open(os.path.join(HERE, "search_round10_score.json")))
-    c.append(("r10 read", f"read {len(r10['readable'])} unseen papers, kept {len(r10['data_screen_pass'])}",
-              "read 368 unseen papers, kept 68"))
-    c.append(("r10 assessed", f"assessed {len(r10['candidates'])} and carried one", "assessed 10 and carried one"))
-    run10 = json.load(open(os.path.join(HERE, "autonomous_runs", "OA_W4404468356", "run.json")))
-    kk = collections.Counter(st.get("kind") for st in run10["steps"])
-    c.append(("r10 kinds", f"({kk['autonomous decision']} autonomous decisions, {kk['predefined procedure']} predefined procedures)",
-              "(6 autonomous decisions, 20 predefined procedures)"))
-    pk = run10["certified_info"]["peak_von_mises"]
-    c.append(("r10 peak", f"({pk['limit']:.1f} \u00b1 {pk['U_abs']:.1f} MPa)", "(357.3 \u00b1 1.1 MPa)"))
-    c.append(("r10 score", f"({s10['score'].split()[0]}/{s10['score'].split()[-1]}; USD {r10['llm_cost_usd']:.2f})",
-              "(5/5; USD 1.41)"))
-    c.append(("r10 no person", "no human intervention" if not run10["human_points"] else "?", "no human intervention"))
+    s10 = j("search_round10_score.json")
+    c.append(("r10 five", "All five predictions of this search held" if s10["score"] == "5 of 5" else "?",
+              "All five predictions of this search held"))
+    c.append(("r10 counts", f"Of {len(r10['readable'])} papers it could read and had not seen before, "
+              f"{len(r10['data_screen_pass'])} state", "Of 368 papers it could read and had not seen before, 68 state"))
+    c.append(("r10 assessed", f"{len(r10['candidates'])} of these were assessed", "10 of these were assessed"))
+    run = j("autonomous_runs", "OA_W4404468356", "run.json")
+    kk = collections.Counter(st.get("kind") for st in run["steps"])
+    c.append(("kinds", f"{kk['autonomous decision']} autonomous decisions and {kk['predefined procedure']} predefined "
+              f"procedures, with {'no' if not run['human_points'] else '?'} human intervention",
+              "6 autonomous decisions and 20 predefined procedures, with no human intervention"))
+    m = run["mms"]
+    c.append(("mms rates", f"{m['Q2']['rates']['L2']['observed']:.2f} and {m['Q2']['rates']['H1']['observed']:.2f} for Q2, "
+              f"{m['P2']['rates']['L2']['observed']:.2f} and {m['P2']['rates']['H1']['observed']:.2f} for P2",
+              "3.06 and 2.04 for Q2, 3.14 and 2.09 for P2"))
+    lad = j("pipeline2d_runs", run["description"]["name"], "ladders.json")
+    c.append(("max dof", f"up to {max(r['n_dof'] for r in lad['Q2 uniform']):,} unknowns for Q2",
+              "up to 955,602 unknowns for Q2"))
+    ci = run["certified_info"]
+    pk = ci["peak_von_mises"]
+    c += [("peak", f"{pk['limit']:.1f} MPa {pk['U_abs']:.1f} MPa ({100 * pk['U']:.2f}%)", "358.2 MPa 0.4 MPa (0.11%)"),
+          ("peak caption", f"{pk['limit']:.1f} \u00b1 {pk['U_abs']:.1f} MPa.", "358.2 \u00b1 0.4 MPa."),
+          ("energy", f"{ci['strain_energy']['limit']:.3f} N\u00b7mm {_ex(ci['strain_energy']['U'])} relative",
+           "2354.666 N\u00b7mm 5e-10 relative"),
+          ("u corner", f"{ci['u_right_bottom']['limit']:.5f} mm {_ex(ci['u_right_bottom']['U'])} relative",
+           "2.75514 mm 1e-8 relative"),
+          ("v hole", f"{ci['v_hole_top']['limit']:.6f} mm {_ex(ci['v_hole_top']['U'], 1)} relative (earlier estimate retained)"
+           if ci["v_hole_top"].get("limitation") else "?", "-0.750186 mm 2.5e-6 relative (earlier estimate retained)"),
+          ("u hole", f"{ci['u_hole_right']['limit']:.5f} mm {_ex(ci['u_hole_right']['U'], 1)} relative (earlier estimate retained)"
+           if ci["u_hole_right"].get("limitation") else "?", "1.81166 mm 3.3e-6 relative (earlier estimate retained)")]
+    # Section 7: 3D neo-Hookean plate
+    nh = j("autonomous_runs", "nh_plate_hole_3d_pe", "run.json")["certified_info"]
+    c += [("nh energy", f"({nh['strain_energy']['limit']:.6f}, U = {_ex(nh['strain_energy']['U'], 1)} relative)",
+           "(0.951497, U = 2.2e-7 relative)"),
+          ("nh u", f"({nh['u_right']['limit']:.6f}, U = {_ex(nh['u_right']['U'], 1)} relative)",
+           "(0.194095, U = 6.8e-7 relative)")]
+    job = j("cluster_jobs", "ladder_nh_plate_hole_3d_pe_P232_result.json")["rows"]["P2 uniform"][0]
+    c.append(("job", f"(n = {job['n']}, {job['n_dof']:,} unknowns, {job['wall_clock_s'] / 60:.0f} minutes)",
+              "(n = 32, 712,701 unknowns, 41 minutes)"))
+    ph = j("experiments", "nh_plate_hole_3d_pe", "POSTHOC_2026-11-28_drop_coarsest_P2.json")["posthoc_answer"]
+    c.append(("posthoc", f"within {100 * ph['gap_rel']:.2f}%, inside the combined uncertainty of {ph['allowed'].split('= ')[1]}",
+              "within 0.03%, inside the combined uncertainty of 0.066%"))
+    # Section 8: the recording correction
+    e = ci["peak_von_mises"]["earlier_record"]
+    c.append(("corr kinn", f"{e['limit']:.1f} \u00b1 {e['U_abs']:.1f} MPa instead of {pk['limit']:.1f} \u00b1 {pk['U_abs']:.1f} MPa",
+              "357.3 \u00b1 1.1 MPa instead of 358.2 \u00b1 0.4 MPa"))
+    pq = j("autonomous_runs", "plate_hole_quarter", "run.json")["certified_info"]["peak_von_mises"]
+    pe = pq["earlier_record"]
+    c.append(("corr plate", f"{pe['limit']:.4f} \u00b1 {pe['U_abs']:.4f} instead of {pq['limit']:.4f} \u00b1 {pq['U_abs']:.4f}",
+              "3.0757 \u00b1 0.0136 instead of 3.0865 \u00b1 0.0104"))
+    ok = all(abs(x["earlier_record"]["limit"] - x["limit"]) <= x["earlier_record"]["U_abs"] for x in (pk, pq))
+    c.append(("intervals", "the earlier interval contains the later value" if ok else "?",
+              "the earlier interval contains the later value"))
     return c
 
 

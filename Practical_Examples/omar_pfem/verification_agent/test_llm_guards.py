@@ -1590,3 +1590,16 @@ def test_round10_data_sentences_appended():
     text = "Intro. " + "x " * 600 + "The plate has Young's modulus E = 210 GPa and Poisson's ratio ν = 0.3."
     out = B._with_data_sentences(text, "Cook's membrane passage without constants")
     assert "E = 210" in out and "0.3" in out
+
+
+def test_repair_certified_info_follows_latest_state():
+    from omar_pfem.verification_agent import repair_certified_info as R
+    run = {"experiments": [{"k": 1, "action": "finer_uniform_level"}],
+           "verdicts": {"p": {"final": "CERTIFIED", "limit": 358.21, "U": 0.0011, "finest": 357.94},
+                        "v": {"final": "INCONCLUSIVE", "limit": 1.0, "U": 0.1}},
+           "certified_info": {"p": {"limit": 357.28, "U": 0.0032, "U_abs": 1.14},
+                              "v": {"limit": 0.75, "U": 1e-6, "limitation": "retained"}}}
+    assert R.repair(run) == ["p"]
+    assert run["certified_info"]["p"]["limit"] == 358.21
+    assert run["certified_info"]["p"]["earlier_record"]["limit"] == 357.28
+    assert run["certified_info"]["v"]["limit"] == 0.75          # retained record untouched

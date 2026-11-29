@@ -25,8 +25,16 @@ _PDF_SNAPSHOT = ("cook_3d", "nh_plate_hole_3d_pe", "plate_hole_quarter_3d_pe")
 
 
 def _run(n):
-    return _j("autonomous_runs", n, "run_as_in_pdf_2026-11-26.json" if n in _PDF_SNAPSHOT
-              else "run.json")
+    r = _j("autonomous_runs", n, "run_as_in_pdf_2026-11-26.json" if n in _PDF_SNAPSHOT
+           else "run.json")
+    # 29 Nov: certified_info was repaired to follow the latest state (repair_certified_info.py);
+    # the PDF of 26 Nov printed the record as it was then, kept under "earlier_record"
+    for e in (r.get("certified_info") or {}).values():
+        old = e.get("earlier_record")
+        if old:
+            e.update({k: v for k, v in old.items() if v is not None})
+            e["U_rel"] = e.get("U")
+    return r
 
 
 def _e(x, d=2):

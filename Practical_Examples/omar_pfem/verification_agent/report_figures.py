@@ -363,3 +363,25 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# ---------------------------------------------------------------- 10 KINN plate (29 Nov) ---
+def fig_kinn_plate():
+    plt = _style()
+    name = "quarter_plate_with_circular_hole_uniaxial_tension_plane_stress_linear_elastic"
+    lad = _j("pipeline2d_runs", name, "ladders.json")
+    ci = _j("autonomous_runs", "OA_W4404468356", "run.json")["certified_info"]["peak_von_mises"]
+    fig, ax = plt.subplots(figsize=(6.4, 3.4))
+    lim, ua = ci["limit"], ci["U_abs"]
+    ax.axhspan(lim - ua, lim + ua, color=C3, alpha=0.2, lw=0)
+    for key, c, m in (("Q2 uniform", C1, "o"), ("P2 uniform", C2, "s")):
+        rows = sorted(lad[key], key=lambda r: r["n"])
+        ax.semilogx([r["n_dof"] for r in rows], [r["peak_von_mises"] for r in rows], "-",
+                    color=c, marker=m, label=key.replace(" uniform", " (uniform refinement)"))
+    ax.text(1.5e2, lim + ua + 0.4, f"numerically verified: {lim:.1f} ± {ua:.1f} MPa",
+            fontsize=7.5, color=INK, va="bottom")
+    ax.set_xlabel("degrees of freedom")
+    ax.set_ylabel("peak von Mises stress (MPa)")
+    ax.set_ylim(330, 362)
+    ax.legend(fontsize=7.5, loc="lower right")
+    return _save(fig, "fig10_kinn_plate_peak.png")

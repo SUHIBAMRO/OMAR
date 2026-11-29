@@ -1,11 +1,11 @@
 (DRAFT, not sent. Delete these two lines before sending.
-Attach: Autonomous_Verification_Workflow_Update.pdf (11 pages).)
+Attach: Autonomous_Verification_Workflow_Update.pdf (9 pages).)
 
 Subject: Re: Autonomous verification workflow: progress report
 
 Dear Professor Rabczuk,
 
-Thank you for your feedback of 27 November. The attached update (11 pages) summarises the work carried out since the report of 26 November.
+Thank you for your feedback of 27 November. The attached update (9 pages) summarises the work carried out since the report of 26 November.
 
 The decisions of 27 November have been implemented. Results are now reported as numerically verified, with a numerical verification error. An assumed input is referred for confirmation only when it changes a verified quantity by more than the accuracy target of its class. An earlier estimate is retained only when no contradictory evidence appears, and the limitation is recorded. R1 and R3 have been adopted, R2 is kept as supporting evidence only, and the groove peak is reported as numerically unverified. Each step of the workflow is classified as an autonomous decision, a predefined procedure or a human intervention.
 
@@ -13,7 +13,7 @@ A-priori rate predictions for each element, norm and quantity of interest, inclu
 
 In the re-entrant corner study, computed against the exact solution, uniform refinement gives the same rate for Q1 and Q2 elements (0.277 and 0.276, against 0.272 predicted). Grading with g >= p/lambda restores the optimal rate (0.96 against 1.0), the p-version doubles the uniform rate, and hp-refinement converges exponentially.
 
-Without being given a benchmark, the agent proposed the re-entrant corner with uniform, graded, p- and hp-refinement as a verification benchmark for a new code. In a search round whose rules were fixed in advance, it then identified a paper it had not seen before (the plate with a central hole in the KINN paper), formulated the problem from the text, and carried it through meshing, code verification, simulation and solution verification without human intervention. Five quantities were numerically verified, including the peak von Mises stress (357.3 +/- 1.1 MPa). Two earlier runs on Cook's membrane also reached numerically verified results, but on papers the agent had already seen.
+Without being given a benchmark, the agent proposed the re-entrant corner with uniform, graded, p- and hp-refinement as a verification benchmark for a new code. In a search round whose rules were fixed in advance, it then identified a paper it had not seen before (the plate with a central hole in the KINN paper), formulated the problem from the text, and carried it through meshing, code verification, simulation and solution verification without human intervention. Five quantities were numerically verified, including the peak von Mises stress (358.2 +/- 0.4 MPa). Two earlier runs on Cook's membrane also reached numerically verified results, but on papers the agent had already seen.
 
 For nine further benchmarks, including five 3D hyperelastic problems, the agent concluded that they are beyond its current capabilities and listed what is missing without implementing it. The main gaps are a 3D problem definition from a paper, curved outer boundaries, general 3D geometry and a nearly incompressible formulation.
 
