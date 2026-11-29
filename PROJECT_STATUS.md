@@ -26492,3 +26492,6 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   - README.md explains the rules. On each send: dated copy into verification_workflow/sent/.
 - Old files NOT moved (scripts/CI read their paths): advisor_feedback/ is the archive.
 - 2026-11-29: CAS paragraph removed from verification_workflow/Update_email_DRAFT.txt at Omar's request ("we already talked about it"); no [STATUS] to fill any more. Email + update are ready; Omar sends them.
+- 2026-11-29 STANDING RULE (Omar): all advisor-facing text (emails, updates, reports) is neutral and
+  impersonal, technically precise, written as natural human prose in report style (no "your
+  decisions", no machine-like lists of fragments). Email draft rewritten accordingly.
