@@ -1,4 +1,4 @@
-"""Claims check of advisor_feedback/2026-11-27_Autonomous_Workflow_Progress_Report.pdf: the
+"""Claims check of verification_workflow/Autonomous_Verification_Workflow_Update.pdf (the update of 27 Nov, moved 29 Nov): the
 numbers are recomputed from the stored files and searched for in the PDF text.
 
     python -m omar_pfem.verification_agent.report27_claims
@@ -10,8 +10,8 @@ import re
 import subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PDF = os.path.abspath(os.path.join(HERE, "..", "..", "..", "advisor_feedback",
-                                   "2026-11-27_Autonomous_Workflow_Progress_Report.pdf"))
+PDF = os.path.abspath(os.path.join(HERE, "..", "..", "..", "verification_workflow",
+                                   "Autonomous_Verification_Workflow_Update.pdf"))
 j = lambda *p: json.load(open(os.path.join(HERE, *p)))
 
 

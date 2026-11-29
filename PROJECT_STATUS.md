@@ -26480,3 +26480,14 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   "(10 pages)" -> "(11 pages)" (2x) and one sentence on round 10 added (Omar: "complete everything").
   STILL OPEN for Omar: CAS status into [STATUS], then send email + PDF to Professor Rabczuk.
   NOT built on purpose: 3D problem definition from a paper (Professor Rabczuk: list, do not implement).
+
+## 2026-11-29: two-file structure (Omar's request)
+- New folder `verification_workflow/` = ONLY this work (autonomous verification agent), separate
+  from the earlier CAS paper:
+  - `MASTER_RECORD.pdf` (17 pages) from Claude Doc https://claude.ai/artifact/TxqNDDeH6KfLnrUxxZvStX:
+    every detail; update it FIRST after each result, then re-export.
+  - `Autonomous_Verification_Workflow_Update.pdf` (moved from advisor_feedback/2026-11-27_...;
+    Doc SHzG8eeXHEGBzcfPusnqPi; report27_claims.py path updated): the update for Professor Rabczuk.
+  - `Update_email_DRAFT.txt` (moved from advisor_feedback/2026-11-27_email_..._DRAFT_CAS_and_next.txt).
+  - README.md explains the rules. On each send: dated copy into verification_workflow/sent/.
+- Old files NOT moved (scripts/CI read their paths): advisor_feedback/ is the archive.

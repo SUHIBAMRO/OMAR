@@ -5,7 +5,7 @@ name: verification
 on:
   push:
     branches: [claude/claude-code-question-d307wp]
-    paths: ["Practical_Examples/omar_pfem/**", "advisor_feedback/*.pdf", ".github/workflows/verification.yml"]
+    paths: ["Practical_Examples/omar_pfem/**", "advisor_feedback/*.pdf", "verification_workflow/**", ".github/workflows/verification.yml"]
   workflow_dispatch:
 jobs:
   checks:
