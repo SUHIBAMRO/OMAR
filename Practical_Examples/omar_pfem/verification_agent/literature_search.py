@@ -281,3 +281,39 @@ def download_url(cid, url, folder):
             raise ValueError("not a PDF (publisher page or access wall)")
         open(path, "wb").write(data)
     return path
+
+
+def openalex_all(query, n=25):
+    """28 Nov (round 8): as openalex(), but keeps EVERY open-access location with a PDF link
+    (repository copies, arXiv, the publisher), not only best_oa_location. In round 7, 9 of 13
+    best locations were publisher pages; a free probe on 28 Nov read 22 of 48 unseen works."""
+    url = (f"{OPENALEX}?search={urllib.parse.quote(query)}&filter=open_access.is_oa:true,"
+           f"has_abstract:true&per-page={n}")
+    d = json.load(urllib.request.urlopen(urllib.request.Request(
+        url, headers={"User-Agent": "verification-agent/0.1"}), timeout=60))
+    out = []
+    for w in d["results"]:
+        urls = []
+        for loc in [w.get("best_oa_location") or {}] + (w.get("locations") or []):
+            u = loc.get("pdf_url")
+            if u and u not in urls:
+                urls.append(u)
+        if not urls:
+            continue
+        inv = w.get("abstract_inverted_index") or {}
+        words = sorted((i, k) for k, v in inv.items() for i in v)
+        out.append({"id": "OA_" + w["id"].rsplit("/", 1)[-1], "title": w.get("title") or "",
+                    "abstract": " ".join(k for _, k in words), "pdf_urls": urls, "query": query,
+                    "doi": w.get("doi")})
+    return out
+
+
+def download_any(cid, urls, folder):
+    """Try each link in order; the first that returns a real PDF is kept."""
+    errors = []
+    for u in urls:
+        try:
+            return download_url(cid, u, folder), u
+        except Exception as e:
+            errors.append(f"{u[:60]}: {e!s:.60}")
+    raise ValueError("no link gave a PDF: " + " | ".join(errors[:3]))

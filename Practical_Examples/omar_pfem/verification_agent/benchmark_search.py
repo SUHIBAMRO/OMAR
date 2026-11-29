@@ -372,3 +372,102 @@ def run_r6(backend_name="claude-cli", budget_usd=1.5, per_query=10, assess_top=2
         log(f"[r6] {len(rec['candidates'])} assessed, {len(rec['carried'])} carried, "
             f"{len(rec['unreadable'])} unreadable; LLM cost USD {cost():.2f}")
     return rec
+
+
+# ------------------------------------------------------------------ round 8 (28 Nov) --------
+# Change from round 7 (decided before this round, from round 7's result and a free probe that
+# used no LLM): every open-access link of a work is tried, not only the best one, and arXiv is
+# searched as well. The assessment, the carry rule and the definition step are unchanged.
+QUERIES_R8 = [
+    ("openalex", "Cook's membrane finite element", "Cook's membrane"),
+    ("openalex", "neo-Hookean Cook's membrane", "Cook's membrane neo-Hookean"),
+    ("openalex", "plate with a circular hole finite element elasticity", "plate circular hole tension"),
+    ("openalex", "L-shaped domain elasticity finite element", "L-shaped domain re-entrant corner"),
+    ("openalex", "perforated plate tension finite element benchmark", "plate hole tension"),
+    ("arxiv", 'all:"Cook\'s membrane"', "Cook's membrane"),
+]
+
+
+def run_r8(backend_name="claude-cli", budget_usd=3.0, per_query=25, assess_top=3, max_carry=2,
+           log=print):
+    """Round 8 (pre-registered in search_round8_preregistration.json)."""
+    from omar_pfem.verification_agent import autonomous, capabilities as CAP, llm_roles
+    from omar_pfem.verification_agent import literature_search as LS
+    from omar_pfem.verification_agent.literature_agent import extract_text
+    from omar_pfem.verification_agent.literature_select import select_passage
+    made, orig = [], llm_roles.make_backend
+
+    def capture(*a, **k):
+        b = orig(*a, **k)
+        made.append(b)
+        return b
+    llm_roles.make_backend = capture
+    cost = lambda: sum(getattr(b, "cost_usd", 0.0) for b in made)
+    backend = llm_roles.make_backend(backend_name)
+    seen = previously_seen()
+    stamp = datetime.datetime.utcnow().strftime("%Y%m%d_%H%M%S")
+    rec = {"round": 8, "source": "OpenAlex (all open-access links) + arXiv", "started": stamp,
+           "candidates": [], "carried": [], "unreadable": [], "readable": []}
+    papers = os.path.join(HERE, "literature_search_runs", "papers")
+    try:
+        for source, q, hint in QUERIES_R8:
+            try:
+                found = LS.openalex_all(q, per_query) if source == "openalex" else LS.arxiv(q, per_query)
+            except Exception as e:
+                log(f"[r8] query failed {q!r}: {e!s:.100}")
+                continue
+            titles = previously_seen_titles() | {norm_title(c["title"]) for c in rec["readable"]}
+            new = [c for c in found if c["id"] not in seen and norm_title(c["title"]) not in titles
+                   and LS.code_screen(c)[0]]
+            ranked = []
+            for c in new:
+                seen.add(c["id"])
+                try:
+                    if source == "openalex":
+                        pdf, used = LS.download_any(c["id"], c["pdf_urls"], papers)
+                    else:
+                        pdf, used = LS.download(c["id"], papers), f"https://arxiv.org/pdf/{c['id']}"
+                    passage, where = select_passage(extract_text(pdf), hint)
+                    rec["readable"].append({"id": c["id"], "title": c["title"], "link": used})
+                    ranked.append((sum(w.lower() in passage.lower() for w in hint.split()), c, pdf,
+                                   passage, where))
+                except Exception as e:
+                    rec["unreadable"].append({"id": c["id"], "title": c["title"], "reason": f"{e!s:.120}"})
+            log(f"[r8] {q!r}: {len(found)} found, {len(new)} unseen and pass the screen, "
+                f"{len(ranked)} readable")
+            ranked.sort(key=lambda t: -t[0])
+            for _, c, pdf, passage, where in ranked[:assess_top]:
+                if cost() >= budget_usd:
+                    break
+                req = CAP.requirements_v2(backend, passage, hint)
+                a = CAP.assess_v2(req)
+                rec["candidates"].append({"query": q, "id": c["id"], "title": c["title"],
+                                          "doi": c.get("doi"), "requirements": req, "assessment": a})
+                log(f"[r8] {c['id']} {c['title'][:60]!r}: {a['decision']}")
+                dim = req["size"].get("dimension") or 2
+                case = next((x for x in a["cases"] if x["case"] == (a["feasible_cases"] or [None])[0]), {})
+                blocking = [m for m in case.get("missing_information", [])
+                            if re.search(r"material|modulus|poisson|load|traction|pressure|support|"
+                                         r"boundary condition|clamp", m.lower())]
+                if a["feasible"] and blocking:
+                    log(f"[r8] {c['id']}: feasible but not carried: missing {blocking[:2]}")
+                    rec.setdefault("not_carried_missing_information", []).append(
+                        {"id": c["id"], "missing": blocking})
+                elif a["feasible"] and dim == 2 and len(rec["carried"]) < max_carry and cost() < budget_usd:
+                    res = autonomous.run(pdf=pdf, hint=a["feasible_cases"][0], backend_name=backend_name,
+                                         budget_minutes=20.0, max_experiments=4,
+                                         chosen_by="search round 8 (OpenAlex all links + arXiv)")
+                    rf = os.path.join(HERE, "autonomous_runs", c["id"], "run.json")
+                    refused = next((s["detail"] for s in json.load(open(rf))["steps"]
+                                    if s["status"] == "unsupported"), None) if os.path.exists(rf) else None
+                    rec["carried"].append({"id": c["id"], "case": a["feasible_cases"][0],
+                                           "final": res.get("final"), "refused": refused})
+                    log(f"[r8] carried {c['id']}: final {res.get('final')} refused {refused}")
+    finally:
+        llm_roles.make_backend = orig
+        rec["llm_cost_usd"] = cost()
+        os.makedirs(OUT, exist_ok=True)
+        json.dump(rec, open(os.path.join(OUT, f"round8_{stamp}.json"), "w"), indent=1, default=str)
+        log(f"[r8] {len(rec['readable'])} readable, {len(rec['candidates'])} assessed, "
+            f"{len(rec['carried'])} carried; LLM cost USD {cost():.2f}")
+    return rec

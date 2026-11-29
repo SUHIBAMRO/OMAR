@@ -1,0 +1,15 @@
+{
+ "name": "search round 8: OpenAlex with every open-access link + arXiv, unseen papers only (id AND title)",
+ "frozen_utc": "2026-11-29T00:14:07.388151",
+ "approved_by": "Omar, 28 Nov (\"do what is missing\"), cap USD 3",
+ "procedure": "benchmark_search.run_r8 (QUERIES_R8, per_query 25, assess_top 3, max_carry 2, budget USD 3.0); assessment v2, carry rule and definition step unchanged from round 7",
+ "known_before_freezing": "a free probe (no LLM) on 28 Nov with 5 of the 6 queries found 48 unseen works passing the abstract screen, 22 of them downloadable; nothing about their content was read by an LLM",
+ "predictions": {
+  "L1_assessed": "at least 8 unseen candidates are assessed",
+  "L2_feasible": "at least one unseen candidate is declared feasible with no missing information on material, loads or supports",
+  "L3_end_to_end": "at least one unseen candidate reaches verdicts with a numerically verified quantity (independent evidence)",
+  "L4_no_person": "that run has no human intervention",
+  "L5_cost": "LLM cost at most USD 3.0"
+ },
+ "budget_usd": 3.0
+}
