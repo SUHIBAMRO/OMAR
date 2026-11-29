@@ -350,15 +350,20 @@ _NU = re.compile(r"(?i)(poisson'?s?\s+ratio[^.]{0,40}?(=|of|is)\s*(0?\.\d+|1\s*/
 _E = re.compile(r"(?i)(young'?s?\s+modulus[^.]{0,40}?(=|of|is)\s*\d|\bE\s*=\s*\d)")
 
 
-def clean_glyphs(t):
+def clean_glyphs(t, decimal_comma=False):
+    """FIX (28 Nov, found by the post hoc carry after round 9): the decimal-comma rewrite turned
+    the vector "g = (0, 1/16)" into "(0.1/16)", so the assessment read no load direction. It is
+    now applied only in the data screen (a yes/no test), never to text an LLM reads."""
     for a, b in _GLYPHS.items():
         t = t.replace(a, b)
-    return re.sub(r"(\d), (\d)", r"\1.\2", t)          # "0, 3" (decimal comma) -> "0.3"
+    if decimal_comma:                                   # only "= 0, 3" (a lone decimal digit)
+        t = re.sub(r"(=\s*\d), (\d)(?![\d/,])", r"\1.\2", t)
+    return t
 
 
 def data_screen(text):
     """Code, no LLM: does the text itself state a Young's modulus and a Poisson ratio?
     (round 8: the closest case had them only in an image)."""
-    t = clean_glyphs(text)
+    t = clean_glyphs(text, decimal_comma=True)
     nu, e = _NU.search(t), _E.search(t)
     return bool(nu and e), {"nu": nu.group(0)[:40] if nu else None, "E": e.group(0)[:40] if e else None}

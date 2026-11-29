@@ -1549,7 +1549,11 @@ def test_capability_assessment_lists_missing_without_implementing():
 
 def test_round9_data_screen_and_glyphs():
     from omar_pfem.verification_agent import literature_search as LS
-    assert LS.clean_glyphs("ν= 0, 3") == "ν = 0.3"
+    assert LS.clean_glyphs("\u03bd\uf020= 0, 3", decimal_comma=True) == "\u03bd = 0.3"
+    # the bug of 28 Nov: a vector must survive, in both modes
+    assert LS.clean_glyphs("taken as g = (0, 1/16) here") == "taken as g = (0, 1/16) here"
+    assert "(0, 1/16)" in LS.clean_glyphs("g = (0, 1/16)", decimal_comma=True)
+    assert LS.data_screen("Poisson's ratio \u03bd\uf020= 0, 3 and E = 210 GPa")[0]
     assert LS.data_screen("Young's modulus E = 200 GPa and Poisson's ratio ν = 0.3")[0]
     assert LS.data_screen("E  113 GPa,   0.34")[0]
     assert not LS.data_screen("The material data are given in Figure 4.")[0]

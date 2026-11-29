@@ -1,0 +1,47 @@
+{
+ "preregistration": {
+  "action": "finer_graded_level",
+  "quantities": [
+   "corner1_gk_avg_von_mises",
+   "corner2_gk_avg_von_mises"
+  ],
+  "situation": "region_average:band_only",
+  "justification": "corner1_gk_avg_von_mises: region_average:band_only + diagnosis D4 (pre-asymptotic); corner2_gk_avg_von_mises: region_average:band_only",
+  "hypothesis": "the sequences are pre-asymptotic; one finer graded level (n = 128) lets the checks decide",
+  "prediction": {
+   "text": "at least one listed quantity becomes certified with a rate and cross-checked",
+   "criterion": "any_certified"
+  },
+  "run": {
+   "kind": "graded_level",
+   "n": 128
+  },
+  "cost": {
+   "dof": 529032,
+   "minutes": 0.573116768135949
+  },
+  "prior": 0.25,
+  "prior_n": 14,
+  "score": 0.317840360059521,
+  "problem": "cooks_membrane_linear_elastic_nu_1_3",
+  "git_head": "ac68fd37fa85376b93694b23356cef1c40cd4af7",
+  "frozen_utc": "2026-11-29T00:37:12.939684+00:00",
+  "sha256": "aab149d09e8b7aa0afbb51901e7404d47fbf15935691a6431b2f77302092e714"
+ },
+ "outcome": {
+  "confirmed": false,
+  "observed_minutes": 0.3085301160812378,
+  "after": {
+   "certified": [
+    "strain_energy"
+   ],
+   "open": [
+    "corner0_gk_avg_von_mises",
+    "corner1_gk_avg_von_mises",
+    "corner2_gk_avg_von_mises",
+    "peak_von_mises",
+    "v_q"
+   ]
+  }
+ }
+}

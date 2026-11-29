@@ -26449,3 +26449,17 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   (experiments/nh_plate_hole_3d_pe/POSTHOC_2026-11-28_drop_coarsest_P2.json).
   Report 27 Nov updated with this (Doc rev 20), PDF re-exported (10 pages), claims 27/27; the
   email draft needed no change. Remaining before sending: Omar fills [STATUS] (CAS) and sends.
+- 2026-11-29 (night): Omar: "do what is missing". Literature item:
+  - Round 8 (OpenAlex every OA link + arXiv): 23 readable, 15 assessed, 0 carried, 2/5, USD 0.97.
+  - Round 9 (OpenAlex FULL TEXT + code screen for stated E, nu): 86 readable, 13 pass, 10 assessed,
+    0 carried, 2/5, USD 0.98.
+  - POST HOC carry of OA_W2808956428 (Cook, E = 1, nu = 1/3, unseen): 0 human interventions,
+    v_Q, strain energy and one corner average numerically verified (v_Q 23.9623 +- 0.0076, with
+    the Q2 limitation recorded); plane stress chosen by the modeler (paper silent). SAME problem
+    as cook_linear (identical digits): new is the autonomous formulation from an unseen paper,
+    not the numbers. Bug of my own found and fixed: glyph cleaning turned "(0, 1/16)" into
+    "(0.1/16)". Re-assessment after the fix (USD 0.06): the frozen carry rule still refuses
+    ("per unit length or total force" unstated) -> carry rule stricter than the definition step;
+    a change is for a future pre-registered round. Files: posthoc_round9_carry*.json.
+  - 3D-from-paper item NOT built: Professor Rabczuk asked for missing capabilities to be listed,
+    not implemented; the email draft asks him which first.

@@ -521,5 +521,30 @@
   "predicted_minutes": 0.06926391290932836,
   "observed_minutes": 0.07637558778127035,
   "file": "experiments/cooks_membrane_linear_elastic_nu_1_3/02_graded_meshes.json"
+ },
+ {
+  "problem": "cooks_membrane_linear_elastic_nu_1_3",
+  "action": "finer_graded_level",
+  "situation": "region_average:band_only",
+  "quantities": [
+   "corner1_gk_avg_von_mises"
+  ],
+  "confirmed": false,
+  "predicted_minutes": 1.2932104082776659,
+  "observed_minutes": 0.09886450370152791,
+  "file": "experiments/cooks_membrane_linear_elastic_nu_1_3/03_finer_graded_level.json"
+ },
+ {
+  "problem": "cooks_membrane_linear_elastic_nu_1_3",
+  "action": "finer_graded_level",
+  "situation": "region_average:band_only",
+  "quantities": [
+   "corner1_gk_avg_von_mises",
+   "corner2_gk_avg_von_mises"
+  ],
+  "confirmed": false,
+  "predicted_minutes": 0.573116768135949,
+  "observed_minutes": 0.3085301160812378,
+  "file": "experiments/cooks_membrane_linear_elastic_nu_1_3/04_finer_graded_level.json"
  }
 ]

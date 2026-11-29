@@ -1,0 +1,53 @@
+{
+ "label": "POST HOC carry (28 Nov, after round 9 was scored). Does not change the round 9 score (2 of 5).",
+ "paper": "OA_W2808956428: 'A locking-free face-centred finite volume (FCFV) method for linear elasticity' (never seen before by id or title)",
+ "how_chosen": "found and assessed by search round 9 (code + LLM); the carry decision was made outside the frozen carry rule, after scoring",
+ "human_interventions_in_the_run": 0,
+ "llm_cost_usd": 0.3316114,
+ "steps": {
+  "autonomous decision": 7,
+  "predefined procedure": 22,
+  "human intervention": 0
+ },
+ "definition": {
+  "E": 1,
+  "nu": "1/3",
+  "plane": "stress (NOT stated in the paper; chosen by the modeler and recorded in its notes)",
+  "geometry": "standard Cook table (the paper gives it only in Figure 10)",
+  "load": "g = (0, 1/16) per unit length on the right edge (text: 'taken as g = (0, 1/16) here')",
+  "untraced_numbers": "none"
+ },
+ "final": {
+  "certified": [
+   "corner0_gk_avg_von_mises",
+   "strain_energy",
+   "v_q"
+  ],
+  "open": [
+   "corner1_gk_avg_von_mises",
+   "corner2_gk_avg_von_mises",
+   "peak_von_mises"
+  ]
+ },
+ "numerically_verified": {
+  "v_q": {
+   "limit": 23.962341832458065,
+   "U_abs": 0.007586983358473012,
+   "limitation": "retained from an earlier state; the latest state is INCONCLUSIVE (independent_unconverged) without contradicting it (decision of 27 Nov)"
+  },
+  "corner0_gk_avg_von_mises": {
+   "limit": 0.08556491201671437,
+   "U_abs": 7.922518943787018e-05,
+   "limitation": "retained from an earlier state; the latest state is - (-) without contradicting it (decision of 27 Nov)"
+  },
+  "strain_energy": {
+   "limit": 12.020881225603329,
+   "U_abs": 0.0004575096673905175,
+   "limitation": null
+  }
+ },
+ "not_independent_numbers": "the description is the same problem as the hand-written cook_linear run: v_Q limit 23.962341832458065 identical to all digits. What is new is that the agent formulated this problem correctly from an unseen paper; the numbers are not new evidence.",
+ "comparison_with_the_paper": "the paper reports only that its value is 'within a 1% difference with respect to the results reported in [1]'; its reference number is in a figure, so no direct comparison is possible from the text",
+ "bug_found": "the symbol-glyph cleaning added for round 9 turned 'g = (0, 1/16)' into '(0.1/16)' in the passage the assessment read; fixed (literature_search.clean_glyphs, decimal comma only in the yes/no data screen) with tests",
+ "reassessment_after_fix": "posthoc_round9_reassess_after_fix.json: still not carried by the frozen rule ('per unit length or total force' not stated); the carry rule is stricter than the definition step"
+}
