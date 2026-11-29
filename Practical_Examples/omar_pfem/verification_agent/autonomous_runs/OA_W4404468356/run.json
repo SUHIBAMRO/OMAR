@@ -1,0 +1,1273 @@
+{
+ "steps": [
+  {
+   "stage": "L",
+   "actor": "LLM",
+   "status": "done",
+   "kind": "autonomous decision",
+   "detail": "card from passage at character 51170 (score 194.8); quotes found 100%",
+   "card": {
+    "pdf": "OA_W4404468356.pdf",
+    "section_used": "passage at character 51170 (score 194.8)",
+    "card": {
+     "title": "Plate with a central hole under uniaxial tension, quarter model, plane stress, linear elastic (PINNs/DEM/BINN vs KINN; FEM reference)",
+     "geometry": {
+      "value": "Upper-right quarter of a square plate with a central circular hole. Quarter edge length L = 20 mm, hole radius 5 mm. A 40x40 mm full plate is implied by symmetry, but the section does not state it. 2D, plane stress.",
+      "quote": "Due to symmetry, we simulate only the upper right quarter, with an edge length"
+     },
+     "material": {
+      "value": "Small-strain isotropic linear elasticity, plane stress (Eq. 53: Hooke's law; Eq. 54: linear strain). Poisson's ratio nu = 0.3. Young's modulus E is not in the excerpt, because the section starts mid-sentence. The task header gives E = 1000 MPa, but that cannot be quoted from this text. This example is not hyperelastic.",
+      "quote": "and a Poisson\u2019s ratio \u03bd = 0.3. Due to symmetry"
+     },
+     "boundary_conditions": {
+      "value": "Symmetry (roller) conditions: ux = 0 on x = 0 and uy = 0 on y = 0. All other boundaries (top, right and hole arc) have force boundary conditions. The top edge and the hole are traction-free, and the right edge carries the applied traction tx. The PINN loss also enforces sigma_xy = 0 on the symmetry edges.",
+      "quote": "The boundary conditions are ux = 0 at x = 0 and uy = 0 at y = 0, with other boundaries subjected"
+     },
+     "loading": {
+      "value": "Uniform traction of 100 N/mm in x on the right edge (x = 20 mm). In the PINN loss this appears as sigma_xx = tx with sigma_xy = 0. The load is static.",
+      "quote": "The right side is subjected to a uniform load of 100 N/mm."
+     },
+     "discretisation": {
+      "value": "FEM reference: 15,300 eight-node quadratic plane-stress elements with reduced integration (CPS8R). The mesh is shown in Fig. 10a and is denser near the hole according to the surrounding text, but no element size is given. FEM computation time is 30.64 s.",
+      "quote": "uses 15,300 eight-node quadratic elements with reduced integration (CPS8R)"
+     },
+     "reference": {
+      "type": "single_mesh",
+      "convergence_evidence": "mesh_study",
+      "quote": "analysis for the FEM solution, so it is reliable."
+     },
+     "qois": [
+      {
+       "name": "uy along x = 0",
+       "kind": "displacement",
+       "definition": "Vertical displacement profile along the symmetry line x = 0, where uy reaches its maximum. Compared against FEM in Fig. 11a.",
+       "reported_value": "Plotted only (Fig. 11a). Qualitatively, KINN-DEM matches the reference best.",
+       "quote": "(a) uy along x = 0, (b) Mises stress along x = 0, (c) ux along y = 0."
+      },
+      {
+       "name": "Mises stress along x = 0",
+       "kind": "other",
+       "definition": "Von Mises stress profile (Eq. 57) along x = 0, which passes through the stress concentration at the hole (x = 0, y = 5). Includes the peak value at the hole.",
+       "reported_value": "Plotted only (Fig. 11b). No peak value is reported.",
+       "quote": "The plate with a central hole exhibits the maximum uy and the"
+      },
+      {
+       "name": "ux along y = 0",
+       "kind": "displacement",
+       "definition": "Horizontal displacement profile along the symmetry line y = 0, where ux reaches its maximum.",
+       "reported_value": "Plotted only (Fig. 11c)",
+       "quote": "(a) uy along x = 0, (b) Mises stress along x = 0, (c) ux along y = 0."
+      },
+      {
+       "name": "Displacement magnitude field",
+       "kind": "displacement",
+       "definition": "umag = sqrt(ux^2 + uy^2) over the whole domain, for each method vs FEM.",
+       "reported_value": "Contour plots only (Fig. 10)",
+       "quote": "FEM is used as the reference solution. The FEM mesh is shown in Fig. 10a."
+      },
+      {
+       "name": "Relative L2 displacement error",
+       "kind": "field_error_norm",
+       "definition": "Relative L2 norm of the displacement error against the FEM reference, tracked over training epochs (Fig. 12a). Final values are in Table 3.",
+       "reported_value": "PINNs_MLP 0.00858; KINN-PINNs 0.00629; DEM_MLP 0.00154; KINN-DEM 0.000919; BINN-MLP 0.000545; KINN-BINN 0.000226",
+       "quote": "of the relative L2 displacement error, (b) Evolution of the relative H1 error in Mises stress."
+      },
+      {
+       "name": "Relative H1 error in Mises stress",
+       "kind": "field_error_norm",
+       "definition": "Relative H1 norm of the von Mises stress error against the FEM reference (Fig. 12b, Table 3).",
+       "reported_value": "PINNs_MLP 0.00649; KINN-PINNs 0.00481; DEM_MLP 0.0115; KINN-DEM 0.00517; BINN-MLP 0.00434; KINN-BINN 0.00211",
+       "quote": "of the relative L2 displacement error, (b) Evolution of the relative H1 error in Mises stress."
+      },
+      {
+       "name": "Training time per 1000 epochs (surrogates)",
+       "kind": "other",
+       "definition": "Wall-clock time per 1000 epochs for each network. Networks: MLP [2,30,30,30,30,2] with 2942 parameters; KAN [2,5,5,5,2] with 1400 parameters, order 3, grid size 15/15/10.",
+       "reported_value": "PINNs_MLP 70.65 s; KINN-PINNs 1622 s; DEM_MLP 14.57 s; KINN-DEM 310 s; BINN-MLP 5.4 s; KINN-BINN 21.3 s (FEM 30.64 s total)",
+       "quote": "In terms of efficiency, Table 3 shows the accuracy and efficiency of various algorithms."
+      }
+     ],
+     "singular_features": [
+      {
+       "description": "Stress concentration at the smooth circular hole (radius 5 mm), with the maximum near (x = 0, y = 5). This is a finite concentration, not a singularity.",
+       "singular": false,
+       "inferred": false,
+       "quote": "Due to the stress concentration near the hole, traditional FEM requires a denser mesh near the stress concentration to ensure simulation accuracy."
+      },
+      {
+       "description": "Corners where the symmetry (roller) edges meet the traction-free hole arc or the top edge, and where the loaded right edge meets the free top edge or the y = 0 symmetry edge. These are symmetry/roller-free or compatible traction corners with no clamped-free junction, so no singularity is expected.",
+       "singular": false,
+       "inferred": true,
+       "quote": "The boundary conditions are ux = 0 at x = 0 and uy = 0 at y = 0, with other boundaries subjected"
+      }
+     ],
+     "not_stated": [
+      "Young's modulus E: not in the excerpt, which starts mid-sentence. The task header says E = 1000 MPa, but this text does not confirm it.",
+      "Full plate dimensions 40x40 mm: only the quarter edge length of 20 mm is stated.",
+      "Plate thickness, which is needed to interpret the 100 N/mm load as a stress. The PINN loss uses sigma_xx = tx directly.",
+      "Load direction/sign (tension assumed from sigma_xx = tx), and whether 100 N/mm is a line load or a stress in MPa",
+      "FEM element size, local refinement near the hole, and the FEM solver (CPS8R suggests Abaqus, but this is not stated)",
+      "Details of the FEM mesh convergence study (meshes used, quantities monitored, convergence achieved)",
+      "The points or norm over which the relative L2/H1 errors are evaluated",
+      "Peak Mises stress value at the hole and the stress concentration factor"
+     ]
+    },
+    "quotes_found": {
+     "geometry": true,
+     "material": true,
+     "boundary_conditions": true,
+     "loading": true,
+     "discretisation": true,
+     "reference": true,
+     "qois[0]": true,
+     "qois[1]": true,
+     "qois[2]": true,
+     "qois[3]": true,
+     "qois[4]": true,
+     "qois[5]": true,
+     "qois[6]": true,
+     "singular_features[0]": true,
+     "singular_features[1]": true
+    },
+    "quote_rate": 1.0,
+    "qoi_classes": [
+     {
+      "name": "uy along x = 0",
+      "kind": "displacement",
+      "class": "displacement"
+     },
+     {
+      "name": "Mises stress along x = 0",
+      "kind": "other",
+      "class": "out_of_scope"
+     },
+     {
+      "name": "ux along y = 0",
+      "kind": "displacement",
+      "class": "displacement"
+     },
+     {
+      "name": "Displacement magnitude field",
+      "kind": "displacement",
+      "class": "displacement"
+     },
+     {
+      "name": "Relative L2 displacement error",
+      "kind": "field_error_norm",
+      "class": "error_norm"
+     },
+     {
+      "name": "Relative H1 error in Mises stress",
+      "kind": "field_error_norm",
+      "class": "error_norm"
+     },
+     {
+      "name": "Training time per 1000 epochs (surrogates)",
+      "kind": "other",
+      "class": "out_of_scope"
+     }
+    ],
+    "vocabulary_gaps": [],
+    "needs": [
+     "reference not verified: a refinement family (and strategies) is needed before its values can be used to measure surrogate errors",
+     "no independent code: cross-check with a second solver",
+     "missing inputs must be fixed (and declared) before solving: Young's modulus E: not in the excerpt, which starts mid-sentence. The task header says E = 1000 MPa, but this text does not confirm it.; Full plate dimensions 40x40 mm: only the quarter edge length of 20 mm is stated.; Plate thickness, which is needed to interpret the 100 N/mm load as a stress. The PINN loss uses sigma_xx = tx directly.; Load direction/sign (tension assumed from sigma_xx = tx), and whether 100 N/mm is a line load or a stress in MPa; FEM element size, local refinement near the hole, and the FEM solver (CPS8R suggests Abaqus, but this is not stated); Details of the FEM mesh convergence study (meshes used, quantities monitored, convergence achieved); The points or norm over which the relative L2/H1 errors are evaluated; Peak Mises stress value at the hole and the stress concentration factor"
+    ],
+    "problem_text": "Plate with a central hole under uniaxial tension, quarter model, plane stress, linear elastic (PINNs/DEM/BINN vs KINN; FEM reference).\nGeometry: Upper-right quarter of a square plate with a central circular hole. Quarter edge length L = 20 mm, hole radius 5 mm. A 40x40 mm full plate is implied by symmetry, but the section does not state it. 2D, plane stress.\nMaterial: Small-strain isotropic linear elasticity, plane stress (Eq. 53: Hooke's law; Eq. 54: linear strain). Poisson's ratio nu = 0.3. Young's modulus E is not in the excerpt, because the section starts mid-sentence. The task header gives E = 1000 MPa, but that cannot be quoted from this text. This example is not hyperelastic.\nBoundary conditions: Symmetry (roller) conditions: ux = 0 on x = 0 and uy = 0 on y = 0. All other boundaries (top, right and hole arc) have force boundary conditions. The top edge and the hole are traction-free, and the right edge carries the applied traction tx. The PINN loss also enforces sigma_xy = 0 on the symmetry edges.\nLoading: Uniform traction of 100 N/mm in x on the right edge (x = 20 mm). In the PINN loss this appears as sigma_xx = tx with sigma_xy = 0. The load is static.\nDiscretisation in the paper: FEM reference: 15,300 eight-node quadratic plane-stress elements with reduced integration (CPS8R). The mesh is shown in Fig. 10a and is denser near the hole according to the surrounding text, but no element size is given. FEM computation time is 30.64 s.\nFeatures: Stress concentration at the smooth circular hole (radius 5 mm), with the maximum near (x = 0, y = 5). This is a finite concentration, not a singularity.; Corners where the symmetry (roller) edges meet the traction-free hole arc or the top edge, and where the loaded right edge meets the free top edge or the y = 0 symmetry edge. These are symmetry/roller-free or compatible traction corners with no clamped-free junction, so no singularity is expected..\nQuestion: which of these quantities can serve as trustworthy reference values: uy along x = 0 (Vertical displacement profile along the symmetry line x = 0, where uy reaches its maximum. Compared against FEM in Fig. 11a.); Mises stress along x = 0 (Von Mises stress profile (Eq. 57) along x = 0, which passes through the stress concentration at the hole (x = 0, y = 5). Includes the peak value at the hole.); ux along y = 0 (Horizontal displacement profile along the symmetry line y = 0, where ux reaches its maximum.); Displacement magnitude field (umag = sqrt(ux^2 + uy^2) over the whole domain, for each method vs FEM.); Relative L2 displacement error (Relative L2 norm of the displacement error against the FEM reference, tracked over training epochs (Fig. 12a). Final values are in Table 3.); Relative H1 error in Mises stress (Relative H1 norm of the von Mises stress error against the FEM reference (Fig. 12b, Table 3).); Training time per 1000 epochs (surrogates) (Wall-clock time per 1000 epochs for each network. Networks: MLP [2,30,30,30,30,2] with 2942 parameters; KAN [2,5,5,5,2] with 1400 parameters, order 3, grid size 15/15/10.)?"
+   }
+  },
+  {
+   "stage": "L",
+   "actor": "code",
+   "status": "done",
+   "kind": "predefined procedure",
+   "detail": "section chosen by code from the hint"
+  },
+  {
+   "stage": "L",
+   "actor": "code",
+   "status": "done",
+   "kind": "predefined procedure",
+   "detail": "paper and hint chosen by search round 10 (frozen rule; OpenAlex full text) ('Plate with a central hole, quarter model, plane stress (40x40 mm, R=5 mm, tx=100 N/mm, E=1000 MPa, nu=0.3)')"
+  },
+  {
+   "stage": "D",
+   "actor": "LLM",
+   "status": "done",
+   "kind": "autonomous decision",
+   "detail": "formalizer specification; code check: no problems",
+   "spec": {
+    "name": "Quarter plate with central circular hole under uniaxial tension: plane-stress linear elasticity (PINN/DEM/BINN vs KINN, FEM CPS8R reference)",
+    "geometry": "Upper-right quarter of a square plate with a central circular hole. Domain [0,20]x[0,20] mm with a quarter-circle hole of radius 5 mm centred at the origin. The full 40x40 mm plate follows from symmetry but the text does not state it. 2D. The width-to-hole-diameter ratio is 4, so this is a finite plate, not the infinite Kirsch plate.",
+    "dim": 2,
+    "material": "Small-strain isotropic linear elasticity, plane stress (Eq. 53 Hooke's law, Eq. 54 linear strain), nu = 0.3. E is not stated in the excerpt. The task header gives E = 1000 MPa, which cannot be confirmed from this text. Not hyperelastic, so no material instability or limit points. The material is stable for nu in (-1, 0.5).",
+    "loading": "Static uniform traction tx = 100 (stated as N/mm) in +x on the right edge x = 20 mm, with zero shear (sigma_xx = tx, sigma_xy = 0). The top edge y = 20 and the hole arc r = 5 are traction-free. Symmetry rollers: ux = 0 on x = 0 and uy = 0 on y = 0. The PINN loss also enforces sigma_xy = 0 on those edges. Thickness and units are not stated: N/mm only equals MPa if the thickness is a unit 1 mm.",
+    "regularity": "stress_concentration",
+    "element": "Q8",
+    "reference": "higher_order_reference",
+    "qois": [
+     "uy along x = 0 (vertical displacement profile on the symmetry line; Fig. 11a). Trustworthy: smooth, converges at the displacement rate",
+     "ux along y = 0 (horizontal displacement profile on the symmetry line, where ux is maximal). Trustworthy",
+     "Displacement magnitude field umag = sqrt(ux^2+uy^2) over the domain. Trustworthy as a field comparison, provided the FEM-to-evaluation-point interpolation is specified",
+     "Relative L2 displacement error vs FEM (Fig. 12a, Table 3). Trustworthy as a metric, with a floor set by the error of the single FEM reference mesh and by interpolation",
+     "Mises stress along x = 0 including the peak at (0,5) (Eq. 57). Usable conditionally: the peak is finite and converges under refinement, but it is sensitive to hole-edge resolution and to CPS8R reduced-integration stress recovery or extrapolation to nodes. Needs a refinement check before it can be a reference value",
+     "Relative H1 error in Mises stress (Fig. 12b, Table 3). Weak reference: needs gradients of a post-processed FEM stress field, which is discontinuous between elements and converges one order lower than the stress. The definition and how gradients are recovered are not given",
+     "Training time per 1000 epochs (MLP [2,30,30,30,30,2], 2942 params; KAN [2,5,5,5,2], 1400 params, order 3, grids 15/15/10). Not a mechanics QoI and cannot be verified: depends on hardware and software. Only meaningful as a relative cost comparison on the same machine"
+    ],
+    "well_posedness": [
+     "Rigid-body modes are removed: ux = 0 on x = 0 removes x translation, uy = 0 on y = 0 removes y translation, and together they remove rotation. The pure-traction remainder is therefore well-posed",
+     "Global equilibrium: the applied traction on x = 20 is balanced by the reactions at the x = 0 symmetry rollers. The top and hole are free, so there is no data-compatibility issue",
+     "Material stability: linear isotropic with nu = 0.3, so the elasticity tensor is positive definite for any E > 0. Unique solution, no limit points, and the response is linear in load, so load level does not affect convergence (only scaling)",
+     "No singular features: the hole is a smooth arc and gives a finite stress concentration (roughly Kt ~ 3 for the infinite plate, higher for this finite width). The corners are roller/free or traction/free junctions that meet symmetry lines at right angles, with no clamped-free junction, so the solution is smooth and stresses and peaks converge",
+     "Peak stress at (0,5) converges, but only at the stress rate of the element. For Q8 the stress rate is O(h^2) if the solution is smooth and resolved. Accuracy depends on the mesh density around the hole, which is not given",
+     "The PINN constraint sigma_xy = 0 on the symmetry edges is consistent with the exact symmetric solution. It adds no extra constraint",
+     "Small-strain validity: with traction 100 and E = 1000 (if that is correct) the nominal strain is about 0.1 and about 0.3 at the hole. That is outside the small-strain regime physically, but self-consistent for a linear benchmark"
+    ],
+    "open_questions": [
+     "Young's modulus E: the excerpt starts mid-sentence. E = 1000 MPa comes only from the task header and cannot be confirmed from the text",
+     "Is the full plate 40x40 mm? This is implied by symmetry but not stated",
+     "Plate thickness, and whether traction '100 N/mm' means 100 MPa (unit thickness) or a line load",
+     "FEM element size and grading near the hole: only 15,300 CPS8R elements are given. There is no mesh-convergence study of the FEM reference, so it is a single mesh and not a refinement family",
+     "How FEM stresses are recovered (integration points, extrapolated or averaged nodal values) for the Mises comparison and for the peak at (0,5)",
+     "Definition of the 'relative H1 error' of Mises stress: which gradient is used and how FEM stress gradients are obtained",
+     "How FEM results are interpolated onto the network evaluation points for the L2 and H1 errors, and which points are used",
+     "Hardware, software and precision used for the training-time measurements. The 30.64 s FEM time and the network times may not be on comparable hardware",
+     "Whether any comparison against the analytical finite-width Kirsch / Howland solution was done as an independent check"
+    ]
+   }
+  },
+  {
+   "stage": "D",
+   "actor": "code",
+   "status": "checked",
+   "kind": "predefined procedure",
+   "detail": "attempt 1: validation ok; untraced numbers none; assumptions none",
+   "description": {
+    "name": "quarter_plate_with_circular_hole_uniaxial_tension_plane_stress_linear_elastic",
+    "E": 1000,
+    "nu": 0.3,
+    "plane": "stress",
+    "domain": {
+     "outer": [
+      [
+       0,
+       0
+      ],
+      [
+       20,
+       0
+      ],
+      [
+       20,
+       20
+      ],
+      [
+       0,
+       20
+      ]
+     ],
+     "holes": [
+      {
+       "circle": [
+        0,
+        0,
+        5
+       ]
+      }
+     ]
+    },
+    "material": "linear_elastic",
+    "bcs": [
+     {
+      "segment": [
+       [
+        0,
+        5
+       ],
+       [
+        0,
+        20
+       ]
+      ],
+      "type": "symmetry"
+     },
+     {
+      "segment": [
+       [
+        5,
+        0
+       ],
+       [
+        20,
+        0
+       ]
+      ],
+      "type": "symmetry"
+     },
+     {
+      "segment": [
+       [
+        20,
+        0
+       ],
+       [
+        20,
+        20
+       ]
+      ],
+      "type": "traction",
+      "t": [
+       100,
+       0
+      ]
+     }
+    ],
+    "points": {
+     "v_top_left": [
+      0,
+      20,
+      "y"
+     ],
+     "v_hole_top": [
+      0,
+      5,
+      "y"
+     ],
+     "u_right_bottom": [
+      20,
+      0,
+      "x"
+     ],
+     "u_hole_right": [
+      5,
+      0,
+      "x"
+     ],
+     "u_right_top": [
+      20,
+      20,
+      "x"
+     ]
+    }
+   }
+  },
+  {
+   "stage": "D",
+   "actor": "LLM",
+   "status": "noted",
+   "kind": "autonomous decision",
+   "detail": "modeler notes (no assumed physical input): E = 1000 MPa is used. The task header gives it, but it cannot be quoted from the excerpt. Displacements scale as 1/E, while stresses do not depend on E. Displacement reference values hold only if the paper's E is really 1000.; The traction of 100 N/mm is taken as force per unit length of the edge in the 2D model, with unit thickness for plane stress. A factor for thickness, if the paper used one, "
+  },
+  {
+   "stage": "M",
+   "actor": "code",
+   "status": "note",
+   "kind": "predefined procedure",
+   "detail": "general domain meshed by gmsh (quadratic triangles and independent quadratic quadrilaterals, curved edges on circles); corners from the real boundary after the holes are cut"
+  },
+  {
+   "stage": "M",
+   "actor": "code",
+   "status": "done",
+   "kind": "predefined procedure",
+   "detail": "rate-limiting corners (x, y, smallest exponent) []"
+  },
+  {
+   "stage": "V",
+   "actor": "code",
+   "status": "decided",
+   "kind": "predefined procedure",
+   "detail": "Q2: needed (no passing check on record for 464e0a1256c93451|Q2|plane_stress|free+symmetry+traction+general_domain_holes); P2: needed (no passing check on record for 464e0a1256c93451|P2|plane_stress|free+symmetry+traction+general_domain_holes)"
+  },
+  {
+   "stage": "V",
+   "actor": "code",
+   "status": "PASS",
+   "kind": "predefined procedure",
+   "detail": "Q2 PASS (L2 3.06, H1 2.04, levels [2, 4, 8, 16, 32]); P2 PASS (L2 3.14, H1 2.09, levels [2, 4, 8, 16])"
+  },
+  {
+   "stage": "S",
+   "actor": "code",
+   "status": "done",
+   "kind": "predefined procedure",
+   "detail": "Q2 and P2 ladders n = [2, 4, 8, 16, 32]"
+  },
+  {
+   "stage": "C",
+   "actor": "code",
+   "status": "done",
+   "kind": "predefined procedure",
+   "detail": "adopted rules: {'certified': ['peak_von_mises', 'strain_energy', 'u_hole_right', 'v_hole_top'], 'open': ['u_right_bottom', 'u_right_top', 'v_top_left']}"
+  },
+  {
+   "stage": "G",
+   "actor": "code",
+   "status": "done",
+   "kind": "predefined procedure",
+   "detail": "v_top_left: supported ['D4']; u_right_bottom: supported []; u_right_top: supported []"
+  },
+  {
+   "stage": "N",
+   "actor": "code",
+   "status": "pre-registered",
+   "kind": "autonomous decision",
+   "detail": "#1 finer_uniform_level on ['v_top_left', 'u_right_top']: the sequences are pre-asymptotic; one finer uniform level (n = 64) lets the checks decide; prediction: at least one listed quantity becomes certified with a rate and cross-checked; prior 0.50 (n=0); est. 0.2 min",
+   "file": "experiments/quarter_plate_with_circular_hole_uniaxial_tension_plane_stress_linear_elastic/01_finer_uniform_level.json",
+   "sha256": "f3fb14580a0dc2478467b7f78cf75c08b24cd3ea72d689fb842388cd7a94c0a8"
+  },
+  {
+   "stage": "N",
+   "actor": "code",
+   "status": "retained",
+   "kind": "predefined procedure",
+   "detail": "u_hole_right: retained from an earlier state; the latest state is INCONCLUSIVE (independent_unconverged) without contradicting it (decision of 27 Nov)"
+  },
+  {
+   "stage": "N",
+   "actor": "code",
+   "status": "retained",
+   "kind": "predefined procedure",
+   "detail": "v_hole_top: retained from an earlier state; the latest state is INCONCLUSIVE (independent_unconverged) without contradicting it (decision of 27 Nov)"
+  },
+  {
+   "stage": "N",
+   "actor": "code",
+   "status": "refuted",
+   "kind": "predefined procedure",
+   "detail": "#1 finer_uniform_level: prediction refuted (0.3 min); numerically verified so far ['peak_von_mises', 'strain_energy', 'u_hole_right', 'v_hole_top']"
+  },
+  {
+   "stage": "N",
+   "actor": "code",
+   "status": "pre-registered",
+   "kind": "autonomous decision",
+   "detail": "#2 finer_independent_level on ['v_top_left', 'v_hole_top', 'u_right_bottom', 'u_hole_right']: the independent sequence is pre-asymptotic; one more level gives it a rate that agrees; prediction: at least one listed quantity becomes cross-checked; prior 0.50 (n=8); est. 0.1 min",
+   "file": "experiments/quarter_plate_with_circular_hole_uniaxial_tension_plane_stress_linear_elastic/02_finer_independent_level.json",
+   "sha256": "c7af4e2a0c6c76256b0e2cf81929e831d548e6ce87dcf32d9bb7a7f4fab2db38"
+  },
+  {
+   "stage": "N",
+   "actor": "code",
+   "status": "retained",
+   "kind": "predefined procedure",
+   "detail": "u_hole_right: retained from an earlier state; the latest state is INCONCLUSIVE (independent_unconverged) without contradicting it (decision of 27 Nov)"
+  },
+  {
+   "stage": "N",
+   "actor": "code",
+   "status": "retained",
+   "kind": "predefined procedure",
+   "detail": "v_hole_top: retained from an earlier state; the latest state is INCONCLUSIVE (independent_unconverged) without contradicting it (decision of 27 Nov)"
+  },
+  {
+   "stage": "N",
+   "actor": "code",
+   "status": "confirmed",
+   "kind": "predefined procedure",
+   "detail": "#2 finer_independent_level: prediction confirmed (0.2 min); numerically verified so far ['peak_von_mises', 'strain_energy', 'u_hole_right', 'u_right_bottom', 'v_hole_top']"
+  },
+  {
+   "stage": "N",
+   "actor": "code",
+   "status": "pre-registered",
+   "kind": "autonomous decision",
+   "detail": "#3 finer_uniform_level on ['v_top_left', 'u_right_top']: the sequences are pre-asymptotic; one finer uniform level (n = 128) lets the checks decide; prediction: at least one listed quantity becomes certified with a rate and cross-checked; prior 0.50 (n=0); est. 0.6 min",
+   "file": "experiments/quarter_plate_with_circular_hole_uniaxial_tension_plane_stress_linear_elastic/03_finer_uniform_level.json",
+   "sha256": "cc37b5cdf230ef86fbc8ebeb4665385b0304c90fcd03a450180024635ddae714"
+  },
+  {
+   "stage": "N",
+   "actor": "code",
+   "status": "retained",
+   "kind": "predefined procedure",
+   "detail": "u_hole_right: retained from an earlier state; the latest state is INCONCLUSIVE (independent_unconverged) without contradicting it (decision of 27 Nov)"
+  },
+  {
+   "stage": "N",
+   "actor": "code",
+   "status": "retained",
+   "kind": "predefined procedure",
+   "detail": "v_hole_top: retained from an earlier state; the latest state is INCONCLUSIVE (independent_unconverged) without contradicting it (decision of 27 Nov)"
+  },
+  {
+   "stage": "N",
+   "actor": "code",
+   "status": "refuted",
+   "kind": "predefined procedure",
+   "detail": "#3 finer_uniform_level: prediction refuted (0.7 min); numerically verified so far ['peak_von_mises', 'strain_energy', 'u_hole_right', 'u_right_bottom', 'v_hole_top']"
+  },
+  {
+   "stage": "N",
+   "actor": "code",
+   "status": "stop",
+   "kind": "predefined procedure",
+   "detail": "no further experiment applies within the budget (1.2 of 20.0 min used)"
+  }
+ ],
+ "human_points": [],
+ "wall_clock_s": 205.44874787330627,
+ "llm_cost_usd": 0.4459144,
+ "source": {
+  "pdf": "/home/user/OMAR/Practical_Examples/omar_pfem/verification_agent/literature_search_runs/papers/OA_W4404468356.pdf",
+  "text": null,
+  "description_given": false
+ },
+ "modeler": {
+  "supported": true,
+  "unsupported_reason": "",
+  "description": {
+   "name": "quarter_plate_with_circular_hole_uniaxial_tension_plane_stress_linear_elastic",
+   "material": "linear_elastic",
+   "geometry_kind": "polygon",
+   "cell_size": 1,
+   "cells": [],
+   "outer": [
+    [
+     0,
+     0
+    ],
+    [
+     20,
+     0
+    ],
+    [
+     20,
+     20
+    ],
+    [
+     0,
+     20
+    ]
+   ],
+   "holes": [
+    {
+     "kind": "circle",
+     "circle": [
+      0,
+      0,
+      5
+     ],
+     "polygon": []
+    }
+   ],
+   "E": 1000,
+   "nu": 0.3,
+   "plane": "stress",
+   "bcs": [
+    {
+     "segment": [
+      [
+       0,
+       5
+      ],
+      [
+       0,
+       20
+      ]
+     ],
+     "hole": -1,
+     "type": "symmetry",
+     "t": [],
+     "p": 0,
+     "u": []
+    },
+    {
+     "segment": [
+      [
+       5,
+       0
+      ],
+      [
+       20,
+       0
+      ]
+     ],
+     "hole": -1,
+     "type": "symmetry",
+     "t": [],
+     "p": 0,
+     "u": []
+    },
+    {
+     "segment": [
+      [
+       20,
+       0
+      ],
+      [
+       20,
+       20
+      ]
+     ],
+     "hole": -1,
+     "type": "traction",
+     "t": [
+      100,
+      0
+     ],
+     "p": 0,
+     "u": []
+    }
+   ],
+   "points": [
+    {
+     "name": "v_top_left",
+     "x": 0,
+     "y": 20,
+     "component": "y"
+    },
+    {
+     "name": "v_hole_top",
+     "x": 0,
+     "y": 5,
+     "component": "y"
+    },
+    {
+     "name": "u_right_bottom",
+     "x": 20,
+     "y": 0,
+     "component": "x"
+    },
+    {
+     "name": "u_hole_right",
+     "x": 5,
+     "y": 0,
+     "component": "x"
+    },
+    {
+     "name": "u_right_top",
+     "x": 20,
+     "y": 20,
+     "component": "x"
+    }
+   ]
+  },
+  "sources": [
+   {
+    "item": "quarter edge length",
+    "value": "20",
+    "quote": "Quarter edge length L = 20 mm, hole radius 5 mm."
+   },
+   {
+    "item": "hole radius",
+    "value": "5",
+    "quote": "Quarter edge length L = 20 mm, hole radius 5 mm."
+   },
+   {
+    "item": "Poisson ratio",
+    "value": "0.3",
+    "quote": "Poisson's ratio nu = 0.3."
+   },
+   {
+    "item": "right-edge traction",
+    "value": "100",
+    "quote": "Uniform traction of 100 N/mm in x on the right edge (x = 20 mm)."
+   },
+   {
+    "item": "symmetry conditions",
+    "value": "ux=0 on x=0, uy=0 on y=0",
+    "quote": "Symmetry (roller) conditions: ux = 0 on x = 0 and uy = 0 on y = 0."
+   }
+  ],
+  "assumptions": [
+   "E = 1000 MPa is used. The task header gives it, but it cannot be quoted from the excerpt. Displacements scale as 1/E, while stresses do not depend on E. Displacement reference values hold only if the paper's E is really 1000.",
+   "The traction of 100 N/mm is taken as force per unit length of the edge in the 2D model, with unit thickness for plane stress. A factor for thickness, if the paper used one, is not given.",
+   "The hole is the quarter circle centred at the origin with r = 5. It cuts the outer square, so the symmetry segments are x=0 for 5<=y<=20 and y=0 for 5<=x<=20. The top edge and the hole arc are traction-free.",
+   "No singular corners are expected: the boundary has only symmetry/free/traction junctions and no clamped-free junction. The Mises peak at (0,5) is a finite stress concentration, Kt about 3 for an infinite plate and higher for this finite width. It should converge under refinement, but more slowly than displacements. A good reference needs a mesh refined at the hole.",
+   "Training time per 1000 epochs is a computational-cost metric, not a mechanical quantity. The FE pipeline cannot verify it, so it cannot serve as a reference value from this model.",
+   "The relative L2 displacement error and the relative H1 Mises error are surrogate-vs-FEM metrics. Only the FEM reference fields behind them, the displacements and the Mises field, can be verified here, not the network errors themselves. The H1 norm of Mises stress needs stress gradients, which converge more slowly (one order less than stress) near the concentration."
+  ]
+ },
+ "description": {
+  "name": "quarter_plate_with_circular_hole_uniaxial_tension_plane_stress_linear_elastic",
+  "E": 1000,
+  "nu": 0.3,
+  "plane": "stress",
+  "domain": {
+   "outer": [
+    [
+     0,
+     0
+    ],
+    [
+     20,
+     0
+    ],
+    [
+     20,
+     20
+    ],
+    [
+     0,
+     20
+    ]
+   ],
+   "holes": [
+    {
+     "circle": [
+      0,
+      0,
+      5
+     ]
+    }
+   ]
+  },
+  "material": "linear_elastic",
+  "bcs": [
+   {
+    "segment": [
+     [
+      0,
+      5
+     ],
+     [
+      0,
+      20
+     ]
+    ],
+    "type": "symmetry"
+   },
+   {
+    "segment": [
+     [
+      5,
+      0
+     ],
+     [
+      20,
+      0
+     ]
+    ],
+    "type": "symmetry"
+   },
+   {
+    "segment": [
+     [
+      20,
+      0
+     ],
+     [
+      20,
+      20
+     ]
+    ],
+    "type": "traction",
+    "t": [
+     100,
+     0
+    ]
+   }
+  ],
+  "points": {
+   "v_top_left": [
+    0,
+    20,
+    "y"
+   ],
+   "v_hole_top": [
+    0,
+    5,
+    "y"
+   ],
+   "u_right_bottom": [
+    20,
+    0,
+    "x"
+   ],
+   "u_hole_right": [
+    5,
+    0,
+    "x"
+   ],
+   "u_right_top": [
+    20,
+    20,
+    "x"
+   ]
+  }
+ },
+ "mms": {
+  "Q2": {
+   "verdict": "PASS",
+   "gate_verdict": "PASS",
+   "rule": "R1 (post hoc, round Q)",
+   "rates": {
+    "L2": {
+     "observed": 3.0647486161189104,
+     "expected": 3.0,
+     "pass": true
+    },
+    "H1": {
+     "observed": 2.035916895475879,
+     "expected": 2.0,
+     "pass": true
+    }
+   },
+   "levels": [
+    2,
+    4,
+    8,
+    16,
+    32
+   ],
+   "levels_added": [
+    "n=32: rates outside tolerance but moving toward theory"
+   ],
+   "errors": {
+    "L2": [
+     0.0017186265373142751,
+     0.0003001407483981285,
+     3.404506178843959e-05,
+     4.3110779833369315e-06,
+     5.407042648100049e-07
+    ],
+    "H1": [
+     0.0025133952443198554,
+     0.0007781497410047607,
+     0.0001838849287654234,
+     4.690113473379383e-05,
+     1.1732566388938358e-05
+    ]
+   },
+   "field": {
+    "ux": "0.02*sin(0.065*pi*x + 3/10)*cos(0.065*pi*y + 1/5)",
+    "uy": "0.02*sin(0.065*pi*y + 2/5)*cos(0.065*pi*x + 1/10)"
+   },
+   "problem": "quarter_plate_with_circular_hole_uniaxial_tension_plane_stress_linear_elastic",
+   "reason": "no passing check on record for 464e0a1256c93451|Q2|plane_stress|free+symmetry+traction+general_domain_holes"
+  },
+  "P2": {
+   "verdict": "PASS",
+   "gate_verdict": "PASS",
+   "rule": "R1 (post hoc, round Q)",
+   "rates": {
+    "L2": {
+     "observed": 3.138971368601697,
+     "expected": 3.0,
+     "pass": true
+    },
+    "H1": {
+     "observed": 2.0936944368100643,
+     "expected": 2.0,
+     "pass": true
+    }
+   },
+   "levels": [
+    2,
+    4,
+    8,
+    16
+   ],
+   "levels_added": [],
+   "errors": {
+    "L2": [
+     0.009684204305332969,
+     0.0019068241646002346,
+     0.0002878183851608729,
+     3.8983835060967284e-05
+    ],
+    "H1": [
+     0.010024858196949527,
+     0.0033506654842339867,
+     0.0009425778598987891,
+     0.0002501428003613148
+    ]
+   },
+   "field": {
+    "ux": "0.02*sin(0.065*pi*x + 3/10)*cos(0.065*pi*y + 1/5)",
+    "uy": "0.02*sin(0.065*pi*y + 2/5)*cos(0.065*pi*x + 1/10)"
+   },
+   "problem": "quarter_plate_with_circular_hole_uniaxial_tension_plane_stress_linear_elastic",
+   "reason": "no passing check on record for 464e0a1256c93451|P2|plane_stress|free+symmetry+traction+general_domain_holes"
+  }
+ },
+ "p2_levels": [
+  2,
+  4,
+  8,
+  16,
+  32,
+  64,
+  128,
+  128
+ ],
+ "certified_info": {
+  "strain_energy": {
+   "U": 2.8681329956736317e-07,
+   "U_rel": 2.8681329956736317e-07,
+   "U_abs": 0.0006753495291397115,
+   "limit": 2354.6660149945164,
+   "finest": 2354.6661871557794
+  },
+  "v_hole_top": {
+   "U": 2.5241056118424956e-06,
+   "U_rel": 2.5241056118424956e-06,
+   "U_abs": 1.893548321262779e-06,
+   "limit": -0.7501858529130898,
+   "finest": -0.7501853946289632,
+   "limitation": "retained from an earlier state; the latest state is INCONCLUSIVE (independent_unconverged) without contradicting it (decision of 27 Nov)"
+  },
+  "u_hole_right": {
+   "U": 3.319158902108294e-06,
+   "U_rel": 3.319158902108294e-06,
+   "U_abs": 6.013182646016501e-06,
+   "limit": 1.8116585627150879,
+   "finest": 1.8116600768666653,
+   "limitation": "retained from an earlier state; the latest state is INCONCLUSIVE (independent_unconverged) without contradicting it (decision of 27 Nov)"
+  },
+  "peak_von_mises": {
+   "U": 0.0032013314243197807,
+   "U_rel": 0.0032013314243197807,
+   "U_abs": 1.1437637774308083,
+   "limit": 357.27752795037,
+   "finest": 356.8269233561378
+  },
+  "u_right_bottom": {
+   "U": 2.1303948781185305e-07,
+   "U_rel": 2.1303948781185305e-07,
+   "U_abs": 5.869545886363797e-07,
+   "limit": 2.7551445727974704,
+   "finest": 2.75514472517312
+  }
+ },
+ "final": {
+  "certified": [
+   "peak_von_mises",
+   "strain_energy",
+   "u_hole_right",
+   "u_right_bottom",
+   "v_hole_top"
+  ],
+  "open": [
+   "u_right_top",
+   "v_top_left"
+  ]
+ },
+ "verdicts": {
+  "strain_energy": {
+   "verdict": "PASS",
+   "evidence": "rate",
+   "class": "global",
+   "finest": 2354.666196694125,
+   "checks": {
+    "qoi_convergence": {
+     "verdict": "PASS",
+     "reason": "monotone, p=4.06, GCI_fine=0.00% vs tol 1.00%",
+     "label": null,
+     "evidence": "rate"
+    },
+    "qoi_convergence_multilevel": {
+     "verdict": "PASS",
+     "reason": "5 levels monotone, fitted p=4.13 (leave-one-out 3.97-4.13), U_fine=0.00% vs tol 1.00%",
+     "label": null,
+     "evidence": "rate"
+    }
+   },
+   "limit": 2354.666196404707,
+   "U": 5.156481762703088e-10,
+   "crosscheck": "cross_checked",
+   "gap_rel": 1.5013865313120313e-09,
+   "final": "CERTIFIED"
+  },
+  "v_top_left": {
+   "verdict": "PASS",
+   "evidence": "rate",
+   "class": "displacement",
+   "finest": -1.0856875873027816,
+   "checks": {
+    "qoi_convergence": {
+     "verdict": "PASS",
+     "reason": "monotone, p=3.13, GCI_fine=0.00% vs tol 1.00%",
+     "label": null,
+     "evidence": "rate"
+    },
+    "qoi_convergence_multilevel": {
+     "verdict": "PASS",
+     "reason": "5 levels monotone, fitted p=3.35 (leave-one-out 3.22-3.35), U_fine=0.00% vs tol 1.00%",
+     "label": null,
+     "evidence": "rate"
+    }
+   },
+   "limit": -1.0856875834679822,
+   "U": 1.627876707854076e-08,
+   "crosscheck": "independent_unconverged",
+   "gap_rel": null,
+   "final": "INCONCLUSIVE"
+  },
+  "v_hole_top": {
+   "verdict": "PASS",
+   "evidence": "rate",
+   "class": "displacement",
+   "finest": -0.7501854804973681,
+   "checks": {
+    "qoi_convergence": {
+     "verdict": "PASS",
+     "reason": "monotone, p=3.20, GCI_fine=0.00% vs tol 1.00%",
+     "label": null,
+     "evidence": "rate"
+    },
+    "qoi_convergence_multilevel": {
+     "verdict": "PASS",
+     "reason": "5 levels monotone, fitted p=3.59 (leave-one-out 3.42-3.59), U_fine=0.00% vs tol 1.00%",
+     "label": null,
+     "evidence": "rate"
+    }
+   },
+   "limit": -0.7501854772926262,
+   "U": 1.7054995423378445e-08,
+   "crosscheck": "independent_unconverged",
+   "gap_rel": null,
+   "final": "INCONCLUSIVE"
+  },
+  "u_right_bottom": {
+   "verdict": "PASS",
+   "evidence": "rate",
+   "class": "displacement",
+   "finest": 2.755144749379371,
+   "checks": {
+    "qoi_convergence": {
+     "verdict": "PASS",
+     "reason": "monotone, p=3.11, GCI_fine=0.00% vs tol 1.00%",
+     "label": null,
+     "evidence": "rate"
+    },
+    "qoi_convergence_multilevel": {
+     "verdict": "PASS",
+     "reason": "5 levels monotone, fitted p=3.35 (leave-one-out 3.19-3.36), U_fine=0.00% vs tol 1.00%",
+     "label": null,
+     "evidence": "rate"
+    }
+   },
+   "limit": 2.75514474256492,
+   "U": 1.0921721432208753e-08,
+   "crosscheck": "cross_checked",
+   "gap_rel": 8.365153193090482e-07,
+   "final": "CERTIFIED"
+  },
+  "u_hole_right": {
+   "verdict": "PASS",
+   "evidence": "rate",
+   "class": "displacement",
+   "finest": 1.8116601580635536,
+   "checks": {
+    "qoi_convergence": {
+     "verdict": "PASS",
+     "reason": "monotone, p=3.32, GCI_fine=0.00% vs tol 1.00%",
+     "label": null,
+     "evidence": "rate"
+    },
+    "qoi_convergence_multilevel": {
+     "verdict": "PASS",
+     "reason": "5 levels monotone, fitted p=3.92 (leave-one-out 3.58-3.93), U_fine=0.00% vs tol 1.00%",
+     "label": null,
+     "evidence": "rate"
+    }
+   },
+   "limit": 1.811660151899102,
+   "U": 1.2915132983945769e-08,
+   "crosscheck": "independent_unconverged",
+   "gap_rel": null,
+   "final": "INCONCLUSIVE"
+  },
+  "u_right_top": {
+   "verdict": "PASS",
+   "evidence": "band",
+   "class": "displacement",
+   "finest": 1.8400225897399352,
+   "checks": {
+    "qoi_convergence": {
+     "verdict": "PASS",
+     "reason": "finest three within 0.20% band (spread 0.000%); no convergence rate demonstrated",
+     "label": null,
+     "evidence": "band"
+    },
+    "qoi_convergence_multilevel": {
+     "verdict": "PASS",
+     "reason": "finest three within 0.20% band (spread 0.000%); no rate from 5 levels (failed: monotone, leave_one_out; fitted p=3.14)",
+     "label": null,
+     "evidence": "band"
+    }
+   }
+  },
+  "peak_von_mises": {
+   "verdict": "PASS",
+   "evidence": "rate",
+   "class": "pointwise_peak",
+   "finest": 357.94397082627415,
+   "checks": {
+    "qoi_convergence": {
+     "verdict": "PASS",
+     "reason": "monotone, p=0.97, GCI_fine=0.14% vs tol 2.00%",
+     "label": null,
+     "evidence": "rate"
+    },
+    "qoi_convergence_multilevel": {
+     "verdict": "PASS",
+     "reason": "5 levels monotone, fitted p=1.11 (leave-one-out 0.99-1.14), U_fine=0.11% vs tol 2.00%",
+     "label": null,
+     "evidence": "rate"
+    }
+   },
+   "limit": 358.21031840749527,
+   "U": 0.001124078984274677,
+   "crosscheck": "cross_checked",
+   "gap_rel": 0.00015123895787369916,
+   "final": "CERTIFIED"
+  }
+ },
+ "graded": null,
+ "diagnosis": {
+  "v_top_left": {
+   "supported": [
+    "D4"
+   ],
+   "diagnosis": [
+    "numerical discretization"
+   ],
+   "open": [
+    "P1",
+    "S1",
+    "S2"
+   ],
+   "tests": [
+    {
+     "id": "P1",
+     "class": "mathematical/physical",
+     "status": "needs data",
+     "evidence": "no deformation measures stored",
+     "next_action": "record min det F and the largest principal stretch",
+     "cost": "seconds per level",
+     "remedy": null
+    },
+    {
+     "id": "D4",
+     "class": "numerical discretization",
+     "status": "supported",
+     "evidence": "increments over the finest five levels shrink (0.000192 -> 1.28e-06) with 1 sign change(s): the sequence may still enter the asymptotic range",
+     "next_action": "add a finer level",
+     "cost": "see the adaptive controller",
+     "remedy": null
+    },
+    {
+     "id": "S1",
+     "class": "solver/implementation",
+     "status": "needs data",
+     "evidence": "direct sparse solver; no tolerance to vary",
+     "next_action": "re-solve one level at a 100x tighter Newton tolerance and compare",
+     "cost": "minutes",
+     "remedy": null
+    },
+    {
+     "id": "S2",
+     "class": "solver/implementation",
+     "status": "needs data",
+     "evidence": "PARDISO direct not cross-checked",
+     "next_action": "re-solve one level with a direct solver",
+     "cost": "minutes",
+     "remedy": null
+    },
+    {
+     "id": "S3",
+     "class": "solver/implementation",
+     "status": "refuted",
+     "evidence": "automatic MMS (mms_auto): Q2 PASS, P2 PASS",
+     "next_action": null,
+     "cost": null,
+     "remedy": null
+    }
+   ]
+  },
+  "u_right_bottom": {
+   "supported": [],
+   "diagnosis": [],
+   "open": [
+    "M2"
+   ],
+   "tests": [
+    {
+     "id": "M2",
+     "class": "mathematical/physical",
+     "status": "needs data",
+     "evidence": "order 2.04 below the element optimum 3, no singular feature known",
+     "next_action": "look for corners, edges or material interfaces",
+     "cost": null,
+     "remedy": null
+    }
+   ]
+  },
+  "u_right_top": {
+   "supported": [],
+   "diagnosis": [],
+   "open": [
+    "P1",
+    "S1",
+    "S2"
+   ],
+   "tests": [
+    {
+     "id": "P1",
+     "class": "mathematical/physical",
+     "status": "needs data",
+     "evidence": "no deformation measures stored",
+     "next_action": "record min det F and the largest principal stretch",
+     "cost": "seconds per level",
+     "remedy": null
+    },
+    {
+     "id": "D4",
+     "class": "numerical discretization",
+     "status": "refuted",
+     "evidence": "increments over the finest five levels do not settle (2 sign changes, last/first 0.00)",
+     "next_action": null,
+     "cost": null,
+     "remedy": null
+    },
+    {
+     "id": "S1",
+     "class": "solver/implementation",
+     "status": "needs data",
+     "evidence": "direct sparse solver; no tolerance to vary",
+     "next_action": "re-solve one level at a 100x tighter Newton tolerance and compare",
+     "cost": "minutes",
+     "remedy": null
+    },
+    {
+     "id": "S2",
+     "class": "solver/implementation",
+     "status": "needs data",
+     "evidence": "PARDISO direct not cross-checked",
+     "next_action": "re-solve one level with a direct solver",
+     "cost": "minutes",
+     "remedy": null
+    },
+    {
+     "id": "S3",
+     "class": "solver/implementation",
+     "status": "refuted",
+     "evidence": "automatic MMS (mms_auto): Q2 PASS, P2 PASS",
+     "next_action": null,
+     "cost": null,
+     "remedy": null
+    }
+   ]
+  }
+ },
+ "experiments": [
+  {
+   "k": 1,
+   "action": "finer_uniform_level",
+   "confirmed": false
+  },
+  {
+   "k": 2,
+   "action": "finer_independent_level",
+   "confirmed": true
+  },
+  {
+   "k": 3,
+   "action": "finer_uniform_level",
+   "confirmed": false
+  }
+ ]
+}

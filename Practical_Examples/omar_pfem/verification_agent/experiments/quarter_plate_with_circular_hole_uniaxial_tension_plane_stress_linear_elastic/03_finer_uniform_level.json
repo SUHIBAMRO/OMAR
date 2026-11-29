@@ -1,0 +1,48 @@
+{
+ "preregistration": {
+  "action": "finer_uniform_level",
+  "quantities": [
+   "v_top_left",
+   "u_right_top"
+  ],
+  "situation": "displacement:independent_unconverged",
+  "justification": "v_top_left: displacement:independent_unconverged + diagnosis D4 (pre-asymptotic); u_right_top: displacement:band_only",
+  "hypothesis": "the sequences are pre-asymptotic; one finer uniform level (n = 128) lets the checks decide",
+  "prediction": {
+   "text": "at least one listed quantity becomes certified with a rate and cross-checked",
+   "criterion": "any_certified"
+  },
+  "run": {
+   "kind": "uniform_level",
+   "n": 128
+  },
+  "cost": {
+   "dof": 1240100,
+   "minutes": 0.5611902152213374
+  },
+  "prior": 0.5,
+  "prior_n": 0,
+  "score": 0.6405369379401504,
+  "problem": "quarter_plate_with_circular_hole_uniaxial_tension_plane_stress_linear_elastic",
+  "git_head": "e8f43cc855e3bf68a5fb2f130eee4fe6bf36c3f8",
+  "frozen_utc": "2026-11-29T02:25:12.884352+00:00",
+  "sha256": "cc37b5cdf230ef86fbc8ebeb4665385b0304c90fcd03a450180024635ddae714"
+ },
+ "outcome": {
+  "confirmed": false,
+  "observed_minutes": 0.7252753496170044,
+  "after": {
+   "certified": [
+    "peak_von_mises",
+    "strain_energy",
+    "u_right_bottom"
+   ],
+   "open": [
+    "u_hole_right",
+    "u_right_top",
+    "v_hole_top",
+    "v_top_left"
+   ]
+  }
+ }
+}

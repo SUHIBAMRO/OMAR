@@ -1,0 +1,4910 @@
+{
+ "round": 10,
+ "source": "OpenAlex full text, pages 1-3",
+ "started": "20261129_015901",
+ "candidates": [
+  {
+   "query": "\"plate with a hole\"",
+   "id": "OA_W4393089345",
+   "title": "Phase-Field Based Peridynamics Implementation to Model Blast-Induced Fracture in Brittle Solids",
+   "doi": "https://doi.org/10.1007/s00603-024-03761-5",
+   "requirements": {
+    "example": "plate hole tension",
+    "cases": [
+     {
+      "name": "Plate with central circular hole under uniaxial tension on the right edge",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "circular holes"
+       ],
+       "material": [
+        "linear elastic, isotropic"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "stress at a given point",
+        "peak stress"
+       ]
+      },
+      "unlisted_needs": [
+       "stress profiles (sigma_xx, sigma_yy, sigma_xy) along a horizontal section AB and a vertical section CD",
+       "full-field stress components sigma_xx, sigma_yy, sigma_xy"
+      ],
+      "missing_information": [
+       "plate outer dimensions (shown only in Figure 3)",
+       "supports on the left, top and bottom edges (shown only in Figure 3; could be clamped, roller/symmetry or free)",
+       "plane stress or plane strain not stated",
+       "plate thickness not stated",
+       "coordinates of the end points of sections AB and CD (figure only)",
+       "whether the analysis is quasi-static or dynamic with a load ramp (implied static, not stated)",
+       "no numerical reference stress values (results given only as plots)"
+      ],
+      "reference_values": [
+       "hole radius a0 = 5 mm",
+       "applied tensile traction sigma_0 = 10 MPa on the right edge",
+       "Young's modulus E = 1 GPa",
+       "Poisson's ratio nu = 1/3"
+      ]
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "Figure 3 shows the plate with a hole of radius ao = 5 mm at the center, and subjected to a tensile load of  o = 10 MPa on the right edge.",
+     "Young's modulus (GPa) = 1",
+     "Poisson's ratio = 1/3",
+     "The predicted stresses along a horizontal and vertical section, AB and CD, respectively"
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "Plate with central circular hole under uniaxial tension on the right edge",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "outputs",
+        "need": "stress at a given point",
+        "would_require": "pointwise stress recovery at a requested point"
+       },
+       {
+        "category": "unlisted",
+        "need": "stress profiles (sigma_xx, sigma_yy, sigma_xy) along a horizontal section AB and a vertical section CD",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "full-field stress components sigma_xx, sigma_yy, sigma_xy",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 3 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "plate outer dimensions (shown only in Figure 3)",
+       "supports on the left, top and bottom edges (shown only in Figure 3; could be clamped, roller/symmetry or free)",
+       "plane stress or plane strain not stated",
+       "plate thickness not stated",
+       "coordinates of the end points of sections AB and CD (figure only)",
+       "whether the analysis is quasi-static or dynamic with a load ramp (implied static, not stated)",
+       "no numerical reference stress values (results given only as plots)"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "\"plate with a hole\"",
+   "id": "OA_W2344177846",
+   "title": "Simulation of cracks in linear elastic solids using higher order Particle Discretization Scheme-FEM",
+   "doi": "https://doi.org/10.2208/jscejam.71.i_327",
+   "requirements": {
+    "example": "plate hole tension",
+    "cases": [
+     {
+      "name": "Plate with circular hole under far-field tension (weak stress concentration)",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "circular holes",
+        "straight edges"
+       ],
+       "material": [
+        "linear elastic, isotropic"
+       ],
+       "loading": [
+        "prescribed displacement"
+       ],
+       "boundary": [
+        "symmetry / roller"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "point displacement",
+        "stress at a given point",
+        "peak stress"
+       ]
+      },
+      "unlisted_needs": [
+       "plane stress",
+       "prescribed displacements on outer edges derived from the infinite-plate (Kirsch) analytical solution for far-field sigma_xx = sigma0",
+       "stress profile sigma_xx along section A-B"
+      ],
+      "missing_information": [
+       "domain dimensions and hole radius only legible in Fig. 2 (labels '6' and 'r = 1' appear, units and meaning not stated in text)",
+       "exact extent of modelled domain (half vs quarter model) not stated; only bottom edge is a symmetry edge",
+       "location of points A and B is given only in the figure",
+       "analytical displacement field to impose on outer edges is not written out in the text",
+       "no numerical reference values for stress or displacement given in text"
+      ],
+      "reference_values": []
+     },
+     {
+      "name": "Mode-I centre crack under far-field tension",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "curved outer boundary"
+       ],
+       "material": [
+        "linear elastic, isotropic"
+       ],
+       "loading": [
+        "prescribed displacement"
+       ],
+       "boundary": [],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "stress at a given point",
+        "peak stress"
+       ]
+      },
+      "unlisted_needs": [
+       "plane stress",
+       "finite-length centre crack (displacement discontinuity, two crack-tip singularities)",
+       "boundary conditions on circular outer boundary prescribed from analytical mode-I crack solution for far-field sigma_yy = 10 MPa",
+       "J-integral output",
+       "traction-free check along crack faces",
+       "crack-tip stress singularity accuracy"
+      ],
+      "missing_information": [
+       "crack length and radius of circular outer boundary are not stated in text (only in Fig. 6)",
+       "explicit form of the analytical boundary displacement field not given",
+       "no numerical reference value for J-integral or stress intensity factor stated"
+      ],
+      "reference_values": []
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "Plane stress conditions are assumed and the far field \u03c3xx is assumed to be \u03c30 = 10MPa.",
+     "The Young's modulus and the Poisson's ratio are assumed to be 1GPa and 0.33, respectively.",
+     "Symmetric boundary conditions are set along the straight bottom edge, while the displacement boundary conditions are enforced along all other edges except along the circular boundary.",
+     "The boundary conditions on the circular boundary is set so as to simulate a mode-I centre crack subjected to far field stress \u03c3yy = 10 MPa.",
+     "the accuracy of following quantities are tested; crack tip stress singularity, traction free crack surface and JIntegral."
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "Plate with circular hole under far-field tension (weak stress concentration)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "outputs",
+        "need": "stress at a given point",
+        "would_require": "pointwise stress recovery at a requested point"
+       },
+       {
+        "category": "unlisted",
+        "need": "plane stress",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "prescribed displacements on outer edges derived from the infinite-plate (Kirsch) analytical solution for far-field sigma_xx = sigma0",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "stress profile sigma_xx along section A-B",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 4 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "domain dimensions and hole radius only legible in Fig. 2 (labels '6' and 'r = 1' appear, units and meaning not stated in text)",
+       "exact extent of modelled domain (half vs quarter model) not stated; only bottom edge is a symmetry edge",
+       "location of points A and B is given only in the figure",
+       "analytical displacement field to impose on outer edges is not written out in the text",
+       "no numerical reference values for stress or displacement given in text"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Mode-I centre crack under far-field tension",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "geometry",
+        "need": "curved outer boundary",
+        "would_require": "arcs/splines on the outer boundary in the description, the mesher and the corner analysis"
+       },
+       {
+        "category": "outputs",
+        "need": "stress at a given point",
+        "would_require": "pointwise stress recovery at a requested point"
+       },
+       {
+        "category": "unlisted",
+        "need": "plane stress",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "finite-length centre crack (displacement discontinuity, two crack-tip singularities)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "boundary conditions on circular outer boundary prescribed from analytical mode-I crack solution for far-field sigma_yy = 10 MPa",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "J-integral output",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "traction-free check along crack faces",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "crack-tip stress singularity accuracy",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 8 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "crack length and radius of circular outer boundary are not stated in text (only in Fig. 6)",
+       "explicit form of the analytical boundary displacement field not given",
+       "no numerical reference value for J-integral or stress intensity factor stated"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "\"plate with a hole\"",
+   "id": "OA_W4400322079",
+   "title": "A finite deformation micropolar peridynamic theory and its application to metamaterials",
+   "doi": "https://doi.org/10.23967/c.wccm.2024.067",
+   "requirements": {
+    "example": "Periodic cellular metamaterials (SBR, holes/cracks) under quasi-static compression (pattern-transformation buckling) and dynamic wave propagation, plane strain; micropolar vs nonpolar peridynamics (Sajal & Roy)",
+    "cases": [
+     {
+      "name": "Static Config 1 \u2013 micropolar Case 1 (alpha=G/2, kappa=G/(14e6))",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "circular holes"
+       ],
+       "material": [
+        "compressible neo-Hookean"
+       ],
+       "loading": [
+        "prescribed displacement"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "load stepping (finite strain)",
+        "buckling / limit points"
+       ],
+       "outputs": [
+        "reaction force"
+       ]
+      },
+      "unlisted_needs": [
+       "micropolar (Cosserat) finite-strain constitutive law with constants alpha, kappa, Phi=1, l_t=sqrt(2) l_b",
+       "geometric imperfection of holes along buckling mode 1 (1.44% of hole radius)",
+       "nominal stress vs nominal strain curve and critical (buckling) load"
+      ],
+      "missing_information": [
+       "full micropolar constitutive law and value of l_b",
+       "exact shape of the mode-1 perturbation",
+       "lateral constraint on the loaded top edge and on the fixed bottom edge (fully clamped assumed from 'fixed')",
+       "maximum applied strain/displacement",
+       "exact hole layout beyond spacing 9.97 mm and edge offset 5.64 mm (from figure)"
+      ],
+      "reference_values": []
+     },
+     {
+      "name": "Static Config 1 \u2013 micropolar Case 2 (alpha=G/32, kappa=G/(14e6))",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "circular holes"
+       ],
+       "material": [
+        "compressible neo-Hookean"
+       ],
+       "loading": [
+        "prescribed displacement"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "load stepping (finite strain)",
+        "buckling / limit points"
+       ],
+       "outputs": [
+        "reaction force"
+       ]
+      },
+      "unlisted_needs": [
+       "micropolar constitutive law",
+       "mode-1 hole imperfection 1.44% of radius",
+       "nominal stress-strain curve / critical load"
+      ],
+      "missing_information": [
+       "full micropolar constitutive law and l_b",
+       "perturbation mode shape",
+       "top-edge lateral constraint",
+       "maximum applied strain"
+      ],
+      "reference_values": []
+     },
+     {
+      "name": "Static Config 1 \u2013 micropolar Case 3 (alpha=G/8, kappa=G/(14e6))",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "circular holes"
+       ],
+       "material": [
+        "compressible neo-Hookean"
+       ],
+       "loading": [
+        "prescribed displacement"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "load stepping (finite strain)",
+        "buckling / limit points"
+       ],
+       "outputs": [
+        "reaction force",
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [
+       "micropolar constitutive law",
+       "mode-1 hole imperfection 1.44% of radius",
+       "nominal stress-strain curve / critical load",
+       "rotation field (micro-rotation) at strain 0.05"
+      ],
+      "missing_information": [
+       "full micropolar constitutive law and l_b",
+       "perturbation mode shape",
+       "top-edge lateral constraint",
+       "maximum applied strain"
+      ],
+      "reference_values": []
+     },
+     {
+      "name": "Static Config 1 \u2013 micropolar Case 4 (alpha=G/8, kappa=G/(21e6))",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "circular holes"
+       ],
+       "material": [
+        "compressible neo-Hookean"
+       ],
+       "loading": [
+        "prescribed displacement"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "load stepping (finite strain)",
+        "buckling / limit points"
+       ],
+       "outputs": [
+        "reaction force"
+       ]
+      },
+      "unlisted_needs": [
+       "micropolar constitutive law",
+       "mode-1 hole imperfection 1.44% of radius",
+       "nominal stress-strain curve / critical load"
+      ],
+      "missing_information": [
+       "full micropolar constitutive law and l_b",
+       "perturbation mode shape",
+       "top-edge lateral constraint",
+       "maximum applied strain"
+      ],
+      "reference_values": []
+     },
+     {
+      "name": "Static Config 1 \u2013 micropolar Case 5 (alpha=G/8, kappa=G/(7e6))",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "circular holes"
+       ],
+       "material": [
+        "compressible neo-Hookean"
+       ],
+       "loading": [
+        "prescribed displacement"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "load stepping (finite strain)",
+        "buckling / limit points"
+       ],
+       "outputs": [
+        "reaction force"
+       ]
+      },
+      "unlisted_needs": [
+       "micropolar constitutive law",
+       "mode-1 hole imperfection 1.44% of radius",
+       "nominal stress-strain curve / critical load"
+      ],
+      "missing_information": [
+       "full micropolar constitutive law and l_b",
+       "perturbation mode shape",
+       "top-edge lateral constraint",
+       "maximum applied strain"
+      ],
+      "reference_values": []
+     },
+     {
+      "name": "Static Config 1 \u2013 nonpolar neo-Hookean (101x101 mm, 10x10 holes d=8.67 mm)",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "circular holes"
+       ],
+       "material": [
+        "compressible neo-Hookean"
+       ],
+       "loading": [
+        "prescribed displacement"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "load stepping (finite strain)",
+        "buckling / limit points"
+       ],
+       "outputs": [
+        "reaction force"
+       ]
+      },
+      "unlisted_needs": [
+       "mode-1 hole imperfection 1.44% of radius",
+       "nominal stress-strain curve / critical load"
+      ],
+      "missing_information": [
+       "exact compressible neo-Hookean form (volumetric term)",
+       "perturbation mode shape",
+       "top-edge lateral constraint",
+       "maximum applied strain"
+      ],
+      "reference_values": []
+     },
+     {
+      "name": "Static Config 2 \u2013 micropolar (alpha=G/8, kappa=G/(14e6)), 98.5x104.3 mm",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "circular holes"
+       ],
+       "material": [
+        "compressible neo-Hookean"
+       ],
+       "loading": [
+        "prescribed displacement"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "load stepping (finite strain)",
+        "buckling / limit points"
+       ],
+       "outputs": [
+        "reaction force",
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [
+       "micropolar constitutive law",
+       "mode-1 hole imperfection 1.33% of radius",
+       "nominal stress-strain curve / critical load",
+       "rotation field at strain 0.15"
+      ],
+      "missing_information": [
+       "full micropolar constitutive law and l_b",
+       "perturbation mode shape",
+       "hole count/diameter for Config 2 (10x10, 8.67 mm assumed from section intro)",
+       "ambiguous edge offsets ('6.64 mm and 5.53 mm from top and bottom'; layout in figure)",
+       "top-edge lateral constraint",
+       "maximum applied strain"
+      ],
+      "reference_values": []
+     },
+     {
+      "name": "Static Config 2 \u2013 nonpolar neo-Hookean",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "circular holes"
+       ],
+       "material": [
+        "compressible neo-Hookean"
+       ],
+       "loading": [
+        "prescribed displacement"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "load stepping (finite strain)",
+        "buckling / limit points"
+       ],
+       "outputs": [
+        "reaction force"
+       ]
+      },
+      "unlisted_needs": [
+       "mode-1 hole imperfection 1.33% of radius",
+       "nominal stress-strain curve / critical load"
+      ],
+      "missing_information": [
+       "exact neo-Hookean form",
+       "perturbation mode shape",
+       "ambiguous hole layout (figure)",
+       "top-edge lateral constraint",
+       "maximum applied strain"
+      ],
+      "reference_values": []
+     },
+     {
+      "name": "Dynamic Config 1 \u2013 25 orthogonal cracks (6 mm long, 6 mm spacing), micropolar and nonpolar",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges"
+       ],
+       "material": [
+        "compressible neo-Hookean"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "dynamics"
+       ],
+       "outputs": [
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [
+       "zero-width cracks (traction-free slits) arranged orthogonally",
+       "micropolar rotational inertia 12.25e-3 kg/m",
+       "time history of horizontal displacement at point O; rotation field at 2, 4, 5 ms"
+      ],
+      "missing_information": [
+       "overall specimen dimensions (figure only)",
+       "location of point O",
+       "time profile of the 200 N force (step assumed) and how it is distributed on the right edge / thickness",
+       "constitutive model and E, nu for dynamics (SBR values assumed)",
+       "micropolar constants used",
+       "simulation duration",
+       "initial conditions"
+      ],
+      "reference_values": []
+     },
+     {
+      "name": "Dynamic Config 2 \u2013 5x5 orthogonal elliptical holes (5x3 mm), micropolar and nonpolar",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "elliptical or spline holes"
+       ],
+       "material": [
+        "compressible neo-Hookean"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "dynamics"
+       ],
+       "outputs": [
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [
+       "micropolar rotational inertia 12.25e-3 kg/m",
+       "time history of horizontal displacement at point O"
+      ],
+      "missing_information": [
+       "overall specimen dimensions",
+       "location of point O",
+       "force time profile and distribution",
+       "constitutive model/parameters for dynamics",
+       "micropolar constants",
+       "duration"
+      ],
+      "reference_values": []
+     },
+     {
+      "name": "Dynamic Config 3 \u2013 5x5 circular holes d=5 mm, micropolar and nonpolar",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "circular holes"
+       ],
+       "material": [
+        "compressible neo-Hookean"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "dynamics"
+       ],
+       "outputs": [
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [
+       "micropolar rotational inertia 12.25e-3 kg/m",
+       "time history of horizontal displacement at point O"
+      ],
+      "missing_information": [
+       "overall specimen dimensions",
+       "location of point O",
+       "force time profile and distribution",
+       "constitutive model/parameters for dynamics",
+       "micropolar constants",
+       "duration"
+      ],
+      "reference_values": []
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 85682
+    },
+    "quotes": [
+     "10\u00d710 circular holes of diameter 8.67 mm and made up of styrene-butadiene rubber (SBR) having E = 7780.6 kPa and \u03bd = 0.4516",
+     "A displacement controlled compressive load in vertical direction is applied on the top edge keeping the bottom edge fixed.",
+     "Each hole is perturbed by 1.44% of its original hole radius.",
+     "In Configuration 2 of height 98.5 mm and width 104.3 mm, circular holes perturbed by 1.33% of original hole radius",
+     "The specimen is discretized uniformly into 85682 material points.",
+     "SBR material of density 980 kg/m3. The mass moment of inertia density of each PD particles is considered 12.25\u00d710-3 kg/m.",
+     "The left edge of the specimen is considered fixed and a compressive force of 200 N is applied on the right edge.",
+     "time history of horizontal displacement at point O"
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "Static Config 1 \u2013 micropolar Case 1 (alpha=G/2, kappa=G/(14e6))",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "analysis",
+        "need": "buckling / limit points",
+        "would_require": "arc-length continuation, stability analysis"
+       },
+       {
+        "category": "outputs",
+        "need": "reaction force",
+        "would_require": "boundary reaction integration"
+       },
+       {
+        "category": "unlisted",
+        "need": "micropolar (Cosserat) finite-strain constitutive law with constants alpha, kappa, Phi=1, l_t=sqrt(2) l_b",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "geometric imperfection of holes along buckling mode 1 (1.44% of hole radius)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "nominal stress vs nominal strain curve and critical (buckling) load",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 5 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "full micropolar constitutive law and value of l_b",
+       "exact shape of the mode-1 perturbation",
+       "lateral constraint on the loaded top edge and on the fixed bottom edge (fully clamped assumed from 'fixed')",
+       "maximum applied strain/displacement",
+       "exact hole layout beyond spacing 9.97 mm and edge offset 5.64 mm (from figure)"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Static Config 1 \u2013 micropolar Case 2 (alpha=G/32, kappa=G/(14e6))",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "analysis",
+        "need": "buckling / limit points",
+        "would_require": "arc-length continuation, stability analysis"
+       },
+       {
+        "category": "outputs",
+        "need": "reaction force",
+        "would_require": "boundary reaction integration"
+       },
+       {
+        "category": "unlisted",
+        "need": "micropolar constitutive law",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "mode-1 hole imperfection 1.44% of radius",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "nominal stress-strain curve / critical load",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 5 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "full micropolar constitutive law and l_b",
+       "perturbation mode shape",
+       "top-edge lateral constraint",
+       "maximum applied strain"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Static Config 1 \u2013 micropolar Case 3 (alpha=G/8, kappa=G/(14e6))",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "analysis",
+        "need": "buckling / limit points",
+        "would_require": "arc-length continuation, stability analysis"
+       },
+       {
+        "category": "outputs",
+        "need": "reaction force",
+        "would_require": "boundary reaction integration"
+       },
+       {
+        "category": "unlisted",
+        "need": "micropolar constitutive law",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "mode-1 hole imperfection 1.44% of radius",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "nominal stress-strain curve / critical load",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "rotation field (micro-rotation) at strain 0.05",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 6 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "full micropolar constitutive law and l_b",
+       "perturbation mode shape",
+       "top-edge lateral constraint",
+       "maximum applied strain"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Static Config 1 \u2013 micropolar Case 4 (alpha=G/8, kappa=G/(21e6))",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "analysis",
+        "need": "buckling / limit points",
+        "would_require": "arc-length continuation, stability analysis"
+       },
+       {
+        "category": "outputs",
+        "need": "reaction force",
+        "would_require": "boundary reaction integration"
+       },
+       {
+        "category": "unlisted",
+        "need": "micropolar constitutive law",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "mode-1 hole imperfection 1.44% of radius",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "nominal stress-strain curve / critical load",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 5 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "full micropolar constitutive law and l_b",
+       "perturbation mode shape",
+       "top-edge lateral constraint",
+       "maximum applied strain"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Static Config 1 \u2013 micropolar Case 5 (alpha=G/8, kappa=G/(7e6))",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "analysis",
+        "need": "buckling / limit points",
+        "would_require": "arc-length continuation, stability analysis"
+       },
+       {
+        "category": "outputs",
+        "need": "reaction force",
+        "would_require": "boundary reaction integration"
+       },
+       {
+        "category": "unlisted",
+        "need": "micropolar constitutive law",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "mode-1 hole imperfection 1.44% of radius",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "nominal stress-strain curve / critical load",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 5 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "full micropolar constitutive law and l_b",
+       "perturbation mode shape",
+       "top-edge lateral constraint",
+       "maximum applied strain"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Static Config 1 \u2013 nonpolar neo-Hookean (101x101 mm, 10x10 holes d=8.67 mm)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "analysis",
+        "need": "buckling / limit points",
+        "would_require": "arc-length continuation, stability analysis"
+       },
+       {
+        "category": "outputs",
+        "need": "reaction force",
+        "would_require": "boundary reaction integration"
+       },
+       {
+        "category": "unlisted",
+        "need": "mode-1 hole imperfection 1.44% of radius",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "nominal stress-strain curve / critical load",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 4 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "exact compressible neo-Hookean form (volumetric term)",
+       "perturbation mode shape",
+       "top-edge lateral constraint",
+       "maximum applied strain"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Static Config 2 \u2013 micropolar (alpha=G/8, kappa=G/(14e6)), 98.5x104.3 mm",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "analysis",
+        "need": "buckling / limit points",
+        "would_require": "arc-length continuation, stability analysis"
+       },
+       {
+        "category": "outputs",
+        "need": "reaction force",
+        "would_require": "boundary reaction integration"
+       },
+       {
+        "category": "unlisted",
+        "need": "micropolar constitutive law",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "mode-1 hole imperfection 1.33% of radius",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "nominal stress-strain curve / critical load",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "rotation field at strain 0.15",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 6 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "full micropolar constitutive law and l_b",
+       "perturbation mode shape",
+       "hole count/diameter for Config 2 (10x10, 8.67 mm assumed from section intro)",
+       "ambiguous edge offsets ('6.64 mm and 5.53 mm from top and bottom'; layout in figure)",
+       "top-edge lateral constraint",
+       "maximum applied strain"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Static Config 2 \u2013 nonpolar neo-Hookean",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "analysis",
+        "need": "buckling / limit points",
+        "would_require": "arc-length continuation, stability analysis"
+       },
+       {
+        "category": "outputs",
+        "need": "reaction force",
+        "would_require": "boundary reaction integration"
+       },
+       {
+        "category": "unlisted",
+        "need": "mode-1 hole imperfection 1.33% of radius",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "nominal stress-strain curve / critical load",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 4 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "exact neo-Hookean form",
+       "perturbation mode shape",
+       "ambiguous hole layout (figure)",
+       "top-edge lateral constraint",
+       "maximum applied strain"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Dynamic Config 1 \u2013 25 orthogonal cracks (6 mm long, 6 mm spacing), micropolar and nonpolar",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "analysis",
+        "need": "dynamics",
+        "would_require": "time integration and its verification"
+       },
+       {
+        "category": "unlisted",
+        "need": "zero-width cracks (traction-free slits) arranged orthogonally",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "micropolar rotational inertia 12.25e-3 kg/m",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "time history of horizontal displacement at point O; rotation field at 2, 4, 5 ms",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 4 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "overall specimen dimensions (figure only)",
+       "location of point O",
+       "time profile of the 200 N force (step assumed) and how it is distributed on the right edge / thickness",
+       "constitutive model and E, nu for dynamics (SBR values assumed)",
+       "micropolar constants used",
+       "simulation duration",
+       "initial conditions"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Dynamic Config 2 \u2013 5x5 orthogonal elliptical holes (5x3 mm), micropolar and nonpolar",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "geometry",
+        "need": "elliptical or spline holes",
+        "would_require": "ellipse/spline curves in geometry2d"
+       },
+       {
+        "category": "analysis",
+        "need": "dynamics",
+        "would_require": "time integration and its verification"
+       },
+       {
+        "category": "unlisted",
+        "need": "micropolar rotational inertia 12.25e-3 kg/m",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "time history of horizontal displacement at point O",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 4 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "overall specimen dimensions",
+       "location of point O",
+       "force time profile and distribution",
+       "constitutive model/parameters for dynamics",
+       "micropolar constants",
+       "duration"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Dynamic Config 3 \u2013 5x5 circular holes d=5 mm, micropolar and nonpolar",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "analysis",
+        "need": "dynamics",
+        "would_require": "time integration and its verification"
+       },
+       {
+        "category": "unlisted",
+        "need": "micropolar rotational inertia 12.25e-3 kg/m",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "time history of horizontal displacement at point O",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 3 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "overall specimen dimensions",
+       "location of point O",
+       "force time profile and distribution",
+       "constitutive model/parameters for dynamics",
+       "micropolar constants",
+       "duration"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "\"perforated plate\" elasticity",
+   "id": "OA_W2906840562",
+   "title": "Homogenization of the vibro\u2013acoustic transmission on perforated plates",
+   "doi": "https://doi.org/10.1016/j.amc.2019.06.005",
+   "requirements": {
+    "example": "Compliant perforated plate (Section 5.2 validation test): a 3D linear elastic perforated plate, clamped at both ends and periodic in x2, under a time-harmonic out-of-plane traction on its top surface. The quantity compared is the deflection along a line on the top surface.",
+    "cases": [
+     {
+      "name": "Perforated plate, hole radius r = 0.1 eps0 (eps0 = 0.3/24, N = 24, k = 28)",
+      "needs": {
+       "dimension": [
+        "3D extruded section"
+       ],
+       "geometry": [
+        "cylindrical hole through the thickness",
+        "circular holes",
+        "straight edges"
+       ],
+       "material": [
+        "linear elastic, isotropic"
+       ],
+       "loading": [
+        "non-constant distributed load"
+       ],
+       "boundary": [
+        "clamped",
+        "periodic"
+       ],
+       "analysis": [
+        "dynamics"
+       ],
+       "outputs": [
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [
+       "time-harmonic (frequency-domain) analysis with complex-valued traction loading at fixed wave number k = 28",
+       "periodic array of perforations (N = 24 holes along the plate)",
+       "output is a deflection profile (real part of u_z) along a line on the top surface, not a single point",
+       "mass density rho = 2700 kg/m^3 needed for the inertia terms"
+      ],
+      "missing_information": [
+       "plate thickness and in-plane dimensions (given only in Fig. 10)",
+       "spatial distribution and magnitude of the loading traction f3 (given only in Fig. 11)",
+       "excitation frequency in physical units / speed of sound linking wave number k to frequency",
+       "exact location of the line l-bar on Gamma_top (Fig. 10)",
+       "hole layout within the periodic cell and the number of cells across the x2 direction",
+       "damping, if any"
+      ],
+      "reference_values": [
+       "Difference between the homogenized and 3D DNS deflections is less than 5% (no absolute values given; curves only in Fig. 12)"
+      ]
+     },
+     {
+      "name": "Perforated plate, hole radius r = 0.4 eps0 (eps0 = 0.3/24, N = 24, k = 28)",
+      "needs": {
+       "dimension": [
+        "3D extruded section"
+       ],
+       "geometry": [
+        "cylindrical hole through the thickness",
+        "circular holes",
+        "straight edges"
+       ],
+       "material": [
+        "linear elastic, isotropic"
+       ],
+       "loading": [
+        "non-constant distributed load"
+       ],
+       "boundary": [
+        "clamped",
+        "periodic"
+       ],
+       "analysis": [
+        "dynamics"
+       ],
+       "outputs": [
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [
+       "time-harmonic (frequency-domain) analysis with complex-valued traction loading at fixed wave number k = 28",
+       "periodic array of perforations (N = 24 holes along the plate)",
+       "output is a deflection profile (real part of u_z) along a line on the top surface, not a single point",
+       "mass density rho = 2700 kg/m^3 needed for the inertia terms"
+      ],
+      "missing_information": [
+       "plate thickness and in-plane dimensions (given only in Fig. 10)",
+       "spatial distribution and magnitude of the loading traction f3 (given only in Fig. 11)",
+       "excitation frequency in physical units / speed of sound linking wave number k to frequency",
+       "exact location of the line l-bar on Gamma_top (Fig. 10)",
+       "hole layout within the periodic cell and the number of cells across the x2 direction",
+       "damping, if any"
+      ],
+      "reference_values": [
+       "Difference between the homogenized and 3D DNS deflections is less than 5% (no absolute values given; curves only in Fig. 12)"
+      ]
+     }
+    ],
+    "size": {
+     "dimension": 3,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "loaded on its top surface \u0393top by a prescribed complex loading traction stress, see Fig. 11, which mimics the action of the acoustic pressure",
+     "The perforated plate is fixed at its both ends: u = 0 on \u0393left and \u0393right , and the periodic boundary conditions are applied in the x2 -axis direction",
+     "the Young modulus E = 70 GPa, the Poisson ration \u03bd = 0.35, and by the density \u03c1 = 2700 kg m3",
+     "for a fixed wave number k = 28, where \u03b50 = 0.3/24, and for r = 0.1\u03b50 m and r = 0.4\u03b50 m",
+     "the difference of the results is less than 5%, even for the relatively small number of perforations N = 24"
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "Perforated plate, hole radius r = 0.1 eps0 (eps0 = 0.3/24, N = 24, k = 28)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "loading",
+        "need": "non-constant distributed load",
+        "would_require": "load functions in the description"
+       },
+       {
+        "category": "boundary",
+        "need": "periodic",
+        "would_require": "periodic constraints"
+       },
+       {
+        "category": "analysis",
+        "need": "dynamics",
+        "would_require": "time integration and its verification"
+       },
+       {
+        "category": "unlisted",
+        "need": "time-harmonic (frequency-domain) analysis with complex-valued traction loading at fixed wave number k = 28",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "periodic array of perforations (N = 24 holes along the plate)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "output is a deflection profile (real part of u_z) along a line on the top surface, not a single point",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "mass density rho = 2700 kg/m^3 needed for the inertia terms",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "automation",
+        "need": "3D problem definition from a paper",
+        "would_require": "a 3D description schema for the modeler (extrusion thickness, face conditions) with its code checks"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 8 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "plate thickness and in-plane dimensions (given only in Fig. 10)",
+       "spatial distribution and magnitude of the loading traction f3 (given only in Fig. 11)",
+       "excitation frequency in physical units / speed of sound linking wave number k to frequency",
+       "exact location of the line l-bar on Gamma_top (Fig. 10)",
+       "hole layout within the periodic cell and the number of cells across the x2 direction",
+       "damping, if any"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Perforated plate, hole radius r = 0.4 eps0 (eps0 = 0.3/24, N = 24, k = 28)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "loading",
+        "need": "non-constant distributed load",
+        "would_require": "load functions in the description"
+       },
+       {
+        "category": "boundary",
+        "need": "periodic",
+        "would_require": "periodic constraints"
+       },
+       {
+        "category": "analysis",
+        "need": "dynamics",
+        "would_require": "time integration and its verification"
+       },
+       {
+        "category": "unlisted",
+        "need": "time-harmonic (frequency-domain) analysis with complex-valued traction loading at fixed wave number k = 28",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "periodic array of perforations (N = 24 holes along the plate)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "output is a deflection profile (real part of u_z) along a line on the top surface, not a single point",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "mass density rho = 2700 kg/m^3 needed for the inertia terms",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "automation",
+        "need": "3D problem definition from a paper",
+        "would_require": "a 3D description schema for the modeler (extrusion thickness, face conditions) with its code checks"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 8 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "plate thickness and in-plane dimensions (given only in Fig. 10)",
+       "spatial distribution and magnitude of the loading traction f3 (given only in Fig. 11)",
+       "excitation frequency in physical units / speed of sound linking wave number k to frequency",
+       "exact location of the line l-bar on Gamma_top (Fig. 10)",
+       "hole layout within the periodic cell and the number of cells across the x2 direction",
+       "damping, if any"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "\"perforated plate\" elasticity",
+   "id": "OA_W4235762963",
+   "title": "OS01F009 Stress Separation of Interferometrically Measured Isopachics in a Perforated Plate",
+   "doi": "https://doi.org/10.1299/jsmeatem.2011.10._os01f009-",
+   "requirements": {
+    "example": "perforated plate hole",
+    "cases": [
+     {
+      "name": "PMMA plate with a circular hole under uniaxial tensile load P = 216 N in x (experimental case)",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "circular holes"
+       ],
+       "material": [
+        "linear elastic, isotropic"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "stress at a given point",
+        "peak stress"
+       ]
+      },
+      "unlisted_needs": [
+       "Generalized plane stress (stated for the transparent specimen)",
+       "Stress components sigma_x, sigma_y, tau_xy over the 10 mm x 10 mm sub-region ABCD around the hole",
+       "Sum of principal stresses sigma1+sigma2 (isopachic field) as a compared quantity"
+      ],
+      "missing_information": [
+       "Plate width, length and thickness (only in Fig. 4)",
+       "Hole radius R (only in Fig. 4; Fig. 6 shows only a 5 mm scale bar)",
+       "Position of sub-region ABCD relative to the hole (only in Fig. 4)",
+       "How P = 216 N is applied: grip/end conditions and supports are not stated",
+       "Whether the hole is centred in the plate is not stated in the text",
+       "Points or paths where stresses are reported, and any reported stress values",
+       "Nonuniform remote stress case is mentioned but no loads or geometry are given for it"
+      ],
+      "reference_values": []
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 2560,
+     "elements_in_paper": 800
+    },
+    "quotes": [
+     "the model is subjected to the tensile load P in the x-direction",
+     "polymethylmethacrylate (PMMA); the elastic modulus is E = 3.0 GPa and the Poisson's ratio is \u03bd = 0.3",
+     "under the condition of the load of P = 216 N",
+     "the 10 mm \u00d7 10 mm region around a hole indicted as ABCD is used for subsequent analysis",
+     "A plane transparent specimen with parallel lateral faces subjected to a generalized plane stress field is considered",
+     "Nodes: 2560 Elements: 800"
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "PMMA plate with a circular hole under uniaxial tensile load P = 216 N in x (experimental case)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "outputs",
+        "need": "stress at a given point",
+        "would_require": "pointwise stress recovery at a requested point"
+       },
+       {
+        "category": "unlisted",
+        "need": "Generalized plane stress (stated for the transparent specimen)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Stress components sigma_x, sigma_y, tau_xy over the 10 mm x 10 mm sub-region ABCD around the hole",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Sum of principal stresses sigma1+sigma2 (isopachic field) as a compared quantity",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 2560,
+       "ladder_dofs_estimate": 3413.3333333333335,
+       "where": "local machine"
+      },
+      "decision": "cannot be carried through: 4 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "Plate width, length and thickness (only in Fig. 4)",
+       "Hole radius R (only in Fig. 4; Fig. 6 shows only a 5 mm scale bar)",
+       "Position of sub-region ABCD relative to the hole (only in Fig. 4)",
+       "How P = 216 N is applied: grip/end conditions and supports are not stated",
+       "Whether the hole is centred in the plate is not stated in the text",
+       "Points or paths where stresses are reported, and any reported stress values",
+       "Nonuniform remote stress case is mentioned but no loads or geometry are given for it"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "\"perforated plate\" elasticity",
+   "id": "OA_W339482293",
+   "title": "Stress analysis of perforated plates and plates with single and clustered nozzles. [TABLES, PEBBLES, INTRTIE, NONLIN, and CONVERT codes]",
+   "doi": "https://doi.org/10.2172/7328358",
+   "requirements": {
+    "example": "perforated plate hole",
+    "cases": [
+     {
+      "name": "Square plate (33 in side) with three symmetrically placed circular holes, 1:1 biaxial edge stress (Appendix A example)",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "circular holes"
+       ],
+       "material": [
+        "linear elastic, isotropic"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "symmetry / roller"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "peak stress",
+        "stress at a given point",
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [
+       "Supports are traction only, with no prescribed displacements, so rigid-body modes have to be suppressed. The x-axis symmetry plus a minimal point constraint would do this."
+      ],
+      "missing_information": [
+       "The size of the applied biaxial edge stress is not given. It may be unit stress, but the text does not say so for this case.",
+       "The shear modulus is printed as 'G = 10?'. The exponent is garbled (probably 10^7), so it cannot be read reliably.",
+       "Plane stress vs. plane strain is not stated explicitly. The text speaks of the in-plane stresses of a plate 0.375 in thick, which suggests plane stress.",
+       "The output locations are not given: the points or hole-boundary angles where stresses and displacements are to be reported.",
+       "The plate's placement relative to the origin is not stated. The holes are centred about the origin, so the plate is presumably centred at the origin too."
+      ],
+      "reference_values": [
+       "Plate side 33 in",
+       "Hole diameter 2.625 in",
+       "Hole centres (1.732, 0.0), (-0.866, 1.50), (-0.866, -1.50)",
+       "Poisson's ratio 0.285",
+       "Plate thickness 0.375 in",
+       "Biaxial ratio 1:1"
+      ]
+     },
+     {
+      "name": "Square perforated plates with one to five holes, 1:1 biaxial edge loading",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "circular holes"
+       ],
+       "material": [
+        "linear elastic, isotropic"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "symmetry / roller"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "peak stress",
+        "stress at a given point",
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [
+       "Supports are traction only, with no prescribed displacements, so rigid-body modes have to be suppressed."
+      ],
+      "missing_information": [
+       "Hole locations and plate dimensions appear only in Figure 1, which is not available (only '16\"' is legible).",
+       "The size of the edge loading is not given.",
+       "The elastic constants for these cases are not given in the readable text. A modulus of '3.0 x 10?' appears garbled in the nozzle section.",
+       "Plane stress vs. plane strain is not stated.",
+       "The output locations are not given."
+      ],
+      "reference_values": [
+       "Hole radius stated as 1.3125 in",
+       "Plate thickness 0.375 in",
+       "Biaxial ratio 1:1"
+      ]
+     },
+     {
+      "name": "Square perforated plates with one to five holes, 2:1 biaxial edge loading",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "circular holes"
+       ],
+       "material": [
+        "linear elastic, isotropic"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "symmetry / roller"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "peak stress",
+        "stress at a given point",
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [
+       "Supports are traction only, with no prescribed displacements, so rigid-body modes have to be suppressed."
+      ],
+      "missing_information": [
+       "Hole locations and plate dimensions appear only in Figure 1, which is not available.",
+       "The size of the edge loading is not given, and it is not stated which axis carries the larger load.",
+       "The elastic constants for these cases are not given in the readable text.",
+       "Plane stress vs. plane strain is not stated.",
+       "The output locations are not given."
+      ],
+      "reference_values": [
+       "Hole radius stated as 1.3125 in",
+       "Plate thickness 0.375 in",
+       "Biaxial ratio 2:1"
+      ]
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "The plate is 33 inches on a side and the holes are 2.625 inches in diameter.",
+     "The holes are centered on the points with coordinates (1.732, 0.0), (-.866, 1.50), and (-.866, -1.50).",
+     "when the edges are loaded by a one-to-one biaxial state of stress",
+     "The elastic parameters of the plate are taken to be Poisson's ratio = .285 and G = 10?.",
+     "The thickness of the flat plates (with or withouc nozzles) was taken to be 0.375 inches.",
+     "Biaxial 2:1 loading on the edges of Che plate.",
+     "The only symmetry line in the problem is the x-axis"
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "Square plate (33 in side) with three symmetrically placed circular holes, 1:1 biaxial edge stress (Appendix A example)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "outputs",
+        "need": "stress at a given point",
+        "would_require": "pointwise stress recovery at a requested point"
+       },
+       {
+        "category": "unlisted",
+        "need": "Supports are traction only, with no prescribed displacements, so rigid-body modes have to be suppressed. The x-axis symmetry plus a minimal point constraint would do this.",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 2 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "The size of the applied biaxial edge stress is not given. It may be unit stress, but the text does not say so for this case.",
+       "The shear modulus is printed as 'G = 10?'. The exponent is garbled (probably 10^7), so it cannot be read reliably.",
+       "Plane stress vs. plane strain is not stated explicitly. The text speaks of the in-plane stresses of a plate 0.375 in thick, which suggests plane stress.",
+       "The output locations are not given: the points or hole-boundary angles where stresses and displacements are to be reported.",
+       "The plate's placement relative to the origin is not stated. The holes are centred about the origin, so the plate is presumably centred at the origin too."
+      ],
+      "note": ""
+     },
+     {
+      "case": "Square perforated plates with one to five holes, 1:1 biaxial edge loading",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "outputs",
+        "need": "stress at a given point",
+        "would_require": "pointwise stress recovery at a requested point"
+       },
+       {
+        "category": "unlisted",
+        "need": "Supports are traction only, with no prescribed displacements, so rigid-body modes have to be suppressed.",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 2 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "Hole locations and plate dimensions appear only in Figure 1, which is not available (only '16\"' is legible).",
+       "The size of the edge loading is not given.",
+       "The elastic constants for these cases are not given in the readable text. A modulus of '3.0 x 10?' appears garbled in the nozzle section.",
+       "Plane stress vs. plane strain is not stated.",
+       "The output locations are not given."
+      ],
+      "note": ""
+     },
+     {
+      "case": "Square perforated plates with one to five holes, 2:1 biaxial edge loading",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "outputs",
+        "need": "stress at a given point",
+        "would_require": "pointwise stress recovery at a requested point"
+       },
+       {
+        "category": "unlisted",
+        "need": "Supports are traction only, with no prescribed displacements, so rigid-body modes have to be suppressed.",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 2 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "Hole locations and plate dimensions appear only in Figure 1, which is not available.",
+       "The size of the edge loading is not given, and it is not stated which axis carries the larger load.",
+       "The elastic constants for these cases are not given in the readable text.",
+       "Plane stress vs. plane strain is not stated.",
+       "The output locations are not given."
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "\"L-shaped domain\" elasticity",
+   "id": "OA_W4308453670",
+   "title": "On pressure robustness and independent determination of displacement and pressure in incompressible linear elasticity",
+   "doi": "https://doi.org/10.1016/j.cma.2022.115714",
+   "requirements": {
+    "example": "L-shaped domain re-entrant corner (Fichera problem, 3D)",
+    "cases": [
+     {
+      "name": "Fichera domain [-1,1]^3 \\ [0,1]^3, incompressible isotropic linear elasticity, divergence-free body force f1 = curl A, no-penetration + zero tangential traction on whole boundary",
+      "needs": {
+       "dimension": [
+        "3D general"
+       ],
+       "geometry": [
+        "straight edges"
+       ],
+       "material": [
+        "linear elastic, isotropic",
+        "nearly incompressible (nu > 0.49)"
+       ],
+       "loading": [
+        "non-constant distributed load"
+       ],
+       "boundary": [
+        "symmetry / roller"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": []
+      },
+      "unlisted_needs": [
+       "3D polyhedral domain with re-entrant edges and a re-entrant vertex (Fichera corner); stress/pressure singular along the re-entrant edges",
+       "Analytic, spatially varying, divergence-free body force f1 = curl A = 200[-p(x)q(z,y), p(y)q(z,x), -p(z)q(y,x)], p(r)=r^2(r^2-1)^2, q(s,t)=3s^5-4s^3+s-3t^5+4t^3-t (not gravity)",
+       "Exactly incompressible material (mixed displacement-pressure formulation, div u = 0)",
+       "Output quantity is the pressure reaction field p (whether it is non-trivial and singular), which is not among the listed outputs"
+      ],
+      "missing_information": [
+       "Numerical value of the shear modulus mu is not given for this case",
+       "No quantitative target is given: the result is only qualitative (iso-level map and vector plot of the pressure in a figure)",
+       "Whether exact incompressibility or the near-incompressible approximation mu/kappa = 1e-7 (nu = 0.49999995) used in Sec. 8.4 also applies here is not stated explicitly",
+       "Pressure normalisation (zero mean or otherwise) is not stated, although with pure no-penetration conditions the pressure is determined only up to a constant"
+      ],
+      "reference_values": []
+     }
+    ],
+    "size": {
+     "dimension": 3,
+     "dofs_in_paper": 1402323,
+     "elements_in_paper": 7000
+    },
+    "quotes": [
+     "Consider a material three-dimensional Lshaped domain \u03a9 = [\u22121, +1]3 \\ [0, +1]3 , also known as the Fichera problem.",
+     "We apply homogeneous no-penetration and zero tangential traction boundary conditions, n \u00b7 u = 0 and n \u00d7 s = 0 for x \u2208 \u0393",
+     "f 1 = curl A = 200 [\u2212p(x) q(z, y), p(y) q(z, x), \u2212p(z) q(y, x)]T",
+     "where q(s, t) = 3 s5 \u2212 4 s3 + s \u2212 3 t5 + 4 t3 \u2212 t",
+     "the three-dimensional L-shaped domain be filled with an isotropic linear elastic, incompressible material with shear modulus \u00b5 > 0.",
+     "Thus the model contains 7000 hexes.",
+     "The model has totally 1.402.323 degrees of freedom.",
+     "It is evident that the pressure reaction is non-trivial. It is singular along the re-entrant corners."
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "Fichera domain [-1,1]^3 \\ [0,1]^3, incompressible isotropic linear elasticity, divergence-free body force f1 = curl A, no-penetration + zero tangential traction on whole boundary",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "dimension",
+        "need": "3D general",
+        "would_require": "a 3D geometry kernel and tetrahedral meshing of arbitrary solids (gmsh OCC import, revolved or CAD bodies), 3D corner/edge/vertex singularity analysis"
+       },
+       {
+        "category": "material",
+        "need": "nearly incompressible (nu > 0.49)",
+        "would_require": "a mixed u-p (or F-bar / enhanced-strain) formulation with its own code verification; displacement elements lock"
+       },
+       {
+        "category": "loading",
+        "need": "non-constant distributed load",
+        "would_require": "load functions in the description"
+       },
+       {
+        "category": "unlisted",
+        "need": "3D polyhedral domain with re-entrant edges and a re-entrant vertex (Fichera corner); stress/pressure singular along the re-entrant edges",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Analytic, spatially varying, divergence-free body force f1 = curl A = 200[-p(x)q(z,y), p(y)q(z,x), -p(z)q(y,x)], p(r)=r^2(r^2-1)^2, q(s,t)=3s^5-4s^3+s-3t^5+4t^3-t (not gravity)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Exactly incompressible material (mixed displacement-pressure formulation, div u = 0)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Output quantity is the pressure reaction field p (whether it is non-trivial and singular), which is not among the listed outputs",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "automation",
+        "need": "3D problem definition from a paper",
+        "would_require": "a 3D description schema for the modeler (extrusion thickness, face conditions) with its code checks"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 1402323,
+       "ladder_dofs_estimate": 1602654.857142857,
+       "where": "cluster (manual submission)"
+      },
+      "decision": "cannot be carried through: 8 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "Numerical value of the shear modulus mu is not given for this case",
+       "No quantitative target is given: the result is only qualitative (iso-level map and vector plot of the pressure in a figure)",
+       "Whether exact incompressibility or the near-incompressible approximation mu/kappa = 1e-7 (nu = 0.49999995) used in Sec. 8.4 also applies here is not stated explicitly",
+       "Pressure normalisation (zero mean or otherwise) is not stated, although with pure no-penetration conditions the pressure is determined only up to a constant"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "\"L-shaped domain\" elasticity",
+   "id": "OA_W4389983586",
+   "title": "Finite element analysis of the nearly incompressible linear elasticity eigenvalue problem with variable coefficients",
+   "doi": "https://doi.org/10.1007/s00211-026-01534-6",
+   "requirements": {
+    "example": "L-shaped domain re-entrant corner (Test 5.3: 2D L-shaped domain, linear elasticity eigenvalue problem with discontinuous Young's modulus)",
+    "cases": [
+     {
+      "name": "L-shaped domain, nu = 0.35",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges"
+       ],
+       "material": [
+        "linear elastic, isotropic"
+       ],
+       "loading": [],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "dynamics"
+       ],
+       "outputs": []
+      },
+      "unlisted_needs": [
+       "generalized eigenvalue (free-vibration) problem: lowest eigenvalue kappa_1 is the target quantity",
+       "re-entrant corner at (0,0) of the domain (-1,1)^2 \\ ((0,1)x(-1,0))",
+       "piecewise-defined, spatially varying Young's modulus that jumps across subdomain boundaries (Omega_1, Omega_2, Omega_3)",
+       "mixed boundary: traction-free at y = -1 and x = 1, clamped elsewhere (points where Dirichlet changes to Neumann)",
+       "no external load (eigenproblem)"
+      ],
+      "missing_information": [
+       "mass density rho for Test 5.3 is not stated (Test 5.1 uses 7.7e3 kg/m^3, Test 5.4 uses rho = 1)",
+       "the subdomains Omega_1, Omega_2, Omega_3 are defined only in Figure 7",
+       "the E(x) formula is garbled in the extracted text (it looks like sqrt(x^2+y^2)+4 on Omega_1 and Omega_3 and sqrt(x^2+y^2)+2 on Omega_2; this needs confirming)",
+       "plane strain vs plane stress not stated",
+       "the table header reads 'sqrt(kappa) b1', so it is unclear whether the reference value is kappa_1 or sqrt(kappa_1)",
+       "units not stated"
+      ],
+      "reference_values": [
+       "lowest eigenvalue reference (Table 6), nu = 0.35: 2.66229608762752"
+      ]
+     },
+     {
+      "name": "L-shaped domain, nu = 0.49",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges"
+       ],
+       "material": [
+        "linear elastic, isotropic"
+       ],
+       "loading": [],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "dynamics"
+       ],
+       "outputs": []
+      },
+      "unlisted_needs": [
+       "generalized eigenvalue (free-vibration) problem: lowest eigenvalue kappa_1 is the target quantity",
+       "re-entrant corner at (0,0)",
+       "piecewise-defined, spatially varying Young's modulus that jumps across subdomain boundaries",
+       "mixed boundary: traction-free at y = -1 and x = 1, clamped elsewhere",
+       "no external load (eigenproblem)",
+       "nu = 0.49 is right at the nearly-incompressible threshold (the catalogue option is nu > 0.49)"
+      ],
+      "missing_information": [
+       "mass density rho for Test 5.3 is not stated",
+       "the subdomains Omega_1 to Omega_3 are defined only in Figure 7",
+       "the E(x) formula is garbled in the extracted text",
+       "plane strain vs plane stress not stated",
+       "unclear whether the reference value is kappa_1 or sqrt(kappa_1)",
+       "units not stated"
+      ],
+      "reference_values": [
+       "lowest eigenvalue reference (Table 6), nu = 0.49: 2.56684460283184"
+      ]
+     },
+     {
+      "name": "L-shaped domain, nu = 0.5 (incompressible / Stokes limit)",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges"
+       ],
+       "material": [
+        "nearly incompressible (nu > 0.49)"
+       ],
+       "loading": [],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "dynamics"
+       ],
+       "outputs": []
+      },
+      "unlisted_needs": [
+       "exactly incompressible limit, nu = 0.5 (lambda = infinity, Stokes eigenproblem), which needs a mixed displacement/pressure formulation",
+       "generalized eigenvalue (free-vibration) problem: lowest eigenvalue kappa_1 is the target quantity",
+       "re-entrant corner at (0,0)",
+       "piecewise-defined, spatially varying Young's modulus that jumps across subdomain boundaries",
+       "mixed boundary: traction-free at y = -1 and x = 1, clamped elsewhere",
+       "no external load (eigenproblem)"
+      ],
+      "missing_information": [
+       "mass density rho for Test 5.3 is not stated",
+       "the subdomains Omega_1 to Omega_3 are defined only in Figure 7",
+       "the E(x) formula is garbled in the extracted text",
+       "plane strain vs plane stress not stated (in the incompressible limit this mainly affects how the problem is interpreted)",
+       "unclear whether the reference value is kappa_1 or sqrt(kappa_1)",
+       "units not stated"
+      ],
+      "reference_values": [
+       "lowest eigenvalue reference (Table 6), nu = 0.5: 2.56098604836068"
+      ]
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "The domain in consideration is the L-shape domain \u03a9 := (\u22121, 1)2 \\ ((0, 1) \u00d7 (\u22121, 0)).",
+     "we consider the domain to be free of stress at y = \u22121 and x = 1, and clamped in the rest of the boundary.",
+     "Note that the domain contains a singularity at (x, y) = (0, 0), followed by the points where boundary conditions change from Neumann to Dirichlet type.",
+     "Also, the Young modulus present discontinuities along the boundary of each subdomain.",
+     "The exact lowest computed eigenvalues for each value of \u03bd are given in Table 6 below.",
+     "Table 6 Test 5.3. Reference lowest computed eigenvalues for different values of \u03bd.",
+     "Meshes with 10163, 50455 and 289949 dofs with \u03b7 = 0.35."
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "L-shaped domain, nu = 0.35",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "analysis",
+        "need": "dynamics",
+        "would_require": "time integration and its verification"
+       },
+       {
+        "category": "unlisted",
+        "need": "generalized eigenvalue (free-vibration) problem: lowest eigenvalue kappa_1 is the target quantity",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "re-entrant corner at (0,0) of the domain (-1,1)^2 \\ ((0,1)x(-1,0))",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "piecewise-defined, spatially varying Young's modulus that jumps across subdomain boundaries (Omega_1, Omega_2, Omega_3)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "mixed boundary: traction-free at y = -1 and x = 1, clamped elsewhere (points where Dirichlet changes to Neumann)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "no external load (eigenproblem)",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 6 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "mass density rho for Test 5.3 is not stated (Test 5.1 uses 7.7e3 kg/m^3, Test 5.4 uses rho = 1)",
+       "the subdomains Omega_1, Omega_2, Omega_3 are defined only in Figure 7",
+       "the E(x) formula is garbled in the extracted text (it looks like sqrt(x^2+y^2)+4 on Omega_1 and Omega_3 and sqrt(x^2+y^2)+2 on Omega_2; this needs confirming)",
+       "plane strain vs plane stress not stated",
+       "the table header reads 'sqrt(kappa) b1', so it is unclear whether the reference value is kappa_1 or sqrt(kappa_1)",
+       "units not stated"
+      ],
+      "note": ""
+     },
+     {
+      "case": "L-shaped domain, nu = 0.49",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "analysis",
+        "need": "dynamics",
+        "would_require": "time integration and its verification"
+       },
+       {
+        "category": "unlisted",
+        "need": "generalized eigenvalue (free-vibration) problem: lowest eigenvalue kappa_1 is the target quantity",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "re-entrant corner at (0,0)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "piecewise-defined, spatially varying Young's modulus that jumps across subdomain boundaries",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "mixed boundary: traction-free at y = -1 and x = 1, clamped elsewhere",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "no external load (eigenproblem)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "nu = 0.49 is right at the nearly-incompressible threshold (the catalogue option is nu > 0.49)",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 7 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "mass density rho for Test 5.3 is not stated",
+       "the subdomains Omega_1 to Omega_3 are defined only in Figure 7",
+       "the E(x) formula is garbled in the extracted text",
+       "plane strain vs plane stress not stated",
+       "unclear whether the reference value is kappa_1 or sqrt(kappa_1)",
+       "units not stated"
+      ],
+      "note": ""
+     },
+     {
+      "case": "L-shaped domain, nu = 0.5 (incompressible / Stokes limit)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "material",
+        "need": "nearly incompressible (nu > 0.49)",
+        "would_require": "a mixed u-p (or F-bar / enhanced-strain) formulation with its own code verification; displacement elements lock"
+       },
+       {
+        "category": "analysis",
+        "need": "dynamics",
+        "would_require": "time integration and its verification"
+       },
+       {
+        "category": "unlisted",
+        "need": "exactly incompressible limit, nu = 0.5 (lambda = infinity, Stokes eigenproblem), which needs a mixed displacement/pressure formulation",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "generalized eigenvalue (free-vibration) problem: lowest eigenvalue kappa_1 is the target quantity",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "re-entrant corner at (0,0)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "piecewise-defined, spatially varying Young's modulus that jumps across subdomain boundaries",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "mixed boundary: traction-free at y = -1 and x = 1, clamped elsewhere",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "no external load (eigenproblem)",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 8 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "mass density rho for Test 5.3 is not stated",
+       "the subdomains Omega_1 to Omega_3 are defined only in Figure 7",
+       "the E(x) formula is garbled in the extracted text",
+       "plane strain vs plane stress not stated (in the incompressible limit this mainly affects how the problem is interpreted)",
+       "unclear whether the reference value is kappa_1 or sqrt(kappa_1)",
+       "units not stated"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "\"L-shaped domain\" elasticity",
+   "id": "OA_W4378770441",
+   "title": "A Reissner-Mindlin plate formulation using symmetric Hu-Zhang elements via polytopal transformations",
+   "doi": "https://doi.org/10.48550/arxiv.2305.17249",
+   "requirements": {
+    "example": "L-shaped domain re-entrant corner (Reissner-Mindlin plate, uniform transverse load)",
+    "cases": [
+     {
+      "name": "L-shaped Reissner-Mindlin plate, E=240, nu=0.3, t=0.1, g=-1000",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges"
+       ],
+       "material": [
+        "linear elastic, isotropic"
+       ],
+       "loading": [
+        "pressure (linear)"
+       ],
+       "boundary": [],
+       "analysis": [
+        "static"
+       ],
+       "outputs": []
+      },
+      "unlisted_needs": [
+       "Reissner-Mindlin plate model (deflection w, rotations phi, shear stress q) rather than 2D continuum elasticity",
+       "re-entrant corner at (0,0) of an L-shaped domain, giving a singularity in the bending moments",
+       "uniform transverse load g(x,y) = -1000 applied to the plate mid-surface",
+       "output: field of the bending moment tensor M and its norm (no scalar reference value given)",
+       "output: relative recovery-based error ||Pi M_h - M_h||_L2 / ||Pi M_h||_L2, used in place of an analytical solution"
+      ],
+      "missing_information": [
+       "corner coordinates and side lengths of the L-shaped domain (only the re-entrant corner at (0,0) is stated)",
+       "boundary conditions on the plate edges (clamped, simply supported or free): the passage only shows a fragment 'N = \u2202A'",
+       "shear correction factor k_s for this example (k_s = 5/6 is stated only for the earlier manufactured-solution example)",
+       "no reference value is given for deflection, moments or energy"
+      ],
+      "reference_values": []
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 1246
+    },
+    "quotes": [
+     "At the re-entrant corner (0, 0), the bending moments produce a singularity",
+     "E = 240 , \u03bd = 0.3 , t = 10\u22121",
+     "the constant force to g(x, y) = \u22121000",
+     "Since no analytical solution is available for this specific problem, we rely on a recovery-based error estimator",
+     "three solutions of the norm of the bending moment with 6, 114 and 1246 elements"
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "L-shaped Reissner-Mindlin plate, E=240, nu=0.3, t=0.1, g=-1000",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "unlisted",
+        "need": "Reissner-Mindlin plate model (deflection w, rotations phi, shear stress q) rather than 2D continuum elasticity",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "re-entrant corner at (0,0) of an L-shaped domain, giving a singularity in the bending moments",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "uniform transverse load g(x,y) = -1000 applied to the plate mid-surface",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "output: field of the bending moment tensor M and its norm (no scalar reference value given)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "output: relative recovery-based error ||Pi M_h - M_h||_L2 / ||Pi M_h||_L2, used in place of an analytical solution",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 5 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "corner coordinates and side lengths of the L-shaped domain (only the re-entrant corner at (0,0) is stated)",
+       "boundary conditions on the plate edges (clamped, simply supported or free): the passage only shows a fragment 'N = \u2202A'",
+       "shear correction factor k_s for this example (k_s = 5/6 is stated only for the earlier manufactured-solution example)",
+       "no reference value is given for deflection, moments or energy"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "\"neo-Hookean\" \"plate with a hole\"",
+   "id": "OA_W4404468356",
+   "title": "Kolmogorov\u2013Arnold-Informed neural network: A physics-informed deep learning framework for solving forward and inverse problems based on Kolmogorov\u2013Arnold Networks",
+   "doi": "https://doi.org/10.1016/j.cma.2024.117518",
+   "requirements": {
+    "example": "neo-Hookean plate hole (passage covers: Neo-Hookean hyperelastic cantilever beam, Sec. 4.2.3; plate with a central hole, Sec. 4.2.2)",
+    "cases": [
+     {
+      "name": "Neo-Hookean cantilever beam, plane stress (L=4, H=1, E=1000, nu=0.3, end traction 5)",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges"
+       ],
+       "material": [
+        "compressible neo-Hookean"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "point displacement",
+        "stress at a given point"
+       ]
+      },
+      "unlisted_needs": [
+       "Full-field relative L2 error of the displacement against a FEM reference solution",
+       "Profiles of displacement magnitude and von Mises stress along the lines x = 2 and y = 0.5",
+       "Energy form: Psi = 1/2 lambda (ln J)^2 - mu ln J + 1/2 mu (I1 - 3), with lambda and mu taken from E and nu"
+      ],
+      "missing_information": [
+       "Out-of-plane thickness for plane stress is not given (unit thickness assumed, not stated)",
+       "Whether the end load acts per unit length or per unit area, and whether it stays fixed in direction (dead) or follows the deformation, is not stated explicitly. 'Uniformly distributed downward load' suggests a dead load.",
+       "Units are not given",
+       "Body force f is in the loss but its value is not given (presumably zero)",
+       "No reference numbers from the FEM solution (for example tip deflection or energy) are given. The FEM reference mesh and the FEM solution are not stated.",
+       "Stress singularities at the corners (0,0) and (0,1) mean peak stress there is not a valid convergence quantity",
+       "Whether the load is applied in one step or in increments is not stated"
+      ],
+      "reference_values": []
+     },
+     {
+      "name": "Plate with a central hole, quarter model, plane stress (40x40 mm, R=5 mm, tx=100 N/mm, E=1000 MPa, nu=0.3)",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "circular holes"
+       ],
+       "material": [],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "symmetry / roller"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "peak stress"
+       ]
+      },
+      "unlisted_needs": [],
+      "missing_information": [
+       "The constitutive model for this case is not stated in the excerpt. It may be linear elastic, isotropic or neo-Hookean; the example title says neo-Hookean but the text does not.",
+       "The quantities to compute are not stated in the excerpt. Stress concentration at the hole is implied, but no output is named.",
+       "Thickness for plane stress is not given",
+       "How tx = 100 N/mm is applied in the quarter model is not stated explicitly. Presumably it is on the edge x = 20 mm, since the left and right sides of the full plate are loaded.",
+       "No reference values are given"
+      ],
+      "reference_values": []
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "height H = 1.0, length L = 4.0, E = 1000, and \u03bd = 0.3. The Neo-Hookean hyperelastic constitutive model is used.",
+     "The left end x = 0.0 is fixed, and a uniformly distributed downward load t\u0304 = 5 is applied at the right end.",
+     "We use MLP and KAN networks to solve the benchmark 2D cantilever beam plane stress problem",
+     "Due to stress singularities at the corners (0, 0) and (0, 1), we only compare the L2 displacement error without considering the H1 stress error.",
+     "we compare the absolute displacement and Von Mises stress along x = 2 and y = 0.5",
+     "The geometry of the plate with a central hole has an original size of 40x40 mm, with a hole at the center and a radius of 5 mm.",
+     "The left and right sides are subjected to a force of tx = 100 N/mm, with an elastic modulus E = 1000 MPa and a Poisson's ratio \u03bd = 0.3.",
+     "The boundary conditions are ux = 0 at x = 0 and uy = 0 at y = 0, with other boundaries subjected to force boundary conditions (free boundary conditions). We use a plane stress model"
+    ]
+   },
+   "assessment": {
+    "feasible": true,
+    "feasible_cases": [
+     "Plate with a central hole, quarter model, plane stress (40x40 mm, R=5 mm, tx=100 N/mm, E=1000 MPa, nu=0.3)"
+    ],
+    "cases": [
+     {
+      "case": "Neo-Hookean cantilever beam, plane stress (L=4, H=1, E=1000, nu=0.3, end traction 5)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "outputs",
+        "need": "stress at a given point",
+        "would_require": "pointwise stress recovery at a requested point"
+       },
+       {
+        "category": "unlisted",
+        "need": "Full-field relative L2 error of the displacement against a FEM reference solution",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Profiles of displacement magnitude and von Mises stress along the lines x = 2 and y = 0.5",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Energy form: Psi = 1/2 lambda (ln J)^2 - mu ln J + 1/2 mu (I1 - 3), with lambda and mu taken from E and nu",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 4 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "Out-of-plane thickness for plane stress is not given (unit thickness assumed, not stated)",
+       "Whether the end load acts per unit length or per unit area, and whether it stays fixed in direction (dead) or follows the deformation, is not stated explicitly. 'Uniformly distributed downward load' suggests a dead load.",
+       "Units are not given",
+       "Body force f is in the loss but its value is not given (presumably zero)",
+       "No reference numbers from the FEM solution (for example tip deflection or energy) are given. The FEM reference mesh and the FEM solution are not stated.",
+       "Stress singularities at the corners (0,0) and (0,1) mean peak stress there is not a valid convergence quantity",
+       "Whether the load is applied in one step or in increments is not stated"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Plate with a central hole, quarter model, plane stress (40x40 mm, R=5 mm, tx=100 N/mm, E=1000 MPa, nu=0.3)",
+      "feasible": true,
+      "missing": [],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "can be carried through",
+      "missing_information": [
+       "The constitutive model for this case is not stated in the excerpt. It may be linear elastic, isotropic or neo-Hookean; the example title says neo-Hookean but the text does not.",
+       "The quantities to compute are not stated in the excerpt. Stress concentration at the hole is implied, but no output is named.",
+       "Thickness for plane stress is not given",
+       "How tx = 100 N/mm is applied in the quarter model is not stated explicitly. Presumably it is on the edge x = 20 mm, since the left and right sides of the full plate are loaded.",
+       "No reference values are given"
+      ],
+      "note": "feasible only with assumptions or a standard geometry for: The constitutive model for this case is not stated in the excerpt. It may be linear elastic, isotropic or neo-Hookean; the example title says neo-Hookean but the text does not.; The quantities to compute are not stated in the excerpt. Stress concentration at the hole is implied, but no output is named.; Thickness for plane stress is not given; How tx = 100 N/mm is applied in the quarter model is not stated explicitly. Presumably it is on the edge x = 20 mm, since the left and right sides of the full plate are loaded.; No reference values are given"
+     }
+    ],
+    "decision": "can be carried through: Plate with a central hole, quarter model, plane stress (40x40 mm, R=5 mm, tx=100 N/mm, E=1000 MPa, nu=0.3)"
+   }
+  }
+ ],
+ "carried": [
+  {
+   "id": "OA_W4404468356",
+   "case": "Plate with a central hole, quarter model, plane stress (40x40 mm, R=5 mm, tx=100 N/mm, E=1000 MPa, nu=0.3)",
+   "final": {
+    "certified": [
+     "peak_von_mises",
+     "strain_energy",
+     "u_hole_right",
+     "u_right_bottom",
+     "v_hole_top"
+    ],
+    "open": [
+     "u_right_top",
+     "v_top_left"
+    ]
+   },
+   "refused": null,
+   "duplicate_of": null,
+   "new_problem": true,
+   "verified": true,
+   "human_interventions": 0
+  }
+ ],
+ "unreadable": 190,
+ "readable": [
+  {
+   "id": "OA_W2325770977",
+   "title": "Thermal Stresses in a Plate with Two Circular Holes Due to Convention Heat Transfer",
+   "link": "https://www.jstage.jst.go.jp/article/kikai1938/42/363/42_363_3353/_pdf"
+  },
+  {
+   "id": "OA_W7226304728",
+   "title": "Experimental study of the stress-strain state of a plate with a circular hole under uniaxial tension using photogrammetry",
+   "link": "http://srcms.ru/fom/18/text/32.pdf"
+  },
+  {
+   "id": "OA_W2315382194",
+   "title": "Stresses in a Plate Containing a Circular Hole with a Notch or Two Holes of Different Sizes : 2nd Report, Simple Bending",
+   "link": "https://www.jstage.jst.go.jp/article/kikai1938/39/325/39_325_2906/_pdf"
+  },
+  {
+   "id": "OA_W2319872403",
+   "title": "A Study on the Method of Structural Analysis with Uncertainty in Shape by Stochastic Finite Element Method",
+   "link": "https://www.jstage.jst.go.jp/article/jjasnaoe/22/0/22_187/_pdf"
+  },
+  {
+   "id": "OA_W4309880581",
+   "title": "Bilinear and Bicubic Interpolations for Image Presentation of Mechanical Stress and Temperature Distribution",
+   "link": "https://library.acadlore.com/PEET/2022/1/1/PEET_01.01_03.pdf"
+  },
+  {
+   "id": "OA_W14200868",
+   "title": "On the Analysis of Stress Concentration Problems Using Wavelet Galerkin Method (1st Report, Mathematical Formulations and Treatments on External Boundaries)",
+   "link": "https://www.jstage.jst.go.jp/article/kikaia1979/72/718/72_718_856/_pdf"
+  },
+  {
+   "id": "OA_W2323565845",
+   "title": "Photoe1astic Investigation of the Maximum Stress in a Plate with a Reinforced Circular Hole under Tension (Continued Report)",
+   "link": "https://www.jstage.jst.go.jp/article/kikai1938/30/218/30_218_1207/_pdf"
+  },
+  {
+   "id": "OA_W2323324893",
+   "title": "On the Analysis of Stress Concentration Probelm Using Wavelet Galerkin Method (2nd Report, Using Higher Degree B-splines as the Basis Functions)",
+   "link": "https://www.jstage.jst.go.jp/article/kikaia1979/72/719/72_719_982/_pdf"
+  },
+  {
+   "id": "OA_W2315348027",
+   "title": "On the Yielding Condition of Metals under Non-Uniform Stress Distribution (I)",
+   "link": "https://www.jstage.jst.go.jp/article/jsms1963/19/196/19_196_16/_pdf"
+  },
+  {
+   "id": "OA_W2744414512",
+   "title": "Experiment for Rachetting of Plate with Holes and FE Analysis using Combined Hardening Law",
+   "link": "https://www.jstage.jst.go.jp/article/jsmemecjo/2000.1/0/2000.1_859/_pdf"
+  },
+  {
+   "id": "OA_W2563298721",
+   "title": "An Experimental Study on Stress Separation by Hybrid Measurement Using Thermoelasticity and Photoelasticity",
+   "link": "https://www.jstage.jst.go.jp/article/jsmezairiki/2001/0/2001_163/_pdf"
+  },
+  {
+   "id": "OA_W2335526954",
+   "title": "A Combined Model of FEM and BEM and its Application to Contact Problems.",
+   "link": "https://www.jstage.jst.go.jp/article/kikaia1979/63/611/63_611_1573/_pdf"
+  },
+  {
+   "id": "OA_W2785285444",
+   "title": "To Study the Effect of Stress Concentration Factor on Mild Steel Due to Heat Treatment",
+   "link": "https://www.ijtsrd.com/papers/ijtsrd2506.pdf"
+  },
+  {
+   "id": "OA_W3175469737",
+   "title": "Desenvolvimento computacional de um modelo num\u00e9rico para a an\u00e1lise linear de elementos estruturais da engenharia",
+   "link": "https://periodicos.ifrs.edu.br/index.php/REMAT/article/download/4743/2933"
+  },
+  {
+   "id": "OA_W4283331625",
+   "title": "A Shakedown Strength Based Parametric Optimization Technique and Its Application on an Airtight Module",
+   "link": "https://cjme.springeropen.com/counter/pdf/10.1186/s10033-022-00750-z"
+  },
+  {
+   "id": "OA_W3120345970",
+   "title": "Modeling Issues in Problems of the Elasticity and Viscoelasticity Theory",
+   "link": "https://iopscience.iop.org/article/10.1088/1757-899X/1016/1/012010/pdf"
+  },
+  {
+   "id": "OA_W3161682829",
+   "title": "Shakedown strength based parameter optimization technique and its application on designing an airtight module",
+   "link": "https://www.researchsquare.com/article/rs-493902/v1.pdf?c=1620264791000"
+  },
+  {
+   "id": "OA_W4256318987",
+   "title": "Shakedown strength based parameter optimization technique and its application on designing an airtight module",
+   "link": "https://www.researchsquare.com/article/rs-493902/latest.pdf"
+  },
+  {
+   "id": "OA_W2002103907",
+   "title": "The Elastic Plane with a Circular Insert, Loaded by a Concentrated Moment",
+   "link": "https://www.jstage.jst.go.jp/article/jsme1958/10/37/10_37_9/_pdf"
+  },
+  {
+   "id": "OA_W1979278236",
+   "title": "Photoelastic Investigation of the Maximum Stress in a Plate with a Reinforced Circular Hole under Tension",
+   "link": "https://www.jstage.jst.go.jp/article/kikai1938/30/212/30_212_510/_pdf"
+  },
+  {
+   "id": "OA_W2605312055",
+   "title": "Estimation of Stress Concentration Factor of Plate with Hole using Piezoelectric Actuator and Finite Element Method",
+   "link": "https://iopscience.iop.org/article/10.1088/1757-899X/184/1/012064/pdf"
+  },
+  {
+   "id": "OA_W4308048254",
+   "title": "Prediction of Localised Non-Linear Stress and Strain at the Critical Location of Mechanical Members\u2014 A Neuber's Rule Study",
+   "link": "https://zenodo.org/records/7276045/files/Prediction%20of%20Localised%20Non-Linear%20Stress.pdf"
+  },
+  {
+   "id": "OA_W2731759578",
+   "title": "A Wooden Plate with a Circular Hole",
+   "link": "https://www.jstage.jst.go.jp/article/jsmemag/45/306/45_KJ00003058124/_pdf"
+  },
+  {
+   "id": "OA_W2049806641",
+   "title": "Stresses in a Plate Containing a Circular Hole with a Notch",
+   "link": "https://www.jstage.jst.go.jp/article/jsme1958/13/58/13_58_483/_pdf"
+  },
+  {
+   "id": "OA_W4361006928",
+   "title": "Shakedown of a plate with a circular hole: An educational problem",
+   "link": "https://ora.ox.ac.uk/objects/uuid:0accf8c0-f5a0-407a-b510-c3484b44f64f/files/szp38wf11p"
+  },
+  {
+   "id": "OA_W4253281769",
+   "title": "Stresses in a Plate Containing a Circular Hole with a Notch",
+   "link": "https://www.jstage.jst.go.jp/article/kikai1938/35/276/35_276_1591/_pdf"
+  },
+  {
+   "id": "OA_W2095572599",
+   "title": "Electromagnetic Induction in a Perfectly Conducting Plate with a Circular Hole",
+   "link": "https://www.jstage.jst.go.jp/article/jgg1949/16/1/16_1_31/_pdf"
+  },
+  {
+   "id": "OA_W2316814232",
+   "title": "Instability of simply supported square plate with reinforced circular hole in edge compression",
+   "link": "https://doi.org/10.6028/jres.039.041"
+  },
+  {
+   "id": "OA_W2314560628",
+   "title": "Tensile Strength of the Orthogonal AEolotropic Plate with a Circular Hole",
+   "link": "https://www.jstage.jst.go.jp/article/jjasnaoe1903/1947/78/1947_78_53/_pdf"
+  },
+  {
+   "id": "OA_W1988435080",
+   "title": "Stresses in a Plate with a Circular Hole, stiffened with Cross Bars",
+   "link": "https://www.jstage.jst.go.jp/article/jjasnaoe1903/1940/67/1940_67_187/_pdf"
+  },
+  {
+   "id": "OA_W2003401820",
+   "title": "Contact Stresses between Two Thick Plates with a Circular Hole",
+   "link": "https://www.jstage.jst.go.jp/article/jsme1958/27/223/27_223_17/_pdf"
+  },
+  {
+   "id": "OA_W2332496818",
+   "title": "Boundary element analysis of an orthotropic plate with a circular hole or crack.",
+   "link": "https://www.jstage.jst.go.jp/article/kikaia1979/52/484/52_484_2646/_pdf"
+  },
+  {
+   "id": "OA_W2316032270",
+   "title": "Fracture of FRP plates containing a circular hole under tension.",
+   "link": "https://www.jstage.jst.go.jp/article/kikaia1979/55/509/55_509_112/_pdf"
+  },
+  {
+   "id": "OA_W2322024798",
+   "title": "STRESS CONCENTRATION AND FATIGUE STRENGTH OF RECTANGLE PLATES WITH BOLTED CIRCULAR HOLES",
+   "link": "https://www.jstage.jst.go.jp/article/jscej1984/1996/543/1996_543_123/_pdf"
+  },
+  {
+   "id": "OA_W3174952669",
+   "title": "Dynamic analysis of laminated composite sandwich plates with a circular hole",
+   "link": "https://iopscience.iop.org/article/10.1088/1757-899X/1136/1/012050/pdf"
+  },
+  {
+   "id": "OA_W917979414",
+   "title": "Three-dimensional elasticity solution of an infinite plate with a circular hole",
+   "link": "https://ntrs.nasa.gov/api/citations/19820018834/downloads/19820018834.pdf"
+  },
+  {
+   "id": "OA_W2772749480",
+   "title": "7) On the Failure of Steel Plate with a Circular Hole under Tension.",
+   "link": "https://www.jstage.jst.go.jp/article/aijsaxxxx/1/0/1_KJ00001745250/_pdf"
+  },
+  {
+   "id": "OA_W2887964353",
+   "title": "Bending of Thin Elastic Plates Containing Two Circular Holes",
+   "link": "https://doi.org/10.11159/icmie18.132"
+  },
+  {
+   "id": "OA_W2316408835",
+   "title": "On the Bending of a Circular Plate with a Circular Hole at the Center under a Concentrated Load",
+   "link": "https://www.jstage.jst.go.jp/article/kikai1938/19/83/19_83_17/_pdf"
+  },
+  {
+   "id": "OA_W2315638546",
+   "title": "Thermal Stresses in a Plate Containing Two Circular Holes with Temperature Difference",
+   "link": "https://www.jstage.jst.go.jp/article/kikai1938/39/328/39_328_3585/_pdf"
+  },
+  {
+   "id": "OA_W4251219503",
+   "title": "On the Tension of an Infinite Plate Containing Two Circular Holes Connected by a Slit",
+   "link": "https://www.jstage.jst.go.jp/article/kikai1938/30/209/30_209_96/_pdf"
+  },
+  {
+   "id": "OA_W2326199676",
+   "title": "Some Mixed Boundary-Value Problems for an Infinite Plate with a Circular Hole",
+   "link": "https://www.jstage.jst.go.jp/article/kikai1938/31/232/31_232_1786/_pdf"
+  },
+  {
+   "id": "OA_W1974780394",
+   "title": "On the Tension of an Infinite Plate Containing Two Circular Holes Connected by a Slit",
+   "link": "https://www.jstage.jst.go.jp/article/jsme1958/7/28/7_28_660/_pdf"
+  },
+  {
+   "id": "OA_W4235572074",
+   "title": "Yielding Behavior of Roving Glass Cloth FRP Plate with a Circular Hole",
+   "link": "https://www.jstage.jst.go.jp/article/jsms1963/27/299/27_299_748/_pdf"
+  },
+  {
+   "id": "OA_W2328634534",
+   "title": "Finite Deformations of a Senu-Infimte Plate with a Circular Hole under Tension",
+   "link": "https://www.jstage.jst.go.jp/article/kikai1938/38/311/38_311_1688/_pdf"
+  },
+  {
+   "id": "OA_W2326583019",
+   "title": "Bending Problem for an Infinite Plate containing Three Circular Holes in a Row",
+   "link": "https://www.jstage.jst.go.jp/article/kikai1938/19/83/19_83_11/_pdf"
+  },
+  {
+   "id": "OA_W2320181590",
+   "title": "Study on the Stress Function for an Infinite Plate with a Circular Hole with Radial Cracks",
+   "link": "https://www.jstage.jst.go.jp/article/crt1990/10/2/10_1/_pdf"
+  },
+  {
+   "id": "OA_W2321659388",
+   "title": "The Stresses in an Infinite Plate Containing Two Circular Holes of Different Sizes",
+   "link": "https://www.jstage.jst.go.jp/article/kikai1938/36/292/36_292_2041/_pdf"
+  },
+  {
+   "id": "OA_W2068842046",
+   "title": "Three-Dimensional Stress Concentration Factor in Finite Width Plates with a Circular Hole",
+   "link": "http://www.scirp.org/journal/PaperDownload.aspx?paperID=32591"
+  },
+  {
+   "id": "OA_W1983437282",
+   "title": "Tension of a Semi-infinite Plate with a Circular Hole Connected to the Straight Edge by a Slit",
+   "link": "https://www.jstage.jst.go.jp/article/jsme1958/7/26/7_26_272/_pdf"
+  },
+  {
+   "id": "OA_W4362574853",
+   "title": "Fatigue and Progressive Damage of Thin Woven CFRP Plates Weakened by Circular Holes",
+   "link": "https://epub.jku.at/obvulioa/content/titleinfo/8665114/full.pdf"
+  },
+  {
+   "id": "OA_W2313095303",
+   "title": "On the Pure Torsion of a Thin Plate Having Two circular Holes of Equal Size",
+   "link": "https://www.jstage.jst.go.jp/article/kikai1938/25/159/25_159_1140/_pdf"
+  },
+  {
+   "id": "OA_W1979935394",
+   "title": "Flexural Vibrations in an Infinite Thick Plate with a Circular Hole to Dynamical Loads at the Hole",
+   "link": "https://www.jstage.jst.go.jp/article/jsme1958/17/109/17_109_896/_pdf"
+  },
+  {
+   "id": "OA_W2317096436",
+   "title": "On the Application of the Energy Method to the Stress Concentration Problems of a Rectangular Plate with a Circular Hole",
+   "link": "https://www.jstage.jst.go.jp/article/jjasnaoe1952/1967/122/1967_122_146/_pdf"
+  },
+  {
+   "id": "OA_W2319604135",
+   "title": "Flexural Vibrations and Wave Propagations of an Infinite Thin Elastic Plate with a Circular Hole",
+   "link": "https://www.jstage.jst.go.jp/article/kikai1938/36/287/36_287_1075/_pdf"
+  },
+  {
+   "id": "OA_W2743768688",
+   "title": "Prediction of Fatigue Crack Initiation and Propagation for a Steel Plate with a Circular Hole by FLARP",
+   "link": "https://www.jstage.jst.go.jp/article/jsmemecjo/2006.1/0/2006.1_687/_pdf"
+  },
+  {
+   "id": "OA_W2327447237",
+   "title": "Bending of a Circular Plate with a Circular Hole at the Center under a Radially Distributed Load",
+   "link": "https://www.jstage.jst.go.jp/article/kikai1938/21/107/21_107_496/_pdf"
+  },
+  {
+   "id": "OA_W2326796508",
+   "title": "Some thermal stress problems in a semi-infinite plate with two circular holes.",
+   "link": "https://www.jstage.jst.go.jp/article/kikaia1979/55/518/55_518_2170/_pdf"
+  },
+  {
+   "id": "OA_W4251268797",
+   "title": "Tension of a Semi-infinite Plate with a Circular Hole Connected to the Straight Edge by a Slit",
+   "link": "https://www.jstage.jst.go.jp/article/kikai1938/29/203/29_203_1131/_pdf"
+  },
+  {
+   "id": "OA_W2956055444",
+   "title": "Multiple scattering analysis of flexural waves on an elastic plate with multiple circular holes",
+   "link": "https://www.jstage.jst.go.jp/article/jsmemm/2018/0/2018_OS1033/_pdf"
+  },
+  {
+   "id": "OA_W2579308126",
+   "title": "An Effect of Local Plastic Deformation on the Fatigue Strength of a Thin Plate with a Circular Hole",
+   "link": "https://www.jstage.jst.go.jp/article/jsmeth/2006.41/0/2006.41_213/_pdf"
+  },
+  {
+   "id": "OA_W2325112744",
+   "title": "Strength of Elliptical Plane Plate Provided with Circular Hole Eccentrically Located with Respect to It",
+   "link": "https://www.jstage.jst.go.jp/article/kikai1938/28/185/28_185_20/_pdf"
+  },
+  {
+   "id": "OA_W2319639643",
+   "title": "Characteristics of Natural Frequency of Rectangular Plates with a Circular Hole and Many Points Restrained at the Edges.",
+   "link": "https://www.jstage.jst.go.jp/article/kikaic1979/61/581/61_581_1/_pdf"
+  },
+  {
+   "id": "OA_W866756908",
+   "title": "A Study of Generalized Thermoelastic Interaction in an Infinite Fibre-Reinforced Anisotropic Plate Containing a Circular Hole",
+   "link": "https://doi.org/10.12693/aphyspola.119.814"
+  },
+  {
+   "id": "OA_W2314150384",
+   "title": "Elastic Stability of Orthotropic Rectangular Plates with a Circular Hole under Uniform Edge Displacement",
+   "link": "https://www.jstage.jst.go.jp/article/kikai1938/43/370/43_370_2055/_pdf"
+  },
+  {
+   "id": "OA_W2331113698",
+   "title": "Transient Thermal Stresses in an Infinite Plate with a Circular Hole Due to a partial Heat Generation",
+   "link": "https://www.jstage.jst.go.jp/article/kikai1938/42/359/42_359_2000/_pdf"
+  },
+  {
+   "id": "OA_W2092039594",
+   "title": "On the Stiffening of the Edge of the Hole in Orthogonally Aeolotropic Plate with a Circular Hole : stiffened with the coaming plate",
+   "link": "https://www.jstage.jst.go.jp/article/jsme1958/1/3/1_3_199/_pdf"
+  },
+  {
+   "id": "OA_W2325394117",
+   "title": "Shrinkage Fitting of Circular Plates into Two Circular Holes of the Same Diameters in Infinite Plates",
+   "link": "https://www.jstage.jst.go.jp/article/kikai1938/35/277/35_277_1831/_pdf"
+  },
+  {
+   "id": "OA_W2070865003",
+   "title": "Bending of a Circular Plates with Many Circular Holes : Case of Circular Holes with Free Edges",
+   "link": "https://www.jstage.jst.go.jp/article/jsme1958/27/234/27_234_2627/_pdf"
+  },
+  {
+   "id": "OA_W2714924438",
+   "title": "The stress field in a semi-infinite plate with a circular hole or a circular inclusion under tension",
+   "link": "https://www.jstage.jst.go.jp/article/jsmeibaraki/2004/0/2004_203/_pdf"
+  },
+  {
+   "id": "OA_W2744817828",
+   "title": "Stress Concentrations of an Elastic Infinite Plate with a Circular Hole Under a Harmonic Vibration Load",
+   "link": "https://www.jstage.jst.go.jp/article/jsmemecjo/2005.1/0/2005.1_225/_pdf"
+  },
+  {
+   "id": "OA_W2631723202",
+   "title": "Approximate Calculation Method on Stress Distribution of a Finite Band Plate with a Circular Hole at the Center",
+   "link": "https://www.jstage.jst.go.jp/article/jsmecmd/2002.15/0/2002.15_251/_pdf"
+  },
+  {
+   "id": "OA_W2323265645",
+   "title": "On the Bending of Uniformly Loaded and Simply Supported Rectangular Plates Having a Circular Hole at the Center",
+   "link": "https://www.jstage.jst.go.jp/article/kikai1938/39/318/39_318_659/_pdf"
+  },
+  {
+   "id": "OA_W2727533988",
+   "title": "An Effect of Local Plastic Deformation on the Fatigue Strength of a Steel Plate Having a Circular Hole",
+   "link": "https://www.jstage.jst.go.jp/article/jsmetohoku/2012.48/0/2012.48_108/_pdf"
+  },
+  {
+   "id": "OA_W4237309854",
+   "title": "Bending of Circular Plate with Many Circular Holes : Case of Circular Holes with Free Edges",
+   "link": "https://www.jstage.jst.go.jp/article/kikaia1979/50/452/50_452_584/_pdf"
+  },
+  {
+   "id": "OA_W2799846276",
+   "title": "Experimental Tensile Strength Analysis of Woven-Glass/Epoxy Composite Plates with Central Circular Hole",
+   "link": "https://iopscience.iop.org/article/10.1088/1742-6596/1005/1/012001/pdf"
+  },
+  {
+   "id": "OA_W3156651413",
+   "title": "STRESS CONCENTRATION IN A HOMOGENEOUS PLATE WITH A CIRCULAR HOLE REINFORCED BY AN INCLUSION FROM A FUNCTIONAL-GRADIENT MATERIAL",
+   "link": "https://journals.nmetau.edu.ua/index.php/itmm/article/download/666/544"
+  },
+  {
+   "id": "OA_W4246790464",
+   "title": "Contact Stresses in Two Thick Plates with a Circular Hole and a Sandwiched Solid-Metal Flat Gasket",
+   "link": "https://www.jstage.jst.go.jp/article/kikaia1979/49/441/49_441_595/_pdf"
+  },
+  {
+   "id": "OA_W2313115541",
+   "title": "Experimental Verification of Relaxation of Stress Concentrations in an Adaptive Plate with a Circular Hole Using Piezoelectric Actuators.",
+   "link": "https://www.jstage.jst.go.jp/article/kikaia1979/62/603/62_603_2573/_pdf"
+  },
+  {
+   "id": "OA_W2324610719",
+   "title": "The Shrinkage Fitting of Rigid Circular Plates into Two Circular Holes with the Same Diameter on an Infinite Plate",
+   "link": "https://www.jstage.jst.go.jp/article/kikai1938/34/262/34_262_1022/_pdf"
+  },
+  {
+   "id": "OA_W2077663311",
+   "title": "Experimental Verification of Relaxation of Stress Concentrations in an Adaptive Plate with a Circular Hole Using Piezoelectric Actuators.",
+   "link": "https://www.jstage.jst.go.jp/article/jsmea1997/41/1/41_1_142/_pdf"
+  },
+  {
+   "id": "OA_W2329414430",
+   "title": "The steady-state thermal stresses of the elastic plate with a circular hole, including the line heat source.",
+   "link": "https://www.jstage.jst.go.jp/article/kikaia1979/53/495/53_495_2035/_pdf"
+  },
+  {
+   "id": "OA_W1977724696",
+   "title": "Thermal Stresses in a Plate Containing Two Circular Holes of Different Sizes under Uniform Heat Flow",
+   "link": "https://www.jstage.jst.go.jp/article/jsme1958/16/92/16_92_179/_pdf"
+  },
+  {
+   "id": "OA_W2315662892",
+   "title": "Thermal Stress of an Infinite Plate Containing Three Circular Holes in a Row under Uniform Heat Flow",
+   "link": "https://www.jstage.jst.go.jp/article/kikai1938/32/234/32_234_163/_pdf"
+  },
+  {
+   "id": "OA_W1511528588",
+   "title": "On Stiffening the Edge of the Hole in Orthogonally Aeolotropic Plate with a Circular Hole : 1st Report, stiffened with Cross Bars",
+   "link": "https://www.jstage.jst.go.jp/article/kikai1938/20/91/20_91_167/_pdf"
+  },
+  {
+   "id": "OA_W231510699",
+   "title": "Free vibration analysis of a circular plate with multiple circular holes by using the addition theorem and direct BIEM",
+   "link": "http://www.witpress.com/Secure/elibrary/papers/BE09/BE09027FU1.pdf"
+  },
+  {
+   "id": "OA_W4240212496",
+   "title": "Thertnal Stresses in a Plate Containing Two Circular Holes of Different Sizes under Uniform Heat Flow",
+   "link": "https://www.jstage.jst.go.jp/article/kikai1938/38/310/38_310_1192/_pdf"
+  },
+  {
+   "id": "OA_W4413859858",
+   "title": "Free and Forced Vibrational Behavior of a Circular Annular Plate with Multiple Circular Holes: An Analysis Employing FEA",
+   "link": "https://doi.org/10.56726/irjmets82397"
+  },
+  {
+   "id": "OA_W4210934064",
+   "title": "On the Stiffening of the Edge of the Hole in Orthogonally Aeolotropic Plate with a Circular Hole : 2nd Retport, stiffened with the coamins plate",
+   "link": "https://www.jstage.jst.go.jp/article/kikai1938/23/135/23_135_784/_pdf"
+  },
+  {
+   "id": "OA_W2742347970",
+   "title": "Stress Concentrations of an Elastic Infinite Plate with a Circular Hole Under Harmonic Vibration Loads (2nd Report)",
+   "link": "https://www.jstage.jst.go.jp/article/jsmezairiki/2005/0/2005_33/_pdf"
+  },
+  {
+   "id": "OA_W2316812032",
+   "title": "Photoelastic Investigation of the Maximum Stress in an Infinite Plate with a Circular Hole Reinforced by a Stiffening Ring under Tension",
+   "link": "https://www.jstage.jst.go.jp/article/kikai1938/29/200/29_200_745/_pdf"
+  },
+  {
+   "id": "OA_W2060513942",
+   "title": "Tension buckling of plate having a hole",
+   "link": "https://soar-ir.repo.nii.ac.jp/record/12677/files/Shimizu1-TWS-revise-ver3.pdf"
+  },
+  {
+   "id": "OA_W2314122120",
+   "title": "Evaluation Of Stress Concentration Factors In Plate With Oblique Hole",
+   "link": "https://doi.org/10.9790/1684-0222832"
+  },
+  {
+   "id": "OA_W2742356921",
+   "title": "STRESS DISTRIBUTION OF PLATE WITH A HOLE OF REGULAR POLYGON",
+   "link": "https://www.jstage.jst.go.jp/article/jsmemagazine/32/142/32_KJ00001469366/_pdf"
+  },
+  {
+   "id": "OA_W2320619378",
+   "title": "On the Stress of Plate with a Hole having Sharp-corner",
+   "link": "https://www.jstage.jst.go.jp/article/jjasnaoe1903/1955/77/1955_77_115/_pdf"
+  },
+  {
+   "id": "OA_W2206345457",
+   "title": "Simplified Procedure For The Free Vibration Analysis Of Rectangular Plate Structures With Holes And Stiffeners",
+   "link": "https://sciendo.com/pdf/10.1515/pomr-2015-0019"
+  },
+  {
+   "id": "OA_W2675791049",
+   "title": "Fundamental Studies of Stress Concentration within a Plate Containing a Hole",
+   "link": "https://www.jstage.jst.go.jp/article/jsmemp/2013.21/0/2013.21__309-1_/_pdf"
+  },
+  {
+   "id": "OA_W2915053094",
+   "title": "Biaxial Loading of a Plate Containing a Hole and Two Co-Axial Through Cracks",
+   "link": "https://content.sciendo.com/downloadpdf/journals/ama/12/3/article-p237.pdf"
+  },
+  {
+   "id": "OA_W2946828261",
+   "title": "Numerical Analysis Fundamental Researches on Stress Concentration of the Plate with a Hole",
+   "link": "https://www.jstage.jst.go.jp/article/jsmecmd/2018.31/0/2018.31_045/_pdf"
+  },
+  {
+   "id": "OA_W4254138316",
+   "title": "Numerical Analysis Fundamental Researches on Stress Concentration of the Plate with a Hole",
+   "link": "https://www.jstage.jst.go.jp/article/jsmecmd/2019.32/0/2019.32_093/_pdf"
+  },
+  {
+   "id": "OA_W3210131532",
+   "title": "Two-level mathematical models for determining the stress state and life plate with a hole",
+   "link": "http://jdsm.khpi.edu.ua/article/download/234843/237505"
+  },
+  {
+   "id": "OA_W3114671910",
+   "title": "Stress Distribution in a Plate with a Holes Along the Diagonal Distribution Under Plane Biaxial Load",
+   "link": "https://www.sciendo.com/pdf/10.2478/scjme-2020-0023"
+  },
+  {
+   "id": "OA_W3110081684",
+   "title": "Crack nucleation in brittle and quasi-brittle materials: A peridynamic analysis",
+   "link": "https://engrxiv.org/preprint/download/1260/2634"
+  },
+  {
+   "id": "OA_W2324868210",
+   "title": "A Method for Solving Stress Distributions in a Plate with a Hole under many Concentrated Loads",
+   "link": "https://www.jstage.jst.go.jp/article/kikai1938/21/111/21_111_774/_pdf"
+  },
+  {
+   "id": "OA_W2726113719",
+   "title": "Thermal stress analysis with Caustic experimental method : Fundamental consideration about plate with a hole",
+   "link": "https://www.jstage.jst.go.jp/article/jsmetokai/2005.54/0/2005.54_5/_pdf"
+  },
+  {
+   "id": "OA_W2564611299",
+   "title": "Effect of Mechanical Surface Treatment on Fatigue Strength of Duralumin Plate with a Hole",
+   "link": "https://www.jstage.jst.go.jp/article/jsmemm/2014/0/2014__GS03-1_/_pdf"
+  },
+  {
+   "id": "OA_W3098407454",
+   "title": "BENDING AND TENSION OF A PLATE WITH A HOLE AND SYSTEM OF CRACKS ON THE ASSUMPTION OF STRIPLIKE CRACK CLOSURE",
+   "link": "http://journalsofznu.zp.ua/index.php/comp-science/article/download/1554/1488/"
+  },
+  {
+   "id": "OA_W4283080183",
+   "title": "Evaluating the effectiveness of combined hardening models to determine the behavior of a plate with a hole under combined loadings",
+   "link": "https://dergipark.org.tr/en/download/article-file/2166613"
+  },
+  {
+   "id": "OA_W3125661028",
+   "title": "Material modelling of FDM printed PLA part",
+   "link": "https://doi.org/10.5267/j.esm.2020.12.004"
+  },
+  {
+   "id": "OA_W7221544229",
+   "title": "Computational modeling of strength analysis for the plate with a repair patch",
+   "link": "https://uzakufismat.elpub.ru/jour/article/download/379/153"
+  },
+  {
+   "id": "OA_W1637313154",
+   "title": "Casimir repulsion beyond the dipole regime",
+   "link": "https://arxiv.org/pdf/1105.0404"
+  },
+  {
+   "id": "OA_W4321607554",
+   "title": "\u0412\u041f\u041b\u0418\u0412 \u041c\u0410\u0422\u0415\u0420\u0406\u0410\u041b\u0423 \u0421\u041c\u0423\u0413\u0418 \u0422\u0410 \u0421\u0425\u0415\u041c\u0418 \u0423\u041a\u041b\u0410\u0414\u0410\u041d\u041d\u042f \u0428\u0410\u0420\u0406\u0412 \u041a\u041e\u041c\u041f\u041e\u0417\u0418\u0426\u0406\u0419\u041d\u041e\u0413\u041e \u041c\u0410\u0422\u0415\u0420\u0406\u0410\u041b\u0423 \u041d\u0410 \u041a\u041e\u0415\u0424\u0406\u0426\u0406\u0404\u041d\u0422 \u041a\u041e\u041d\u0426\u0415\u041d\u0422\u0420\u0410\u0426\u0406\u0407 \u041d\u0410\u041f\u0420\u0423\u0416\u0415\u041d\u042c \u0423 \u0421\u041c\u0423\u0417\u0406 \u0417 \u041e\u0422\u0412\u041e\u0420\u041e\u041c \u041f\u0420\u0418 \u0407\u0407 \u0420\u041e\u0417\u0422\u042f\u0413\u0423\u0412\u0410\u041d\u041d\u0406",
+   "link": "http://nti.khai.edu/ojs/index.php/oikit/article/download/1897/1978"
+  },
+  {
+   "id": "OA_W2567000749",
+   "title": "SOLIDWORKS-COSMOSWORKS PACKAGE ADAPTATION FOR THE SOLUTION OF PROBLEMS OF MODELLING OF COOLED SHOVELS OF GAS TURBINES THERMOINTENSE CONDITIONS",
+   "link": "https://jrnl.nau.edu.ua/index.php/SBT/article/download/5340/6044"
+  },
+  {
+   "id": "OA_W4391805234",
+   "title": "A Physics-informed neural network-based Surrogate Model for Analyzing Elasticity Problems in Plates with Holes",
+   "link": "https://www.jstage.jst.go.jp/article/jasse/11/1/11_21/_pdf"
+  },
+  {
+   "id": "OA_W2510119274",
+   "title": "\uff13\uff0e\u8a08\u7b97\u529b\u5b66 \u6709\u9650\u88ab\u8986\u6cd5\u306e\u5f3e\u5851\u6027\u554f\u984c\u3078\u306e\u9069\u7528\u3068\u305d\u306e\u6027\u80fd\u8a55\u4fa1",
+   "link": "https://www.jstage.jst.go.jp/article/journalam1998/6/0/6_0_247/_pdf"
+  },
+  {
+   "id": "OA_W2994517355",
+   "title": "Microstructural Investigation of Plasma Sprayed Ceramic Coatings Using Peridynamics",
+   "link": "https://strathprints.strath.ac.uk/70686/7/Guski_etal_JM_2019_Microstructural_investigation_of_plasma_sprayed_ceramic_coatings.pdf"
+  },
+  {
+   "id": "OA_W4229657855",
+   "title": "Instability of Plates with Holes (2nd Report)",
+   "link": "https://www.jstage.jst.go.jp/article/jjasnaoe1968/1969/126/1969_126_285/_pdf"
+  },
+  {
+   "id": "OA_W2313149658",
+   "title": "Instability of Plates with Holes (1st Report)",
+   "link": "https://www.jstage.jst.go.jp/article/jjasnaoe1952/1967/122/1967_122_137/_pdf"
+  },
+  {
+   "id": "OA_W2924799863",
+   "title": "Topology optimization of self-sensing nanocomposite structures with designed boundary conditions",
+   "link": "https://iopscience.iop.org/article/10.1088/1361-665X/ab1179/pdf"
+  },
+  {
+   "id": "OA_W2800741632",
+   "title": "Peridynamic Modeling for Crack Propagation Analysis of Materials",
+   "link": "https://strathprints.strath.ac.uk/63955/1/Chung_etal_JCSEIK_2018_Peridynamic_modeling_for_crack_propagation_analysis_of_materials.pdf"
+  },
+  {
+   "id": "OA_W2344177846",
+   "title": "Simulation of cracks in linear elastic solids using higher order Particle Discretization Scheme-FEM",
+   "link": "https://www.jstage.jst.go.jp/article/jscejam/71/2/71_I_327/_pdf"
+  },
+  {
+   "id": "OA_W2998622588",
+   "title": "Damage model for calculating the failure of structural materials",
+   "link": "http://journal.mmi.kpi.ua/article/download/189812/pdf_130"
+  },
+  {
+   "id": "OA_W4393089345",
+   "title": "Phase-Field Based Peridynamics Implementation to Model Blast-Induced Fracture in Brittle Solids",
+   "link": "https://www.researchsquare.com/article/rs-2557207/latest.pdf"
+  },
+  {
+   "id": "OA_W2330536206",
+   "title": "Hybrid Formulation of Three-dimensional Limit Analysis",
+   "link": "https://www.jstage.jst.go.jp/article/jscejam/67/2/67_2_I_241/_pdf"
+  },
+  {
+   "id": "OA_W2612338220",
+   "title": "A Multi-Layered Ring Under Parabolic Pressure",
+   "link": "https://et.ippt.pan.pl/index.php/et/article/download/711/579"
+  },
+  {
+   "id": "OA_W4400322079",
+   "title": "A finite deformation micropolar peridynamic theory and its application to metamaterials",
+   "link": "https://www.scipedia.com/wd/images/5/51/Draft_Sanchez_Pinedo_49955257167.pdf"
+  },
+  {
+   "id": "OA_W2080925203",
+   "title": "Probabilistic Assessments of the Plate Using Monte Carlo Simulation",
+   "link": "https://iopscience.iop.org/article/10.1088/1757-899X/17/1/012029/pdf"
+  },
+  {
+   "id": "OA_W2534375541",
+   "title": "Analysis of Dual Boundary Element in Shape Optimization",
+   "link": "https://doi.org/10.9790/1684-130304127141"
+  },
+  {
+   "id": "OA_W4389217588",
+   "title": "Discrete Empirical Interpolation Method for nonlinear softening problems involving damage and plasticity",
+   "link": "https://arxiv.org/pdf/2311.17485"
+  },
+  {
+   "id": "OA_W7220610178",
+   "title": "2D Linear Elasticity Using an Efficient Mollified Collocation Method with Local P-Adaptivity: Efficient Mollified Collocation Method with Local P-Adaptivity",
+   "link": "https://gcs.itb.ac.id/proceeding-igsc/index.php/igsc/article/download/235/205"
+  },
+  {
+   "id": "OA_W4324195577",
+   "title": "ON NATURAL BOUNDARY CONDITIONS IN THE STABILITY LOSS PROBLEM OF A PLATE WITH AN ELLIPTICAL INCLUSION UNDER TENSION",
+   "link": "https://mmmm.by/pdf/ru/2023/01/03.pdf"
+  },
+  {
+   "id": "OA_W3147488744",
+   "title": "Load transfer Ubistar(U**) calculation in structures under dynamic loading",
+   "link": "https://www.jstage.jst.go.jp/article/transjsme/87/896/87_21-00044/_pdf"
+  },
+  {
+   "id": "OA_W7235951458",
+   "title": "OpenPINN/PINO: An Extensible Open-Source Framework for Agent-Assisted Physics-Informed Neural Networks and Neural Operators",
+   "link": "https://arxiv.org/pdf/2611.23135"
+  },
+  {
+   "id": "OA_W7134944330",
+   "title": "One-Way Thermo-Mechanical Coupled System Identification Using Displacement and Temperature Measurements",
+   "link": "https://arxiv.org/pdf/2603.09526"
+  },
+  {
+   "id": "OA_W2461655403",
+   "title": "Investigation into the buckling coefficients of plates with holes con-sidering variation of hole size and plate thickness",
+   "link": "http://mechanika.ktu.lt/index.php/Mech/article/download/12767/7877"
+  },
+  {
+   "id": "OA_W3023798923",
+   "title": "An integrated systems approach to understanding distortion and residual stress during thermal processing: design for heat treating",
+   "link": "http://digital.wpi.edu/downloads/cc08hh74q"
+  },
+  {
+   "id": "OA_W7143794451",
+   "title": "Strength and fracture criteria application in stress concentrators areas",
+   "link": "https://mechanika.ktu.lt/index.php/Mech/article/download/15531/18687"
+  },
+  {
+   "id": "OA_W2907868884",
+   "title": "Influence of stress gradients on the limit state of the plate weakened by a circular hole",
+   "link": "https://iopscience.iop.org/article/10.1088/1757-899X/456/1/012111/pdf"
+  },
+  {
+   "id": "OA_W4403165352",
+   "title": "Second\u2010order computational homogenization of flexoelectric composites",
+   "link": "https://arxiv.org/pdf/2312.05556"
+  },
+  {
+   "id": "OA_W1983706400",
+   "title": "Wieloosiowa analiza napr\u0119\u017ce\u0144 i odkszta\u0142ce\u0144 gumy na bazie kauczuku naturalnego NR",
+   "link": "http://doi.prz.edu.pl/pl/pdf/mechanika/31"
+  },
+  {
+   "id": "OA_W2791835638",
+   "title": "Distribui\u00e7\u00e3o de tens\u00f5es em placas com orif\u00edcios circulares submetidas \u00e0 flex\u00e3o",
+   "link": "https://revistas.uned.es/index.php/RIBIM/article/download/42353/30987"
+  },
+  {
+   "id": "OA_W408416345",
+   "title": "Stresses in a Plate with a Flanged Circular Hole.",
+   "link": "https://jaxa.repo.nii.ac.jp/?action=repository_action_common_download&item_id=35459&item_no=1&attribute_id=31&file_no=1"
+  },
+  {
+   "id": "OA_W4230504183",
+   "title": "\u3014673\u3015\u79fb\u52d5\u5727\u529b\u3092\u3046\u3051\u308b\u5186\u5b54\u3092\u6709\u3059\u308b\u9577\u65b9\u5f62\u677f\u306e\u52d5\u7684\u5fdc\u529b\u5206\u5e03, I.M. Daniel & W.F. Riley, Trans. ASME, Ser. E, 1964-9, Vol. 31, No. 3, p. 402\u301c408, \u56f315",
+   "link": "https://www.jstage.jst.go.jp/article/jsmemag/68/563/68_KJ00003071821/_pdf"
+  },
+  {
+   "id": "OA_W3092720834",
+   "title": "Hybrid data + model\u2010based submodeling method for a refined response estimation at critical locations",
+   "link": "https://engrxiv.org/preprint/download/1113/2368"
+  },
+  {
+   "id": "OA_W2981919411",
+   "title": "A Proposed Damping Coefficient of Quick Adaptive Galerkin Finite Volume Solver for Elasticity Problems",
+   "link": "http://www.sscm.kg.ac.rs/jsscm/downloads/Vol13No1/Vol13No1_04.pdf"
+  },
+  {
+   "id": "OA_W1969700878",
+   "title": "METHOD OF LINES AND FINITE DIFFERENCE SCHEMES WITH THE EXACT SPECTRUM FOR SOLUTION THE HYPERBOLIC HEAT CONDUCTION EQUATION",
+   "link": "https://journals.vilniustech.lt/index.php/MMA/article/download/5525/4790"
+  },
+  {
+   "id": "OA_W1633064625",
+   "title": "Transient 3-D eddy current in multiple conductors",
+   "link": "https://digital.library.unt.edu/ark:/67531/metadc1107345/m2/1/high_res_d/6087869.pdf"
+  },
+  {
+   "id": "OA_W3086257324",
+   "title": "Contouring reflective plates through image resizing and Iterative Intensity Integration Technique (IIIT)",
+   "link": "https://iopscience.iop.org/article/10.1088/1757-899X/912/3/032088/pdf"
+  },
+  {
+   "id": "OA_W2907222271",
+   "title": "Research of Construction Elements of Structure-inhomogeneous Materials",
+   "link": "https://iopscience.iop.org/article/10.1088/1757-899X/463/3/032074/pdf"
+  },
+  {
+   "id": "OA_W2945853806",
+   "title": "Prediction Method of Crack Propagation Path in Plate with Hole by Singular Integral Equation",
+   "link": "https://www.jstage.jst.go.jp/article/jsmemecj/2018/0/2018_G0300305/_pdf"
+  },
+  {
+   "id": "OA_W7147076599",
+   "title": "A METHOD FOR EVALUATION OF ELASTIC LOCAL BUCKLING STRENGTH OF I-SHAPED BEAM WITH CIRCULAR WEB OPENINGS",
+   "link": "https://www.jstage.jst.go.jp/article/aijs/91/842/91_500/_pdf"
+  },
+  {
+   "id": "OA_W7216634585",
+   "title": "INVESTIGATION OF A STRESS CONCENTRATION FACTOR FOR A PLATE WITH DIFFERENT PATTERN OF HOLES- FINITE ELEMENT APPROACH",
+   "link": "https://smenec.org/index.php/1/article/download/195/166"
+  },
+  {
+   "id": "OA_W1549427998",
+   "title": "\u0412\u043b\u0438\u044f\u043d\u0438\u0435 \u043a\u043e\u043d\u0441\u0442\u0440\u0443\u043a\u0442\u0438\u0432\u043d\u043e-\u0442\u0435\u0445\u043d\u043e\u043b\u043e\u0433\u0438\u0447\u0435\u0441\u043a\u0438\u0445 \u0444\u0430\u043a\u0442\u043e\u0440\u043e\u0432 \u043d\u0430 \u0432\u0435\u043b\u0438\u0447\u0438\u043d\u0443 \u043e\u0441\u0442\u0430\u0442\u043e\u0447\u043d\u044b\u0445 \u043d\u0430\u043f\u0440\u044f\u0436\u0435\u043d\u0438\u0439 \u043f\u0440\u0438 \u0443\u043f\u0440\u043e\u0447\u043d\u0435\u043d\u0438\u0438 \u043e\u0442\u0432\u0435\u0440\u0441\u0442\u0438\u0439",
+   "link": "http://journal.uust.ru/index.php/Vestnik/article/download/806/670"
+  },
+  {
+   "id": "OA_W2985841768",
+   "title": "On the energetics of dynamic cohesive crack formation",
+   "link": "https://publikationen.bibliothek.kit.edu/1000177170/155969958"
+  },
+  {
+   "id": "OA_W4412186719",
+   "title": "Eksperimentalno i teorijsko ispitivanje plo\u010da s kru\u017enom rupom pod jednoosnim vla\u010dnim optere\u0107enjem u linearnoj analizi",
+   "link": "https://zt2025.uniri.hr/wp-content/uploads/2025/07/Zbornik-radova-ZT2025.4.pdf"
+  },
+  {
+   "id": "OA_W7239521816",
+   "title": "\u0130nce kesitli havac\u0131l\u0131k yap\u0131sal par\u00e7alarda yer alan geometrik unsurlar\u0131n ve par\u00e7a s\u0131n\u0131r ko\u015fullar\u0131n\u0131n burkulma dayan\u0131ma olan etkisinin incelenmesi ve iyile\u015ftirilmesi",
+   "link": "https://avesis.uludag.edu.tr/file?id=e50413c7-f2b5-4930-8b38-4fecf92bfc33"
+  },
+  {
+   "id": "OA_W4212794614",
+   "title": "Comparison of Experimental Results with Numerical Solution of Thermal Stress Analysis",
+   "link": "http://komunikacie.uniza.sk/doi/10.26552/com.C.2015.4.15-20.pdf"
+  },
+  {
+   "id": "OA_W2315994324",
+   "title": "Stressies in a Plate due to the Presence of Holes",
+   "link": "https://www.jstage.jst.go.jp/article/jjasnaoe1903/1928/42/1928_42_25/_pdf"
+  },
+  {
+   "id": "OA_W2029561906",
+   "title": "Parametric Vibration of Multilayer Plates of Complex Shape",
+   "link": "https://repository.kpi.kharkov.ua/bitstreams/259a3010-50a9-47f5-96f8-6c9e6cbb45b0/download"
+  },
+  {
+   "id": "OA_W4414113916",
+   "title": "Topological optimization and boundary observation for clamped plates",
+   "link": "https://arxiv.org/pdf/2310.11905"
+  },
+  {
+   "id": "OA_W3082841822",
+   "title": "Elastic riveted perforated plate with foreign inclusions",
+   "link": "https://vestnik.tsuab.ru/jour/article/download/830/662"
+  },
+  {
+   "id": "OA_W2906840562",
+   "title": "Homogenization of the vibro\u2013acoustic transmission on perforated plates",
+   "link": "https://arxiv.org/pdf/1901.00202"
+  },
+  {
+   "id": "OA_W4210765180",
+   "title": "Study of perforated plates stretching by finite element method",
+   "link": "https://bphm.knu.ua/index.php/bphm/article/download/281/223"
+  },
+  {
+   "id": "OA_W3082305925",
+   "title": "Elastic riveted perforated plate with cracks",
+   "link": "https://vestnik.tsuab.ru/jour/article/download/828/660"
+  },
+  {
+   "id": "OA_W1984300098",
+   "title": "Detonation-driven\u2013shock wave interactions with perforated plates",
+   "link": "http://eprints.gla.ac.uk/84606/1/84606.pdf"
+  },
+  {
+   "id": "OA_W2932894913",
+   "title": "Random vibration characteristics of perforated plates in parallel flow",
+   "link": "https://iopscience.iop.org/article/10.1088/1755-1315/240/6/062005/pdf"
+  },
+  {
+   "id": "OA_W2321965779",
+   "title": "Operating Characteristics of Pulsed Gas Bubble Column with Perforated Plates",
+   "link": "https://www.jstage.jst.go.jp/article/kakoronbunshu1953/34/8/34_8_856/_pdf"
+  },
+  {
+   "id": "OA_W7215522600",
+   "title": "Effect of Cutout Eccentricity on the Elastic Stability of Square Perforated Plates",
+   "link": "https://ph01.tci-thaijo.org/index.php/TNIJournal/article/download/259560/174619"
+  },
+  {
+   "id": "OA_W3153455422",
+   "title": "INVESTIGATION OF HOLE SHAPE EFFECT ON STATIC ANALYSIS OF PERFORATED PLATES WITH STAGGERED HOLES",
+   "link": "https://dergipark.org.tr/en/download/article-file/1589431"
+  },
+  {
+   "id": "OA_W4235762963",
+   "title": "OS01F009 Stress Separation of Interferometrically Measured Isopachics in a Perforated Plate",
+   "link": "https://www.jstage.jst.go.jp/article/jsmeatem/2011.10/0/2011.10__OS01F009-/_pdf"
+  },
+  {
+   "id": "OA_W2469758897",
+   "title": "A local-effective relation in planar linear elasticity",
+   "link": "https://arxiv.org/pdf/1206.6993"
+  },
+  {
+   "id": "OA_W2276469363",
+   "title": "Hydroelastic vibration of a rectangular perforated plate with a simply supported boundary condition",
+   "link": "http://www.witpress.com/Secure/elibrary/papers/FSI07/FSI07015FU1.pdf"
+  },
+  {
+   "id": "OA_W4382128307",
+   "title": "Evaluation of Projectile Penetration Position on Perforated Plate on Ballistic Resistance of Composite Sandwich Panels",
+   "link": "https://iopscience.iop.org/article/10.1088/1755-1315/1157/1/012033/pdf"
+  },
+  {
+   "id": "OA_W1593328992",
+   "title": "Effect of changes in the thickness of a perforated plate of the heat exchanger on its structural stability",
+   "link": "https://repozytorium.p.lodz.pl/server/api/core/bitstreams/1794b606-2f32-4d89-b808-b658400e43f4/content"
+  },
+  {
+   "id": "OA_W2317658539",
+   "title": "Plane Elastic-Plastic Analysis of Perforated Plates based on Complex Stress Functions",
+   "link": "https://www.jstage.jst.go.jp/article/jjasnaoe1968/1978/143/1978_143_233/_pdf"
+  },
+  {
+   "id": "OA_W4386037491",
+   "title": "Numerical Research on the Impacts of Composite Panel Ballistic Using Perforated Plate for Combat Vehicle",
+   "link": "https://www.atlantis-press.com/article/125989981.pdf"
+  },
+  {
+   "id": "OA_W2132194631",
+   "title": "NUMERICAL ASPECTS OF THE RADIAL INTEGRATION METHOD IN BOUNDARY ELEMENT FORMULATION FOR STABILITY ANALYSIS OF THIN PERFORATED PLATES OF LAMINATED COMPOSITES",
+   "link": "http://pdf.blucher.com.br/mechanicalengineeringproceedings/10wccm/19617.pdf"
+  },
+  {
+   "id": "OA_W328145645",
+   "title": "Application and experimental qualification of the equivalent solid plate method to the analysis of perforated plates with square penetration patterns",
+   "link": "https://www.osti.gov/servlets/purl/5899861"
+  },
+  {
+   "id": "OA_W339482293",
+   "title": "Stress analysis of perforated plates and plates with single and clustered nozzles. [TABLES, PEBBLES, INTRTIE, NONLIN, and CONVERT codes]",
+   "link": "https://www.osti.gov/servlets/purl/7328358"
+  },
+  {
+   "id": "OA_W2787995050",
+   "title": "Platonic crystal with low-frequency locally-resonant spiral structures: wave trapping, transmission amplification, shielding and edge waves",
+   "link": "https://arxiv.org/pdf/1802.08316"
+  },
+  {
+   "id": "OA_W2916984235",
+   "title": "Homogenization and free-vibration analysis of elastic metamaterial plates by Carrera Unified Formulation finite elements",
+   "link": "https://iris.polito.it/bitstream/11583/2928634/2/Free-vibr_homog_metamat.pdf"
+  },
+  {
+   "id": "OA_W4391983400",
+   "title": "Dimension reduction and homogenization of composite plate with matrix pre-strain",
+   "link": "https://arxiv.org/pdf/2401.03928"
+  },
+  {
+   "id": "OA_W7203632521",
+   "title": "Application of 3D Printer to the Production of Sound Absorbing Materials and Analysis of Absorption Coefficient Optimization by Taguchi Method",
+   "link": "https://www.ijmo.org/vol14/IJMO-V14N2-850.pdf"
+  },
+  {
+   "id": "OA_W4224300563",
+   "title": "Hydrodynamic damping of solid and perforated heave plates oscillating at low KC number based on experimental data: A review",
+   "link": "https://strathprints.strath.ac.uk/80308/1/Ezoji_etal_OE_2022_Hydrodynamic_damping_of_solid_and_perforated_heave_plates_oscillating_at_low_KC_number.pdf"
+  },
+  {
+   "id": "OA_W4200301895",
+   "title": "Acoustic Characteristics Analysis of Liquid-filled Muffler Based on the Structural Acoustic Coupling",
+   "link": "https://www.hillpublisher.com/ArticleDetails.aspx?type=PDF&cid=810"
+  },
+  {
+   "id": "OA_W2007622039",
+   "title": "Noise Annoyance Due to Wind Flow Interaction with a Building\u2019s Facade",
+   "link": "http://www.scirp.org/journal/PaperDownload.aspx?paperID=54416"
+  },
+  {
+   "id": "OA_W4313355184",
+   "title": "Tek Eksenli Y\u00fckleme Alt\u0131ndaki Kare ve Dairesel Delikli Kare Plaklar\u0131n Burkulmas\u0131",
+   "link": "https://dergipark.org.tr/tr/download/article-file/2715895"
+  },
+  {
+   "id": "OA_W2057068839",
+   "title": "A Study on the Relationship between the Thickness of Nonwoven and Its Sound Absorption Capability",
+   "link": "https://ccsenet.org/journal/index.php/mas/article/download/2771/2561"
+  },
+  {
+   "id": "OA_W2966927189",
+   "title": "Design of an impedance matching acoustic bend",
+   "link": "https://arxiv.org/pdf/1703.02171"
+  },
+  {
+   "id": "OA_W4293252975",
+   "title": "Structural performance of steel plates",
+   "link": "https://www.frontiersin.org/articles/10.3389/fbuil.2022.991061/pdf"
+  },
+  {
+   "id": "OA_W1979484948",
+   "title": "Inelastic Analysis and Thermal Fatigue Life Prediction of a Perforated Cylinder Based on the Effective Stress Concept",
+   "link": "https://www.jstage.jst.go.jp/article/jsms1963/52/3Appendix/52_3Appendix_9/_pdf"
+  },
+  {
+   "id": "OA_W4413474109",
+   "title": "Examination and verification of stress concentration related to the orientation of cutouts in plates.",
+   "link": "https://doi.org/10.56726/irjmets81598"
+  },
+  {
+   "id": "OA_W4304471414",
+   "title": "Multiple resonances in lossy acoustic black holes - theory and experiment",
+   "link": "https://espace2.etsmtl.ca/id/eprint/25712/1/Dupont-T-2023-25712.pdf"
+  },
+  {
+   "id": "OA_W2607303190",
+   "title": "An analytical model to determine fundamental frequency of rectangular plate having rectangular array of circular perforations",
+   "link": "https://www.extrica.com/article/14548/pdf"
+  },
+  {
+   "id": "OA_W7125114097",
+   "title": "Self\u2010Consistent Clustering Analysis for Homogenisation of Heterogeneous Plates",
+   "link": "https://arxiv.org/pdf/2508.20446"
+  },
+  {
+   "id": "OA_W2155782988",
+   "title": "Shape optimization in an elastic plate under remote shear: from single to interacting holes",
+   "link": "http://msp.org/jomms/2008/3-7/jomms-v3-n7-p08-s.pdf"
+  },
+  {
+   "id": "OA_W4387047742",
+   "title": "NONLINEAR BEHAVIOUR AND HOMOGENIZATION OF METAPLATES",
+   "link": "https://files.eccomasproceedia.org/papers/smart-2023/SM23_444134.pdf?mtime=20230927095950"
+  },
+  {
+   "id": "OA_W2124572211",
+   "title": "The boundary integral equation method with application to certain stress concentration problems in elasticity",
+   "link": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/47128EE167DBF5A572C964E08B91C5A0/S0334270000002733a.pdf/div-class-title-the-boundary-integral-equation-method-with-application-to-certain-stress-concentration-problems-in-elasticity-div.pdf"
+  },
+  {
+   "id": "OA_W3108744756",
+   "title": "Design, Construction and Performance Evaluation of a Manually Operated Meat Mincing Machine",
+   "link": "https://azojete.com.ng/index.php/azojete/article/download/345/246"
+  },
+  {
+   "id": "OA_W4399683624",
+   "title": "Analysis of Stress Intensity Factor in a Cracked Plate",
+   "link": "https://hrcak.srce.hr/file/459319"
+  },
+  {
+   "id": "OA_W7213536610",
+   "title": "Evaluating Stress Concentration Factor For A Finite Plate With Various Discontinuities Under Different Loading Conditions: A Critical Review",
+   "link": "https://journals.guni.ac.in/ojs/index.php/ujr/article/download/4/3"
+  },
+  {
+   "id": "OA_W7225723791",
+   "title": "A Discrete de Rham method for linear and nonlinear fourth-order plate models",
+   "link": "https://arxiv.org/pdf/2611.11312"
+  },
+  {
+   "id": "OA_W3116022177",
+   "title": "Air-Borne Sound Transmission through Triple-Leaf Walls: Modelling, Measurement and Optimization",
+   "link": "https://repository.library.carleton.ca/downloads/1g05fc42q"
+  },
+  {
+   "id": "OA_W4406847166",
+   "title": "Compilation of Stress Concentration Factors in the Vicinity of a Geometric Discontinuity in Structures",
+   "link": "https://doi.org/10.47745/auseme-2024-0001"
+  },
+  {
+   "id": "OA_W224598035",
+   "title": "Static test of the gas-cooled fast breeder reactor core support grid plate: comparison of experimental, analytical, and finite-element models",
+   "link": "https://www.osti.gov/servlets/purl/5226745"
+  },
+  {
+   "id": "OA_W4414184283",
+   "title": "A New Quadrilateral Finite Element Formulation for the Free Vibration Analysis of CNT-Reinforced Plates with Cutouts",
+   "link": "https://www.techscience.com/cmc/v85n2/63857/TSP_CMC_69709.pdf"
+  },
+  {
+   "id": "OA_W7226018260",
+   "title": "The norm, not the labels: training and evaluating finite-element surrogates for stress analysis in the energy norm",
+   "link": "https://arxiv.org/pdf/2611.14574"
+  },
+  {
+   "id": "OA_W7212315892",
+   "title": "Critical buckling load optimization of perforated functionally graded plates with multiple circular cutouts using the ritz method and genetic algorithm",
+   "link": "https://www.mechanicaljournals.com/mechanics-solids/article/68/7-2-6-354.pdf"
+  },
+  {
+   "id": "OA_W4406883279",
+   "title": "Mechanical Design Verification of CHASNUPP Bottom Nozzle",
+   "link": "http://www.thenucleuspak.org.pk/index.php/Nucleus/article/download/1267/808"
+  },
+  {
+   "id": "OA_W2095548633",
+   "title": "Pseudoelastic behaviour of perforated NiTi shape memory plates under tension",
+   "link": "https://api.research-repository.uwa.edu.au/ws/files/7390787/2014_Intermetallics_NiTi_Perforated.pdf"
+  },
+  {
+   "id": "OA_W7214918123",
+   "title": "PoliVEM: a Python-driven virtual element framework for computational solid mechanics",
+   "link": "https://arxiv.org/pdf/2609.35878"
+  },
+  {
+   "id": "OA_W2583239134",
+   "title": "Design and demonstration of an acoustic right-angle bend",
+   "link": "https://arxiv.org/pdf/1701.06974"
+  },
+  {
+   "id": "OA_W4407139674",
+   "title": "Numerical Modeling of Complex Geometry Thin Composite Structures under Vibrational Testing",
+   "link": "https://superfri.org/index.php/superfri/article/download/579/767"
+  },
+  {
+   "id": "OA_W4293414333",
+   "title": "Using Mechanical Metamaterials in Guitar Top Plates: A Numerical Study",
+   "link": "https://re.public.polimi.it/bitstream/11311/1233977/1/applsci-12-08619-v3.pdf"
+  },
+  {
+   "id": "OA_W3097493746",
+   "title": "Seismic model of the core support structure for the Gas-Cooled Fast Breeder Reactor",
+   "link": "https://www.osti.gov/servlets/purl/7277872"
+  },
+  {
+   "id": "OA_W7217450158",
+   "title": "Vibration Analysis of Perforated Composite Sandwich Plate",
+   "link": "https://journalofbabylon.com/index.php/JUBES/article/download/1722/1365"
+  },
+  {
+   "id": "OA_W3100611083",
+   "title": "Thermal stress analysis of the 300-MW(e) gas-cooled fast breeder reactor grid plate",
+   "link": "https://www.osti.gov/servlets/purl/6769777"
+  },
+  {
+   "id": "OA_W2791596788",
+   "title": "Research Committee on Riveted Joints: Abstract of Results of Experiments on Riveted Joints, with Their Applications to Practical Work",
+   "link": "https://archive.org/download/crossref-pre-1909-scholarly-works/10.1243%252Fpime_proc_1883_034_008_02.zip/10.1243%252Fpime_proc_1885_036_021_02.pdf"
+  },
+  {
+   "id": "OA_W1537726404",
+   "title": "Finite element analysis of laminated plates and shells, volume 1",
+   "link": "https://ntrs.nasa.gov/api/citations/19780016634/downloads/19780016634.pdf"
+  },
+  {
+   "id": "OA_W2602220577",
+   "title": "MODELLING OF THE VIBRO-ACOUSTIC TRANSMISSION ON MULTI-PLATE PERFORATED PANELS USING TWO-SCALE HOMOGENIZATION",
+   "link": "https://files.eccomasproceedia.org/papers/compdyn-2015/1337.pdf?mtime=20170329172244"
+  },
+  {
+   "id": "OA_W2326161976",
+   "title": "Matrix Method of Analysis of Ship Structure (II)",
+   "link": "https://www.jstage.jst.go.jp/article/jjasnaoe1952/1967/121/1967_121_150/_pdf"
+  },
+  {
+   "id": "OA_W4367160249",
+   "title": "Acoustic Simulations based on FVM Solution of the Helmholtz Equation",
+   "link": "https://doi.org/10.12700/aph.14.5.2017.5.9"
+  },
+  {
+   "id": "OA_W3114052683",
+   "title": "The method of numerical solution of the one stationary hydrodynamics problem in convective form in $L$-shaped domain",
+   "link": "http://crm.ics.org.ru/uploads/crmissues/crm_2020_6/2020_06_04.pdf"
+  },
+  {
+   "id": "OA_W3186492383",
+   "title": "A numerical method for solving the Oseen-type problem in an L-shaped domain",
+   "link": "https://en.num-meth.ru/index.php/journal/article/download/953/960"
+  },
+  {
+   "id": "OA_W7239712626",
+   "title": "Numerical approach for the one stationary nonlinear problem governing the flow of incompressible viscous fluid in L-shaped domain",
+   "link": "https://ceur-ws.org/Vol-2837/short2.pdf"
+  },
+  {
+   "id": "OA_W2095139809",
+   "title": "Verified Eigenvalue Evaluation for the Laplacian over Polygonal Domains of Arbitrary Shape",
+   "link": "https://arxiv.org/pdf/1204.4119v1"
+  },
+  {
+   "id": "OA_W2041610132",
+   "title": "Hypersingular integrals at a corner",
+   "link": "https://www.osti.gov/servlets/purl/10191573"
+  },
+  {
+   "id": "OA_W4221158809",
+   "title": "POLYLLA: polygonal meshing algorithm based on terminal-edge regions",
+   "link": "https://arxiv.org/pdf/2201.11925"
+  },
+  {
+   "id": "OA_W4400137660",
+   "title": "The eXtended virtual element method for elliptic problems with weakly singular solutions",
+   "link": "http://dx.doi.org/10.2172/2377294"
+  },
+  {
+   "id": "OA_W4399765860",
+   "title": "The eXtended virtual element method for elliptic problems with weakly singular solutions",
+   "link": "https://arxiv.org/pdf/2402.02902"
+  },
+  {
+   "id": "OA_W4396793939",
+   "title": "Data-based adaptive refinement of finite element thin plate spline",
+   "link": "https://arxiv.org/pdf/2302.10442"
+  },
+  {
+   "id": "OA_W4402071758",
+   "title": "Highly efficient NURBS-based isogeometric analysis for coupled nonlinear diffusion\u2013reaction equations with and without advection",
+   "link": "https://arxiv.org/pdf/2404.04017"
+  },
+  {
+   "id": "OA_W7202191089",
+   "title": "A Quadratic $C^0$ Interior Penalty Method for the von K\u00e1rm\u00e1n Obstacle Problem",
+   "link": "https://arxiv.org/pdf/2608.10507"
+  },
+  {
+   "id": "OA_W7212639068",
+   "title": "An Optimal IPDG Scheme for the Biharmonic Equation",
+   "link": "https://arxiv.org/pdf/2609.12675"
+  },
+  {
+   "id": "OA_W7239892799",
+   "title": "Verified two-sided bounds for the inf-sup constant of the divergence on planar polygons",
+   "link": "https://arxiv.org/pdf/2611.31734"
+  },
+  {
+   "id": "OA_W2523502770",
+   "title": "Application of projection-based interpolation algorithm for non-stationary problem",
+   "link": "https://journals.agh.edu.pl/csci/article/download/1536/1550"
+  },
+  {
+   "id": "OA_W2915335024",
+   "title": "Weigthed vector finite element method and its applications",
+   "link": "http://crm.ics.org.ru/uploads/crmissues/crm_2019_1/2019_01_04.pdf"
+  },
+  {
+   "id": "OA_W7135038288",
+   "title": "Identification problems for anisotropic time-fractional subdiffusion equations",
+   "link": "https://arxiv.org/pdf/2507.10315"
+  },
+  {
+   "id": "OA_W3017914790",
+   "title": "Parallel Multilevel Preconditioners for Problems of Thin Smooth Shells",
+   "link": "https://monarch.qucosa.de/api/qucosa%3A17518/attachment/ATT-0/"
+  },
+  {
+   "id": "OA_W4385143762",
+   "title": "Deep Ritz method with adaptive quadrature for linear elasticity",
+   "link": "https://www.sciencedirect.com/science/article/am/pii/S0045782523003535"
+  },
+  {
+   "id": "OA_W2167013195",
+   "title": "A locking-free $$hp$$ DPG method for linear elasticity with symmetric stresses",
+   "link": "https://arxiv.org/pdf/1106.4211"
+  },
+  {
+   "id": "OA_W4385276972",
+   "title": "Spectral Analysis of a Mixed Method for Linear Elasticity",
+   "link": "https://scholars.cityu.edu.hk/files/175183104/167928505.pdf"
+  },
+  {
+   "id": "OA_W2341446564",
+   "title": "Numerical Experiments for Multiscale Problems in Linear Elasticity",
+   "link": "https://infoscience.epfl.ch/bitstreams/ec5ad7ca-7ac8-4507-81f3-1475d99a6e77/download"
+  },
+  {
+   "id": "OA_W3198501706",
+   "title": "Displacement\u2010pseudostress formulation for the linear elasticity spectral problem",
+   "link": "https://arxiv.org/pdf/2101.09828"
+  },
+  {
+   "id": "OA_W3200846957",
+   "title": "Weighted Finite-Element Method for Elasticity Problems with Singularity",
+   "link": "https://www.intechopen.com/citation-pdf-url/58459"
+  },
+  {
+   "id": "OA_W4389201175",
+   "title": "Enriched virtual elements for plane elasticity with corner singularities",
+   "link": "https://boa.unimib.it/bitstream/10281/456898/4/Artioli-2024-Computational%20Mechanics-AAM.pdf"
+  },
+  {
+   "id": "OA_W3130457230",
+   "title": "Least-squares formulations for eigenvalue problems associated with linear elasticity",
+   "link": "https://www.sciencedirect.com/science/article/pii/S0898122120304831/pdf"
+  },
+  {
+   "id": "OA_W2897423412",
+   "title": "Mixed displacement\u2013rotation\u2013pressure formulations for linear elasticity",
+   "link": "https://www.sciencedirect.com/science/article/pii/S004578251830481X/pdf"
+  },
+  {
+   "id": "OA_W4409371981",
+   "title": "Locking-Free Hybrid High-Order Method for Linear Elasticity",
+   "link": "https://arxiv.org/pdf/2404.02768"
+  },
+  {
+   "id": "OA_W2765986040",
+   "title": "Equilibrated Stress Tensor Reconstruction and A Posteriori Error Estimation for Nonlinear Elasticity",
+   "link": "https://arxiv.org/pdf/1710.06649"
+  },
+  {
+   "id": "OA_W2229848436",
+   "title": "A priori and a posteriori error analyses of a pseudostress-based mixed formulation for linear elasticity",
+   "link": "https://repositorio.una.ac.cr/bitstreams/06b1963c-4433-4c6f-a9ee-5ab5d168b502/download"
+  },
+  {
+   "id": "OA_W2761971374",
+   "title": "Robust a posteriori error estimators for mixed approximation of nearly incompressible elasticity",
+   "link": "https://arxiv.org/pdf/1710.03328"
+  },
+  {
+   "id": "OA_W7220299467",
+   "title": "A note on the local discontinuous Galerkin method for linear problems in elasticity",
+   "link": "https://revistas.usm.cl/scientia/article/download/87/scientia_vol13_2006_7"
+  },
+  {
+   "id": "OA_W2147710193",
+   "title": "A domain decomposition method for boundary element approximations of the elasticity equations",
+   "link": "http://inf.ucv.ro/~ami/index.php/ami/article/download/752/502"
+  },
+  {
+   "id": "OA_W4292651664",
+   "title": "A Posteriori Analysis for a Mixed FEM Discretization of the Linear Elasticity Spectral Problem",
+   "link": "https://arxiv.org/pdf/2201.03658"
+  },
+  {
+   "id": "OA_W4367401280",
+   "title": "A virtual element method for the elasticity problem allowing small edges",
+   "link": "https://arxiv.org/pdf/2211.02792"
+  },
+  {
+   "id": "OA_W4387815602",
+   "title": "A Virtual Element Method for the Elasticity Spectral Problem Allowing for Small Edges",
+   "link": "https://arxiv.org/pdf/2303.00710"
+  },
+  {
+   "id": "OA_W7220199998",
+   "title": "Adaptive solutions of an augmented mixed finite elementscheme for linear elasticity",
+   "link": "https://revistas.usm.cl/scientia/article/download/85/scientia_vol13_2006_5"
+  },
+  {
+   "id": "OA_W4308453670",
+   "title": "On pressure robustness and independent determination of displacement and pressure in incompressible linear elasticity",
+   "link": "https://arxiv.org/pdf/2207.02615"
+  },
+  {
+   "id": "OA_W3190119209",
+   "title": "On the Spectrum of an Operator Associated with Least-Squares Finite Elements for Linear Elasticity",
+   "link": "https://arxiv.org/pdf/2108.04133"
+  },
+  {
+   "id": "OA_W4390902873",
+   "title": "Efficient and reliable divergence-conforming methods for an elasticity-poroelasticity interface problem",
+   "link": "https://arxiv.org/pdf/2306.11213"
+  },
+  {
+   "id": "OA_W3184669649",
+   "title": "Automated computation of topological derivatives with application to nonlinear elasticity and reaction\u2013diffusion problems",
+   "link": "https://arxiv.org/pdf/2107.09963"
+  },
+  {
+   "id": "OA_W7212971205",
+   "title": "Partition of unity a posteriori error estimators for the linear elasticity eigenvalue problem",
+   "link": "https://arxiv.org/pdf/2609.12865"
+  },
+  {
+   "id": "OA_W2021320407",
+   "title": "Low cost a posteriori error estimators for an augmented mixed FEM in linear elasticity",
+   "link": "https://bird.bcamath.org/bitstream/handle/20.500.11824/81/barrios-behrens-gonzalez-revised.pdf;jsessionid=D51BA2089BA3CCC27A0B777498B191B3?sequence=1"
+  },
+  {
+   "id": "OA_W2784078417",
+   "title": "Robust error estimation for lowest-order approximation of nearly incompressible elasticity",
+   "link": "https://arxiv.org/pdf/1801.04122"
+  },
+  {
+   "id": "OA_W4393856878",
+   "title": "STABILIZED TWO-GRID DISCRETIZATIONS OF LOCKING FREE FOR THE ELASTICITY EIGENVALUE PROBLEM",
+   "link": "http://www.jaac-online.com/data/article/jaac/preview/pdf/jaac-14-4-1831.pdf"
+  },
+  {
+   "id": "OA_W4226206934",
+   "title": "Locally refined quad meshing for linear elasticity problems based on convolutional neural networks",
+   "link": "https://arxiv.org/pdf/2203.07843"
+  },
+  {
+   "id": "OA_W3129374077",
+   "title": "An Adaptive Finite Element Scheme for the Hellinger\u2013Reissner Elasticity Mixed Eigenvalue Problem",
+   "link": "https://arxiv.org/pdf/2003.08062"
+  },
+  {
+   "id": "OA_W2964043692",
+   "title": "An Adaptive Hybrid Stress Transition Quadrilateral Finite Element Method for Linear Elasticity",
+   "link": "https://arxiv.org/pdf/1407.0602"
+  },
+  {
+   "id": "OA_W4406448981",
+   "title": "A Low-Rank QTT-based Finite Element Method for Elasticity Problems",
+   "link": "https://arxiv.org/pdf/2501.07778"
+  },
+  {
+   "id": "OA_W4405528507",
+   "title": "A Low-Rank QTT-based Finite Element Method for Elasticity Problems",
+   "link": "https://www.osti.gov/servlets/purl/2481547"
+  },
+  {
+   "id": "OA_W2971471202",
+   "title": "Quasi-optimal adaptive hybridized mixed finite element methods for linear elasticity",
+   "link": "https://arxiv.org/pdf/1909.02551"
+  },
+  {
+   "id": "OA_W4414900045",
+   "title": "A Novel Parameter-Free and Locking-Free Enriched Galerkin Method for Linear Elasticity",
+   "link": "https://arxiv.org/pdf/2505.18042"
+  },
+  {
+   "id": "OA_W1991889464",
+   "title": "Efficient recovery-based error estimation for the smoothed finite element method for smooth and singular linear elasticity",
+   "link": "https://arxiv.org/pdf/1203.1278"
+  },
+  {
+   "id": "OA_W2963514908",
+   "title": "Numerical assessment of two-level domain decomposition preconditioners for incompressible Stokes and elasticity equations",
+   "link": "https://epub.oeaw.ac.at/0xc1aa5576_0x003892f2.pdf"
+  },
+  {
+   "id": "OA_W4389983586",
+   "title": "Finite element analysis of the nearly incompressible linear elasticity eigenvalue problem with variable coefficients",
+   "link": "https://arxiv.org/pdf/2312.10715"
+  },
+  {
+   "id": "OA_W7126073431",
+   "title": "A locking-free mixed virtual element discretization for the two dimensional elasticity eigenvalue problem",
+   "link": "https://arxiv.org/pdf/2601.20807"
+  },
+  {
+   "id": "OA_W3032438865",
+   "title": "Partial Relaxation of \ud835\udc36 0 Vertex Continuity of Stresses of Conforming Mixed Finite Elements for the Elasticity Problem",
+   "link": "https://arxiv.org/pdf/1807.08090"
+  },
+  {
+   "id": "OA_W7139004611",
+   "title": "Interior Penalty Discontinuous Galerkin Methods for the Nearly Incompressible Elasticity Eigenvalue Problem with Heterogeneous Media",
+   "link": "https://arxiv.org/pdf/2402.17711"
+  },
+  {
+   "id": "OA_W3110938773",
+   "title": "Hypersingular boundary integral equations for plane orthotropic elasticity in terms of first-order stress functions",
+   "link": "https://doi.org/10.32973/jcam.2020.011"
+  },
+  {
+   "id": "OA_W3113131199",
+   "title": "A posteriori error estimates by weakly symmetric stress reconstruction for the Biot problem",
+   "link": "https://arxiv.org/pdf/2010.09318"
+  },
+  {
+   "id": "OA_W2904291448",
+   "title": "Area-Preserving Mapping of 3D Carotid Ultrasound Images Using Density-Equalizing Reference Map",
+   "link": "https://arxiv.org/pdf/1812.03434"
+  },
+  {
+   "id": "OA_W2965742233",
+   "title": "Extended virtual element method for the Laplace problem with singularities and discontinuities",
+   "link": "https://www.osti.gov/servlets/purl/1844125"
+  },
+  {
+   "id": "OA_W7164054259",
+   "title": "ND-TNN: Tensor-Neural-Network Approximation for High-Dimensional Nonlocal Diffusion Models",
+   "link": "https://arxiv.org/pdf/2606.08685"
+  },
+  {
+   "id": "OA_W4378770441",
+   "title": "A Reissner-Mindlin plate formulation using symmetric Hu-Zhang elements via polytopal transformations",
+   "link": "https://arxiv.org/pdf/2305.17249"
+  },
+  {
+   "id": "OA_W7166842904",
+   "title": "Efficient finite element quadrature on immersed voxel data",
+   "link": "https://www.researchsquare.com/article/rs-10093795/latest.pdf"
+  },
+  {
+   "id": "OA_W4399428324",
+   "title": "Astral: training physics-informed neural networks with error majorants",
+   "link": "https://arxiv.org/pdf/2406.02645"
+  },
+  {
+   "id": "OA_W7171862218",
+   "title": "A Stable Adaptive RBF-Meshless Collocation Framework for Nonlinear Elliptic Boundary Value Problems in Irregular Geometries with A Posteriori Error Control",
+   "link": "https://www.researchsquare.com/article/rs-10515445/latest.pdf"
+  },
+  {
+   "id": "OA_W4313493211",
+   "title": "Mixed methods and lower eigenvalue bounds",
+   "link": "https://arxiv.org/pdf/2401.04519"
+  },
+  {
+   "id": "OA_W4399554202",
+   "title": "Lower eigenvalue bounds with hybrid high-order methods",
+   "link": "https://arxiv.org/pdf/2406.06244"
+  },
+  {
+   "id": "OA_W4323660177",
+   "title": "A locking-free discontinuous Galerkin method for linear elastic Steklov eigenvalue problem",
+   "link": "https://arxiv.org/pdf/2212.12916"
+  },
+  {
+   "id": "OA_W2023338596",
+   "title": "Partitioned treatment of uncertainty in coupled domain problems: A separated representation approach",
+   "link": "https://arxiv.org/pdf/1305.6818"
+  },
+  {
+   "id": "OA_W2792448372",
+   "title": "A higher\u2010order equilibrium finite element method",
+   "link": "https://arxiv.org/pdf/1605.05444"
+  },
+  {
+   "id": "OA_W239592253",
+   "title": "On the equivalence between the cell-based smoothed finite element method and the virtual element method",
+   "link": "https://arxiv.org/pdf/1407.1909"
+  },
+  {
+   "id": "OA_W2584043331",
+   "title": "Real-Time Error Control for Surgical Simulation",
+   "link": "https://arxiv.org/pdf/1610.02570"
+  },
+  {
+   "id": "OA_W7167838756",
+   "title": "Least-Squares finite element methods for nonlinear problems: A unified framework",
+   "link": "https://arxiv.org/pdf/2503.18739"
+  },
+  {
+   "id": "OA_W4402976548",
+   "title": "Finite element analysis for the Navier-Lam\u00e9 eigenvalue problem",
+   "link": "https://arxiv.org/pdf/2209.11825"
+  },
+  {
+   "id": "OA_W4389815509",
+   "title": "A low-rank solver for conforming multipatch Isogeometric Analysis",
+   "link": "https://arxiv.org/pdf/2312.08736"
+  },
+  {
+   "id": "OA_W7214049665",
+   "title": "The transposition method in saddle-point problems",
+   "link": "https://arxiv.org/pdf/2609.24478"
+  },
+  {
+   "id": "OA_W3128582387",
+   "title": "Hierarchical a posteriori error estimation of Bank\u2013Weiser type in the FEniCS Project",
+   "link": "https://arxiv.org/pdf/2102.04360"
+  },
+  {
+   "id": "OA_W4405289944",
+   "title": "Matrix-Free Implementation of the Non-Nested Multigrid Method",
+   "link": "https://arxiv.org/pdf/2412.10910"
+  },
+  {
+   "id": "OA_W2104985077",
+   "title": "A Computationally Efficient Meshless Local Petrov-Galerkin Method for Axisymmetric Problems",
+   "link": "https://ntrs.nasa.gov/api/citations/20030065139/downloads/20030065139.pdf"
+  },
+  {
+   "id": "OA_W4319042408",
+   "title": "On the geometry transferability of the hybrid iterative numerical solver for differential equations",
+   "link": "https://arxiv.org/pdf/2210.17392"
+  },
+  {
+   "id": "OA_W2787705472",
+   "title": "Computation of Transmission Eigenvalues for Elastic Waves",
+   "link": "https://arxiv.org/pdf/1802.03687"
+  },
+  {
+   "id": "OA_W2618690083",
+   "title": "Residual-based a posteriori error analysis for symmetric mixed Arnold\u2013Winther FEM",
+   "link": "https://ris.utwente.nl/ws/files/183722569/Carstensen2019_Article_Residual_basedAPosterioriError.pdf"
+  },
+  {
+   "id": "OA_W4400267806",
+   "title": "Level set-fitted polytopal meshes with application to structural topology optimization",
+   "link": "https://arxiv.org/pdf/2309.11389"
+  },
+  {
+   "id": "OA_W2993648899",
+   "title": "Ultra-weak symmetry of stress for augmented mixed finite element formulations in continuum mechanics",
+   "link": "https://researchmgt.monash.edu/ws/files/294178428/292875347_oa.pdf"
+  },
+  {
+   "id": "OA_W2799576342",
+   "title": "Two low-order nonconforming finite element methods for the Stokes flow in three dimensions",
+   "link": "https://arxiv.org/pdf/1710.06682"
+  },
+  {
+   "id": "OA_W4407231024",
+   "title": "The Isotropic Material Design methods with the cost expressed by the Lp-norm",
+   "link": "https://arxiv.org/pdf/2502.03161"
+  },
+  {
+   "id": "OA_W7169602373",
+   "title": "A Posteriori Error Analysis of a Virtual Element Method for Stress-assisted Diffusion Problems",
+   "link": "https://arxiv.org/pdf/2504.00648"
+  },
+  {
+   "id": "OA_W7224870080",
+   "title": "A Hybrid Physics-informed holomorphic neural networks Method",
+   "link": "https://arxiv.org/pdf/2610.38269"
+  },
+  {
+   "id": "OA_W4407255231",
+   "title": "Elastic Interaction of Pressurized Cavities in Hyperelastic Media: Attraction and Repulsion",
+   "link": "https://arxiv.org/pdf/2501.07664"
+  },
+  {
+   "id": "OA_W3015506814",
+   "title": "The surrogate matrix methodology: Accelerating isogeometric analysis of waves",
+   "link": "https://arxiv.org/pdf/2004.05197"
+  },
+  {
+   "id": "OA_W4396912126",
+   "title": "Finite kinematics diffuse interface mechanics coupled to solid composite propellant deflagration",
+   "link": "https://engrxiv.org/preprint/download/3413/6577/5297"
+  },
+  {
+   "id": "OA_W4404468356",
+   "title": "Kolmogorov\u2013Arnold-Informed neural network: A physics-informed deep learning framework for solving forward and inverse problems based on Kolmogorov\u2013Arnold Networks",
+   "link": "https://arxiv.org/pdf/2406.11045"
+  },
+  {
+   "id": "OA_W3048769302",
+   "title": "A virtual element formulation for general element shapes",
+   "link": "https://repo.uni-hannover.de/bitstreams/78f9edc6-c4c3-4245-acde-c3a26bdbfef9/download"
+  },
+  {
+   "id": "OA_W4316127176",
+   "title": "Evolving microstructures in relaxed continuum damage mechanics for the modeling of strain softening",
+   "link": "https://arxiv.org/pdf/2208.14695"
+  },
+  {
+   "id": "OA_W2883514886",
+   "title": "Large deformation mixed finite elements for smart structures",
+   "link": "https://arxiv.org/pdf/1807.11270"
+  },
+  {
+   "id": "OA_W3157127629",
+   "title": "Unsupervised discovery of interpretable hyperelastic constitutive laws",
+   "link": "https://arxiv.org/pdf/2010.13496"
+  },
+  {
+   "id": "OA_W7163012687",
+   "title": "Solid Mechanics Segregated Solver Acceleration With Jacobian\u2010Free Newton\u2010Krylov",
+   "link": "https://www.dora.lib4ri.ch/psi/dload/psi:87053/PDF/view"
+  },
+  {
+   "id": "OA_W2964010774",
+   "title": "A framework for coupled deformation\u2013diffusion analysis with application to degradation/healing",
+   "link": "https://arxiv.org/pdf/1106.2327"
+  },
+  {
+   "id": "OA_W4408764978",
+   "title": "Fusion\u2010Based Constitutive Model (FuCe): Toward Model\u2010Data Augmentation in Constitutive Modeling",
+   "link": "https://arxiv.org/pdf/2411.03318"
+  },
+  {
+   "id": "OA_W2943014739",
+   "title": "Gradient-enhanced continuum models of healing in damaged soft tissues",
+   "link": "https://arxiv.org/pdf/1912.07434"
+  },
+  {
+   "id": "OA_W4414910682",
+   "title": "FElupe: Finite element analysis for continuum mechanics of solid bodies",
+   "link": "https://joss.theoj.org/papers/10.21105/joss.09160.pdf"
+  },
+  {
+   "id": "OA_W7163217146",
+   "title": "Deep energy method with large language model-assisted geometry modeling: an open-source streamlit-based platform for solving variational PDEs",
+   "link": "https://arxiv.org/pdf/2602.07838"
+  },
+  {
+   "id": "OA_W7134805407",
+   "title": "Fully data-driven inverse characterization of heterogeneous materials with hyper-network neural ODEs",
+   "link": "https://arxiv.org/pdf/2506.08146"
+  },
+  {
+   "id": "OA_W7164152901",
+   "title": "A Constrained Natural-Language Interface for Variational Multi-Physics Finite Element Simulations in FEniCS",
+   "link": "https://arxiv.org/pdf/2606.10928"
+  },
+  {
+   "id": "OA_W7125977310",
+   "title": "Automated discovery of effective material models for nonhomogeneous hyperelastic materials",
+   "link": "https://www.researchsquare.com/article/rs-6963603/latest.pdf"
+  },
+  {
+   "id": "OA_W3107691001",
+   "title": "ADCME: Learning Spatially-varying Physical Fields using Deep Neural Networks",
+   "link": "https://arxiv.org/pdf/2011.11955"
+  },
+  {
+   "id": "OA_W4411126607",
+   "title": "A Physics-Informed Deep Learning Deformable Medical Image Registration Method Based on Neural ODEs",
+   "link": "https://ora.ox.ac.uk/objects/uuid:01cfcf23-74ab-4883-88d2-dee066d57bb5/files/rgm80hx07g"
+  },
+  {
+   "id": "OA_W4280584675",
+   "title": "NN-EUCLID: Deep-learning hyperelasticity without stress data",
+   "link": "https://arxiv.org/pdf/2205.06664"
+  },
+  {
+   "id": "OA_W2011250557",
+   "title": "AN EXPLICIT SOLUTION ALGORITHM FOR COHESIVE CRACK MODEL AND ITS EVALUATION",
+   "link": "https://www.jstage.jst.go.jp/article/jsceja/64/3/64_3_627/_pdf"
+  },
+  {
+   "id": "OA_W4399152082",
+   "title": "Deterministic and statistical calibration of constitutive models from full-field data with parametric physics-informed neural networks",
+   "link": "https://arxiv.org/pdf/2405.18311"
+  },
+  {
+   "id": "OA_W7133133453",
+   "title": "Kolmogorov-Arnold networks for data-driven, physics-informed, and deep-operator learning: a review, synthesis, and new analysis",
+   "link": "https://arxiv.org/pdf/2507.22959"
+  },
+  {
+   "id": "OA_W7237272754",
+   "title": "Constitutive Kolmogorov-Arnold Networks in Finite Element Model Updating: Closed-Form Hyperelastic Strain Energies from Heterogeneous Experiments",
+   "link": "https://arxiv.org/pdf/2611.26528"
+  },
+  {
+   "id": "OA_W7212384402",
+   "title": "WINO: A weak-form physics informed neural operator for hyperelasticity on variable domains",
+   "link": "https://arxiv.org/pdf/2605.24651"
+  },
+  {
+   "id": "OA_W2977069230",
+   "title": "Second-order cone interior-point method for quasistatic and moderate dynamic cohesive fracture",
+   "link": "https://arxiv.org/pdf/1909.10641"
+  },
+  {
+   "id": "OA_W4409538315",
+   "title": "Mechanical state estimation with a Polynomial-Chaos-Based Statistical Finite Element Method",
+   "link": "https://arxiv.org/pdf/2412.05037"
+  },
+  {
+   "id": "OA_W4416021316",
+   "title": "A physics-informed neural network for modeling fracture without gradient damage: Formulation, application, and assessment",
+   "link": "https://arxiv.org/pdf/2507.07272"
+  },
+  {
+   "id": "OA_W7122968079",
+   "title": "h p -adaptive finite element simulation of a static anti-plane shear crack in a nonlinear strain-limiting elastic solid",
+   "link": "https://arxiv.org/pdf/2507.23195"
+  },
+  {
+   "id": "OA_W3045572195",
+   "title": "Development and Characterisation of Stimuli-Responsive Waterborne Pressure-Sentitive Adhesives",
+   "link": "https://openresearch.surrey.ac.uk/view/delivery/44SUR_INST/12138636020002346/13140680810002346"
+  },
+  {
+   "id": "OA_W2618917969",
+   "title": "Electromechanical Modeling and Simulation of Thin Cardiac Tissue Constructs",
+   "link": "https://duepublico2.uni-due.de/servlets/MCRFileNodeServlet/duepublico_derivate_00040948/DissFrotscher.pdf"
+  },
+  {
+   "id": "OA_W7128475925",
+   "title": "FEM-Informed Hypergraph Neural Networks for Efficient Elastoplasticity",
+   "link": "https://arxiv.org/pdf/2602.07364"
+  },
+  {
+   "id": "OA_W7239421726",
+   "title": "Sparse Constitutive Neural Networks for Hyperelasticity",
+   "link": "https://arxiv.org/pdf/2611.30378"
+  },
+  {
+   "id": "OA_W4321600740",
+   "title": "Grayscale Digital Light Processing Gradient Printing for Stress Concentration Reduction and Material Toughness Enhancement",
+   "link": "https://www.osti.gov/servlets/purl/2311651"
+  },
+  {
+   "id": "OA_W2797394941",
+   "title": "Static bistability of spherical caps",
+   "link": "https://ora.ox.ac.uk/objects/uuid:a5ce3c60-615a-4c54-a687-2b356541c01b/files/m309241fe3860e6fb3b978934ae4b6098"
+  },
+  {
+   "id": "OA_W4390144485",
+   "title": "Leveraging the Snap Buckling of Bistable Magnetic Shells to Design a Refreshable Braille Dot",
+   "link": "https://arxiv.org/pdf/2307.10933"
+  },
+  {
+   "id": "OA_W7118189198",
+   "title": "Multi-field decomposed hyper-reduced order modeling of damage-plasticity simulations",
+   "link": "https://arxiv.org/pdf/2508.19957"
+  },
+  {
+   "id": "OA_W3003859396",
+   "title": "Computational shape optimisation for a gradient-enhanced continuum damage model",
+   "link": "http://eldorado.tu-dortmund.de/bitstreams/fad3e39b-3afd-48c5-bb79-041ca0156f65/download"
+  },
+  {
+   "id": "OA_W4413003483",
+   "title": "Empirical Hyper Element Integration Method (EHEIM) with unified integration criteria for efficient hyper-reduced FE2 simulations",
+   "link": "https://arxiv.org/pdf/2503.19483"
+  },
+  {
+   "id": "OA_W2939290741",
+   "title": "Computational modeling and remodeling of human eye tissues as biomechanical structures at multiple scales",
+   "link": "http://hss-opus.ub.ruhr-uni-bochum.de/opus4/files/2028/diss.pdf"
+  },
+  {
+   "id": "OA_W4417430575",
+   "title": "Physics\u2010Informed Graph Neural Networks to Reconstruct Local Fields Considering Finite Strain Hyperelasticity",
+   "link": "https://arxiv.org/pdf/2507.05291"
+  },
+  {
+   "id": "OA_W3074703398",
+   "title": "Topology optimization and 3D printing of large deformation compliant mechanisms for straining biological tissues",
+   "link": "https://arxiv.org/pdf/2008.08902"
+  },
+  {
+   "id": "OA_W2985036096",
+   "title": "Development of a non-ordinary state-based peridynamics solver",
+   "link": "https://repository.bilkent.edu.tr/bitstreams/901b3282-7b03-4b8a-b1af-9e414f41e9f4/download"
+  },
+  {
+   "id": "OA_W4410840274",
+   "title": "Can KAN CANs? Input-convex Kolmogorov-Arnold Networks (KANs) as hyperelastic constitutive artificial neural networks (CANs)",
+   "link": "https://arxiv.org/pdf/2503.05617"
+  },
+  {
+   "id": "OA_W7167503181",
+   "title": "Lattice\u2010Spring Analogy for Isotropic Elasticity",
+   "link": "https://arxiv.org/pdf/2605.15209"
+  },
+  {
+   "id": "OA_W7163016830",
+   "title": "A versatile FEM framework with native GPU scalability via globally-applied AD",
+   "link": "https://arxiv.org/pdf/2602.12365"
+  },
+  {
+   "id": "OA_W2110284698",
+   "title": "DAMAGE AND MATERIAL IDENTIFICATION USING INVERSE ANALYSIS",
+   "link": "https://uwindsor.scholaris.ca/bitstreams/2f828ce1-38f5-406b-83a9-70d5cdce0edd/download"
+  },
+  {
+   "id": "OA_W4402082828",
+   "title": "Hierarchical rank-one sequence convexification for the relaxation of variational problems with microstructures",
+   "link": "https://arxiv.org/pdf/2405.16866"
+  },
+  {
+   "id": "OA_W7211991454",
+   "title": "Beyond Residuals: Energy based solutions of partial differential equations using scientific machine learning",
+   "link": "https://arxiv.org/pdf/2609.08239"
+  },
+  {
+   "id": "OA_W3034547484",
+   "title": "Frontiers in Mortar Methods for Isogeometric Analysis",
+   "link": "https://arxiv.org/pdf/2006.06677"
+  },
+  {
+   "id": "OA_W4406160160",
+   "title": "Gradient-enhanced ductile fracture constitutive modeling in implicit two-scale finite element analysis",
+   "link": "https://mdr.nims.go.jp/filesets/399f8cd6-d0df-435f-bde8-de978c17e394/download"
+  },
+  {
+   "id": "OA_W4413003572",
+   "title": "Finite elements of multiscale mixtures (FE2M) in three dimensions: theory, numerical implementation, and analyses",
+   "link": "https://www.researchsquare.com/article/rs-4414761/latest.pdf"
+  },
+  {
+   "id": "OA_W4405253941",
+   "title": "Polyhedral Discretizations for Elliptic PDEs",
+   "link": "https://arxiv.org/pdf/2412.06164"
+  },
+  {
+   "id": "OA_W125998274",
+   "title": "Experimental and numerical investigations on the fluid contribution to the tensile-compressive mechanical behavior of the bovine periodontal ligament",
+   "link": "https://infoscience.epfl.ch/record/117925/files/EPFL_TH4065.pdf"
+  },
+  {
+   "id": "OA_W2286628183",
+   "title": "Design of novel fixators for percutaneous annuloplasty: optimization procedures and supporting experiments",
+   "link": "https://mcgill.scholaris.ca/bitstreams/e0402003-8115-4823-8d7d-bd3cec77e41d/download"
+  },
+  {
+   "id": "OA_W4253748260",
+   "title": "Discrete gradient method in solid mechanics",
+   "link": "https://iro.uiowa.edu/view/delivery/01IOWA_INST/12730527770002771/13730786610002771"
+  },
+  {
+   "id": "OA_W2891675226",
+   "title": "Shaft-hub press fit subjected to couples and radial forces: analytical evaluation of the shaft-hub detachment loading",
+   "link": "https://msp.org/jomms/2018/13-3/jomms-v13-n3-p03-s.pdf"
+  }
+ ],
+ "data_screen_pass": [
+  {
+   "id": "OA_W2344177846",
+   "title": "Simulation of cracks in linear elastic solids using higher order Particle Discretization Scheme-FEM",
+   "nu": "Poisson's ratio of 0.33",
+   "E": "Young's modulus of 1"
+  },
+  {
+   "id": "OA_W4393089345",
+   "title": "Phase-Field Based Peridynamics Implementation to Model Blast-Induced Fracture in Brittle Solids",
+   "nu": "Poisson's ratio = 1/3",
+   "E": "Young's modulus (GPa) = 1"
+  },
+  {
+   "id": "OA_W4400322079",
+   "title": "A finite deformation micropolar peridynamic theory and its application to metamaterials",
+   "nu": "\u03bd = 0.4516",
+   "E": "E = 7"
+  },
+  {
+   "id": "OA_W2534375541",
+   "title": "Analysis of Dual Boundary Element in Shape Optimization",
+   "nu": "\u03bd = 0.3",
+   "E": "E = 2"
+  },
+  {
+   "id": "OA_W7235951458",
+   "title": "OpenPINN/PINO: An Extensible Open-Source Framework for Agent-Assisted Physics-Informed Neural Networks and Neural Operators",
+   "nu": "\u03bd = 0.02",
+   "E": "E = 2"
+  },
+  {
+   "id": "OA_W7134944330",
+   "title": "One-Way Thermo-Mechanical Coupled System Identification Using Displacement and Temperature Measurements",
+   "nu": "Poisson's ratio \u03bd = 0.3",
+   "E": "E\n= 0"
+  },
+  {
+   "id": "OA_W2906840562",
+   "title": "Homogenization of the vibro\u2013acoustic transmission on perforated plates",
+   "nu": "Poisson ration \u03bd = 0.35",
+   "E": "Young modulus E = 7"
+  },
+  {
+   "id": "OA_W4235762963",
+   "title": "OS01F009 Stress Separation of Interferometrically Measured Isopachics in a Perforated Plate",
+   "nu": "Poisson's ratio is \u03bd = 0.3",
+   "E": "E = 3"
+  },
+  {
+   "id": "OA_W339482293",
+   "title": "Stress analysis of perforated plates and plates with single and clustered nozzles. [TABLES, PEBBLES, INTRTIE, NONLIN, and CONVERT codes]",
+   "nu": "Poisson's ratio = .285",
+   "E": "e = 1"
+  },
+  {
+   "id": "OA_W2787995050",
+   "title": "Platonic crystal with low-frequency locally-resonant spiral structures: wave trapping, transmission amplification, shielding and edge waves",
+   "nu": "\u03bd = 0.3",
+   "E": "E = 2"
+  },
+  {
+   "id": "OA_W2916984235",
+   "title": "Homogenization and free-vibration analysis of elastic metamaterial plates by Carrera Unified Formulation finite elements",
+   "nu": "\u03bd = 0.4",
+   "E": "E = 3"
+  },
+  {
+   "id": "OA_W4387047742",
+   "title": "NONLINEAR BEHAVIOUR AND HOMOGENIZATION OF METAPLATES",
+   "nu": "Poisson's ratio \u03bd = 0.3",
+   "E": "Young's modulus E = 1"
+  },
+  {
+   "id": "OA_W7214918123",
+   "title": "PoliVEM: a Python-driven virtual element framework for computational solid mechanics",
+   "nu": "\u03bd = 0.3",
+   "E": "Young modulus EY = 1"
+  },
+  {
+   "id": "OA_W4407139674",
+   "title": "Numerical Modeling of Complex Geometry Thin Composite Structures under Vibrational Testing",
+   "nu": "\u03bd = 0.23",
+   "E": "e = 2"
+  },
+  {
+   "id": "OA_W4385276972",
+   "title": "Spectral Analysis of a Mixed Method for Linear Elasticity",
+   "nu": "\u03bd = 0.35",
+   "E": "Young Modulus E = 1"
+  },
+  {
+   "id": "OA_W3198501706",
+   "title": "Displacement\u2010pseudostress formulation for the linear elasticity spectral problem",
+   "nu": "\u03bd = 0.35",
+   "E": "Young's modulus E = 1"
+  },
+  {
+   "id": "OA_W2897423412",
+   "title": "Mixed displacement\u2013rotation\u2013pressure formulations for linear elasticity",
+   "nu": "\u03bd = 0.5",
+   "E": "Young modulus E = 1"
+  },
+  {
+   "id": "OA_W4409371981",
+   "title": "Locking-Free Hybrid High-Order Method for Linear Elasticity",
+   "nu": "Poisson ratio \u03bd = 0.4999",
+   "E": "Young's modulus E = 1"
+  },
+  {
+   "id": "OA_W2229848436",
+   "title": "A priori and a posteriori error analyses of a pseudostress-based mixed formulation for linear elasticity",
+   "nu": "\u03bd = 0.4900",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W4292651664",
+   "title": "A Posteriori Analysis for a Mixed FEM Discretization of the Linear Elasticity Spectral Problem",
+   "nu": "\u03bd = 0.35",
+   "E": "Young's modulus E = 1"
+  },
+  {
+   "id": "OA_W4367401280",
+   "title": "A virtual element method for the elasticity problem allowing small edges",
+   "nu": "\u03bd = 0.49",
+   "E": "Young modulus E = 1"
+  },
+  {
+   "id": "OA_W4387815602",
+   "title": "A Virtual Element Method for the Elasticity Spectral Problem Allowing for Small Edges",
+   "nu": "\u03bd = 0.49",
+   "E": "Young's modulus \u039b = 1"
+  },
+  {
+   "id": "OA_W7220199998",
+   "title": "Adaptive solutions of an augmented mixed finite elementscheme for linear elasticity",
+   "nu": "\u03bd = 0.4900",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W4308453670",
+   "title": "On pressure robustness and independent determination of displacement and pressure in incompressible linear elasticity",
+   "nu": "Poisson's ratio6 of \u03bd = 0.49999995",
+   "E": "e = 0"
+  },
+  {
+   "id": "OA_W2021320407",
+   "title": "Low cost a posteriori error estimators for an augmented mixed FEM in linear elasticity",
+   "nu": "\u03bd = 0.4900",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W2784078417",
+   "title": "Robust error estimation for lowest-order approximation of nearly incompressible elasticity",
+   "nu": "\u03bd = 0.49999",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W4393856878",
+   "title": "STABILIZED TWO-GRID DISCRETIZATIONS OF LOCKING FREE FOR THE ELASTICITY EIGENVALUE PROBLEM",
+   "nu": "Poisson ratio \u03bd = 0.49999",
+   "E": "E = 3"
+  },
+  {
+   "id": "OA_W4226206934",
+   "title": "Locally refined quad meshing for linear elasticity problems based on convolutional neural networks",
+   "nu": "\u03bd = 0.3",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W4414900045",
+   "title": "A Novel Parameter-Free and Locking-Free Enriched Galerkin Method for Linear Elasticity",
+   "nu": "Poisson ratio\n\u03bd = 0.499999975",
+   "E": "Young modulus E = 1"
+  },
+  {
+   "id": "OA_W1991889464",
+   "title": "Efficient recovery-based error estimation for the smoothed finite element method for smooth and singular linear elasticity",
+   "nu": "Poisson's ratio \u03bd = 0.3",
+   "E": "E=3"
+  },
+  {
+   "id": "OA_W2963514908",
+   "title": "Numerical assessment of two-level domain decomposition preconditioners for incompressible Stokes and elasticity equations",
+   "nu": "\u03bd = 0.4999",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W4389983586",
+   "title": "Finite element analysis of the nearly incompressible linear elasticity eigenvalue problem with variable coefficients",
+   "nu": "\u03bd = 0.35",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W7126073431",
+   "title": "A locking-free mixed virtual element discretization for the two dimensional elasticity eigenvalue problem",
+   "nu": "\u03bd = 0.5",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W3032438865",
+   "title": "Partial Relaxation of \ud835\udc36 0 Vertex Continuity of Stresses of Conforming Mixed Finite Elements for the Elasticity Problem",
+   "nu": "Poisson's ratio \u03bd = 0.499",
+   "E": "e = 0"
+  },
+  {
+   "id": "OA_W7139004611",
+   "title": "Interior Penalty Discontinuous Galerkin Methods for the Nearly Incompressible Elasticity Eigenvalue Problem with Heterogeneous Media",
+   "nu": "Poisson ratio is taken\nto be \u03bd = 0.35",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W4378770441",
+   "title": "A Reissner-Mindlin plate formulation using symmetric Hu-Zhang elements via polytopal transformations",
+   "nu": "\u03bd = 0.3",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W7166842904",
+   "title": "Efficient finite element quadrature on immersed voxel data",
+   "nu": "Poisson's ratio is assumed to be \u03bd = 0.3",
+   "E": "Young's modulus of E = 2"
+  },
+  {
+   "id": "OA_W2792448372",
+   "title": "A higher\u2010order equilibrium finite element method",
+   "nu": "Poisson's ratio, which is set to \u03bd = 0.3",
+   "E": "Young's modulus, which is set to E = 1"
+  },
+  {
+   "id": "OA_W239592253",
+   "title": "On the equivalence between the cell-based smoothed finite element method and the virtual element method",
+   "nu": "Poisson's ratio \u03bd = 0.3",
+   "E": "Young's modulus, E = 3"
+  },
+  {
+   "id": "OA_W4389815509",
+   "title": "A low-rank solver for conforming multipatch Isogeometric Analysis",
+   "nu": "\u03bd = 0.3",
+   "E": "e = 0"
+  },
+  {
+   "id": "OA_W4405289944",
+   "title": "Matrix-Free Implementation of the Non-Nested Multigrid Method",
+   "nu": "Poisson's ratio \u03bd = 0.3",
+   "E": "Young's modulus E = 2"
+  },
+  {
+   "id": "OA_W2104985077",
+   "title": "A Computationally Efficient Meshless Local Petrov-Galerkin Method for Axisymmetric Problems",
+   "nu": "Poisson's ratio, \u03bd =0.3",
+   "E": "Young's\nmodulus, E = 1"
+  },
+  {
+   "id": "OA_W2618690083",
+   "title": "Residual-based a posteriori error analysis for symmetric mixed Arnold\u2013Winther FEM",
+   "nu": "Poisson ratio \u03bd = 0.3",
+   "E": "E = 0"
+  },
+  {
+   "id": "OA_W2993648899",
+   "title": "Ultra-weak symmetry of stress for augmented mixed finite element formulations in continuum mechanics",
+   "nu": "\u03bd = 0.4900",
+   "E": "Young modulus\n\n123\n\n\f2\n\nPage 18 of 2"
+  },
+  {
+   "id": "OA_W3015506814",
+   "title": "The surrogate matrix methodology: Accelerating isogeometric analysis of waves",
+   "nu": "\u03bd = 0.35",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W4404468356",
+   "title": "Kolmogorov\u2013Arnold-Informed neural network: A physics-informed deep learning framework for solving forward and inverse problems based on Kolmogorov\u2013Arnold Networks",
+   "nu": "Poisson's ratio \u03bd = 0.3",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W3048769302",
+   "title": "A virtual element formulation for general element shapes",
+   "nu": "Poisson ratio \u03bd\u0302 is kept constant as \u03bd\u0302 ",
+   "E": "e=1"
+  },
+  {
+   "id": "OA_W3107691001",
+   "title": "ADCME: Learning Spatially-varying Physical Fields using Deep Neural Networks",
+   "nu": "Poisson's ratio \u03bd = 0.3",
+   "E": "Young's modulus E(x) and a Poisson's rat"
+  },
+  {
+   "id": "OA_W4399152082",
+   "title": "Deterministic and statistical calibration of constitutive models from full-field data with parametric physics-informed neural networks",
+   "nu": "Poisson's ratio \u03bd = 0.3",
+   "E": "Young's modulus E = 2"
+  },
+  {
+   "id": "OA_W7133133453",
+   "title": "Kolmogorov-Arnold networks for data-driven, physics-informed, and deep-operator learning: a review, synthesis, and new analysis",
+   "nu": "\u03bd = 0.3",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W7212384402",
+   "title": "WINO: A weak-form physics informed neural operator for hyperelasticity on variable domains",
+   "nu": "Poisson ratio are E = 10, \u03bd = 0.3",
+   "E": "Young's modulus and the Poisson ratio ar"
+  },
+  {
+   "id": "OA_W4409538315",
+   "title": "Mechanical state estimation with a Polynomial-Chaos-Based Statistical Finite Element Method",
+   "nu": "Poisson's ratio is \u03bd = 0.5",
+   "E": "Young's modulus, with a predefined \u03c1 = 1"
+  },
+  {
+   "id": "OA_W3045572195",
+   "title": "Development and Characterisation of Stimuli-Responsive Waterborne Pressure-Sentitive Adhesives",
+   "nu": "Poisson's ratio v=0.5",
+   "E": "E = 2"
+  },
+  {
+   "id": "OA_W2618917969",
+   "title": "Electromechanical Modeling and Simulation of Thin Cardiac Tissue Constructs",
+   "nu": "\u03bd = 0.3",
+   "E": "E =\n2"
+  },
+  {
+   "id": "OA_W2797394941",
+   "title": "Static bistability of spherical caps",
+   "nu": "\u03bd = 0.5",
+   "E": "E = 0"
+  },
+  {
+   "id": "OA_W4413003483",
+   "title": "Empirical Hyper Element Integration Method (EHEIM) with unified integration criteria for efficient hyper-reduced FE2 simulations",
+   "nu": "\u03bd = 0.3",
+   "E": "e=1"
+  },
+  {
+   "id": "OA_W2939290741",
+   "title": "Computational modeling and remodeling of human eye tissues as biomechanical structures at multiple scales",
+   "nu": "\u03bd = 0.5",
+   "E": "E = 4"
+  },
+  {
+   "id": "OA_W4417430575",
+   "title": "Physics\u2010Informed Graph Neural Networks to Reconstruct Local Fields Considering Finite Strain Hyperelasticity",
+   "nu": "Poisson ratio\nof 0.3",
+   "E": "Young's modulus of 1"
+  },
+  {
+   "id": "OA_W3074703398",
+   "title": "Topology optimization and 3D printing of large deformation compliant mechanisms for straining biological tissues",
+   "nu": "Poisson's ratio \u03bd = 0.45",
+   "E": "E\n=\n0"
+  },
+  {
+   "id": "OA_W2985036096",
+   "title": "Development of a non-ordinary state-based peridynamics solver",
+   "nu": "\u03bd = 0.45",
+   "E": "E = 2"
+  },
+  {
+   "id": "OA_W7167503181",
+   "title": "Lattice\u2010Spring Analogy for Isotropic Elasticity",
+   "nu": "\u03bd = 1/3",
+   "E": "E = 4"
+  },
+  {
+   "id": "OA_W7163016830",
+   "title": "A versatile FEM framework with native GPU scalability via globally-applied AD",
+   "nu": "\u03bd = 0.3",
+   "E": "e=1"
+  },
+  {
+   "id": "OA_W2110284698",
+   "title": "DAMAGE AND MATERIAL IDENTIFICATION USING INVERSE ANALYSIS",
+   "nu": "Poisson's ratio, where a step size of \u2206\ud835\udf08",
+   "E": "E = 6"
+  },
+  {
+   "id": "OA_W7211991454",
+   "title": "Beyond Residuals: Energy based solutions of partial differential equations using scientific machine learning",
+   "nu": "Poisson's ratio is \u03bd = 0.3",
+   "E": "E = 2"
+  },
+  {
+   "id": "OA_W4413003572",
+   "title": "Finite elements of multiscale mixtures (FE2M) in three dimensions: theory, numerical implementation, and analyses",
+   "nu": "\u03bd = 0.3",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W125998274",
+   "title": "Experimental and numerical investigations on the fluid contribution to the tensile-compressive mechanical behavior of the bovine periodontal ligament",
+   "nu": "\u03bd = 0.49",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W2286628183",
+   "title": "Design of novel fixators for percutaneous annuloplasty: optimization procedures and supporting experiments",
+   "nu": "\u03bd = 0.4",
+   "E": "E = 2"
+  },
+  {
+   "id": "OA_W4253748260",
+   "title": "Discrete gradient method in solid mechanics",
+   "nu": "Poisson's ratio \u03bd = 0.3",
+   "E": "E = 2"
+  }
+ ],
+ "duplicates": [],
+ "llm_cost_usd": 1.4110026
+}

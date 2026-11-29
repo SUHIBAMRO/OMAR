@@ -1,0 +1,66 @@
+{
+ "preregistration": "search_round10_preregistration.json",
+ "run": "benchmark_search_runs/round10_20261129_015901.json",
+ "cost_usd": 1.41,
+ "predictions": {
+  "N1_assessed": {
+   "confirmed": true,
+   "evidence": "10 unseen candidates assessed (368 readable, 68 pass the data screen)"
+  },
+  "N2_carried_by_rule": {
+   "confirmed": true,
+   "evidence": "OA_W4404468356 carried by the frozen rule (no post hoc choice)"
+  },
+  "N3_new_verified": {
+   "confirmed": true,
+   "evidence": "not identical to any existing run (problem_key); numerically verified: peak_von_mises, strain_energy, u_hole_right, u_right_bottom, v_hole_top"
+  },
+  "N4_no_person": {
+   "confirmed": true,
+   "evidence": "0 human interventions; steps: 6 autonomous decisions, 20 predefined procedures"
+  },
+  "N5_cost": {
+   "confirmed": true,
+   "evidence": "USD 1.41"
+  }
+ },
+ "score": "5 of 5",
+ "paper": "arXiv 2406.11045 / OA_W4404468356: Wang, Sun, Bai, Anitescu, Eshaghi, Zhuang, Rabczuk, Liu, 'Kolmogorov-Arnold-Informed neural network' (Section 4.2.2, plate with a central hole); never seen before by id or title",
+ "problem": "quarter of a 40 x 40 mm plate with a central hole r = 5 mm, tx = 100 N/mm, E = 1000 MPa, nu = 0.3, plane stress ('We use a plane stress model'); all data stated in the text",
+ "numerically_verified": {
+  "strain_energy": {
+   "limit": 2354.6660149945164,
+   "U_abs": 0.0006753495291397115,
+   "limitation": null
+  },
+  "v_hole_top": {
+   "limit": -0.7501858529130898,
+   "U_abs": 1.893548321262779e-06,
+   "limitation": "retained from an earlier state; the latest state is INCONCLUSIVE (independent_unconverged) without contradicting it (decision of 27 Nov)"
+  },
+  "u_hole_right": {
+   "limit": 1.8116585627150879,
+   "U_abs": 6.013182646016501e-06,
+   "limitation": "retained from an earlier state; the latest state is INCONCLUSIVE (independent_unconverged) without contradicting it (decision of 27 Nov)"
+  },
+  "peak_von_mises": {
+   "limit": 357.27752795037,
+   "U_abs": 1.1437637774308083,
+   "limitation": null
+  },
+  "u_right_bottom": {
+   "limit": 2.7551445727974704,
+   "U_abs": 5.869545886363797e-07,
+   "limitation": null
+  }
+ },
+ "open": [
+  "u_right_top",
+  "v_top_left"
+ ],
+ "notes": [
+  "the paper's eq. (53) is written in the 3D Lame form, but its text states plane stress; the agent followed the text",
+  "the paper gives its FEM reference only in figures, so no numerical comparison with the paper is possible from the text",
+  "v_hole_top and u_hole_right are kept with the limitation of 27 Nov (the latest independent sequence is unconverged, not contradicting)"
+ ]
+}

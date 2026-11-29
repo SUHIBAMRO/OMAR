@@ -26467,3 +26467,11 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   (rounds 8-9, post hoc carry, glyph bug), open item 4 updated; Doc rev 23, PDF 10 pages; claims
   34/34 (7 new); all claims checks and 126 tests pass. Email draft NOT changed (no factual error;
   it understates now: "on a paper it already knew") -> ask Omar whether to add one line.
+- 2026-11-29: Omar: "let it find another problem and carry it itself, by the rule". Round 10
+  (pre-registered; carry every feasible 2D case, data sentences appended, duplicate-problem check):
+  SCORE 5/5, USD 1.41. 368 readable, 68 pass the data screen, 10 assessed, 1 carried BY THE FROZEN
+  RULE: OA_W4404468356 = arXiv 2406.11045 (KINN, Wang ... Rabczuk, Liu; Sec. 4.2.2 plate with a
+  central hole, quarter 20 x 20, r = 5, tx = 100, E = 1000, nu = 0.3, plane stress stated).
+  0 human interventions; NEW problem (no existing run identical); numerically verified: strain
+  energy, peak von Mises, u_right_bottom, v_hole_top and u_hole_right (last two with the 27 Nov
+  limitation); open: u_right_top, v_top_left. Files: search_round10_*.json, autonomous_runs/OA_W4404468356.

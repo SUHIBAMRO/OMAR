@@ -1,0 +1,50 @@
+{
+ "preregistration": {
+  "action": "finer_independent_level",
+  "quantities": [
+   "v_top_left",
+   "v_hole_top",
+   "u_right_bottom",
+   "u_hole_right"
+  ],
+  "situation": "any:independent_unconverged",
+  "justification": "['v_top_left', 'v_hole_top', 'u_right_bottom', 'u_hole_right'] are rate-certified but their independent P2 sequence has no rate yet",
+  "hypothesis": "the independent sequence is pre-asymptotic; one more level gives it a rate that agrees",
+  "prediction": {
+   "text": "at least one listed quantity becomes cross-checked",
+   "criterion": "any_crosschecked"
+  },
+  "run": {
+   "kind": "p2_level",
+   "n": 128
+  },
+  "cost": {
+   "dof": 278616,
+   "minutes": 0.11802403280979253
+  },
+  "prior": 0.5,
+  "prior_n": 8,
+  "score": 1.7888703116458466,
+  "problem": "quarter_plate_with_circular_hole_uniaxial_tension_plane_stress_linear_elastic",
+  "git_head": "e8f43cc855e3bf68a5fb2f130eee4fe6bf36c3f8",
+  "frozen_utc": "2026-11-29T02:24:59.799269+00:00",
+  "sha256": "c7af4e2a0c6c76256b0e2cf81929e831d548e6ce87dcf32d9bb7a7f4fab2db38"
+ },
+ "outcome": {
+  "confirmed": true,
+  "observed_minutes": 0.21798755327860514,
+  "after": {
+   "certified": [
+    "peak_von_mises",
+    "strain_energy",
+    "u_right_bottom"
+   ],
+   "open": [
+    "u_hole_right",
+    "u_right_top",
+    "v_hole_top",
+    "v_top_left"
+   ]
+  }
+ }
+}

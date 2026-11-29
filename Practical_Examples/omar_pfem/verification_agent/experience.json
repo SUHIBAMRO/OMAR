@@ -546,5 +546,46 @@
   "predicted_minutes": 0.573116768135949,
   "observed_minutes": 0.3085301160812378,
   "file": "experiments/cooks_membrane_linear_elastic_nu_1_3/04_finer_graded_level.json"
+ },
+ {
+  "problem": "quarter_plate_with_circular_hole_uniaxial_tension_plane_stress_linear_elastic",
+  "action": "finer_uniform_level",
+  "situation": "displacement:band_only",
+  "quantities": [
+   "v_top_left",
+   "u_right_top"
+  ],
+  "confirmed": false,
+  "predicted_minutes": 0.2057072861392847,
+  "observed_minutes": 0.25155413945515953,
+  "file": "experiments/quarter_plate_with_circular_hole_uniaxial_tension_plane_stress_linear_elastic/01_finer_uniform_level.json"
+ },
+ {
+  "problem": "quarter_plate_with_circular_hole_uniaxial_tension_plane_stress_linear_elastic",
+  "action": "finer_independent_level",
+  "situation": "any:independent_unconverged",
+  "quantities": [
+   "v_top_left",
+   "v_hole_top",
+   "u_right_bottom",
+   "u_hole_right"
+  ],
+  "confirmed": true,
+  "predicted_minutes": 0.11802403280979253,
+  "observed_minutes": 0.21798755327860514,
+  "file": "experiments/quarter_plate_with_circular_hole_uniaxial_tension_plane_stress_linear_elastic/02_finer_independent_level.json"
+ },
+ {
+  "problem": "quarter_plate_with_circular_hole_uniaxial_tension_plane_stress_linear_elastic",
+  "action": "finer_uniform_level",
+  "situation": "displacement:independent_unconverged",
+  "quantities": [
+   "v_top_left",
+   "u_right_top"
+  ],
+  "confirmed": false,
+  "predicted_minutes": 0.5611902152213374,
+  "observed_minutes": 0.7252753496170044,
+  "file": "experiments/quarter_plate_with_circular_hole_uniaxial_tension_plane_stress_linear_elastic/03_finer_uniform_level.json"
  }
 ]
