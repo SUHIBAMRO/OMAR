@@ -1,0 +1,46 @@
+{
+ "preregistration": {
+  "action": "graded_meshes",
+  "quantities": [
+   "corner1_gk_avg_von_mises",
+   "strain_energy"
+  ],
+  "situation": "corner_limited",
+  "justification": "rate-limiting corners [(0.0, 0.0, 1.2217), (0.8, 0.7333333333333333, 1.9164), (0.0, 0.7333333333333333, 0.6772)]; 2 quantities uncertified or with U above a tenth of the class tolerance",
+  "hypothesis": "the corner singularities limit the rate; grading toward the corners with the largest local-energy change restores it",
+  "prediction": {
+   "text": "more quantities are certified (and cross-checked) on the graded ladders than on the uniform ones, or the strain-energy U falls at least 3 times",
+   "criterion": "graded_better"
+  },
+  "run": {
+   "kind": "graded"
+  },
+  "cost": {
+   "dof": 156136,
+   "minutes": 0.06926391290932836
+  },
+  "prior": 0.36363636363636365,
+  "prior_n": 9,
+  "score": 0.680162042777552,
+  "problem": "cooks_membrane_linear_elastic_nu_1_3",
+  "git_head": "5ab2feebab19081106cf1e86aafa0036cc72ce8a",
+  "frozen_utc": "2026-11-29T00:37:02.413681+00:00",
+  "sha256": "793323bfbedf954e8356508499dda77a155a9a539ce164aa1aed84dc8d98a549"
+ },
+ "outcome": {
+  "confirmed": false,
+  "observed_minutes": 0.07637558778127035,
+  "after": {
+   "certified": [
+    "corner0_gk_avg_von_mises",
+    "corner2_gk_avg_von_mises",
+    "strain_energy"
+   ],
+   "open": [
+    "corner1_gk_avg_von_mises",
+    "peak_von_mises",
+    "v_q"
+   ]
+  }
+ }
+}

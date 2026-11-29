@@ -495,5 +495,31 @@
   "predicted_minutes": 0.0,
   "observed_minutes": 0.02498695453008016,
   "file": "experiments/nh_plate_hole_3d_pe/01_finer_independent_level_run2.json"
+ },
+ {
+  "problem": "cooks_membrane_linear_elastic_nu_1_3",
+  "action": "finer_uniform_level",
+  "situation": "global:preasymptotic_above",
+  "quantities": [
+   "strain_energy",
+   "corner1_gk_avg_von_mises"
+  ],
+  "confirmed": false,
+  "predicted_minutes": 0.34861106789508695,
+  "observed_minutes": 0.11279263099034627,
+  "file": "experiments/cooks_membrane_linear_elastic_nu_1_3/01_finer_uniform_level.json"
+ },
+ {
+  "problem": "cooks_membrane_linear_elastic_nu_1_3",
+  "action": "graded_meshes",
+  "situation": "corner_limited",
+  "quantities": [
+   "corner1_gk_avg_von_mises",
+   "strain_energy"
+  ],
+  "confirmed": false,
+  "predicted_minutes": 0.06926391290932836,
+  "observed_minutes": 0.07637558778127035,
+  "file": "experiments/cooks_membrane_linear_elastic_nu_1_3/02_graded_meshes.json"
  }
 ]
