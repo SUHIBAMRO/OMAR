@@ -5,17 +5,19 @@ Subject: Re: Autonomous verification workflow: progress report
 
 Dear Professor Rabczuk,
 
-Thank you very much for your detailed feedback and the clear decisions.
+Thank you for your feedback of 27 November. The attached update (11 pages) summarises the work carried out since the report of 26 November.
 
-The attached short report (11 pages) documents what followed your decisions:
-- Your decisions are implemented: "numerically verified" with a "numerical verification error"; QoI-dependent tolerances for assumed inputs; earlier estimates kept only without contradictory evidence and with the limitation recorded; R1 and R3 adopted, R2 recorded as supporting evidence only; the groove peak reported as numerically unverified. Every step of the workflow is now classified as an autonomous decision, a predefined procedure or a human intervention.
-- A-priori convergence predictions (element, norm, QoI, corner exponent) are compared with the observed rates. MMS code verification agrees in all 76 cases; the convergence of the problems exposed seven assumptions missing from the prediction table, among them that the agent's mesh grading is not strong enough for quadratic elements.
-- The re-entrant corner study against the exact solution confirms the theory: uniform refinement gives the same rate for Q1 and Q2, grading with g >= p/lambda restores the optimal order, the p-version doubles the rate, and hp converges exponentially.
-- The agent carried two papers from the text to numerically verified results (Cook's membrane), though neither is independent evidence yet.
-- Without being told, the agent proposed the re-entrant corner with uniform against graded and p/hp refinement as a benchmark for a new code, and a convergence result it extracted from the literature agrees with the measured rates. One run went from a paper found by the agent to a numerically verified result with no human intervention, although on a paper it already knew. In a further round, with the carry rule frozen in advance, the agent found a paper it had not seen before (the plate with a central hole of the KINN paper) and carried this new problem through by the rule, with no human intervention, to five numerically verified quantities.
-- For nine further benchmarks, including five 3D hyperelastic problems, the agent stated that it cannot handle them and listed the missing capabilities without implementing them: mainly a 3D problem definition, curved outer boundaries, general 3D geometry and a nearly incompressible formulation.
+The decisions of 27 November have been implemented. Results are now reported as numerically verified, with a numerical verification error. An assumed input is referred for confirmation only when it changes a verified quantity by more than the accuracy target of its class. An earlier estimate is retained only when no contradictory evidence appears, and the limitation is recorded. R1 and R3 have been adopted, R2 is kept as supporting evidence only, and the groove peak is reported as numerically unverified. Each step of the workflow is classified as an autonomous decision, a predefined procedure or a human intervention.
 
-One decision would help: should the agent grade every singular corner with g >= p/lambda when the asymptotic order is the goal, and which of the missing capabilities should come first?
+A-priori rate predictions for each element, norm and quantity of interest, including corner singularities, are now compared with the observed rates. The MMS code verification agrees with the predicted rates in all 76 cases. For the convergence of the problems themselves, 60 of 126 comparisons agreed at first; the differences were traced to seven assumptions missing from the prediction table, most importantly that the mesh grading used by the agent is not strong enough for quadratic elements.
+
+In the re-entrant corner study, computed against the exact solution, uniform refinement gives the same rate for Q1 and Q2 elements (0.277 and 0.276, against 0.272 predicted). Grading with g >= p/lambda restores the optimal rate (0.96 against 1.0), the p-version doubles the uniform rate, and hp-refinement converges exponentially.
+
+Without being given a benchmark, the agent proposed the re-entrant corner with uniform, graded, p- and hp-refinement as a verification benchmark for a new code. In a search round whose rules were fixed in advance, it then identified a paper it had not seen before (the plate with a central hole in the KINN paper), formulated the problem from the text, and carried it through meshing, code verification, simulation and solution verification without human intervention. Five quantities were numerically verified, including the peak von Mises stress (357.3 +/- 1.1 MPa). Two earlier runs on Cook's membrane also reached numerically verified results, but on papers the agent had already seen.
+
+For nine further benchmarks, including five 3D hyperelastic problems, the agent concluded that they are beyond its current capabilities and listed what is missing without implementing it. The main gaps are a 3D problem definition from a paper, curved outer boundaries, general 3D geometry and a nearly incompressible formulation.
+
+Two points would benefit from your guidance: whether the agent should grade every singular corner with g >= p/lambda when the asymptotic rate is the goal, and which of the missing capabilities should be developed first.
 
 Best regards,
 Omar
