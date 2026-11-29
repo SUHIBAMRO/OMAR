@@ -1,0 +1,31 @@
+{
+ "preregistration": {
+  "action": "finer_uniform_level",
+  "quantities": [
+   "strain_energy",
+   "corner1_gk_avg_von_mises"
+  ],
+  "situation": "global:preasymptotic_above",
+  "justification": "strain_energy: global:preasymptotic_above + diagnosis D4 (pre-asymptotic); corner1_gk_avg_von_mises: region_average:band_only + diagnosis D4 (pre-asymptotic)",
+  "hypothesis": "the sequences are pre-asymptotic; one finer uniform level (n = 64) lets the checks decide",
+  "prediction": {
+   "text": "at least one listed quantity becomes certified with a rate and cross-checked",
+   "criterion": "any_certified"
+  },
+  "run": {
+   "kind": "uniform_level",
+   "n": 64
+  },
+  "cost": {
+   "dof": 76368,
+   "minutes": 0.34861106789508695
+  },
+  "prior": 0.5,
+  "prior_n": 0,
+  "score": 0.7415036282927744,
+  "problem": "cooks_membrane_linear_elastic_nu_1_3",
+  "git_head": "040d3361414bbbe063e105363a634e6a84203500",
+  "frozen_utc": "2026-11-29T00:36:55.639712+00:00",
+  "sha256": "0d94b78a039610f41d71e8bd412bf5cf66594ff764af98e903c2ad56e737292b"
+ }
+}

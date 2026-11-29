@@ -2379,5 +2379,98 @@
   },
   "problem": "cooks_membrane_linear_elastic_case1_E1_nu1over3",
   "reason": "no passing check on record for 464e0a1256c93451|P2|plane_strain|clamped+free+traction+general_domain"
+ },
+ "464e0a1256c93451|Q2|plane_stress|clamped+free+traction+general_domain": {
+  "verdict": "PASS",
+  "gate_verdict": "PASS",
+  "rule": "R1 (post hoc, round Q)",
+  "rates": {
+   "L2": {
+    "observed": 3.0982490739112243,
+    "expected": 3.0,
+    "pass": true
+   },
+   "H1": {
+    "observed": 2.040713747100264,
+    "expected": 2.0,
+    "pass": true
+   }
+  },
+  "levels": [
+   2,
+   4,
+   8,
+   16,
+   32
+  ],
+  "levels_added": [
+   "n=32: rates outside tolerance but moving toward theory"
+  ],
+  "errors": {
+   "L2": [
+    0.008382707838416556,
+    0.003019519109080673,
+    0.00042451053073836484,
+    6.500892395114457e-05,
+    8.351830990737146e-06
+   ],
+   "H1": [
+    0.0057852925008544005,
+    0.0026676744951849526,
+    0.000771629576097832,
+    0.0002247569845178605,
+    5.803474605173059e-05
+   ]
+  },
+  "field": {
+   "ux": "0.06*sin(0.0270833333333333*pi*x + 3/10)*cos(0.0216666666666667*pi*y + 1/5)",
+   "uy": "0.06*sin(0.0216666666666667*pi*y + 2/5)*cos(0.0270833333333333*pi*x + 1/10)"
+  },
+  "problem": "cooks_membrane_linear_elastic_nu_1_3",
+  "reason": "no passing check on record for 464e0a1256c93451|Q2|plane_stress|clamped+free+traction+general_domain"
+ },
+ "464e0a1256c93451|P2|plane_stress|clamped+free+traction+general_domain": {
+  "verdict": "PASS",
+  "gate_verdict": "PASS",
+  "rule": "R1 (post hoc, round Q)",
+  "rates": {
+   "L2": {
+    "observed": 3.082097754760966,
+    "expected": 3.0,
+    "pass": true
+   },
+   "H1": {
+    "observed": 2.028779279669934,
+    "expected": 2.0,
+    "pass": true
+   }
+  },
+  "levels": [
+   2,
+   4,
+   8,
+   16
+  ],
+  "levels_added": [],
+  "errors": {
+   "L2": [
+    0.06808718061088433,
+    0.01639375403930963,
+    0.002756205256866612,
+    0.00036497557229129375
+   ],
+   "H1": [
+    0.021702884675674772,
+    0.009628589347957232,
+    0.0029580591333048735,
+    0.0007867446823708336
+   ]
+  },
+  "field": {
+   "ux": "0.06*sin(0.0270833333333333*pi*x + 3/10)*cos(0.0216666666666667*pi*y + 1/5)",
+   "uy": "0.06*sin(0.0216666666666667*pi*y + 2/5)*cos(0.0270833333333333*pi*x + 1/10)"
+  },
+  "problem": "cooks_membrane_linear_elastic_nu_1_3",
+  "reason": "no passing check on record for 464e0a1256c93451|P2|plane_stress|clamped+free+traction+general_domain"
  }
 }
