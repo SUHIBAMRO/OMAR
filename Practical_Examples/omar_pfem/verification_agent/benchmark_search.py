@@ -571,3 +571,185 @@ def run_r9(backend_name="claude-cli", budget_usd=3.0, per_query=50, assess_top=3
         log(f"[r9] {len(rec['readable'])} readable, {len(rec['data_screen_pass'])} pass the data "
             f"screen, {len(rec['candidates'])} assessed, {len(rec['carried'])} carried; LLM cost USD {cost():.2f}")
     return rec
+
+
+# ------------------------------------------------------------------ round 10 (29 Nov) -------
+# Changes from round 9, decided from its result before this round (Omar, 29 Nov: "let it find
+# another problem and carry it itself, by the rule"):
+#   carry rule: every feasible 2D case is carried; the definition step decides on the data (round 9
+#     showed the old rule refusing a case the definition step formulated correctly);
+#   passage: when the data screen finds E and nu outside the selected passage, those sentences are
+#     appended (round 9: OA_W4230910657 had its constants outside the passage);
+#   novelty: a carried problem identical to an existing run (same material, plane, domain,
+#     supports and loads) is recorded as a duplicate and does not count; the search goes on;
+#   pages 1-3 of the OpenAlex full-text results; non-Cook queries first.
+QUERIES_R10 = [
+    ('"plate with a circular hole"', "plate circular hole tension"),
+    ('"plate with a hole"', "plate hole tension"),
+    ('"perforated plate" elasticity', "perforated plate hole"),
+    ('"L-shaped domain" elasticity', "L-shaped domain re-entrant corner"),
+    ('"neo-Hookean" "plate with a hole"', "neo-Hookean plate hole"),
+    ('"Cook\'s membrane"', "Cook's membrane"),
+]
+
+
+def problem_key(d):
+    """The physics of a description: numbers as rounded floats, empty hole lists dropped."""
+    if not d:
+        return None
+
+    def norm(x):
+        if isinstance(x, bool) or x is None or isinstance(x, str):
+            return x
+        if isinstance(x, (int, float)):
+            return round(float(x), 9)
+        if isinstance(x, dict):
+            return {k: norm(v) for k, v in x.items() if not (k == "holes" and not v)}
+        return [norm(v) for v in x]
+    pick = {k: norm(d.get(k)) for k in ("E", "nu", "plane", "material", "domain", "bcs", "thickness")}
+    return json.dumps(pick, sort_keys=True)
+
+
+def existing_problem_keys(exclude=()):
+    keys = {}
+    root = os.path.join(HERE, "autonomous_runs")
+    for g in os.listdir(root):
+        f = os.path.join(root, g, "run.json")
+        if g in exclude or not os.path.exists(f):
+            continue
+        try:
+            k = problem_key(json.load(open(f)).get("description"))
+        except Exception:
+            continue
+        if k:
+            keys.setdefault(k, g)
+    return keys
+
+
+def _with_data_sentences(text, passage):
+    from omar_pfem.verification_agent import literature_search as LS
+    t = LS.clean_glyphs(text)
+    extra = []
+    for rx in (LS._E, LS._NU):
+        m = rx.search(t)
+        if m and m.group(0) not in passage:
+            extra.append(t[max(0, m.start() - 500):m.end() + 500])
+    return passage + ("\n\n[sentences of the paper that state the constants]\n" + "\n...\n".join(extra)
+                      if extra else "")
+
+
+def run_r10(backend_name="claude-cli", budget_usd=4.0, per_query=50, pages=3, assess_top=3,
+            max_new=1, max_runs=5, log=print):
+    """Round 10 (pre-registered in search_round10_preregistration.json)."""
+    from omar_pfem.verification_agent import autonomous, capabilities as CAP, llm_roles
+    from omar_pfem.verification_agent import literature_search as LS
+    from omar_pfem.verification_agent.literature_agent import extract_text
+    from omar_pfem.verification_agent.literature_select import select_passage
+    made, orig = [], llm_roles.make_backend
+
+    def capture(*a, **k):
+        b = orig(*a, **k)
+        made.append(b)
+        return b
+    llm_roles.make_backend = capture
+    cost = lambda: sum(getattr(b, "cost_usd", 0.0) for b in made)
+    backend = llm_roles.make_backend(backend_name)
+    seen = previously_seen()
+    stamp = datetime.datetime.utcnow().strftime("%Y%m%d_%H%M%S")
+    rec = {"round": 10, "source": "OpenAlex full text, pages 1-3", "started": stamp, "candidates": [],
+           "carried": [], "unreadable": 0, "readable": [], "data_screen_pass": [], "duplicates": []}
+    papers = os.path.join(HERE, "literature_search_runs", "papers")
+    new_ok = lambda: sum(1 for c in rec["carried"] if c.get("new_problem") and c.get("verified"))
+    try:
+        for q, hint in QUERIES_R10:
+            if new_ok() >= max_new or len(rec["carried"]) >= max_runs or cost() >= budget_usd:
+                break
+            found = []
+            for page in range(1, pages + 1):
+                try:
+                    found += _openalex_page(q, per_query, page)
+                except Exception as e:
+                    log(f"[r10] query failed {q!r} page {page}: {e!s:.100}")
+            titles = previously_seen_titles() | {norm_title(c["title"]) for c in rec["readable"]}
+            new = [c for c in found if c["id"] not in seen and norm_title(c["title"]) not in titles]
+            ranked = []
+            phrase = q.split('"')[1].lower()
+            for c in new:
+                seen.add(c["id"])
+                try:
+                    pdf, used = LS.download_any(c["id"], c["pdf_urls"], papers)
+                    text = extract_text(pdf)
+                except Exception:
+                    rec["unreadable"] += 1
+                    continue
+                rec["readable"].append({"id": c["id"], "title": c["title"], "link": used})
+                ok, ev = LS.data_screen(text)
+                if not (ok and phrase in LS.clean_glyphs(text).lower()):
+                    continue
+                rec["data_screen_pass"].append({"id": c["id"], "title": c["title"], **ev})
+                passage, where = select_passage(LS.clean_glyphs(text), hint)
+                passage = _with_data_sentences(text, passage)
+                ranked.append((sum(w.lower() in passage.lower() for w in hint.split()), c, pdf,
+                               passage, where))
+            log(f"[r10] {q!r}: {len(found)} found, {len(new)} unseen, {len(ranked)} state E and nu")
+            ranked.sort(key=lambda t: -t[0])
+            for _, c, pdf, passage, where in ranked[:assess_top]:
+                if new_ok() >= max_new or len(rec["carried"]) >= max_runs or cost() >= budget_usd:
+                    break
+                req = CAP.requirements_v2(backend, passage, hint)
+                a = CAP.assess_v2(req)
+                rec["candidates"].append({"query": q, "id": c["id"], "title": c["title"],
+                                          "doi": c.get("doi"), "requirements": req, "assessment": a})
+                log(f"[r10] {c['id']} {c['title'][:60]!r}: {a['decision']}")
+                dim = req["size"].get("dimension") or 2
+                if not (a["feasible"] and dim == 2):
+                    continue
+                before = existing_problem_keys()
+                res = autonomous.run(pdf=pdf, hint=a["feasible_cases"][0], backend_name=backend_name,
+                                     budget_minutes=20.0, max_experiments=4,
+                                     chosen_by="search round 10 (frozen rule; OpenAlex full text)")
+                rf = os.path.join(HERE, "autonomous_runs", c["id"], "run.json")
+                run = json.load(open(rf)) if os.path.exists(rf) else {}
+                refused = next((s["detail"] for s in run.get("steps", [])
+                                if s["status"] == "unsupported"), None)
+                key = problem_key(run.get("description"))
+                dup = before.get(key) if key else None
+                final = res.get("final") or run.get("final") or {}
+                ent = {"id": c["id"], "case": a["feasible_cases"][0], "final": final,
+                       "refused": refused, "duplicate_of": dup, "new_problem": bool(key and not dup),
+                       "verified": bool(final.get("certified")),
+                       "human_interventions": len(run.get("human_points", []))}
+                rec["carried"].append(ent)
+                if dup:
+                    rec["duplicates"].append({"id": c["id"], "same_as": dup})
+                log(f"[r10] carried {c['id']}: final {final} refused {refused} duplicate_of {dup}")
+    finally:
+        llm_roles.make_backend = orig
+        rec["llm_cost_usd"] = cost()
+        os.makedirs(OUT, exist_ok=True)
+        json.dump(rec, open(os.path.join(OUT, f"round10_{stamp}.json"), "w"), indent=1, default=str)
+        log(f"[r10] {len(rec['readable'])} readable, {len(rec['data_screen_pass'])} pass the data "
+            f"screen, {len(rec['candidates'])} assessed, {len(rec['carried'])} carried "
+            f"({new_ok()} new with a verified quantity); LLM cost USD {cost():.2f}")
+    return rec
+
+
+def _openalex_page(query, n, page):
+    import urllib.parse
+    import urllib.request
+    from omar_pfem.verification_agent import literature_search as LS
+    url = (f"{LS.OPENALEX}?filter=fulltext.search:{urllib.parse.quote(query)},open_access.is_oa:true"
+           f"&per-page={n}&page={page}")
+    d = json.load(urllib.request.urlopen(urllib.request.Request(
+        url, headers={"User-Agent": "verification-agent/0.1"}), timeout=60))
+    out = []
+    for w in d["results"]:
+        urls = []
+        for loc in [w.get("best_oa_location") or {}] + (w.get("locations") or []):
+            u = loc.get("pdf_url")
+            if u and u not in urls:
+                urls.append(u)
+        if urls:
+            out.append({"id": "OA_" + w["id"].rsplit("/", 1)[-1], "title": w.get("title") or "",
+                        "abstract": "", "pdf_urls": urls, "query": query, "doi": w.get("doi")})
+    return out

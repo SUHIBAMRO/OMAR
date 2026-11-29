@@ -1,0 +1,23 @@
+{
+ "name": "search round 10: the agent finds ANOTHER problem and carries it by the frozen rule",
+ "frozen_utc": "2026-11-29T01:58:54.117227",
+ "approved_by": "Omar, 29 Nov (\"let it search for another problem and carry it itself, by the rule\"), cap USD 4",
+ "procedure": "benchmark_search.run_r10 (QUERIES_R10, OpenAlex full text pages 1-3 x 50, assess_top 3 per query, stop at the first NEW problem with a numerically verified quantity, at most 5 carries, budget USD 4.0)",
+ "changes_from_round_9": [
+  "carry rule: every feasible 2D case is carried; the definition step decides on the data",
+  "passage: sentences stating E and nu are appended when the selected passage lacks them",
+  "novelty: a carried problem identical to an existing run (problem_key) is a duplicate and does not count",
+  "OpenAlex result pages 1-3; non-Cook queries first",
+  "glyph fix of 28 Nov in force"
+ ],
+ "not_changed": "assessment v2, the definition step, the verification pipeline and its tolerances",
+ "known_before_freezing": "rounds 8-9 and the post hoc carry (OA_W2808956428, a duplicate of cook_linear); no round 10 content read by an LLM",
+ "predictions": {
+  "N1_assessed": "at least 8 unseen candidates are assessed",
+  "N2_carried_by_rule": "at least one unseen candidate is carried by the frozen rule (no post hoc choice)",
+  "N3_new_verified": "at least one carried problem is NEW (not identical to an existing run) and reaches at least one numerically verified quantity",
+  "N4_no_person": "that run has no human intervention",
+  "N5_cost": "LLM cost at most USD 4.0"
+ },
+ "budget_usd": 4.0
+}

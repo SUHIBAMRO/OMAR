@@ -1571,3 +1571,22 @@ def test_download_any_tries_every_link(tmp_path, monkeypatch):
     monkeypatch.setattr(LS, "download_url", fake)
     assert LS.download_any("x", ["bad1", "bad2", "good"], str(tmp_path)) == ("path", "good")
     assert calls == ["bad1", "bad2", "good"]
+
+
+def test_round10_duplicate_problem_key():
+    from omar_pfem.verification_agent import benchmark_search as B
+    a = {"E": 1, "nu": 1 / 3, "plane": "stress", "material": "linear_elastic",
+         "domain": {"outer": [[0, 0], [48, 44], [48, 60], [0, 44]], "holes": []},
+         "bcs": [{"segment": [[0, 0], [0, 44]], "type": "clamped"},
+                 {"segment": [[48, 44], [48, 60]], "type": "traction", "t": [0, 0.0625]}]}
+    b = dict(a, E=1.0, domain={"outer": [[0, 0], [48, 44], [48, 60], [0, 44]]},
+             bcs=[a["bcs"][0], dict(a["bcs"][1], t=[0.0, 0.0625])], name="other", points={"x": 1})
+    assert B.problem_key(a) == B.problem_key(b)
+    assert B.problem_key(dict(a, nu=0.3)) != B.problem_key(a)
+
+
+def test_round10_data_sentences_appended():
+    from omar_pfem.verification_agent import benchmark_search as B
+    text = "Intro. " + "x " * 600 + "The plate has Young's modulus E = 210 GPa and Poisson's ratio ν = 0.3."
+    out = B._with_data_sentences(text, "Cook's membrane passage without constants")
+    assert "E = 210" in out and "0.3" in out
