@@ -1,0 +1,31 @@
+{
+ "preregistration": {
+  "action": "finer_uniform_level",
+  "quantities": [
+   "v_top_left",
+   "u_right_top"
+  ],
+  "situation": "displacement:band_only",
+  "justification": "v_top_left: displacement:band_only + diagnosis D4 (pre-asymptotic); u_right_top: displacement:band_only",
+  "hypothesis": "the sequences are pre-asymptotic; one finer uniform level (n = 64) lets the checks decide",
+  "prediction": {
+   "text": "at least one listed quantity becomes certified with a rate and cross-checked",
+   "criterion": "any_certified"
+  },
+  "run": {
+   "kind": "uniform_level",
+   "n": 64
+  },
+  "cost": {
+   "dof": 317128,
+   "minutes": 0.2057072861392847
+  },
+  "prior": 0.5,
+  "prior_n": 0,
+  "score": 0.8293887011349442,
+  "problem": "quarter_plate_with_circular_hole_uniaxial_tension_plane_stress_linear_elastic",
+  "git_head": "c17bbb4cd06a6406287ad0903c6fb61f3563c3cd",
+  "frozen_utc": "2026-11-29T02:24:44.700410+00:00",
+  "sha256": "f3fb14580a0dc2478467b7f78cf75c08b24cd3ea72d689fb842388cd7a94c0a8"
+ }
+}

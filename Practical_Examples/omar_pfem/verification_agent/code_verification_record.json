@@ -2472,5 +2472,98 @@
   },
   "problem": "cooks_membrane_linear_elastic_nu_1_3",
   "reason": "no passing check on record for 464e0a1256c93451|P2|plane_stress|clamped+free+traction+general_domain"
+ },
+ "464e0a1256c93451|Q2|plane_stress|free+symmetry+traction+general_domain_holes": {
+  "verdict": "PASS",
+  "gate_verdict": "PASS",
+  "rule": "R1 (post hoc, round Q)",
+  "rates": {
+   "L2": {
+    "observed": 3.0647486161189104,
+    "expected": 3.0,
+    "pass": true
+   },
+   "H1": {
+    "observed": 2.035916895475879,
+    "expected": 2.0,
+    "pass": true
+   }
+  },
+  "levels": [
+   2,
+   4,
+   8,
+   16,
+   32
+  ],
+  "levels_added": [
+   "n=32: rates outside tolerance but moving toward theory"
+  ],
+  "errors": {
+   "L2": [
+    0.0017186265373142751,
+    0.0003001407483981285,
+    3.404506178843959e-05,
+    4.3110779833369315e-06,
+    5.407042648100049e-07
+   ],
+   "H1": [
+    0.0025133952443198554,
+    0.0007781497410047607,
+    0.0001838849287654234,
+    4.690113473379383e-05,
+    1.1732566388938358e-05
+   ]
+  },
+  "field": {
+   "ux": "0.02*sin(0.065*pi*x + 3/10)*cos(0.065*pi*y + 1/5)",
+   "uy": "0.02*sin(0.065*pi*y + 2/5)*cos(0.065*pi*x + 1/10)"
+  },
+  "problem": "quarter_plate_with_circular_hole_uniaxial_tension_plane_stress_linear_elastic",
+  "reason": "no passing check on record for 464e0a1256c93451|Q2|plane_stress|free+symmetry+traction+general_domain_holes"
+ },
+ "464e0a1256c93451|P2|plane_stress|free+symmetry+traction+general_domain_holes": {
+  "verdict": "PASS",
+  "gate_verdict": "PASS",
+  "rule": "R1 (post hoc, round Q)",
+  "rates": {
+   "L2": {
+    "observed": 3.138971368601697,
+    "expected": 3.0,
+    "pass": true
+   },
+   "H1": {
+    "observed": 2.0936944368100643,
+    "expected": 2.0,
+    "pass": true
+   }
+  },
+  "levels": [
+   2,
+   4,
+   8,
+   16
+  ],
+  "levels_added": [],
+  "errors": {
+   "L2": [
+    0.009684204305332969,
+    0.0019068241646002346,
+    0.0002878183851608729,
+    3.8983835060967284e-05
+   ],
+   "H1": [
+    0.010024858196949527,
+    0.0033506654842339867,
+    0.0009425778598987891,
+    0.0002501428003613148
+   ]
+  },
+  "field": {
+   "ux": "0.02*sin(0.065*pi*x + 3/10)*cos(0.065*pi*y + 1/5)",
+   "uy": "0.02*sin(0.065*pi*y + 2/5)*cos(0.065*pi*x + 1/10)"
+  },
+  "problem": "quarter_plate_with_circular_hole_uniaxial_tension_plane_stress_linear_elastic",
+  "reason": "no passing check on record for 464e0a1256c93451|P2|plane_stress|free+symmetry+traction+general_domain_holes"
  }
 }
