@@ -98,6 +98,21 @@ def claims():
     cl = json.load(open(os.path.join(HERE, "autonomous_runs", "cook_linear", "run.json")))
     same = abs(cl["certified_info"]["v_C"]["limit"] - vq["limit"]) < 1e-12
     c.append(("post hoc same digits", "(the same digits)" if same else "?", "(the same digits)"))
+    # 29 Nov: round 10
+    r10 = json.load(open(sorted(_g.glob(os.path.join(HERE, "benchmark_search_runs", "round10_*.json")))[-1]))
+    s10 = json.load(open(os.path.join(HERE, "search_round10_score.json")))
+    c.append(("r10 read", f"read {len(r10['readable'])} unseen papers, kept {len(r10['data_screen_pass'])}",
+              "read 368 unseen papers, kept 68"))
+    c.append(("r10 assessed", f"assessed {len(r10['candidates'])} and carried one", "assessed 10 and carried one"))
+    run10 = json.load(open(os.path.join(HERE, "autonomous_runs", "OA_W4404468356", "run.json")))
+    kk = collections.Counter(st.get("kind") for st in run10["steps"])
+    c.append(("r10 kinds", f"({kk['autonomous decision']} autonomous decisions, {kk['predefined procedure']} predefined procedures)",
+              "(6 autonomous decisions, 20 predefined procedures)"))
+    pk = run10["certified_info"]["peak_von_mises"]
+    c.append(("r10 peak", f"({pk['limit']:.1f} \u00b1 {pk['U_abs']:.1f} MPa)", "(357.3 \u00b1 1.1 MPa)"))
+    c.append(("r10 score", f"({s10['score'].split()[0]}/{s10['score'].split()[-1]}; USD {r10['llm_cost_usd']:.2f})",
+              "(5/5; USD 1.41)"))
+    c.append(("r10 no person", "no human intervention" if not run10["human_points"] else "?", "no human intervention"))
     return c
 
 

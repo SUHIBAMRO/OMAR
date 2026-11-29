@@ -26475,3 +26475,8 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   0 human interventions; NEW problem (no existing run identical); numerically verified: strain
   energy, peak von Mises, u_right_bottom, v_hole_top and u_hole_right (last two with the 27 Nov
   limitation); open: u_right_top, v_top_left. Files: search_round10_*.json, autonomous_runs/OA_W4404468356.
+- Report 27 Nov (unsent) updated with round 10 (new paragraph, summary line, open item 4); Doc rev 27,
+  PDF now 11 pages; claims 40/40; all checks and 128 tests pass. Email draft: factual corrections
+  "(10 pages)" -> "(11 pages)" (2x) and one sentence on round 10 added (Omar: "complete everything").
+  STILL OPEN for Omar: CAS status into [STATUS], then send email + PDF to Professor Rabczuk.
+  NOT built on purpose: 3D problem definition from a paper (Professor Rabczuk: list, do not implement).
