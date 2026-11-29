@@ -26440,7 +26440,7 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
 - Wait for cluster job 3422051 (P2 n = 32, NH 3D plate v_hole_top). On return: ingest
   (`cluster_ladder ingest`), then update the 27 Nov report (Doc SHzG8eeXHEGBzcfPusnqPi) and the
   email draft with the result, re-export the PDF, run all claims checks.
-- Only after that does Omar fill [STATUS] (CAS) and send report + email to Professor Rabczuk himself.
+- (29 Nov: Omar asked to drop the CAS paragraph from the email; the CAS question was settled separately.)
   The email and report are NOT sent yet. Do not contact Professor Rabczuk.
 - 2026-11-28 17:06: job 3422051 RETURNED (41 min on the cluster) and was ingested (md5 6493ba66...).
   NH 3D plate stays 2 of 4: v_hole_top INCONCLUSIVE (independent P2 sequence n = 2..32 not
@@ -26491,3 +26491,4 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   - `Update_email_DRAFT.txt` (moved from advisor_feedback/2026-11-27_email_..._DRAFT_CAS_and_next.txt).
   - README.md explains the rules. On each send: dated copy into verification_workflow/sent/.
 - Old files NOT moved (scripts/CI read their paths): advisor_feedback/ is the archive.
+- 2026-11-29: CAS paragraph removed from verification_workflow/Update_email_DRAFT.txt at Omar's request ("we already talked about it"); no [STATUS] to fill any more. Email + update are ready; Omar sends them.
