@@ -1545,3 +1545,25 @@ def test_capability_assessment_lists_missing_without_implementing():
     assert C.assess(ok)["feasible"]
     s = C.requirements_schema()
     assert set(s["properties"]["needs"]["required"]) == set(C.REGISTRY)
+
+
+def test_round9_data_screen_and_glyphs():
+    from omar_pfem.verification_agent import literature_search as LS
+    assert LS.clean_glyphs("ν= 0, 3") == "ν = 0.3"
+    assert LS.data_screen("Young's modulus E = 200 GPa and Poisson's ratio ν = 0.3")[0]
+    assert LS.data_screen("E  113 GPa,   0.34")[0]
+    assert not LS.data_screen("The material data are given in Figure 4.")[0]
+
+
+def test_download_any_tries_every_link(tmp_path, monkeypatch):
+    from omar_pfem.verification_agent import literature_search as LS
+    calls = []
+
+    def fake(cid, url, folder):
+        calls.append(url)
+        if url != "good":
+            raise ValueError("not a PDF")
+        return "path"
+    monkeypatch.setattr(LS, "download_url", fake)
+    assert LS.download_any("x", ["bad1", "bad2", "good"], str(tmp_path)) == ("path", "good")
+    assert calls == ["bad1", "bad2", "good"]

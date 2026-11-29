@@ -317,3 +317,48 @@ def download_any(cid, urls, folder):
         except Exception as e:
             errors.append(f"{u[:60]}: {e!s:.60}")
     raise ValueError("no link gave a PDF: " + " | ".join(errors[:3]))
+
+
+def openalex_fulltext(query, n=50):
+    """28 Nov (round 9): OpenAlex FULL-TEXT search (fulltext.search), every open-access link kept.
+    Round 8 searched titles and abstracts only."""
+    url = (f"{OPENALEX}?filter=fulltext.search:{urllib.parse.quote(query)},open_access.is_oa:true"
+           f"&per-page={n}")
+    d = json.load(urllib.request.urlopen(urllib.request.Request(
+        url, headers={"User-Agent": "verification-agent/0.1"}), timeout=60))
+    out = []
+    for w in d["results"]:
+        urls = []
+        for loc in [w.get("best_oa_location") or {}] + (w.get("locations") or []):
+            u = loc.get("pdf_url")
+            if u and u not in urls:
+                urls.append(u)
+        if urls:
+            inv = w.get("abstract_inverted_index") or {}
+            words = sorted((i, k) for k, v in inv.items() for i in v)
+            out.append({"id": "OA_" + w["id"].rsplit("/", 1)[-1], "title": w.get("title") or "",
+                        "abstract": " ".join(k for _, k in words), "pdf_urls": urls,
+                        "query": query, "doi": w.get("doi")})
+    return out
+
+
+# symbol-font glyphs pdftotext emits for "=", nu, times (found on 28 Nov in the round 9 probe)
+_GLYPHS = {"": "=", "": " ", "": "ν", "": "×", "’": "'", "‘": "'",
+           " ": " ", " ": " ", "υ": "ν"}
+_NU = re.compile(r"(?i)(poisson'?s?\s+ratio[^.]{0,40}?(=|of|is)\s*(0?\.\d+|1\s*/\s*3)|\bν\s*=\s*"
+                 r"(0?\.\d+|1\s*/\s*3)|\\nu\s*=\s*0?\.\d|\bnu\s*=\s*0?\.\d)")
+_E = re.compile(r"(?i)(young'?s?\s+modulus[^.]{0,40}?(=|of|is)\s*\d|\bE\s*=\s*\d)")
+
+
+def clean_glyphs(t):
+    for a, b in _GLYPHS.items():
+        t = t.replace(a, b)
+    return re.sub(r"(\d), (\d)", r"\1.\2", t)          # "0, 3" (decimal comma) -> "0.3"
+
+
+def data_screen(text):
+    """Code, no LLM: does the text itself state a Young's modulus and a Poisson ratio?
+    (round 8: the closest case had them only in an image)."""
+    t = clean_glyphs(text)
+    nu, e = _NU.search(t), _E.search(t)
+    return bool(nu and e), {"nu": nu.group(0)[:40] if nu else None, "E": e.group(0)[:40] if e else None}

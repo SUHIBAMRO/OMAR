@@ -471,3 +471,103 @@ def run_r8(backend_name="claude-cli", budget_usd=3.0, per_query=25, assess_top=3
         log(f"[r8] {len(rec['readable'])} readable, {len(rec['candidates'])} assessed, "
             f"{len(rec['carried'])} carried; LLM cost USD {cost():.2f}")
     return rec
+
+
+# ------------------------------------------------------------------ round 9 (28 Nov) --------
+# Changes from round 8 (decided from its result and from a free probe without LLM): OpenAlex
+# FULL-TEXT search; a code screen keeps only papers whose text states E and nu (round 8's closest
+# case had them only in an image); symbol-font glyphs are cleaned in the passage the assessment
+# reads. Assessment v2, the carry rule and the definition step are unchanged.
+QUERIES_R9 = [
+    ('"Cook\'s membrane"', "Cook's membrane"),
+    ('"plate with a circular hole"', "plate circular hole tension"),
+    ('"plate with a hole"', "plate hole tension"),
+    ('"L-shaped domain" elasticity', "L-shaped domain re-entrant corner"),
+]
+
+
+def run_r9(backend_name="claude-cli", budget_usd=3.0, per_query=50, assess_top=3, max_carry=2,
+           log=print):
+    """Round 9 (pre-registered in search_round9_preregistration.json)."""
+    from omar_pfem.verification_agent import autonomous, capabilities as CAP, llm_roles
+    from omar_pfem.verification_agent import literature_search as LS
+    from omar_pfem.verification_agent.literature_agent import extract_text
+    from omar_pfem.verification_agent.literature_select import select_passage
+    made, orig = [], llm_roles.make_backend
+
+    def capture(*a, **k):
+        b = orig(*a, **k)
+        made.append(b)
+        return b
+    llm_roles.make_backend = capture
+    cost = lambda: sum(getattr(b, "cost_usd", 0.0) for b in made)
+    backend = llm_roles.make_backend(backend_name)
+    seen = previously_seen()
+    stamp = datetime.datetime.utcnow().strftime("%Y%m%d_%H%M%S")
+    rec = {"round": 9, "source": "OpenAlex full text (all open-access links)", "started": stamp,
+           "candidates": [], "carried": [], "unreadable": 0, "readable": [], "data_screen_pass": []}
+    papers = os.path.join(HERE, "literature_search_runs", "papers")
+    try:
+        for q, hint in QUERIES_R9:
+            try:
+                found = LS.openalex_fulltext(q, per_query)
+            except Exception as e:
+                log(f"[r9] query failed {q!r}: {e!s:.100}")
+                continue
+            titles = previously_seen_titles() | {norm_title(c["title"]) for c in rec["readable"]}
+            new = [c for c in found if c["id"] not in seen and norm_title(c["title"]) not in titles]
+            ranked = []
+            for c in new:
+                seen.add(c["id"])
+                try:
+                    pdf, used = LS.download_any(c["id"], c["pdf_urls"], papers)
+                    text = extract_text(pdf)
+                except Exception:
+                    rec["unreadable"] += 1
+                    continue
+                rec["readable"].append({"id": c["id"], "title": c["title"], "link": used})
+                phrase = q.split('"')[1].lower()
+                ok, ev = LS.data_screen(text)
+                if not (ok and phrase.replace("'", "'") in LS.clean_glyphs(text).lower()):
+                    continue
+                rec["data_screen_pass"].append({"id": c["id"], "title": c["title"], **ev})
+                passage, where = select_passage(LS.clean_glyphs(text), hint)
+                ranked.append((sum(w.lower() in passage.lower() for w in hint.split()), c, pdf,
+                               passage, where))
+            log(f"[r9] {q!r}: {len(found)} found, {len(new)} unseen, {len(ranked)} state E and nu")
+            ranked.sort(key=lambda t: -t[0])
+            for _, c, pdf, passage, where in ranked[:assess_top]:
+                if cost() >= budget_usd:
+                    break
+                req = CAP.requirements_v2(backend, passage, hint)
+                a = CAP.assess_v2(req)
+                rec["candidates"].append({"query": q, "id": c["id"], "title": c["title"],
+                                          "doi": c.get("doi"), "requirements": req, "assessment": a})
+                log(f"[r9] {c['id']} {c['title'][:60]!r}: {a['decision']}")
+                dim = req["size"].get("dimension") or 2
+                case = next((x for x in a["cases"] if x["case"] == (a["feasible_cases"] or [None])[0]), {})
+                blocking = [m for m in case.get("missing_information", [])
+                            if re.search(r"material|modulus|poisson|load|traction|pressure|support|"
+                                         r"boundary condition|clamp", m.lower())]
+                if a["feasible"] and blocking:
+                    log(f"[r9] {c['id']}: feasible but not carried: missing {blocking[:2]}")
+                    rec.setdefault("not_carried_missing_information", []).append(
+                        {"id": c["id"], "missing": blocking})
+                elif a["feasible"] and dim == 2 and len(rec["carried"]) < max_carry and cost() < budget_usd:
+                    res = autonomous.run(pdf=pdf, hint=a["feasible_cases"][0], backend_name=backend_name,
+                                         budget_minutes=20.0, max_experiments=4,
+                                         chosen_by="search round 9 (OpenAlex full text + data screen)")
+                    rf = os.path.join(HERE, "autonomous_runs", c["id"], "run.json")
+                    refused = next((s["detail"] for s in json.load(open(rf))["steps"]
+                                    if s["status"] == "unsupported"), None) if os.path.exists(rf) else None
+                    rec["carried"].append({"id": c["id"], "case": a["feasible_cases"][0],
+                                           "final": res.get("final"), "refused": refused})
+                    log(f"[r9] carried {c['id']}: final {res.get('final')} refused {refused}")
+    finally:
+        llm_roles.make_backend = orig
+        rec["llm_cost_usd"] = cost()
+        os.makedirs(OUT, exist_ok=True)
+        json.dump(rec, open(os.path.join(OUT, f"round9_{stamp}.json"), "w"), indent=1, default=str)
+        log(f"[r9] {len(rec['readable'])} readable, {len(rec['data_screen_pass'])} pass the data "
+            f"screen, {len(rec['candidates'])} assessed, {len(rec['carried'])} carried; LLM cost USD {cost():.2f}")
+    return rec

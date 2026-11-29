@@ -1,0 +1,20 @@
+{
+ "name": "search round 9: OpenAlex full-text search, every open-access link, code screen for stated E and nu",
+ "frozen_utc": "2026-11-29T00:26:18.227613",
+ "approved_by": "Omar, 28 Nov (\"do what is missing\"), cap USD 3 for this round",
+ "procedure": "benchmark_search.run_r9 (QUERIES_R9, per_query 50, assess_top 3, max_carry 2, budget USD 3.0); assessment v2, carry rule and definition step unchanged",
+ "changes_from_round_8": [
+  "full-text search instead of title/abstract",
+  "code screen: the text must state E and nu and contain the query phrase",
+  "symbol-font glyphs cleaned in the passage the assessment reads"
+ ],
+ "known_before_freezing": "a free probe (no LLM) with these 4 queries: 199 unseen works fetched, 86 readable, 14 passed the data screen (after fixing the screen's glyph handling); none of their content was read by an LLM",
+ "predictions": {
+  "M1_assessed": "at least 8 unseen candidates are assessed",
+  "M2_feasible": "at least one unseen candidate is declared feasible with no missing information on material, loads or supports",
+  "M3_end_to_end": "at least one unseen candidate reaches verdicts with a numerically verified quantity (independent evidence)",
+  "M4_no_person": "that run has no human intervention",
+  "M5_cost": "LLM cost at most USD 3.0"
+ },
+ "budget_usd": 3.0
+}
