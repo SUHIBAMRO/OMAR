@@ -1,0 +1,2196 @@
+{
+ "round": 8,
+ "source": "OpenAlex (all open-access links) + arXiv",
+ "started": "20261129_001415",
+ "candidates": [
+  {
+   "query": "Cook's membrane finite element",
+   "id": "OA_W7216053743",
+   "title": "A triangular finite element based on assumed strains for membrane structures",
+   "doi": "https://doi.org/10.59287/ijanser.52",
+   "requirements": {
+    "example": "Cook's membrane",
+    "cases": [
+     {
+      "name": "Cook's skew beam (linear elastic, vertical tip deflection at point C)",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "inclined edges"
+       ],
+       "material": [
+        "linear elastic, isotropic"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [],
+      "missing_information": [
+       "Geometry (vertex coordinates of the tapered panel) is only given in Figure 4, not in the text",
+       "Young's modulus and Poisson's ratio are only in Figure 4, not stated in the text",
+       "Plane stress vs plane strain is not stated",
+       "Thickness is not stated",
+       "Load magnitude, distribution and location (usually a uniformly distributed shear on the free right edge) are only in Figure 4; the text never says it is a traction",
+       "Which edge is clamped is only in the figure (usually the left edge)",
+       "Where point C is is only in the figure (usually the top corner of the loaded edge)",
+       "Units of the deflection are not stated"
+      ],
+      "reference_values": [
+       "Vertical displacement at point C, reference solution: 23.9652 (ABAQUS CPS8, 64 x 64 mesh, cited to [16])"
+      ]
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "The non-prismatic beam is a common benchmark issue for assessing planar elements.",
+     "The reference solution is produced using the CPS8 element of ABAQUS with a 64 \u00d7 64 mesh due to the absence of an analytical solution.",
+     "Figure 4 depicts the mechanical parameters, geometrical data, and loading data used in the treated structure",
+     "Tables 3 shows the findings of the vertical deflection at point C.",
+     "Reference solution [16] 23.9652"
+    ]
+   },
+   "assessment": {
+    "feasible": true,
+    "feasible_cases": [
+     "Cook's skew beam (linear elastic, vertical tip deflection at point C)"
+    ],
+    "cases": [
+     {
+      "case": "Cook's skew beam (linear elastic, vertical tip deflection at point C)",
+      "feasible": true,
+      "missing": [],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "can be carried through",
+      "missing_information": [
+       "Geometry (vertex coordinates of the tapered panel) is only given in Figure 4, not in the text",
+       "Young's modulus and Poisson's ratio are only in Figure 4, not stated in the text",
+       "Plane stress vs plane strain is not stated",
+       "Thickness is not stated",
+       "Load magnitude, distribution and location (usually a uniformly distributed shear on the free right edge) are only in Figure 4; the text never says it is a traction",
+       "Which edge is clamped is only in the figure (usually the left edge)",
+       "Where point C is is only in the figure (usually the top corner of the loaded edge)",
+       "Units of the deflection are not stated"
+      ],
+      "note": "feasible only with assumptions or a standard geometry for: Geometry (vertex coordinates of the tapered panel) is only given in Figure 4, not in the text; Young's modulus and Poisson's ratio are only in Figure 4, not stated in the text; Plane stress vs plane strain is not stated; Thickness is not stated; Load magnitude, distribution and location (usually a uniformly distributed shear on the free right edge) are only in Figure 4; the text never says it is a traction; Which edge is clamped is only in the figure (usually the left edge); Where point C is is only in the figure (usually the top corner of the loaded edge); Units of the deflection are not stated"
+     }
+    ],
+    "decision": "can be carried through: Cook's skew beam (linear elastic, vertical tip deflection at point C)"
+   }
+  },
+  {
+   "query": "Cook's membrane finite element",
+   "id": "OA_W7134814984",
+   "title": "An Investigation of Stabilization Scaling in Finite-Strain Virtual Element Methods for Hyperelasticity",
+   "doi": "https://doi.org/10.48550/arxiv.2603.07218",
+   "requirements": {
+    "example": "Cook's membrane",
+    "cases": [
+     {
+      "name": "Cook's membrane, nearly incompressible (nu = 0.499)",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "inclined edges"
+       ],
+       "material": [
+        "nearly incompressible (nu > 0.49)"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "load stepping (finite strain)"
+       ],
+       "outputs": [
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [],
+      "missing_information": [
+       "Geometry and vertex coordinates are not in the passage; they appear only in a figure. The standard 48/44/16 trapezoid is assumed but not stated.",
+       "Hyperelastic constitutive model not stated (for example neo-Hookean or another energy form)",
+       "Young's modulus or shear modulus not given; only nu = 0.499 is stated",
+       "Plane strain or plane stress not stated",
+       "Load type, magnitude and direction not stated. The standard distributed shear on the right edge is assumed but not given. Whether the load is dead or follower is also not stated.",
+       "Supports not stated. The standard clamped left edge is assumed.",
+       "Number of load steps in the loading history not stated",
+       "Units of the tip displacement not stated"
+      ],
+      "reference_values": [
+       "Tip displacement uy at the upper-right corner, approximately 8.5 on fine meshes (decoupled formulation, all mesh families)",
+       "Regular quadrilateral finest h = 0.0625: uy = 8.481 (decoupled)",
+       "Distorted quadrilateral finest: uy = 8.511 (decoupled)",
+       "Voronoi finest: uy = 8.527 (decoupled)",
+       "Highly distorted quadrilateral finest: uy = 8.989 (decoupled), still decreasing with refinement"
+      ]
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "For \u03bd = 0.499, the Cook's membrane results show a clear separation between a locking-free response under the decoupled term and a locking-prone response under the classic term",
+     "Under the decoupled term, the tip displacement uy approaches a narrow band (approximately 8.5) as the mesh is refined",
+     "the tip displacement uy at the upper-right corner is reported above each panel",
+     "h = 0.5000, 0.2500, 0.1250, 0.0625",
+     "In all cases both formulations complete the prescribed loading history"
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "Cook's membrane, nearly incompressible (nu = 0.499)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "material",
+        "need": "nearly incompressible (nu > 0.49)",
+        "would_require": "a mixed u-p (or F-bar / enhanced-strain) formulation with its own code verification; displacement elements lock"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 1 missing capability (listed, not implemented)",
+      "missing_information": [
+       "Geometry and vertex coordinates are not in the passage; they appear only in a figure. The standard 48/44/16 trapezoid is assumed but not stated.",
+       "Hyperelastic constitutive model not stated (for example neo-Hookean or another energy form)",
+       "Young's modulus or shear modulus not given; only nu = 0.499 is stated",
+       "Plane strain or plane stress not stated",
+       "Load type, magnitude and direction not stated. The standard distributed shear on the right edge is assumed but not given. Whether the load is dead or follower is also not stated.",
+       "Supports not stated. The standard clamped left edge is assumed.",
+       "Number of load steps in the loading history not stated",
+       "Units of the tip displacement not stated"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "Cook's membrane finite element",
+   "id": "OA_W2916296659",
+   "title": "A multilevel Monte Carlo finite element method for the stochastic Cahn\u2013Hilliard\u2013Cook equation",
+   "doi": "https://doi.org/10.1007/s00466-019-01688-1",
+   "requirements": {
+    "example": "Cook's membrane",
+    "cases": [
+     {
+      "name": "Cook's membrane (not present in passage)",
+      "needs": {
+       "dimension": [],
+       "geometry": [],
+       "material": [],
+       "loading": [],
+       "boundary": [],
+       "analysis": [],
+       "outputs": []
+      },
+      "unlisted_needs": [],
+      "missing_information": [
+       "The passage does not describe Cook's membrane. It covers the stochastic Cahn\u2013Hilliard\u2013Cook phase-field equation (Ciarlet\u2013Raviart mixed FEM, multilevel Monte Carlo), which is not a solid-mechanics problem. The word 'Cook' refers to H. Cook (1970), 'Brownian motion in spinodal decomposition', not to Cook's tapered membrane.",
+       "Geometry (tapered panel vertex coordinates, thickness) is not given",
+       "Material model and parameters (e.g. modulus, Poisson ratio or hyperelastic constants) are not given",
+       "Plane strain or plane stress is not stated",
+       "Load (magnitude and distribution of the shear traction on the right edge) is not given",
+       "Supports (clamped left edge) are not stated",
+       "Output quantity (e.g. tip vertical displacement) is not given"
+      ],
+      "reference_values": []
+     }
+    ],
+    "size": {
+     "dimension": 0,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "Hilliard\u2013Cook equations as forth-order time-dependent equations.",
+     "used the Ciarlet\u2013Raviart mixed finite element method",
+     "Cook H (1970) Brownian motion in spinodal decomposition. Acta Metall 18(3):297\u2013306",
+     "Fig. 7 A comparison between two mesh sizes h = 0.5 (left) and h = 0.1 (right) at T = 5 for the stochastic Cahn\u2013Hilliard\u2013Cook equation"
+    ]
+   },
+   "assessment": {
+    "feasible": true,
+    "feasible_cases": [
+     "Cook's membrane (not present in passage)"
+    ],
+    "cases": [
+     {
+      "case": "Cook's membrane (not present in passage)",
+      "feasible": true,
+      "missing": [],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "can be carried through",
+      "missing_information": [
+       "The passage does not describe Cook's membrane. It covers the stochastic Cahn\u2013Hilliard\u2013Cook phase-field equation (Ciarlet\u2013Raviart mixed FEM, multilevel Monte Carlo), which is not a solid-mechanics problem. The word 'Cook' refers to H. Cook (1970), 'Brownian motion in spinodal decomposition', not to Cook's tapered membrane.",
+       "Geometry (tapered panel vertex coordinates, thickness) is not given",
+       "Material model and parameters (e.g. modulus, Poisson ratio or hyperelastic constants) are not given",
+       "Plane strain or plane stress is not stated",
+       "Load (magnitude and distribution of the shear traction on the right edge) is not given",
+       "Supports (clamped left edge) are not stated",
+       "Output quantity (e.g. tip vertical displacement) is not given"
+      ],
+      "note": "feasible only with assumptions or a standard geometry for: The passage does not describe Cook's membrane. It covers the stochastic Cahn\u2013Hilliard\u2013Cook phase-field equation (Ciarlet\u2013Raviart mixed FEM, multilevel Monte Carlo), which is not a solid-mechanics problem. The word 'Cook' refers to H. Cook (1970), 'Brownian motion in spinodal decomposition', not to Cook's tapered membrane.; Geometry (tapered panel vertex coordinates, thickness) is not given; Material model and parameters (e.g. modulus, Poisson ratio or hyperelastic constants) are not given; Plane strain or plane stress is not stated; Load (magnitude and distribution of the shear traction on the right edge) is not given; Supports (clamped left edge) are not stated; Output quantity (e.g. tip vertical displacement) is not given"
+     }
+    ],
+    "decision": "can be carried through: Cook's membrane (not present in passage)"
+   }
+  },
+  {
+   "query": "neo-Hookean Cook's membrane",
+   "id": "OA_W7167051590",
+   "title": "A moving Kriging meshfree approach for analyzing large deformation of a hyperelastic model",
+   "doi": "https://doi.org/10.15625/0866-7136/23957",
+   "requirements": {
+    "example": "Cook's membrane neo-Hookean",
+    "cases": [
+     {
+      "name": "Cook's membrane, neo-Hookean, right-edge traction (bulk modulus varied for a locking study)",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "inclined edges"
+       ],
+       "material": [
+        "compressible neo-Hookean"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "load stepping (finite strain)"
+       ],
+       "outputs": [
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [
+       "Full-field Cauchy and first Piola-Kirchhoff stress component distributions (contour plots, Figs. 8-9) as compared quantities",
+       "Study of convergence with the bulk modulus varied (bulk-modulus sweep, locking check)"
+      ],
+      "missing_information": [
+       "Geometry dimensions and vertex coordinates (given only in Fig. 6; the text says only 'trapezoidal')",
+       "Shear modulus / Young's modulus and the bulk modulus values used, or the range of bulk moduli in the locking study",
+       "Exact form of the neo-Hookean strain energy (volumetric term)",
+       "Magnitude and direction of the right-edge traction (shear or normal), and whether it is a dead or follower load",
+       "Plane strain or plane stress, and the thickness",
+       "Which response quantity is tracked for convergence and errors (e.g. tip vertical displacement at the top-right corner) and where it is measured",
+       "Number of load increments / load level at which results are reported",
+       "Reference values from the VDQ method (Hassani et al., 2019): none given numerically in the text",
+       "Whether the nearly incompressible regime (nu > 0.49) is included: implied by the locking claim but not stated"
+      ],
+      "reference_values": []
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "The second experiment is the Cook's membrane problem, which is analyzed using the MK meshfree method.",
+     "the membrane exhibits a trapezoidal geometry, with its left edge firmly clamped while being subjected to an edge traction load along the right edge.",
+     "The results indicate that convergence remains independent of the bulk modulus, confirming the absence of volumetric locking",
+     "The numerical results were found to be similar to those obtained with the VDQ method (Hassani et al., 2019), and the associated errors were calculated.",
+     "For the Cauchy stresses, the components ... notably concentrated at the upper-right region."
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "Cook's membrane, neo-Hookean, right-edge traction (bulk modulus varied for a locking study)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "unlisted",
+        "need": "Full-field Cauchy and first Piola-Kirchhoff stress component distributions (contour plots, Figs. 8-9) as compared quantities",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Study of convergence with the bulk modulus varied (bulk-modulus sweep, locking check)",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 2 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "Geometry dimensions and vertex coordinates (given only in Fig. 6; the text says only 'trapezoidal')",
+       "Shear modulus / Young's modulus and the bulk modulus values used, or the range of bulk moduli in the locking study",
+       "Exact form of the neo-Hookean strain energy (volumetric term)",
+       "Magnitude and direction of the right-edge traction (shear or normal), and whether it is a dead or follower load",
+       "Plane strain or plane stress, and the thickness",
+       "Which response quantity is tracked for convergence and errors (e.g. tip vertical displacement at the top-right corner) and where it is measured",
+       "Number of load increments / load level at which results are reported",
+       "Reference values from the VDQ method (Hassani et al., 2019): none given numerically in the text",
+       "Whether the nearly incompressible regime (nu > 0.49) is included: implied by the locking claim but not stated"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "neo-Hookean Cook's membrane",
+   "id": "OA_W4312011013",
+   "title": "MECHANICS OF A HYPERELASTIC INFLATED TUBE WITH EMPHASIS ON BIOLOGICAL SOFT TISSUES",
+   "doi": "https://doi.org/10.17482/uumfd.1066879",
+   "requirements": {
+    "example": "Cook's membrane neo-Hookean (label given). The passage itself describes a different problem: a neo-Hookean thick-walled tube inflated by internal pressure, under plane strain (PS) and generalized plane strain (GPS) (B\u00fcy\u00fckkaya & Okyar, 2022)",
+    "cases": [
+     {
+      "name": "Thick-walled neo-Hookean tube under internal pressure, plane strain (PS)",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "circular holes",
+        "curved outer boundary"
+       ],
+       "material": [
+        "nearly incompressible (nu > 0.49)"
+       ],
+       "loading": [
+        "follower pressure (finite strain)"
+       ],
+       "boundary": [
+        "symmetry / roller"
+       ],
+       "analysis": [
+        "load stepping (finite strain)",
+        "static"
+       ],
+       "outputs": [
+        "stress at a given point",
+        "peak stress",
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [
+       "incompressible neo-Hookean material (exact incompressibility constraint, hydrostatic pressure as an output)",
+       "through-thickness radial profiles of radial, circumferential and axial Cauchy stress",
+       "radial profile of strain energy density (per unit reference volume)",
+       "radial profile of hydrostatic pressure",
+       "circumferential Lagrange (Green) and Almansi strain profiles along R",
+       "axial stress sigma_33 from the plane strain constraint"
+      ],
+      "missing_information": [
+       "inner and outer radii of the tube are not given in the passage",
+       "neo-Hookean shear modulus (or C10) is not given",
+       "magnitude of the applied internal pressure is not given",
+       "whether a full annulus or a symmetric sector is modelled, and the symmetry boundary conditions used, are not stated",
+       "whether incompressibility is exact or a penalty / near-incompressible bulk modulus is not given",
+       "the analytical solution equations (other than strain Eqs. 22-23) are outside the passage",
+       "the example label (Cook's membrane) does not match the passage content"
+      ],
+      "reference_values": [
+       "ratio of maximum circumferential stress to applied pressure between 3.3 and 3.4",
+       "axial tensile stresses of the same order of magnitude as the internal pressure under PS",
+       "hydrostatic pressure more than 6 times the internal pressure"
+      ]
+     },
+     {
+      "name": "Thick-walled neo-Hookean tube under internal pressure, generalized plane strain (GPS)",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "circular holes",
+        "curved outer boundary"
+       ],
+       "material": [
+        "nearly incompressible (nu > 0.49)"
+       ],
+       "loading": [
+        "follower pressure (finite strain)"
+       ],
+       "boundary": [
+        "symmetry / roller"
+       ],
+       "analysis": [
+        "load stepping (finite strain)",
+        "static"
+       ],
+       "outputs": [
+        "stress at a given point",
+        "peak stress",
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [
+       "generalized plane strain kinematics (uniform axial stretch dof, zero net axial force / self-equilibrating reactions at the top surface)",
+       "incompressible neo-Hookean material (exact incompressibility constraint, hydrostatic pressure as an output)",
+       "through-thickness radial profiles of radial, circumferential and axial Cauchy stress",
+       "radial profile of strain energy density",
+       "radial profile of hydrostatic pressure",
+       "circumferential Lagrange and Almansi strain profiles along R"
+      ],
+      "missing_information": [
+       "inner and outer radii of the tube are not given in the passage",
+       "neo-Hookean shear modulus (or C10) is not given",
+       "magnitude of the applied internal pressure is not given",
+       "exact GPS axial condition (zero axial resultant vs. prescribed axial stretch) is only implied",
+       "symmetry / sector modelling and boundary conditions are not stated",
+       "whether incompressibility is exact or penalised is not given"
+      ],
+      "reference_values": [
+       "ratio of maximum circumferential stress to applied pressure between 3.3 and 3.4",
+       "axial stresses remain below 10% of the applied internal pressure; compressive in the inner part, tensile in the outer part, neutral roughly mid-wall",
+       "hydrostatic pressure more than 6 times the internal pressure, slightly higher than in PS",
+       "circumferential strains larger than in PS across the whole radius"
+      ]
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "the inflation mechanics of a tube composed of a neo-Hookean material was studied by using both analytical as well as the finite element method",
+     "Plane strain and generalized plane strain solutions of tube inflation have been derived using continuum mechanics",
+     "the ratio of maximum circumferential stress to the applied pressure remains between 3.3 and 3.4",
+     "The axial stresses under GPS condition, however, remain below 10% of the applied internal pressure",
+     "The hydrostatic pressure under the PS and GPS conditions are both more than 6 times the internal pressure",
+     "Axial stress is much higher under PS condition as expected due to the constraint preventing longitudinal shortening of the body"
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "Thick-walled neo-Hookean tube under internal pressure, plane strain (PS)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "geometry",
+        "need": "curved outer boundary",
+        "would_require": "arcs/splines on the outer boundary in the description, the mesher and the corner analysis"
+       },
+       {
+        "category": "material",
+        "need": "nearly incompressible (nu > 0.49)",
+        "would_require": "a mixed u-p (or F-bar / enhanced-strain) formulation with its own code verification; displacement elements lock"
+       },
+       {
+        "category": "loading",
+        "need": "follower pressure (finite strain)",
+        "would_require": "configuration-dependent load and its tangent"
+       },
+       {
+        "category": "outputs",
+        "need": "stress at a given point",
+        "would_require": "pointwise stress recovery at a requested point"
+       },
+       {
+        "category": "unlisted",
+        "need": "incompressible neo-Hookean material (exact incompressibility constraint, hydrostatic pressure as an output)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "through-thickness radial profiles of radial, circumferential and axial Cauchy stress",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "radial profile of strain energy density (per unit reference volume)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "radial profile of hydrostatic pressure",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "circumferential Lagrange (Green) and Almansi strain profiles along R",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "axial stress sigma_33 from the plane strain constraint",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 10 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "inner and outer radii of the tube are not given in the passage",
+       "neo-Hookean shear modulus (or C10) is not given",
+       "magnitude of the applied internal pressure is not given",
+       "whether a full annulus or a symmetric sector is modelled, and the symmetry boundary conditions used, are not stated",
+       "whether incompressibility is exact or a penalty / near-incompressible bulk modulus is not given",
+       "the analytical solution equations (other than strain Eqs. 22-23) are outside the passage",
+       "the example label (Cook's membrane) does not match the passage content"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Thick-walled neo-Hookean tube under internal pressure, generalized plane strain (GPS)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "geometry",
+        "need": "curved outer boundary",
+        "would_require": "arcs/splines on the outer boundary in the description, the mesher and the corner analysis"
+       },
+       {
+        "category": "material",
+        "need": "nearly incompressible (nu > 0.49)",
+        "would_require": "a mixed u-p (or F-bar / enhanced-strain) formulation with its own code verification; displacement elements lock"
+       },
+       {
+        "category": "loading",
+        "need": "follower pressure (finite strain)",
+        "would_require": "configuration-dependent load and its tangent"
+       },
+       {
+        "category": "outputs",
+        "need": "stress at a given point",
+        "would_require": "pointwise stress recovery at a requested point"
+       },
+       {
+        "category": "unlisted",
+        "need": "generalized plane strain kinematics (uniform axial stretch dof, zero net axial force / self-equilibrating reactions at the top surface)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "incompressible neo-Hookean material (exact incompressibility constraint, hydrostatic pressure as an output)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "through-thickness radial profiles of radial, circumferential and axial Cauchy stress",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "radial profile of strain energy density",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "radial profile of hydrostatic pressure",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "circumferential Lagrange and Almansi strain profiles along R",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 10 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "inner and outer radii of the tube are not given in the passage",
+       "neo-Hookean shear modulus (or C10) is not given",
+       "magnitude of the applied internal pressure is not given",
+       "exact GPS axial condition (zero axial resultant vs. prescribed axial stretch) is only implied",
+       "symmetry / sector modelling and boundary conditions are not stated",
+       "whether incompressibility is exact or penalised is not given"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "neo-Hookean Cook's membrane",
+   "id": "OA_W2996883633",
+   "title": "Formulation for an Ogden-type hyperelastic analysis with hyper dual numbers and its performance evaluation",
+   "doi": "https://doi.org/10.1299/transjsme.19-00256",
+   "requirements": {
+    "example": "Cook's membrane neo-Hookean",
+    "cases": [
+     {
+      "name": "Cook's membrane, neo-Hookean, tip shear load F = 40.0, final step",
+      "needs": {
+       "dimension": [
+        "3D extruded section"
+       ],
+       "geometry": [
+        "straight edges",
+        "inclined edges"
+       ],
+       "material": [
+        "compressible neo-Hookean"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "static",
+        "load stepping (finite strain)"
+       ],
+       "outputs": [
+        "strain energy"
+       ]
+      },
+      "unlisted_needs": [],
+      "missing_information": [
+       "Membrane geometry (vertex coordinates such as the usual 48/44/16 tapered panel) is only in Fig. 11, not in the text",
+       "Out-of-plane thickness of the extruded section is not given",
+       "Neo-Hookean material constants (shear modulus, bulk modulus / penalty parameter d) are not given for this case in the passage",
+       "Whether the problem is 3D or plane strain is only implied by the C3D8H element type; no out-of-plane boundary conditions are stated",
+       "How F = 40.0 is applied (total resultant or per unit length/area, uniform shear traction on the free right edge, direction) is not stated in the text",
+       "Clamped left edge is assumed from the standard Cook's membrane; the supports are not described in the text",
+       "Units are not stated",
+       "The 'Analytical' reference is an analytic-derivative implementation of the same FE model, not a closed-form solution, so it depends on the paper's mesh"
+      ],
+      "reference_values": [
+       "Strain energy at final step: 165.391 (analytical-derivative implementation)",
+       "Strain energy at final step: 165.391 (HDN implementation)"
+      ]
+     }
+    ],
+    "size": {
+     "dimension": 3,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 8550
+    },
+    "quotes": [
+     "Cook's membrane F = 40.0",
+     "10,788",
+     "8,550",
+     "(C3D8H) 1step",
+     "The strain energy of Cook's membrane problem at final step. The result from the HDN method shows good agreement with analytical one.",
+     "Strain energy Analytical 165.391 HDN 165.391"
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "Cook's membrane, neo-Hookean, tip shear load F = 40.0, final step",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "automation",
+        "need": "3D problem definition from a paper",
+        "would_require": "a 3D description schema for the modeler (extrusion thickness, face conditions) with its code checks"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 1 missing capability (listed, not implemented)",
+      "missing_information": [
+       "Membrane geometry (vertex coordinates such as the usual 48/44/16 tapered panel) is only in Fig. 11, not in the text",
+       "Out-of-plane thickness of the extruded section is not given",
+       "Neo-Hookean material constants (shear modulus, bulk modulus / penalty parameter d) are not given for this case in the passage",
+       "Whether the problem is 3D or plane strain is only implied by the C3D8H element type; no out-of-plane boundary conditions are stated",
+       "How F = 40.0 is applied (total resultant or per unit length/area, uniform shear traction on the free right edge, direction) is not stated in the text",
+       "Clamped left edge is assumed from the standard Cook's membrane; the supports are not described in the text",
+       "Units are not stated",
+       "The 'Analytical' reference is an analytic-derivative implementation of the same FE model, not a closed-form solution, so it depends on the paper's mesh"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "plate with a circular hole finite element elasticity",
+   "id": "OA_W2906365704",
+   "title": "The study of stress state in an elastic plate made of composite materials with an infinite row of equal round circular holes",
+   "doi": "https://doi.org/10.20998/2078-9130.2015.57.72575",
+   "requirements": {
+    "example": "plate circular hole tension",
+    "cases": [
+     {
+      "name": "plate circular hole tension (no problem statement in passage)",
+      "needs": {
+       "dimension": [],
+       "geometry": [],
+       "material": [],
+       "loading": [],
+       "boundary": [],
+       "analysis": [],
+       "outputs": []
+      },
+      "unlisted_needs": [],
+      "missing_information": [
+       "The passage contains only bibliography, receipt date and author affiliation; no problem statement is given",
+       "Plate geometry (dimensions, thickness, hole radius, hole position) not given",
+       "Reinforcement / fibre layout and orientation not given (only implied by cited titles on reinforced plates)",
+       "Material model and constants (moduli, Poisson ratios, anisotropy/orthotropy data) not given",
+       "Load type and magnitude (extension direction relative to principal material direction) not given",
+       "Boundary conditions / supports not given",
+       "Plane stress vs plane strain not stated",
+       "Quantities to compute (e.g. stress concentration at hole edge) not stated",
+       "No reference values given"
+      ],
+      "reference_values": []
+     }
+    ],
+    "size": {
+     "dimension": 0,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "Darya zadeh S. A two-level method for calculation of micro- stress on reinforced plates with circular hole in case of extension normal to principal direction",
+     "A numerical method of calculation of total stress in reinforced plates with pressurized hole",
+     "\u041f\u043e\u0441\u0442\u0443\u043f\u0438\u043b\u0430 (received) 25.09. 2015"
+    ]
+   },
+   "assessment": {
+    "feasible": true,
+    "feasible_cases": [
+     "plate circular hole tension (no problem statement in passage)"
+    ],
+    "cases": [
+     {
+      "case": "plate circular hole tension (no problem statement in passage)",
+      "feasible": true,
+      "missing": [],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "can be carried through",
+      "missing_information": [
+       "The passage contains only bibliography, receipt date and author affiliation; no problem statement is given",
+       "Plate geometry (dimensions, thickness, hole radius, hole position) not given",
+       "Reinforcement / fibre layout and orientation not given (only implied by cited titles on reinforced plates)",
+       "Material model and constants (moduli, Poisson ratios, anisotropy/orthotropy data) not given",
+       "Load type and magnitude (extension direction relative to principal material direction) not given",
+       "Boundary conditions / supports not given",
+       "Plane stress vs plane strain not stated",
+       "Quantities to compute (e.g. stress concentration at hole edge) not stated",
+       "No reference values given"
+      ],
+      "note": "feasible only with assumptions or a standard geometry for: The passage contains only bibliography, receipt date and author affiliation; no problem statement is given; Plate geometry (dimensions, thickness, hole radius, hole position) not given; Reinforcement / fibre layout and orientation not given (only implied by cited titles on reinforced plates); Material model and constants (moduli, Poisson ratios, anisotropy/orthotropy data) not given; Load type and magnitude (extension direction relative to principal material direction) not given; Boundary conditions / supports not given; Plane stress vs plane strain not stated; Quantities to compute (e.g. stress concentration at hole edge) not stated; No reference values given"
+     }
+    ],
+    "decision": "can be carried through: plate circular hole tension (no problem statement in passage)"
+   }
+  },
+  {
+   "query": "plate with a circular hole finite element elasticity",
+   "id": "OA_W7116654889",
+   "title": "Elastic-plastic bending of plates with a central hole in a three-dimensional setting",
+   "doi": "https://doi.org/10.26907/2541-7746.2025.4.744-758",
+   "requirements": {
+    "example": "plate circular hole tension",
+    "cases": [],
+    "size": {
+     "dimension": 0,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "A.E. Makseev et al. | Elastic-plastic bending of plates . . .",
+     "Uch. Zap. Kazan. Univ. Ser. Fiz.-Mat. Nauki | 2025;167(4):744-758",
+     "Shlyannikov V.N., Il'chenko B.V., Boichenko N.V., Tartygasheva A.M. The plate with a hole in a state of elasticity, plasticity, and creep."
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "plate with a circular hole finite element elasticity",
+   "id": "OA_W2324145462",
+   "title": "Applications of Finite Element Analysis to Materials with Stochastically Simulated Properties",
+   "doi": "https://doi.org/10.2472/jsms.22.990",
+   "requirements": {
+    "example": "plate circular hole tension",
+    "cases": [
+     {
+      "name": "Plate with a circular hole under hydrostatic loading (random elastic constants)",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "circular holes",
+        "straight edges"
+       ],
+       "material": [
+        "linear elastic, isotropic"
+       ],
+       "loading": [
+        "pressure (linear)"
+       ],
+       "boundary": [],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "stress at a given point"
+       ]
+      },
+      "unlisted_needs": [
+       "stochastic / randomly generated elastic constants (histogram of elastic constants generated by a computer)",
+       "statistical analysis of stresses (mean, variance, histograms) over random material samples"
+      ],
+      "missing_information": [
+       "plate and hole dimensions",
+       "elastic constants and their statistical distribution (mean, scatter)",
+       "whether the material is isotropic or orthotropic",
+       "plane stress or plane strain not stated",
+       "magnitude of the hydrostatic load and the boundary it acts on (hole surface or outer edges)",
+       "support conditions",
+       "locations where stresses are reported (Table I/II content not given)"
+      ],
+      "reference_values": []
+     },
+     {
+      "name": "Orthotropic plate under uniaxial compressive load",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges"
+       ],
+       "material": [
+        "orthotropic linear elastic"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "stress at a given point"
+       ]
+      },
+      "unlisted_needs": [
+       "stochastic / random elastic constants",
+       "stress distributions along several sections and histograms of vertical normal stress (statistical output)"
+      ],
+      "missing_information": [
+       "plate geometry and dimensions",
+       "orthotropic elastic constants, material axes orientation and their statistical distribution",
+       "plane stress or plane strain not stated",
+       "load magnitude and loaded edge(s)",
+       "support conditions",
+       "positions of the sections where stresses are reported"
+      ],
+      "reference_values": []
+     },
+     {
+      "name": "Semi-infinite orthotropic plate subjected to a concentrated load",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges"
+       ],
+       "material": [
+        "orthotropic linear elastic"
+       ],
+       "loading": [
+        "point load"
+       ],
+       "boundary": [],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "point displacement",
+        "peak stress"
+       ]
+      },
+      "unlisted_needs": [
+       "semi-infinite domain (requires truncation of the half-plane or infinite elements)",
+       "stochastic / random elastic constants",
+       "variation of maximum principal stress in each element (element-wise statistical output)",
+       "vertical displacement profile of the loaded surface"
+      ],
+      "missing_information": [
+       "truncated domain size and far-field boundary conditions",
+       "orthotropic elastic constants, axis orientation and their statistical distribution",
+       "plane stress or plane strain not stated",
+       "magnitude and direction of the concentrated load",
+       "numerical reference values (only in figures)"
+      ],
+      "reference_values": []
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "A plate with a circular hole subjected to hydrostatic loading.",
+     "Histogram of elastic constants generated by a computer.",
+     "Statistical analysis of stresses.",
+     "An orthotropic plate subjected to uniaxial compressive load.",
+     "Distribution of vertical normal stresses on several horizontal sections.",
+     "Vertical displacement of the surface of the orthotropic elastic semi-infinite plate subjected to a concentrated load.",
+     "Variation of maximum principal stress in each element"
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "Plate with a circular hole under hydrostatic loading (random elastic constants)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "outputs",
+        "need": "stress at a given point",
+        "would_require": "pointwise stress recovery at a requested point"
+       },
+       {
+        "category": "unlisted",
+        "need": "stochastic / randomly generated elastic constants (histogram of elastic constants generated by a computer)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "statistical analysis of stresses (mean, variance, histograms) over random material samples",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 3 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "plate and hole dimensions",
+       "elastic constants and their statistical distribution (mean, scatter)",
+       "whether the material is isotropic or orthotropic",
+       "plane stress or plane strain not stated",
+       "magnitude of the hydrostatic load and the boundary it acts on (hole surface or outer edges)",
+       "support conditions",
+       "locations where stresses are reported (Table I/II content not given)"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Orthotropic plate under uniaxial compressive load",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "material",
+        "need": "orthotropic linear elastic",
+        "would_require": "anisotropic elasticity tensor"
+       },
+       {
+        "category": "outputs",
+        "need": "stress at a given point",
+        "would_require": "pointwise stress recovery at a requested point"
+       },
+       {
+        "category": "unlisted",
+        "need": "stochastic / random elastic constants",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "stress distributions along several sections and histograms of vertical normal stress (statistical output)",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 4 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "plate geometry and dimensions",
+       "orthotropic elastic constants, material axes orientation and their statistical distribution",
+       "plane stress or plane strain not stated",
+       "load magnitude and loaded edge(s)",
+       "support conditions",
+       "positions of the sections where stresses are reported"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Semi-infinite orthotropic plate subjected to a concentrated load",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "material",
+        "need": "orthotropic linear elastic",
+        "would_require": "anisotropic elasticity tensor"
+       },
+       {
+        "category": "loading",
+        "need": "point load",
+        "would_require": "singular by nature; a regularised load or a quantity away from it"
+       },
+       {
+        "category": "unlisted",
+        "need": "semi-infinite domain (requires truncation of the half-plane or infinite elements)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "stochastic / random elastic constants",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "variation of maximum principal stress in each element (element-wise statistical output)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "vertical displacement profile of the loaded surface",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 6 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "truncated domain size and far-field boundary conditions",
+       "orthotropic elastic constants, axis orientation and their statistical distribution",
+       "plane stress or plane strain not stated",
+       "magnitude and direction of the concentrated load",
+       "numerical reference values (only in figures)"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "L-shaped domain elasticity finite element",
+   "id": "OA_W7213657068",
+   "title": "An h-adaptive FEM scheme for an axisymmetric linear elasticity problem",
+   "doi": "https://doi.org/10.30970/ana.2026.4.15",
+   "requirements": {
+    "example": "Example 7.2 \u2013 L-shaped axisymmetric domain with re-entrant corner (Alianakh, Dyyak, Tuchapskyi, h-adaptive FEM for axisymmetric linear elasticity)",
+    "cases": [
+     {
+      "name": "L-shaped axisymmetric section, clamped left edge, axial shear traction tz = -10 kPa on right edge",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges"
+       ],
+       "material": [
+        "linear elastic, isotropic"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "stress at a given point",
+        "peak stress"
+       ]
+      },
+      "unlisted_needs": [
+       "axisymmetric (r,z) formulation of linear elasticity, including the hoop stress sigma_phiphi",
+       "a re-entrant corner at (r,z) = (1.5, 0.5) cm, where the stress is singular",
+       "stress profiles (sigma_rr, sigma_rz, sigma_zz, sigma_phiphi) along the horizontal lines z = 0.1 cm and z = 0.5 cm"
+      ],
+      "missing_information": [
+       "Young's modulus is not given",
+       "Poisson's ratio is not given",
+       "No analytical solution: the only references are the paper's own uniform FEM meshes (200x200 and 400x400)",
+       "Reference stress curves along the sections are shown only in figures (Fig. 7.9), not as tabulated values",
+       "The DOF count of the finest mesh is not stated. The uniform 400x400 comparison mesh is the finest, but its element count over the L-shaped domain is not stated; the finest adaptive mesh (cycle 9) has 16251 elements"
+      ],
+      "reference_values": []
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 16251
+    },
+    "quotes": [
+     "\u03a9 = {(r, z) : 1 cm < r < 2 cm, 0 cm < z < 1 cm} \\ {(r, z) : 1.5 cm \u2264 r < 2 cm, 0.5 cm \u2264 z < 1 cm} for axisymmetric problem of linear elasticity",
+     "The left boundary is clamped (ur = uz = 0 cm).",
+     "On the right boundary we have tr = 0 Pa, tz = \u221210 kPa.",
+     "At the re-entrant corner, the stress field is singular, so the computed peak stresses remain strongly dependent on the mesh",
+     "Since no analytical solution is available for this problem",
+     "cycle 9 has 16251 FEs"
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "L-shaped axisymmetric section, clamped left edge, axial shear traction tz = -10 kPa on right edge",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "outputs",
+        "need": "stress at a given point",
+        "would_require": "pointwise stress recovery at a requested point"
+       },
+       {
+        "category": "unlisted",
+        "need": "axisymmetric (r,z) formulation of linear elasticity, including the hoop stress sigma_phiphi",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "a re-entrant corner at (r,z) = (1.5, 0.5) cm, where the stress is singular",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "stress profiles (sigma_rr, sigma_rz, sigma_zz, sigma_phiphi) along the horizontal lines z = 0.1 cm and z = 0.5 cm",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 4 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "Young's modulus is not given",
+       "Poisson's ratio is not given",
+       "No analytical solution: the only references are the paper's own uniform FEM meshes (200x200 and 400x400)",
+       "Reference stress curves along the sections are shown only in figures (Fig. 7.9), not as tabulated values",
+       "The DOF count of the finest mesh is not stated. The uniform 400x400 comparison mesh is the finest, but its element count over the L-shaped domain is not stated; the finest adaptive mesh (cycle 9) has 16251 elements"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "L-shaped domain elasticity finite element",
+   "id": "OA_W4402217083",
+   "title": "Normal-normal continuous symmetric stresses in mixed finite element elasticity",
+   "doi": "https://doi.org/10.1090/mcom/4017",
+   "requirements": {
+    "example": "L-shaped domain re-entrant corner (singular manufactured solution, S\u00e4ndig et al.)",
+    "cases": [
+     {
+      "name": "L-shaped domain, singular Lam\u00e9 solution, nu = 0.3",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges"
+       ],
+       "material": [
+        "linear elastic, isotropic"
+       ],
+       "loading": [
+        "prescribed displacement"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": []
+      },
+      "unlisted_needs": [
+       "re-entrant corner with interior angle 3*pi/2 at the origin (singular stress)",
+       "manufactured analytic singular displacement field u = r^alpha (C1 v1 + C2 v2) imposed as inhomogeneous Dirichlet data on the edges that do not meet the origin (all boundary is Dirichlet)",
+       "zero body force f = 0",
+       "alpha must be computed as root of sin^2(alpha*omega) - alpha^2 G^2/(G-2)^2 sin^2(omega) = 0, G = -(lambda+mu)/mu",
+       "outputs are relative L2 errors of displacement, stress and strain against the exact solution under uniform refinement (convergence rates), not listed output types"
+      ],
+      "missing_information": [
+       "Young's modulus (or absolute lambda, mu) not given; only nu = 0.3 is stated (the exact solution depends only on the ratio, but stress magnitudes need a modulus)",
+       "plane strain vs plane stress not stated explicitly (lambda appears in A(alpha) and G; presumably plane strain Lam\u00e9 equations)",
+       "normalisation of the relative errors not specified",
+       "finest mesh size / element count not stated in text (only shown in the figure)"
+      ],
+      "reference_values": [
+       "omega = 3*pi/2",
+       "alpha \u2248 0.59516 for nu = 0.3",
+       "expected total error rate O(h^alpha) = O(N^(-alpha/2))",
+       "expected displacement L2 error rate O(h^(2 alpha)) = O(N^(-alpha))"
+      ]
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "Considering the L-shaped domain \u03a9 = (\u22121, 1)2 \u2216 [0, 1) \u00d7 (\u22121, 0]",
+     "We select \u03bd = 0.3. The interior angle at the origin is \u03c9 = 3\u03c0/2, giving \u03b1 \u2248 0.59516.",
+     "u = 0 along the edges of \u03a9 that meet at the origin and on the remaining edges we use the Dirichlet data imposed by the given solution",
+     "solve (2a) with f = 0",
+     "we expect the total error to be of order O(h\u03b1 ) = O(N \u2212\u03b1/2 ), and \u2225u \u2212 uh \u2225 = O(h2\u03b1 ) = O(N \u2212\u03b1 )"
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "L-shaped domain, singular Lam\u00e9 solution, nu = 0.3",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "unlisted",
+        "need": "re-entrant corner with interior angle 3*pi/2 at the origin (singular stress)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "manufactured analytic singular displacement field u = r^alpha (C1 v1 + C2 v2) imposed as inhomogeneous Dirichlet data on the edges that do not meet the origin (all boundary is Dirichlet)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "zero body force f = 0",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "alpha must be computed as root of sin^2(alpha*omega) - alpha^2 G^2/(G-2)^2 sin^2(omega) = 0, G = -(lambda+mu)/mu",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "outputs are relative L2 errors of displacement, stress and strain against the exact solution under uniform refinement (convergence rates), not listed output types",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 5 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "Young's modulus (or absolute lambda, mu) not given; only nu = 0.3 is stated (the exact solution depends only on the ratio, but stress magnitudes need a modulus)",
+       "plane strain vs plane stress not stated explicitly (lambda appears in A(alpha) and G; presumably plane strain Lam\u00e9 equations)",
+       "normalisation of the relative errors not specified",
+       "finest mesh size / element count not stated in text (only shown in the figure)"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "L-shaped domain elasticity finite element",
+   "id": "OA_W3195181451",
+   "title": "On the spectrum of the finite element approximation of a three field formulation for linear elasticity",
+   "doi": "https://doi.org/10.1016/j.exco.2022.100076",
+   "requirements": {
+    "example": "L-shaped domain re-entrant corner",
+    "cases": [
+     {
+      "name": "L-shaped domain, linear elasticity eigenproblem, lambda = 1",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges"
+       ],
+       "material": [
+        "linear elastic, isotropic"
+       ],
+       "loading": [],
+       "boundary": [],
+       "analysis": [],
+       "outputs": []
+      },
+      "unlisted_needs": [
+       "eigenvalue analysis (first eigenvalue / eigenmode of the linear elasticity operator)",
+       "re-entrant corner of the L-shaped domain (singular first eigenfunction)",
+       "output: first eigenvalue and first eigenfunction"
+      ],
+      "missing_information": [
+       "L-shaped domain dimensions and coordinates not given",
+       "boundary conditions not stated",
+       "shear modulus mu (or E, nu) not given; only Lame lambda = 1 stated",
+       "plane strain or plane stress not stated",
+       "reference ('accurate') value of the first eigenvalue not given; it is taken from ref. [1]"
+      ],
+      "reference_values": []
+     },
+     {
+      "name": "L-shaped domain, linear elasticity eigenproblem, lambda = 100",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges"
+       ],
+       "material": [
+        "linear elastic, isotropic"
+       ],
+       "loading": [],
+       "boundary": [],
+       "analysis": [],
+       "outputs": []
+      },
+      "unlisted_needs": [
+       "eigenvalue analysis (first eigenvalue / eigenmode of the linear elasticity operator)",
+       "re-entrant corner of the L-shaped domain (singular first eigenfunction)",
+       "output: first eigenvalue and first eigenfunction"
+      ],
+      "missing_information": [
+       "L-shaped domain dimensions and coordinates not given",
+       "boundary conditions not stated",
+       "shear modulus mu not given, so whether nu > 0.49 cannot be confirmed (with mu = 1 it would be about 0.495)",
+       "plane strain or plane stress not stated",
+       "reference ('accurate') value of the first eigenvalue not given; it is taken from ref. [1]"
+      ],
+      "reference_values": []
+     },
+     {
+      "name": "L-shaped domain, linear elasticity eigenproblem, lambda = 10^8 (near incompressible)",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges"
+       ],
+       "material": [
+        "linear elastic, isotropic",
+        "nearly incompressible (nu > 0.49)"
+       ],
+       "loading": [],
+       "boundary": [],
+       "analysis": [],
+       "outputs": []
+      },
+      "unlisted_needs": [
+       "eigenvalue analysis (first eigenvalue / eigenmode and eigenvalue spectrum of the linear elasticity operator)",
+       "re-entrant corner of the L-shaped domain (singular first eigenfunction)",
+       "output: first eigenvalue and first eigenfunction"
+      ],
+      "missing_information": [
+       "the text prints the value as '108'; it is most likely 10^8, but this cannot be confirmed from the text",
+       "L-shaped domain dimensions and coordinates not given",
+       "boundary conditions not stated",
+       "shear modulus mu not given",
+       "plane strain or plane stress not stated",
+       "reference ('accurate') value of the first eigenvalue not given; it is taken from ref. [1]"
+      ],
+      "reference_values": []
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "We are considering the first eigenmode which is known to correspond to a singular solution.",
+     "Figure 7 presents the rate for three mesh structures defined on the L-shaped domain with different \u03bb values.",
+     "we choose to compute the first eigenfunction (Fig. 8) on a Nonuniform mesh with N = 16 and 64 for \u03bb = 100",
+     "our used \u201caccurate\u201d eigenvalue which was computed by the SOLVE-ESTIMATE-MARK-REFINE strategy (cf. [1] Sec 5).",
+     "We consider both domains when the material tends to the incompressible case with \u03bb = 108 ."
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "L-shaped domain, linear elasticity eigenproblem, lambda = 1",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "unlisted",
+        "need": "eigenvalue analysis (first eigenvalue / eigenmode of the linear elasticity operator)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "re-entrant corner of the L-shaped domain (singular first eigenfunction)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "output: first eigenvalue and first eigenfunction",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 3 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "L-shaped domain dimensions and coordinates not given",
+       "boundary conditions not stated",
+       "shear modulus mu (or E, nu) not given; only Lame lambda = 1 stated",
+       "plane strain or plane stress not stated",
+       "reference ('accurate') value of the first eigenvalue not given; it is taken from ref. [1]"
+      ],
+      "note": ""
+     },
+     {
+      "case": "L-shaped domain, linear elasticity eigenproblem, lambda = 100",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "unlisted",
+        "need": "eigenvalue analysis (first eigenvalue / eigenmode of the linear elasticity operator)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "re-entrant corner of the L-shaped domain (singular first eigenfunction)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "output: first eigenvalue and first eigenfunction",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 3 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "L-shaped domain dimensions and coordinates not given",
+       "boundary conditions not stated",
+       "shear modulus mu not given, so whether nu > 0.49 cannot be confirmed (with mu = 1 it would be about 0.495)",
+       "plane strain or plane stress not stated",
+       "reference ('accurate') value of the first eigenvalue not given; it is taken from ref. [1]"
+      ],
+      "note": ""
+     },
+     {
+      "case": "L-shaped domain, linear elasticity eigenproblem, lambda = 10^8 (near incompressible)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "material",
+        "need": "nearly incompressible (nu > 0.49)",
+        "would_require": "a mixed u-p (or F-bar / enhanced-strain) formulation with its own code verification; displacement elements lock"
+       },
+       {
+        "category": "unlisted",
+        "need": "eigenvalue analysis (first eigenvalue / eigenmode and eigenvalue spectrum of the linear elasticity operator)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "re-entrant corner of the L-shaped domain (singular first eigenfunction)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "output: first eigenvalue and first eigenfunction",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 4 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "the text prints the value as '108'; it is most likely 10^8, but this cannot be confirmed from the text",
+       "L-shaped domain dimensions and coordinates not given",
+       "boundary conditions not stated",
+       "shear modulus mu not given",
+       "plane strain or plane stress not stated",
+       "reference ('accurate') value of the first eigenvalue not given; it is taken from ref. [1]"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "perforated plate tension finite element benchmark",
+   "id": "OA_W7163014214",
+   "title": "A Comparative Assessment of Plane Stress Finite Elements for Stress Analysis in a Rectangular Plate with a Central Circular Hole under Uniaxial Tension",
+   "doi": "https://doi.org/10.65520/erciyesfen.1892532",
+   "requirements": {
+    "example": "plate hole tension",
+    "cases": [
+     {
+      "name": "Finite-width rectangular plate with central circular hole, uniaxial tension 100 MPa, d/W = 0.5 (symmetry-reduced, plane stress)",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "circular holes"
+       ],
+       "material": [
+        "linear elastic, isotropic"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "symmetry / roller"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "peak stress"
+       ]
+      },
+      "unlisted_needs": [
+       "stress concentration factor (peak hole-edge stress divided by nominal/gross stress) as a function of d/W"
+      ],
+      "missing_information": [
+       "plate width W, length/height and hole diameter d (only the ratio d/W = 0.5 is stated, for the convergence study)",
+       "the other d/W ratios studied are mentioned but not listed in the passage",
+       "Young's modulus E and Poisson's ratio nu are not given numerically",
+       "plate thickness not given (plane stress assumed)",
+       "exact extent of the symmetry reduction (half vs quarter model) is only shown in Figure 3; text gives UX = 0 on the vertical centerline and UY = 0 on the bottom edge",
+       "definition of nominal stress for the SCF (gross vs net section) not stated in the passage",
+       "converged maximum stress value is only shown graphically in Figure 4 (axis range about 385-440 MPa), not stated as a number"
+      ],
+      "reference_values": []
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 62064,
+     "elements_in_paper": 30560
+    },
+    "quotes": [
+     "A uniform uniaxial tensile stress of \ud835\udf0e = 100 \ud835\udc40\ud835\udc43\ud835\udc4e was applied to the top edge of the plate",
+     "constraining the horizontal displacement (UX = 0)",
+     "the bottom edge of the model was restrained in the vertical direction (UY = 0)",
+     "The finite element model comprised 30,560 elements and 31,032 corresponding nodes.",
+     "(d/W = 0.5) under uniaxial tension using CPS4 elements",
+     "For an isotropic, linear elastic material subjected to plane stress"
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "Finite-width rectangular plate with central circular hole, uniaxial tension 100 MPa, d/W = 0.5 (symmetry-reduced, plane stress)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "unlisted",
+        "need": "stress concentration factor (peak hole-edge stress divided by nominal/gross stress) as a function of d/W",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 62064,
+       "ladder_dofs_estimate": 82752.0,
+       "where": "local machine"
+      },
+      "decision": "cannot be carried through: 1 missing capability (listed, not implemented)",
+      "missing_information": [
+       "plate width W, length/height and hole diameter d (only the ratio d/W = 0.5 is stated, for the convergence study)",
+       "the other d/W ratios studied are mentioned but not listed in the passage",
+       "Young's modulus E and Poisson's ratio nu are not given numerically",
+       "plate thickness not given (plane stress assumed)",
+       "exact extent of the symmetry reduction (half vs quarter model) is only shown in Figure 3; text gives UX = 0 on the vertical centerline and UY = 0 on the bottom edge",
+       "definition of nominal stress for the SCF (gross vs net section) not stated in the passage",
+       "converged maximum stress value is only shown graphically in Figure 4 (axis range about 385-440 MPa), not stated as a number"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "all:\"Cook's membrane\"",
+   "id": "2610.36349",
+   "title": "A Local Stabilized Isogeometric Formulation with Discontinuous Pressure for Mesh-Conforming and Immersed Analysis of Nearly Incompressible Elasticity",
+   "doi": null,
+   "requirements": {
+    "example": "Cook's membrane (nearly incompressible, plane strain)",
+    "cases": [
+     {
+      "name": "Cook's membrane, E = 240.565 MPa, nu = 0.4999, plane strain, 100 N shear load on right edge",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "inclined edges"
+       ],
+       "material": [
+        "linear elastic, isotropic",
+        "nearly incompressible (nu > 0.49)"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": []
+      },
+      "unlisted_needs": [
+       "Pressure field (hydrostatic pressure distribution) over the domain, assessed qualitatively for spurious oscillations",
+       "Cauchy stress field over the domain, assessed qualitatively for oscillations"
+      ],
+      "missing_information": [
+       "Left-edge vertex coordinates (the usual (0,0) and (0,44) mm) are not given in the text, only width 48 mm and right-edge corner heights 44 mm and 60 mm; the full geometry is only in Fig. 33(a)",
+       "The passage does not say whether the model is small-strain linear elasticity or finite-strain hyperelasticity; E and nu suggest linear elasticity, but this is not stated explicitly",
+       "Out-of-plane thickness is not stated (the traction is given per unit length, 6.25 N/mm)",
+       "No scalar output quantity is defined (for example, the tip vertical displacement at the top-right corner is not requested in this passage); results are field plots and inf-sup studies",
+       "The traction direction is given only as 'vertical'; its sign (presumably upward) is shown only in the figure"
+      ],
+      "reference_values": []
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 4096
+    },
+    "quotes": [
+     "The membrane has a width of 48 mm, with the lower and upper corners of the right boundary located at heights of 44 mm and 60 mm, respectively.",
+     "The left boundary is fixed, while a uniform vertical traction of 6.25 N/mm is applied along the 16 mm-long right boundary, giving a resultant vertical force of 100 N.",
+     "The material parameters are E = 240.565 MPa and \u03bd = 0.4999, placing the material response close to the incompressible limit.",
+     "plane-strain conditions are assumed, such that \u03f533 = 0.",
+     "nx = ny \u2208 {2, 4, 8, 16, 32, 64}"
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "Cook's membrane, E = 240.565 MPa, nu = 0.4999, plane strain, 100 N shear load on right edge",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "material",
+        "need": "nearly incompressible (nu > 0.49)",
+        "would_require": "a mixed u-p (or F-bar / enhanced-strain) formulation with its own code verification; displacement elements lock"
+       },
+       {
+        "category": "unlisted",
+        "need": "Pressure field (hydrostatic pressure distribution) over the domain, assessed qualitatively for spurious oscillations",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Cauchy stress field over the domain, assessed qualitatively for oscillations",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 3 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "Left-edge vertex coordinates (the usual (0,0) and (0,44) mm) are not given in the text, only width 48 mm and right-edge corner heights 44 mm and 60 mm; the full geometry is only in Fig. 33(a)",
+       "The passage does not say whether the model is small-strain linear elasticity or finite-strain hyperelasticity; E and nu suggest linear elasticity, but this is not stated explicitly",
+       "Out-of-plane thickness is not stated (the traction is given per unit length, 6.25 N/mm)",
+       "No scalar output quantity is defined (for example, the tip vertical displacement at the top-right corner is not requested in this passage); results are field plots and inf-sup studies",
+       "The traction direction is given only as 'vertical'; its sign (presumably upward) is shown only in the figure"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "all:\"Cook's membrane\"",
+   "id": "2203.05610",
+   "title": "Parallel inexact Newton-Krylov and quasi-Newton solvers for nonlinear elasticity",
+   "doi": null,
+   "requirements": {
+    "example": "Cook's membrane",
+    "cases": [
+     {
+      "name": "Cook membrane, vertical distributed traction tau = 1.5e6 Pa (lower bound of load sweep)",
+      "needs": {
+       "dimension": [
+        "3D extruded section"
+       ],
+       "geometry": [
+        "straight edges",
+        "inclined edges"
+       ],
+       "material": [],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "static",
+        "load stepping (finite strain)"
+       ],
+       "outputs": []
+      },
+      "unlisted_needs": [],
+      "missing_information": [
+       "Membrane geometry (vertex coordinates, thickness/extrusion depth) is not given in the passage",
+       "Constitutive law and material parameters (hyperelastic model, moduli, Poisson ratio/bulk modulus) are not given",
+       "It does not say whether the problem is 2D (plane strain/stress) or 3D; the DoF counts suggest 3D but this is not stated",
+       "Support conditions (which face is clamped) are not stated explicitly; the standard Cook setup clamps the left edge",
+       "It is not said whether the traction is dead or follower; it is only called a 'vertical' distributed traction on the right",
+       "No target output quantity (e.g. tip displacement) is stated; the passage reports only solver iteration counts and CPU times",
+       "No reference solution values are given"
+      ],
+      "reference_values": []
+     },
+     {
+      "name": "Cook membrane, vertical distributed traction tau = 2.0e6 Pa (upper bound of load sweep)",
+      "needs": {
+       "dimension": [
+        "3D extruded section"
+       ],
+       "geometry": [
+        "straight edges",
+        "inclined edges"
+       ],
+       "material": [],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "static",
+        "load stepping (finite strain)"
+       ],
+       "outputs": []
+      },
+      "unlisted_needs": [],
+      "missing_information": [
+       "Membrane geometry (vertex coordinates, thickness/extrusion depth) is not given in the passage",
+       "Constitutive law and material parameters are not given",
+       "It does not say whether the problem is 2D (plane strain/stress) or 3D",
+       "Support conditions are not stated explicitly",
+       "It is not said whether the traction is dead or follower",
+       "The sweep has four tau values, but only the endpoints 1.5e6 and 2e6 Pa are given; the two intermediate values are not stated",
+       "No target output quantity is stated; the passage reports only solver performance",
+       "No reference solution values are given"
+      ],
+      "reference_values": []
+     }
+    ],
+    "size": {
+     "dimension": 3,
+     "dofs_in_paper": 1576875,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "We vary the magnitude of the distributed traction term \u03c4 on the right from 1.5 \u00b7 106 Pa to 2 \u00b7 106 Pa, where values over the upper bound considered make all methods diverge.",
+     "In the Cook test this refers to the vertical load \u03c4",
+     "We have computed the solution for four values of \u03c4",
+     "P1 discretization, DoFs = 1576875",
+     "P2 discretization, DoFs = 1576875",
+     "We test the strong scalability with respect to the finest mesh used in the performance tests."
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "Cook membrane, vertical distributed traction tau = 1.5e6 Pa (lower bound of load sweep)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "automation",
+        "need": "3D problem definition from a paper",
+        "would_require": "a 3D description schema for the modeler (extrusion thickness, face conditions) with its code checks"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 1576875,
+       "ladder_dofs_estimate": 1802142.857142857,
+       "where": "cluster (manual submission)"
+      },
+      "decision": "cannot be carried through: 1 missing capability (listed, not implemented)",
+      "missing_information": [
+       "Membrane geometry (vertex coordinates, thickness/extrusion depth) is not given in the passage",
+       "Constitutive law and material parameters (hyperelastic model, moduli, Poisson ratio/bulk modulus) are not given",
+       "It does not say whether the problem is 2D (plane strain/stress) or 3D; the DoF counts suggest 3D but this is not stated",
+       "Support conditions (which face is clamped) are not stated explicitly; the standard Cook setup clamps the left edge",
+       "It is not said whether the traction is dead or follower; it is only called a 'vertical' distributed traction on the right",
+       "No target output quantity (e.g. tip displacement) is stated; the passage reports only solver iteration counts and CPU times",
+       "No reference solution values are given"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Cook membrane, vertical distributed traction tau = 2.0e6 Pa (upper bound of load sweep)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "automation",
+        "need": "3D problem definition from a paper",
+        "would_require": "a 3D description schema for the modeler (extrusion thickness, face conditions) with its code checks"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 1576875,
+       "ladder_dofs_estimate": 1802142.857142857,
+       "where": "cluster (manual submission)"
+      },
+      "decision": "cannot be carried through: 1 missing capability (listed, not implemented)",
+      "missing_information": [
+       "Membrane geometry (vertex coordinates, thickness/extrusion depth) is not given in the passage",
+       "Constitutive law and material parameters are not given",
+       "It does not say whether the problem is 2D (plane strain/stress) or 3D",
+       "Support conditions are not stated explicitly",
+       "It is not said whether the traction is dead or follower",
+       "The sweep has four tau values, but only the endpoints 1.5e6 and 2e6 Pa are given; the two intermediate values are not stated",
+       "No target output quantity is stated; the passage reports only solver performance",
+       "No reference solution values are given"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  }
+ ],
+ "carried": [],
+ "unreadable": [
+  {
+   "id": "OA_W2965649900",
+   "title": "Large deformation analysis of plane-stress hyperelastic problems via triangular membrane finite elements",
+   "reason": "no link gave a PDF: https://link.springer.com/content/pdf/10.1007/s40091-019-002: not a PDF (publisher page or access wa"
+  },
+  {
+   "id": "OA_W7134104359",
+   "title": "Comparative study of irreducible and mixed finite element formulations for nonlinear mechanics problems",
+   "reason": "no link gave a PDF: https://upcommons.upc.edu/bitstreams/535cf700-db29-4035-9e14: HTTP Error 418: I'm a teapot"
+  },
+  {
+   "id": "OA_W2552790998",
+   "title": "Strain smoothing for compressible and nearly-incompressible finite elasticity",
+   "reason": "no link gave a PDF: https://www.sciencedirect.com/science/article/pii/S004579491: HTTP Error 403: Forbidden | https://or"
+  },
+  {
+   "id": "OA_W7128960559",
+   "title": "Characterization of Hydrogel Deformation Using Two-Parameter Hyperelastic Models",
+   "reason": "no link gave a PDF: https://www.mdpi.com/2310-2861/12/2/171/pdf?version=17710719: HTTP Error 403: Forbidden"
+  },
+  {
+   "id": "OA_W4229494687",
+   "title": "Computer Simulation of the Stress-Strain State of the Plate with Circular Hole and Functionally Graded Inclusion",
+   "reason": "no link gave a PDF: https://model-dnu.dp.ua/index.php/SM/article/download/155/13: HTTP Error 403: Forbidden"
+  },
+  {
+   "id": "OA_W2330400998",
+   "title": "The Finite Element Analysis of Buckling of Laminated Rectangular Reinforced Concrete Plates with Circular Hole",
+   "reason": "no link gave a PDF: https://www.mdpi.com/2297-8747/1/2/164/pdf?version=146122806: HTTP Error 403: Forbidden"
+  },
+  {
+   "id": "OA_W1842683369",
+   "title": "A two-level method for calculation of microstress on reinforced plates with circular hole in case of extension normal to principal direction",
+   "reason": "no link gave a PDF: https://doi.org/10.15593/perm.mech/2015.1.10: HTTP Error 503: Service Unavailable"
+  },
+  {
+   "id": "OA_W4411218792",
+   "title": "Effect of Functionally Graded Inclusion on Stress Conservation Near a Circular Hole in Thin Plates for Different Boundary Conditions",
+   "reason": "no link gave a PDF: https://model-dnu.dp.ua/index.php/SM/article/download/212/19: HTTP Error 403: Forbidden"
+  },
+  {
+   "id": "OA_W2562275974",
+   "title": "Mapped finite element methods: High\u2010order approximations of problems on domains with cracks and corners",
+   "reason": "no link gave a PDF: http://deepblue.lib.umich.edu/bitstream/2027.42/137746/1/nme: not a PDF (publisher page or access wa"
+  },
+  {
+   "id": "OA_W2167296033",
+   "title": "A residual basedA POSTERIORIerror estimator for an augmented mixed finite element method in linear elasticity",
+   "reason": "no link gave a PDF: https://www.esaim-m2an.org/articles/m2an/pdf/2006/05/m2an057: HTTP Error 403: Forbidden | http://bur"
+  },
+  {
+   "id": "OA_W2345651869",
+   "title": "A Consistent Immersed Finite Element Method for the Interface Elasticity Problems",
+   "reason": "no link gave a PDF: http://downloads.hindawi.com/journals/amp/2016/3292487.pdf: HTTP Error 403: Forbidden"
+  },
+  {
+   "id": "OA_W2599021046",
+   "title": "A Smoothed Finite Element\u2010Based Elasticity Model for Soft Bodies",
+   "reason": "no link gave a PDF: http://downloads.hindawi.com/journals/mpe/2017/1467356.pdf: HTTP Error 403: Forbidden"
+  },
+  {
+   "id": "OA_W2618866991",
+   "title": "Trefftz polygonal finite element for linear elasticity: convergence, accuracy, and properties",
+   "reason": "no link gave a PDF: https://apjcen.springeropen.com/counter/pdf/10.1186/s40540-0: not a PDF (publisher page or access wa"
+  },
+  {
+   "id": "OA_W1984714207",
+   "title": "Multigrid finite element methods on semi\u2010structured triangular grids for planar elasticity",
+   "reason": "no link gave a PDF: https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/nla.68: HTTP Error 403: Forbidden"
+  },
+  {
+   "id": "OA_W4413513630",
+   "title": "A low-rank QTT-based finite element method for elasticity problems",
+   "reason": "no link gave a PDF: https://www.sciencedirect.com/science/article/pii/S004578252: HTTP Error 403: Forbidden"
+  },
+  {
+   "id": "OA_W4394585299",
+   "title": "Tensile assessment of woven CFRP using finite element method: A benchmarking and preliminary study for thin-walled structure application",
+   "reason": "no link gave a PDF: https://www.degruyter.com/document/doi/10.1515/cls-2024-0002: not a PDF (publisher page or access wa"
+  }
+ ],
+ "readable": [
+  {
+   "id": "OA_W2916296659",
+   "title": "A multilevel Monte Carlo finite element method for the stochastic Cahn\u2013Hilliard\u2013Cook equation",
+   "link": "https://repo.uni-hannover.de/bitstreams/cfeb0199-b53f-42c0-8543-921cd9bac60b/download"
+  },
+  {
+   "id": "OA_W7216053743",
+   "title": "A triangular finite element based on assumed strains for membrane structures",
+   "link": "https://as-proceeding.com/index.php/ijanser/article/download/52/39"
+  },
+  {
+   "id": "OA_W7134814984",
+   "title": "An Investigation of Stabilization Scaling in Finite-Strain Virtual Element Methods for Hyperelasticity",
+   "link": "https://arxiv.org/pdf/2603.07218"
+  },
+  {
+   "id": "OA_W7167051590",
+   "title": "A moving Kriging meshfree approach for analyzing large deformation of a hyperelastic model",
+   "link": "https://vjs.ac.vn/vjmech/article/download/23957/pdf"
+  },
+  {
+   "id": "OA_W4312011013",
+   "title": "MECHANICS OF A HYPERELASTIC INFLATED TUBE WITH EMPHASIS ON BIOLOGICAL SOFT TISSUES",
+   "link": "https://dergipark.org.tr/en/download/article-file/2227563"
+  },
+  {
+   "id": "OA_W2996883633",
+   "title": "Formulation for an Ogden-type hyperelastic analysis with hyper dual numbers and its performance evaluation",
+   "link": "https://www.jstage.jst.go.jp/article/transjsme/86/881/86_19-00256/_pdf"
+  },
+  {
+   "id": "OA_W2906365704",
+   "title": "The study of stress state in an elastic plate made of composite materials with an infinite row of equal round circular holes",
+   "link": "http://jdsm.khpi.edu.ua/article/download/72575/67651"
+  },
+  {
+   "id": "OA_W2324145462",
+   "title": "Applications of Finite Element Analysis to Materials with Stochastically Simulated Properties",
+   "link": "https://www.jstage.jst.go.jp/article/jsms1963/22/242/22_242_990/_pdf"
+  },
+  {
+   "id": "OA_W3186846444",
+   "title": "A guide to the finite and virtual element methods for elasticity",
+   "link": "https://pure.manchester.ac.uk/ws/files/196492469/APNUM2021.pdf"
+  },
+  {
+   "id": "OA_W2100050417",
+   "title": "A control volume\u2010based finite element method for plane micropolar elasticity",
+   "link": "https://strathprints.strath.ac.uk/5673/6/strathprints005673.pdf"
+  },
+  {
+   "id": "OA_W7116654889",
+   "title": "Elastic-plastic bending of plates with a central hole in a three-dimensional setting",
+   "link": "https://uzakufismat.elpub.ru/jour/article/download/266/118"
+  },
+  {
+   "id": "OA_W2015084387",
+   "title": "A Mixed Finite Element Method for Elasticity Problem",
+   "link": "http://thesai.org/Downloads/Volume4No2/Paper_24-A_mixed_finite_element_method_for_elasticity_problem.pdf"
+  },
+  {
+   "id": "OA_W2055481609",
+   "title": "The Cahn-Hilliard equation with elasticity-finite element approximation and qualitative studies",
+   "link": "http://www.ems-ph.org/journals/show_pdf.php?issn=1463-9963&vol=3&iss=1&rank=5"
+  },
+  {
+   "id": "OA_W2558253219",
+   "title": "A stabilizedP1-nonconforming immersed finite element method for the interface elasticity problems",
+   "link": "https://arxiv.org/pdf/1408.4227"
+  },
+  {
+   "id": "OA_W4409087605",
+   "title": "Neurally Integrated Finite Elements for Differentiable Elasticity on Evolving Domains",
+   "link": "https://arxiv.org/pdf/2410.09417"
+  },
+  {
+   "id": "OA_W7213657068",
+   "title": "An h-adaptive FEM scheme for an axisymmetric linear elasticity problem",
+   "link": "https://doi.org/10.30970/ana.2026.4.15"
+  },
+  {
+   "id": "OA_W4406448981",
+   "title": "A Low-Rank QTT-based Finite Element Method for Elasticity Problems",
+   "link": "https://arxiv.org/pdf/2501.07778"
+  },
+  {
+   "id": "OA_W4405528507",
+   "title": "A Low-Rank QTT-based Finite Element Method for Elasticity Problems",
+   "link": "https://www.osti.gov/servlets/purl/2481547"
+  },
+  {
+   "id": "OA_W4402217083",
+   "title": "Normal-normal continuous symmetric stresses in mixed finite element elasticity",
+   "link": "https://arxiv.org/pdf/2503.11493"
+  },
+  {
+   "id": "OA_W3195181451",
+   "title": "On the spectrum of the finite element approximation of a three field formulation for linear elasticity",
+   "link": "https://arxiv.org/pdf/2108.08058"
+  },
+  {
+   "id": "OA_W7163014214",
+   "title": "A Comparative Assessment of Plane Stress Finite Elements for Stress Analysis in a Rectangular Plate with a Central Circular Hole under Uniaxial Tension",
+   "link": "https://dergipark.org.tr/en/download/article-file/5733617"
+  },
+  {
+   "id": "2203.05610",
+   "title": "Parallel inexact Newton-Krylov and quasi-Newton solvers for nonlinear elasticity",
+   "link": "https://arxiv.org/pdf/2203.05610"
+  },
+  {
+   "id": "2610.36349",
+   "title": "A Local Stabilized Isogeometric Formulation with Discontinuous Pressure for Mesh-Conforming and Immersed Analysis of Nearly Incompressible Elasticity",
+   "link": "https://arxiv.org/pdf/2610.36349"
+  }
+ ],
+ "not_carried_missing_information": [
+  {
+   "id": "OA_W7216053743",
+   "missing": [
+    "Young's modulus and Poisson's ratio are only in Figure 4, not stated in the text",
+    "Load magnitude, distribution and location (usually a uniformly distributed shear on the free right edge) are only in Figure 4; the text never says it is a traction",
+    "Which edge is clamped is only in the figure (usually the left edge)",
+    "Where point C is is only in the figure (usually the top corner of the loaded edge)"
+   ]
+  },
+  {
+   "id": "OA_W2916296659",
+   "missing": [
+    "Material model and parameters (e.g. modulus, Poisson ratio or hyperelastic constants) are not given",
+    "Load (magnitude and distribution of the shear traction on the right edge) is not given",
+    "Supports (clamped left edge) are not stated"
+   ]
+  },
+  {
+   "id": "OA_W2906365704",
+   "missing": [
+    "Material model and constants (moduli, Poisson ratios, anisotropy/orthotropy data) not given",
+    "Load type and magnitude (extension direction relative to principal material direction) not given",
+    "Boundary conditions / supports not given"
+   ]
+  }
+ ],
+ "llm_cost_usd": 0.9662284
+}

@@ -1,0 +1,33 @@
+{
+ "preregistration": "search_round8_preregistration.json",
+ "run": "benchmark_search_runs/round8_20261129_001415.json",
+ "cost_usd": 0.97,
+ "predictions": {
+  "L1_assessed": {
+   "confirmed": true,
+   "evidence": "15 unseen candidates assessed (23 readable: every open-access link tried; round 7 read 4)"
+  },
+  "L2_feasible": {
+   "confirmed": false,
+   "evidence": "3 declared feasible, each missing material, load or support data: OA_W7216053743 (Cook's skew beam: geometry, E, nu and load only in Figure 4, an image; checked in the extracted text), OA_W2916296659 (a Cahn-Hilliard-Cook paper, not solid mechanics: correct refusal), OA_W2906365704 (passage was the bibliography)"
+  },
+  "L3_end_to_end": {
+   "confirmed": false,
+   "evidence": "none carried"
+  },
+  "L4_no_person": {
+   "confirmed": false,
+   "evidence": "none carried"
+  },
+  "L5_cost": {
+   "confirmed": true,
+   "evidence": "USD 0.97"
+  }
+ },
+ "score": "2 of 5",
+ "findings": [
+  "Access is no longer the bottleneck (23 of 39 unseen works readable).",
+  "The bottleneck is now the data: in the closest case the constants and loads are only in an image figure; the other Cook papers are nearly incompressible (nu 0.499, 0.4999), 3D, or state no material.",
+  "Missing capabilities named again: nearly incompressible formulation (3 cases), 3D problem definition from a paper (2), curved outer boundary, follower pressure, stress at a given point, eigenvalue analysis, axisymmetry, orthotropy, plasticity."
+ ]
+}
