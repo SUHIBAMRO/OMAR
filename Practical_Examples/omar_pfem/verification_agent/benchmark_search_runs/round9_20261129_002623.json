@@ -1,0 +1,2611 @@
+{
+ "round": 9,
+ "source": "OpenAlex full text (all open-access links)",
+ "started": "20261129_002623",
+ "candidates": [
+  {
+   "query": "\"Cook's membrane\"",
+   "id": "OA_W2808956428",
+   "title": "A locking-free face-centred finite volume (FCFV) method for linear elastostatics",
+   "doi": "https://doi.org/10.1016/j.compstruc.2018.10.015",
+   "requirements": {
+    "example": "Cook's membrane",
+    "cases": [
+     {
+      "name": "Cook's membrane, E=1, nu=1/3",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "inclined edges"
+       ],
+       "material": [
+        "linear elastic, isotropic"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [],
+      "missing_information": [
+       "Vertex coordinates of the tapered plate are only in Figure 10 (labels 44, 16, 48 visible; standard Cook geometry assumed but not stated in text)",
+       "Plane strain or plane stress not stated",
+       "Direction and distribution of shear load g = 0.1/16 (assumed uniform vertical traction on right edge) not explicitly stated",
+       "Thickness not stated"
+      ],
+      "reference_values": [
+       "u2 at Q=(48,52) = 21.520 (reference from [1])"
+      ]
+     },
+     {
+      "name": "Cook's membrane, nearly incompressible, E=1.12499998125, nu=0.499999975",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "inclined edges"
+       ],
+       "material": [
+        "linear elastic, isotropic",
+        "nearly incompressible (nu > 0.49)"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [],
+      "missing_information": [
+       "Vertex coordinates of the tapered plate are only in Figure 10",
+       "Plane strain or plane stress not stated",
+       "Direction and distribution of shear load g = 0.1/16 not explicitly stated",
+       "Thickness not stated"
+      ],
+      "reference_values": [
+       "u2 at Q=(48,52) = 16.442 (reference from [1])"
+      ]
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 1049600,
+     "elements_in_paper": 262144
+    },
+    "quotes": [
+     "The problem consists of a tapered plate clamped on one end and subject to a shear load, taken as g = (0.1/16) here, on the opposite end",
+     "The first case involves a material with Young modulus E = 1 and Poisson ratio \u03bd = 1/3 and the second case a nearly incompressible material with Young modulus E = 1.12499998125 and Poisson ratio \u03bd = 0.499999975",
+     "the vertical displacement at the mid point of the right end of the plate, Q = (48.52), is compared against the reference values reported in [1], given by 21.520 and 16.442 respectively",
+     "The FCFV computation required the solution of a linear system of 1,049,600 equations"
+    ]
+   },
+   "assessment": {
+    "feasible": true,
+    "feasible_cases": [
+     "Cook's membrane, E=1, nu=1/3"
+    ],
+    "cases": [
+     {
+      "case": "Cook's membrane, E=1, nu=1/3",
+      "feasible": true,
+      "missing": [],
+      "size": {
+       "finest_dofs_in_paper": 1049600,
+       "ladder_dofs_estimate": 1399466.6666666667,
+       "where": "cluster (manual submission)"
+      },
+      "decision": "can be carried through",
+      "missing_information": [
+       "Vertex coordinates of the tapered plate are only in Figure 10 (labels 44, 16, 48 visible; standard Cook geometry assumed but not stated in text)",
+       "Plane strain or plane stress not stated",
+       "Direction and distribution of shear load g = 0.1/16 (assumed uniform vertical traction on right edge) not explicitly stated",
+       "Thickness not stated"
+      ],
+      "note": "feasible only with assumptions or a standard geometry for: Vertex coordinates of the tapered plate are only in Figure 10 (labels 44, 16, 48 visible; standard Cook geometry assumed but not stated in text); Plane strain or plane stress not stated; Direction and distribution of shear load g = 0.1/16 (assumed uniform vertical traction on right edge) not explicitly stated; Thickness not stated"
+     },
+     {
+      "case": "Cook's membrane, nearly incompressible, E=1.12499998125, nu=0.499999975",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "material",
+        "need": "nearly incompressible (nu > 0.49)",
+        "would_require": "a mixed u-p (or F-bar / enhanced-strain) formulation with its own code verification; displacement elements lock"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 1049600,
+       "ladder_dofs_estimate": 1399466.6666666667,
+       "where": "cluster (manual submission)"
+      },
+      "decision": "cannot be carried through: 1 missing capability (listed, not implemented)",
+      "missing_information": [
+       "Vertex coordinates of the tapered plate are only in Figure 10",
+       "Plane strain or plane stress not stated",
+       "Direction and distribution of shear load g = 0.1/16 not explicitly stated",
+       "Thickness not stated"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "can be carried through: Cook's membrane, E=1, nu=1/3"
+   }
+  },
+  {
+   "query": "\"Cook's membrane\"",
+   "id": "OA_W4230910657",
+   "title": "Arbitrary order 2D virtual elements for polygonal meshes: part I, elastic problem",
+   "doi": "https://doi.org/10.1007/s00466-017-1404-5",
+   "requirements": {
+    "example": "Cook's membrane (Artioli et al., arbitrary order 2D virtual elements, Part One, Test 4)",
+    "cases": [
+     {
+      "name": "Test 4: Cook's membrane, vertical displacement of point A",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "inclined edges"
+       ],
+       "material": [
+        "linear elastic, isotropic"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [],
+      "missing_information": [
+       "Geometry (vertex coordinates of the tapered panel) is given only in Fig. 14, not in the text",
+       "Location of point A is shown only in the figure (conventionally the top-right corner)",
+       "The passage gives no material parameters (Young's modulus, Poisson ratio). Linear isotropic elasticity is assumed only because this is Part One, the elastic paper; Part II covers inelastic problems",
+       "Whether the material is nearly incompressible is not stated",
+       "Load magnitude and distribution (usually a uniform shear traction on the right edge) are not given in the text",
+       "Boundary conditions are only in Fig. 14. A clamped left edge is assumed from the standard Cook's membrane setup, not stated in the text",
+       "Plane strain or plane stress is not stated",
+       "Thickness is not stated",
+       "No numerical reference value for vA is stated. The text only says the reference is an overkill CPE4I hybrid-mixed mesh, and the plot axes (about 20 to 34 mm) are not a reference value"
+      ],
+      "reference_values": []
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "Fig. 14: Test 4: Cook's membrane. Geometry, loading and boundary conditions.",
+     "Convergence results for vertical displacement of point A.",
+     "Reference solution based on overkilling size mesh of quadrilateral CPE4I hybridmixed finite elements.",
+     "vA [mm]"
+    ]
+   },
+   "assessment": {
+    "feasible": true,
+    "feasible_cases": [
+     "Test 4: Cook's membrane, vertical displacement of point A"
+    ],
+    "cases": [
+     {
+      "case": "Test 4: Cook's membrane, vertical displacement of point A",
+      "feasible": true,
+      "missing": [],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "can be carried through",
+      "missing_information": [
+       "Geometry (vertex coordinates of the tapered panel) is given only in Fig. 14, not in the text",
+       "Location of point A is shown only in the figure (conventionally the top-right corner)",
+       "The passage gives no material parameters (Young's modulus, Poisson ratio). Linear isotropic elasticity is assumed only because this is Part One, the elastic paper; Part II covers inelastic problems",
+       "Whether the material is nearly incompressible is not stated",
+       "Load magnitude and distribution (usually a uniform shear traction on the right edge) are not given in the text",
+       "Boundary conditions are only in Fig. 14. A clamped left edge is assumed from the standard Cook's membrane setup, not stated in the text",
+       "Plane strain or plane stress is not stated",
+       "Thickness is not stated",
+       "No numerical reference value for vA is stated. The text only says the reference is an overkill CPE4I hybrid-mixed mesh, and the plot axes (about 20 to 34 mm) are not a reference value"
+      ],
+      "note": "feasible only with assumptions or a standard geometry for: Geometry (vertex coordinates of the tapered panel) is given only in Fig. 14, not in the text; Location of point A is shown only in the figure (conventionally the top-right corner); The passage gives no material parameters (Young's modulus, Poisson ratio). Linear isotropic elasticity is assumed only because this is Part One, the elastic paper; Part II covers inelastic problems; Whether the material is nearly incompressible is not stated; Load magnitude and distribution (usually a uniform shear traction on the right edge) are not given in the text; Boundary conditions are only in Fig. 14. A clamped left edge is assumed from the standard Cook's membrane setup, not stated in the text; Plane strain or plane stress is not stated; Thickness is not stated; No numerical reference value for vA is stated. The text only says the reference is an overkill CPE4I hybrid-mixed mesh, and the plot axes (about 20 to 34 mm) are not a reference value"
+     }
+    ],
+    "decision": "can be carried through: Test 4: Cook's membrane, vertical displacement of point A"
+   }
+  },
+  {
+   "query": "\"Cook's membrane\"",
+   "id": "OA_W4406371677",
+   "title": "A fully-hybrid finite element formulation for general compressible-incompressible elasticity problems using de Rham compatible spaces",
+   "doi": "https://doi.org/10.55592/cilamce.v6i06.8124",
+   "requirements": {
+    "example": "The example is labelled \"Cook's membrane\", but the passage describes no Cook's membrane problem. It describes (4.1) a uniform stretch of a non-homogeneous two-material domain, given only in fragments, and (4.2) a 3D cantilever beam under an end shear load. Only 4.2 is fully stated, so only 4.2 is formalised here, with one entry for each Poisson ratio.",
+    "cases": [
+     {
+      "name": "Cantilever beam, end shear load, nu = 0.3 (compressible)",
+      "needs": {
+       "dimension": [
+        "3D extruded section"
+       ],
+       "geometry": [
+        "straight edges"
+       ],
+       "material": [
+        "linear elastic, isotropic"
+       ],
+       "loading": [],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": []
+      },
+      "unlisted_needs": [
+       "End load given only as a shear-force resultant F = -\u222b_{-b}^{b}\u222b_{-a}^{a} \u03c3_yz dx dy = 1 on the face z = L (a resultant constraint, not a point or uniform traction)",
+       "Comparison against a closed-form 3D elasticity solution for displacements and stresses (ref. [8]) throughout the domain",
+       "Quantities computed: L2-norm errors of the displacement, pressure, stress and divergence (mass conservation) fields under mesh refinement, which is a field-error convergence study"
+      ],
+      "missing_information": [
+       "How the end shear traction is distributed over the face z = L (parabolic per the analytical solution, uniform, or other) is not stated",
+       "What exactly 'fixed at z = 0' means (fully clamped, or constrained to match the analytical solution) is not stated",
+       "Analytical solution expressions are only cited (ref. [8]), not given",
+       "Geometry layout is only in Figure 3a. Integration limits imply a cross-section x \u2208 [-a, a], y \u2208 [-b, b] (1 x 1), but this is not stated explicitly",
+       "How the pressure is defined for the error norm (e.g. mean stress) is not stated"
+      ],
+      "reference_values": []
+     },
+     {
+      "name": "Cantilever beam, end shear load, nu = 0.5 (incompressible)",
+      "needs": {
+       "dimension": [
+        "3D extruded section"
+       ],
+       "geometry": [
+        "straight edges"
+       ],
+       "material": [
+        "linear elastic, isotropic",
+        "nearly incompressible (nu > 0.49)"
+       ],
+       "loading": [],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": []
+      },
+      "unlisted_needs": [
+       "Exactly incompressible material (nu = 0.5, not just nu > 0.49): needs a mixed displacement-pressure formulation, and the pressure becomes an independent field",
+       "End load given only as a shear-force resultant F = 1 of \u03c3_yz over the face z = L",
+       "Comparison against a closed-form 3D elasticity solution (ref. [8])",
+       "Quantities computed: L2-norm errors of displacement, pressure, stress and divergence of displacement under mesh refinement"
+      ],
+      "missing_information": [
+       "How the end shear traction is distributed over the face z = L is not stated",
+       "What exactly 'fixed at z = 0' means is not stated",
+       "Analytical solution expressions are only cited (ref. [8]), not given",
+       "Cross-section extent is only implied by the integration limits and Figure 3a"
+      ],
+      "reference_values": []
+     }
+    ],
+    "size": {
+     "dimension": 3,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "A cantilever beam is shown in Figure 3a, where L = 5, a = 0.5 and b = 0.5.",
+     "The beam is assumed to be fixed at z = 0 and subjected to an unitary shear-force F = \u2212\u222b\u222b \u03c3yz dxdy = 1 at z = L.",
+     "The Young modulus is E = 1 and two values for the poisson coefficient are used: \u03bd = 0.3 and \u03bd = 0.5.",
+     "The analytical solutions for the stresses and displacements are available in [8].",
+     "The coarsest (he = 1) and finest (he = 0.0625) meshes are depicted in Figures 3b-3c.",
+     "A convergence test is performed for displacement, pressure, stress and mass conservation using the L2 norm"
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "Cantilever beam, end shear load, nu = 0.3 (compressible)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "unlisted",
+        "need": "End load given only as a shear-force resultant F = -\u222b_{-b}^{b}\u222b_{-a}^{a} \u03c3_yz dx dy = 1 on the face z = L (a resultant constraint, not a point or uniform traction)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Comparison against a closed-form 3D elasticity solution for displacements and stresses (ref. [8]) throughout the domain",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Quantities computed: L2-norm errors of the displacement, pressure, stress and divergence (mass conservation) fields under mesh refinement, which is a field-error convergence study",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "automation",
+        "need": "3D problem definition from a paper",
+        "would_require": "a 3D description schema for the modeler (extrusion thickness, face conditions) with its code checks"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 4 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "How the end shear traction is distributed over the face z = L (parabolic per the analytical solution, uniform, or other) is not stated",
+       "What exactly 'fixed at z = 0' means (fully clamped, or constrained to match the analytical solution) is not stated",
+       "Analytical solution expressions are only cited (ref. [8]), not given",
+       "Geometry layout is only in Figure 3a. Integration limits imply a cross-section x \u2208 [-a, a], y \u2208 [-b, b] (1 x 1), but this is not stated explicitly",
+       "How the pressure is defined for the error norm (e.g. mean stress) is not stated"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Cantilever beam, end shear load, nu = 0.5 (incompressible)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "material",
+        "need": "nearly incompressible (nu > 0.49)",
+        "would_require": "a mixed u-p (or F-bar / enhanced-strain) formulation with its own code verification; displacement elements lock"
+       },
+       {
+        "category": "unlisted",
+        "need": "Exactly incompressible material (nu = 0.5, not just nu > 0.49): needs a mixed displacement-pressure formulation, and the pressure becomes an independent field",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "End load given only as a shear-force resultant F = 1 of \u03c3_yz over the face z = L",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Comparison against a closed-form 3D elasticity solution (ref. [8])",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Quantities computed: L2-norm errors of displacement, pressure, stress and divergence of displacement under mesh refinement",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "automation",
+        "need": "3D problem definition from a paper",
+        "would_require": "a 3D description schema for the modeler (extrusion thickness, face conditions) with its code checks"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 6 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "How the end shear traction is distributed over the face z = L is not stated",
+       "What exactly 'fixed at z = 0' means is not stated",
+       "Analytical solution expressions are only cited (ref. [8]), not given",
+       "Cross-section extent is only implied by the integration limits and Figure 3a"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "\"plate with a circular hole\"",
+   "id": "OA_W4411097826",
+   "title": "Transfer Learning in Physics\u2010Informed Neurals Networks: Full Fine\u2010Tuning, Lightweight Fine\u2010Tuning, and Low\u2010Rank Adaptation",
+   "doi": "https://doi.org/10.1002/msd2.70030",
+   "requirements": {
+    "example": "plate circular hole tension",
+    "cases": [
+     {
+      "name": "Square plate (20 mm side) with circular hole R = 5 mm, uniform load 100 N/mm on right edge",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "circular holes"
+       ],
+       "material": [
+        "linear elastic, isotropic"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "symmetry / roller"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "point displacement",
+        "stress at a given point",
+        "peak stress"
+       ]
+      },
+      "unlisted_needs": [
+       "full-field displacement magnitude u_mag = sqrt(ux^2+uy^2) compared via relative L2 error",
+       "full-field von Mises stress compared via relative error (paper calls it H1)",
+       "line profiles: uy and von Mises along x = 0, ux along y = 0"
+      ],
+      "missing_information": [
+       "Young's modulus and Poisson's ratio not given",
+       "plane stress vs plane strain not stated (only the Abaqus reference uses CPS8R, which suggests plane stress)",
+       "plate thickness not given (load is in N/mm)",
+       "direction of the 100 N/mm load not stated explicitly (presumably normal tension in x)",
+       "whether the 20 mm side is the full plate or a modelled quarter is not stated; the trial functions ux = x*NN, uy = y*NN imply ux=0 on x=0 and uy=0 on y=0, i.e. a quarter model with the hole centred at the origin",
+       "hole position shown only in the figure",
+       "conditions on the remaining edges (presumably traction-free) not stated",
+       "no numerical reference values for displacement or stress in the text (Abaqus reference shown only in figures)"
+      ],
+      "reference_values": []
+     },
+     {
+      "name": "Square plate (20 mm side) with elliptical hole (axes 10 mm and 5 mm), uniform load 100 N/mm on right edge",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "elliptical or spline holes"
+       ],
+       "material": [
+        "linear elastic, isotropic"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "symmetry / roller"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "point displacement",
+        "stress at a given point",
+        "peak stress"
+       ]
+      },
+      "unlisted_needs": [
+       "full-field displacement magnitude u_mag compared via relative L2 error",
+       "full-field von Mises stress compared via relative error (paper calls it H1)",
+       "line profiles: uy and von Mises along x = 0, ux along y = 0"
+      ],
+      "missing_information": [
+       "Young's modulus and Poisson's ratio not given",
+       "plane stress vs plane strain not stated (CPS8R reference suggests plane stress)",
+       "plate thickness not given (load is in N/mm)",
+       "direction of the load not stated explicitly (presumably normal tension in x)",
+       "whether 10 mm and 5 mm are full axes or semi-axes is ambiguous",
+       "orientation of the ellipse (major axis along x or y) not stated; shown only in the figure",
+       "full plate vs quarter model not stated; trial functions imply symmetry on x=0 and y=0",
+       "conditions on the remaining edges (presumably traction-free) not stated",
+       "no numerical reference values for displacement or stress in the text"
+      ],
+      "reference_values": []
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 18000
+    },
+    "quotes": [
+     "a square plate with a circular hole of radius 5 mm, and the plate has a side length of 20 mm",
+     "The load is a uniform load of 100 N/mm applied to the right boundary of the plate",
+     "the major and minor axes of the ellipse are 10 mm and 5 mm, respectively",
+     "ux = x \u00b7 NN(x/L; \u03b8), uy = y \u00b7 NN(x/L; \u03b8)",
+     "The plate with a circular hole has 18,000 CPS8R elements, and the plate with an elliptical hole has 14,993 CPS8R elements",
+     "the maximum y-direction displacement uy and Von Mises stress occur on the line x = 0, while the maximum x-direction displacement ux occurs on the line y = 0"
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "Square plate (20 mm side) with circular hole R = 5 mm, uniform load 100 N/mm on right edge",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "outputs",
+        "need": "stress at a given point",
+        "would_require": "pointwise stress recovery at a requested point"
+       },
+       {
+        "category": "unlisted",
+        "need": "full-field displacement magnitude u_mag = sqrt(ux^2+uy^2) compared via relative L2 error",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "full-field von Mises stress compared via relative error (paper calls it H1)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "line profiles: uy and von Mises along x = 0, ux along y = 0",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 4 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "Young's modulus and Poisson's ratio not given",
+       "plane stress vs plane strain not stated (only the Abaqus reference uses CPS8R, which suggests plane stress)",
+       "plate thickness not given (load is in N/mm)",
+       "direction of the 100 N/mm load not stated explicitly (presumably normal tension in x)",
+       "whether the 20 mm side is the full plate or a modelled quarter is not stated; the trial functions ux = x*NN, uy = y*NN imply ux=0 on x=0 and uy=0 on y=0, i.e. a quarter model with the hole centred at the origin",
+       "hole position shown only in the figure",
+       "conditions on the remaining edges (presumably traction-free) not stated",
+       "no numerical reference values for displacement or stress in the text (Abaqus reference shown only in figures)"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Square plate (20 mm side) with elliptical hole (axes 10 mm and 5 mm), uniform load 100 N/mm on right edge",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "geometry",
+        "need": "elliptical or spline holes",
+        "would_require": "ellipse/spline curves in geometry2d"
+       },
+       {
+        "category": "outputs",
+        "need": "stress at a given point",
+        "would_require": "pointwise stress recovery at a requested point"
+       },
+       {
+        "category": "unlisted",
+        "need": "full-field displacement magnitude u_mag compared via relative L2 error",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "full-field von Mises stress compared via relative error (paper calls it H1)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "line profiles: uy and von Mises along x = 0, ux along y = 0",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 5 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "Young's modulus and Poisson's ratio not given",
+       "plane stress vs plane strain not stated (CPS8R reference suggests plane stress)",
+       "plate thickness not given (load is in N/mm)",
+       "direction of the load not stated explicitly (presumably normal tension in x)",
+       "whether 10 mm and 5 mm are full axes or semi-axes is ambiguous",
+       "orientation of the ellipse (major axis along x or y) not stated; shown only in the figure",
+       "full plate vs quarter model not stated; trial functions imply symmetry on x=0 and y=0",
+       "conditions on the remaining edges (presumably traction-free) not stated",
+       "no numerical reference values for displacement or stress in the text"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "\"plate with a circular hole\"",
+   "id": "OA_W2129844879",
+   "title": "Boundary Element Analysis of Time-Dependent Material Non-Linearity",
+   "doi": null,
+   "requirements": {
+    "example": "plate circular hole tension",
+    "cases": [
+     {
+      "name": "Square plate 100x100 mm, uniaxial tension 300 N/mm^2, elastoplastic + secondary creep, full-load approach",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges"
+       ],
+       "material": [
+        "linear elastic, isotropic",
+        "plasticity or damage"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "symmetry / roller"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "stress at a given point"
+       ]
+      },
+      "unlisted_needs": [
+       "time-dependent power-law secondary creep (B=3.125e-14, stress in MPa, time in h; m=1; n=5), total time 1 h",
+       "linear strain-hardening plasticity (sigma_y=250 N/mm^2, H=4223.8267 N/mm^2)",
+       "output: plastic strain components eps_p_xx, eps_p_yy at final time",
+       "output: creep strain components eps_c_xx, eps_c_yy at final time"
+      ],
+      "missing_information": [
+       "boundary conditions only in Figure 4.1 (not reproduced)",
+       "yield criterion not stated (von Mises implied by strain ratios)",
+       "hardening type (isotropic/kinematic) not stated",
+       "explicit creep law form not stated",
+       "full-load sequencing (load application vs creep start) not precisely defined"
+      ],
+      "reference_values": [
+       "Analytical sigma_xx = 300 N/mm^2",
+       "Analytical eps_p_xx = 1.1838E-02",
+       "Analytical eps_p_yy = -5.9188E-03",
+       "Analytical eps_c_xx = 7.5934E-02",
+       "Analytical eps_c_yy = -3.7969E-02 (ABAQUS FE -3.7968E-02)"
+      ]
+     },
+     {
+      "name": "Square plate 100x100 mm, uniaxial tension 300 N/mm^2, elastoplastic + secondary creep, part-load approach",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges"
+       ],
+       "material": [
+        "linear elastic, isotropic",
+        "plasticity or damage"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "symmetry / roller"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "stress at a given point"
+       ]
+      },
+      "unlisted_needs": [
+       "time-dependent power-law secondary creep (B=3.125e-14, m=1, n=5)",
+       "linear strain-hardening plasticity (sigma_y=250, H=4223.8267 N/mm^2)",
+       "load history: yield at 250 N/mm^2, then 10 increments of 5 N/mm^2, each followed by 0.1 h creep (total 1 h)",
+       "outputs: plastic and creep strain components at final time"
+      ],
+      "missing_information": [
+       "boundary conditions only in Figure 4.1",
+       "yield criterion not stated",
+       "hardening type not stated",
+       "explicit creep law form not stated",
+       "whether creep also occurs during the initial elastic load-up to 250 N/mm^2 not stated"
+      ],
+      "reference_values": [
+       "Analytical sigma_xx = 300 N/mm^2",
+       "Analytical eps_p_xx = 1.1838E-02",
+       "Analytical eps_p_yy = -5.9188E-03",
+       "Analytical eps_c_xx = 5.2804E-02",
+       "Analytical eps_c_yy = -2.6402E-02"
+      ]
+     },
+     {
+      "name": "Quarter plate with circular hole (10x18 mm, r=5 mm), tension 12 N/mm^2, plasticity + creep, full-load approach",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "circular holes"
+       ],
+       "material": [
+        "linear elastic, isotropic",
+        "plasticity or damage"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "symmetry / roller"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "stress at a given point"
+       ]
+      },
+      "unlisted_needs": [
+       "power-law secondary creep (B=3.125e-10, m=1, n=5), total time 1 h",
+       "linear hardening plasticity (sigma_y=24.3 N/mm^2, H=224 N/mm^2); E=7000 N/mm^2, nu=0.2",
+       "output: sigma_xx distribution along the ligament (root) vs y/r from 1.0 to 2.0 at final time"
+      ],
+      "missing_information": [
+       "orientation of 10 mm vs 18 mm sides relative to load and hole centre position (Figure 4.6 not reproduced)",
+       "boundary conditions only in Figure 4.6",
+       "yield criterion and hardening type not stated",
+       "explicit creep law form not stated",
+       "reference sigma_xx values only in Figure 7.1 (not tabulated)"
+      ],
+      "reference_values": [
+       "first yield at applied stress 5.598 N/mm^2",
+       "ABAQUS FE sigma_xx curve along y/r in Figure 7.1 only (values not tabulated)"
+      ]
+     },
+     {
+      "name": "Quarter plate with circular hole (10x18 mm, r=5 mm), tension 12 N/mm^2, plasticity + creep, part-load approach",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "circular holes"
+       ],
+       "material": [
+        "linear elastic, isotropic",
+        "plasticity or damage"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "symmetry / roller"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "stress at a given point"
+       ]
+      },
+      "unlisted_needs": [
+       "power-law secondary creep (B=3.125e-10, m=1, n=5)",
+       "linear hardening plasticity (sigma_y=24.3, H=224 N/mm^2); E=7000, nu=0.2",
+       "load history: first yield at 5.598 N/mm^2, then 10 increments of 0.6402 N/mm^2 each followed by 0.1 h creep",
+       "output: sigma_xx distribution along ligament vs y/r at final time"
+      ],
+      "missing_information": [
+       "geometry orientation and BCs only in Figure 4.6",
+       "yield criterion and hardening type not stated",
+       "explicit creep law form not stated",
+       "reference values only in Figure 7.2"
+      ],
+      "reference_values": [
+       "ABAQUS FE sigma_xx curve along y/r in Figure 7.2 only (values not tabulated)"
+      ]
+     },
+     {
+      "name": "Quarter plate with semicircular notch (10x18 mm, r=5 mm), tension 12 N/mm^2, plasticity + creep, full-load approach",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "circular holes"
+       ],
+       "material": [
+        "linear elastic, isotropic",
+        "plasticity or damage"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "symmetry / roller"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "stress at a given point"
+       ]
+      },
+      "unlisted_needs": [
+       "semicircular edge notch (r=5 mm) rather than interior hole",
+       "power-law secondary creep (B=3.125e-10, m=1, n=5), total time 1 h",
+       "linear hardening plasticity (sigma_y=24.3, H=224 N/mm^2); E=7000, nu=0.2",
+       "output: sigma_xx distribution along root vs y/r at final time"
+      ],
+      "missing_information": [
+       "notch location, orientation and BCs only in Figure 4.8",
+       "yield criterion and hardening type not stated",
+       "explicit creep law form not stated",
+       "reference values only in Figure 7.3 (not reproduced)"
+      ],
+      "reference_values": [
+       "first yield at applied stress 7.5408 N/mm^2",
+       "ABAQUS FE sigma_xx curve in Figure 7.3 only"
+      ]
+     },
+     {
+      "name": "Quarter plate with semicircular notch (10x18 mm, r=5 mm), tension 12 N/mm^2, plasticity + creep, part-load approach",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "circular holes"
+       ],
+       "material": [
+        "linear elastic, isotropic",
+        "plasticity or damage"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "symmetry / roller"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "stress at a given point"
+       ]
+      },
+      "unlisted_needs": [
+       "semicircular edge notch (r=5 mm)",
+       "power-law secondary creep (B=3.125e-10, m=1, n=5)",
+       "linear hardening plasticity (sigma_y=24.3, H=224 N/mm^2); E=7000, nu=0.2",
+       "load history: first yield at 7.5408 N/mm^2, then 10 increments of 0.44592 N/mm^2 each followed by 0.1 h creep",
+       "output: sigma_xx distribution along root vs y/r at final time"
+      ],
+      "missing_information": [
+       "notch location, orientation and BCs only in Figure 4.8",
+       "yield criterion and hardening type not stated",
+       "explicit creep law form not stated",
+       "reference values only in Figure 7.4 (not reproduced)"
+      ],
+      "reference_values": [
+       "ABAQUS FE sigma_xx curve in Figure 7.4 only"
+      ]
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "A square plate subjected to a uniaxial tensile stress of 300 N/mm 2 in the x-direction is examined.",
+     "This test is secondary creep and plane stress problem.",
+     "only a quarter of the plate with a circular hole is used and has the dimensions of 10 mm x 18 mm with a hole radius of 5 mm",
+     "The first yield occurs at the applied stress of 5.598 N/mm2",
+     "The stress results in the x-direction at the final time are compared with the finite element solutions of the same mesh using ABAQUS"
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "Square plate 100x100 mm, uniaxial tension 300 N/mm^2, elastoplastic + secondary creep, full-load approach",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "material",
+        "need": "plasticity or damage",
+        "would_require": "history variables, return mapping, incremental verification"
+       },
+       {
+        "category": "outputs",
+        "need": "stress at a given point",
+        "would_require": "pointwise stress recovery at a requested point"
+       },
+       {
+        "category": "unlisted",
+        "need": "time-dependent power-law secondary creep (B=3.125e-14, stress in MPa, time in h; m=1; n=5), total time 1 h",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "linear strain-hardening plasticity (sigma_y=250 N/mm^2, H=4223.8267 N/mm^2)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "output: plastic strain components eps_p_xx, eps_p_yy at final time",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "output: creep strain components eps_c_xx, eps_c_yy at final time",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 6 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "boundary conditions only in Figure 4.1 (not reproduced)",
+       "yield criterion not stated (von Mises implied by strain ratios)",
+       "hardening type (isotropic/kinematic) not stated",
+       "explicit creep law form not stated",
+       "full-load sequencing (load application vs creep start) not precisely defined"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Square plate 100x100 mm, uniaxial tension 300 N/mm^2, elastoplastic + secondary creep, part-load approach",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "material",
+        "need": "plasticity or damage",
+        "would_require": "history variables, return mapping, incremental verification"
+       },
+       {
+        "category": "outputs",
+        "need": "stress at a given point",
+        "would_require": "pointwise stress recovery at a requested point"
+       },
+       {
+        "category": "unlisted",
+        "need": "time-dependent power-law secondary creep (B=3.125e-14, m=1, n=5)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "linear strain-hardening plasticity (sigma_y=250, H=4223.8267 N/mm^2)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "load history: yield at 250 N/mm^2, then 10 increments of 5 N/mm^2, each followed by 0.1 h creep (total 1 h)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "outputs: plastic and creep strain components at final time",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 6 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "boundary conditions only in Figure 4.1",
+       "yield criterion not stated",
+       "hardening type not stated",
+       "explicit creep law form not stated",
+       "whether creep also occurs during the initial elastic load-up to 250 N/mm^2 not stated"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Quarter plate with circular hole (10x18 mm, r=5 mm), tension 12 N/mm^2, plasticity + creep, full-load approach",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "material",
+        "need": "plasticity or damage",
+        "would_require": "history variables, return mapping, incremental verification"
+       },
+       {
+        "category": "outputs",
+        "need": "stress at a given point",
+        "would_require": "pointwise stress recovery at a requested point"
+       },
+       {
+        "category": "unlisted",
+        "need": "power-law secondary creep (B=3.125e-10, m=1, n=5), total time 1 h",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "linear hardening plasticity (sigma_y=24.3 N/mm^2, H=224 N/mm^2); E=7000 N/mm^2, nu=0.2",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "output: sigma_xx distribution along the ligament (root) vs y/r from 1.0 to 2.0 at final time",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 5 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "orientation of 10 mm vs 18 mm sides relative to load and hole centre position (Figure 4.6 not reproduced)",
+       "boundary conditions only in Figure 4.6",
+       "yield criterion and hardening type not stated",
+       "explicit creep law form not stated",
+       "reference sigma_xx values only in Figure 7.1 (not tabulated)"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Quarter plate with circular hole (10x18 mm, r=5 mm), tension 12 N/mm^2, plasticity + creep, part-load approach",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "material",
+        "need": "plasticity or damage",
+        "would_require": "history variables, return mapping, incremental verification"
+       },
+       {
+        "category": "outputs",
+        "need": "stress at a given point",
+        "would_require": "pointwise stress recovery at a requested point"
+       },
+       {
+        "category": "unlisted",
+        "need": "power-law secondary creep (B=3.125e-10, m=1, n=5)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "linear hardening plasticity (sigma_y=24.3, H=224 N/mm^2); E=7000, nu=0.2",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "load history: first yield at 5.598 N/mm^2, then 10 increments of 0.6402 N/mm^2 each followed by 0.1 h creep",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "output: sigma_xx distribution along ligament vs y/r at final time",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 6 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "geometry orientation and BCs only in Figure 4.6",
+       "yield criterion and hardening type not stated",
+       "explicit creep law form not stated",
+       "reference values only in Figure 7.2"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Quarter plate with semicircular notch (10x18 mm, r=5 mm), tension 12 N/mm^2, plasticity + creep, full-load approach",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "material",
+        "need": "plasticity or damage",
+        "would_require": "history variables, return mapping, incremental verification"
+       },
+       {
+        "category": "outputs",
+        "need": "stress at a given point",
+        "would_require": "pointwise stress recovery at a requested point"
+       },
+       {
+        "category": "unlisted",
+        "need": "semicircular edge notch (r=5 mm) rather than interior hole",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "power-law secondary creep (B=3.125e-10, m=1, n=5), total time 1 h",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "linear hardening plasticity (sigma_y=24.3, H=224 N/mm^2); E=7000, nu=0.2",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "output: sigma_xx distribution along root vs y/r at final time",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 6 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "notch location, orientation and BCs only in Figure 4.8",
+       "yield criterion and hardening type not stated",
+       "explicit creep law form not stated",
+       "reference values only in Figure 7.3 (not reproduced)"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Quarter plate with semicircular notch (10x18 mm, r=5 mm), tension 12 N/mm^2, plasticity + creep, part-load approach",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "material",
+        "need": "plasticity or damage",
+        "would_require": "history variables, return mapping, incremental verification"
+       },
+       {
+        "category": "outputs",
+        "need": "stress at a given point",
+        "would_require": "pointwise stress recovery at a requested point"
+       },
+       {
+        "category": "unlisted",
+        "need": "semicircular edge notch (r=5 mm)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "power-law secondary creep (B=3.125e-10, m=1, n=5)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "linear hardening plasticity (sigma_y=24.3, H=224 N/mm^2); E=7000, nu=0.2",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "load history: first yield at 7.5408 N/mm^2, then 10 increments of 0.44592 N/mm^2 each followed by 0.1 h creep",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "output: sigma_xx distribution along root vs y/r at final time",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 7 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "notch location, orientation and BCs only in Figure 4.8",
+       "yield criterion and hardening type not stated",
+       "explicit creep law form not stated",
+       "reference values only in Figure 7.4 (not reproduced)"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "\"plate with a hole\"",
+   "id": "OA_W2184115655",
+   "title": "Ordinary state-based peridynamics for plastic deformation according to von Mises yield criteria with isotropic hardening",
+   "doi": "https://doi.org/10.1016/j.jmps.2015.09.016",
+   "requirements": {
+    "example": "plate hole tension",
+    "cases": [
+     {
+      "name": "Plate with central circular hole, displacement-controlled loading to u_i=0.005 then unloading to 0",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "circular holes"
+       ],
+       "material": [
+        "plasticity or damage"
+       ],
+       "loading": [
+        "prescribed displacement"
+       ],
+       "boundary": [
+        "symmetry / roller"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [
+       "elastic-plastic von Mises yield with isotropic hardening (incremental plasticity)",
+       "non-monotonic load path: loading then unloading, leaving residual plastic deformation",
+       "quasi-static path-dependent solution at u_i = 0.001 to 0.005 and back down to 0.001",
+       "field outputs: effective (von Mises) stress and equivalent plastic stretch/strain distributions",
+       "deformed hole boundary shape after loading and after unloading"
+      ],
+      "missing_information": [
+       "plate length L and width (only hole diameter D = 0.3 m given)",
+       "Young's modulus, Poisson's ratio, yield stress and hardening law",
+       "units of applied displacement u_i (presumably m)",
+       "plane stress vs plane strain not stated (thickness h = 0.0025 m suggests plane stress)",
+       "exact BCs: whether u_i is applied at both ends in opposite directions, transverse constraint, rigid-body suppression",
+       "number of load increments",
+       "no numerical reference values; results are only contour plots (Figs. 13-16)"
+      ],
+      "reference_values": []
+     },
+     {
+      "name": "Plate with central stationary crack, loading to u_i=0.005 and unloading; J-integral vs applied displacement",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges"
+       ],
+       "material": [
+        "plasticity or damage"
+       ],
+       "loading": [
+        "prescribed displacement"
+       ],
+       "boundary": [
+        "symmetry / roller"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [
+       "sharp central crack of length 0.3 m with traction-free faces (singular tip field)",
+       "elastic-plastic von Mises yield with isotropic hardening",
+       "loading then unloading path with residual deformation of crack faces",
+       "J-integral as a function of applied displacement",
+       "field outputs: effective stress and equivalent plastic stretch (petal-shaped plastic zone)",
+       "deformed crack-face shape after loading and unloading"
+      ],
+      "missing_information": [
+       "plate length L and width",
+       "crack orientation (presumably perpendicular to loading) and position",
+       "elastic and plastic material parameters",
+       "plane stress vs plane strain not stated",
+       "exact BCs and units of u_i",
+       "J-integral values are given only in Fig. 21, no numbers in text"
+      ],
+      "reference_values": []
+     },
+     {
+      "name": "Plate with central crack, crack propagation under displacement increasing to u_i=0.004",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges"
+       ],
+       "material": [
+        "plasticity or damage"
+       ],
+       "loading": [
+        "prescribed displacement"
+       ],
+       "boundary": [
+        "symmetry / roller"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [
+       "crack propagation / fracture with energy-based failure criterion (critical J_c = 3.4e7 N/m as stated)",
+       "elastic-plastic von Mises yield with isotropic hardening",
+       "crack path and length vs applied displacement (self-similar growth)",
+       "effective stress field during growth at u_i = 0.0025, 0.003, 0.0035, 0.004"
+      ],
+      "missing_information": [
+       "plate dimensions",
+       "elastic and plastic material parameters",
+       "plane stress vs plane strain not stated",
+       "exact BCs and load increments",
+       "crack length vs load is given only in Fig. 22, no numbers in text"
+      ],
+      "reference_values": []
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "The hole diameter and the crack length are specified as D = 0.3 m",
+     "The applied displacement is increased linearly up to u i = 0.005 , then decreased linearly to u i = 0",
+     "The plate geometry is discretized with a uniform 400 \u00d7 400 integration points.",
+     "The thickness of the plate is specified as h = 0.0025 m",
+     "The critical J-value for the material is specified as J c = 3.4 \u00d7107 N/m",
+     "von Mises yield criteria with isotropic hardening"
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "Plate with central circular hole, displacement-controlled loading to u_i=0.005 then unloading to 0",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "material",
+        "need": "plasticity or damage",
+        "would_require": "history variables, return mapping, incremental verification"
+       },
+       {
+        "category": "unlisted",
+        "need": "elastic-plastic von Mises yield with isotropic hardening (incremental plasticity)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "non-monotonic load path: loading then unloading, leaving residual plastic deformation",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "quasi-static path-dependent solution at u_i = 0.001 to 0.005 and back down to 0.001",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "field outputs: effective (von Mises) stress and equivalent plastic stretch/strain distributions",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "deformed hole boundary shape after loading and after unloading",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 6 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "plate length L and width (only hole diameter D = 0.3 m given)",
+       "Young's modulus, Poisson's ratio, yield stress and hardening law",
+       "units of applied displacement u_i (presumably m)",
+       "plane stress vs plane strain not stated (thickness h = 0.0025 m suggests plane stress)",
+       "exact BCs: whether u_i is applied at both ends in opposite directions, transverse constraint, rigid-body suppression",
+       "number of load increments",
+       "no numerical reference values; results are only contour plots (Figs. 13-16)"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Plate with central stationary crack, loading to u_i=0.005 and unloading; J-integral vs applied displacement",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "material",
+        "need": "plasticity or damage",
+        "would_require": "history variables, return mapping, incremental verification"
+       },
+       {
+        "category": "unlisted",
+        "need": "sharp central crack of length 0.3 m with traction-free faces (singular tip field)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "elastic-plastic von Mises yield with isotropic hardening",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "loading then unloading path with residual deformation of crack faces",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "J-integral as a function of applied displacement",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "field outputs: effective stress and equivalent plastic stretch (petal-shaped plastic zone)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "deformed crack-face shape after loading and unloading",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 7 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "plate length L and width",
+       "crack orientation (presumably perpendicular to loading) and position",
+       "elastic and plastic material parameters",
+       "plane stress vs plane strain not stated",
+       "exact BCs and units of u_i",
+       "J-integral values are given only in Fig. 21, no numbers in text"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Plate with central crack, crack propagation under displacement increasing to u_i=0.004",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "material",
+        "need": "plasticity or damage",
+        "would_require": "history variables, return mapping, incremental verification"
+       },
+       {
+        "category": "unlisted",
+        "need": "crack propagation / fracture with energy-based failure criterion (critical J_c = 3.4e7 N/m as stated)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "elastic-plastic von Mises yield with isotropic hardening",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "crack path and length vs applied displacement (self-similar growth)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "effective stress field during growth at u_i = 0.0025, 0.003, 0.0035, 0.004",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 5 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "plate dimensions",
+       "elastic and plastic material parameters",
+       "plane stress vs plane strain not stated",
+       "exact BCs and load increments",
+       "crack length vs load is given only in Fig. 22, no numbers in text"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "\"plate with a hole\"",
+   "id": "OA_W2938645396",
+   "title": "Physics-Informed Tolerance Allocation: A Surrogate-Based Framework for the Control of Geometric Variation on System Performance",
+   "doi": "https://doi.org/10.48550/arxiv.1904.06559",
+   "requirements": {
+    "example": "plate hole tension",
+    "cases": [
+     {
+      "name": "Nominal configuration (hole centred, mu = (0,0))",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "circular holes"
+       ],
+       "material": [
+        "linear elastic, isotropic"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "strain energy",
+        "peak stress"
+       ]
+      },
+      "unlisted_needs": [
+       "plane stress state"
+      ],
+      "missing_information": [
+       "Plate thickness is not given, so strain energy per unit thickness versus total is unclear",
+       "Units are not stated (SI values are implied by E = 200e9)",
+       "The direction of the uniform load P on the right edge is not stated explicitly (normal tension is assumed from the figure description)",
+       "No exact nominal values for maximum von Mises stress or strain energy are given; they appear only as approximate 10% bounds"
+      ],
+      "reference_values": [
+       "Allowable maximum von Mises stress QM,allow = 210e6, stated as approximately a 10% deviation from the nominal maximum von Mises stress",
+       "Allowable strain energy QSE,allow = 7.6e6, stated as approximately a 10% deviation from the nominal strain energy",
+       "Maximum von Mises stress occurs at the top or bottom of the hole"
+      ]
+     },
+     {
+      "name": "Off-centre hole, parametric in mu = (mu1, mu2)",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "circular holes"
+       ],
+       "material": [
+        "linear elastic, isotropic"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "strain energy",
+        "peak stress"
+       ]
+      },
+      "unlisted_needs": [
+       "plane stress state",
+       "Parametric geometry: the hole-centre offset is a function of the design variables mu1 and mu2, which needs a sweep or sampling over hole position"
+      ],
+      "missing_information": [
+       "The hole-offset formula is garbled in the text; it is probably l = mu1 (L/2 - a) and h = mu2 (H/2 - b), but this needs confirming",
+       "The explicit range of mu is not stated; only the tolerance boxes tau_max,M = (0.263, 0.098) and tau_max,SE = (0.153, 0.156) are given",
+       "Plate thickness is not given",
+       "No reference values for the quantities of interest at specific mu values are given (the tables give surrogate errors and tolerances only)"
+      ],
+      "reference_values": [
+       "tau_max,M = (0.263, 0.098)",
+       "tau_max,SE = (0.153, 0.156)",
+       "tau_min = 0"
+      ]
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 512
+    },
+    "quotes": [
+     "The length and height of the plate are taken to be L = H = 1.5, the radii of the hole are taken to be a = b = 0.35",
+     "Young's modulus E = 200 \u00d7 109 and Poisson ratio \u03bd = 0.3, and the plate is assumed to be in a plane stress state",
+     "a uniform loading of P = 30 \u00d7 106 is applied to the right side of the plate, zero displacement boundary conditions are applied at the left side of the plate, and zero traction boundary conditions are applied at the top and bottom sides of the plate as well along the hole",
+     "the maximum von Mises stress occurring at either the top or bottom of the hole and (ii) the strain energy of the plate configuration",
+     "QM,allow = 210 \u00d7 106 , corresponding to approximately a 10% deviation from the nominal maximum von Mises stress, and QSE,allow = 7.6 \u00d7 106"
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "Nominal configuration (hole centred, mu = (0,0))",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "unlisted",
+        "need": "plane stress state",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 1 missing capability (listed, not implemented)",
+      "missing_information": [
+       "Plate thickness is not given, so strain energy per unit thickness versus total is unclear",
+       "Units are not stated (SI values are implied by E = 200e9)",
+       "The direction of the uniform load P on the right edge is not stated explicitly (normal tension is assumed from the figure description)",
+       "No exact nominal values for maximum von Mises stress or strain energy are given; they appear only as approximate 10% bounds"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Off-centre hole, parametric in mu = (mu1, mu2)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "unlisted",
+        "need": "plane stress state",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Parametric geometry: the hole-centre offset is a function of the design variables mu1 and mu2, which needs a sweep or sampling over hole position",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 2 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "The hole-offset formula is garbled in the text; it is probably l = mu1 (L/2 - a) and h = mu2 (H/2 - b), but this needs confirming",
+       "The explicit range of mu is not stated; only the tolerance boxes tau_max,M = (0.263, 0.098) and tau_max,SE = (0.153, 0.156) are given",
+       "Plate thickness is not given",
+       "No reference values for the quantities of interest at specific mu values are given (the tables give surrogate errors and tolerances only)"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "\"L-shaped domain\" elasticity",
+   "id": "OA_W4381332441",
+   "title": "Quasistatic fracture evolution using a nonlocal cohesive model",
+   "doi": "https://doi.org/10.1007/s10704-023-00711-0",
+   "requirements": {
+    "example": "L-shaped domain re-entrant corner",
+    "cases": [
+     {
+      "name": "L-shaped panel test (Sec. 6.2): quasistatic crack growth from the re-entrant corner of a clamped L-shaped panel under prescribed vertical displacement",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges"
+       ],
+       "material": [
+        "plasticity or damage"
+       ],
+       "loading": [
+        "prescribed displacement"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "load stepping (finite strain)"
+       ],
+       "outputs": [
+        "strain energy"
+       ]
+      },
+      "unlisted_needs": [
+       "Nonlocal bond-based peridynamic constitutive model with horizon delta = 15 mm (the horizon is a model parameter, not a mesh choice)",
+       "Fracture / crack nucleation and propagation from the re-entrant corner, with bond breaking set by critical energy release rate Gc = 1000 J/m^2",
+       "Damage field d(x) = 1 - (#intact bonds at x)/(#bonds at x in the reference configuration) as an output",
+       "Crack path / fracture pattern as an output, compared qualitatively with experiment [39]",
+       "Nonlocal boundary condition: the clamped region is a boundary layer rather than an edge",
+       "Quasistatic incremental displacement loading, U0 = 0.005 mm, dU = 0.00076 mm per step, results reported at N = 30, 50, 60; energy E_N vs load step N"
+      ],
+      "missing_information": [
+       "The geometry is given only in Fig. 6 (outer dimensions 250 mm with a 30 mm dimension). The exact corner coordinates and the position of the loaded point are not stated in the text.",
+       "The text says the load is applied at the 'bottom-right corner', but Fig. 6 suggests it is applied 30 mm from an edge. The exact load location is ambiguous.",
+       "Plane stress or plane strain is not stated, and no thickness is given.",
+       "No Poisson ratio or Young's modulus is given; only mu = 10.95 GPa (bond-based peridynamics may imply a fixed Poisson ratio, but the text does not say so).",
+       "The form of the peridynamic potential / bond force function (g, J influence function) is not given in this passage.",
+       "The extent of the nonlocal clamped layer on the bottom edge is not specified for this case.",
+       "The total number of load steps is not stated (results are shown up to N = 60).",
+       "Reference energy values appear only graphically (Fig. 5); no numeric values are given."
+      ],
+      "reference_values": []
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 17862,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "We consider an L-shaped domain with geometry and boundary given in Fig. 6.",
+     "The material parameters are chosen to be \u00b5 = 10.95 GPa and Gc = 1000 J/m2",
+     "An unstructured grid with 8931 nodes is used to discretize the domain.",
+     "A constant peridynamic horizon of  = 15 mm is used.",
+     "The bottom edge of the domain is clamped while a vertical displacement is applied in the bottom-right corner of the domain.",
+     "The initial displacement is taken to be U 0 = 0.005 mm, and it is incremented by \u2206U = 0.00076 mm at each load step.",
+     "The energy EN with respect to the load step N is shown in Fig. 5."
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "L-shaped panel test (Sec. 6.2): quasistatic crack growth from the re-entrant corner of a clamped L-shaped panel under prescribed vertical displacement",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "material",
+        "need": "plasticity or damage",
+        "would_require": "history variables, return mapping, incremental verification"
+       },
+       {
+        "category": "unlisted",
+        "need": "Nonlocal bond-based peridynamic constitutive model with horizon delta = 15 mm (the horizon is a model parameter, not a mesh choice)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Fracture / crack nucleation and propagation from the re-entrant corner, with bond breaking set by critical energy release rate Gc = 1000 J/m^2",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Damage field d(x) = 1 - (#intact bonds at x)/(#bonds at x in the reference configuration) as an output",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Crack path / fracture pattern as an output, compared qualitatively with experiment [39]",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Nonlocal boundary condition: the clamped region is a boundary layer rather than an edge",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Quasistatic incremental displacement loading, U0 = 0.005 mm, dU = 0.00076 mm per step, results reported at N = 30, 50, 60; energy E_N vs load step N",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 17862,
+       "ladder_dofs_estimate": 23816.0,
+       "where": "local machine"
+      },
+      "decision": "cannot be carried through: 7 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "The geometry is given only in Fig. 6 (outer dimensions 250 mm with a 30 mm dimension). The exact corner coordinates and the position of the loaded point are not stated in the text.",
+       "The text says the load is applied at the 'bottom-right corner', but Fig. 6 suggests it is applied 30 mm from an edge. The exact load location is ambiguous.",
+       "Plane stress or plane strain is not stated, and no thickness is given.",
+       "No Poisson ratio or Young's modulus is given; only mu = 10.95 GPa (bond-based peridynamics may imply a fixed Poisson ratio, but the text does not say so).",
+       "The form of the peridynamic potential / bond force function (g, J influence function) is not given in this passage.",
+       "The extent of the nonlocal clamped layer on the bottom edge is not specified for this case.",
+       "The total number of load steps is not stated (results are shown up to N = 60).",
+       "Reference energy values appear only graphically (Fig. 5); no numeric values are given."
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "\"L-shaped domain\" elasticity",
+   "id": "OA_W3097095872",
+   "title": "Non-polynomial approximation methods in acoustics and elasticity",
+   "doi": null,
+   "requirements": {
+    "example": "L-shaped domain re-entrant corner",
+    "cases": [
+     {
+      "name": "L-shaped cavity (acoustic, cited only in literature review)",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges"
+       ],
+       "material": [],
+       "loading": [],
+       "boundary": [],
+       "analysis": [],
+       "outputs": []
+      },
+      "unlisted_needs": [
+       "time-harmonic acoustic (Helmholtz) problem, not solid mechanics / hyperelasticity",
+       "re-entrant corner of an L-shaped domain (no catalogue entry for a re-entrant corner)",
+       "error measure versus number of degrees of freedom (the quantity compared is a solution error, not a listed output)"
+      ],
+      "missing_information": [
+       "L-shaped domain dimensions and corner coordinates",
+       "wave number / frequency",
+       "fluid properties (sound speed, density)",
+       "boundary conditions on the cavity walls",
+       "source or excitation (point source, boundary data)",
+       "exact or reference solution used for the error",
+       "which quantity is computed (field error norm, point value, etc.)",
+       "no elastic material, loads or supports are given; this is a passage from a review chapter citing other papers, not a benchmark definition"
+      ],
+      "reference_values": []
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "cavity problem in an L-shaped domain",
+     "the VTCR error converges more rapidly as a function of the number of degrees of freedom than linear or quadratic finite elements (using square elements)",
+     "it was observed that the stress singularities hamper the accuracy of WBM"
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "L-shaped cavity (acoustic, cited only in literature review)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "unlisted",
+        "need": "time-harmonic acoustic (Helmholtz) problem, not solid mechanics / hyperelasticity",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "re-entrant corner of an L-shaped domain (no catalogue entry for a re-entrant corner)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "error measure versus number of degrees of freedom (the quantity compared is a solution error, not a listed output)",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 3 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "L-shaped domain dimensions and corner coordinates",
+       "wave number / frequency",
+       "fluid properties (sound speed, density)",
+       "boundary conditions on the cavity walls",
+       "source or excitation (point source, boundary data)",
+       "exact or reference solution used for the error",
+       "which quantity is computed (field error norm, point value, etc.)",
+       "no elastic material, loads or supports are given; this is a passage from a review chapter citing other papers, not a benchmark definition"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "\"L-shaped domain\" elasticity",
+   "id": "OA_W7203701003",
+   "title": "Reference-free logged energy-oracle recovery for neural approximations of symmetric coercive variational problems: conforming Riesz reconstruction and archive-level selection",
+   "doi": "https://doi.org/10.48550/arxiv.2608.16473",
+   "requirements": {
+    "example": "L-shaped domain re-entrant corner",
+    "cases": [
+     {
+      "name": "L-shaped domain, manufactured re-entrant-corner solution (scalar Poisson, homogeneous Dirichlet)",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges"
+       ],
+       "material": [],
+       "loading": [
+        "non-constant distributed load"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "strain energy"
+       ]
+      },
+      "unlisted_needs": [
+       "Scalar Poisson equation -\u0394u = f (one unknown field), not vector elasticity; no constitutive parameters (unit diffusivity implied by the Laplacian)",
+       "Re-entrant corner (interior angle 3\u03c0/2) at the origin, giving an r^(2/3) singularity in the solution",
+       "Manufactured source term f = -\u0394u* with u* = (1 - x^2)(1 - y^2) r^(2/3) sin(2\u03b8/3), polar coordinates centred at the re-entrant corner, \u03b8 in [0, 3\u03c0/2]",
+       "Homogeneous Dirichlet condition u = 0 on the whole boundary \u2202\u03a9_L",
+       "Quantity to compute: energy-norm (H1-seminorm) error against the closed-form u*, rather than an elastic strain energy"
+      ],
+      "missing_information": [
+       "The domain definition is garbled in the extracted text ('(\u22121.1)2 \\ [0.1) \u00d7 (\u22121.0]'); it is read as (\u22121,1)^2 \\ [0,1) \u00d7 (\u22121,0], but this needs confirming",
+       "The \u03b8 range is garbled ('[0.3\u03c0/2]'); it is read as [0, 3\u03c0/2], and the orientation of \u03b8 = 0 relative to the removed quadrant is not stated explicitly",
+       "The text gives no numerical reference value for the energy or energy norm of u*. It can only be computed from the closed form"
+      ],
+      "reference_values": [
+       "Closed-form exact solution u*(x,y) = (1 - x^2)(1 - y^2) r^(2/3) sin(2\u03b8/3), so reference energy and point values can be computed from it",
+       "The tabulated values (\u03b7_m/E_quad, D_c, q_obs, selected steps) measure how the paper's method performs and are not reference values for the problem"
+      ]
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "The final manufactured benchmark uses \u03a9L = (\u22121.1)2 \\ [0.1) \u00d7 (\u22121.0]",
+     "u = 0 on \u2202\u03a9L , f = \u2212\u2206u\u2217 .",
+     "Here (r, \u03b8) are polar coordinates centered at the reentrant corner, with \u03b8 \u2208 [0.3\u03c0/2].",
+     "The reentrant-corner singularity tests checkpoint selection when uniform auxiliary spaces require substantially greater resolution."
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "L-shaped domain, manufactured re-entrant-corner solution (scalar Poisson, homogeneous Dirichlet)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "loading",
+        "need": "non-constant distributed load",
+        "would_require": "load functions in the description"
+       },
+       {
+        "category": "unlisted",
+        "need": "Scalar Poisson equation -\u0394u = f (one unknown field), not vector elasticity; no constitutive parameters (unit diffusivity implied by the Laplacian)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Re-entrant corner (interior angle 3\u03c0/2) at the origin, giving an r^(2/3) singularity in the solution",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Manufactured source term f = -\u0394u* with u* = (1 - x^2)(1 - y^2) r^(2/3) sin(2\u03b8/3), polar coordinates centred at the re-entrant corner, \u03b8 in [0, 3\u03c0/2]",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Homogeneous Dirichlet condition u = 0 on the whole boundary \u2202\u03a9_L",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Quantity to compute: energy-norm (H1-seminorm) error against the closed-form u*, rather than an elastic strain energy",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 6 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "The domain definition is garbled in the extracted text ('(\u22121.1)2 \\ [0.1) \u00d7 (\u22121.0]'); it is read as (\u22121,1)^2 \\ [0,1) \u00d7 (\u22121,0], but this needs confirming",
+       "The \u03b8 range is garbled ('[0.3\u03c0/2]'); it is read as [0, 3\u03c0/2], and the orientation of \u03b8 = 0 relative to the removed quadrant is not stated explicitly",
+       "The text gives no numerical reference value for the energy or energy norm of u*. It can only be computed from the closed form"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  }
+ ],
+ "carried": [],
+ "unreadable": 56,
+ "readable": [
+  {
+   "id": "OA_W2808956428",
+   "title": "A locking-free face-centred finite volume (FCFV) method for linear elastostatics",
+   "link": "https://arxiv.org/pdf/1806.07500"
+  },
+  {
+   "id": "OA_W2887403096",
+   "title": "Weakly symmetric stress equilibration and a posteriori error estimation for linear elasticity",
+   "link": "https://arxiv.org/pdf/1808.02655"
+  },
+  {
+   "id": "OA_W4401830700",
+   "title": "An $\\bar{F}$ Meshfree Treatment for Nearly Incompressible Materials",
+   "link": "https://www.osti.gov/servlets/purl/2432262"
+  },
+  {
+   "id": "OA_W4413390086",
+   "title": "An Ordinary State-Based Peridynamic Model for the Simulation of Anisotropic Materials Under Finite Deformation",
+   "link": "https://www.ctresources.info/ccc/free.html?id=10589"
+  },
+  {
+   "id": "OA_W4406371677",
+   "title": "A fully-hybrid finite element formulation for general compressible-incompressible elasticity problems using de Rham compatible spaces",
+   "link": "https://publicacoes.softaliza.com.br/cilamce/article/download/8124/7012"
+  },
+  {
+   "id": "OA_W7154888864",
+   "title": "Monolithic solution and null-space condensation of internal variables in finite viscoelasticity",
+   "link": "https://www.researchsquare.com/article/rs-9245077/latest.pdf"
+  },
+  {
+   "id": "OA_W2027506802",
+   "title": "Geometrically nonlinear analysis of hyperelastic solids by high-order tetrahedral finite elements",
+   "link": "https://iopscience.iop.org/article/10.1088/1757-899X/10/1/012231/pdf"
+  },
+  {
+   "id": "OA_W4409436087",
+   "title": "Local divergence-free immersed finite element-difference method using composite B-splines",
+   "link": "https://www.aimsciences.org/data/article/export-pdf?id=67fcd90c55a5ae148e358355"
+  },
+  {
+   "id": "OA_W4230910657",
+   "title": "Arbitrary order 2D virtual elements for polygonal meshes: part I, elastic problem",
+   "link": "https://arxiv.org/pdf/1701.06670"
+  },
+  {
+   "id": "OA_W3149234073",
+   "title": "Model-data-driven constitutive responses: Application to a multiscale computational framework",
+   "link": "https://arxiv.org/pdf/2104.02650"
+  },
+  {
+   "id": "OA_W2325770977",
+   "title": "Thermal Stresses in a Plate with Two Circular Holes Due to Convention Heat Transfer",
+   "link": "https://www.jstage.jst.go.jp/article/kikai1938/42/363/42_363_3353/_pdf"
+  },
+  {
+   "id": "OA_W7226304728",
+   "title": "Experimental study of the stress-strain state of a plate with a circular hole under uniaxial tension using photogrammetry",
+   "link": "http://srcms.ru/fom/18/text/32.pdf"
+  },
+  {
+   "id": "OA_W4411097826",
+   "title": "Transfer Learning in Physics\u2010Informed Neurals Networks: Full Fine\u2010Tuning, Lightweight Fine\u2010Tuning, and Low\u2010Rank Adaptation",
+   "link": "https://arxiv.org/pdf/2502.00782"
+  },
+  {
+   "id": "OA_W2315382194",
+   "title": "Stresses in a Plate Containing a Circular Hole with a Notch or Two Holes of Different Sizes : 2nd Report, Simple Bending",
+   "link": "https://www.jstage.jst.go.jp/article/kikai1938/39/325/39_325_2906/_pdf"
+  },
+  {
+   "id": "OA_W2319872403",
+   "title": "A Study on the Method of Structural Analysis with Uncertainty in Shape by Stochastic Finite Element Method",
+   "link": "https://www.jstage.jst.go.jp/article/jjasnaoe/22/0/22_187/_pdf"
+  },
+  {
+   "id": "OA_W4309880581",
+   "title": "Bilinear and Bicubic Interpolations for Image Presentation of Mechanical Stress and Temperature Distribution",
+   "link": "https://library.acadlore.com/PEET/2022/1/1/PEET_01.01_03.pdf"
+  },
+  {
+   "id": "OA_W2129844879",
+   "title": "Boundary Element Analysis of Time-Dependent Material Non-Linearity",
+   "link": "https://repository.nottingham.ac.uk/bitstreams/f90031de-37e1-493a-b499-6b2a6dffd7b7/download"
+  },
+  {
+   "id": "OA_W14200868",
+   "title": "On the Analysis of Stress Concentration Problems Using Wavelet Galerkin Method (1st Report, Mathematical Formulations and Treatments on External Boundaries)",
+   "link": "https://www.jstage.jst.go.jp/article/kikaia1979/72/718/72_718_856/_pdf"
+  },
+  {
+   "id": "OA_W2323565845",
+   "title": "Photoe1astic Investigation of the Maximum Stress in a Plate with a Reinforced Circular Hole under Tension (Continued Report)",
+   "link": "https://www.jstage.jst.go.jp/article/kikai1938/30/218/30_218_1207/_pdf"
+  },
+  {
+   "id": "OA_W2323324893",
+   "title": "On the Analysis of Stress Concentration Probelm Using Wavelet Galerkin Method (2nd Report, Using Higher Degree B-splines as the Basis Functions)",
+   "link": "https://www.jstage.jst.go.jp/article/kikaia1979/72/719/72_719_982/_pdf"
+  },
+  {
+   "id": "OA_W2315348027",
+   "title": "On the Yielding Condition of Metals under Non-Uniform Stress Distribution (I)",
+   "link": "https://www.jstage.jst.go.jp/article/jsms1963/19/196/19_196_16/_pdf"
+  },
+  {
+   "id": "OA_W2744414512",
+   "title": "Experiment for Rachetting of Plate with Holes and FE Analysis using Combined Hardening Law",
+   "link": "https://www.jstage.jst.go.jp/article/jsmemecjo/2000.1/0/2000.1_859/_pdf"
+  },
+  {
+   "id": "OA_W2563298721",
+   "title": "An Experimental Study on Stress Separation by Hybrid Measurement Using Thermoelasticity and Photoelasticity",
+   "link": "https://www.jstage.jst.go.jp/article/jsmezairiki/2001/0/2001_163/_pdf"
+  },
+  {
+   "id": "OA_W2335526954",
+   "title": "A Combined Model of FEM and BEM and its Application to Contact Problems.",
+   "link": "https://www.jstage.jst.go.jp/article/kikaia1979/63/611/63_611_1573/_pdf"
+  },
+  {
+   "id": "OA_W2785285444",
+   "title": "To Study the Effect of Stress Concentration Factor on Mild Steel Due to Heat Treatment",
+   "link": "https://www.ijtsrd.com/papers/ijtsrd2506.pdf"
+  },
+  {
+   "id": "OA_W3175469737",
+   "title": "Desenvolvimento computacional de um modelo num\u00e9rico para a an\u00e1lise linear de elementos estruturais da engenharia",
+   "link": "https://periodicos.ifrs.edu.br/index.php/REMAT/article/download/4743/2933"
+  },
+  {
+   "id": "OA_W4283331625",
+   "title": "A Shakedown Strength Based Parametric Optimization Technique and Its Application on an Airtight Module",
+   "link": "https://www.researchsquare.com/article/rs-877882/latest.pdf"
+  },
+  {
+   "id": "OA_W3120345970",
+   "title": "Modeling Issues in Problems of the Elasticity and Viscoelasticity Theory",
+   "link": "https://iopscience.iop.org/article/10.1088/1757-899X/1016/1/012010/pdf"
+  },
+  {
+   "id": "OA_W3161682829",
+   "title": "Shakedown strength based parameter optimization technique and its application on designing an airtight module",
+   "link": "https://www.researchsquare.com/article/rs-493902/v1.pdf?c=1620264791000"
+  },
+  {
+   "id": "OA_W4256318987",
+   "title": "Shakedown strength based parameter optimization technique and its application on designing an airtight module",
+   "link": "https://www.researchsquare.com/article/rs-493902/latest.pdf"
+  },
+  {
+   "id": "OA_W2002103907",
+   "title": "The Elastic Plane with a Circular Insert, Loaded by a Concentrated Moment",
+   "link": "https://www.jstage.jst.go.jp/article/jsme1958/10/37/10_37_9/_pdf"
+  },
+  {
+   "id": "OA_W1979278236",
+   "title": "Photoelastic Investigation of the Maximum Stress in a Plate with a Reinforced Circular Hole under Tension",
+   "link": "https://www.jstage.jst.go.jp/article/kikai1938/30/212/30_212_510/_pdf"
+  },
+  {
+   "id": "OA_W2605312055",
+   "title": "Estimation of Stress Concentration Factor of Plate with Hole using Piezoelectric Actuator and Finite Element Method",
+   "link": "https://iopscience.iop.org/article/10.1088/1757-899X/184/1/012064/pdf"
+  },
+  {
+   "id": "OA_W2060513942",
+   "title": "Tension buckling of plate having a hole",
+   "link": "https://soar-ir.repo.nii.ac.jp/record/12677/files/Shimizu1-TWS-revise-ver3.pdf"
+  },
+  {
+   "id": "OA_W2184115655",
+   "title": "Ordinary state-based peridynamics for plastic deformation according to von Mises yield criteria with isotropic hardening",
+   "link": "https://strathprints.strath.ac.uk/54671/1/Madenci_Oterkus_JMPS_2015_Ordinary_state_based_peridynamics_for_deformation_according_to_von_Mises_yield_criteria.pdf"
+  },
+  {
+   "id": "OA_W2314122120",
+   "title": "Evaluation Of Stress Concentration Factors In Plate With Oblique Hole",
+   "link": "https://doi.org/10.9790/1684-0222832"
+  },
+  {
+   "id": "OA_W2742356921",
+   "title": "STRESS DISTRIBUTION OF PLATE WITH A HOLE OF REGULAR POLYGON",
+   "link": "https://www.jstage.jst.go.jp/article/jsmemagazine/32/142/32_KJ00001469366/_pdf"
+  },
+  {
+   "id": "OA_W2320619378",
+   "title": "On the Stress of Plate with a Hole having Sharp-corner",
+   "link": "https://www.jstage.jst.go.jp/article/jjasnaoe1903/1955/77/1955_77_115/_pdf"
+  },
+  {
+   "id": "OA_W2206345457",
+   "title": "Simplified Procedure For The Free Vibration Analysis Of Rectangular Plate Structures With Holes And Stiffeners",
+   "link": "https://sciendo.com/pdf/10.1515/pomr-2015-0019"
+  },
+  {
+   "id": "OA_W2675791049",
+   "title": "Fundamental Studies of Stress Concentration within a Plate Containing a Hole",
+   "link": "https://www.jstage.jst.go.jp/article/jsmemp/2013.21/0/2013.21__309-1_/_pdf"
+  },
+  {
+   "id": "OA_W2915053094",
+   "title": "Biaxial Loading of a Plate Containing a Hole and Two Co-Axial Through Cracks",
+   "link": "https://content.sciendo.com/downloadpdf/journals/ama/12/3/article-p237.pdf"
+  },
+  {
+   "id": "OA_W2946828261",
+   "title": "Numerical Analysis Fundamental Researches on Stress Concentration of the Plate with a Hole",
+   "link": "https://www.jstage.jst.go.jp/article/jsmecmd/2018.31/0/2018.31_045/_pdf"
+  },
+  {
+   "id": "OA_W4254138316",
+   "title": "Numerical Analysis Fundamental Researches on Stress Concentration of the Plate with a Hole",
+   "link": "https://www.jstage.jst.go.jp/article/jsmecmd/2019.32/0/2019.32_093/_pdf"
+  },
+  {
+   "id": "OA_W3210131532",
+   "title": "Two-level mathematical models for determining the stress state and life plate with a hole",
+   "link": "http://jdsm.khpi.edu.ua/article/download/234843/237505"
+  },
+  {
+   "id": "OA_W3114671910",
+   "title": "Stress Distribution in a Plate with a Holes Along the Diagonal Distribution Under Plane Biaxial Load",
+   "link": "https://www.sciendo.com/pdf/10.2478/scjme-2020-0023"
+  },
+  {
+   "id": "OA_W3110081684",
+   "title": "Crack nucleation in brittle and quasi-brittle materials: A peridynamic analysis",
+   "link": "https://engrxiv.org/preprint/download/1260/2634"
+  },
+  {
+   "id": "OA_W2324868210",
+   "title": "A Method for Solving Stress Distributions in a Plate with a Hole under many Concentrated Loads",
+   "link": "https://www.jstage.jst.go.jp/article/kikai1938/21/111/21_111_774/_pdf"
+  },
+  {
+   "id": "OA_W2726113719",
+   "title": "Thermal stress analysis with Caustic experimental method : Fundamental consideration about plate with a hole",
+   "link": "https://www.jstage.jst.go.jp/article/jsmetokai/2005.54/0/2005.54_5/_pdf"
+  },
+  {
+   "id": "OA_W2564611299",
+   "title": "Effect of Mechanical Surface Treatment on Fatigue Strength of Duralumin Plate with a Hole",
+   "link": "https://www.jstage.jst.go.jp/article/jsmemm/2014/0/2014__GS03-1_/_pdf"
+  },
+  {
+   "id": "OA_W3098407454",
+   "title": "BENDING AND TENSION OF A PLATE WITH A HOLE AND SYSTEM OF CRACKS ON THE ASSUMPTION OF STRIPLIKE CRACK CLOSURE",
+   "link": "http://journalsofznu.zp.ua/index.php/comp-science/article/download/1554/1488/"
+  },
+  {
+   "id": "OA_W4283080183",
+   "title": "Evaluating the effectiveness of combined hardening models to determine the behavior of a plate with a hole under combined loadings",
+   "link": "https://dergipark.org.tr/en/download/article-file/2166613"
+  },
+  {
+   "id": "OA_W3125661028",
+   "title": "Material modelling of FDM printed PLA part",
+   "link": "https://doi.org/10.5267/j.esm.2020.12.004"
+  },
+  {
+   "id": "OA_W1637313154",
+   "title": "Casimir repulsion beyond the dipole regime",
+   "link": "https://arxiv.org/pdf/1105.0404"
+  },
+  {
+   "id": "OA_W4321607554",
+   "title": "\u0412\u041f\u041b\u0418\u0412 \u041c\u0410\u0422\u0415\u0420\u0406\u0410\u041b\u0423 \u0421\u041c\u0423\u0413\u0418 \u0422\u0410 \u0421\u0425\u0415\u041c\u0418 \u0423\u041a\u041b\u0410\u0414\u0410\u041d\u041d\u042f \u0428\u0410\u0420\u0406\u0412 \u041a\u041e\u041c\u041f\u041e\u0417\u0418\u0426\u0406\u0419\u041d\u041e\u0413\u041e \u041c\u0410\u0422\u0415\u0420\u0406\u0410\u041b\u0423 \u041d\u0410 \u041a\u041e\u0415\u0424\u0406\u0426\u0406\u0404\u041d\u0422 \u041a\u041e\u041d\u0426\u0415\u041d\u0422\u0420\u0410\u0426\u0406\u0407 \u041d\u0410\u041f\u0420\u0423\u0416\u0415\u041d\u042c \u0423 \u0421\u041c\u0423\u0417\u0406 \u0417 \u041e\u0422\u0412\u041e\u0420\u041e\u041c \u041f\u0420\u0418 \u0407\u0407 \u0420\u041e\u0417\u0422\u042f\u0413\u0423\u0412\u0410\u041d\u041d\u0406",
+   "link": "http://nti.khai.edu/ojs/index.php/oikit/article/download/1897/1978"
+  },
+  {
+   "id": "OA_W2567000749",
+   "title": "SOLIDWORKS-COSMOSWORKS PACKAGE ADAPTATION FOR THE SOLUTION OF PROBLEMS OF MODELLING OF COOLED SHOVELS OF GAS TURBINES THERMOINTENSE CONDITIONS",
+   "link": "https://jrnl.nau.edu.ua/index.php/SBT/article/download/5340/6044"
+  },
+  {
+   "id": "OA_W4391805234",
+   "title": "A Physics-informed neural network-based Surrogate Model for Analyzing Elasticity Problems in Plates with Holes",
+   "link": "https://www.jstage.jst.go.jp/article/jasse/11/1/11_21/_pdf"
+  },
+  {
+   "id": "OA_W2510119274",
+   "title": "\uff13\uff0e\u8a08\u7b97\u529b\u5b66 \u6709\u9650\u88ab\u8986\u6cd5\u306e\u5f3e\u5851\u6027\u554f\u984c\u3078\u306e\u9069\u7528\u3068\u305d\u306e\u6027\u80fd\u8a55\u4fa1",
+   "link": "https://www.jstage.jst.go.jp/article/journalam1998/6/0/6_0_247/_pdf"
+  },
+  {
+   "id": "OA_W2938645396",
+   "title": "Physics-Informed Tolerance Allocation: A Surrogate-Based Framework for the Control of Geometric Variation on System Performance",
+   "link": "https://arxiv.org/pdf/1904.06559"
+  },
+  {
+   "id": "OA_W3114052683",
+   "title": "The method of numerical solution of the one stationary hydrodynamics problem in convective form in $L$-shaped domain",
+   "link": "http://crm.ics.org.ru/uploads/crmissues/crm_2020_6/2020_06_04.pdf"
+  },
+  {
+   "id": "OA_W3186492383",
+   "title": "A numerical method for solving the Oseen-type problem in an L-shaped domain",
+   "link": "https://en.num-meth.ru/index.php/journal/article/download/953/960"
+  },
+  {
+   "id": "OA_W7239712626",
+   "title": "Numerical approach for the one stationary nonlinear problem governing the flow of incompressible viscous fluid in L-shaped domain",
+   "link": "https://ceur-ws.org/Vol-2837/short2.pdf"
+  },
+  {
+   "id": "OA_W2095139809",
+   "title": "Verified Eigenvalue Evaluation for the Laplacian over Polygonal Domains of Arbitrary Shape",
+   "link": "https://arxiv.org/pdf/1204.4119v1"
+  },
+  {
+   "id": "OA_W4221158809",
+   "title": "POLYLLA: polygonal meshing algorithm based on terminal-edge regions",
+   "link": "https://arxiv.org/pdf/2201.11925"
+  },
+  {
+   "id": "OA_W4400137660",
+   "title": "The eXtended virtual element method for elliptic problems with weakly singular solutions",
+   "link": "https://www.osti.gov/servlets/purl/2377294"
+  },
+  {
+   "id": "OA_W4399765860",
+   "title": "The eXtended virtual element method for elliptic problems with weakly singular solutions",
+   "link": "https://arxiv.org/pdf/2402.02902"
+  },
+  {
+   "id": "OA_W4381332441",
+   "title": "Quasistatic fracture evolution using a nonlocal cohesive model",
+   "link": "https://arxiv.org/pdf/2212.08753"
+  },
+  {
+   "id": "OA_W4396793939",
+   "title": "Data-based adaptive refinement of finite element thin plate spline",
+   "link": "https://arxiv.org/pdf/2302.10442"
+  },
+  {
+   "id": "OA_W4402071758",
+   "title": "Highly efficient NURBS-based isogeometric analysis for coupled nonlinear diffusion\u2013reaction equations with and without advection",
+   "link": "https://arxiv.org/pdf/2404.04017"
+  },
+  {
+   "id": "OA_W7202191089",
+   "title": "A Quadratic $C^0$ Interior Penalty Method for the von K\u00e1rm\u00e1n Obstacle Problem",
+   "link": "https://arxiv.org/pdf/2608.10507"
+  },
+  {
+   "id": "OA_W7212639068",
+   "title": "An Optimal IPDG Scheme for the Biharmonic Equation",
+   "link": "https://arxiv.org/pdf/2609.12675"
+  },
+  {
+   "id": "OA_W7239892799",
+   "title": "Verified two-sided bounds for the inf-sup constant of the divergence on planar polygons",
+   "link": "https://arxiv.org/pdf/2611.31734"
+  },
+  {
+   "id": "OA_W3097095872",
+   "title": "Non-polynomial approximation methods in acoustics and elasticity",
+   "link": "https://erepo.uef.fi/bitstreams/049236ba-74ba-40ae-9b67-7a7064b28bf9/download"
+  },
+  {
+   "id": "OA_W2523502770",
+   "title": "Application of projection-based interpolation algorithm for non-stationary problem",
+   "link": "https://journals.agh.edu.pl/csci/article/download/1536/1550"
+  },
+  {
+   "id": "OA_W2915335024",
+   "title": "Weigthed vector finite element method and its applications",
+   "link": "http://crm.ics.org.ru/uploads/crmissues/crm_2019_1/2019_01_04.pdf"
+  },
+  {
+   "id": "OA_W7135038288",
+   "title": "Identification problems for anisotropic time-fractional subdiffusion equations",
+   "link": "https://arxiv.org/pdf/2507.10315"
+  },
+  {
+   "id": "OA_W3017914790",
+   "title": "Parallel Multilevel Preconditioners for Problems of Thin Smooth Shells",
+   "link": "https://monarch.qucosa.de/api/qucosa%3A17518/attachment/ATT-0/"
+  },
+  {
+   "id": "OA_W7203701003",
+   "title": "Reference-free logged energy-oracle recovery for neural approximations of symmetric coercive variational problems: conforming Riesz reconstruction and archive-level selection",
+   "link": "https://arxiv.org/pdf/2608.16473"
+  },
+  {
+   "id": "OA_W4385143762",
+   "title": "Deep Ritz method with adaptive quadrature for linear elasticity",
+   "link": "https://arxiv.org/pdf/2305.15257"
+  },
+  {
+   "id": "OA_W2167013195",
+   "title": "A locking-free $$hp$$ DPG method for linear elasticity with symmetric stresses",
+   "link": "https://arxiv.org/pdf/1106.4211"
+  },
+  {
+   "id": "OA_W4385276972",
+   "title": "Spectral Analysis of a Mixed Method for Linear Elasticity",
+   "link": "https://arxiv.org/pdf/2203.12220"
+  },
+  {
+   "id": "OA_W2341446564",
+   "title": "Numerical Experiments for Multiscale Problems in Linear Elasticity",
+   "link": "https://infoscience.epfl.ch/bitstreams/ec5ad7ca-7ac8-4507-81f3-1475d99a6e77/download"
+  },
+  {
+   "id": "OA_W3198501706",
+   "title": "Displacement\u2010pseudostress formulation for the linear elasticity spectral problem",
+   "link": "https://arxiv.org/pdf/2101.09828"
+  },
+  {
+   "id": "OA_W3200846957",
+   "title": "Weighted Finite-Element Method for Elasticity Problems with Singularity",
+   "link": "https://www.intechopen.com/citation-pdf-url/58459"
+  },
+  {
+   "id": "OA_W4389201175",
+   "title": "Enriched virtual elements for plane elasticity with corner singularities",
+   "link": "https://boa.unimib.it/bitstream/10281/456898/4/Artioli-2024-Computational%20Mechanics-AAM.pdf"
+  },
+  {
+   "id": "OA_W3130457230",
+   "title": "Least-squares formulations for eigenvalue problems associated with linear elasticity",
+   "link": "https://arxiv.org/pdf/2003.00449"
+  },
+  {
+   "id": "OA_W2897423412",
+   "title": "Mixed displacement\u2013rotation\u2013pressure formulations for linear elasticity",
+   "link": "https://ora.ox.ac.uk/objects/uuid:7a0a0e7a-e86a-478c-b523-7feeb248b9c4/files/mef2ae890e9c2fc036fc1356f7dd4b8e6"
+  }
+ ],
+ "data_screen_pass": [
+  {
+   "id": "OA_W2808956428",
+   "title": "A locking-free face-centred finite volume (FCFV) method for linear elastostatics",
+   "nu": "\u03bd = 1/3",
+   "E": "e=1"
+  },
+  {
+   "id": "OA_W4406371677",
+   "title": "A fully-hybrid finite element formulation for general compressible-incompressible elasticity problems using de Rham compatible spaces",
+   "nu": "\u03bd = 0.3",
+   "E": "e = 1"
+  },
+  {
+   "id": "OA_W4230910657",
+   "title": "Arbitrary order 2D virtual elements for polygonal meshes: part I, elastic problem",
+   "nu": "Poisson ratio \u03bd = 0.3",
+   "E": "Young modulus E = 7"
+  },
+  {
+   "id": "OA_W4411097826",
+   "title": "Transfer Learning in Physics\u2010Informed Neurals Networks: Full Fine\u2010Tuning, Lightweight Fine\u2010Tuning, and Low\u2010Rank Adaptation",
+   "nu": "Poisson's ratio is 1/3",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W2129844879",
+   "title": "Boundary Element Analysis of Time-Dependent Material Non-Linearity",
+   "nu": "Poisson's Ratio (v)\n\n= 0.3",
+   "E": "Young's Modulus (E) = 2"
+  },
+  {
+   "id": "OA_W2184115655",
+   "title": "Ordinary state-based peridynamics for plastic deformation according to von Mises yield criteria with isotropic hardening",
+   "nu": "\u03bd = 1/ 3",
+   "E": "Young's modulus and Poisson's ratio of E"
+  },
+  {
+   "id": "OA_W2938645396",
+   "title": "Physics-Informed Tolerance Allocation: A Surrogate-Based Framework for the Control of Geometric Variation on System Performance",
+   "nu": "Poisson\nratio \u03bd = 0.3",
+   "E": "Young's modulus E = 2"
+  },
+  {
+   "id": "OA_W4381332441",
+   "title": "Quasistatic fracture evolution using a nonlocal cohesive model",
+   "nu": "\u03bd = 1/3",
+   "E": "E = 2"
+  },
+  {
+   "id": "OA_W3097095872",
+   "title": "Non-polynomial approximation methods in acoustics and elasticity",
+   "nu": "Poisson ratio n = 0.3",
+   "E": "Young's modulus E = 2"
+  },
+  {
+   "id": "OA_W7203701003",
+   "title": "Reference-free logged energy-oracle recovery for neural approximations of symmetric coercive variational problems: conforming Riesz reconstruction and archive-level selection",
+   "nu": "\u03bd = 0.30",
+   "E": "e = 0"
+  },
+  {
+   "id": "OA_W4385276972",
+   "title": "Spectral Analysis of a Mixed Method for Linear Elasticity",
+   "nu": "\u03bd = 0.35",
+   "E": "Young Modulus E = 1"
+  },
+  {
+   "id": "OA_W3198501706",
+   "title": "Displacement\u2010pseudostress formulation for the linear elasticity spectral problem",
+   "nu": "\u03bd = 0.35",
+   "E": "Young's modulus E = 1"
+  },
+  {
+   "id": "OA_W2897423412",
+   "title": "Mixed displacement\u2013rotation\u2013pressure formulations for linear elasticity",
+   "nu": "\u03bd = 0.5",
+   "E": "Young modulus E = 1"
+  }
+ ],
+ "not_carried_missing_information": [
+  {
+   "id": "OA_W2808956428",
+   "missing": [
+    "Direction and distribution of shear load g = 0.1/16 (assumed uniform vertical traction on right edge) not explicitly stated"
+   ]
+  },
+  {
+   "id": "OA_W4230910657",
+   "missing": [
+    "The passage gives no material parameters (Young's modulus, Poisson ratio). Linear isotropic elasticity is assumed only because this is Part One, the elastic paper; Part II covers inelastic problems",
+    "Whether the material is nearly incompressible is not stated",
+    "Load magnitude and distribution (usually a uniform shear traction on the right edge) are not given in the text",
+    "Boundary conditions are only in Fig. 14. A clamped left edge is assumed from the standard Cook's membrane setup, not stated in the text"
+   ]
+  }
+ ],
+ "llm_cost_usd": 0.9787924000000001
+}

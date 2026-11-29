@@ -1,0 +1,34 @@
+{
+ "preregistration": "search_round9_preregistration.json",
+ "run": "benchmark_search_runs/round9_20261129_002623.json",
+ "cost_usd": 0.98,
+ "predictions": {
+  "M1_assessed": {
+   "confirmed": true,
+   "evidence": "10 unseen candidates assessed (199 fetched, 86 readable, 13 pass the data screen)"
+  },
+  "M2_feasible": {
+   "confirmed": false,
+   "evidence": "2 declared feasible, both with a missing item that the carry rule treats as blocking: OA_W2808956428 (Cook, E = 1, nu = 1/3: 'direction and distribution of the shear load not explicitly stated'; the text says 'clamped on one end and subject to a shear load, taken as g = (0.1/16) here, on the opposite end'), OA_W4230910657 (Cook: E and nu are in the paper but not in the passage the assessment read)"
+  },
+  "M3_end_to_end": {
+   "confirmed": false,
+   "evidence": "none carried"
+  },
+  "M4_no_person": {
+   "confirmed": false,
+   "evidence": "none carried"
+  },
+  "M5_cost": {
+   "confirmed": true,
+   "evidence": "USD 0.98"
+  }
+ },
+ "score": "2 of 5",
+ "findings": [
+  "The data screen works: 13 of 86 readable papers state E and nu in their text.",
+  "The carry rule of 27 Nov (any missing item mentioning load/material/support blocks) refused a case whose load is described in words ('shear load on the opposite end'); it is stricter than the definition step it was meant to anticipate.",
+  "Passage selection: in OA_W4230910657 the constants are in the paper but outside the passage read by the assessment."
+ ],
+ "posthoc_after_scoring": "OA_W2808956428 carried through autonomous.run as a labelled POST HOC extension (does not change this score); see posthoc_round9_carry.json"
+}
