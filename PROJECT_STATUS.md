@@ -26463,3 +26463,7 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
     a change is for a future pre-registered round. Files: posthoc_round9_carry*.json.
   - 3D-from-paper item NOT built: Professor Rabczuk asked for missing capabilities to be listed,
     not implemented; the email draft asks him which first.
+- Report 27 Nov (unsent) updated: summary line, Section 6 new paragraph "Rounds of 28 November"
+  (rounds 8-9, post hoc carry, glyph bug), open item 4 updated; Doc rev 23, PDF 10 pages; claims
+  34/34 (7 new); all claims checks and 126 tests pass. Email draft NOT changed (no factual error;
+  it understates now: "on a paper it already knew") -> ask Omar whether to add one line.

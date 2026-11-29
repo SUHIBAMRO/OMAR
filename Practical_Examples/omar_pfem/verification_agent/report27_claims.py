@@ -80,6 +80,24 @@ def claims():
     c.append(("NH v_hole_top unverified", "remains numerically unverified after job 3422051"
               if "v_hole_top" in nh["final"]["open"] and 32 in nh["p2_levels"] else "?",
               "remains numerically unverified after job 3422051"))
+    # 29 Nov: search rounds 8 and 9 and the post hoc carry
+    import glob as _g
+    r8 = json.load(open(sorted(_g.glob(os.path.join(HERE, "benchmark_search_runs", "round8_*.json")))[-1]))
+    r9 = json.load(open(sorted(_g.glob(os.path.join(HERE, "benchmark_search_runs", "round9_*.json")))[-1]))
+    c.append(("r8/r9 readable", f"{len(r8['readable'])} and {len(r9['readable'])} unseen papers were readable",
+              "23 and 86 unseen papers were readable"))
+    c.append(("r8/r9 assessed", f"{len(r8['candidates'])} and {len(r9['candidates'])} were assessed",
+              "15 and 10 were assessed"))
+    c.append(("r8/r9 cost", f"USD {r8['llm_cost_usd']:.2f} and {r9['llm_cost_usd']:.2f}", "USD 0.97 and 0.98"))
+    pc = json.load(open(os.path.join(HERE, "posthoc_round9_carry_result.json")))
+    vq = pc["numerically_verified"]["v_q"]
+    c.append(("post hoc v_Q", f"v_Q = {vq['limit']:.3f} \u00b1 {vq['U_abs']:.3f}", "v_Q = 23.962 \u00b1 0.008"))
+    c.append(("post hoc cost", f"(USD {pc['llm_cost_usd']:.2f})", "(USD 0.33)"))
+    c.append(("post hoc no person", "no human intervention in the run" if pc["human_interventions_in_the_run"] == 0
+              else "?", "no human intervention in the run"))
+    cl = json.load(open(os.path.join(HERE, "autonomous_runs", "cook_linear", "run.json")))
+    same = abs(cl["certified_info"]["v_C"]["limit"] - vq["limit"]) < 1e-12
+    c.append(("post hoc same digits", "(the same digits)" if same else "?", "(the same digits)"))
     return c
 
 
