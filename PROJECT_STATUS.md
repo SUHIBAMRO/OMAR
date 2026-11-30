@@ -26585,3 +26585,6 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   before seeing results: FEM rows at the reference level (n = 128, the FE reference field itself) are
   excluded from accuracy measures (timing only, G1); G2 as worded holds by the triangle inequality and
   is reported as uninformative, with the error spread per level as a supporting measure labelled post hoc.
+- 2026-11-30 POST HOC carry on Omar's request (approved the LLM cost, ~USD 1 each): the two feasible
+  2D Cook papers seen in round 11 (OA_W7117569490, OA_W2763229881) run with the frozen carry rule of
+  round 10 (carry_posthoc.py; record benchmark_search_runs/posthoc_carry_<stamp>.json). RUNNING.
