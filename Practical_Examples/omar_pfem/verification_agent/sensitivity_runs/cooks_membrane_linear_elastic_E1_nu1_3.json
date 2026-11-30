@@ -1,0 +1,104 @@
+{
+ "problem": "cooks_membrane_linear_elastic_E1_nu1_3",
+ "rule": "sensitivity_preregistration.json",
+ "range": {
+  "relative": 0.1,
+  "nu_absolute": 0.05
+ },
+ "params": {
+  "bcs[1].t": {
+   "value": [
+    0,
+    0.0625
+   ],
+   "levels": [
+    8,
+    16
+   ],
+   "quantities": {
+    "corner0_gk_avg_von_mises": {
+     "Q0": 0.08552550425159659,
+     "Q+": 0.09407805467676013,
+     "Q-": 0.07697295382644301,
+     "S": 0.9999999999998715,
+     "S_log_posthoc": 0.9999999999998116,
+     "change_rel": 0.10000000000004532,
+     "asymmetry": 5.817196838110715e-13,
+     "S_previous_level": 0.9999999999995792,
+     "settled": true,
+     "U_rel": 3.920135990280016e-05,
+     "ratio_to_U": 2550.9319127702584,
+     "decision": "matters",
+     "posthoc_numerics_adequate": true,
+     "posthoc_target": 0.05,
+     "posthoc_person_needed": true
+    },
+    "corner2_gk_avg_von_mises": {
+     "Q0": 0.19013440105558665,
+     "Q+": 0.20914784116115892,
+     "Q-": 0.1711209609500414,
+     "S": 1.0000000000000049,
+     "S_log_posthoc": 0.999999999999933,
+     "change_rel": 0.10000000000007153,
+     "asymmetry": 7.101864503234061e-13,
+     "S_previous_level": 0.9999999999996685,
+     "settled": true,
+     "U_rel": 4.0214810638193085e-05,
+     "ratio_to_U": 2486.6460493810914,
+     "decision": "matters",
+     "posthoc_numerics_adequate": true,
+     "posthoc_target": 0.05,
+     "posthoc_person_needed": true
+    },
+    "strain_energy": {
+     "Q0": 12.015659277320614,
+     "Q+": 14.538947725561124,
+     "Q-": 9.732684014633415,
+     "S": 1.9999999999997766,
+     "S_log_posthoc": 1.999999999999186,
+     "change_rel": 0.21000000000026478,
+     "asymmetry": 0.050000000001441114,
+     "S_previous_level": 1.999999999999319,
+     "settled": true,
+     "U_rel": 1.27687722514898e-06,
+     "ratio_to_U": 164463.7368919811,
+     "decision": "matters",
+     "posthoc_numerics_adequate": true,
+     "posthoc_target": 0.01,
+     "posthoc_person_needed": true
+    },
+    "v_tip": {
+     "Q0": 25.124326027644916,
+     "Q+": 27.636758630410508,
+     "Q-": 22.611893424882087,
+     "S": 0.9999999999998882,
+     "S_log_posthoc": 0.9999999999998316,
+     "change_rel": 0.10000000000004382,
+     "asymmetry": 5.500667438931076e-13,
+     "S_previous_level": 0.9999999999997014,
+     "settled": true,
+     "U_rel": 0.00030189905462186183,
+     "ratio_to_U": 331.2365456900718,
+     "decision": "matters",
+     "posthoc_numerics_adequate": true,
+     "posthoc_target": 0.01,
+     "posthoc_person_needed": true
+    }
+   },
+   "posthoc_person_needed_for": [
+    "corner0_gk_avg_von_mises",
+    "corner2_gk_avg_von_mises",
+    "strain_energy",
+    "v_tip"
+   ],
+   "matters_for": [
+    "corner0_gk_avg_von_mises",
+    "corner2_gk_avg_von_mises",
+    "strain_energy",
+    "v_tip"
+   ],
+   "needs_person": true
+  }
+ },
+ "minutes": 0.07007320324579874
+}
