@@ -26567,3 +26567,16 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   installed offline in conda env omar (transfer/tensormesh_wheels.tar.gz, md5 51cdddb9...); torch 2.15
   cu13.2, torch-fem 0.14.1, torch-sla 0.4.0 were already there; no cupy. On return: step 4 of
   transfer/kinn_fem_gpu.md (print kinn_fem_result.json), then kinn_vs_fem score + report.
+- 2026-11-30 Refinement strategy WIRED into the autonomous loop (autonomous.select_graded_strategy).
+  Decision (differs from the earlier proposal, with the reason): the loop's graded experiment aims at
+  verified values at the least cost, not at the optimal rate (the five-level gate accepts any order in
+  (0.5, 5)), so its objective is "efficiency": both grading plans (intensity, all_singular) are piloted
+  on Q2 at levels 4/8/16, the unknowns for relative accuracy 1e-3 are predicted per quantity (energy and
+  point values) from the a-priori rate, a plan with kappa > 1e12 is rejected, the smaller largest
+  prediction wins (ties -> intensity). objective="optimal_rate" -> all_singular (rule of 30 Nov).
+  Identical plans -> intensity without pilot. Intensity keeps the old ladder keys "Q2/P2 graded" (old
+  caches and reports valid); all_singular uses "Q2/P2 graded all_singular"; experiment.py reads the keys
+  from the loop state; the choice and its reason are logged as an N step. On the study problems:
+  T-bracket intensity (5550 vs 7829 unknowns), L-bracket tie -> intensity, stepped plate and square
+  cut-out identical plans. Old test of the capability gap "3D problem definition from a paper" updated
+  (the step exists since definition3d). 132 tests pass; claims checks 66/50/113/35/28 all consistent.

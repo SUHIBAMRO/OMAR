@@ -199,8 +199,9 @@ def candidates(state):
            or "D4" in diag.get(q, {}).get("supported", [])]
     graded = state.get("graded") is not None
     if graded:
-        gq = state["ladders"].cache.get("Q2 graded", [])
-        gp = state["ladders"].cache.get("P2 graded", gq)
+        kq, kp = state.get("graded_keys", ("Q2 graded", "P2 graded"))
+        gq = state["ladders"].cache.get(kq, [])
+        gp = state["ladders"].cache.get(kp, gq)
         dof_next, min_q2 = _level_cost(gq, n_next, grow, _cost_model(gq))
         dof_next_p2, min_p2 = _level_cost(gp, n_next, grow, _cost_model(gp))
     if pre and n_next <= state.get("max_n", 128):
@@ -229,8 +230,10 @@ def candidates(state):
                     "justification": f"rate-limiting corners {[(c['x'], c['y'], round(min(c['rate_limiting']), 4)) for c in prob.corners]}; "
                                      f"{len(need)} quantities uncertified or with U above a tenth "
                                      "of the class tolerance",
-                    "hypothesis": "the corner singularities limit the rate; grading toward the "
-                                  "corners with the largest local-energy change restores it",
+                    "hypothesis": "the corner singularities limit the rate; meshes graded "
+                                  "toward the singular corners (plan chosen by efficiency: the "
+                                  "corners with the largest local-energy change, or every "
+                                  "rate-limiting corner) restore it",
                     "prediction": {"text": "more quantities are certified (and cross-checked) on "
                                            "the graded ladders than on the uniform ones, or the "
                                            "strain-energy U falls at least 3 times",

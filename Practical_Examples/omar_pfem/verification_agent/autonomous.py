@@ -466,14 +466,85 @@ def verify_state(prob, ladders, levels, p2_levels=None):
     return P.cross_check(out, p2[-5:] if len(p2) > 5 else p2), v, ad
 
 
-def graded_state(prob, ladders, levels, uni_rows):
+# Refinement strategy of the graded experiment (30 Nov 2026, Professor Rabczuk's reply of 30 Nov,
+# point a). The ladder keys of the intensity plan are the ones used before, so earlier caches and
+# reports stay valid; the plan that grades every rate-limiting corner has its own keys.
+GRADED_KEYS = {"intensity": ("Q2 graded", "P2 graded"),
+               "all_singular": ("Q2 graded all_singular", "P2 graded all_singular")}
+# accuracy the efficiency choice aims at (relative): the middle tolerance of the refinement-strategy
+# study, an order below the loosest class tolerance of the gates (1e-2)
+GRADED_TOL = 1e-3
+
+
+def _planned(plan):
+    return {a: {int(k) if float(k).is_integer() else float(k): g
+                for k, g in ((plan or {}).get(a) or {}).items()} for a in ("x", "y")}
+
+
+def select_graded_strategy(prob, ladders, uni_rows, objective="efficiency", tol=GRADED_TOL):
+    """Choose the plan of the graded experiment.
+
+    objective "optimal_rate": grade every rate-limiting corner with g > p / lambda (the fixed rule
+    of 30 Nov for recovering the optimal asymptotic rate).
+    objective "efficiency" (the verification loop: verified values at the least cost): the two
+    grading plans are piloted on the Q2 family at the pilot levels of refinement_strategy, the
+    unknowns needed for the relative accuracy `tol` are predicted for every quantity from the two
+    finest pilot levels and the a-priori rate, a plan whose estimated condition number exceeds
+    the limit is rejected, and the plan with the smaller largest prediction is chosen (ties go to
+    the intensity plan, which grades fewer corners). Uniform refinement is not a candidate here:
+    the loop proposes grading only after the uniform ladders left quantities open.
+    """
+    from omar_pfem.verification_agent import refinement_strategy as RS
+    plan_by, sing = RS.plans(prob, uni_rows)
+    pl = {s: _planned(plan_by[s]) for s in ("intensity", "all_singular")}
+    sel = {"objective": objective, "tol": tol, "plans": pl,
+           "singular_corners": [[c["x"], c["y"], min(c["rate_limiting"])] for c in sing]}
+    empty = lambda p: not (p["x"] or p["y"])
+    if pl["intensity"] == pl["all_singular"] or empty(pl["all_singular"]):
+        return {**sel, "choice": "intensity",
+                "reason": "both plans grade the same corners; the intensity plan is used"}
+    if objective == "optimal_rate":
+        return {**sel, "choice": "all_singular",
+                "reason": "objective: optimal asymptotic rate; every rate-limiting corner is graded "
+                          "with g > p / lambda"}
+    if empty(pl["intensity"]):
+        return {**sel, "choice": "all_singular",
+                "reason": "the intensity plan grades no corner"}
+    rows = {s: ladders.get(GRADED_KEYS[s][0], RS.PILOT, pl[s], "Q2")
+            for s in ("intensity", "all_singular")}
+    cand = {}
+    for s in ("intensity", "all_singular"):
+        b = RS.beta(prob, pl[s], sing)
+        per_q = {}
+        for q in prob.qois:
+            if "gk_avg" in q or q.startswith("peak"):
+                continue                        # point values and energy only (rule of the study)
+            p = RS.predict(rows[s], q, tol, b)
+            p["kappa"] = RS.kappa(prob, pl[s], max(p["n_tol"], 1.0))
+            per_q[q] = p
+        n_max = max((p["N_tol"] for p in per_q.values()), default=float("inf"))
+        feas = all(p["kappa"] <= RS.KAPPA_MAX for p in per_q.values())
+        cand[s] = {"beta": b, "N_tol_max": n_max, "feasible": feas, "per_quantity": per_q}
+    ok = [s for s in ("intensity", "all_singular") if cand[s]["feasible"]] or ["intensity"]
+    best = min(ok, key=lambda s: (round(cand[s]["N_tol_max"], 6), s != "intensity"))
+    other = "all_singular" if best == "intensity" else "intensity"
+    why = (f"efficiency at relative accuracy {tol:g}: predicted unknowns {cand[best]['N_tol_max']:.0f} "
+           f"({best}) against {cand[other]['N_tol_max']:.0f} ({other})"
+           + ("" if cand[other]["feasible"] else f"; {other} rejected (condition number)"))
+    return {**sel, "choice": best, "reason": why, "candidates": cand}
+
+
+def graded_state(prob, ladders, levels, uni_rows, sel=None):
     from omar_pfem.verification_agent import pipeline2d as P
     from omar_pfem.verification_agent.generic2d import graded_check
-    plan = P.plan_intensity(prob, uni_rows)
-    planned = {a: {int(k) if float(k).is_integer() else k: g for k, g in plan["plan"][a].items()}
-               for a in ("x", "y")}
-    gq = ladders.get("Q2 graded", levels, planned, "Q2")
-    gp = ladders.get("P2 graded", levels, planned, "P2")
+    if sel is None:                                  # the behaviour before 30 Nov
+        plan = P.plan_intensity(prob, uni_rows)
+        planned, keys = _planned(plan["plan"]), GRADED_KEYS["intensity"]
+    else:
+        planned, keys = sel["plans"][sel["choice"]], GRADED_KEYS[sel["choice"]]
+        plan = {"plan": planned, "strategy": sel["choice"]}
+    gq = ladders.get(keys[0], levels, planned, "Q2")
+    gp = ladders.get(keys[1], levels, planned, "P2")
     res = P.cross_check({q: {**graded_check(gq, q), "class": __import__(
         "omar_pfem.verification_agent.trees", fromlist=["x"]).classify_qoi(q), "checks": {}}
         for q in prob.qois}, gp)
@@ -520,11 +591,13 @@ def _execute(c, prob, ladders, V, v, ad, graded, lv, glv, result, small_load_don
     elif kind == "graded_level":
         glv = glv + [c["run"]["n"]]
         uni = ladders.get("Q2 uniform", lv, None, "Q2")
-        graded, plan = graded_state(prob, ladders, glv[-5:], uni)
+        graded, plan = graded_state(prob, ladders, glv[-5:], uni, result.get("graded_strategy"))
         new = graded
     elif kind == "graded":
         uni = ladders.get("Q2 uniform", lv, None, "Q2")
-        graded, plan = graded_state(prob, ladders, glv, uni)
+        sel = select_graded_strategy(prob, ladders, uni)
+        result["graded_strategy"] = sel
+        graded, plan = graded_state(prob, ladders, glv, uni, sel)
         new = graded
         result["graded_plan"] = plan["plan"]
     elif kind == "small_load":
@@ -740,6 +813,8 @@ def run(desc=None, text=None, pdf=None, hint=None, section=None, backend_name="r
                                      "levels": glv if graded is not None else lv,
                                      "p2_levels": result.get("p2_levels") or lv,
                                      "ladders": ladders, "diagnosis": diag,
+                                     "graded_keys": GRADED_KEYS[(result.get("graded_strategy")
+                                                                 or {}).get("choice", "intensity")],
                                      "certified_any": certified_any, "banned": banned,
                                      "small_load_done": small_load_done,
                                      # 2026-11-25: n = 128 neo-Hookean solves took far longer
@@ -811,6 +886,11 @@ def run(desc=None, text=None, pdf=None, hint=None, section=None, backend_name="r
             continue
         minutes = (time.time() - t0) / 60
         spent += minutes
+        if c["run"]["kind"] == "graded" and result.get("graded_strategy"):
+            sel = result["graded_strategy"]
+            log.step("N", "code", "decided", f"refinement strategy of the graded meshes: "
+                     f"{sel['choice']} ({sel['reason']})", strategy={k_: sel[k_] for k_ in sel
+                                                                     if k_ != "candidates"})
         old = {q: ({**old[q], "final": "CERTIFIED"} if q in certified_any else old[q]) for q in old}
         # DECISION 27 Nov (Q2): an earlier estimate is retained when a later state no longer
         # verifies the quantity only if there is no contradictory evidence; the limitation is

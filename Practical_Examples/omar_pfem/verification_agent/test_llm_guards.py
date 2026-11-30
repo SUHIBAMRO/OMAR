@@ -1535,8 +1535,9 @@ def test_capability_assessment_lists_missing_without_implementing():
                      "boundary": ["clamped"], "analysis": ["static"]}}
     a = C.assess(req)
     needs = {m["need"] for m in a["missing"]}
-    assert not a["feasible"] and {"3D general", "nearly incompressible (nu > 0.49)",
-                                  "3D problem definition from a paper"} <= needs
+    # the 3D definition step exists since 30 Nov (definition3d); general 3D geometry does not
+    assert not a["feasible"] and {"3D general", "nearly incompressible (nu > 0.49)"} <= needs
+    assert "3D problem definition from a paper" not in needs
     assert a["size"]["where"].startswith("cluster")
     ok = dict(req, size={"dimension": 2, "dofs_in_paper": 0, "elements_in_paper": 0},
               needs={"dimension": ["2D"], "geometry": ["inclined edges"],
@@ -1625,3 +1626,46 @@ def test_capabilities_3d_extruded_no_longer_an_automation_gap():
     req = {"needs": {"dimension": ["3D extruded section"], "material": ["compressible neo-Hookean"]},
            "unlisted_needs": [], "size": {"dimension": 3, "dofs_in_paper": 0, "elements_in_paper": 0}}
     assert C.assess(req)["feasible"]
+
+
+def test_graded_strategy_selection_rules(monkeypatch):
+    """Reply of 30 Nov, point a: g >= p/lambda at every rate-limiting corner only for the optimal
+    rate; otherwise the more efficient plan; identical plans keep the earlier ladder keys."""
+    from omar_pfem.verification_agent import autonomous as A
+    from omar_pfem.verification_agent import refinement_strategy as RS
+
+    class Prob:
+        a = 1.0
+        qois = ["strain_energy", "peak_vm"]
+        corners = [{"x": 0.0, "y": 0.0, "rate_limiting": [0.54]},
+                   {"x": 1.0, "y": 0.5, "rate_limiting": [0.9]}]
+    sing = Prob.corners
+    inten = {"x": {0.0: 4.0}, "y": {0.0: 4.0}}
+    alls = {"x": {0.0: 4.0, 1.0: 3.0}, "y": {0.0: 4.0, 0.5: 3.0}}
+    monkeypatch.setattr(RS, "plans", lambda p, u: ({"uniform": None, "intensity": inten,
+                                                     "all_singular": alls}, sing))
+
+    class Lad:
+        def __init__(self, err):
+            self.err, self.keys = err, []
+
+        def get(self, key, levels, plan, el):
+            self.keys.append(key)
+            e = self.err["all_singular" if "all_singular" in key else "intensity"]
+            return [{"n": n, "n_dof": 2 * (2 * n + 1) ** 2, "strain_energy": 1.0 + e / n ** 2,
+                     "peak_vm": 1.0} for n in levels]
+    s = A.select_graded_strategy(Prob(), Lad({"intensity": 1.0, "all_singular": 1.0}), [],
+                                 objective="optimal_rate")
+    assert s["choice"] == "all_singular"
+    lad = Lad({"intensity": 1.0, "all_singular": 0.01})
+    s = A.select_graded_strategy(Prob(), lad, [])
+    assert s["choice"] == "all_singular" and "efficiency" in s["reason"]
+    assert set(lad.keys) == {"Q2 graded", "Q2 graded all_singular"}
+    assert "peak_vm" not in s["candidates"]["intensity"]["per_quantity"]
+    s = A.select_graded_strategy(Prob(), Lad({"intensity": 0.01, "all_singular": 1.0}), [])
+    assert s["choice"] == "intensity"
+    monkeypatch.setattr(RS, "plans", lambda p, u: ({"uniform": None, "intensity": inten,
+                                                     "all_singular": inten}, sing))
+    s = A.select_graded_strategy(Prob(), Lad({"intensity": 1.0, "all_singular": 1.0}), [])
+    assert s["choice"] == "intensity" and "same corners" in s["reason"]
+    assert A.GRADED_KEYS["intensity"] == ("Q2 graded", "P2 graded")

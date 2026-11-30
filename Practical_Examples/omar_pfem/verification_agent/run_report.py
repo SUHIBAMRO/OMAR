@@ -139,7 +139,8 @@ def fig_convergence(ladders, q, info):
     import matplotlib.pyplot as plt
     fig, ax = plt.subplots(1, 2, figsize=(9, 3.3))
     for key, st in (("Q2 uniform", "o-"), ("P2 uniform", "s--"), ("Q2 graded", "^-"),
-                    ("P2 graded", "v--")):
+                    ("P2 graded", "v--"), ("Q2 graded all_singular", "D-"),
+                    ("P2 graded all_singular", "x--")):
         rows = sorted(ladders.get(key, []), key=lambda r: r["n"])
         rows = [r for r in rows if q in r]
         if len(rows) < 2:
