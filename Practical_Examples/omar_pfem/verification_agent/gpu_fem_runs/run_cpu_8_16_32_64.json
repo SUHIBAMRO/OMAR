@@ -1,0 +1,359 @@
+{
+ "problem": "nh_plate_hole_pe",
+ "reference": {
+  "strain_energy": {
+   "value": 0.9514972513663127,
+   "U_rel": 1.7803886534734357e-08
+  },
+  "u_right": {
+   "value": 0.1940945883886095,
+   "U_rel": 3.5239782992579704e-08
+  },
+  "peak_von_mises": {
+   "value": 2.7035927684237953,
+   "U_rel": 0.0026758341546422575
+  }
+ },
+ "rows": [
+  {
+   "impl": "skfem_pardiso_cpu",
+   "device": "cpu",
+   "n": 8,
+   "n_dof": 1096,
+   "seconds": 0.6352129670000295,
+   "newton_iterations": 12,
+   "peak_mem_mb": null,
+   "strain_energy": 0.9514803530968466,
+   "min_detF": 0.9889972918373188,
+   "u_right": 0.19408955675337086,
+   "v_hole_top": -0.018739982050116295,
+   "rel_error": {
+    "strain_energy": 1.7759661882136546e-05,
+    "u_right": 2.5923624560587878e-05
+   }
+  },
+  {
+   "impl": "torchfem_direct",
+   "device": "cpu",
+   "n": 8,
+   "n_dof": 1096,
+   "seconds": 0.7544908920000353,
+   "peak_mem_mb": null,
+   "strain_energy": 0.9514808518157774,
+   "min_detF": 0.9889866805900622,
+   "u_right": 0.19408967884121822,
+   "v_hole_top": -0.018738407481762413,
+   "rel_error": {
+    "strain_energy": 1.7235520661558088e-05,
+    "u_right": 2.5294612446581255e-05
+   }
+  },
+  {
+   "impl": "torchfem_cg_jacobi",
+   "device": "cpu",
+   "n": 8,
+   "n_dof": 1096,
+   "seconds": 0.8935273289999941,
+   "peak_mem_mb": null,
+   "strain_energy": 0.9514808518157858,
+   "min_detF": 0.9889866805900618,
+   "u_right": 0.19408967884121822,
+   "v_hole_top": -0.018738407481762465,
+   "rel_error": {
+    "strain_energy": 1.723552065269028e-05,
+    "u_right": 2.5294612446581255e-05
+   }
+  },
+  {
+   "impl": "tensormesh_newton_scipy_lu",
+   "device": "cpu",
+   "n": 8,
+   "n_dof": 1096,
+   "seconds": 0.2081216049999739,
+   "newton_iterations": 12,
+   "peak_mem_mb": null,
+   "linear": "scipy_lu",
+   "strain_energy": 0.9514803521439884,
+   "min_detF": 0.9889972784612254,
+   "u_right": 0.19408955652303936,
+   "v_hole_top": -0.018739985003360313,
+   "rel_error": {
+    "strain_energy": 1.776066331249842e-05,
+    "u_right": 2.5924811257784238e-05
+   }
+  },
+  {
+   "impl": "tensormesh_newton_cg",
+   "device": "cpu",
+   "n": 8,
+   "n_dof": 1096,
+   "seconds": 0.3600917170000457,
+   "newton_iterations": 12,
+   "peak_mem_mb": null,
+   "linear": "pytorch_cg",
+   "strain_energy": 0.9514803521439832,
+   "min_detF": 0.9889972784612255,
+   "u_right": 0.1940895565230394,
+   "v_hole_top": -0.01873998500336033,
+   "rel_error": {
+    "strain_energy": 1.776066331798246e-05,
+    "u_right": 2.592481125749824e-05
+   }
+  },
+  {
+   "impl": "skfem_pardiso_cpu",
+   "device": "cpu",
+   "n": 16,
+   "n_dof": 3860,
+   "seconds": 2.1821168900000885,
+   "newton_iterations": 12,
+   "peak_mem_mb": null,
+   "strain_energy": 0.9514957725866349,
+   "min_detF": 0.9891108521215329,
+   "u_right": 0.1940943959579323,
+   "v_hole_top": -0.018729353171241338,
+   "rel_error": {
+    "strain_energy": 1.5541607458119686e-06,
+    "u_right": 9.914273179684977e-07
+   }
+  },
+  {
+   "impl": "torchfem_direct",
+   "device": "cpu",
+   "n": 16,
+   "n_dof": 3860,
+   "seconds": 1.8940831310000021,
+   "peak_mem_mb": null,
+   "strain_energy": 0.9514957985295445,
+   "min_detF": 0.9891062293243035,
+   "u_right": 0.19409440226613928,
+   "v_hole_top": -0.01872914646010171,
+   "rel_error": {
+    "strain_energy": 1.526895391591461e-06,
+    "u_right": 9.589266334469852e-07
+   }
+  },
+  {
+   "impl": "torchfem_cg_jacobi",
+   "device": "cpu",
+   "n": 16,
+   "n_dof": 3860,
+   "seconds": 2.004276224000023,
+   "peak_mem_mb": null,
+   "strain_energy": 0.9514957985295442,
+   "min_detF": 0.9891062293243035,
+   "u_right": 0.1940944022661394,
+   "v_hole_top": -0.018729146460101667,
+   "rel_error": {
+    "strain_energy": 1.5268953918248242e-06,
+    "u_right": 9.58926632874984e-07
+   }
+  },
+  {
+   "impl": "tensormesh_newton_scipy_lu",
+   "device": "cpu",
+   "n": 16,
+   "n_dof": 3860,
+   "seconds": 0.5602047670000729,
+   "newton_iterations": 12,
+   "peak_mem_mb": null,
+   "linear": "scipy_lu",
+   "strain_energy": 0.9514957725529132,
+   "min_detF": 0.9891108506232541,
+   "u_right": 0.19409439594971323,
+   "v_hole_top": -0.0187293533668854,
+   "rel_error": {
+    "strain_energy": 1.5541961864735753e-06,
+    "u_right": 9.914696636329815e-07
+   }
+  },
+  {
+   "impl": "tensormesh_newton_cg",
+   "device": "cpu",
+   "n": 16,
+   "n_dof": 3860,
+   "seconds": 0.8831627760000629,
+   "newton_iterations": 12,
+   "peak_mem_mb": null,
+   "linear": "pytorch_cg",
+   "strain_energy": 0.9514957725529131,
+   "min_detF": 0.9891108506232542,
+   "u_right": 0.19409439594971326,
+   "v_hole_top": -0.018729353366885335,
+   "rel_error": {
+    "strain_energy": 1.554196186590257e-06,
+    "u_right": 9.914696634899814e-07
+   }
+  },
+  {
+   "impl": "skfem_pardiso_cpu",
+   "device": "cpu",
+   "n": 32,
+   "n_dof": 14398,
+   "seconds": 8.52931705399999,
+   "newton_iterations": 12,
+   "peak_mem_mb": null,
+   "strain_energy": 0.9514971406711248,
+   "min_detF": 0.9890606865822212,
+   "u_right": 0.1940946084250601,
+   "v_hole_top": -0.018724882001078864,
+   "rel_error": {
+    "strain_energy": 1.1633789561230827e-07,
+    "u_right": 1.0323034133057065e-07
+   }
+  },
+  {
+   "impl": "torchfem_direct",
+   "device": "cpu",
+   "n": 32,
+   "n_dof": 14398,
+   "seconds": 4.193486877000055,
+   "peak_mem_mb": null,
+   "strain_energy": 0.9514971413601288,
+   "min_detF": 0.989059404553314,
+   "u_right": 0.1940946086166621,
+   "v_hole_top": -0.018724858609684925,
+   "rel_error": {
+    "strain_energy": 1.1561376954257578e-07,
+    "u_right": 1.0421749926024168e-07
+   }
+  },
+  {
+   "impl": "torchfem_cg_jacobi",
+   "device": "cpu",
+   "n": 32,
+   "n_dof": 14398,
+   "seconds": 5.4183428750000076,
+   "peak_mem_mb": null,
+   "strain_energy": 0.9514971413601296,
+   "min_detF": 0.989059404553314,
+   "u_right": 0.19409460861666203,
+   "v_hole_top": -0.018724858609684918,
+   "rel_error": {
+    "strain_energy": 1.156137686091223e-07,
+    "u_right": 1.0421749883124092e-07
+   }
+  },
+  {
+   "impl": "tensormesh_newton_scipy_lu",
+   "device": "cpu",
+   "n": 32,
+   "n_dof": 14398,
+   "seconds": 2.841045179000048,
+   "newton_iterations": 12,
+   "peak_mem_mb": null,
+   "linear": "scipy_lu",
+   "strain_energy": 0.9514971406705095,
+   "min_detF": 0.9890606865148579,
+   "u_right": 0.1940946084249093,
+   "v_hole_top": -0.01872488200692788,
+   "rel_error": {
+    "strain_energy": 1.1633854226220596e-07,
+    "u_right": 1.0322956441018574e-07
+   }
+  },
+  {
+   "impl": "tensormesh_newton_cg",
+   "device": "cpu",
+   "n": 32,
+   "n_dof": 14398,
+   "seconds": 4.485413355999981,
+   "newton_iterations": 12,
+   "peak_mem_mb": null,
+   "linear": "pytorch_cg",
+   "strain_energy": 0.9514971406705097,
+   "min_detF": 0.9890606865148583,
+   "u_right": 0.19409460842490947,
+   "v_hole_top": -0.018724882006928078,
+   "rel_error": {
+    "strain_energy": 1.163385420288426e-07,
+    "u_right": 1.0322956526818727e-07
+   }
+  },
+  {
+   "impl": "skfem_pardiso_cpu",
+   "device": "cpu",
+   "n": 64,
+   "n_dof": 56540,
+   "seconds": 36.905636576999996,
+   "newton_iterations": 12,
+   "peak_mem_mb": null,
+   "strain_energy": 0.9514972480674817,
+   "min_detF": 0.9890304455370924,
+   "u_right": 0.19409459519180317,
+   "v_hole_top": -0.018724305523223114,
+   "rel_error": {
+    "strain_energy": 3.4669895067134426e-09,
+    "u_right": 3.5050918892465605e-08
+   }
+  },
+  {
+   "impl": "torchfem_direct",
+   "device": "cpu",
+   "n": 64,
+   "n_dof": 56540,
+   "seconds": 17.849289612000007,
+   "peak_mem_mb": null,
+   "strain_energy": 0.9514972481067645,
+   "min_detF": 0.9890300646695261,
+   "u_right": 0.19409459520442904,
+   "v_hole_top": -0.018724303047022724,
+   "rel_error": {
+    "strain_energy": 3.425704259510365e-09,
+    "u_right": 3.5115968993421494e-08
+   }
+  },
+  {
+   "impl": "torchfem_cg_jacobi",
+   "device": "cpu",
+   "n": 64,
+   "n_dof": 56540,
+   "seconds": 28.81797240399999,
+   "peak_mem_mb": null,
+   "strain_energy": 0.951497248106765,
+   "min_detF": 0.989030064669526,
+   "u_right": 0.19409459520442912,
+   "v_hole_top": -0.018724303047022724,
+   "rel_error": {
+    "strain_energy": 3.4257037927836257e-09,
+    "u_right": 3.511596942242226e-08
+   }
+  },
+  {
+   "impl": "tensormesh_newton_scipy_lu",
+   "device": "cpu",
+   "n": 64,
+   "n_dof": 56540,
+   "seconds": 20.882064385000035,
+   "newton_iterations": 12,
+   "peak_mem_mb": null,
+   "linear": "scipy_lu",
+   "strain_energy": 0.9514972480674686,
+   "min_detF": 0.9890304455318848,
+   "u_right": 0.19409459519180022,
+   "v_hole_top": -0.01872430552346415,
+   "rel_error": {
+    "strain_energy": 3.4670032751522603e-09,
+    "u_right": 3.5050903734438584e-08
+   }
+  },
+  {
+   "impl": "tensormesh_newton_cg",
+   "device": "cpu",
+   "n": 64,
+   "n_dof": 56540,
+   "seconds": 29.212533046999965,
+   "newton_iterations": 12,
+   "peak_mem_mb": null,
+   "linear": "pytorch_cg",
+   "strain_energy": 0.9514972480674699,
+   "min_detF": 0.9890304455318838,
+   "u_right": 0.19409459519180047,
+   "v_hole_top": -0.01872430552346444,
+   "rel_error": {
+    "strain_energy": 3.4670018749720416e-09,
+    "u_right": 3.505090502144088e-08
+   }
+  }
+ ]
+}

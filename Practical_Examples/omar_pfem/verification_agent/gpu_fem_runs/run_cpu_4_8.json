@@ -1,0 +1,67 @@
+{
+ "problem": "nh_plate_hole_pe",
+ "reference": {
+  "strain_energy": {
+   "value": 0.9514972513663127,
+   "U_rel": 1.7803886534734357e-08
+  },
+  "u_right": {
+   "value": 0.1940945883886095,
+   "U_rel": 3.5239782992579704e-08
+  },
+  "peak_von_mises": {
+   "value": 2.7035927684237953,
+   "U_rel": 0.0026758341546422575
+  }
+ },
+ "rows": [
+  {
+   "impl": "skfem_pardiso_cpu",
+   "device": "cpu",
+   "n": 4,
+   "n_dof": 354,
+   "seconds": 0.26764169099999435,
+   "newton_iterations": 12,
+   "peak_mem_mb": null,
+   "strain_energy": 0.9513739590167359,
+   "min_detF": 0.9889590220191613,
+   "u_right": 0.19404712555496606,
+   "v_hole_top": -0.018715924097927255,
+   "rel_error": {
+    "strain_energy": 0.00012957719993379963,
+    "u_right": 0.00024453455419582196
+   }
+  },
+  {
+   "impl": "tensormesh_newton_direct",
+   "device": "cpu",
+   "n": 4,
+   "n_dof": 354,
+   "failed": "ValueError: 'triangle6' connectivity does not follow TensorMesh's node ordering: in 76/76 cells the edge nodes sit at other edges' positions. This is what a Gmsh/VTK mesh looks like when it is loaded without reordering \u2014 pass reorder=True to Mesh.read / Mesh.from_meshio / Mesh(...), or convert the connectivity "
+  },
+  {
+   "impl": "skfem_pardiso_cpu",
+   "device": "cpu",
+   "n": 8,
+   "n_dof": 1096,
+   "seconds": 0.6417510079999715,
+   "newton_iterations": 12,
+   "peak_mem_mb": null,
+   "strain_energy": 0.9514803530968466,
+   "min_detF": 0.9889972918373188,
+   "u_right": 0.19408955675337086,
+   "v_hole_top": -0.018739982050116295,
+   "rel_error": {
+    "strain_energy": 1.7759661882136546e-05,
+    "u_right": 2.5923624560587878e-05
+   }
+  },
+  {
+   "impl": "tensormesh_newton_direct",
+   "device": "cpu",
+   "n": 8,
+   "n_dof": 1096,
+   "failed": "ValueError: 'triangle6' connectivity does not follow TensorMesh's node ordering: in 251/251 cells the edge nodes sit at other edges' positions. This is what a Gmsh/VTK mesh looks like when it is loaded without reordering \u2014 pass reorder=True to Mesh.read / Mesh.from_meshio / Mesh(...), or convert the connectivit"
+  }
+ ]
+}

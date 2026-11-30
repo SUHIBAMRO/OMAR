@@ -1,0 +1,105 @@
+{
+ "problem": "nh_plate_hole_pe",
+ "reference": {
+  "strain_energy": {
+   "value": 0.9514972513663127,
+   "U_rel": 1.7803886534734357e-08
+  },
+  "u_right": {
+   "value": 0.1940945883886095,
+   "U_rel": 3.5239782992579704e-08
+  },
+  "peak_von_mises": {
+   "value": 2.7035927684237953,
+   "U_rel": 0.0026758341546422575
+  }
+ },
+ "rows": [
+  {
+   "impl": "tensormesh_newton_scipy_lu",
+   "device": "cpu",
+   "n": 8,
+   "n_dof": 1096,
+   "seconds": 0.18647498099994664,
+   "newton_iterations": 12,
+   "peak_mem_mb": null,
+   "linear": "scipy_lu",
+   "strain_energy": 0.9514803521439837,
+   "min_detF": 0.9889972784612255,
+   "u_right": 0.1940895565230394,
+   "v_hole_top": -0.018739985003360323,
+   "rel_error": {
+    "strain_energy": 1.776066331739905e-05,
+    "u_right": 2.592481125749824e-05
+   }
+  },
+  {
+   "impl": "tensormesh_newton_cg",
+   "device": "cpu",
+   "n": 8,
+   "n_dof": 1096,
+   "seconds": 0.7613082220000251,
+   "newton_iterations": 12,
+   "peak_mem_mb": null,
+   "linear": "pytorch_cg",
+   "strain_energy": 0.9514803521439869,
+   "min_detF": 0.9889972784612255,
+   "u_right": 0.19408955652303939,
+   "v_hole_top": -0.018739985003360323,
+   "rel_error": {
+    "strain_energy": 1.7760663314131963e-05,
+    "u_right": 2.592481125764124e-05
+   }
+  },
+  {
+   "impl": "tensormesh_newton_cudss",
+   "device": "cpu",
+   "n": 8,
+   "n_dof": 1096,
+   "failed": "ValueError: cuDSS backend requires CUDA tensors"
+  },
+  {
+   "impl": "tensormesh_newton_scipy_lu",
+   "device": "cpu",
+   "n": 16,
+   "n_dof": 3860,
+   "seconds": 0.6845067000000427,
+   "newton_iterations": 12,
+   "peak_mem_mb": null,
+   "linear": "scipy_lu",
+   "strain_energy": 0.9514957725529127,
+   "min_detF": 0.9891108506232545,
+   "u_right": 0.19409439594971323,
+   "v_hole_top": -0.018729353366885408,
+   "rel_error": {
+    "strain_energy": 1.554196186940302e-06,
+    "u_right": 9.914696636329815e-07
+   }
+  },
+  {
+   "impl": "tensormesh_newton_cg",
+   "device": "cpu",
+   "n": 16,
+   "n_dof": 3860,
+   "seconds": 0.8936043290000271,
+   "newton_iterations": 12,
+   "peak_mem_mb": null,
+   "linear": "pytorch_cg",
+   "strain_energy": 0.951495772552913,
+   "min_detF": 0.9891108506232542,
+   "u_right": 0.1940943959497132,
+   "v_hole_top": -0.01872935336688533,
+   "rel_error": {
+    "strain_energy": 1.5541961867069388e-06,
+    "u_right": 9.914696637759818e-07
+   }
+  },
+  {
+   "impl": "tensormesh_newton_cudss",
+   "device": "cpu",
+   "n": 16,
+   "n_dof": 3860,
+   "failed": "ValueError: cuDSS backend requires CUDA tensors"
+  }
+ ]
+}

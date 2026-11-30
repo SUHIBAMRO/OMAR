@@ -1,0 +1,26 @@
+{
+ "problem": "nh_plate_hole_pe",
+ "reference": {
+  "strain_energy": {
+   "value": 0.9514972513663127,
+   "U_rel": 1.7803886534734357e-08
+  },
+  "u_right": {
+   "value": 0.1940945883886095,
+   "U_rel": 3.5239782992579704e-08
+  },
+  "peak_von_mises": {
+   "value": 2.7035927684237953,
+   "U_rel": 0.0026758341546422575
+  }
+ },
+ "rows": [
+  {
+   "impl": "tensormesh_newton_direct",
+   "device": "cpu",
+   "n": 4,
+   "n_dof": 354,
+   "failed": "ValueError: 'triangle6' connectivity does not follow TensorMesh's node ordering: in 76/76 cells the edge nodes sit at other edges' positions. This is what a Gmsh/VTK mesh looks like when it is loaded without reordering \u2014 pass reorder=True to Mesh.read / Mesh.from_meshio / Mesh(...), or convert the connectivity "
+  }
+ ]
+}
