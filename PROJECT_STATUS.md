@@ -26538,3 +26538,22 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   geometry2d grades whole coordinate lines, so intensity = all_singular meshes on 3 problems.
   NOT yet wired into the autonomous loop (proposal: objective "rate recovery" in verification ->
   all_singular; objective "accuracy at tol" (reference data, platform) -> efficiency selector).
+- 2026-11-30 (Omar away: "run all the work that is needed, cluster last"):
+  * GPU FEM assessment (step 1 of the reply): gpu_fem_assessment.py, one harness, same P2 meshes,
+    loads and post-processing for scikit-fem+PARDISO (CPU baseline), torch-fem (direct, CG, BiCGStab)
+    and TensorMesh (own Newton: autograd residual of its NH energy + consistent tangent assembler,
+    block convention [k,i] found by a finite-difference check; linear solve scipy LU / cuDSS /
+    torch-sla CG). Problems: nh_plate_hole_pe (NH plane strain) and plate_le (KINN plate).
+    CPU validation: all implementations agree with the verified references (e.g. NH n=64:
+    skfem 36.9 s, torch-fem direct 17.8 s, TensorMesh+SuperLU 20.9 s, same errors).
+    Own GPU codes (gpu_fem_solver, matrix_free_solver) are structured-grid only: assessed, not run.
+  * KINN (Rabczuk's test): kinn.py = KINN-DEM with the paper's settings (KAN [2,5,5,5,2], order 3,
+    grid 10, triangular integration ~75k points, admissible field); CPU tests: plate_le L2 2.6e-3
+    in 243 s (coarse integration), plate_nh 1.8e-3 in 92 s; FEM on CPU reaches 1e-4 in 0.13 s.
+    kinn_vs_fem.py (same error measures for both). Pre-registration kinn_vs_fem_preregistration.json
+    frozen BEFORE any GPU run.
+  * Cluster job kinn_fem_gpu PREPARED, NOT submitted: transfer/kinn_fem_gpu.tar.gz
+    (md5 32fcbc6e62962710540881fc28b5ff43) + transfer/kinn_fem_gpu.md (step 0: check that torch,
+    torch-fem, tensormesh-fem, torch-sla exist in conda env omar; the cluster has no internet).
+  * 3D problem definition from a paper (point b): definition3d.py (extruded sections), run(dim=3),
+    capabilities updated, tests; search round 11 (3D cases) pre-registered and running.
