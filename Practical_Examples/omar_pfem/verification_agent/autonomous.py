@@ -541,7 +541,7 @@ def _execute(c, prob, ladders, V, v, ad, graded, lv, glv, result, small_load_don
 
 def run(desc=None, text=None, pdf=None, hint=None, section=None, backend_name="replay",
         replay=None, budget_minutes=20.0, max_experiments=4, levels=(2, 4, 8, 16, 32),
-        chosen_by="person"):
+        chosen_by="person", dim=2):
     from omar_pfem.verification_agent import experiment as X
     from omar_pfem.verification_agent import llm_roles, mms_auto
     from omar_pfem.verification_agent import pipeline2d as P
@@ -580,7 +580,11 @@ def run(desc=None, text=None, pdf=None, hint=None, section=None, backend_name="r
         if pdf:
             from omar_pfem.verification_agent.literature_agent import extract_text
             full = extract_text(pdf)
-        desc, m = define(backend, problem_text, log, full_text=full)
+        if dim == 3:        # 30 Nov: 3D problem definition from a paper (extruded sections)
+            from omar_pfem.verification_agent.definition3d import define3d
+            desc, m = define3d(backend, problem_text, log, full_text=full)
+        else:
+            desc, m = define(backend, problem_text, log, full_text=full)
         result["modeler"] = m
         if desc is None:
             log.save(result)

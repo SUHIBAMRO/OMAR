@@ -1603,3 +1603,25 @@ def test_repair_certified_info_follows_latest_state():
     assert run["certified_info"]["p"]["limit"] == 358.21
     assert run["certified_info"]["p"]["earlier_record"]["limit"] == 357.28
     assert run["certified_info"]["v"]["limit"] == 0.75          # retained record untouched
+
+
+def test_definition3d_converts_and_validates():
+    from omar_pfem.verification_agent import definition3d as D3
+    from omar_pfem.verification_agent import geometry3d as G3
+    m = {"name": "cook_3d_nh", "material": "neo_hookean", "outer": [[0, 0], [48, 44], [48, 60], [0, 44]],
+         "holes": [], "thickness": 10, "E": 240.565, "nu": 0.3,
+         "bcs": [{"segment": [[0, 0], [0, 44]], "hole": -1, "type": "clamped", "t": [], "p": 0, "u": []},
+                 {"segment": [[48, 44], [48, 60]], "hole": -1, "type": "traction", "t": [0, 6.25e-3], "p": 0, "u": []}],
+         "faces": [{"face": "z0", "type": "free", "t": []}, {"face": "z1", "type": "free", "t": []}],
+         "points": [{"name": "v_tip", "x": 48, "y": 60, "z": 0, "component": "y"}]}
+    d = D3.to_pipeline3d(m)
+    assert d["dim"] == 3 and d["bcs"][1]["t"] == [0, 6.25e-3, 0.0]
+    assert G3.validate(d) == []
+    assert "faces" in D3.MODELER3D_SCHEMA["properties"]["description"]["required"]
+
+
+def test_capabilities_3d_extruded_no_longer_an_automation_gap():
+    from omar_pfem.verification_agent import capabilities as C
+    req = {"needs": {"dimension": ["3D extruded section"], "material": ["compressible neo-Hookean"]},
+           "unlisted_needs": [], "size": {"dimension": 3, "dofs_in_paper": 0, "elements_in_paper": 0}}
+    assert C.assess(req)["feasible"]

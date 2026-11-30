@@ -123,11 +123,9 @@ def assess(req):
         missing.append({"category": "unlisted", "need": u,
                         "would_require": "not in the registry: a person must judge"})
     dim = req["size"].get("dimension") or 2
-    if dim == 3:
-        # the 3D solvers exist, but the modeler that turns a paper into a description is 2D only
-        missing.append({"category": "automation", "need": "3D problem definition from a paper",
-                        "would_require": "a 3D description schema for the modeler (extrusion "
-                                         "thickness, face conditions) with its code checks"})
+    # 30 Nov: the 3D problem definition from a paper exists for extruded sections
+    # (definition3d.py); before, every 3D case was refused here as an automation gap. A general
+    # 3D body is still refused through the registry ("3D general").
     dofs = req["size"].get("dofs_in_paper") or 0
     # quadratic elements of this pipeline need roughly the paper's dofs for comparable accuracy;
     # the convergence ladder needs about 1 + 1/2^dim + ... = 2^dim / (2^dim - 1) of the finest

@@ -734,6 +734,116 @@ def run_r10(backend_name="claude-cli", budget_usd=4.0, per_query=50, pages=3, as
     return rec
 
 
+
+
+# ------------------------------------------------------------------ round 11 (30 Nov) -------
+# The 3D problem definition from a paper exists (definition3d.py, extruded sections). This round
+# looks for 3D benchmarks with compressible neo-Hookean or linear elastic material and carries the
+# first feasible 3D case by the frozen rule of round 10 (the definition step decides on the data).
+QUERIES_R11 = [
+    ('"Cook\'s membrane" neo-Hookean three-dimensional', "Cook's membrane three-dimensional neo-Hookean"),
+    ('"plate with a hole" neo-Hookean three-dimensional', "plate hole three-dimensional neo-Hookean"),
+    ('"neo-Hookean" hexahedral benchmark thickness', "neo-Hookean three-dimensional benchmark thickness"),
+    ('"Cook\'s membrane" "3D"', "Cook's membrane 3D thickness"),
+]
+
+
+def run_r11(backend_name="claude-cli", budget_usd=4.0, per_query=50, pages=3, assess_top=3,
+            max_new=1, max_runs=5, log=print):
+    """Round 11 (pre-registered in search_round11_preregistration.json): 3D cases only."""
+    from omar_pfem.verification_agent import autonomous, capabilities as CAP, llm_roles
+    from omar_pfem.verification_agent import literature_search as LS
+    from omar_pfem.verification_agent.literature_agent import extract_text
+    from omar_pfem.verification_agent.literature_select import select_passage
+    made, orig = [], llm_roles.make_backend
+
+    def capture(*a, **k):
+        b = orig(*a, **k)
+        made.append(b)
+        return b
+    llm_roles.make_backend = capture
+    cost = lambda: sum(getattr(b, "cost_usd", 0.0) for b in made)
+    backend = llm_roles.make_backend(backend_name)
+    seen = previously_seen()
+    stamp = datetime.datetime.utcnow().strftime("%Y%m%d_%H%M%S")
+    rec = {"round": 11, "source": "OpenAlex full text, pages 1-3, 3D cases", "started": stamp, "candidates": [],
+           "carried": [], "unreadable": 0, "readable": [], "data_screen_pass": [], "duplicates": []}
+    papers = os.path.join(HERE, "literature_search_runs", "papers")
+    new_ok = lambda: sum(1 for c in rec["carried"] if c.get("new_problem") and c.get("verified"))
+    try:
+        for q, hint in QUERIES_R11:
+            if new_ok() >= max_new or len(rec["carried"]) >= max_runs or cost() >= budget_usd:
+                break
+            found = []
+            for page in range(1, pages + 1):
+                try:
+                    found += _openalex_page(q, per_query, page)
+                except Exception as e:
+                    log(f"[r11] query failed {q!r} page {page}: {e!s:.100}")
+            titles = previously_seen_titles() | {norm_title(c["title"]) for c in rec["readable"]}
+            new = [c for c in found if c["id"] not in seen and norm_title(c["title"]) not in titles]
+            ranked = []
+            phrase = q.split('"')[1].lower()
+            for c in new:
+                seen.add(c["id"])
+                try:
+                    pdf, used = LS.download_any(c["id"], c["pdf_urls"], papers)
+                    text = extract_text(pdf)
+                except Exception:
+                    rec["unreadable"] += 1
+                    continue
+                rec["readable"].append({"id": c["id"], "title": c["title"], "link": used})
+                ok, ev = LS.data_screen(text)
+                if not (ok and phrase in LS.clean_glyphs(text).lower()):
+                    continue
+                rec["data_screen_pass"].append({"id": c["id"], "title": c["title"], **ev})
+                passage, where = select_passage(LS.clean_glyphs(text), hint)
+                passage = _with_data_sentences(text, passage)
+                ranked.append((sum(w.lower() in passage.lower() for w in hint.split()), c, pdf,
+                               passage, where))
+            log(f"[r11] {q!r}: {len(found)} found, {len(new)} unseen, {len(ranked)} state E and nu")
+            ranked.sort(key=lambda t: -t[0])
+            for _, c, pdf, passage, where in ranked[:assess_top]:
+                if new_ok() >= max_new or len(rec["carried"]) >= max_runs or cost() >= budget_usd:
+                    break
+                req = CAP.requirements_v2(backend, passage, hint)
+                a = CAP.assess_v2(req)
+                rec["candidates"].append({"query": q, "id": c["id"], "title": c["title"],
+                                          "doi": c.get("doi"), "requirements": req, "assessment": a})
+                log(f"[r11] {c['id']} {c['title'][:60]!r}: {a['decision']}")
+                dim = req["size"].get("dimension") or 2
+                if not (a["feasible"] and dim == 3):
+                    continue
+                before = existing_problem_keys()
+                res = autonomous.run(pdf=pdf, hint=a["feasible_cases"][0], backend_name=backend_name,
+                                     budget_minutes=20.0, max_experiments=4,
+                                     chosen_by="search round 11 (frozen rule; 3D cases)", dim=3)
+                rf = os.path.join(HERE, "autonomous_runs", c["id"], "run.json")
+                run = json.load(open(rf)) if os.path.exists(rf) else {}
+                refused = next((s["detail"] for s in run.get("steps", [])
+                                if s["status"] == "unsupported"), None)
+                key = problem_key(run.get("description"))
+                dup = before.get(key) if key else None
+                final = res.get("final") or run.get("final") or {}
+                ent = {"id": c["id"], "case": a["feasible_cases"][0], "final": final,
+                       "refused": refused, "duplicate_of": dup, "new_problem": bool(key and not dup),
+                       "verified": bool(final.get("certified")),
+                       "human_interventions": len(run.get("human_points", []))}
+                rec["carried"].append(ent)
+                if dup:
+                    rec["duplicates"].append({"id": c["id"], "same_as": dup})
+                log(f"[r11] carried {c['id']}: final {final} refused {refused} duplicate_of {dup}")
+    finally:
+        llm_roles.make_backend = orig
+        rec["llm_cost_usd"] = cost()
+        os.makedirs(OUT, exist_ok=True)
+        json.dump(rec, open(os.path.join(OUT, f"round11_{stamp}.json"), "w"), indent=1, default=str)
+        log(f"[r11] {len(rec['readable'])} readable, {len(rec['data_screen_pass'])} pass the data "
+            f"screen, {len(rec['candidates'])} assessed, {len(rec['carried'])} carried "
+            f"({new_ok()} new with a verified quantity); LLM cost USD {cost():.2f}")
+    return rec
+
+
 def _openalex_page(query, n, page):
     import urllib.parse
     import urllib.request
