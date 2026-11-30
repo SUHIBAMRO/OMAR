@@ -1,0 +1,58 @@
+{
+ "kind": "post hoc carry (on request; outside the pre-registered rounds)",
+ "rule": "frozen carry rule of round 10",
+ "started": "20261130_170447",
+ "carried": [
+  {
+   "id": "OA_W7117569490",
+   "title": "PoDESL: An Integrated Declarative Domain-Specific Language Ecosystem for Finite Element Analysis in Engineering Education and Rapid Prototyping",
+   "doi": "https://doi.org/10.31224/6130",
+   "seen_in": "round11_20261130_074157.json",
+   "case": "Cook's membrane (as stated in Appendix B.2: linear elastic, E = 1 MPa, nu = 1/3, shear traction on right edge)",
+   "final": {
+    "certified": [
+     "corner0_gk_avg_von_mises",
+     "corner2_gk_avg_von_mises",
+     "strain_energy",
+     "v_tip"
+    ],
+    "open": [
+     "corner1_gk_avg_von_mises",
+     "peak_von_mises"
+    ]
+   },
+   "refused": null,
+   "duplicate_of": "cook_linear",
+   "new_problem": false,
+   "verified": true,
+   "human_interventions": 1,
+   "llm_cost_usd": 0.277852
+  },
+  {
+   "id": "OA_W2763229881",
+   "title": "Evaluation of the stiffness matrix in static and dynamic elasticity problems",
+   "doi": "https://doi.org/10.1007/s00707-017-1977-2",
+   "seen_in": "round11_20261130_074157.json",
+   "case": "Cook's membrane, linear elastic, E=1, nu=1/3, distributed tip load F=1",
+   "final": {
+    "certified": [
+     "corner0_gk_avg_von_mises",
+     "corner2_gk_avg_von_mises",
+     "v_tip_centre"
+    ],
+    "open": [
+     "corner1_gk_avg_von_mises",
+     "peak_von_mises",
+     "strain_energy"
+    ]
+   },
+   "refused": null,
+   "duplicate_of": "OA_W7117569490",
+   "new_problem": false,
+   "verified": true,
+   "human_interventions": 1,
+   "llm_cost_usd": 0.25044160000000004
+  }
+ ],
+ "llm_cost_usd": 0.5282936
+}

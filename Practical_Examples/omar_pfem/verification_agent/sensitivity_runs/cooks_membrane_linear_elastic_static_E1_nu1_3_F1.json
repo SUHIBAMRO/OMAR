@@ -1,0 +1,85 @@
+{
+ "problem": "cooks_membrane_linear_elastic_static_E1_nu1_3_F1",
+ "rule": "sensitivity_preregistration.json",
+ "range": {
+  "relative": 0.1,
+  "nu_absolute": 0.05
+ },
+ "params": {
+  "bcs[1].t": {
+   "value": [
+    0,
+    0.0625
+   ],
+   "levels": [
+    8,
+    16
+   ],
+   "quantities": {
+    "corner0_gk_avg_von_mises": {
+     "Q0": 0.0855256310280598,
+     "Q+": 0.09407819413088293,
+     "Q-": 0.07697306792526648,
+     "S": 1.0000000000002627,
+     "S_log_posthoc": 1.0000000000000886,
+     "change_rel": 0.10000000000020062,
+     "asymmetry": 1.7435338179031261e-12,
+     "S_previous_level": 0.9999999999999615,
+     "settled": true,
+     "U_rel": 0.0009259074493338369,
+     "ratio_to_U": 108.00215515292341,
+     "decision": "matters",
+     "posthoc_numerics_adequate": true,
+     "posthoc_target": 0.05,
+     "posthoc_person_needed": true
+    },
+    "corner2_gk_avg_von_mises": {
+     "Q0": 0.19013490732634647,
+     "Q+": 0.20914839805901075,
+     "Q-": 0.17112141659374022,
+     "S": 1.0000000000000324,
+     "S_log_posthoc": 0.9999999999998787,
+     "change_rel": 0.10000000000015588,
+     "asymmetry": 1.5262034054763008e-12,
+     "S_previous_level": 0.9999999999997613,
+     "settled": true,
+     "U_rel": 0.000697100849348227,
+     "ratio_to_U": 143.45126690586238,
+     "decision": "matters",
+     "posthoc_numerics_adequate": true,
+     "posthoc_target": 0.05,
+     "posthoc_person_needed": true
+    },
+    "v_tip_centre": {
+     "Q0": 23.95866844420762,
+     "Q+": 26.35453528863232,
+     "Q-": 21.562801599790127,
+     "S": 1.0000000000001394,
+     "S_log_posthoc": 0.9999999999999891,
+     "change_rel": 0.10000000000016432,
+     "asymmetry": 1.5036109701556281e-12,
+     "S_previous_level": 0.9999999999999634,
+     "settled": true,
+     "U_rel": 0.0003166211137258756,
+     "ratio_to_U": 315.83490697573114,
+     "decision": "matters",
+     "posthoc_numerics_adequate": true,
+     "posthoc_target": 0.01,
+     "posthoc_person_needed": true
+    }
+   },
+   "posthoc_person_needed_for": [
+    "corner0_gk_avg_von_mises",
+    "corner2_gk_avg_von_mises",
+    "v_tip_centre"
+   ],
+   "matters_for": [
+    "corner0_gk_avg_von_mises",
+    "corner2_gk_avg_von_mises",
+    "v_tip_centre"
+   ],
+   "needs_person": true
+  }
+ },
+ "minutes": 0.07482529083887736
+}

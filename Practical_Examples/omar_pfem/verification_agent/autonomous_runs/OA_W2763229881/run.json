@@ -1,0 +1,1557 @@
+{
+ "steps": [
+  {
+   "stage": "L",
+   "actor": "LLM",
+   "status": "done",
+   "kind": "autonomous decision",
+   "detail": "card from passage at character 22704 (score 84.2); quotes found 100%",
+   "card": {
+    "pdf": "OA_W2763229881.pdf",
+    "section_used": "passage at character 22704 (score 84.2)",
+    "card": {
+     "title": "Cook's membrane (linear elastic, E=1, nu=1/3, distributed tip load F=1) \u2013 GET model with flexible integration point r",
+     "geometry": {
+      "value": "Standard Cook's membrane (tapered quadrilateral panel). The section gives no dimensions; it only refers to Fig. 9.",
+      "quote": "The well-known Cook\u2019s membrane problem subjected to an in-plane distributed tip load F ="
+     },
+     "material": {
+      "value": "Isotropic linear elastic, E = 1, nu = 1/3. The section does not say whether the analysis is plane stress or plane strain. For the dynamic variant: density rho = 1 and damping parameters alpha = 0.01, beta = 0.2.",
+      "quote": "modulus is E=1, and the Poisson\u2019s ratio v=1/3"
+     },
+     "boundary_conditions": {
+      "value": "Shown only in Fig. 9. The text does not state them. The usual Cook's membrane setup, with the left edge clamped and the top and bottom edges traction-free, is implied but not written in the section.",
+      "quote": "The mechanical boundary condition is depicted in Fig. 9."
+     },
+     "loading": {
+      "value": "In-plane distributed tip load with total F = 1 on the free (right) end. The section does not give the direction or the distribution profile. The dynamic case uses the same force.",
+      "quote": "subjected to an in-plane distributed tip load F ="
+     },
+     "discretisation": {
+      "value": "Static reference values come from the literature ([44] for strain energy, [13] for displacement). The section does not describe the reference mesh or element. The study meshes are quadrilateral 2x2, 4x4, 8x8 and 16x16 (GET model, integration point r varied). For the dynamic case the reference is a fine 32x32 quadrilateral mesh with full integration.",
+      "quote": "Four sets of mesh using quadrilateral elements are employed in this study: 2 \u00d7 2,"
+     },
+     "reference": {
+      "type": "unspecified",
+      "convergence_evidence": "none_stated",
+      "quote": "As the analytical solution for this Cook\u2019s membrane is not available, the reference values"
+     },
+     "qois": [
+      {
+       "name": "Strain energy",
+       "kind": "global_energy",
+       "definition": "Total strain energy of the membrane under the static tip load",
+       "reported_value": "Reference 12.015 (from [44]). GET with r=0.16 matches the reference.",
+       "quote": "of the strain energy and the vertical displacement at center tip section are 12.015 [44] and"
+      },
+      {
+       "name": "Vertical tip displacement at centre of tip section",
+       "kind": "displacement",
+       "definition": "Vertical displacement at the centre point of the loaded (tip) edge",
+       "reported_value": "Reference 23.9642 (from [13])",
+       "quote": "23.9642 [13], respectively."
+      },
+      {
+       "name": "Optimal integration point r for strain energy",
+       "kind": "other",
+       "definition": "Value of the GET integration parameter r at which the computed strain energy crosses the reference value",
+       "reported_value": "r = 0.16",
+       "quote": "energy intercept with the exact solution as r=0.16."
+      },
+      {
+       "name": "Convergence rates of strain energy and displacement",
+       "kind": "other",
+       "definition": "Error in strain energy and tip displacement against nodal spacing for r = 1, 0, 0.577 and 0.16 (Figs. 12-13)",
+       "reported_value": "Given only in figures. No numerical rates are stated.",
+       "quote": "The convergence rates for the strain energy and displacement are plotted in Figs. 12 and 13"
+      },
+      {
+       "name": "Transient tip displacement history (dynamic case)",
+       "kind": "displacement",
+       "definition": "Time history of the response under damped dynamics, comparing a 4x4 GET mesh (r=0.16) with a 32x32 full-integration reference",
+       "reported_value": "Given only in a figure (Fig. 14). The text says the curves agree very well.",
+       "quote": "r=0.16 using coarse mesh 4 \u00d7 4 mesh agree very well with those with fine mesh ( 32 \u00d732) using"
+      }
+     ],
+     "singular_features": [
+      {
+       "description": "Corners where the clamped left edge meets the traction-free top and bottom edges. In linear elasticity these give a singular stress field, so pointwise peak stress would not converge. The section reports only energy and displacement, which are unaffected.",
+       "singular": true,
+       "inferred": true,
+       "quote": "The mechanical boundary condition is depicted in Fig. 9."
+      }
+     ],
+     "not_stated": [
+      "Geometry dimensions (only in Fig. 9)",
+      "Explicit boundary conditions (only in Fig. 9)",
+      "Load direction and distribution profile",
+      "Plane stress vs plane strain assumption",
+      "Thickness",
+      "Mesh, element type and convergence evidence for the reference values (cited from [44] and [13])",
+      "Element order of the quadrilaterals (Q4 assumed but not stated)",
+      "Numerical values of the convergence rates",
+      "Time step, time integration scheme and load time history for the dynamic case",
+      "Location of the displacement monitored in the dynamic case"
+     ]
+    },
+    "quotes_found": {
+     "geometry": true,
+     "material": true,
+     "boundary_conditions": true,
+     "loading": true,
+     "discretisation": true,
+     "reference": true,
+     "qois[0]": true,
+     "qois[1]": true,
+     "qois[2]": true,
+     "qois[3]": true,
+     "qois[4]": true,
+     "singular_features[0]": true
+    },
+    "quote_rate": 1.0,
+    "qoi_classes": [
+     {
+      "name": "Strain energy",
+      "kind": "global_energy",
+      "class": "global"
+     },
+     {
+      "name": "Vertical tip displacement at centre of tip section",
+      "kind": "displacement",
+      "class": "displacement"
+     },
+     {
+      "name": "Optimal integration point r for strain energy",
+      "kind": "other",
+      "class": "out_of_scope"
+     },
+     {
+      "name": "Convergence rates of strain energy and displacement",
+      "kind": "other",
+      "class": "out_of_scope"
+     },
+     {
+      "name": "Transient tip displacement history (dynamic case)",
+      "kind": "displacement",
+      "class": "displacement"
+     }
+    ],
+    "vocabulary_gaps": [],
+    "needs": [
+     "reference not verified: a refinement family (and strategies) is needed before its values can be used to measure surrogate errors",
+     "no independent code: cross-check with a second solver",
+     "singular features present: run the singular-order check; pointwise peaks there have no finite limit",
+     "missing inputs must be fixed (and declared) before solving: Geometry dimensions (only in Fig. 9); Explicit boundary conditions (only in Fig. 9); Load direction and distribution profile; Plane stress vs plane strain assumption; Thickness; Mesh, element type and convergence evidence for the reference values (cited from [44] and [13]); Element order of the quadrilaterals (Q4 assumed but not stated); Numerical values of the convergence rates; Time step, time integration scheme and load time history for the dynamic case; Location of the displacement monitored in the dynamic case"
+    ],
+    "problem_text": "Cook's membrane (linear elastic, E=1, nu=1/3, distributed tip load F=1) \u2013 GET model with flexible integration point r.\nGeometry: Standard Cook's membrane (tapered quadrilateral panel). The section gives no dimensions; it only refers to Fig. 9.\nMaterial: Isotropic linear elastic, E = 1, nu = 1/3. The section does not say whether the analysis is plane stress or plane strain. For the dynamic variant: density rho = 1 and damping parameters alpha = 0.01, beta = 0.2.\nBoundary conditions: Shown only in Fig. 9. The text does not state them. The usual Cook's membrane setup, with the left edge clamped and the top and bottom edges traction-free, is implied but not written in the section.\nLoading: In-plane distributed tip load with total F = 1 on the free (right) end. The section does not give the direction or the distribution profile. The dynamic case uses the same force.\nDiscretisation in the paper: Static reference values come from the literature ([44] for strain energy, [13] for displacement). The section does not describe the reference mesh or element. The study meshes are quadrilateral 2x2, 4x4, 8x8 and 16x16 (GET model, integration point r varied). For the dynamic case the reference is a fine 32x32 quadrilateral mesh with full integration.\nFeatures: Corners where the clamped left edge meets the traction-free top and bottom edges. In linear elasticity these give a singular stress field, so pointwise peak stress would not converge. The section reports only energy and displacement, which are unaffected..\nQuestion: which of these quantities can serve as trustworthy reference values: Strain energy (Total strain energy of the membrane under the static tip load); Vertical tip displacement at centre of tip section (Vertical displacement at the centre point of the loaded (tip) edge); Optimal integration point r for strain energy (Value of the GET integration parameter r at which the computed strain energy crosses the reference value); Convergence rates of strain energy and displacement (Error in strain energy and tip displacement against nodal spacing for r = 1, 0, 0.577 and 0.16 (Figs. 12-13)); Transient tip displacement history (dynamic case) (Time history of the response under damped dynamics, comparing a 4x4 GET mesh (r=0.16) with a 32x32 full-integration reference)?"
+   }
+  },
+  {
+   "stage": "L",
+   "actor": "code",
+   "status": "done",
+   "kind": "predefined procedure",
+   "detail": "section chosen by code from the hint"
+  },
+  {
+   "stage": "L",
+   "actor": "code",
+   "status": "done",
+   "kind": "predefined procedure",
+   "detail": "paper and hint chosen by post hoc carry on request (seen in round11_20261130_074157.json) (\"Cook's membrane, linear elastic, E=1, nu=1/3, distributed tip load F=1\")"
+  },
+  {
+   "stage": "D",
+   "actor": "LLM",
+   "status": "done",
+   "kind": "autonomous decision",
+   "detail": "formalizer specification; code check: no problems",
+   "spec": {
+    "name": "Cook's membrane, linear elastic (E=1, nu=1/3), distributed shear tip load F=1, GET quadrilateral model with variable integration point r, plus a damped dynamic variant",
+    "geometry": "2D tapered quadrilateral panel (standard Cook's membrane). Left edge is clamped, right edge is the loaded tip, and top and bottom edges are traction-free. The section gives no dimensions and only refers to Fig. 9. The standard literature geometry (vertices (0,0), (48,44), (48,60), (0,44)) is assumed but not confirmed. Study meshes: structured quadrilateral meshes of 2x2, 4x4, 8x8 and 16x16. Dynamic reference: a 32x32 quadrilateral mesh with full integration.",
+    "dim": 2,
+    "material": "Isotropic linear elastic, E = 1, nu = 1/3. It is not stated whether this is plane stress or plane strain. Since nu = 1/3, no volumetric locking is expected under either assumption. Dynamic variant: rho = 1, with Rayleigh-type damping alpha = 0.01, beta = 0.2. Whether alpha multiplies mass and beta multiplies stiffness is assumed, not stated. Note: this is a linear elastic problem, not hyperelastic. The small-strain linear theory applies, so there are no limit points.",
+    "loading": "In-plane distributed load on the right (tip) edge with resultant F = 1. The direction is assumed to be vertical shear, as in the standard Cook's problem, but the section does not state it. The distribution profile (uniform shear or parabolic) is also not stated. The dynamic case uses the same force, but its time history (step, ramp or impulse), duration, time integrator and time step are not given.",
+    "regularity": "clamped_free_corner",
+    "element": "Q4",
+    "reference": "mesh_refinement_family",
+    "qois": [
+     "Total strain energy under the static tip load. This is a global quantity that remains bounded and converges despite the corner singularities. It is TRUSTWORTHY as a reference if the literature value [44] is confirmed to use the same geometry, plane state, load direction and load distribution.",
+     "Vertical displacement at the centre of the tip edge. This point is far from the singular corners and is a standard Cook's benchmark quantity, so it converges. It is TRUSTWORTHY as a reference under the same conditions, using the literature value [13].",
+     "Optimal GET integration point r at which the computed strain energy crosses the reference value. This is NOT a reference quantity. It is a derived calibration parameter that depends on the mesh and on the reference value used. It has no mesh-converged limit to verify against. It can only be checked for reproducibility for each mesh.",
+     "Convergence rates of the strain-energy error and the tip-displacement error against nodal spacing, for r = 1, 0, 0.577 and 0.16 (Figs. 12-13). These can be checked, but they are not a reference value. Q4 would ideally give O(h^2) for energy error, but the clamped-free corners (especially the obtuse top-left corner) reduce the regularity, so the asymptotic rate may fall below that. On fine meshes, the measured rates are also limited by how accurate the literature reference values are. With only four meshes, starting at 2x2, the asymptotic range may not be reached. Reduced-integration choices (r != 0.577) may produce non-monotone or superconvergent-looking pre-asymptotic behaviour.",
+     "Transient tip displacement history in the damped dynamic case (4x4 GET with r = 0.16 vs 32x32 full integration). This is WEAK as a reference. The 32x32 Q4 reference is a single unverified mesh with no refinement study in time or space. The time integrator, time step and load time history are unspecified. Agreement is only a qualitative comparison, not a convergence check."
+    ],
+    "well_posedness": [
+     "Left edge clamped (u = 0) removes the rigid-body modes, so the static problem has a unique solution. This boundary condition is implied by Fig. 9 but not stated in the text.",
+     "Material is stable: E = 1 > 0 and -1 < nu = 1/3 < 0.5, so the problem is not near the incompressible limit and plain Q4 does not suffer volumetric locking. Shear locking or parasitic bending can still slow Q4 convergence on coarse meshes.",
+     "The problem is linear elastic, so there are no limit points or bifurcations and the load level does not affect convergence. The solution scales linearly with F.",
+     "Clamped-free corners at the top-left (obtuse) and bottom-left (acute) vertices produce singular or near-singular stress. Pointwise peak stress near these corners will not converge. Strain energy, tip displacement and region averages remain convergent, but the corner singularity may reduce their asymptotic rates.",
+     "The traction at the tip edge must be integrable and its resultant must be F = 1. If the load is applied as a point load instead of a distributed load, a further singularity is introduced at the load point. The tip-centre displacement would then not be well defined.",
+     "The plane-stress or plane-strain assumption must match the literature references [44] and [13], or the comparison is invalid.",
+     "GET reduced or flexible integration (r != 0.577) must not introduce spurious zero-energy (hourglass) modes. Otherwise the stiffness matrix may be singular or the results may be unstable. Rank sufficiency should be checked for r = 0 and r = 0.16.",
+     "Dynamic case: well-posed for a linear damped system with positive-definite mass. Convergence of the transient response also requires the time step and time integrator to be specified and resolved."
+    ],
+    "open_questions": [
+     "Plane stress or plane strain? This must match the assumption used for the literature reference values [44] and [13].",
+     "Exact geometry dimensions. Is it the standard 48 / 44 / 16 Cook's membrane? Fig. 9 is not available.",
+     "Boundary conditions: is the left edge fully clamped in both directions? This is only implied by Fig. 9.",
+     "Load direction (vertical shear assumed) and distribution profile (uniform or parabolic) of the tip traction.",
+     "What are the reference values from [44] (strain energy) and [13] (tip displacement), and how were they obtained (mesh, element type, order)? How accurate are they?",
+     "Is the 'centre of tip section' the midpoint of the right edge? Is the vertical displacement taken directly at a node or interpolated?",
+     "Definition of the GET model and of the integration parameter r. Which value of r corresponds to standard 2x2 Gauss integration (presumably 0.577 = 1/sqrt(3))?",
+     "Do r = 0 and r = 0.16 produce hourglass or spurious modes? Is any stabilisation used?",
+     "Dynamic case: load time history, time integrator, time step, total simulated time, which output component is plotted, and whether the damping is Rayleigh damping with C = alpha*M + beta*K.",
+     "Is there any spatial or temporal convergence study supporting the 32x32 full-integration dynamic reference?",
+     "The task framing refers to hyperelasticity, but this problem is linear elastic. Confirm that a small-strain linear analysis is intended."
+    ]
+   }
+  },
+  {
+   "stage": "D",
+   "actor": "code",
+   "status": "checked",
+   "kind": "predefined procedure",
+   "detail": "attempt 1: validation ok; untraced numbers none; assumptions ['bcs[1].t = 0.0625 (declared assumption)']",
+   "description": {
+    "name": "cooks_membrane_linear_elastic_static_E1_nu1_3_F1",
+    "E": 1,
+    "nu": 0.3333333333333333,
+    "plane": "stress",
+    "domain": {
+     "outer": [
+      [
+       0,
+       0
+      ],
+      [
+       48,
+       44
+      ],
+      [
+       48,
+       60
+      ],
+      [
+       0,
+       44
+      ]
+     ],
+     "holes": []
+    },
+    "material": "linear_elastic",
+    "bcs": [
+     {
+      "segment": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        44
+       ]
+      ],
+      "type": "clamped"
+     },
+     {
+      "segment": [
+       [
+        48,
+        44
+       ],
+       [
+        48,
+        60
+       ]
+      ],
+      "type": "traction",
+      "t": [
+       0,
+       0.0625
+      ]
+     }
+    ],
+    "points": {
+     "v_tip_centre": [
+      48,
+      52,
+      "y"
+     ]
+    },
+    "geometry_source": {
+     "table": "cook_membrane",
+     "citation": "R.D. Cook, Improved two-dimensional finite element, J. Struct. Div. ASCE 100 (1974) 1851-1863: tapered panel with vertices (0,0), (48,44), (48,60), (0,44)"
+    },
+    "assumed": [
+     "bcs[1].t"
+    ]
+   }
+  },
+  {
+   "stage": "D",
+   "actor": "code",
+   "status": "note",
+   "kind": "predefined procedure",
+   "detail": "outer geometry taken from the standard-benchmark table (post hoc rule, 26 Nov): cook_membrane: R.D. Cook, Improved two-dimensional finite element, J. Struct. Div. ASCE 100 (1974) 1851-1863: tapered panel with vertices (0,0), (48,44), (48,60), (0,44)"
+  },
+  {
+   "stage": "D",
+   "actor": "code",
+   "status": "deferred",
+   "kind": "predefined procedure",
+   "detail": "assumed inputs, checked by sensitivity after certification: bcs[1].t = 0.0625 (declared assumption)"
+  },
+  {
+   "stage": "M",
+   "actor": "code",
+   "status": "note",
+   "kind": "predefined procedure",
+   "detail": "general domain meshed by gmsh (quadratic triangles and independent quadratic quadrilaterals, curved edges on circles); corners from the real boundary after the holes are cut"
+  },
+  {
+   "stage": "M",
+   "actor": "code",
+   "status": "done",
+   "kind": "predefined procedure",
+   "detail": "rate-limiting corners (x, y, smallest exponent) [(0.0, 0.0, 1.2217), (48.0, 44.0, 1.9164), (0.0, 44.0, 0.6772)]"
+  },
+  {
+   "stage": "V",
+   "actor": "code",
+   "status": "decided",
+   "kind": "predefined procedure",
+   "detail": "Q2: not needed (passing check on record for 464e0a1256c93451|Q2|plane_stress|clamped+free+traction+general_domain (cooks_membrane_linear_elastic_nu_1_3)); P2: not needed (passing check on record for 464e0a1256c93451|P2|plane_stress|clamped+free+traction+general_domain (cooks_membrane_linear_elastic_nu_1_3))"
+  },
+  {
+   "stage": "V",
+   "actor": "code",
+   "status": "PASS",
+   "kind": "predefined procedure",
+   "detail": "Q2 PASS; P2 PASS"
+  },
+  {
+   "stage": "S",
+   "actor": "code",
+   "status": "done",
+   "kind": "predefined procedure",
+   "detail": "Q2 and P2 ladders n = [2, 4, 8, 16, 32]"
+  },
+  {
+   "stage": "C",
+   "actor": "code",
+   "status": "done",
+   "kind": "predefined procedure",
+   "detail": "adopted rules: {'certified': ['corner0_gk_avg_von_mises', 'corner2_gk_avg_von_mises', 'v_tip_centre'], 'open': ['corner1_gk_avg_von_mises', 'peak_von_mises', 'strain_energy']}"
+  },
+  {
+   "stage": "G",
+   "actor": "code",
+   "status": "done",
+   "kind": "predefined procedure",
+   "detail": "strain_energy: supported ['D4']; corner1_gk_avg_von_mises: supported ['D4']; peak_von_mises: supported ['M1']"
+  },
+  {
+   "stage": "N",
+   "actor": "code",
+   "status": "concluded",
+   "kind": "predefined procedure",
+   "detail": "peak_von_mises: not verifiable (a corner exponent 0.6772 < 1: the stress is unbounded (r^(lam-1)), the peak grows with refinement; no experiment can certify it)"
+  },
+  {
+   "stage": "N",
+   "actor": "code",
+   "status": "pre-registered",
+   "kind": "autonomous decision",
+   "detail": "#1 graded_meshes on ['corner1_gk_avg_von_mises', 'strain_energy']: the corner singularities limit the rate; meshes graded toward the singular corners (plan chosen by efficiency: the corners with the largest local-energy change, or every rate-limiting corner) restore it; prediction: more quantities are certified (and cross-checked) on the graded ladders than on the uniform ones, or the strain-energy U falls at least 3 times; prior 0.31 (n=11); est. 0.1 min",
+   "file": "experiments/cooks_membrane_linear_elastic_static_E1_nu1_3_F1/01_graded_meshes.json",
+   "sha256": "8c2d620eedcee49f36fa0da90db08932a73afd885b5d594c3b001659e81b313c"
+  },
+  {
+   "stage": "N",
+   "actor": "code",
+   "status": "decided",
+   "kind": "predefined procedure",
+   "detail": "refinement strategy of the graded meshes: intensity (both plans grade the same corners; the intensity plan is used)",
+   "strategy": {
+    "objective": "efficiency",
+    "tol": 0.001,
+    "plans": {
+     "intensity": {
+      "x": {
+       "0": 3.0,
+       "0.8": 1.1
+      },
+      "y": {
+       "0": 1.7,
+       "0.7333333333333333": 3.0
+      }
+     },
+     "all_singular": {
+      "x": {
+       "0": 3.0,
+       "0.8": 1.1
+      },
+      "y": {
+       "0": 1.7,
+       "0.7333333333333333": 3.0
+      }
+     }
+    },
+    "singular_corners": [
+     [
+      0.0,
+      0.0,
+      1.2217064259834036
+     ],
+     [
+      0.8,
+      0.7333333333333333,
+      1.916387771542592
+     ],
+     [
+      0.0,
+      0.7333333333333333,
+      0.6771640855309353
+     ]
+    ],
+    "choice": "intensity",
+    "reason": "both plans grade the same corners; the intensity plan is used"
+   }
+  },
+  {
+   "stage": "N",
+   "actor": "code",
+   "status": "retained",
+   "kind": "predefined procedure",
+   "detail": "v_tip_centre: retained from an earlier state; the latest state is - (-) without contradicting it (decision of 27 Nov)"
+  },
+  {
+   "stage": "N",
+   "actor": "code",
+   "status": "refuted",
+   "kind": "predefined procedure",
+   "detail": "#1 graded_meshes: prediction refuted (0.1 min); numerically verified so far ['corner0_gk_avg_von_mises', 'corner2_gk_avg_von_mises', 'strain_energy', 'v_tip_centre']"
+  },
+  {
+   "stage": "N",
+   "actor": "code",
+   "status": "pre-registered",
+   "kind": "autonomous decision",
+   "detail": "#2 finer_graded_level on ['corner1_gk_avg_von_mises']: the sequences are pre-asymptotic; one finer graded level (n = 64) lets the checks decide; prediction: at least one listed quantity becomes certified with a rate and cross-checked; prior 0.22 (n=16); est. 0.8 min",
+   "file": "experiments/cooks_membrane_linear_elastic_static_E1_nu1_3_F1/02_finer_graded_level.json",
+   "sha256": "d5976440129ccf446c7bfed73611a5ac6dd54160fab9d2cfa28b9ebf4790b5e4"
+  },
+  {
+   "stage": "N",
+   "actor": "code",
+   "status": "retained",
+   "kind": "predefined procedure",
+   "detail": "corner0_gk_avg_von_mises: retained from an earlier state; the latest state is - (-) without contradicting it (decision of 27 Nov)"
+  },
+  {
+   "stage": "N",
+   "actor": "code",
+   "status": "retained",
+   "kind": "predefined procedure",
+   "detail": "corner2_gk_avg_von_mises: retained from an earlier state; the latest state is - (-) without contradicting it (decision of 27 Nov)"
+  },
+  {
+   "stage": "N",
+   "actor": "code",
+   "status": "retained",
+   "kind": "predefined procedure",
+   "detail": "v_tip_centre: retained from an earlier state; the latest state is - (-) without contradicting it (decision of 27 Nov)"
+  },
+  {
+   "stage": "N",
+   "actor": "code",
+   "status": "refuted",
+   "kind": "predefined procedure",
+   "detail": "#2 finer_graded_level: prediction refuted (0.1 min); numerically verified so far ['corner0_gk_avg_von_mises', 'corner2_gk_avg_von_mises', 'strain_energy', 'v_tip_centre']"
+  },
+  {
+   "stage": "N",
+   "actor": "code",
+   "status": "pre-registered",
+   "kind": "autonomous decision",
+   "detail": "#3 finer_graded_level on ['corner1_gk_avg_von_mises']: the sequences are pre-asymptotic; one finer graded level (n = 128) lets the checks decide; prediction: at least one listed quantity becomes certified with a rate and cross-checked; prior 0.21 (n=17); est. 0.8 min",
+   "file": "experiments/cooks_membrane_linear_elastic_static_E1_nu1_3_F1/03_finer_graded_level.json",
+   "sha256": "a1d1be70e6dc4a959580104d5d6d98fce38a5a3833e5faa6b2adf971b9c34be6"
+  },
+  {
+   "stage": "N",
+   "actor": "code",
+   "status": "retained",
+   "kind": "predefined procedure",
+   "detail": "corner0_gk_avg_von_mises: retained from an earlier state; the latest state is - (-) without contradicting it (decision of 27 Nov)"
+  },
+  {
+   "stage": "N",
+   "actor": "code",
+   "status": "retained",
+   "kind": "predefined procedure",
+   "detail": "corner2_gk_avg_von_mises: retained from an earlier state; the latest state is - (-) without contradicting it (decision of 27 Nov)"
+  },
+  {
+   "stage": "N",
+   "actor": "code",
+   "status": "retained",
+   "kind": "predefined procedure",
+   "detail": "v_tip_centre: retained from an earlier state; the latest state is INCONCLUSIVE (independent_unconverged) without contradicting it (decision of 27 Nov)"
+  },
+  {
+   "stage": "N",
+   "actor": "code",
+   "status": "refuted",
+   "kind": "predefined procedure",
+   "detail": "#3 finer_graded_level: prediction refuted (0.3 min); numerically verified so far ['corner0_gk_avg_von_mises', 'corner2_gk_avg_von_mises', 'strain_energy', 'v_tip_centre']"
+  },
+  {
+   "stage": "N",
+   "actor": "code",
+   "status": "pre-registered",
+   "kind": "autonomous decision",
+   "detail": "#4 finer_independent_level on ['v_tip_centre']: the independent sequence is pre-asymptotic; one more level gives it a rate that agrees; prediction: at least one listed quantity becomes cross-checked; prior 0.55 (n=9); est. 0.1 min",
+   "file": "experiments/cooks_membrane_linear_elastic_static_E1_nu1_3_F1/04_finer_independent_level.json",
+   "sha256": "616c10070c8388804a8f127b9e13eebf6ba7bc7944e9833be8b5266ceb7c54f1"
+  },
+  {
+   "stage": "N",
+   "actor": "code",
+   "status": "withdrawn",
+   "kind": "predefined procedure",
+   "detail": "strain_energy: the earlier numerical verification is withdrawn: the later state contradicts it (value 12.018865835661227, earlier 12.020778506608432 +- 6.017814156391305e-05) - decision of 27 Nov"
+  },
+  {
+   "stage": "N",
+   "actor": "code",
+   "status": "confirmed",
+   "kind": "predefined procedure",
+   "detail": "#4 finer_independent_level: prediction confirmed (0.1 min); numerically verified so far ['corner0_gk_avg_von_mises', 'corner2_gk_avg_von_mises', 'v_tip_centre']"
+  },
+  {
+   "stage": "A",
+   "actor": "person",
+   "status": "needs_person",
+   "kind": "human intervention",
+   "detail": "assumed bcs[1].t: changes corner0_gk_avg_von_mises by 0.1 (numerical U 0.00093), corner2_gk_avg_von_mises by 0.1 (numerical U 0.0007), v_tip_centre by 0.1 (numerical U 0.00032) [above the accuracy target for ['corner0_gk_avg_von_mises', 'corner2_gk_avg_von_mises', 'v_tip_centre']]; a person must confirm this input"
+  }
+ ],
+ "human_points": [
+  {
+   "stage": "A",
+   "actor": "person",
+   "status": "needs_person",
+   "kind": "human intervention",
+   "detail": "assumed bcs[1].t: changes corner0_gk_avg_von_mises by 0.1 (numerical U 0.00093), corner2_gk_avg_von_mises by 0.1 (numerical U 0.0007), v_tip_centre by 0.1 (numerical U 0.00032) [above the accuracy target for ['corner0_gk_avg_von_mises', 'corner2_gk_avg_von_mises', 'v_tip_centre']]; a person must confirm this input"
+  }
+ ],
+ "wall_clock_s": 122.00493693351746,
+ "llm_cost_usd": 0.2504416,
+ "source": {
+  "pdf": "/home/user/OMAR/Practical_Examples/omar_pfem/verification_agent/literature_search_runs/papers/OA_W2763229881.pdf",
+  "text": null,
+  "description_given": false
+ },
+ "modeler": {
+  "supported": true,
+  "unsupported_reason": "",
+  "description": {
+   "name": "cooks_membrane_linear_elastic_static_E1_nu1_3_F1",
+   "material": "linear_elastic",
+   "geometry_kind": "polygon",
+   "cell_size": 1,
+   "cells": [],
+   "outer": [
+    [
+     0,
+     0
+    ],
+    [
+     48,
+     44
+    ],
+    [
+     48,
+     60
+    ],
+    [
+     0,
+     44
+    ]
+   ],
+   "holes": [],
+   "E": 1,
+   "nu": 0.3333333333333333,
+   "plane": "stress",
+   "bcs": [
+    {
+     "segment": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       44
+      ]
+     ],
+     "hole": -1,
+     "type": "clamped",
+     "t": [],
+     "p": 0,
+     "u": []
+    },
+    {
+     "segment": [
+      [
+       48,
+       44
+      ],
+      [
+       48,
+       60
+      ]
+     ],
+     "hole": -1,
+     "type": "traction",
+     "t": [
+      0,
+      0.0625
+     ],
+     "p": 0,
+     "u": []
+    }
+   ],
+   "points": [
+    {
+     "name": "v_tip_centre",
+     "x": 48,
+     "y": 52,
+     "component": "y"
+    }
+   ]
+  },
+  "sources": [
+   {
+    "item": "Geometry (named benchmark)",
+    "value": "Cook's membrane standard geometry [[0,0],[48,44],[48,60],[0,44]]",
+    "quote": "Geometry: Standard Cook's membrane (tapered quadrilateral panel)."
+   },
+   {
+    "item": "Young's modulus",
+    "value": "1",
+    "quote": "Isotropic linear elastic, E = 1, nu = 1/3."
+   },
+   {
+    "item": "Poisson's ratio",
+    "value": "1/3",
+    "quote": "Isotropic linear elastic, E = 1, nu = 1/3."
+   },
+   {
+    "item": "Total tip load",
+    "value": "1",
+    "quote": "In-plane distributed tip load with total F = 1 on the free (right) end."
+   },
+   {
+    "item": "Clamped left edge",
+    "value": "left edge x=0 clamped",
+    "quote": "The usual Cook's membrane setup, with the left edge clamped and the top and bottom edges traction-free, is implied but not written in the section."
+   }
+  ],
+  "assumptions": [
+   "Geometry: the text gives no dimensions and only refers to Fig. 9. I used the standard Cook's membrane coordinates, which rule (4) allows because the text names the benchmark. The clamped edge is x = 0 and the loaded edge is x = 48, with height 16.",
+   "Load direction and distribution: these are not stated. I assumed the usual Cook's membrane load, a vertical (+y) shear load spread uniformly over the right edge. The edge is 16 long, so total F = 1 gives a traction t = [0, 1/16] = [0, 0.0625]. This value is derived, not stated.",
+   "Plane stress vs plane strain: not stated. I chose plane stress, which is the usual choice for the linear-elastic Cook's membrane with E = 1, nu = 1/3 (as in Pian\u2013Sumihara-type references). If the paper's references [44] and [13] use plane strain, the reference values will not match.",
+   "Boundary conditions: the text only implies them (Fig. 9). I clamped the left edge fully (ux = uy = 0) and left the top and bottom edges traction-free.",
+   "I modelled only the static case. The dynamic variant (rho = 1, alpha = 0.01, beta = 0.2, transient response) is outside what the pipeline can do (static only), so the transient tip displacement history cannot be checked here.",
+   "The optimal GET integration point r and the convergence rates for different r belong to the GET element formulation. The pipeline cannot reproduce them, so it cannot verify them directly. It can only provide a converged reference for strain energy and tip displacement for comparison.",
+   "Corner singularities where the clamped edge meets the traction-free top and bottom edges do not affect strain energy or tip displacement. Both should converge under refinement, so they are suitable as reference quantities. The strain energy is the global energy computed by the pipeline; there is no point quantity for it."
+  ]
+ },
+ "description": {
+  "name": "cooks_membrane_linear_elastic_static_E1_nu1_3_F1",
+  "E": 1,
+  "nu": 0.3333333333333333,
+  "plane": "stress",
+  "domain": {
+   "outer": [
+    [
+     0,
+     0
+    ],
+    [
+     48,
+     44
+    ],
+    [
+     48,
+     60
+    ],
+    [
+     0,
+     44
+    ]
+   ],
+   "holes": []
+  },
+  "material": "linear_elastic",
+  "bcs": [
+   {
+    "segment": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      44
+     ]
+    ],
+    "type": "clamped"
+   },
+   {
+    "segment": [
+     [
+      48,
+      44
+     ],
+     [
+      48,
+      60
+     ]
+    ],
+    "type": "traction",
+    "t": [
+     0,
+     0.0625
+    ]
+   }
+  ],
+  "points": {
+   "v_tip_centre": [
+    48,
+    52,
+    "y"
+   ]
+  },
+  "geometry_source": {
+   "table": "cook_membrane",
+   "citation": "R.D. Cook, Improved two-dimensional finite element, J. Struct. Div. ASCE 100 (1974) 1851-1863: tapered panel with vertices (0,0), (48,44), (48,60), (0,44)"
+  },
+  "assumed": [
+   "bcs[1].t"
+  ]
+ },
+ "mms": {
+  "Q2": {
+   "verdict": "PASS",
+   "gate_verdict": "PASS",
+   "rule": "R1 (post hoc, round Q)",
+   "rates": {
+    "L2": {
+     "observed": 3.0982490739112243,
+     "expected": 3.0,
+     "pass": true
+    },
+    "H1": {
+     "observed": 2.040713747100264,
+     "expected": 2.0,
+     "pass": true
+    }
+   },
+   "levels": [
+    2,
+    4,
+    8,
+    16,
+    32
+   ],
+   "levels_added": [
+    "n=32: rates outside tolerance but moving toward theory"
+   ],
+   "errors": {
+    "L2": [
+     0.008382707838416556,
+     0.003019519109080673,
+     0.00042451053073836484,
+     6.500892395114457e-05,
+     8.351830990737146e-06
+    ],
+    "H1": [
+     0.0057852925008544005,
+     0.0026676744951849526,
+     0.000771629576097832,
+     0.0002247569845178605,
+     5.803474605173059e-05
+    ]
+   },
+   "field": {
+    "ux": "0.06*sin(0.0270833333333333*pi*x + 3/10)*cos(0.0216666666666667*pi*y + 1/5)",
+    "uy": "0.06*sin(0.0216666666666667*pi*y + 2/5)*cos(0.0270833333333333*pi*x + 1/10)"
+   },
+   "problem": "cooks_membrane_linear_elastic_nu_1_3",
+   "reason": "passing check on record for 464e0a1256c93451|Q2|plane_stress|clamped+free+traction+general_domain (cooks_membrane_linear_elastic_nu_1_3)",
+   "skipped": true,
+   "reference_pass": false
+  },
+  "P2": {
+   "verdict": "PASS",
+   "gate_verdict": "PASS",
+   "rule": "R1 (post hoc, round Q)",
+   "rates": {
+    "L2": {
+     "observed": 3.082097754760966,
+     "expected": 3.0,
+     "pass": true
+    },
+    "H1": {
+     "observed": 2.028779279669934,
+     "expected": 2.0,
+     "pass": true
+    }
+   },
+   "levels": [
+    2,
+    4,
+    8,
+    16
+   ],
+   "levels_added": [],
+   "errors": {
+    "L2": [
+     0.06808718061088433,
+     0.01639375403930963,
+     0.002756205256866612,
+     0.00036497557229129375
+    ],
+    "H1": [
+     0.021702884675674772,
+     0.009628589347957232,
+     0.0029580591333048735,
+     0.0007867446823708336
+    ]
+   },
+   "field": {
+    "ux": "0.06*sin(0.0270833333333333*pi*x + 3/10)*cos(0.0216666666666667*pi*y + 1/5)",
+    "uy": "0.06*sin(0.0216666666666667*pi*y + 2/5)*cos(0.0270833333333333*pi*x + 1/10)"
+   },
+   "problem": "cooks_membrane_linear_elastic_nu_1_3",
+   "reason": "passing check on record for 464e0a1256c93451|P2|plane_stress|clamped+free+traction+general_domain (cooks_membrane_linear_elastic_nu_1_3)",
+   "skipped": true,
+   "reference_pass": false
+  }
+ },
+ "graded_strategy": {
+  "objective": "efficiency",
+  "tol": 0.001,
+  "plans": {
+   "intensity": {
+    "x": {
+     "0": 3.0,
+     "0.8": 1.1
+    },
+    "y": {
+     "0": 1.7,
+     "0.7333333333333333": 3.0
+    }
+   },
+   "all_singular": {
+    "x": {
+     "0": 3.0,
+     "0.8": 1.1
+    },
+    "y": {
+     "0": 1.7,
+     "0.7333333333333333": 3.0
+    }
+   }
+  },
+  "singular_corners": [
+   [
+    0.0,
+    0.0,
+    1.2217064259834036
+   ],
+   [
+    0.8,
+    0.7333333333333333,
+    1.916387771542592
+   ],
+   [
+    0.0,
+    0.7333333333333333,
+    0.6771640855309353
+   ]
+  ],
+  "choice": "intensity",
+  "reason": "both plans grade the same corners; the intensity plan is used"
+ },
+ "graded_plan": {
+  "x": {
+   "0": 3.0,
+   "0.8": 1.1
+  },
+  "y": {
+   "0": 1.7,
+   "0.7333333333333333": 3.0
+  }
+ },
+ "p2_levels": [
+  2,
+  4,
+  8,
+  16,
+  32,
+  64
+ ],
+ "certified_info": {
+  "v_tip_centre": {
+   "U": 0.0003166211137258756,
+   "U_rel": 0.0003166211137258756,
+   "U_abs": 0.007586983358473012,
+   "limit": 23.962341832458065,
+   "finest": 23.964158231800727
+  },
+  "corner0_gk_avg_von_mises": {
+   "U": 0.0009259074493338369,
+   "U_rel": 0.0009259074493338369,
+   "U_abs": 7.922518943787018e-05,
+   "limit": 0.08556491201671437,
+   "finest": 0.08558419805098448
+  },
+  "corner2_gk_avg_von_mises": {
+   "U": 0.000697100849348227,
+   "U_rel": 0.000697100849348227,
+   "U_abs": 0.00013276980094386318,
+   "limit": 0.19045996152206648,
+   "finest": 0.1904421784936722
+  }
+ },
+ "sensitivity": {
+  "problem": "cooks_membrane_linear_elastic_static_E1_nu1_3_F1",
+  "rule": "sensitivity_preregistration.json",
+  "range": {
+   "relative": 0.1,
+   "nu_absolute": 0.05
+  },
+  "params": {
+   "bcs[1].t": {
+    "value": [
+     0,
+     0.0625
+    ],
+    "levels": [
+     8,
+     16
+    ],
+    "quantities": {
+     "corner0_gk_avg_von_mises": {
+      "Q0": 0.0855256310280598,
+      "Q+": 0.09407819413088293,
+      "Q-": 0.07697306792526648,
+      "S": 1.0000000000002627,
+      "S_log_posthoc": 1.0000000000000886,
+      "change_rel": 0.10000000000020062,
+      "asymmetry": 1.7435338179031261e-12,
+      "S_previous_level": 0.9999999999999615,
+      "settled": true,
+      "U_rel": 0.0009259074493338369,
+      "ratio_to_U": 108.00215515292341,
+      "decision": "matters",
+      "posthoc_numerics_adequate": true,
+      "posthoc_target": 0.05,
+      "posthoc_person_needed": true
+     },
+     "corner2_gk_avg_von_mises": {
+      "Q0": 0.19013490732634647,
+      "Q+": 0.20914839805901075,
+      "Q-": 0.17112141659374022,
+      "S": 1.0000000000000324,
+      "S_log_posthoc": 0.9999999999998787,
+      "change_rel": 0.10000000000015588,
+      "asymmetry": 1.5262034054763008e-12,
+      "S_previous_level": 0.9999999999997613,
+      "settled": true,
+      "U_rel": 0.000697100849348227,
+      "ratio_to_U": 143.45126690586238,
+      "decision": "matters",
+      "posthoc_numerics_adequate": true,
+      "posthoc_target": 0.05,
+      "posthoc_person_needed": true
+     },
+     "v_tip_centre": {
+      "Q0": 23.95866844420762,
+      "Q+": 26.35453528863232,
+      "Q-": 21.562801599790127,
+      "S": 1.0000000000001394,
+      "S_log_posthoc": 0.9999999999999891,
+      "change_rel": 0.10000000000016432,
+      "asymmetry": 1.5036109701556281e-12,
+      "S_previous_level": 0.9999999999999634,
+      "settled": true,
+      "U_rel": 0.0003166211137258756,
+      "ratio_to_U": 315.83490697573114,
+      "decision": "matters",
+      "posthoc_numerics_adequate": true,
+      "posthoc_target": 0.01,
+      "posthoc_person_needed": true
+     }
+    },
+    "posthoc_person_needed_for": [
+     "corner0_gk_avg_von_mises",
+     "corner2_gk_avg_von_mises",
+     "v_tip_centre"
+    ],
+    "matters_for": [
+     "corner0_gk_avg_von_mises",
+     "corner2_gk_avg_von_mises",
+     "v_tip_centre"
+    ],
+    "needs_person": true,
+    "needs_person_27nov": true
+   }
+  },
+  "minutes": 0.07482529083887736
+ },
+ "final": {
+  "certified": [
+   "corner0_gk_avg_von_mises",
+   "corner2_gk_avg_von_mises",
+   "v_tip_centre"
+  ],
+  "open": [
+   "corner1_gk_avg_von_mises",
+   "peak_von_mises",
+   "strain_energy"
+  ]
+ },
+ "verdicts": {
+  "strain_energy": {
+   "verdict": "INCONCLUSIVE",
+   "evidence": "rate",
+   "class": "global",
+   "finest": 12.018865835661227,
+   "checks": {
+    "qoi_convergence": {
+     "verdict": "PASS",
+     "reason": "monotone, p=1.53, GCI_fine=0.02% vs tol 1.00%",
+     "label": null,
+     "evidence": "rate"
+    },
+    "qoi_convergence_multilevel": {
+     "verdict": "PASS",
+     "reason": "5 levels monotone, fitted p=3.21 (leave-one-out 2.05-3.43), U_fine=0.05% vs tol 1.00%",
+     "label": null,
+     "evidence": "rate"
+    },
+    "singular_order": {
+     "verdict": "INCONCLUSIVE",
+     "reason": "fitted order 3.205 vs theory = 1.354 (lam = 0.6772, tol 0.15); above 2 lam but within the element optimum 4: pre-asymptotic, a finer level is needed (post hoc rule)",
+     "label": "pre-asymptotic (post hoc rule)",
+     "evidence": null
+    }
+   }
+  },
+  "v_tip_centre": {
+   "verdict": "PASS",
+   "evidence": "rate",
+   "class": "displacement",
+   "finest": 23.964158231800727,
+   "checks": {
+    "qoi_convergence": {
+     "verdict": "PASS",
+     "reason": "monotone, p=1.50, GCI_fine=0.02% vs tol 1.00%",
+     "label": null,
+     "evidence": "rate"
+    },
+    "qoi_convergence_multilevel": {
+     "verdict": "PASS",
+     "reason": "5 levels monotone, fitted p=2.75 (leave-one-out 1.88-2.96), U_fine=0.03% vs tol 1.00%",
+     "label": null,
+     "evidence": "rate"
+    },
+    "singular_order": {
+     "verdict": "PASS",
+     "reason": "fitted order 2.746 vs theory >= 1.354 (lam = 0.6772, tol 0.15)",
+     "label": null,
+     "evidence": null
+    }
+   },
+   "limit": 23.962341832458065,
+   "U": 0.0003166211137258756,
+   "crosscheck": "cross_checked",
+   "gap_rel": 0.00029721964448783765,
+   "final": "CERTIFIED"
+  },
+  "corner0_gk_avg_von_mises": {
+   "verdict": "PASS",
+   "evidence": "rate",
+   "class": "region_average",
+   "finest": 0.08558419805098448,
+   "checks": {
+    "qoi_convergence": {
+     "verdict": "PASS",
+     "reason": "monotone, p=1.39, GCI_fine=0.06% vs tol 2.00%",
+     "label": null,
+     "evidence": "rate"
+    },
+    "qoi_convergence_multilevel": {
+     "verdict": "PASS",
+     "reason": "5 levels monotone, fitted p=2.73 (leave-one-out 1.86-2.95), U_fine=0.09% vs tol 2.00%",
+     "label": null,
+     "evidence": "rate"
+    },
+    "singular_order": {
+     "verdict": "PASS",
+     "reason": "fitted order 2.729 vs theory >= 1.354 (lam = 0.6772, tol 0.15)",
+     "label": null,
+     "evidence": null
+    },
+    "strategy_robustness": {
+     "verdict": "PASS",
+     "reason": "spread across strategies 0.236% vs tol 2.00%",
+     "label": null,
+     "evidence": null
+    },
+    "anchored_robustness": {
+     "verdict": "PASS",
+     "reason": "max deviation from Richardson extrapolate 0.261% vs tol 2.00%",
+     "label": null,
+     "evidence": null
+    }
+   },
+   "limit": 0.08556491201671437,
+   "U": 0.0009259074493338369,
+   "crosscheck": "cross_checked",
+   "gap_rel": 0.00021283301246554747,
+   "final": "CERTIFIED"
+  },
+  "corner1_gk_avg_von_mises": {
+   "verdict": "PASS",
+   "evidence": "band",
+   "class": "region_average",
+   "finest": 0.1494897901802408,
+   "checks": {
+    "qoi_convergence": {
+     "verdict": "PASS",
+     "reason": "monotone, p=2.37, GCI_fine=0.00% vs tol 2.00%",
+     "label": null,
+     "evidence": "rate"
+    },
+    "qoi_convergence_multilevel": {
+     "verdict": "PASS",
+     "reason": "finest three within 1.00% band (spread 0.028%); no rate from 5 levels (failed: monotone, order_window, leave_one_out; fitted p=17.39)",
+     "label": null,
+     "evidence": "band"
+    },
+    "singular_order": {
+     "verdict": "PASS",
+     "reason": "fitted order 17.390 vs theory >= 1.354 (lam = 0.6772, tol 0.15)",
+     "label": null,
+     "evidence": null
+    },
+    "strategy_robustness": {
+     "verdict": "PASS",
+     "reason": "spread across strategies 0.030% vs tol 2.00%",
+     "label": null,
+     "evidence": null
+    },
+    "anchored_robustness": {
+     "verdict": "PASS",
+     "reason": "max deviation from Richardson extrapolate 0.029% vs tol 2.00%",
+     "label": null,
+     "evidence": null
+    }
+   }
+  },
+  "corner2_gk_avg_von_mises": {
+   "verdict": "PASS",
+   "evidence": "rate",
+   "class": "region_average",
+   "finest": 0.1904421784936722,
+   "checks": {
+    "qoi_convergence": {
+     "verdict": "PASS",
+     "reason": "monotone, p=1.34, GCI_fine=0.14% vs tol 2.00%",
+     "label": null,
+     "evidence": "rate"
+    },
+    "qoi_convergence_multilevel": {
+     "verdict": "PASS",
+     "reason": "5 levels monotone, fitted p=2.08 (leave-one-out 1.85-2.20), U_fine=0.07% vs tol 2.00%",
+     "label": null,
+     "evidence": "rate"
+    },
+    "singular_order": {
+     "verdict": "PASS",
+     "reason": "fitted order 2.084 vs theory >= 1.354 (lam = 0.6772, tol 0.15)",
+     "label": null,
+     "evidence": null
+    },
+    "strategy_robustness": {
+     "verdict": "PASS",
+     "reason": "spread across strategies 0.560% vs tol 2.00%",
+     "label": null,
+     "evidence": null
+    },
+    "anchored_robustness": {
+     "verdict": "PASS",
+     "reason": "max deviation from Richardson extrapolate 0.612% vs tol 2.00%",
+     "label": null,
+     "evidence": null
+    }
+   },
+   "limit": 0.19045996152206648,
+   "U": 0.000697100849348227,
+   "crosscheck": "cross_checked",
+   "gap_rel": 0.00018617951362464842,
+   "final": "CERTIFIED"
+  },
+  "peak_von_mises": {
+   "verdict": "FAIL",
+   "evidence": "none",
+   "class": "pointwise_peak",
+   "finest": 0.6282025408662161,
+   "checks": {
+    "qoi_convergence": {
+     "verdict": "FAIL",
+     "reason": "divergent: successive differences do not decrease",
+     "label": null,
+     "evidence": "none"
+    },
+    "qoi_convergence_multilevel": {
+     "verdict": "FAIL",
+     "reason": "no rate from 5 levels (failed: order_window, leave_one_out; fitted p=0.05) and finest-three spread 33.040% exceeds 1.00%",
+     "label": null,
+     "evidence": "none"
+    },
+    "singular_order": {
+     "verdict": "PASS",
+     "reason": "log-log slope of the peak -0.372 vs theory = -0.323 (lam = 0.6772, tol 0.15)",
+     "label": null,
+     "evidence": null
+    },
+    "strategy_robustness": {
+     "verdict": "FAIL",
+     "reason": "spread across strategies 61.350% vs tol 2.00%",
+     "label": null,
+     "evidence": null
+    },
+    "anchored_robustness": {
+     "verdict": "INCONCLUSIVE",
+     "reason": "refinement family not converged (3-level: FAIL, 5-level: FAIL), so there is no limit to anchor the strategies to; uninformative",
+     "label": null,
+     "evidence": null
+    }
+   }
+  }
+ },
+ "graded": {
+  "strain_energy": {
+   "verdict": "PASS",
+   "evidence": "rate",
+   "finest": 12.02079347738257,
+   "fit_order": 2.8790246756551707,
+   "limit": 12.020778506608432,
+   "U": 5.006176723980903e-06,
+   "class": "global",
+   "checks": {},
+   "crosscheck": "cross_checked",
+   "gap_rel": 5.082507229387693e-06,
+   "final": "CERTIFIED"
+  },
+  "v_tip_centre": {
+   "verdict": "PASS",
+   "evidence": "rate",
+   "finest": 23.967741122041627,
+   "fit_order": 4.451007713228579,
+   "limit": 23.967739667921702,
+   "U": 2.4533206604045023e-07,
+   "class": "displacement",
+   "checks": {},
+   "crosscheck": "independent_unconverged",
+   "gap_rel": null,
+   "final": "INCONCLUSIVE"
+  },
+  "corner0_gk_avg_von_mises": {
+   "verdict": "PASS",
+   "evidence": "band",
+   "finest": 0.08562226717500758,
+   "fit_order": 6.7311353375155605,
+   "class": "region_average",
+   "checks": {}
+  },
+  "corner1_gk_avg_von_mises": {
+   "verdict": "PASS",
+   "evidence": "band",
+   "finest": 0.1494932752981597,
+   "fit_order": 14.729363747157546,
+   "class": "region_average",
+   "checks": {}
+  },
+  "corner2_gk_avg_von_mises": {
+   "verdict": "PASS",
+   "evidence": "band",
+   "finest": 0.19065602215335564,
+   "fit_order": 5.748116272433195,
+   "class": "region_average",
+   "checks": {}
+  },
+  "peak_von_mises": {
+   "verdict": "FAIL",
+   "evidence": "none",
+   "finest": 15.924442242516506,
+   "fit_order": 0.050000001446839366,
+   "class": "pointwise_peak",
+   "checks": {}
+  }
+ },
+ "diagnosis": {
+  "strain_energy": {
+   "supported": [
+    "D4"
+   ],
+   "diagnosis": [
+    "numerical discretization"
+   ],
+   "open": [
+    "P1",
+    "S1",
+    "S2"
+   ],
+   "tests": [
+    {
+     "id": "P1",
+     "class": "mathematical/physical",
+     "status": "needs data",
+     "evidence": "no deformation measures stored",
+     "next_action": "record min det F and the largest principal stretch",
+     "cost": "seconds per level",
+     "remedy": null
+    },
+    {
+     "id": "D4",
+     "class": "numerical discretization",
+     "status": "supported",
+     "evidence": "pairwise orders 3.85, 2.26, 1.53: still drifting (falling by 2.33); the asymptotic order is not yet reached",
+     "next_action": "add a finer level",
+     "cost": "see the adaptive controller",
+     "remedy": null
+    },
+    {
+     "id": "S1",
+     "class": "solver/implementation",
+     "status": "needs data",
+     "evidence": "direct sparse solver; no tolerance to vary",
+     "next_action": "re-solve one level at a 100x tighter Newton tolerance and compare",
+     "cost": "minutes",
+     "remedy": null
+    },
+    {
+     "id": "S2",
+     "class": "solver/implementation",
+     "status": "needs data",
+     "evidence": "PARDISO direct not cross-checked",
+     "next_action": "re-solve one level with a direct solver",
+     "cost": "minutes",
+     "remedy": null
+    },
+    {
+     "id": "S3",
+     "class": "solver/implementation",
+     "status": "refuted",
+     "evidence": "automatic MMS (mms_auto): Q2 PASS, P2 PASS",
+     "next_action": null,
+     "cost": null,
+     "remedy": null
+    }
+   ]
+  },
+  "corner1_gk_avg_von_mises": {
+   "supported": [
+    "D4"
+   ],
+   "diagnosis": [
+    "numerical discretization"
+   ],
+   "open": [
+    "P1",
+    "S1",
+    "S2",
+    "Q2"
+   ],
+   "tests": [
+    {
+     "id": "P1",
+     "class": "mathematical/physical",
+     "status": "needs data",
+     "evidence": "no deformation measures stored",
+     "next_action": "record min det F and the largest principal stretch",
+     "cost": "seconds per level",
+     "remedy": null
+    },
+    {
+     "id": "D3",
+     "class": "numerical discretization",
+     "status": "refuted",
+     "evidence": "nu = 0.3333333333333333: far from incompressibility",
+     "next_action": null,
+     "cost": null,
+     "remedy": null
+    },
+    {
+     "id": "D4",
+     "class": "numerical discretization",
+     "status": "supported",
+     "evidence": "increments over the finest five levels shrink (0.000544 -> 8.38e-06) with 1 sign change(s): the sequence may still enter the asymptotic range",
+     "next_action": "add a finer level",
+     "cost": "see the adaptive controller",
+     "remedy": null
+    },
+    {
+     "id": "S1",
+     "class": "solver/implementation",
+     "status": "needs data",
+     "evidence": "direct sparse solver; no tolerance to vary",
+     "next_action": "re-solve one level at a 100x tighter Newton tolerance and compare",
+     "cost": "minutes",
+     "remedy": null
+    },
+    {
+     "id": "S2",
+     "class": "solver/implementation",
+     "status": "needs data",
+     "evidence": "PARDISO direct not cross-checked",
+     "next_action": "re-solve one level with a direct solver",
+     "cost": "minutes",
+     "remedy": null
+    },
+    {
+     "id": "S3",
+     "class": "solver/implementation",
+     "status": "refuted",
+     "evidence": "automatic MMS (mms_auto): Q2 PASS, P2 PASS",
+     "next_action": null,
+     "cost": null,
+     "remedy": null
+    },
+    {
+     "id": "Q2",
+     "class": "QoI/post-processing",
+     "status": "needs data",
+     "evidence": "no signed components of the same region evaluated",
+     "next_action": "evaluate the signed stress components over the same region",
+     "cost": "seconds",
+     "remedy": null
+    }
+   ]
+  },
+  "peak_von_mises": {
+   "supported": [
+    "M1"
+   ],
+   "diagnosis": [
+    "mathematical/physical"
+   ],
+   "open": [
+    "P1",
+    "S1",
+    "S2"
+   ],
+   "tests": [
+    {
+     "id": "M1",
+     "class": "mathematical/physical",
+     "status": "supported",
+     "evidence": "peak grows like h^-0.372; theory h^(lambda-1) = h^-0.323 (lambda = 0.6772)",
+     "next_action": null,
+     "cost": null,
+     "remedy": "not a usable reference value: no finite limit exists; use energy, displacements or region averages, or a singular-field quantity (stress-intensity factor)"
+    },
+    {
+     "id": "P1",
+     "class": "mathematical/physical",
+     "status": "needs data",
+     "evidence": "no deformation measures stored",
+     "next_action": "record min det F and the largest principal stretch",
+     "cost": "seconds per level",
+     "remedy": null
+    },
+    {
+     "id": "D3",
+     "class": "numerical discretization",
+     "status": "refuted",
+     "evidence": "nu = 0.3333333333333333: far from incompressibility",
+     "next_action": null,
+     "cost": null,
+     "remedy": null
+    },
+    {
+     "id": "D4",
+     "class": "numerical discretization",
+     "status": "refuted",
+     "evidence": "increments over the finest five levels do not settle (0 sign changes, last/first 1.73)",
+     "next_action": null,
+     "cost": null,
+     "remedy": null
+    },
+    {
+     "id": "S1",
+     "class": "solver/implementation",
+     "status": "needs data",
+     "evidence": "direct sparse solver; no tolerance to vary",
+     "next_action": "re-solve one level at a 100x tighter Newton tolerance and compare",
+     "cost": "minutes",
+     "remedy": null
+    },
+    {
+     "id": "S2",
+     "class": "solver/implementation",
+     "status": "needs data",
+     "evidence": "PARDISO direct not cross-checked",
+     "next_action": "re-solve one level with a direct solver",
+     "cost": "minutes",
+     "remedy": null
+    },
+    {
+     "id": "S3",
+     "class": "solver/implementation",
+     "status": "refuted",
+     "evidence": "automatic MMS (mms_auto): Q2 PASS, P2 PASS",
+     "next_action": null,
+     "cost": null,
+     "remedy": null
+    }
+   ]
+  }
+ },
+ "experiments": [
+  {
+   "quantity": "peak_von_mises",
+   "conclusion": "not verifiable",
+   "justification": "a corner exponent 0.6772 < 1: the stress is unbounded (r^(lam-1)), the peak grows with refinement; no experiment can certify it"
+  },
+  {
+   "k": 1,
+   "action": "graded_meshes",
+   "confirmed": false
+  },
+  {
+   "k": 2,
+   "action": "finer_graded_level",
+   "confirmed": false
+  },
+  {
+   "k": 3,
+   "action": "finer_graded_level",
+   "confirmed": false
+  },
+  {
+   "k": 4,
+   "action": "finer_independent_level",
+   "confirmed": true
+  }
+ ]
+}

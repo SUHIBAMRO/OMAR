@@ -26587,4 +26587,12 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   is reported as uninformative, with the error spread per level as a supporting measure labelled post hoc.
 - 2026-11-30 POST HOC carry on Omar's request (approved the LLM cost, ~USD 1 each): the two feasible
   2D Cook papers seen in round 11 (OA_W7117569490, OA_W2763229881) run with the frozen carry rule of
-  round 10 (carry_posthoc.py; record benchmark_search_runs/posthoc_carry_<stamp>.json). RUNNING.
+  round 10 (carry_posthoc.py; record benchmark_search_runs/posthoc_carry_20261130_170447.json). DONE,
+  USD 0.53 in total. Both are the standard Cook membrane (linear, E = 1, nu = 1/3, total load 1) and are
+  detected as duplicates of cook_linear (no new problem). OA_W7117569490: 4 verified (strain energy
+  12.0208, v at (48, 60) 25.187, two corner averages), 2 open. OA_W2763229881: 3 verified (v at (48, 52)
+  23.9623 +- 0.0076; the paper gives 23.9642, inside U), strain energy open (cook_linear: 12.0208; the
+  paper cites 12.015 from its ref [44], 0.05% lower). One human intervention in each: the traction
+  1/16 is a declared assumption (paper 1 states t = (0, 1) N/mm but quotes the reference for total load
+  1; paper 2 gives F = 1 as a resultant) and the sensitivity step asks a person to confirm it. First
+  real use of the strategy selection in the loop: intensity both times (equal predictions / same corners).
