@@ -1,0 +1,881 @@
+{
+ "n_scored": 39,
+ "n_cases": 48,
+ "S1_within_1.5": {
+  "value": 0.9743589743589743,
+  "confirmed": true
+ },
+ "S2_prediction_within_3": {
+  "value": 0.8717948717948718,
+  "confirmed": true
+ },
+ "S3_graded_at_1e-4": {
+  "by_problem": {
+   "rs_cook_linear": [
+    "all_singular"
+   ],
+   "rs_cooks_membrane_linear_elastic_plane_strain_E1_nu0.3": [],
+   "rs_l_shaped_bracket_top_pressure_g2d": [
+    "intensity",
+    "intensity"
+   ],
+   "rs_plate_square_cutout_quarter_g2d": [
+    "intensity",
+    "intensity"
+   ],
+   "rs_stepped_plate_tension_g2d": [
+    "intensity",
+    "intensity",
+    "intensity"
+   ],
+   "rs_t_bracket_g2d": [
+    "intensity",
+    "intensity"
+   ]
+  },
+  "confirmed": true
+ },
+ "S4_uniform_at_1e-2": {
+  "by_problem": {
+   "rs_cook_linear": [
+    "uniform",
+    "uniform"
+   ],
+   "rs_cooks_membrane_linear_elastic_plane_strain_E1_nu0.3": [
+    "uniform",
+    "uniform",
+    "uniform"
+   ],
+   "rs_l_shaped_bracket_top_pressure_g2d": [
+    "uniform",
+    "uniform"
+   ],
+   "rs_plate_square_cutout_quarter_g2d": [
+    "uniform",
+    "uniform",
+    "uniform"
+   ],
+   "rs_stepped_plate_tension_g2d": [
+    "uniform",
+    "uniform",
+    "uniform"
+   ],
+   "rs_t_bracket_g2d": [
+    "uniform",
+    "intensity",
+    "intensity"
+   ]
+  },
+  "confirmed": true
+ },
+ "S5_never_fails_when_other_reaches": {
+  "confirmed": true
+ },
+ "cases": [
+  {
+   "problem": "rs_cook_linear",
+   "qoi": "strain_energy",
+   "tol": 0.01,
+   "scored": true,
+   "choice": "uniform",
+   "actual": {
+    "uniform": 306.0,
+    "intensity": 466.0,
+    "all_singular": 594.0
+   },
+   "best": "uniform",
+   "best_cost": 306.0,
+   "chosen_cost": 306.0,
+   "within_1.5": true,
+   "predicted_N": 50.395085886275524,
+   "prediction_within_3": false,
+   "chosen_fails_other_reaches": false
+  },
+  {
+   "problem": "rs_cook_linear",
+   "qoi": "strain_energy",
+   "tol": 0.001,
+   "scored": true,
+   "choice": "intensity",
+   "actual": {
+    "uniform": 1319.7894383871383,
+    "intensity": 778.87968492407,
+    "all_singular": 905.1271187622311
+   },
+   "best": "intensity",
+   "best_cost": 778.87968492407,
+   "chosen_cost": 778.87968492407,
+   "within_1.5": true,
+   "predicted_N": 574.4279310054548,
+   "prediction_within_3": true,
+   "chosen_fails_other_reaches": false
+  },
+  {
+   "problem": "rs_cook_linear",
+   "qoi": "strain_energy",
+   "tol": 0.0001,
+   "scored": true,
+   "choice": "all_singular",
+   "actual": {
+    "uniform": 28224.72677523818,
+    "intensity": 4241.442593693075,
+    "all_singular": 4631.255043473905
+   },
+   "best": "intensity",
+   "best_cost": 4241.442593693075,
+   "chosen_cost": 4631.255043473905,
+   "within_1.5": true,
+   "predicted_N": 4152.636766969466,
+   "prediction_within_3": true,
+   "chosen_fails_other_reaches": false
+  },
+  {
+   "problem": "rs_cook_linear",
+   "qoi": "v_C",
+   "tol": 0.01,
+   "scored": true,
+   "choice": "uniform",
+   "actual": {
+    "uniform": 306.0,
+    "intensity": 466.0,
+    "all_singular": 594.0
+   },
+   "best": "uniform",
+   "best_cost": 306.0,
+   "chosen_cost": 306.0,
+   "within_1.5": true,
+   "predicted_N": 40.85058629831291,
+   "prediction_within_3": false,
+   "chosen_fails_other_reaches": false
+  },
+  {
+   "problem": "rs_cook_linear",
+   "qoi": "v_C",
+   "tol": 0.001,
+   "scored": true,
+   "choice": "intensity",
+   "actual": {
+    "uniform": 1138.8435503598519,
+    "intensity": 630.5282442477582,
+    "all_singular": 594.0
+   },
+   "best": "all_singular",
+   "best_cost": 594.0,
+   "chosen_cost": 630.5282442477582,
+   "within_1.5": true,
+   "predicted_N": 349.1645959225922,
+   "prediction_within_3": true,
+   "chosen_fails_other_reaches": false
+  },
+  {
+   "problem": "rs_cook_linear",
+   "qoi": "v_C",
+   "tol": 0.0001,
+   "scored": false,
+   "why": "no reference with U <= tol/10"
+  },
+  {
+   "problem": "rs_cooks_membrane_linear_elastic_plane_strain_E1_nu0.3",
+   "qoi": "strain_energy",
+   "tol": 0.01,
+   "scored": true,
+   "choice": "uniform",
+   "actual": {
+    "uniform": 234.0,
+    "intensity": 410.0,
+    "all_singular": 490.0
+   },
+   "best": "uniform",
+   "best_cost": 234.0,
+   "chosen_cost": 234.0,
+   "within_1.5": true,
+   "predicted_N": 72.19964785936703,
+   "prediction_within_3": false,
+   "chosen_fails_other_reaches": false
+  },
+  {
+   "problem": "rs_cooks_membrane_linear_elastic_plane_strain_E1_nu0.3",
+   "qoi": "strain_energy",
+   "tol": 0.001,
+   "scored": true,
+   "choice": "intensity",
+   "actual": {
+    "uniform": 2108.340151577561,
+    "intensity": 704.879739712646,
+    "all_singular": 1068.25385227788
+   },
+   "best": "intensity",
+   "best_cost": 704.879739712646,
+   "chosen_cost": 704.879739712646,
+   "within_1.5": true,
+   "predicted_N": 743.7916980511485,
+   "prediction_within_3": true,
+   "chosen_fails_other_reaches": false
+  },
+  {
+   "problem": "rs_cooks_membrane_linear_elastic_plane_strain_E1_nu0.3",
+   "qoi": "strain_energy",
+   "tol": 0.0001,
+   "scored": false,
+   "why": "no reference with U <= tol/10"
+  },
+  {
+   "problem": "rs_cooks_membrane_linear_elastic_plane_strain_E1_nu0.3",
+   "qoi": "v_top_right_corner",
+   "tol": 0.01,
+   "scored": true,
+   "choice": "uniform",
+   "actual": {
+    "uniform": 451.7142241982159,
+    "intensity": 452.40881306097776,
+    "all_singular": 820.369024168482
+   },
+   "best": "uniform",
+   "best_cost": 451.7142241982159,
+   "chosen_cost": 451.7142241982159,
+   "within_1.5": true,
+   "predicted_N": 349.23998824589216,
+   "prediction_within_3": true,
+   "chosen_fails_other_reaches": false
+  },
+  {
+   "problem": "rs_cooks_membrane_linear_elastic_plane_strain_E1_nu0.3",
+   "qoi": "v_top_right_corner",
+   "tol": 0.001,
+   "scored": false,
+   "why": "no reference with U <= tol/10"
+  },
+  {
+   "problem": "rs_cooks_membrane_linear_elastic_plane_strain_E1_nu0.3",
+   "qoi": "v_top_right_corner",
+   "tol": 0.0001,
+   "scored": false,
+   "why": "no reference with U <= tol/10"
+  },
+  {
+   "problem": "rs_cooks_membrane_linear_elastic_plane_strain_E1_nu0.3",
+   "qoi": "u_top_right_corner",
+   "tol": 0.01,
+   "scored": true,
+   "choice": "uniform",
+   "actual": {
+    "uniform": 781.6507180355454,
+    "intensity": 936.7574926737854,
+    "all_singular": 2334.6299625941797
+   },
+   "best": "uniform",
+   "best_cost": 781.6507180355454,
+   "chosen_cost": 781.6507180355454,
+   "within_1.5": true,
+   "predicted_N": 608.151733922322,
+   "prediction_within_3": true,
+   "chosen_fails_other_reaches": false
+  },
+  {
+   "problem": "rs_cooks_membrane_linear_elastic_plane_strain_E1_nu0.3",
+   "qoi": "u_top_right_corner",
+   "tol": 0.001,
+   "scored": false,
+   "why": "no reference with U <= tol/10"
+  },
+  {
+   "problem": "rs_cooks_membrane_linear_elastic_plane_strain_E1_nu0.3",
+   "qoi": "u_top_right_corner",
+   "tol": 0.0001,
+   "scored": false,
+   "why": "no reference with U <= tol/10"
+  },
+  {
+   "problem": "rs_t_bracket_g2d",
+   "qoi": "strain_energy",
+   "tol": 0.01,
+   "scored": true,
+   "choice": "uniform",
+   "actual": {
+    "uniform": 978.9335766645281,
+    "intensity": 964.0900243249474,
+    "all_singular": 1055.9806074177814
+   },
+   "best": "intensity",
+   "best_cost": 964.0900243249474,
+   "chosen_cost": 978.9335766645281,
+   "within_1.5": true,
+   "predicted_N": 720.3075527320927,
+   "prediction_within_3": true,
+   "chosen_fails_other_reaches": false
+  },
+  {
+   "problem": "rs_t_bracket_g2d",
+   "qoi": "strain_energy",
+   "tol": 0.001,
+   "scored": true,
+   "choice": "intensity",
+   "actual": {
+    "uniform": 51788.49665104714,
+    "intensity": 3039.1656572500024,
+    "all_singular": 3273.2374124200005
+   },
+   "best": "intensity",
+   "best_cost": 3039.1656572500024,
+   "chosen_cost": 3039.1656572500024,
+   "within_1.5": true,
+   "predicted_N": 2849.064902984848,
+   "prediction_within_3": true,
+   "chosen_fails_other_reaches": false
+  },
+  {
+   "problem": "rs_t_bracket_g2d",
+   "qoi": "strain_energy",
+   "tol": 0.0001,
+   "scored": true,
+   "choice": "intensity",
+   "actual": {
+    "uniform": Infinity,
+    "intensity": 8745.375079868574,
+    "all_singular": 9293.46312750984
+   },
+   "best": "intensity",
+   "best_cost": 8745.375079868574,
+   "chosen_cost": 8745.375079868574,
+   "within_1.5": true,
+   "predicted_N": 9009.534295078774,
+   "prediction_within_3": true,
+   "chosen_fails_other_reaches": false
+  },
+  {
+   "problem": "rs_t_bracket_g2d",
+   "qoi": "v_left_tip",
+   "tol": 0.01,
+   "scored": true,
+   "choice": "intensity",
+   "actual": {
+    "uniform": 1840.3738515593757,
+    "intensity": 802.0,
+    "all_singular": 933.3399785565742
+   },
+   "best": "intensity",
+   "best_cost": 802.0,
+   "chosen_cost": 802.0,
+   "within_1.5": true,
+   "predicted_N": 975.7311092883835,
+   "prediction_within_3": true,
+   "chosen_fails_other_reaches": false
+  },
+  {
+   "problem": "rs_t_bracket_g2d",
+   "qoi": "v_left_tip",
+   "tol": 0.001,
+   "scored": true,
+   "choice": "intensity",
+   "actual": {
+    "uniform": Infinity,
+    "intensity": 3181.9304338772445,
+    "all_singular": 1890.9610454763067
+   },
+   "best": "all_singular",
+   "best_cost": 1890.9610454763067,
+   "chosen_cost": 3181.9304338772445,
+   "within_1.5": false,
+   "predicted_N": 3085.5326892339667,
+   "prediction_within_3": true,
+   "chosen_fails_other_reaches": false
+  },
+  {
+   "problem": "rs_t_bracket_g2d",
+   "qoi": "v_left_tip",
+   "tol": 0.0001,
+   "scored": true,
+   "choice": "intensity",
+   "actual": {
+    "uniform": Infinity,
+    "intensity": 10274.750184628503,
+    "all_singular": 10845.608472962074
+   },
+   "best": "intensity",
+   "best_cost": 10274.750184628503,
+   "chosen_cost": 10274.750184628503,
+   "within_1.5": true,
+   "predicted_N": 9757.311092883836,
+   "prediction_within_3": true,
+   "chosen_fails_other_reaches": false
+  },
+  {
+   "problem": "rs_t_bracket_g2d",
+   "qoi": "u_left_top",
+   "tol": 0.01,
+   "scored": true,
+   "choice": "intensity",
+   "actual": {
+    "uniform": 16338.73069114379,
+    "intensity": 1697.626913065831,
+    "all_singular": 1616.618369226871
+   },
+   "best": "all_singular",
+   "best_cost": 1616.618369226871,
+   "chosen_cost": 1697.626913065831,
+   "within_1.5": true,
+   "predicted_N": 1754.941180310294,
+   "prediction_within_3": true,
+   "chosen_fails_other_reaches": false
+  },
+  {
+   "problem": "rs_t_bracket_g2d",
+   "qoi": "u_left_top",
+   "tol": 0.001,
+   "scored": true,
+   "choice": "intensity",
+   "actual": {
+    "uniform": Infinity,
+    "intensity": 5712.290294229983,
+    "all_singular": 7464.070573341452
+   },
+   "best": "intensity",
+   "best_cost": 5712.290294229983,
+   "chosen_cost": 5712.290294229983,
+   "within_1.5": true,
+   "predicted_N": 5549.611289404769,
+   "prediction_within_3": true,
+   "chosen_fails_other_reaches": false
+  },
+  {
+   "problem": "rs_t_bracket_g2d",
+   "qoi": "u_left_top",
+   "tol": 0.0001,
+   "scored": false,
+   "why": "no reference with U <= tol/10"
+  },
+  {
+   "problem": "rs_stepped_plate_tension_g2d",
+   "qoi": "strain_energy",
+   "tol": 0.01,
+   "scored": true,
+   "choice": "uniform",
+   "actual": {
+    "uniform": 787.0234448511486,
+    "intensity": 758.7189947223495,
+    "all_singular": 758.7189947223495
+   },
+   "best": "intensity",
+   "best_cost": 758.7189947223495,
+   "chosen_cost": 787.0234448511486,
+   "within_1.5": true,
+   "predicted_N": 548.6797472910487,
+   "prediction_within_3": true,
+   "chosen_fails_other_reaches": false
+  },
+  {
+   "problem": "rs_stepped_plate_tension_g2d",
+   "qoi": "strain_energy",
+   "tol": 0.001,
+   "scored": true,
+   "choice": "intensity",
+   "actual": {
+    "uniform": Infinity,
+    "intensity": 2265.8375603255304,
+    "all_singular": 2265.8375603255304
+   },
+   "best": "intensity",
+   "best_cost": 2265.8375603255304,
+   "chosen_cost": 2265.8375603255304,
+   "within_1.5": true,
+   "predicted_N": 2497.179614581247,
+   "prediction_within_3": true,
+   "chosen_fails_other_reaches": false
+  },
+  {
+   "problem": "rs_stepped_plate_tension_g2d",
+   "qoi": "strain_energy",
+   "tol": 0.0001,
+   "scored": true,
+   "choice": "intensity",
+   "actual": {
+    "uniform": Infinity,
+    "intensity": 9229.657599577053,
+    "all_singular": 9229.657599577053
+   },
+   "best": "intensity",
+   "best_cost": 9229.657599577053,
+   "chosen_cost": 9229.657599577053,
+   "within_1.5": true,
+   "predicted_N": 7896.77530861816,
+   "prediction_within_3": true,
+   "chosen_fails_other_reaches": false
+  },
+  {
+   "problem": "rs_stepped_plate_tension_g2d",
+   "qoi": "u_tip_top",
+   "tol": 0.01,
+   "scored": true,
+   "choice": "uniform",
+   "actual": {
+    "uniform": 851.7340154059291,
+    "intensity": 792.6027917675013,
+    "all_singular": 792.6027917675013
+   },
+   "best": "intensity",
+   "best_cost": 792.6027917675013,
+   "chosen_cost": 851.7340154059291,
+   "within_1.5": true,
+   "predicted_N": 634.8432113963726,
+   "prediction_within_3": true,
+   "chosen_fails_other_reaches": false
+  },
+  {
+   "problem": "rs_stepped_plate_tension_g2d",
+   "qoi": "u_tip_top",
+   "tol": 0.001,
+   "scored": true,
+   "choice": "intensity",
+   "actual": {
+    "uniform": Infinity,
+    "intensity": 2509.0425688259297,
+    "all_singular": 2509.0425688259297
+   },
+   "best": "intensity",
+   "best_cost": 2509.0425688259297,
+   "chosen_cost": 2509.0425688259297,
+   "within_1.5": true,
+   "predicted_N": 2649.0809378952354,
+   "prediction_within_3": true,
+   "chosen_fails_other_reaches": false
+  },
+  {
+   "problem": "rs_stepped_plate_tension_g2d",
+   "qoi": "u_tip_top",
+   "tol": 0.0001,
+   "scored": true,
+   "choice": "intensity",
+   "actual": {
+    "uniform": Infinity,
+    "intensity": 9723.652503436586,
+    "all_singular": 9723.652503436586
+   },
+   "best": "intensity",
+   "best_cost": 9723.652503436586,
+   "chosen_cost": 9723.652503436586,
+   "within_1.5": true,
+   "predicted_N": 8377.129469884001,
+   "prediction_within_3": true,
+   "chosen_fails_other_reaches": false
+  },
+  {
+   "problem": "rs_stepped_plate_tension_g2d",
+   "qoi": "v_tip_bottom",
+   "tol": 0.01,
+   "scored": true,
+   "choice": "uniform",
+   "actual": {
+    "uniform": 733.4722209454397,
+    "intensity": 737.6783228298466,
+    "all_singular": 737.6783228298466
+   },
+   "best": "uniform",
+   "best_cost": 733.4722209454397,
+   "chosen_cost": 733.4722209454397,
+   "within_1.5": true,
+   "predicted_N": 493.9951322166011,
+   "prediction_within_3": true,
+   "chosen_fails_other_reaches": false
+  },
+  {
+   "problem": "rs_stepped_plate_tension_g2d",
+   "qoi": "v_tip_bottom",
+   "tol": 0.001,
+   "scored": true,
+   "choice": "intensity",
+   "actual": {
+    "uniform": Infinity,
+    "intensity": 2407.991126464357,
+    "all_singular": 2407.991126464357
+   },
+   "best": "intensity",
+   "best_cost": 2407.991126464357,
+   "chosen_cost": 2407.991126464357,
+   "within_1.5": true,
+   "predicted_N": 2498.051861173739,
+   "prediction_within_3": true,
+   "chosen_fails_other_reaches": false
+  },
+  {
+   "problem": "rs_stepped_plate_tension_g2d",
+   "qoi": "v_tip_bottom",
+   "tol": 0.0001,
+   "scored": true,
+   "choice": "intensity",
+   "actual": {
+    "uniform": Infinity,
+    "intensity": 8771.943283185541,
+    "all_singular": 8771.943283185541
+   },
+   "best": "intensity",
+   "best_cost": 8771.943283185541,
+   "chosen_cost": 8771.943283185541,
+   "within_1.5": true,
+   "predicted_N": 7899.533594531755,
+   "prediction_within_3": true,
+   "chosen_fails_other_reaches": false
+  },
+  {
+   "problem": "rs_l_shaped_bracket_top_pressure_g2d",
+   "qoi": "strain_energy",
+   "tol": 0.01,
+   "scored": true,
+   "choice": "uniform",
+   "actual": {
+    "uniform": 274.0,
+    "intensity": 738.0,
+    "all_singular": 738.0
+   },
+   "best": "uniform",
+   "best_cost": 274.0,
+   "chosen_cost": 274.0,
+   "within_1.5": true,
+   "predicted_N": 13.741268007482144,
+   "prediction_within_3": false,
+   "chosen_fails_other_reaches": false
+  },
+  {
+   "problem": "rs_l_shaped_bracket_top_pressure_g2d",
+   "qoi": "strain_energy",
+   "tol": 0.001,
+   "scored": true,
+   "choice": "intensity",
+   "actual": {
+    "uniform": 907.2797580026637,
+    "intensity": 1200.5294903549225,
+    "all_singular": 1200.5294903549225
+   },
+   "best": "uniform",
+   "best_cost": 907.2797580026637,
+   "chosen_cost": 1200.5294903549225,
+   "within_1.5": true,
+   "predicted_N": 643.6019098351497,
+   "prediction_within_3": true,
+   "chosen_fails_other_reaches": false
+  },
+  {
+   "problem": "rs_l_shaped_bracket_top_pressure_g2d",
+   "qoi": "strain_energy",
+   "tol": 0.0001,
+   "scored": true,
+   "choice": "intensity",
+   "actual": {
+    "uniform": 36117.47763947469,
+    "intensity": 2028.1881271172101,
+    "all_singular": 2028.1881271172101
+   },
+   "best": "intensity",
+   "best_cost": 2028.1881271172101,
+   "chosen_cost": 2028.1881271172101,
+   "within_1.5": true,
+   "predicted_N": 2035.2479415133973,
+   "prediction_within_3": true,
+   "chosen_fails_other_reaches": false
+  },
+  {
+   "problem": "rs_l_shaped_bracket_top_pressure_g2d",
+   "qoi": "v_top_left",
+   "tol": 0.01,
+   "scored": true,
+   "choice": "uniform",
+   "actual": {
+    "uniform": 274.0,
+    "intensity": 899.4738005373741,
+    "all_singular": 899.4738005373741
+   },
+   "best": "uniform",
+   "best_cost": 274.0,
+   "chosen_cost": 274.0,
+   "within_1.5": true,
+   "predicted_N": 45.52231924066147,
+   "prediction_within_3": false,
+   "chosen_fails_other_reaches": false
+  },
+  {
+   "problem": "rs_l_shaped_bracket_top_pressure_g2d",
+   "qoi": "v_top_left",
+   "tol": 0.001,
+   "scored": true,
+   "choice": "intensity",
+   "actual": {
+    "uniform": 3121.2314267347097,
+    "intensity": 1489.5418033558904,
+    "all_singular": 1489.5418033558904
+   },
+   "best": "intensity",
+   "best_cost": 1489.5418033558904,
+   "chosen_cost": 1489.5418033558904,
+   "within_1.5": true,
+   "predicted_N": 1059.6484964250317,
+   "prediction_within_3": true,
+   "chosen_fails_other_reaches": false
+  },
+  {
+   "problem": "rs_l_shaped_bracket_top_pressure_g2d",
+   "qoi": "v_top_left",
+   "tol": 0.0001,
+   "scored": true,
+   "choice": "intensity",
+   "actual": {
+    "uniform": Infinity,
+    "intensity": 3165.1776739954435,
+    "all_singular": 3165.1776739954435
+   },
+   "best": "intensity",
+   "best_cost": 3165.1776739954435,
+   "chosen_cost": 3165.1776739954435,
+   "within_1.5": true,
+   "predicted_N": 3350.9027678758903,
+   "prediction_within_3": true,
+   "chosen_fails_other_reaches": false
+  },
+  {
+   "problem": "rs_plate_square_cutout_quarter_g2d",
+   "qoi": "strain_energy",
+   "tol": 0.01,
+   "scored": true,
+   "choice": "uniform",
+   "actual": {
+    "uniform": 290.0,
+    "intensity": 386.0,
+    "all_singular": 386.0
+   },
+   "best": "uniform",
+   "best_cost": 290.0,
+   "chosen_cost": 290.0,
+   "within_1.5": true,
+   "predicted_N": 107.8623003344447,
+   "prediction_within_3": true,
+   "chosen_fails_other_reaches": false
+  },
+  {
+   "problem": "rs_plate_square_cutout_quarter_g2d",
+   "qoi": "strain_energy",
+   "tol": 0.001,
+   "scored": true,
+   "choice": "intensity",
+   "actual": {
+    "uniform": 5880.775592666763,
+    "intensity": 1038.686650991649,
+    "all_singular": 1038.686650991649
+   },
+   "best": "intensity",
+   "best_cost": 1038.686650991649,
+   "chosen_cost": 1038.686650991649,
+   "within_1.5": true,
+   "predicted_N": 807.4582094925578,
+   "prediction_within_3": true,
+   "chosen_fails_other_reaches": false
+  },
+  {
+   "problem": "rs_plate_square_cutout_quarter_g2d",
+   "qoi": "strain_energy",
+   "tol": 0.0001,
+   "scored": true,
+   "choice": "intensity",
+   "actual": {
+    "uniform": Infinity,
+    "intensity": 2659.147057324403,
+    "all_singular": 2659.147057324403
+   },
+   "best": "intensity",
+   "best_cost": 2659.147057324403,
+   "chosen_cost": 2659.147057324403,
+   "within_1.5": true,
+   "predicted_N": 2553.4070573978743,
+   "prediction_within_3": true,
+   "chosen_fails_other_reaches": false
+  },
+  {
+   "problem": "rs_plate_square_cutout_quarter_g2d",
+   "qoi": "u_right_bottom",
+   "tol": 0.01,
+   "scored": true,
+   "choice": "uniform",
+   "actual": {
+    "uniform": 290.0,
+    "intensity": 386.0,
+    "all_singular": 386.0
+   },
+   "best": "uniform",
+   "best_cost": 290.0,
+   "chosen_cost": 290.0,
+   "within_1.5": true,
+   "predicted_N": 137.4230505105931,
+   "prediction_within_3": true,
+   "chosen_fails_other_reaches": false
+  },
+  {
+   "problem": "rs_plate_square_cutout_quarter_g2d",
+   "qoi": "u_right_bottom",
+   "tol": 0.001,
+   "scored": true,
+   "choice": "intensity",
+   "actual": {
+    "uniform": 7487.551259552505,
+    "intensity": 1158.6200882453868,
+    "all_singular": 1158.6200882453868
+   },
+   "best": "intensity",
+   "best_cost": 1158.6200882453868,
+   "chosen_cost": 1158.6200882453868,
+   "within_1.5": true,
+   "predicted_N": 955.547328673707,
+   "prediction_within_3": true,
+   "chosen_fails_other_reaches": false
+  },
+  {
+   "problem": "rs_plate_square_cutout_quarter_g2d",
+   "qoi": "u_right_bottom",
+   "tol": 0.0001,
+   "scored": true,
+   "choice": "intensity",
+   "actual": {
+    "uniform": Infinity,
+    "intensity": 3046.5836018701652,
+    "all_singular": 3046.5836018701652
+   },
+   "best": "intensity",
+   "best_cost": 3046.5836018701652,
+   "chosen_cost": 3046.5836018701652,
+   "within_1.5": true,
+   "predicted_N": 3021.705970698436,
+   "prediction_within_3": true,
+   "chosen_fails_other_reaches": false
+  },
+  {
+   "problem": "rs_plate_square_cutout_quarter_g2d",
+   "qoi": "v_right_top",
+   "tol": 0.01,
+   "scored": true,
+   "choice": "uniform",
+   "actual": {
+    "uniform": 312.6026674336301,
+    "intensity": 386.0,
+    "all_singular": 386.0
+   },
+   "best": "uniform",
+   "best_cost": 312.6026674336301,
+   "chosen_cost": 312.6026674336301,
+   "within_1.5": true,
+   "predicted_N": 203.93212471994127,
+   "prediction_within_3": true,
+   "chosen_fails_other_reaches": false
+  },
+  {
+   "problem": "rs_plate_square_cutout_quarter_g2d",
+   "qoi": "v_right_top",
+   "tol": 0.001,
+   "scored": false,
+   "why": "no reference with U <= tol/10"
+  },
+  {
+   "problem": "rs_plate_square_cutout_quarter_g2d",
+   "qoi": "v_right_top",
+   "tol": 0.0001,
+   "scored": false,
+   "why": "no reference with U <= tol/10"
+  }
+ ],
+ "preregistration_frozen": "2026-11-30T05:04:19.067442"
+}

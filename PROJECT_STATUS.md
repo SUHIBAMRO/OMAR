@@ -26528,3 +26528,13 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   e) Test: implement KINN (his group's paper) and compare with the GPU FEM solvers; his intuition is
      that FEM beats KINN; the agent must find out independently (pre-register before running).
 - No GPU in the cloud container; GPU benchmarks run on the TU Ilmenau cluster (Omar submits).
+- 2026-11-30 Step 1 (reply point a) DONE: refinement_strategy.py; pre-registered (commit b34dadf) before
+  any solve; score refinement_strategy_score.json = 5/5. 6 problems (Cook PS, Cook PE, T-bracket,
+  stepped plate, L-bracket, square cut-out), 39 of 48 cases scored (reference U <= tol/10).
+  S1 chosen <= 1.5 x cheapest: 97% (38/39; miss: T-bracket v_left_tip 1e-3, 1.68x). S2 predicted
+  N within 3x: 87%. At 1e-2 uniform is cheapest; at 1e-3/1e-4 grading needed (uniform often never
+  reaches 1e-4 by n = 64). Intensity and all_singular close; intensity usually slightly cheaper.
+  Caveats: references come from the same three families (best five-level fit), not independent;
+  geometry2d grades whole coordinate lines, so intensity = all_singular meshes on 3 problems.
+  NOT yet wired into the autonomous loop (proposal: objective "rate recovery" in verification ->
+  all_singular; objective "accuracy at tol" (reference data, platform) -> efficiency selector).
