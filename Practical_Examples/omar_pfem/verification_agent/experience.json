@@ -587,5 +587,31 @@
   "predicted_minutes": 0.5611902152213374,
   "observed_minutes": 0.7252753496170044,
   "file": "experiments/quarter_plate_with_circular_hole_uniaxial_tension_plane_stress_linear_elastic/03_finer_uniform_level.json"
+ },
+ {
+  "problem": "cooks_membrane_linear_elastic_E1_nu1_3",
+  "action": "graded_meshes",
+  "situation": "corner_limited",
+  "quantities": [
+   "corner1_gk_avg_von_mises",
+   "strain_energy",
+   "v_tip"
+  ],
+  "confirmed": false,
+  "predicted_minutes": 0.17857545458413113,
+  "observed_minutes": 0.09949387709299723,
+  "file": "experiments/cooks_membrane_linear_elastic_E1_nu1_3/01_graded_meshes.json"
+ },
+ {
+  "problem": "cooks_membrane_linear_elastic_E1_nu1_3",
+  "action": "finer_graded_level",
+  "situation": "region_average:band_only",
+  "quantities": [
+   "corner1_gk_avg_von_mises"
+  ],
+  "confirmed": false,
+  "predicted_minutes": 2.4077363779290057,
+  "observed_minutes": 0.10525675614674886,
+  "file": "experiments/cooks_membrane_linear_elastic_E1_nu1_3/02_finer_graded_level.json"
  }
 ]
