@@ -1,0 +1,46 @@
+{
+ "preregistration": {
+  "action": "finer_independent_level",
+  "quantities": [
+   "v_tip_centre"
+  ],
+  "situation": "any:independent_unconverged",
+  "justification": "['v_tip_centre'] are rate-certified but their independent P2 sequence has no rate yet",
+  "hypothesis": "the independent sequence is pre-asymptotic; one more level gives it a rate that agrees",
+  "prediction": {
+   "text": "at least one listed quantity becomes cross-checked",
+   "criterion": "any_crosschecked"
+  },
+  "run": {
+   "kind": "p2_level",
+   "n": 64
+  },
+  "cost": {
+   "dof": 16584,
+   "minutes": 0.1499427115140009
+  },
+  "prior": 0.5454545454545454,
+  "prior_n": 9,
+  "score": 0.47433192975014077,
+  "problem": "cooks_membrane_linear_elastic_static_E1_nu1_3_F1",
+  "git_head": "9f87884ee4cd71d5c04be9f00e9ef30082a9b53d",
+  "frozen_utc": "2026-11-30T17:08:27.592944+00:00",
+  "sha256": "616c10070c8388804a8f127b9e13eebf6ba7bc7944e9833be8b5266ceb7c54f1"
+ },
+ "outcome": {
+  "confirmed": true,
+  "observed_minutes": 0.07716026703516642,
+  "after": {
+   "certified": [
+    "corner0_gk_avg_von_mises",
+    "corner2_gk_avg_von_mises",
+    "v_tip_centre"
+   ],
+   "open": [
+    "corner1_gk_avg_von_mises",
+    "peak_von_mises",
+    "strain_energy"
+   ]
+  }
+ }
+}
