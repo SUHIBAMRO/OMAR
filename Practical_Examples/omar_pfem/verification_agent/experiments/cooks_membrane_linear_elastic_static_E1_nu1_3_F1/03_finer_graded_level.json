@@ -1,0 +1,30 @@
+{
+ "preregistration": {
+  "action": "finer_graded_level",
+  "quantities": [
+   "corner1_gk_avg_von_mises"
+  ],
+  "situation": "region_average:band_only",
+  "justification": "corner1_gk_avg_von_mises: region_average:band_only + diagnosis D4 (pre-asymptotic)",
+  "hypothesis": "the sequences are pre-asymptotic; one finer graded level (n = 128) lets the checks decide",
+  "prediction": {
+   "text": "at least one listed quantity becomes certified with a rate and cross-checked",
+   "criterion": "any_certified"
+  },
+  "run": {
+   "kind": "graded_level",
+   "n": 128
+  },
+  "cost": {
+   "dof": 529032,
+   "minutes": 0.7526601041368278
+  },
+  "prior": 0.21052631578947367,
+  "prior_n": 17,
+  "score": 0.12011816512087285,
+  "problem": "cooks_membrane_linear_elastic_static_E1_nu1_3_F1",
+  "git_head": "d97ecad09e4bcfeff6497d40aa48558b2c6aea4d",
+  "frozen_utc": "2026-11-30T17:08:08.900846+00:00",
+  "sha256": "a1d1be70e6dc4a959580104d5d6d98fce38a5a3833e5faa6b2adf971b9c34be6"
+ }
+}
