@@ -111,6 +111,56 @@ def score():
     return out
 
 
+def env_check():
+    """First step of the cluster job: what is installed and which GPU is visible."""
+    import importlib
+    rep = {}
+    for m in ("torch", "torchfem", "tensormesh", "torch_sla", "skfem", "pypardiso", "gmsh", "meshio",
+              "matplotlib", "scipy", "cupy"):
+        try:
+            mod = importlib.import_module(m)
+            rep[m] = getattr(mod, "__version__", "ok")
+        except Exception as e:
+            rep[m] = f"MISSING ({type(e).__name__})"
+    try:
+        import torch
+        rep["cuda"] = torch.cuda.is_available()
+        rep["gpu"] = torch.cuda.get_device_name(0) if torch.cuda.is_available() else None
+        import torch_sla
+        rep["cudss"] = bool(torch_sla.is_cudss_available())
+    except Exception as e:
+        rep["cuda_check"] = str(e)[:200]
+    print(json.dumps(rep, indent=1))
+    return rep
+
+
+def summarize(path_out):
+    """Compact result for pasting back: FEM rows, and for every KINN run the first training time
+    at each threshold (computed on the full history), the final and best errors and a thinned
+    curve."""
+    env = env_check()
+    fem = json.load(open(os.path.join(OUT, "fem_side_cuda.json")))
+    frows = [{k: r.get(k) for k in ("problem", "impl", "device", "n", "n_dof", "seconds",
+                                    "peak_mem_mb", "rel_L2_displacement", "rel_err", "failed")}
+             for r in fem["rows"]]
+    kinn = []
+    for f in sorted(glob.glob(os.path.join(OUT, "*_cuda_seed*.json"))):
+        r = json.load(open(f))
+        h = r["history"]
+        first = {f"{t:g}": min((x["train_seconds"] for x in h if x["rel_L2_displacement"] <= t),
+                               default=None) for t in THRESHOLDS}
+        thin = [h[i] for i in range(0, len(h), max(1, len(h) // 25))] + [h[-1]]
+        kinn.append({"problem": r["problem"], "seed": r["seed"], "n_param": r["n_param"],
+                     "n_quad": r["n_quad"], "first_seconds_at": first,
+                     "final": {k: h[-1][k] for k in ("train_seconds", "rel_L2_displacement", "rel_err")},
+                     "best_L2": min(x["rel_L2_displacement"] for x in h),
+                     "curve": [[x["stage"], x["iter"], round(x["train_seconds"], 2),
+                                float(f"{x['rel_L2_displacement']:.4g}")] for x in thin]})
+    res = {"env": env, "gpu": fem.get("gpu"), "fem": frows, "kinn": kinn}
+    json.dump(res, open(path_out, "w"), separators=(",", ":"), default=float)
+    print("wrote", path_out, os.path.getsize(path_out), "bytes")
+
+
 if __name__ == "__main__":
     import warnings
     warnings.filterwarnings("ignore")
@@ -122,5 +172,9 @@ if __name__ == "__main__":
     a = ap.parse_args()
     if a.cmd == "fem":
         fem_side(a.device, a.impls, a.levels)
+    elif a.cmd == "env":
+        env_check()
+    elif a.cmd == "summarize":
+        summarize(os.path.join(HERE, "cluster_jobs", "kinn_fem_result.json"))
     else:
         score()
