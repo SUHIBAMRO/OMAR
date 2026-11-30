@@ -26563,3 +26563,7 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   (OA_W3198315255, 3D Cook linear): definition3d refused correctly (no thickness, E, nu or load in
   the passage), USD ~0.1. The 3D definition step exists and refuses correctly; it has not yet formulated
   a real 3D paper. Two feasible 2D Cook papers seen in round 11 (OA_W7117569490, OA_W2763229881).
+- 2026-11-30 17:28: cluster job kinn_fem_gpu SUBMITTED as 3425896 (BatchGPU, 64 GB, 24 h). TensorMesh
+  installed offline in conda env omar (transfer/tensormesh_wheels.tar.gz, md5 51cdddb9...); torch 2.15
+  cu13.2, torch-fem 0.14.1, torch-sla 0.4.0 were already there; no cupy. On return: step 4 of
+  transfer/kinn_fem_gpu.md (print kinn_fem_result.json), then kinn_vs_fem score + report.
