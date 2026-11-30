@@ -1,0 +1,33 @@
+{
+ "preregistration": "search_round11_preregistration.json",
+ "run": "benchmark_search_runs/round11_20261130_074157.json",
+ "cost_usd": 1.13,
+ "predictions": {
+  "P1": {
+   "confirmed": true,
+   "evidence": "12 assessed (231 readable, 85 pass the data screen)"
+  },
+  "P2": {
+   "confirmed": false,
+   "evidence": "no 3D case feasible: the 3D candidates need a nearly incompressible formulation, general 3D geometry, anisotropy, or stress at a point (OA_W3198315255, 3D Cook linear elastic, missing only 'stress at a given point')"
+  },
+  "P3": {
+   "confirmed": false,
+   "evidence": "no 3D case carried"
+  },
+  "P4": {
+   "confirmed": false,
+   "evidence": "no 3D case carried"
+  },
+  "P5": {
+   "confirmed": true,
+   "evidence": "USD 1.13"
+  }
+ },
+ "score": "2 of 5",
+ "findings": [
+  "3D hyperelastic benchmarks in the open literature are mostly nearly incompressible, general 3D, or report stresses at points; compressible neo-Hookean extruded-section benchmarks with stated data are rare",
+  "two feasible 2D Cook papers (OA_W7117569490, OA_W2763229881) were not carried because this round carried 3D cases only"
+ ],
+ "posthoc_after_scoring": "definition step alone on OA_W3198315255 (posthoc_round11_define3d.json)"
+}

@@ -1,0 +1,112 @@
+{
+ "label": "POST HOC (30 Nov, after round 11 was scored): the 3D definition step alone on the closest 3D case; no solve",
+ "paper": "OA_W3198315255",
+ "card_section": "passage at character 85050 (score 51.0)",
+ "quote_rate": 1.0,
+ "description": null,
+ "supported": false,
+ "unsupported_reason": "The pipeline could represent the body: Cook's membrane is an extruded section, and linear_elastic is an allowed material. But the excerpt does not state the numbers needed to build an input description. It gives no thickness, no Young's modulus, no Poisson's ratio, no boundary conditions and no load (type, magnitude or face). Rule 4 lets me use the standard section outer [[0,0],[48,44],[48,60],[0,44]] and the F/(16*thickness) traction conversion. It does not supply the thickness, E, nu or F. Every value I would enter would be invented, which rule 1 forbids. There is also no reference solution to check against. On the three quantities: (a) Top-right corner displacement: this is a global displacement measure, which converges under refinement even though corner singularities are nearby. With the missing data supplied, it could be checked through a refinement study. Its value cannot be reproduced from this excerpt. (b) Von Mises stress at the mid point of the lower surface: this is a pointwise stress taken from L2-smoothed nodal values. It is away from the clamped-edge corners, so it should converge, but only at the stress rate, which is O(h) for low-order hexahedra. It also depends on the smoothing method. It is less reliable than the displacement and is likewise not reproducible from this excerpt. (c) Relative linear-solve time: this measures computational performance and depends on hardware, software and the solver (Matlab backslash, LU vs Cholesky). It is not a mechanics quantity, and finite element verification cannot check it, so it cannot serve as a reference value.",
+ "assumptions": [
+  "I did not enter any numerical values. Thickness, E, nu, the load magnitude and the BCs are all missing from the excerpt, and supplying them would be inventing data.",
+  "The standard Cook section outline and the clamped x=0 / loaded x=48 edges could be taken from rule 4. Without thickness, material constants and load, a model built on them would still be incomplete.",
+  "The relative solve time is a computational-performance metric. Mechanical verification cannot check it, so it is not a candidate reference value whatever data is available."
+ ],
+ "steps": [
+  {
+   "stage": "D",
+   "actor": "LLM",
+   "status": "done",
+   "kind": "autonomous decision",
+   "detail": "formalizer specification; code check: no problems",
+   "spec": {
+    "name": "3D Cook's membrane, linear elastic, with thickness (Pfefferkorn & Betsch, H1U/E12 Petrov\u2013Galerkin EAS)",
+    "geometry": "3D Cook's membrane: tapered quadrilateral panel extruded through a thickness. The excerpt gives no plan-view dimensions or thickness. The standard benchmark is 48 x 44 (left edge) / 16 (right edge), but that is not confirmed here. Meshes use nel = {2, 4, 8, 16} elements per side in the plane with 2 elements through the thickness. The timing study uses 8\u201364 elements per side, up to 114,075 DOFs.",
+    "dim": 3,
+    "material": "Linear elastic (isotropic assumed), per the example title. The excerpt gives no Young's modulus or Poisson's ratio. Whether the material is nearly incompressible (nu near 0.5, where volumetric locking matters) is unknown.",
+    "loading": "Not stated in the excerpt. In the standard benchmark a distributed shear (vertical) traction acts on the right edge, but the type, magnitude and distribution here (through the thickness or not) are not given. Linear elastic, so there are no limit points and the response scales linearly with load.",
+    "regularity": "clamped_free_corner",
+    "element": "H8",
+    "reference": "mesh_refinement_family",
+    "qois": [
+     "Top right corner displacement u vs. elements per side (Fig. 13): a global/kinematic QoI that is expected to converge under refinement even with the weak corner singularities. It is suitable as a reference value only if converged values from a fine enough mesh family (or extrapolation) are available. The plotted meshes go only up to nel = 16 in-plane with 2 through the thickness.",
+     "Pointwise von Mises stress at the mid point of the lower surface, from L2-smoothed nodal stresses (Eq. 57): a point value away from the clamped/free corners, so it is expected to converge, but more slowly (stress is O(h) for low-order elements) and with dependence on the smoothing procedure. It is a conditional reference only: it needs a demonstrated mesh-convergence trend and a clearly defined location. It is not a peak-stress QoI.",
+     "Relative computation time of the linear solve (H1U/E12 LU vs. HA1/E12 Cholesky, median of 50 runs, Matlab backslash): not a mechanics QoI and not a reference value for solution verification. It depends on the hardware, software and implementation, and is useful only as a qualitative cost comparison."
+    ],
+    "well_posedness": [
+     "Boundary conditions are not stated. The clamped left face (all displacement components fixed) is assumed from the benchmark name only. With that clamp the problem has no rigid-body modes. Without it, well-posedness cannot be confirmed.",
+     "Material stability: for isotropic linear elasticity the operator is coercive if E > 0 and -1 < nu < 0.5. The constants are not given. If nu is close to 0.5, standard H8 locks, and convergence of the compared elements depends on their mixed/EAS formulation (inf-sup stability).",
+     "Load level: linear elastic, so there are no limit points, bifurcation or load-path dependence. All QoIs scale linearly with load magnitude, which is unknown.",
+     "Singular features: the clamped face meets the traction-free top and bottom faces at the left corners. The obtuse top-left corner (about 108 deg) gives a weak stress singularity, and 3D edge/vertex singularities appear where these corners meet the free front and back faces. Pointwise peak stress near these corners would not converge. Energy, the tip displacement and stress at points away from the corners (the mid lower surface) are expected to converge.",
+     "There is no independent reference solution; only an element/mesh comparison up to nel = 16 (2 layers through the thickness) is shown. A trustworthy reference therefore needs a refinement family with a demonstrated convergence trend or Richardson extrapolation. A fixed 2 elements through the thickness means the thickness direction is not refined.",
+     "The stress QoI depends on the post-processing: L2-smoothing from Gauss points to nodes adds an extra approximation error that also has to converge."
+    ],
+    "open_questions": [
+     "What are the plan-view dimensions and the thickness?",
+     "What are Young's modulus and Poisson's ratio? Is the material nearly incompressible?",
+     "What are the actual boundary conditions? Is the left face fully clamped? Are there any out-of-plane constraints (e.g. plane-strain-like symmetry on the front and back faces)?",
+     "What are the load type, magnitude and distribution (shear traction on the right face? uniform through the thickness?)?",
+     "What does 'lower surface' mean: the bottom edge/face of the membrane in plan view, or the lower face in the thickness direction? Exactly which point is the mid point, and at which through-thickness position?",
+     "Which displacement component is 'u' of the top right corner (vertical?), and at which through-thickness node (top face, mid-plane, bottom)?",
+     "Are converged or fine-mesh values reported beyond nel = 16, or extrapolated values, that could serve as a reference?",
+     "For timing: what hardware, Matlab version and threading were used? Does the time include only the solve, or assembly too?"
+    ]
+   }
+  },
+  {
+   "stage": "D",
+   "actor": "LLM",
+   "status": "unsupported",
+   "kind": "autonomous decision",
+   "detail": "The pipeline could represent the body: Cook's membrane is an extruded section, and linear_elastic is an allowed material. But the excerpt does not state the numbers needed to build an input description. It gives no thickness, no Young's modulus, no Poisson's ratio, no boundary conditions and no load (type, magnitude or face). Rule 4 lets me use the standard section outer [[0,0],[48,44],[48,60],[0,44]] and the F/(16*thickness) traction conversion. It does not supply the thickness, E, nu or F. Every value I would enter would be invented, which rule 1 forbids. There is also no reference solution to check against. On the three quantities: (a) Top-right corner displacement: this is a global displacement measure, which converges under refinement even though corner singularities are nearby. With the missing data supplied, it could be checked through a refinement study. Its value cannot be reproduced from this excerpt. (b) Von Mises stress at the mid point of the lower surface: this is a pointwise stress taken from L2-smoothed nodal values. It is away from the clamped-edge corners, so it should converge, but only at the stress rate, which is O(h) for low-order hexahedra. It also depends on the smoothing method. It is less reliable than the displacement and is likewise not reproducible from this excerpt. (c) Relative linear-solve time: this measures computational performance and depends on hardware, software and the solver (Matlab backslash, LU vs Cholesky). It is not a mechanics quantity, and finite element verification cannot check it, so it cannot serve as a reference value.",
+   "modeler": {
+    "supported": false,
+    "unsupported_reason": "The pipeline could represent the body: Cook's membrane is an extruded section, and linear_elastic is an allowed material. But the excerpt does not state the numbers needed to build an input description. It gives no thickness, no Young's modulus, no Poisson's ratio, no boundary conditions and no load (type, magnitude or face). Rule 4 lets me use the standard section outer [[0,0],[48,44],[48,60],[0,44]] and the F/(16*thickness) traction conversion. It does not supply the thickness, E, nu or F. Every value I would enter would be invented, which rule 1 forbids. There is also no reference solution to check against. On the three quantities: (a) Top-right corner displacement: this is a global displacement measure, which converges under refinement even though corner singularities are nearby. With the missing data supplied, it could be checked through a refinement study. Its value cannot be reproduced from this excerpt. (b) Von Mises stress at the mid point of the lower surface: this is a pointwise stress taken from L2-smoothed nodal values. It is away from the clamped-edge corners, so it should converge, but only at the stress rate, which is O(h) for low-order hexahedra. It also depends on the smoothing method. It is less reliable than the displacement and is likewise not reproducible from this excerpt. (c) Relative linear-solve time: this measures computational performance and depends on hardware, software and the solver (Matlab backslash, LU vs Cholesky). It is not a mechanics quantity, and finite element verification cannot check it, so it cannot serve as a reference value.",
+    "description": {
+     "name": "cooks_membrane_3d_linear_elastic_unsupported_missing_data",
+     "material": "linear_elastic",
+     "outer": [],
+     "holes": [],
+     "thickness": 0,
+     "E": 0,
+     "nu": 0,
+     "bcs": [],
+     "faces": [],
+     "points": []
+    },
+    "sources": [
+     {
+      "item": "geometry",
+      "value": "not given",
+      "quote": "The plan-view dimensions and the thickness are not given in this excerpt"
+     },
+     {
+      "item": "material",
+      "value": "not given",
+      "quote": "This excerpt gives no material constants (Young's modulus, Poisson's ratio)."
+     },
+     {
+      "item": "loading",
+      "value": "not given",
+      "quote": "The load type, magnitude and where it is applied are not given."
+     },
+     {
+      "item": "boundary conditions",
+      "value": "not given",
+      "quote": "Boundary conditions: Not stated in this excerpt."
+     },
+     {
+      "item": "reference",
+      "value": "none",
+      "quote": "There is no separate reference solution."
+     }
+    ],
+    "assumptions": [
+     "I did not enter any numerical values. Thickness, E, nu, the load magnitude and the BCs are all missing from the excerpt, and supplying them would be inventing data.",
+     "The standard Cook section outline and the clamped x=0 / loaded x=48 edges could be taken from rule 4. Without thickness, material constants and load, a model built on them would still be incomplete.",
+     "The relative solve time is a computational-performance metric. Mechanical verification cannot check it, so it is not a candidate reference value whatever data is available."
+    ]
+   }
+  }
+ ],
+ "cost_usd": 0.289148
+}

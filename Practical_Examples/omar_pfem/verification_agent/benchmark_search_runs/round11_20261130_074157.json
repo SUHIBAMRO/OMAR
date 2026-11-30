@@ -1,0 +1,3853 @@
+{
+ "round": 11,
+ "source": "OpenAlex full text, pages 1-3, 3D cases",
+ "started": "20261130_074157",
+ "candidates": [
+  {
+   "query": "\"Cook's membrane\" neo-Hookean three-dimensional",
+   "id": "OA_W3017333764",
+   "title": "Stabilization approaches for the hyperelastic immersed boundary method for problems of large-deformation incompressible elasticity",
+   "doi": "https://doi.org/10.1016/j.cma.2020.112978",
+   "requirements": {
+    "example": "Cook's membrane three-dimensional neo-Hookean",
+    "cases": [
+     {
+      "name": "3D Cook's membrane (extruded tapered panel), left face clamped, upward shear traction 6.25 dyn/cm^2 on right face, fibre-reinforced (standard reinforcing) incompressible hyperelastic material, displacement of upper right corner",
+      "needs": {
+       "dimension": [
+        "3D extruded section"
+       ],
+       "geometry": [
+        "straight edges",
+        "inclined edges"
+       ],
+       "material": [
+        "anisotropic / fibre-reinforced",
+        "nearly incompressible (nu > 0.49)"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "static",
+        "load stepping (finite strain)"
+       ],
+       "outputs": [
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [
+       "Exactly incompressible solid in the original problem (the paper models an incompressible material; the numerical bulk modulus kappa_stab / nu_stab is a method parameter, not physical data)",
+       "Benchmark is posed as a fluid-structure (immersed) problem: density rho = 1.0 g/cm^3, surrounding fluid viscosity mu = 0.16 dyn*s/cm^2, load ramped over Tl = 14 s, response read at Tf = 35 s once near steady state; a static solid-only check needs the steady-state equivalence assumed"
+      ],
+      "missing_information": [
+       "Geometry is only given by reference to Wriggers et al. [37] and Figure 8 (the classic 48/44/16 tapered panel is not stated in the text); out-of-plane thickness of the 3D body not given",
+       "Constitutive equations (52)-(56) of the 'standard reinforcing model' are not in the passage; how GT = 8, GL = 160, EL = 1200 dyn/cm^2 enter the energy is not given",
+       "The example title says neo-Hookean, but the 3D passage uses the fibre-reinforced model; no neo-Hookean shear modulus is stated for the 3D case (the 2D case uses G = 83.3333 dyn/cm^2)",
+       "No physical bulk modulus or Poisson ratio for the solid (incompressibility assumed; only numerical nu_stab = 0.4 or -1 given)",
+       "Whether the traction stays fixed in direction/magnitude (dead) or follows the deformed face is not stated; 'upward' assumed to be +y and uniformly distributed",
+       "Which displacement component is measured (likely y) and which point of the upper right edge (both z-faces or the mid-thickness) is not specified",
+       "No reference numerical value of the corner displacement is given in the passage",
+       "Mesh/DOF counts for the 3D case are not stated"
+      ],
+      "reference_values": []
+     }
+    ],
+    "size": {
+     "dimension": 3,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "an upward traction of 6.25 dyn/cm^2 is applied to the right face, the body has zero prescribed displacement on the left face, and there is zero applied traction on all other faces",
+     "The displacement of the upper righthand corner of the right face is measured at Tf = 35 s, and the load time is Tl = 14 s.",
+     "This benchmark uses the standard reinforcing model, equations (52) \u2013 (56).",
+     "The fiber direction is A = 1/\u221a3 (1, 1, 1), and we use material parameters GT = 8 dyn/cm^2, GL = 160 dyn/cm^2, and EL = 1200 dyn/cm^2.",
+     "The density is \u03c1 = 1.0 g/cm^3, and the fluid viscosity is \u00b5 = .16 dyn\u00b7s/cm^2.",
+     "Here we use \u03bd = 1/2 to relate G and E because we are modeling a material whose motions are incompressible."
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "3D Cook's membrane (extruded tapered panel), left face clamped, upward shear traction 6.25 dyn/cm^2 on right face, fibre-reinforced (standard reinforcing) incompressible hyperelastic material, displacement of upper right corner",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "material",
+        "need": "anisotropic / fibre-reinforced",
+        "would_require": "anisotropic invariants, fibre fields"
+       },
+       {
+        "category": "material",
+        "need": "nearly incompressible (nu > 0.49)",
+        "would_require": "a mixed u-p (or F-bar / enhanced-strain) formulation with its own code verification; displacement elements lock"
+       },
+       {
+        "category": "unlisted",
+        "need": "Exactly incompressible solid in the original problem (the paper models an incompressible material; the numerical bulk modulus kappa_stab / nu_stab is a method parameter, not physical data)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Benchmark is posed as a fluid-structure (immersed) problem: density rho = 1.0 g/cm^3, surrounding fluid viscosity mu = 0.16 dyn*s/cm^2, load ramped over Tl = 14 s, response read at Tf = 35 s once near steady state; a static solid-only check needs the steady-state equivalence assumed",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 4 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "Geometry is only given by reference to Wriggers et al. [37] and Figure 8 (the classic 48/44/16 tapered panel is not stated in the text); out-of-plane thickness of the 3D body not given",
+       "Constitutive equations (52)-(56) of the 'standard reinforcing model' are not in the passage; how GT = 8, GL = 160, EL = 1200 dyn/cm^2 enter the energy is not given",
+       "The example title says neo-Hookean, but the 3D passage uses the fibre-reinforced model; no neo-Hookean shear modulus is stated for the 3D case (the 2D case uses G = 83.3333 dyn/cm^2)",
+       "No physical bulk modulus or Poisson ratio for the solid (incompressibility assumed; only numerical nu_stab = 0.4 or -1 given)",
+       "Whether the traction stays fixed in direction/magnitude (dead) or follows the deformed face is not stated; 'upward' assumed to be +y and uniformly distributed",
+       "Which displacement component is measured (likely y) and which point of the upper right edge (both z-faces or the mid-thickness) is not specified",
+       "No reference numerical value of the corner displacement is given in the passage",
+       "Mesh/DOF counts for the 3D case are not stated"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "\"Cook's membrane\" neo-Hookean three-dimensional",
+   "id": "OA_W4253748260",
+   "title": "Discrete gradient method in solid mechanics",
+   "doi": "https://doi.org/10.17077/etd.6kmos12f",
+   "requirements": {
+    "example": "Cook's membrane three-dimensional neo-Hookean",
+    "cases": [
+     {
+      "name": "Cook's membrane, nearly incompressible neo-Hookean, vertical load F = 100 (plane strain)",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "inclined edges"
+       ],
+       "material": [
+        "compressible neo-Hookean",
+        "nearly incompressible (nu > 0.49)"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "load stepping (finite strain)",
+        "static"
+       ],
+       "outputs": [
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [],
+      "missing_information": [
+       "The vertex coordinates of the tapered panel appear only in the figure. The labels read 48, 44 and 16, which matches the classic Cook geometry, but the text does not state them.",
+       "The text does not say which edges are supported. A clamped left edge is assumed from the standard Cook setup and the schematic.",
+       "The text does not say how F = 100 is applied. It could be a uniform shear traction on the right edge or a resultant force, and the load per unit length or per unit thickness is not given.",
+       "The example title says 'three-dimensional', but the passage states plane strain. It is unclear whether a 3D extruded model was intended, and no thickness is given.",
+       "\u03bb = 40.0942e4 is called a 'bulk modulus', but it enters the energy as the Lam\u00e9-type coefficient of (log J)^2/2. Which one is meant is ambiguous.",
+       "The text does not state the load-step count or the incremental loading scheme.",
+       "Point A is defined only as the upper right corner in the figure. The text does not say whether the vertical displacement is measured at that node or at the midpoint of the edge."
+      ],
+      "reference_values": [
+       "No numerical reference value is stated in the text. The top-right-corner vertical displacement for the mixed FEM and the other methods is plotted only in Fig. 6.12(b), whose vertical axis runs from 0 to 10."
+      ]
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "modeled by a neo-Hookean material with the energy function W = \u00b5/2 (I1 \u2212 2 log J \u2212 3) + \u03bb/2 (log J)^2",
+     "where \u00b5 = 80.1938 and bulk modulus \u03bb = 40.0942 \u00d7 10^4 is adopted",
+     "Also, a vertical load F = 100 is employed.",
+     "The near incompressibility condition is introduced using a \u03bb/\u00b5 ratio on the order of 10^4",
+     "The plane strain condition is assumed.",
+     "the vertical displacement at the upper right corner of the panel (point A in Figure 6.12(a)) is reported"
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "Cook's membrane, nearly incompressible neo-Hookean, vertical load F = 100 (plane strain)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "material",
+        "need": "nearly incompressible (nu > 0.49)",
+        "would_require": "a mixed u-p (or F-bar / enhanced-strain) formulation with its own code verification; displacement elements lock"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 1 missing capability (listed, not implemented)",
+      "missing_information": [
+       "The vertex coordinates of the tapered panel appear only in the figure. The labels read 48, 44 and 16, which matches the classic Cook geometry, but the text does not state them.",
+       "The text does not say which edges are supported. A clamped left edge is assumed from the standard Cook setup and the schematic.",
+       "The text does not say how F = 100 is applied. It could be a uniform shear traction on the right edge or a resultant force, and the load per unit length or per unit thickness is not given.",
+       "The example title says 'three-dimensional', but the passage states plane strain. It is unclear whether a 3D extruded model was intended, and no thickness is given.",
+       "\u03bb = 40.0942e4 is called a 'bulk modulus', but it enters the energy as the Lam\u00e9-type coefficient of (log J)^2/2. Which one is meant is ambiguous.",
+       "The text does not state the load-step count or the incremental loading scheme.",
+       "Point A is defined only as the upper right corner in the figure. The text does not say whether the vertical displacement is measured at that node or at the midpoint of the edge."
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "\"Cook's membrane\" neo-Hookean three-dimensional",
+   "id": "OA_W7117569490",
+   "title": "PoDESL: An Integrated Declarative Domain-Specific Language Ecosystem for Finite Element Analysis in Engineering Education and Rapid Prototyping",
+   "doi": "https://doi.org/10.31224/6130",
+   "requirements": {
+    "example": "Cook's membrane three-dimensional neo-Hookean",
+    "cases": [
+     {
+      "name": "Cook's membrane (as stated in Appendix B.2: linear elastic, E = 1 MPa, nu = 1/3, shear traction on right edge)",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "inclined edges"
+       ],
+       "material": [
+        "linear elastic, isotropic"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [],
+      "missing_information": [
+       "The example title says three-dimensional neo-Hookean, but the passage only gives a 2D linear elastic definition (E, nu). It gives no hyperelastic constants (shear/bulk modulus), no thickness or extrusion depth, and no finite-strain or load-stepping details.",
+       "Plane stress or plane strain is not stated.",
+       "Out-of-plane thickness is not given.",
+       "The load magnitude does not match the reference. A traction of t = (0,1) N/mm on the 16 mm right edge gives a total shear force of 16 N. The classical 23.96 reference value goes with a total force of 1 N (traction 1/16), so the reference value or the load as stated may be wrong.",
+       "'Fixed at left edge' is read as fully clamped (ux = uy = 0). The passage does not say which displacement components are constrained.",
+       "The top and bottom edges are taken as traction-free. The passage does not say this outright.",
+       "The paper's finest mesh and number of dofs are not stated."
+      ],
+      "reference_values": [
+       "Vertical displacement at top-right corner (48, 60) = 23.96 mm [10]"
+      ]
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "Geometry: Trapezoidal domain with vertices at (0, 0), (48, 44), (48, 60), (0, 44) mm.",
+     "Material: E = 1 MPa, \u03bd = 1/3 (normalized units).",
+     "Loading: Shear traction t = (0, 1) N/mm on right edge.",
+     "Boundary conditions: Fixed at left edge.",
+     "Reference solution: Vertical displacement at top-right corner = 23.96 mm [10]."
+    ]
+   },
+   "assessment": {
+    "feasible": true,
+    "feasible_cases": [
+     "Cook's membrane (as stated in Appendix B.2: linear elastic, E = 1 MPa, nu = 1/3, shear traction on right edge)"
+    ],
+    "cases": [
+     {
+      "case": "Cook's membrane (as stated in Appendix B.2: linear elastic, E = 1 MPa, nu = 1/3, shear traction on right edge)",
+      "feasible": true,
+      "missing": [],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "can be carried through",
+      "missing_information": [
+       "The example title says three-dimensional neo-Hookean, but the passage only gives a 2D linear elastic definition (E, nu). It gives no hyperelastic constants (shear/bulk modulus), no thickness or extrusion depth, and no finite-strain or load-stepping details.",
+       "Plane stress or plane strain is not stated.",
+       "Out-of-plane thickness is not given.",
+       "The load magnitude does not match the reference. A traction of t = (0,1) N/mm on the 16 mm right edge gives a total shear force of 16 N. The classical 23.96 reference value goes with a total force of 1 N (traction 1/16), so the reference value or the load as stated may be wrong.",
+       "'Fixed at left edge' is read as fully clamped (ux = uy = 0). The passage does not say which displacement components are constrained.",
+       "The top and bottom edges are taken as traction-free. The passage does not say this outright.",
+       "The paper's finest mesh and number of dofs are not stated."
+      ],
+      "note": "feasible only with assumptions or a standard geometry for: The example title says three-dimensional neo-Hookean, but the passage only gives a 2D linear elastic definition (E, nu). It gives no hyperelastic constants (shear/bulk modulus), no thickness or extrusion depth, and no finite-strain or load-stepping details.; Plane stress or plane strain is not stated.; Out-of-plane thickness is not given.; The load magnitude does not match the reference. A traction of t = (0,1) N/mm on the 16 mm right edge gives a total shear force of 16 N. The classical 23.96 reference value goes with a total force of 1 N (traction 1/16), so the reference value or the load as stated may be wrong.; 'Fixed at left edge' is read as fully clamped (ux = uy = 0). The passage does not say which displacement components are constrained.; The top and bottom edges are taken as traction-free. The passage does not say this outright.; The paper's finest mesh and number of dofs are not stated."
+     }
+    ],
+    "decision": "can be carried through: Cook's membrane (as stated in Appendix B.2: linear elastic, E = 1 MPa, nu = 1/3, shear traction on right edge)"
+   }
+  },
+  {
+   "query": "\"plate with a hole\" neo-Hookean three-dimensional",
+   "id": "OA_W2797394941",
+   "title": "Static bistability of spherical caps",
+   "doi": "https://doi.org/10.1098/rspa.2017.0910",
+   "requirements": {
+    "example": "plate hole three-dimensional neo-Hookean",
+    "cases": [
+     {
+      "name": "Axisymmetric indentation-eversion of a deep spherical neo-Hookean shell cap (bistability sweep over alpha, lambda_d)",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "spherical or revolved surfaces",
+        "straight edges"
+       ],
+       "material": [
+        "nearly incompressible (nu > 0.49)"
+       ],
+       "loading": [
+        "prescribed displacement"
+       ],
+       "boundary": [
+        "contact",
+        "symmetry / roller"
+       ],
+       "analysis": [
+        "load stepping (finite strain)",
+        "buckling / limit points"
+       ],
+       "outputs": [
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [
+       "Axisymmetric (r-z) formulation of the shell slice; the 2D option only covers plane problems",
+       "Fully incompressible neo-Hookean material (nu = 0.5), not just nearly incompressible",
+       "Rigid indenter that touches the apex, with the contact enforced; the indenter is then removed in a second step (load and unload history)",
+       "Simple support: u_r = 0 on the axis r = 0, and the vertical displacement is zero only at the lower edge node (r = L, z = 0); the edge can otherwise slide freely and friction is neglected",
+       "Indentation depth equal to twice the initial rise of the cap, so the shell is pushed into the everted configuration",
+       "Snap-through or eversion past limit points without stabilisation; after unloading the static equilibrium nearest the everted state must be found",
+       "Output is a classification (bistable or monostable: does the shell stay everted at zero load?), plus the transition threshold lambda_d^T for each alpha, found to within 2.5%"
+      ],
+      "missing_information": [
+       "Shell geometry: thickness, radius of curvature, base radius L and rise H0 are not given numerically. The definitions and values of alpha and lambda_d are only in figure 2 and in equations that are not quoted",
+       "Shear modulus or Young's modulus not given (although the bistability result may not depend on it)",
+       "Indenter shape and size, and the contact law (frictionless or not), not stated",
+       "The specific (alpha, lambda_d) points simulated are only in figure 2",
+       "Numerical threshold values lambda_d^T(alpha) are not given in the text"
+      ],
+      "reference_values": [
+       "The transition threshold lambda_d^T is determined to within 2.5% for each alpha; the values are only in figure 2",
+       "The experiments agree with the FE predictions of bistable or monostable behaviour, shown in figure 2"
+      ]
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 5000
+    },
+    "quotes": [
+     "the full three-dimensional geometry is reduced to a two-dimensional slice",
+     "a hyperelastic, Neo-Hookean material is used",
+     "all simulations reported here were carried out with no fewer than 5000 hybrid elements",
+     "first an indenter is used to apply a prescribed indentation depth, with contact between the shell and indenter enforced. The prescribed indentation depth is twice the initial rise of the cap.",
+     "The indenter is then removed in the second step, allowing the system to find the closest equilibrium solution (all simulations are static, without any stabilization enforced)",
+     "imposing vanishing displacement uaxi = 0 in the radial (r-direction) at the central axis of the shell",
+     "the vertical (z) displacement is required to vanish, VB = 0, only on the lower node of the mesh at the edge (i.e. r = L and z = 0)",
+     "ABAQUS simulations of an incompressible material, \u03bd = 0.5",
+     "the critical value of \u03bbd at the transition, \u03bbTd , is determined to within 2.5%"
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "Axisymmetric indentation-eversion of a deep spherical neo-Hookean shell cap (bistability sweep over alpha, lambda_d)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "geometry",
+        "need": "spherical or revolved surfaces",
+        "would_require": "general 3D geometry (see dimension)"
+       },
+       {
+        "category": "material",
+        "need": "nearly incompressible (nu > 0.49)",
+        "would_require": "a mixed u-p (or F-bar / enhanced-strain) formulation with its own code verification; displacement elements lock"
+       },
+       {
+        "category": "boundary",
+        "need": "contact",
+        "would_require": "contact formulation and its verification"
+       },
+       {
+        "category": "analysis",
+        "need": "buckling / limit points",
+        "would_require": "arc-length continuation, stability analysis"
+       },
+       {
+        "category": "unlisted",
+        "need": "Axisymmetric (r-z) formulation of the shell slice; the 2D option only covers plane problems",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Fully incompressible neo-Hookean material (nu = 0.5), not just nearly incompressible",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Rigid indenter that touches the apex, with the contact enforced; the indenter is then removed in a second step (load and unload history)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Simple support: u_r = 0 on the axis r = 0, and the vertical displacement is zero only at the lower edge node (r = L, z = 0); the edge can otherwise slide freely and friction is neglected",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Indentation depth equal to twice the initial rise of the cap, so the shell is pushed into the everted configuration",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Snap-through or eversion past limit points without stabilisation; after unloading the static equilibrium nearest the everted state must be found",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Output is a classification (bistable or monostable: does the shell stay everted at zero load?), plus the transition threshold lambda_d^T for each alpha, found to within 2.5%",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 11 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "Shell geometry: thickness, radius of curvature, base radius L and rise H0 are not given numerically. The definitions and values of alpha and lambda_d are only in figure 2 and in equations that are not quoted",
+       "Shear modulus or Young's modulus not given (although the bistability result may not depend on it)",
+       "Indenter shape and size, and the contact law (frictionless or not), not stated",
+       "The specific (alpha, lambda_d) points simulated are only in figure 2",
+       "Numerical threshold values lambda_d^T(alpha) are not given in the text"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "\"plate with a hole\" neo-Hookean three-dimensional",
+   "id": "OA_W4409538315",
+   "title": "Mechanical state estimation with a Polynomial-Chaos-Based Statistical Finite Element Method",
+   "doi": "https://doi.org/10.1016/j.cma.2025.117970",
+   "requirements": {
+    "example": "plate hole three-dimensional neo-Hookean (as stated, the problem is a 2D plane-stress square plate with a circular hole)",
+    "cases": [
+     {
+      "name": "Prior model: homogeneous linear elastic plate with a hole, plane stress, nu = 0.5",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "circular holes"
+       ],
+       "material": [
+        "linear elastic, isotropic",
+        "nearly incompressible (nu > 0.49)"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [
+       "Stochastic Young's modulus (mean 200 GPa, standard deviation 30 GPa) propagated to a stochastic displacement field (mean and std of u_x)",
+       "Exactly incompressible (nu = 0.5) linear elasticity under plane stress",
+       "Full displacement-field output (mean/std contours), not only point values"
+      ],
+      "missing_information": [
+       "Support and symmetry conditions are not stated in the text. The figures span about 0 to 0.32 m, which suggests a quarter model with the hole at a corner, but this is not confirmed",
+       "Hole centre position is given only in figures",
+       "Edge carrying the 300 MPa x-direction traction is shown only in Fig. 14",
+       "Probability distribution and correlation structure of the random Young's modulus are referenced to other sections"
+      ],
+      "reference_values": []
+     },
+     {
+      "name": "Truth model: incompressible neo-Hookean plate with a hole and heterogeneous (ring-damaged) Young's modulus",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "circular holes"
+       ],
+       "material": [
+        "nearly incompressible (nu > 0.49)"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [],
+       "analysis": [
+        "load stepping (finite strain)",
+        "static"
+       ],
+       "outputs": [
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [
+       "Incompressible neo-Hookean model W = A10 (I1 - 3) with A10 = E/6 (nu = 0.5), under plane stress",
+       "Piecewise heterogeneous Young's modulus: five concentric rings around the hole with E = 100, 80, 50, 20, 10 GPa, and 200 GPa elsewhere",
+       "Displacement output at sensor locations (11, 32, 112 sensors)"
+      ],
+      "missing_information": [
+       "Support and symmetry conditions are not stated in the text",
+       "Ring radii and ring element assignment are given only in Fig. 16(a)",
+       "Hole centre position and sensor coordinates are given only in figures",
+       "Whether the traction is dead or follower is not stated",
+       "Edge carrying the 300 MPa traction is shown only in Fig. 14",
+       "Whether plane stress also applies to the NH truth model is not restated explicitly"
+      ],
+      "reference_values": [
+       "max u_x (NH, inhomogeneous E) = 7.0400 cm"
+      ]
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 736,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "The Poisson's ratio is \u03bd = 0.5, making the material incompressible",
+     "The displacements are calculated under the plane stress assumption",
+     "The thickness is 0.01 m, the radius of the hole is 0.02 m, and the height and length are 0.32 m.",
+     "\ud835\udc13 = 300 MPa",
+     "WNH = A10 (I1 \u2212 3)",
+     "A10 = E/6",
+     "Young's modulus in this region is not 200 GPa but is divided into five concentric rings",
+     "uNH \u2208 R736",
+     "the maximum value of uxNH is 7.0400 cm"
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "Prior model: homogeneous linear elastic plate with a hole, plane stress, nu = 0.5",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "material",
+        "need": "nearly incompressible (nu > 0.49)",
+        "would_require": "a mixed u-p (or F-bar / enhanced-strain) formulation with its own code verification; displacement elements lock"
+       },
+       {
+        "category": "unlisted",
+        "need": "Stochastic Young's modulus (mean 200 GPa, standard deviation 30 GPa) propagated to a stochastic displacement field (mean and std of u_x)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Exactly incompressible (nu = 0.5) linear elasticity under plane stress",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Full displacement-field output (mean/std contours), not only point values",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 736,
+       "ladder_dofs_estimate": 981.3333333333334,
+       "where": "local machine"
+      },
+      "decision": "cannot be carried through: 4 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "Support and symmetry conditions are not stated in the text. The figures span about 0 to 0.32 m, which suggests a quarter model with the hole at a corner, but this is not confirmed",
+       "Hole centre position is given only in figures",
+       "Edge carrying the 300 MPa x-direction traction is shown only in Fig. 14",
+       "Probability distribution and correlation structure of the random Young's modulus are referenced to other sections"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Truth model: incompressible neo-Hookean plate with a hole and heterogeneous (ring-damaged) Young's modulus",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "material",
+        "need": "nearly incompressible (nu > 0.49)",
+        "would_require": "a mixed u-p (or F-bar / enhanced-strain) formulation with its own code verification; displacement elements lock"
+       },
+       {
+        "category": "unlisted",
+        "need": "Incompressible neo-Hookean model W = A10 (I1 - 3) with A10 = E/6 (nu = 0.5), under plane stress",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Piecewise heterogeneous Young's modulus: five concentric rings around the hole with E = 100, 80, 50, 20, 10 GPa, and 200 GPa elsewhere",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Displacement output at sensor locations (11, 32, 112 sensors)",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 736,
+       "ladder_dofs_estimate": 981.3333333333334,
+       "where": "local machine"
+      },
+      "decision": "cannot be carried through: 4 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "Support and symmetry conditions are not stated in the text",
+       "Ring radii and ring element assignment are given only in Fig. 16(a)",
+       "Hole centre position and sensor coordinates are given only in figures",
+       "Whether the traction is dead or follower is not stated",
+       "Edge carrying the 300 MPa traction is shown only in Fig. 14",
+       "Whether plane stress also applies to the NH truth model is not restated explicitly"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "\"plate with a hole\" neo-Hookean three-dimensional",
+   "id": "OA_W4399152082",
+   "title": "Deterministic and statistical calibration of constitutive models from full-field data with parametric physics-informed neural networks",
+   "doi": "https://doi.org/10.1186/s40323-025-00285-7",
+   "requirements": {
+    "example": "plate hole three-dimensional neo-Hookean",
+    "cases": [
+     {
+      "name": "Test case 2: quarter plate with hole, weakly compressible neo-Hookean, plane strain, uniaxial tension",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "circular holes"
+       ],
+       "material": [
+        "compressible neo-Hookean"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "symmetry / roller"
+       ],
+       "analysis": [
+        "load stepping (finite strain)"
+       ],
+       "outputs": [
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [
+       "parametric sweep over material parameters: bulk modulus K in [4000, 8000] N/mm^2 and shear modulus G in [500, 1500] N/mm^2 (validation samples K in [4020, 7980], G in [505, 1495])",
+       "full-field displacement output (displacements at randomly sampled points across the domain), not just one point displacement",
+       "inverse problem: identifying K and G from noisy full-field displacement data (Gaussian noise, sigma = 5e-4 mm)",
+       "plane strain condition"
+      ],
+      "missing_information": [
+       "exact form of the strain-energy function, in particular its compressible part (Eq. 9 is cited but not given in the passage)",
+       "the specific (K, G) pairs of the 100 validation/calibration data sets (only random sampling ranges are given)",
+       "the hole position and edge layout are only in Fig. 1 (top-left quadrant, L = 100 mm, R = 10 mm; hole centre presumably at the corner on both symmetry axes)",
+       "the passage does not say whether the -100 N/mm^2 traction is nominal (dead) or follower; the P-bar notation suggests nominal/dead",
+       "coordinates of the sampled validation and calibration points"
+      ],
+      "reference_values": [
+       "maximum absolute displacements in x and y are of order O(10^0) mm in test case 2",
+       "applied traction t = (-100, 0) N/mm^2 on the loaded edge, t = 0 on the other free edges"
+      ]
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 2300236,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "we assume a weakly compressible Neo-Hookean material",
+     "The geometry of the plate with a hole and the boundary conditions are the same as in test case 1",
+     "We assume the plate to be under plane strain condition.",
+     "bulk and shear moduli within the range Ktrain = [4000 N mm\u22122 , 8000 N mm\u22122 ] and Gtrain = [500 N mm\u22122 , 1500 N mm\u22122 ]",
+     "The FE solution is computed and recorded at a total of 1 150 118 nodes",
+     "R = 10 mm",
+     "L = 100 mm",
+     "Body forces are neglected.",
+     "O(100 ) in test case 2 (hyperelasticity)"
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "Test case 2: quarter plate with hole, weakly compressible neo-Hookean, plane strain, uniaxial tension",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "unlisted",
+        "need": "parametric sweep over material parameters: bulk modulus K in [4000, 8000] N/mm^2 and shear modulus G in [500, 1500] N/mm^2 (validation samples K in [4020, 7980], G in [505, 1495])",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "full-field displacement output (displacements at randomly sampled points across the domain), not just one point displacement",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "inverse problem: identifying K and G from noisy full-field displacement data (Gaussian noise, sigma = 5e-4 mm)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "plane strain condition",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 2300236,
+       "ladder_dofs_estimate": 3066981.3333333335,
+       "where": "cluster (manual submission)"
+      },
+      "decision": "cannot be carried through: 4 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "exact form of the strain-energy function, in particular its compressible part (Eq. 9 is cited but not given in the passage)",
+       "the specific (K, G) pairs of the 100 validation/calibration data sets (only random sampling ranges are given)",
+       "the hole position and edge layout are only in Fig. 1 (top-left quadrant, L = 100 mm, R = 10 mm; hole centre presumably at the corner on both symmetry axes)",
+       "the passage does not say whether the -100 N/mm^2 traction is nominal (dead) or follower; the P-bar notation suggests nominal/dead",
+       "coordinates of the sampled validation and calibration points"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "\"neo-Hookean\" hexahedral benchmark thickness",
+   "id": "OA_W3123836768",
+   "title": "Mesh Deformation in the Context of Isogeometric Analysis",
+   "doi": "https://doi.org/10.13140/rg.2.2.28316.92807",
+   "requirements": {
+    "example": "CSM1 (Turek\u2013Hron type) benchmark: an elastic beam attached to a rigid circular body, St. Venant\u2013Kirchhoff material, under gravity body force; the quantity of interest is the displacement of the beam's right-end midpoint A",
+    "cases": [
+     {
+      "name": "CSM1: static deflection of a St. Venant-Kirchhoff beam under gravity",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "curved outer boundary"
+       ],
+       "material": [],
+       "loading": [
+        "body force (gravity)"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "static",
+        "load stepping (finite strain)"
+       ],
+       "outputs": [
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [
+       "St. Venant-Kirchhoff hyperelastic material law (eq. 3.45), not in the material list",
+       "Geometrically nonlinear (finite-deformation) static equilibrium with large deflection"
+      ],
+      "missing_information": [
+       "Beam dimensions (length, height) and the radius and position of the attached circular body are not given in the passage; they appear only in Figure 4.2 or the standard benchmark definition",
+       "Whether the problem is plane strain or plane stress is not stated",
+       "Exact coordinates of point A (the right-end midpoint) are not given numerically",
+       "The shape of the clamped left end (straight, or curved to follow the circle/'sphere') is not specified in the text",
+       "The gravity sign is given as g = (0, 2)^T m/s^2 (pointing upward). This may be a typo for (0, -2), so it needs confirming",
+       "Table 4.1 reference/result displacement values are cut off and not present in the passage",
+       "The figure caption mentions CSM3 (elastic oscillations), but its parameters and outputs are not stated in the passage"
+      ],
+      "reference_values": []
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "with the St. Venant-Kirchhoff material law (3.45)",
+     "u = 0 on \u2202\u03a90D and P(u) \u00b7 n = 0 on \u2202\u03a90N",
+     "\u2202\u03a90D is the left end of the beam (the one attached to the sphere), and \u2202\u03a90N is the rest of the beam's boundary",
+     "density \u03c1 = 103 kg\u00b7m\u22123 , Poisson's ratio \u03bd = 0.4, Young's modulus E = 1.4 \u00d7 106 kg\u00b7m\u22121 \u00b7s\u22122 and gravitational acceleration g = (0, 2)T m\u00b7s\u22122",
+     "The quantity of interest is displacement of the beam's right end midpoint denoted by A."
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "CSM1: static deflection of a St. Venant-Kirchhoff beam under gravity",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "geometry",
+        "need": "curved outer boundary",
+        "would_require": "arcs/splines on the outer boundary in the description, the mesher and the corner analysis"
+       },
+       {
+        "category": "loading",
+        "need": "body force (gravity)",
+        "would_require": "body loads in the description (MMS body forces exist internally)"
+       },
+       {
+        "category": "unlisted",
+        "need": "St. Venant-Kirchhoff hyperelastic material law (eq. 3.45), not in the material list",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Geometrically nonlinear (finite-deformation) static equilibrium with large deflection",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 4 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "Beam dimensions (length, height) and the radius and position of the attached circular body are not given in the passage; they appear only in Figure 4.2 or the standard benchmark definition",
+       "Whether the problem is plane strain or plane stress is not stated",
+       "Exact coordinates of point A (the right-end midpoint) are not given numerically",
+       "The shape of the clamped left end (straight, or curved to follow the circle/'sphere') is not specified in the text",
+       "The gravity sign is given as g = (0, 2)^T m/s^2 (pointing upward). This may be a typo for (0, -2), so it needs confirming",
+       "Table 4.1 reference/result displacement values are cut off and not present in the passage",
+       "The figure caption mentions CSM3 (elastic oscillations), but its parameters and outputs are not stated in the passage"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "\"neo-Hookean\" hexahedral benchmark thickness",
+   "id": "OA_W2767799825",
+   "title": "A unified continuum and variational multiscale formulation for fluids, solids, and fluid\u2013structure interaction",
+   "doi": "https://doi.org/10.1016/j.cma.2018.03.045",
+   "requirements": {
+    "example": "Greenshields-Weller elastic tube wave propagation (FSI) with a compressible neo-Hookean wall, plus the rotating-cube manufactured solution whose constants are given",
+    "cases": [
+     {
+      "name": "Greenshields-Weller elastic tube, E = 1.0e7 dyn/cm^2, p_in = 5 kPa",
+      "needs": {
+       "dimension": [
+        "3D general"
+       ],
+       "geometry": [
+        "spherical or revolved surfaces",
+        "curved outer boundary",
+        "straight edges"
+       ],
+       "material": [
+        "compressible neo-Hookean"
+       ],
+       "loading": [
+        "non-constant distributed load"
+       ],
+       "boundary": [
+        "symmetry / roller"
+       ],
+       "analysis": [
+        "dynamics"
+       ],
+       "outputs": []
+      },
+      "unlisted_needs": [
+       "fluid-structure interaction with incompressible Navier-Stokes fluid (rho_f = 1 g/cm^3, viscosity 0.04 poise) filling the tube",
+       "step inlet pressure p_in = 5 kPa applied to the fluid inlet; the wall is loaded by fluid traction",
+       "stress-free fluid outlet and stress-free outer lateral surface of the solid",
+       "axial solid velocity set to zero on the inlet and outlet end faces",
+       "zero initial conditions, transient run to T = 8.0e-3 s",
+       "outputs: pressure wave speed (wave front taken where p = 2.5 kPa, linear fit in time) and wave frequency from the peak-to-peak distance at t = 8 ms",
+       "volumetric energy from eq. (2.48), with density-pressure relation rho = rho0 (1 + p/kappa)"
+      ],
+      "missing_information": [
+       "bulk modulus kappa is not given explicitly (only E = 1.0e7 dyn/cm^2 and nu = 0.3 are given)",
+       "exact form of the volumetric energy eq. (2.48) is only partly legible in the passage",
+       "the original benchmark [38] uses small-strain linear elasticity; the neo-Hookean substitute is the paper's choice",
+       "boundary-condition details are only shown in Figure 12(a)"
+      ],
+      "reference_values": [
+       "tube length 10 cm, inner radius 1 cm, outer radius 1.2 cm",
+       "rho_s0 = 1 g/cm^3, E = 1.0e7 dyn/cm^2, nu = 0.3",
+       "analytic wave speed 8.77 m/s; numerical value in [38] 8.58 m/s",
+       "analytic wave frequency 269 Hz, 308 Hz or 336 Hz depending on the formula; numerical value in [38] 318 Hz"
+      ]
+     },
+     {
+      "name": "Greenshields-Weller elastic tube, E = 1.0e6 dyn/cm^2, p_in = 0.5 kPa",
+      "needs": {
+       "dimension": [
+        "3D general"
+       ],
+       "geometry": [
+        "spherical or revolved surfaces",
+        "curved outer boundary",
+        "straight edges"
+       ],
+       "material": [
+        "compressible neo-Hookean"
+       ],
+       "loading": [
+        "non-constant distributed load"
+       ],
+       "boundary": [
+        "symmetry / roller"
+       ],
+       "analysis": [
+        "dynamics"
+       ],
+       "outputs": []
+      },
+      "unlisted_needs": [
+       "fluid-structure interaction with incompressible Navier-Stokes fluid (rho_f = 1 g/cm^3, viscosity 0.04 poise)",
+       "step inlet pressure p_in = 0.5 kPa",
+       "stress-free outlet and outer lateral solid surface; zero axial solid velocity at the end faces",
+       "transient analysis from zero initial conditions",
+       "output: pressure wave speed"
+      ],
+      "missing_information": [
+       "bulk modulus kappa is not given explicitly",
+       "the passage does not restate the end time, the wave-front threshold or the frequency for this case",
+       "nu is assumed to be 0.3, as in the first case (not restated)"
+      ],
+      "reference_values": [
+       "tube length 10 cm, inner radius 1 cm, outer radius 1.2 cm, rho_s0 = 1 g/cm^3",
+       "analytic wave speed 2.77 m/s"
+      ]
+     },
+     {
+      "name": "Rotating-cube manufactured solution (neo-Hookean, nu = 0.35)",
+      "needs": {
+       "dimension": [
+        "3D general"
+       ],
+       "geometry": [
+        "straight edges"
+       ],
+       "material": [
+        "compressible neo-Hookean"
+       ],
+       "loading": [
+        "body force (gravity)",
+        "non-constant distributed load"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "dynamics"
+       ],
+       "outputs": []
+      },
+      "unlisted_needs": [
+       "manufactured analytic displacement field (eq. 6.1, a rotation of the cube) with matching body force B and surface tractions",
+       "the body force is derived from the pure-displacement formulation",
+       "output: error norms against the analytic solution (convergence study)",
+       "volumetric energy from eq. (2.47) (Gibbs form given in the passage)"
+      ],
+      "missing_information": [
+       "cube dimensions are not given in the passage",
+       "analytic displacement field eq. (6.1) is not given in the passage",
+       "time interval and time dependence of the manufactured solution are not given",
+       "which error norms are reported is not stated"
+      ],
+      "reference_values": [
+       "mu_s = 3.70 MPa, kappa = 1.11e1 MPa, rho0 = 1.0e3 kg/m^3, nu = 0.35",
+       "bottom surface Z = 0: zero displacement and velocity; traction boundary conditions on all other faces"
+      ]
+     }
+    ],
+    "size": {
+     "dimension": 3,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 2190000
+    },
+    "quotes": [
+     "The length of the tube is 10 cm, the inner radius for the fluid domain is 1 cm, and the outer radius is 1.2 cm.",
+     "the reference density \u03c1s0 = 1 g/cm3, the Young's modulus E s = 1.0 \u00d7 107 dyn/cm2, and the Poisson's ratio is 0.3",
+     "A step change in pressure is imposed on the inlet surface and the pressure value pin is set to be 5 kPa.",
+     "The solid velocity in the axial direction on the inlet and outlet surfaces are set to be zero.",
+     "The analytic value of the wave speed is 8.77 m/s.",
+     "The same problem is also simulated with the Young's modulus E s = 1.0 \u00d7 106 dyn/cm2 and pin = 0.5 kPa. In this case, the analytic value of the wave speed 2.77 m/s.",
+     "There are 2.19 \u00d7 106 elements and 3.76 \u00d7 105 nodal points in the finite element mesh.",
+     "The material parameters are chosen as \u00b5s = 3.70 MPa, \u03ba = 1.11 \u00d7 101 MPa, and \u03c10 = 1.0 \u00d7 103 kg/m3. The corresponding Poisson's ratio is 0.35.",
+     "The displacement and velocity on the bottom surface are fixed to be zero, traction boundary conditions are applied on the rest surfaces."
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "Greenshields-Weller elastic tube, E = 1.0e7 dyn/cm^2, p_in = 5 kPa",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "dimension",
+        "need": "3D general",
+        "would_require": "a 3D geometry kernel and tetrahedral meshing of arbitrary solids (gmsh OCC import, revolved or CAD bodies), 3D corner/edge/vertex singularity analysis"
+       },
+       {
+        "category": "geometry",
+        "need": "spherical or revolved surfaces",
+        "would_require": "general 3D geometry (see dimension)"
+       },
+       {
+        "category": "geometry",
+        "need": "curved outer boundary",
+        "would_require": "arcs/splines on the outer boundary in the description, the mesher and the corner analysis"
+       },
+       {
+        "category": "loading",
+        "need": "non-constant distributed load",
+        "would_require": "load functions in the description"
+       },
+       {
+        "category": "analysis",
+        "need": "dynamics",
+        "would_require": "time integration and its verification"
+       },
+       {
+        "category": "unlisted",
+        "need": "fluid-structure interaction with incompressible Navier-Stokes fluid (rho_f = 1 g/cm^3, viscosity 0.04 poise) filling the tube",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "step inlet pressure p_in = 5 kPa applied to the fluid inlet; the wall is loaded by fluid traction",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "stress-free fluid outlet and stress-free outer lateral surface of the solid",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "axial solid velocity set to zero on the inlet and outlet end faces",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "zero initial conditions, transient run to T = 8.0e-3 s",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "outputs: pressure wave speed (wave front taken where p = 2.5 kPa, linear fit in time) and wave frequency from the peak-to-peak distance at t = 8 ms",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "volumetric energy from eq. (2.48), with density-pressure relation rho = rho0 (1 + p/kappa)",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 12 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "bulk modulus kappa is not given explicitly (only E = 1.0e7 dyn/cm^2 and nu = 0.3 are given)",
+       "exact form of the volumetric energy eq. (2.48) is only partly legible in the passage",
+       "the original benchmark [38] uses small-strain linear elasticity; the neo-Hookean substitute is the paper's choice",
+       "boundary-condition details are only shown in Figure 12(a)"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Greenshields-Weller elastic tube, E = 1.0e6 dyn/cm^2, p_in = 0.5 kPa",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "dimension",
+        "need": "3D general",
+        "would_require": "a 3D geometry kernel and tetrahedral meshing of arbitrary solids (gmsh OCC import, revolved or CAD bodies), 3D corner/edge/vertex singularity analysis"
+       },
+       {
+        "category": "geometry",
+        "need": "spherical or revolved surfaces",
+        "would_require": "general 3D geometry (see dimension)"
+       },
+       {
+        "category": "geometry",
+        "need": "curved outer boundary",
+        "would_require": "arcs/splines on the outer boundary in the description, the mesher and the corner analysis"
+       },
+       {
+        "category": "loading",
+        "need": "non-constant distributed load",
+        "would_require": "load functions in the description"
+       },
+       {
+        "category": "analysis",
+        "need": "dynamics",
+        "would_require": "time integration and its verification"
+       },
+       {
+        "category": "unlisted",
+        "need": "fluid-structure interaction with incompressible Navier-Stokes fluid (rho_f = 1 g/cm^3, viscosity 0.04 poise)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "step inlet pressure p_in = 0.5 kPa",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "stress-free outlet and outer lateral solid surface; zero axial solid velocity at the end faces",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "transient analysis from zero initial conditions",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "output: pressure wave speed",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 10 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "bulk modulus kappa is not given explicitly",
+       "the passage does not restate the end time, the wave-front threshold or the frequency for this case",
+       "nu is assumed to be 0.3, as in the first case (not restated)"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Rotating-cube manufactured solution (neo-Hookean, nu = 0.35)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "dimension",
+        "need": "3D general",
+        "would_require": "a 3D geometry kernel and tetrahedral meshing of arbitrary solids (gmsh OCC import, revolved or CAD bodies), 3D corner/edge/vertex singularity analysis"
+       },
+       {
+        "category": "loading",
+        "need": "body force (gravity)",
+        "would_require": "body loads in the description (MMS body forces exist internally)"
+       },
+       {
+        "category": "loading",
+        "need": "non-constant distributed load",
+        "would_require": "load functions in the description"
+       },
+       {
+        "category": "analysis",
+        "need": "dynamics",
+        "would_require": "time integration and its verification"
+       },
+       {
+        "category": "unlisted",
+        "need": "manufactured analytic displacement field (eq. 6.1, a rotation of the cube) with matching body force B and surface tractions",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "the body force is derived from the pure-displacement formulation",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "output: error norms against the analytic solution (convergence study)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "volumetric energy from eq. (2.47) (Gibbs form given in the passage)",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 8 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "cube dimensions are not given in the passage",
+       "analytic displacement field eq. (6.1) is not given in the passage",
+       "time interval and time dependence of the manufactured solution are not given",
+       "which error norms are reported is not stated"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "\"neo-Hookean\" hexahedral benchmark thickness",
+   "id": "OA_W7165658075",
+   "title": "Total-Lagrangian vectorial lattice Boltzmann method for finite-strain hyperelasticity with curved boundaries",
+   "doi": "https://doi.org/10.48550/arxiv.2606.20646",
+   "requirements": {
+    "example": "Feng & Chu, Total-Lagrangian vectorial LBM for hyperelasticity with curved boundaries: Sec. 4.2 Affine Dirichlet annulus (plus truncated start of Sec. 4.3 Radial traction annulus)",
+    "cases": [
+     {
+      "name": "Affine Dirichlet annulus (2D, compressible neo-Hookean, nu=0.20)",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "circular holes",
+        "curved outer boundary"
+       ],
+       "material": [
+        "compressible neo-Hookean"
+       ],
+       "loading": [
+        "prescribed displacement"
+       ],
+       "boundary": [],
+       "analysis": [
+        "dynamics",
+        "load stepping (finite strain)"
+       ],
+       "outputs": [
+        "stress at a given point",
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [
+       "Affine displacement u = (t/T) A (X - Xc) prescribed (as velocity Dirichlet data) on both the inner and outer circular boundaries, nonzero and time-dependent, so neither 'clamped' nor a fixed support",
+       "Time-dependent motion with constant boundary velocity over 0 <= t <= T = 0.2 (nondimensional; 0.2 ms physical), evaluated at terminal time t = T",
+       "Comparison against an exact finite-strain solution: uniform F* = I + A and uniform Cauchy stress throughout the domain",
+       "Full-field relative discrete L2 errors of displacement, F - I and Cauchy stress over the domain (Eq. 63), not just pointwise values",
+       "Cauchy stress (not first Piola-Kirchhoff) as the stress measure, recovered from P = dW/dF",
+       "Grid-convergence study of the field errors (expected second order for displacement)"
+      ],
+      "missing_information": [
+       "Whether the 2D model (D = 2 neo-Hookean energy) stands for plane strain or plane stress is not stated explicitly",
+       "Eq. (35) (the Cauchy stress recovery) is cited but not given in the passage",
+       "Density only as a nondimensional reference scale (rho0 = 1000 kg/m^3 sets the scaling); it does not affect the exact solution because acceleration is zero",
+       "Where the maximum displacement magnitude 1.656 cm occurs is not stated"
+      ],
+      "reference_values": [
+       "Xc = (0.5, 0.5), Ri = 0.18, Ro = 0.42 (nondimensional; 1.8 cm and 4.2 cm physical)",
+       "mu = 1, nu = 0.20, lambda = 2/3 (physical: mu = 10 MPa, lambda = 6.667 MPa, E = 24 MPa, K = 13.333 MPa)",
+       "A = [[0.35, 0.18], [-0.10, 0.24]], T = 0.2",
+       "F* = [[1.35, 0.18], [-0.10, 1.24]], J* = 1.692",
+       "sigma_ex(t=T) = [[8.7226, 0.5213], [0.5213, 6.9064]] MPa",
+       "Maximum displacement magnitude = 1.656 cm"
+      ]
+     },
+     {
+      "name": "Radial traction annulus (passage truncated)",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "circular holes",
+        "curved outer boundary"
+       ],
+       "material": [
+        "compressible neo-Hookean"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "load stepping (finite strain)",
+        "static"
+       ],
+       "outputs": []
+      },
+      "unlisted_needs": [
+       "Ramp-and-relax loading to a static terminal state (the paper's velocity damping gamma = 10 is part of the method, not the problem)",
+       "Reference solution is a finite-element field sampled at comparison points, not a closed form"
+      ],
+      "missing_information": [
+       "The passage is cut off mid-sentence; the outer traction (described as 'nominal', magnitude and distribution) is not given",
+       "Quantities to compute and reference values are not given",
+       "Plane strain or plane stress not stated",
+       "It is not confirmed that the material parameters are the same (mu = 1, nu = 0.20), though the text says same settings unless stated otherwise"
+      ],
+      "reference_values": [
+       "Same annulus: Xc = (0.5, 0.5), Ri = 0.18, Ro = 0.42",
+       "Inner cavity boundary clamped; outer boundary loaded by nominal traction"
+      ]
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 133384,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "The material is the compressible neo-Hookean solid with strain-energy density",
+     "the shear modulus \ud835\udf07 = 1 and Poisson ratio \ud835\udf08 = 0.20, giving Lam\u00e9's first parameter \ud835\udf06 = 2\u22153",
+     "\ud835\udc7f\ud835\udc50 = (0.5, 0.5)\ud835\udc47 , \ud835\udc45\ud835\udc56 = 0.18, \ud835\udc45\ud835\udc5c = 0.42",
+     "Both circular boundaries are smooth cut-link surfaces and both are assigned the same analytical velocity Dirichlet data.",
+     "The finest grid has \u0394\ud835\udc65 = 0.0260 cm, 66692 active nodes, and 1840 cut links. The maximum displacement magnitude is 1.656 cm.",
+     "The inner cavity is clamped, while the outer surface is loaded by a nom"
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "Affine Dirichlet annulus (2D, compressible neo-Hookean, nu=0.20)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "geometry",
+        "need": "curved outer boundary",
+        "would_require": "arcs/splines on the outer boundary in the description, the mesher and the corner analysis"
+       },
+       {
+        "category": "analysis",
+        "need": "dynamics",
+        "would_require": "time integration and its verification"
+       },
+       {
+        "category": "outputs",
+        "need": "stress at a given point",
+        "would_require": "pointwise stress recovery at a requested point"
+       },
+       {
+        "category": "unlisted",
+        "need": "Affine displacement u = (t/T) A (X - Xc) prescribed (as velocity Dirichlet data) on both the inner and outer circular boundaries, nonzero and time-dependent, so neither 'clamped' nor a fixed support",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Time-dependent motion with constant boundary velocity over 0 <= t <= T = 0.2 (nondimensional; 0.2 ms physical), evaluated at terminal time t = T",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Comparison against an exact finite-strain solution: uniform F* = I + A and uniform Cauchy stress throughout the domain",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Full-field relative discrete L2 errors of displacement, F - I and Cauchy stress over the domain (Eq. 63), not just pointwise values",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Cauchy stress (not first Piola-Kirchhoff) as the stress measure, recovered from P = dW/dF",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Grid-convergence study of the field errors (expected second order for displacement)",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 133384,
+       "ladder_dofs_estimate": 177845.33333333334,
+       "where": "local machine"
+      },
+      "decision": "cannot be carried through: 9 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "Whether the 2D model (D = 2 neo-Hookean energy) stands for plane strain or plane stress is not stated explicitly",
+       "Eq. (35) (the Cauchy stress recovery) is cited but not given in the passage",
+       "Density only as a nondimensional reference scale (rho0 = 1000 kg/m^3 sets the scaling); it does not affect the exact solution because acceleration is zero",
+       "Where the maximum displacement magnitude 1.656 cm occurs is not stated"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Radial traction annulus (passage truncated)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "geometry",
+        "need": "curved outer boundary",
+        "would_require": "arcs/splines on the outer boundary in the description, the mesher and the corner analysis"
+       },
+       {
+        "category": "unlisted",
+        "need": "Ramp-and-relax loading to a static terminal state (the paper's velocity damping gamma = 10 is part of the method, not the problem)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Reference solution is a finite-element field sampled at comparison points, not a closed form",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 133384,
+       "ladder_dofs_estimate": 177845.33333333334,
+       "where": "local machine"
+      },
+      "decision": "cannot be carried through: 3 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "The passage is cut off mid-sentence; the outer traction (described as 'nominal', magnitude and distribution) is not given",
+       "Quantities to compute and reference values are not given",
+       "Plane strain or plane stress not stated",
+       "It is not confirmed that the material parameters are the same (mu = 1, nu = 0.20), though the text says same settings unless stated otherwise"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "\"Cook's membrane\" \"3D\"",
+   "id": "OA_W4401667765",
+   "title": "A mixed-order quasicontinuum approach for beam-based architected materials with application to fracture",
+   "doi": "https://doi.org/10.1007/s00466-024-02528-7",
+   "requirements": {
+    "example": "Cook's membrane 3D thickness",
+    "cases": [
+     {
+      "name": "2D triangular lattice Cook's membrane (stretching-dominated, N_UC = 166,431)",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "inclined edges"
+       ],
+       "material": [
+        "linear elastic, isotropic"
+       ],
+       "loading": [
+        "point load",
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [
+       "discrete beam lattice (triangular unit cells) filling the Cook's membrane domain instead of a continuum",
+       "Euler-Bernoulli beam elements with translational and rotational DOFs",
+       "corotational (geometrically nonlinear) beam kinematics",
+       "lattice relative density 1%",
+       "output is the maximum displacement in the load (y) direction over all lattice nodes"
+      ],
+      "missing_information": [
+       "Cook's membrane dimensions are shown only in Fig. 7 (not stated in text)",
+       "magnitude of the load F",
+       "beam cross-section (shape/size) is not given explicitly; only relative density 1% and member length L = 1/10 (the figure caption says L = 1)",
+       "plane stress/strain is not relevant for beams, but beam out-of-plane depth is not stated",
+       "whether F is applied as dead or follower load, and whether it is applied in steps"
+      ],
+      "reference_values": []
+     },
+     {
+      "name": "2D hexagonal lattice Cook's membrane (bending-dominated, N_UC = 55,589)",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "inclined edges"
+       ],
+       "material": [
+        "linear elastic, isotropic"
+       ],
+       "loading": [
+        "point load",
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [
+       "discrete beam lattice (hexagonal unit cells)",
+       "Euler-Bernoulli beams with rotational DOFs",
+       "corotational (geometrically nonlinear) beam kinematics",
+       "lattice relative density 1%",
+       "maximum displacement in y over lattice nodes"
+      ],
+      "missing_information": [
+       "Cook's membrane dimensions only in Fig. 7",
+       "magnitude of F",
+       "beam cross-section not given explicitly",
+       "load application details (dead/follower, load stepping)"
+      ],
+      "reference_values": []
+     },
+     {
+      "name": "2D star lattice Cook's membrane (bending-dominated, N_UC = 144,401)",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "inclined edges"
+       ],
+       "material": [
+        "linear elastic, isotropic"
+       ],
+       "loading": [
+        "point load",
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [
+       "discrete beam lattice (star unit cells)",
+       "Euler-Bernoulli beams with rotational DOFs",
+       "corotational (geometrically nonlinear) beam kinematics",
+       "lattice relative density 1%",
+       "maximum displacement in y over lattice nodes"
+      ],
+      "missing_information": [
+       "Cook's membrane dimensions only in Fig. 7",
+       "magnitude of F",
+       "beam cross-section not given explicitly",
+       "load application details (dead/follower, load stepping)"
+      ],
+      "reference_values": []
+     },
+     {
+      "name": "3D octet lattice Cook's membrane, thickness 3 UCs (stretching-dominated, N_UC = 433,203)",
+      "needs": {
+       "dimension": [
+        "3D extruded section"
+       ],
+       "geometry": [
+        "straight edges",
+        "inclined edges"
+       ],
+       "material": [
+        "linear elastic, isotropic"
+       ],
+       "loading": [
+        "point load",
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [
+       "3D discrete beam lattice (octet unit cells), out-of-plane thickness 3 UCs",
+       "3D Euler-Bernoulli beams with rotational DOFs",
+       "corotational (geometrically nonlinear) beam kinematics",
+       "lattice relative density (assumed 1% as in 2D; not explicitly restated for 3D)",
+       "maximum displacement in y over lattice nodes"
+      ],
+      "missing_information": [
+       "Cook's membrane in-plane dimensions only in Fig. 7",
+       "magnitude of F",
+       "beam cross-section not given explicitly",
+       "relative density for 3D lattices not stated",
+       "UC size for 3D lattices not stated",
+       "boundary conditions on out-of-plane faces not stated",
+       "load application details (dead/follower, load stepping)"
+      ],
+      "reference_values": []
+     },
+     {
+      "name": "3D tetrakaidecahedral lattice Cook's membrane, thickness 3 UCs (bending-dominated, N_UC = 69,603)",
+      "needs": {
+       "dimension": [
+        "3D extruded section"
+       ],
+       "geometry": [
+        "straight edges",
+        "inclined edges"
+       ],
+       "material": [
+        "linear elastic, isotropic"
+       ],
+       "loading": [
+        "point load",
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [
+       "3D discrete beam lattice (tetrakaidecahedral unit cells), out-of-plane thickness 3 UCs",
+       "3D Euler-Bernoulli beams with rotational DOFs",
+       "corotational (geometrically nonlinear) beam kinematics",
+       "maximum displacement in y over lattice nodes"
+      ],
+      "missing_information": [
+       "Cook's membrane in-plane dimensions only in Fig. 7",
+       "magnitude of F",
+       "beam cross-section not given explicitly",
+       "relative density for 3D lattices not stated",
+       "UC size for 3D lattices not stated",
+       "boundary conditions on out-of-plane faces not stated",
+       "load application details (dead/follower, load stepping)"
+      ],
+      "reference_values": []
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "Cook's membrane has the 2D geometry shown in Fig. 7, which is held fixed on the left edge, while a uniformly distributed load F is applied on the right edge.",
+     "each truss member has a specified length L = 1/10",
+     "the left-most nodes in each UC on the left edge are fixed, i.e., the translational and rotational DOFs are set to zero",
+     "All beams are modeled as corotational linear elastic Euler-Bernoulli beams",
+     "Young's modulus of E = 430 MPa and a Poisson's ratio of \u03bd = 0.3",
+     "The maximum displacement of the lattice in the direction of the applied force F serves as a convenient metric",
+     "Each lattice has a relative density of \u03c1\u0304 = 1%.",
+     "with an out-of-plane thickness of 3 UCs"
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "2D triangular lattice Cook's membrane (stretching-dominated, N_UC = 166,431)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "loading",
+        "need": "point load",
+        "would_require": "singular by nature; a regularised load or a quantity away from it"
+       },
+       {
+        "category": "unlisted",
+        "need": "discrete beam lattice (triangular unit cells) filling the Cook's membrane domain instead of a continuum",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Euler-Bernoulli beam elements with translational and rotational DOFs",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "corotational (geometrically nonlinear) beam kinematics",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "lattice relative density 1%",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "output is the maximum displacement in the load (y) direction over all lattice nodes",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 6 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "Cook's membrane dimensions are shown only in Fig. 7 (not stated in text)",
+       "magnitude of the load F",
+       "beam cross-section (shape/size) is not given explicitly; only relative density 1% and member length L = 1/10 (the figure caption says L = 1)",
+       "plane stress/strain is not relevant for beams, but beam out-of-plane depth is not stated",
+       "whether F is applied as dead or follower load, and whether it is applied in steps"
+      ],
+      "note": ""
+     },
+     {
+      "case": "2D hexagonal lattice Cook's membrane (bending-dominated, N_UC = 55,589)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "loading",
+        "need": "point load",
+        "would_require": "singular by nature; a regularised load or a quantity away from it"
+       },
+       {
+        "category": "unlisted",
+        "need": "discrete beam lattice (hexagonal unit cells)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Euler-Bernoulli beams with rotational DOFs",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "corotational (geometrically nonlinear) beam kinematics",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "lattice relative density 1%",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "maximum displacement in y over lattice nodes",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 6 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "Cook's membrane dimensions only in Fig. 7",
+       "magnitude of F",
+       "beam cross-section not given explicitly",
+       "load application details (dead/follower, load stepping)"
+      ],
+      "note": ""
+     },
+     {
+      "case": "2D star lattice Cook's membrane (bending-dominated, N_UC = 144,401)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "loading",
+        "need": "point load",
+        "would_require": "singular by nature; a regularised load or a quantity away from it"
+       },
+       {
+        "category": "unlisted",
+        "need": "discrete beam lattice (star unit cells)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Euler-Bernoulli beams with rotational DOFs",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "corotational (geometrically nonlinear) beam kinematics",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "lattice relative density 1%",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "maximum displacement in y over lattice nodes",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 6 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "Cook's membrane dimensions only in Fig. 7",
+       "magnitude of F",
+       "beam cross-section not given explicitly",
+       "load application details (dead/follower, load stepping)"
+      ],
+      "note": ""
+     },
+     {
+      "case": "3D octet lattice Cook's membrane, thickness 3 UCs (stretching-dominated, N_UC = 433,203)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "loading",
+        "need": "point load",
+        "would_require": "singular by nature; a regularised load or a quantity away from it"
+       },
+       {
+        "category": "unlisted",
+        "need": "3D discrete beam lattice (octet unit cells), out-of-plane thickness 3 UCs",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "3D Euler-Bernoulli beams with rotational DOFs",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "corotational (geometrically nonlinear) beam kinematics",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "lattice relative density (assumed 1% as in 2D; not explicitly restated for 3D)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "maximum displacement in y over lattice nodes",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 6 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "Cook's membrane in-plane dimensions only in Fig. 7",
+       "magnitude of F",
+       "beam cross-section not given explicitly",
+       "relative density for 3D lattices not stated",
+       "UC size for 3D lattices not stated",
+       "boundary conditions on out-of-plane faces not stated",
+       "load application details (dead/follower, load stepping)"
+      ],
+      "note": ""
+     },
+     {
+      "case": "3D tetrakaidecahedral lattice Cook's membrane, thickness 3 UCs (bending-dominated, N_UC = 69,603)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "loading",
+        "need": "point load",
+        "would_require": "singular by nature; a regularised load or a quantity away from it"
+       },
+       {
+        "category": "unlisted",
+        "need": "3D discrete beam lattice (tetrakaidecahedral unit cells), out-of-plane thickness 3 UCs",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "3D Euler-Bernoulli beams with rotational DOFs",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "corotational (geometrically nonlinear) beam kinematics",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "maximum displacement in y over lattice nodes",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 5 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "Cook's membrane in-plane dimensions only in Fig. 7",
+       "magnitude of F",
+       "beam cross-section not given explicitly",
+       "relative density for 3D lattices not stated",
+       "UC size for 3D lattices not stated",
+       "boundary conditions on out-of-plane faces not stated",
+       "load application details (dead/follower, load stepping)"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "\"Cook's membrane\" \"3D\"",
+   "id": "OA_W2763229881",
+   "title": "Evaluation of the stiffness matrix in static and dynamic elasticity problems",
+   "doi": "https://doi.org/10.1007/s00707-017-1977-2",
+   "requirements": {
+    "example": "Cook's membrane 3D thickness",
+    "cases": [
+     {
+      "name": "Cook's membrane, linear elastic, E=1, nu=1/3, distributed tip load F=1",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges",
+        "inclined edges"
+       ],
+       "material": [
+        "linear elastic, isotropic"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "strain energy",
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [],
+      "missing_information": [
+       "Membrane vertex coordinates are shown only in Fig. 9. The usual 48/44/16 tapered panel is not stated in the text.",
+       "The boundary conditions are only 'depicted in Fig. 9'. A clamped left edge is assumed but not stated.",
+       "The text does not say whether the analysis is plane stress or plane strain.",
+       "The thickness is not stated. The example title mentions a 3D thickness, but the passage gives no out-of-plane dimension.",
+       "The traction distribution on the tip edge is not given. Uniform shear is assumed, and F=1 is taken as the total resultant.",
+       "The exact location of the 'center tip section' point used for the vertical displacement is defined only in the figure."
+      ],
+      "reference_values": [
+       "strain energy = 12.015 (ref [44])",
+       "vertical displacement at center tip section = 23.9642 (ref [13])"
+      ]
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "The well-known Cook's membrane problem subjected to an in-plane distributed tip load F = 1, is shown in Fig. 9.",
+     "the Young's modulus is E=1, and the Poisson's ratio v=1/3.",
+     "The mechanical boundary condition is depicted in Fig. 9.",
+     "the reference values of the strain energy and the vertical displacement at center tip section are 12.015 [44] and 23.9642 [13], respectively."
+    ]
+   },
+   "assessment": {
+    "feasible": true,
+    "feasible_cases": [
+     "Cook's membrane, linear elastic, E=1, nu=1/3, distributed tip load F=1"
+    ],
+    "cases": [
+     {
+      "case": "Cook's membrane, linear elastic, E=1, nu=1/3, distributed tip load F=1",
+      "feasible": true,
+      "missing": [],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "can be carried through",
+      "missing_information": [
+       "Membrane vertex coordinates are shown only in Fig. 9. The usual 48/44/16 tapered panel is not stated in the text.",
+       "The boundary conditions are only 'depicted in Fig. 9'. A clamped left edge is assumed but not stated.",
+       "The text does not say whether the analysis is plane stress or plane strain.",
+       "The thickness is not stated. The example title mentions a 3D thickness, but the passage gives no out-of-plane dimension.",
+       "The traction distribution on the tip edge is not given. Uniform shear is assumed, and F=1 is taken as the total resultant.",
+       "The exact location of the 'center tip section' point used for the vertical displacement is defined only in the figure."
+      ],
+      "note": "feasible only with assumptions or a standard geometry for: Membrane vertex coordinates are shown only in Fig. 9. The usual 48/44/16 tapered panel is not stated in the text.; The boundary conditions are only 'depicted in Fig. 9'. A clamped left edge is assumed but not stated.; The text does not say whether the analysis is plane stress or plane strain.; The thickness is not stated. The example title mentions a 3D thickness, but the passage gives no out-of-plane dimension.; The traction distribution on the tip edge is not given. Uniform shear is assumed, and F=1 is taken as the total resultant.; The exact location of the 'center tip section' point used for the vertical displacement is defined only in the figure."
+     }
+    ],
+    "decision": "can be carried through: Cook's membrane, linear elastic, E=1, nu=1/3, distributed tip load F=1"
+   }
+  },
+  {
+   "query": "\"Cook's membrane\" \"3D\"",
+   "id": "OA_W3198315255",
+   "title": "Mesh distortion insensitive and locking\u2010free Petrov\u2013Galerkin low\u2010order EAS elements for linear elasticity",
+   "doi": "https://doi.org/10.1002/nme.6817",
+   "requirements": {
+    "example": "Cook's membrane 3D thickness",
+    "cases": [
+     {
+      "name": "Cook's membrane, 3D (two elements through thickness), linear elastic",
+      "needs": {
+       "dimension": [
+        "3D extruded section"
+       ],
+       "geometry": [
+        "straight edges",
+        "inclined edges"
+       ],
+       "material": [
+        "linear elastic, isotropic"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "point displacement",
+        "stress at a given point"
+       ]
+      },
+      "unlisted_needs": [
+       "von Mises stress as the reported stress measure at the mid point of the lower surface"
+      ],
+      "missing_information": [
+       "Membrane geometry (corner coordinates of the tapered panel) is not stated in the passage",
+       "Thickness of the 3D membrane is not stated",
+       "Young's modulus and Poisson's ratio for the Cook's membrane are not stated (the E = 10^4, nu = 0.3 given are for the patch test in Section 5.1)",
+       "Load type, direction and magnitude are not stated (the usual shear traction on the right edge is assumed, not given)",
+       "Support conditions are not stated (the usual clamped left edge is assumed, not given), and neither are out-of-plane conditions on the front and back faces",
+       "Displacement component reported for the top right corner, and which through-thickness location the corner refers to, are not specified",
+       "Exact location of the 'mid point of the lower surface' is not given (midpoint of the lower inclined edge, and at which thickness coordinate)",
+       "The passage says nothing to confirm a small-strain linear analysis; it is inferred from the conclusion saying nonlinear problems are future work"
+      ],
+      "reference_values": []
+     }
+    ],
+    "size": {
+     "dimension": 3,
+     "dofs_in_paper": 114075,
+     "elements_in_paper": 8192
+    },
+    "quotes": [
+     "are always two elements in direction of the thickness while we gradually refine the mesh in the other two directions using nel = {2, 4, 8, 16} elements per side.",
+     "Figure 13 shows the displacement u of the top right corner and von Mises stress \ud835\udf0e at the mid point of the lower surface in dependence of the number of elements.",
+     "Figure 14 shows the median relative computation time of H1U/E12 compared to HA1/E12 of 50 runs for different mesh sizes with up to 114,075 degrees of freedom.",
+     "Future work should first focus on extending the method presented to nonlinear problems."
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "Cook's membrane, 3D (two elements through thickness), linear elastic",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "outputs",
+        "need": "stress at a given point",
+        "would_require": "pointwise stress recovery at a requested point"
+       },
+       {
+        "category": "unlisted",
+        "need": "von Mises stress as the reported stress measure at the mid point of the lower surface",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 114075,
+       "ladder_dofs_estimate": 130371.42857142857,
+       "where": "local machine"
+      },
+      "decision": "cannot be carried through: 2 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "Membrane geometry (corner coordinates of the tapered panel) is not stated in the passage",
+       "Thickness of the 3D membrane is not stated",
+       "Young's modulus and Poisson's ratio for the Cook's membrane are not stated (the E = 10^4, nu = 0.3 given are for the patch test in Section 5.1)",
+       "Load type, direction and magnitude are not stated (the usual shear traction on the right edge is assumed, not given)",
+       "Support conditions are not stated (the usual clamped left edge is assumed, not given), and neither are out-of-plane conditions on the front and back faces",
+       "Displacement component reported for the top right corner, and which through-thickness location the corner refers to, are not specified",
+       "Exact location of the 'mid point of the lower surface' is not given (midpoint of the lower inclined edge, and at which thickness coordinate)",
+       "The passage says nothing to confirm a small-strain linear analysis; it is inferred from the conclusion saying nonlinear problems are future work"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  }
+ ],
+ "carried": [],
+ "unreadable": 161,
+ "readable": [
+  {
+   "id": "OA_W2892115997",
+   "title": "Deriving a lattice model for neo-Hookean solids from finite element methods",
+   "link": "https://arxiv.org/pdf/1809.02030"
+  },
+  {
+   "id": "OA_W4414679408",
+   "title": "Second order three-dimensional serendipity virtual elements for hyperelasticity: Static and dynamic analysis",
+   "link": "https://boa.unimib.it/bitstream/10281/607644/3/Xu-2026-Computer%20Methods%20Appl%20Mechanics%20Engineer-VoR.pdf"
+  },
+  {
+   "id": "OA_W2093582950",
+   "title": "The efficient computation of bounds for functionals of finite element solutions in large strain elasticity",
+   "link": "https://upcommons.upc.edu/server/api/core/bitstreams/76f31e0b-46fe-4ddb-913a-315a19988c77/content"
+  },
+  {
+   "id": "OA_W4399047981",
+   "title": "Stabilization-free virtual element method for 3D hyperelastic problems",
+   "link": "https://repo.uni-hannover.de/bitstreams/1525de18-699e-49f1-baee-9b20933fed7a/download"
+  },
+  {
+   "id": "OA_W4401108221",
+   "title": "High-order 3D virtual element method for linear and nonlinear elasticity",
+   "link": "https://repo.uni-hannover.de/bitstreams/c9490685-5936-4b1e-8b05-4e5b0427da21/download"
+  },
+  {
+   "id": "OA_W4401830700",
+   "title": "An $\\bar{F}$ Meshfree Treatment for Nearly Incompressible Materials",
+   "link": "https://doi.org/10.2172/2432262"
+  },
+  {
+   "id": "OA_W3160138438",
+   "title": "Local approximate Gaussian process regression for data-driven constitutive models: development and comparison with neural networks",
+   "link": "https://arxiv.org/pdf/2105.04554"
+  },
+  {
+   "id": "OA_W2027506802",
+   "title": "Geometrically nonlinear analysis of hyperelastic solids by high-order tetrahedral finite elements",
+   "link": "https://iopscience.iop.org/article/10.1088/1757-899X/10/1/012231/pdf"
+  },
+  {
+   "id": "OA_W2028216179",
+   "title": "Stabilized four\u2010node tetrahedron with nonlocal pressure for modeling hyperelastic materials",
+   "link": "http://dspace.uevora.pt/rdpc/bitstream/10174/6652/3/IJNME_NonEl.pdf"
+  },
+  {
+   "id": "OA_W3004526166",
+   "title": "Mixed peridynamic formulations for compressible and incompressible finite deformations",
+   "link": "https://repo.uni-hannover.de/bitstreams/f6bb22be-4da5-4331-ae2a-bdbac5dafce6/download"
+  },
+  {
+   "id": "OA_W3216048189",
+   "title": "Virtual Element Formulation for Finite Strain Elastodynamics",
+   "link": "https://arxiv.org/pdf/2002.02680"
+  },
+  {
+   "id": "OA_W3017333764",
+   "title": "Stabilization approaches for the hyperelastic immersed boundary method for problems of large-deformation incompressible elasticity",
+   "link": "https://arxiv.org/pdf/1811.06620"
+  },
+  {
+   "id": "OA_W2257157258",
+   "title": "Local maximum entropy approximation-based modelling of the canine heart",
+   "link": "https://open.uct.ac.za/bitstream/11427/16963/1/thesis_ebe_2012_rama_ritesh_rao.pdf"
+  },
+  {
+   "id": "OA_W4415353590",
+   "title": "FerriteHyperelastic.jl: A Julia Package for Finite Element Analysis of Hyperelastic Materials",
+   "link": "https://engrxiv.org/preprint/download/5615/12427"
+  },
+  {
+   "id": "OA_W4409436087",
+   "title": "Local divergence-free immersed finite element-difference method using composite B-splines",
+   "link": "https://www.aimsciences.org/data/article/export-pdf?id=67fcd90c55a5ae148e358355"
+  },
+  {
+   "id": "OA_W2955085586",
+   "title": "Compatible-strain mixed finite element methods for 3D compressible and incompressible nonlinear elasticity",
+   "link": "https://arxiv.org/pdf/1906.10741"
+  },
+  {
+   "id": "OA_W4253748260",
+   "title": "Discrete gradient method in solid mechanics",
+   "link": "https://iro.uiowa.edu/view/delivery/01IOWA_INST/12730527770002771/13730786610002771"
+  },
+  {
+   "id": "OA_W7162121564",
+   "title": "High-order cell-centred finite-volume solid mechanics using a Jacobian-free Newton-Krylov method",
+   "link": "https://arxiv.org/pdf/2601.18417"
+  },
+  {
+   "id": "OA_W3211524083",
+   "title": "A component-free Lagrangian finite element formulation for large strain elastodynamics",
+   "link": "https://zenodo.org/record/7548660/files/A_component-free_Lagrangian.pdf"
+  },
+  {
+   "id": "OA_W4386376582",
+   "title": "An Immersed Peridynamics Model of Fluid-Structure Interaction Accounting for Material Damage and Failure",
+   "link": "https://arxiv.org/pdf/2207.14232"
+  },
+  {
+   "id": "OA_W2963689550",
+   "title": "On stability, convergence and accuracy of bES-FEM and bFS-FEM for nearly incompressible elasticity",
+   "link": "https://arxiv.org/pdf/1305.0466"
+  },
+  {
+   "id": "OA_W4316039744",
+   "title": "A Nodal Immersed Finite Element-Finite Difference Method",
+   "link": "https://arxiv.org/pdf/2111.09958"
+  },
+  {
+   "id": "OA_W3126424321",
+   "title": "An improved meshless method for finite deformation problem in compressible hyperelastic media",
+   "link": "https://vjs.ac.vn/index.php/vjmech/article/download/15332/pdf"
+  },
+  {
+   "id": "OA_W3039900661",
+   "title": "A surrogate model for computational homogenization of elastostatics at finite strain using high\u2010dimensional model representation\u2010based neural network",
+   "link": "https://eprints.gla.ac.uk/283902/1/283902.pdf"
+  },
+  {
+   "id": "OA_W2145781189",
+   "title": "A simple, stable, and accurate linear tetrahedral finite element for transient, nearly, and fully incompressible solid dynamics: a dynamic variational multiscale approach",
+   "link": "https://www.osti.gov/servlets/purl/1341405"
+  },
+  {
+   "id": "OA_W3152656108",
+   "title": "Bubble-Enriched Smoothed Finite Element Methods for Nearly-Incompressible Solids",
+   "link": "https://eprints.whiterose.ac.uk/201514/1/TSP_CMES_14947.pdf"
+  },
+  {
+   "id": "OA_W2619297330",
+   "title": "A finite element implementation of the isotropic exponentiated Hencky-logarithmic model and simulation of the eversion of elastic tubes",
+   "link": "https://arxiv.org/pdf/1705.08381"
+  },
+  {
+   "id": "OA_W2969953581",
+   "title": "A continuous-stress tetrahedron for finite strain problems",
+   "link": "http://dspace.uevora.pt/rdpc/bitstream/10174/25865/1/2019%20JCL%20FEAD.pdf"
+  },
+  {
+   "id": "OA_W2964080551",
+   "title": "Higher\u2010order and higher floating\u2010point precision numerical approximations of finite strain elasticity moduli",
+   "link": "https://strathprints.strath.ac.uk/69106/1/Connolly_etal_IJNME2019_Higher_order_and_higher_floating_point_precision_numerical_approximations.pdf"
+  },
+  {
+   "id": "OA_W7164152901",
+   "title": "A Constrained Natural-Language Interface for Variational Multi-Physics Finite Element Simulations in FEniCS",
+   "link": "https://arxiv.org/pdf/2606.10928"
+  },
+  {
+   "id": "OA_W3093157625",
+   "title": "Innovative mathematical and numerical models for studying the deformation of shells during industrial forming processes with the Finite Element Method",
+   "link": "https://www.tdx.cat/bitstream/10803/669567/1/TVMF1de1.pdf"
+  },
+  {
+   "id": "OA_W4226103272",
+   "title": "Locking-Free Mixed Finite Element Methods and Their Spurious Hourglassing Patterns",
+   "link": "https://publikationen.bibliothek.kit.edu/1000152788/149788120"
+  },
+  {
+   "id": "OA_W2947509235",
+   "title": "An extension of assumed stress finite elements to a general hyperelastic framework",
+   "link": "https://repo.uni-hannover.de/bitstreams/3848835d-4eab-4e79-83d7-d95721384f91/download"
+  },
+  {
+   "id": "OA_W3124693045",
+   "title": "Stabilized finite element method for incompressible solid dynamics using an updated Lagrangian formulation",
+   "link": "https://arxiv.org/pdf/2101.07057"
+  },
+  {
+   "id": "OA_W3170539680",
+   "title": "Learning constitutive models from microstructural simulations via a non-intrusive reduced basis method",
+   "link": "https://arxiv.org/pdf/2104.04451"
+  },
+  {
+   "id": "OA_W7163012687",
+   "title": "Solid Mechanics Segregated Solver Acceleration With Jacobian\u2010Free Newton\u2010Krylov",
+   "link": "https://www.dora.lib4ri.ch/psi/dload/psi:87053/PDF/view"
+  },
+  {
+   "id": "OA_W3105543795",
+   "title": "Stress reconstruction and a-posteriori error estimation for elasticity",
+   "link": "https://duepublico2.uni-due.de/servlets/MCRFileNodeServlet/duepublico_derivate_00072880/Diss_Moldenhauer.pdf"
+  },
+  {
+   "id": "OA_W2921306536",
+   "title": "Weakly symmetric stress equilibration for hyperelastic material models",
+   "link": "https://edoc.hu-berlin.de/bitstreams/b84bdb45-a223-4f1f-aa73-800a04d15614/download"
+  },
+  {
+   "id": "OA_W4321372413",
+   "title": "Artificial instabilities of finite elements for nonlinear elasticity: Analysis and remedies",
+   "link": "https://engrxiv.org/preprint/download/2604/4930"
+  },
+  {
+   "id": "OA_W2938980537",
+   "title": "Treatment of near-incompressibility in meshfree and immersed-particle methods",
+   "link": "https://www.osti.gov/servlets/purl/1515193"
+  },
+  {
+   "id": "OA_W3129155884",
+   "title": "3D Virtual Elements for Elastodynamic Problems",
+   "link": "https://repo.uni-hannover.de/bitstreams/31a3e053-fc8d-4deb-b12c-2ccaef7f6748/download"
+  },
+  {
+   "id": "OA_W4236651541",
+   "title": "TOPOLOGY OPTIMIZATION OF HYPERELASTIC STRUCTURES BASED ON INTERPOLATION METHODS",
+   "link": "https://www.maxwell.vrac.puc-rio.br/52861/52861.PDF"
+  },
+  {
+   "id": "OA_W4283723537",
+   "title": "Learning constitutive models from microstructural simulations via a non-intrusive reduced basis method: Extension to geometrical parameterizations",
+   "link": "https://arxiv.org/pdf/2206.13627"
+  },
+  {
+   "id": "OA_W3087343349",
+   "title": "A Selection of Benchmark Problems in Solid Mechanics and Applied Mathematics",
+   "link": "https://repo.uni-hannover.de/bitstreams/b5ca93e2-3d81-43df-96f8-1e4bcf6727e2/download"
+  },
+  {
+   "id": "OA_W4415081863",
+   "title": "Input Specific Neural Networks",
+   "link": "https://arxiv.org/pdf/2503.00268"
+  },
+  {
+   "id": "OA_W4386510386",
+   "title": "Circumventing volumetric locking in explicit material point methods: A simple, efficient, and general approach",
+   "link": "https://arxiv.org/pdf/2209.02466"
+  },
+  {
+   "id": "OA_W4308908058",
+   "title": "Hourglassing\u2010 and locking\u2010free mesh distortion insensitive Petrov\u2013Galerkin EAS element for large deformation solid mechanics",
+   "link": "https://publikationen.bibliothek.kit.edu/1000153800/149844027"
+  },
+  {
+   "id": "OA_W2751257445",
+   "title": "Efficient time stepping for the multiplicative Maxwell fluid including the Mooney\u2010Rivlin hyperelasticity",
+   "link": "https://arxiv.org/pdf/1708.08473"
+  },
+  {
+   "id": "OA_W2803582430",
+   "title": "Optimal transportation meshfree method in geotechnical engineering problems under large deformation regime",
+   "link": "https://discovery.ucl.ac.uk/10048046/1/Lopez-Querol_DP-NME_def.pdf"
+  },
+  {
+   "id": "OA_W7134924690",
+   "title": "Four-field mixed finite elements for incompressible nonlinear elasticity",
+   "link": "https://arxiv.org/pdf/2603.08992"
+  },
+  {
+   "id": "OA_W4223560121",
+   "title": "Learning hyperelastic anisotropy from data via a tensor basis neural network",
+   "link": "https://arxiv.org/pdf/2204.04529"
+  },
+  {
+   "id": "OA_W7117569490",
+   "title": "PoDESL: An Integrated Declarative Domain-Specific Language Ecosystem for Finite Element Analysis in Engineering Education and Rapid Prototyping",
+   "link": "https://engrxiv.org/preprint/download/6130/10118/8529"
+  },
+  {
+   "id": "OA_W2980725513",
+   "title": "A Conformal Three-Field Formulation for Nonlinear Elasticity: From Differential Complexes to Mixed Finite Element Methods",
+   "link": "https://arxiv.org/pdf/1910.09025"
+  },
+  {
+   "id": "OA_W4414849170",
+   "title": "A Jacobian\u2010Free Newton\u2010Krylov Method for Cell\u2010Centred Finite Volume Solid Mechanics",
+   "link": "https://arxiv.org/pdf/2502.17217"
+  },
+  {
+   "id": "OA_W2184307806",
+   "title": "Trilinear Hexahedra with Integral-Averaged Volumes for Nearly Incompressible Nonlinear Deformation",
+   "link": "https://www.scirp.org/journal/PaperDownload.aspx?paperID=61614"
+  },
+  {
+   "id": "OA_W2270895988",
+   "title": "Three-field mixed finite element approximations for problems in elasticity",
+   "link": "https://open.uct.ac.za/bitstream/11427/8677/1/thesis_sci_2013_chama_a.pdf"
+  },
+  {
+   "id": "OA_W3083963440",
+   "title": "Three-field mixed finite element methods for nonlinear elasticity",
+   "link": "https://arxiv.org/pdf/2009.03928"
+  },
+  {
+   "id": "OA_W7138908851",
+   "title": "An immersed peridynamics method for fluid-driven damage and failure of anisotropic materials",
+   "link": "https://arxiv.org/pdf/2603.16046"
+  },
+  {
+   "id": "OA_W3197947090",
+   "title": "A mixed method for 3D nonlinear elasticity using finite element exterior calculus",
+   "link": "https://arxiv.org/pdf/2109.01491"
+  },
+  {
+   "id": "OA_W3047789747",
+   "title": "Developing a cardiac mechanics analysis framework using shell finite elements",
+   "link": "https://openaccess.city.ac.uk/id/eprint/24692/1/Yew%20Yan%20Wong%20Thesis%202019.pdf"
+  },
+  {
+   "id": "OA_W4417166412",
+   "title": "Fully GPU-accelerated, matrix-free immersed boundary method for complex fiber-reinforced hyperelastic cardiac models",
+   "link": "https://arxiv.org/pdf/2503.22695"
+  },
+  {
+   "id": "OA_W4388300716",
+   "title": "One-point quadrature of higher-order finite and virtual elements in nonlinear analysis",
+   "link": "https://repo.uni-hannover.de/bitstreams/b20f8ba1-5b74-4325-9b7b-3fd4c93cb2c0/download"
+  },
+  {
+   "id": "OA_W7212384402",
+   "title": "WINO: A weak-form physics informed neural operator for hyperelasticity on variable domains",
+   "link": "https://www.sciencedirect.com/science/article/pii/S0045782526006298/pdf"
+  },
+  {
+   "id": "OA_W2332905721",
+   "title": "Efficient implicit integration for finite-strain viscoplasticity with a nested multiplicative split",
+   "link": "https://arxiv.org/pdf/1510.09163"
+  },
+  {
+   "id": "OA_W2996859766",
+   "title": "Extension of the enhanced assumed strain method based on the structure of polyconvex strain\u2010energy functions",
+   "link": "https://publikationen.bibliothek.kit.edu/1000118665/133998829"
+  },
+  {
+   "id": "OA_W3045625209",
+   "title": "Fluid structure interaction by means of reduced order models",
+   "link": "https://www.tdx.cat/bitstream/10803/669328/1/TATG1de1.pdf"
+  },
+  {
+   "id": "OA_W2953605131",
+   "title": "On transformations and shape functions for enhanced assumed strain elements",
+   "link": "https://publikationen.bibliothek.kit.edu/1000096665/149669630"
+  },
+  {
+   "id": "OA_W4410739050",
+   "title": "Second-order compatible-strain mixed finite elements for 2D compressible nonlinear elasticity",
+   "link": "https://arxiv.org/pdf/2504.19376"
+  },
+  {
+   "id": "OA_W7164942617",
+   "title": "First\u2010Order Compatible\u2010Strain Mixed Quadrilateral Finite Elements for 2D Nonlinear Elasticity",
+   "link": "https://arxiv.org/pdf/2606.15925"
+  },
+  {
+   "id": "OA_W2942519454",
+   "title": "An orthotropic electro-viscoelastic model for the heart with stress-assisted diffusion",
+   "link": "https://arxiv.org/pdf/1905.00262"
+  },
+  {
+   "id": "OA_W4410401492",
+   "title": "Asymptotically correct dimensional reduction of Fung orthotropic model using VAM",
+   "link": "https://www.researchsquare.com/article/rs-6637938/latest.pdf"
+  },
+  {
+   "id": "OA_W1147306085",
+   "title": "Formulation, analysis and solution algorithms for a model of gradient plasticity within a discontinuous Galerkin framework",
+   "link": "https://open.uct.ac.za/bitstreams/341038ab-ebff-4f32-899a-6bb38f9e7c6c/download"
+  },
+  {
+   "id": "OA_W4407733941",
+   "title": "An enhanced single Gaussian point continuum finite element formulation using automatic differentiation",
+   "link": "https://arxiv.org/pdf/2412.02309"
+  },
+  {
+   "id": "OA_W7213550093",
+   "title": "A nonlinear 4-node shell element with one point quadrature and stabilization based on a Hu\u2013Washizu variational formulation",
+   "link": "https://publikationen.bibliothek.kit.edu/1000181359/159534709"
+  },
+  {
+   "id": "OA_W3014200899",
+   "title": "Structure-preserving space-time discretization in a mixed framework for multi-field problems in large strain elasticity",
+   "link": "https://publikationen.bibliothek.kit.edu/1000093768/33961619"
+  },
+  {
+   "id": "OA_W4389217588",
+   "title": "Discrete Empirical Interpolation Method for nonlinear softening problems involving damage and plasticity",
+   "link": "https://arxiv.org/pdf/2311.17485"
+  },
+  {
+   "id": "OA_W4407255231",
+   "title": "Elastic Interaction of Pressurized Cavities in Hyperelastic Media: Attraction and Repulsion",
+   "link": "https://arxiv.org/pdf/2501.07664"
+  },
+  {
+   "id": "OA_W3015506814",
+   "title": "The surrogate matrix methodology: Accelerating isogeometric analysis of waves",
+   "link": "https://arxiv.org/pdf/2004.05197"
+  },
+  {
+   "id": "OA_W4396912126",
+   "title": "Finite kinematics diffuse interface mechanics coupled to solid composite propellant deflagration",
+   "link": "https://www.sciencedirect.com/science/article/am/pii/S0045782524002962"
+  },
+  {
+   "id": "OA_W4316127176",
+   "title": "Evolving microstructures in relaxed continuum damage mechanics for the modeling of strain softening",
+   "link": "https://arxiv.org/pdf/2208.14695"
+  },
+  {
+   "id": "OA_W2943014739",
+   "title": "Gradient-enhanced continuum models of healing in damaged soft tissues",
+   "link": "https://arxiv.org/pdf/1912.07434"
+  },
+  {
+   "id": "OA_W2985036096",
+   "title": "Development of a non-ordinary state-based peridynamics solver",
+   "link": "https://repository.bilkent.edu.tr/bitstreams/901b3282-7b03-4b8a-b1af-9e414f41e9f4/download"
+  },
+  {
+   "id": "OA_W7237272754",
+   "title": "Constitutive Kolmogorov-Arnold Networks in Finite Element Model Updating: Closed-Form Hyperelastic Strain Energies from Heterogeneous Experiments",
+   "link": "https://arxiv.org/pdf/2611.26528"
+  },
+  {
+   "id": "OA_W3048769302",
+   "title": "A virtual element formulation for general element shapes",
+   "link": "https://link.springer.com/content/pdf/10.1007/s00466-020-01891-5.pdf"
+  },
+  {
+   "id": "OA_W3157127629",
+   "title": "Unsupervised discovery of interpretable hyperelastic constitutive laws",
+   "link": "https://www.sciencedirect.com/science/article/pii/S0045782521001894/pdf"
+  },
+  {
+   "id": "OA_W2883514886",
+   "title": "Large deformation mixed finite elements for smart structures",
+   "link": "https://arxiv.org/pdf/1807.11270"
+  },
+  {
+   "id": "OA_W2964010774",
+   "title": "A framework for coupled deformation\u2013diffusion analysis with application to degradation/healing",
+   "link": "https://arxiv.org/pdf/1106.2327"
+  },
+  {
+   "id": "OA_W4408764978",
+   "title": "Fusion\u2010Based Constitutive Model (FuCe): Toward Model\u2010Data Augmentation in Constitutive Modeling",
+   "link": "https://arxiv.org/pdf/2411.03318"
+  },
+  {
+   "id": "OA_W7163217146",
+   "title": "Deep energy method with large language model-assisted geometry modeling: an open-source streamlit-based platform for solving variational PDEs",
+   "link": "https://arxiv.org/pdf/2602.07838"
+  },
+  {
+   "id": "OA_W7134805407",
+   "title": "Fully data-driven inverse characterization of heterogeneous materials with hyper-network neural ODEs",
+   "link": "https://www.nature.com/articles/s41524-026-02027-8_reference.pdf"
+  },
+  {
+   "id": "OA_W4382128307",
+   "title": "Evaluation of Projectile Penetration Position on Perforated Plate on Ballistic Resistance of Composite Sandwich Panels",
+   "link": "https://iopscience.iop.org/article/10.1088/1755-1315/1157/1/012033/pdf"
+  },
+  {
+   "id": "OA_W4280584675",
+   "title": "NN-EUCLID: Deep-learning hyperelasticity without stress data",
+   "link": "https://www.sciencedirect.com/science/article/pii/S0022509622002538/pdf"
+  },
+  {
+   "id": "OA_W3151559182",
+   "title": "The Use of Contravariant Tensors to Model Anisotropic Soft Tissues",
+   "link": "https://cronfa.swan.ac.uk/Record/cronfa56784/Download/56784__20050__1fa24976cf99429e880993e86548207e.pdf"
+  },
+  {
+   "id": "OA_W2797394941",
+   "title": "Static bistability of spherical caps",
+   "link": "https://ora.ox.ac.uk/objects/uuid:a5ce3c60-615a-4c54-a687-2b356541c01b/files/m309241fe3860e6fb3b978934ae4b6098"
+  },
+  {
+   "id": "OA_W7125977310",
+   "title": "Automated discovery of effective material models for nonhomogeneous hyperelastic materials",
+   "link": "https://link.springer.com/content/pdf/10.1007/s00366-026-02274-9.pdf"
+  },
+  {
+   "id": "OA_W4409538315",
+   "title": "Mechanical state estimation with a Polynomial-Chaos-Based Statistical Finite Element Method",
+   "link": "https://arxiv.org/pdf/2412.05037"
+  },
+  {
+   "id": "OA_W7133133453",
+   "title": "Kolmogorov-Arnold networks for data-driven, physics-informed, and deep-operator learning: a review, synthesis, and new analysis",
+   "link": "https://arxiv.org/pdf/2507.22959"
+  },
+  {
+   "id": "OA_W4399152082",
+   "title": "Deterministic and statistical calibration of constitutive models from full-field data with parametric physics-informed neural networks",
+   "link": "https://amses-journal.springeropen.com/counter/pdf/10.1186/s40323-025-00285-7"
+  },
+  {
+   "id": "OA_W2977069230",
+   "title": "Second-order cone interior-point method for quasistatic and moderate dynamic cohesive fracture",
+   "link": "https://arxiv.org/pdf/1909.10641"
+  },
+  {
+   "id": "OA_W2011250557",
+   "title": "AN EXPLICIT SOLUTION ALGORITHM FOR COHESIVE CRACK MODEL AND ITS EVALUATION",
+   "link": "https://www.jstage.jst.go.jp/article/jsceja/64/3/64_3_627/_pdf"
+  },
+  {
+   "id": "OA_W3045572195",
+   "title": "Development and Characterisation of Stimuli-Responsive Waterborne Pressure-Sentitive Adhesives",
+   "link": "https://openresearch.surrey.ac.uk/view/delivery/44SUR_INST/12138636020002346/13140680810002346"
+  },
+  {
+   "id": "OA_W4416021316",
+   "title": "A physics-informed neural network for modeling fracture without gradient damage: Formulation, application, and assessment",
+   "link": "https://arxiv.org/pdf/2507.07272"
+  },
+  {
+   "id": "OA_W7122968079",
+   "title": "h p -adaptive finite element simulation of a static anti-plane shear crack in a nonlinear strain-limiting elastic solid",
+   "link": "https://arxiv.org/pdf/2507.23195"
+  },
+  {
+   "id": "OA_W2618917969",
+   "title": "Electromechanical Modeling and Simulation of Thin Cardiac Tissue Constructs",
+   "link": "https://duepublico2.uni-due.de/servlets/MCRFileNodeServlet/duepublico_derivate_00040948/DissFrotscher.pdf"
+  },
+  {
+   "id": "OA_W7239421726",
+   "title": "Sparse Constitutive Neural Networks for Hyperelasticity",
+   "link": "https://arxiv.org/pdf/2611.30378"
+  },
+  {
+   "id": "OA_W7118189198",
+   "title": "Multi-field decomposed hyper-reduced order modeling of damage-plasticity simulations",
+   "link": "https://arxiv.org/pdf/2508.19957"
+  },
+  {
+   "id": "OA_W4390144485",
+   "title": "Leveraging the Snap Buckling of Bistable Magnetic Shells to Design a Refreshable Braille Dot",
+   "link": "https://arxiv.org/pdf/2307.10933"
+  },
+  {
+   "id": "OA_W4321600740",
+   "title": "Grayscale Digital Light Processing Gradient Printing for Stress Concentration Reduction and Material Toughness Enhancement",
+   "link": "https://asmedigitalcollection.asme.org/appliedmechanics/article-pdf/90/7/071003/6993674/jam_90_7_071003.pdf"
+  },
+  {
+   "id": "OA_W7128475925",
+   "title": "FEM-Informed Hypergraph Neural Networks for Efficient Elastoplasticity",
+   "link": "https://arxiv.org/pdf/2602.07364"
+  },
+  {
+   "id": "OA_W2939290741",
+   "title": "Computational modeling and remodeling of human eye tissues as biomechanical structures at multiple scales",
+   "link": "https://hss-opus.ub.ruhr-uni-bochum.de/opus4/files/2028/diss.pdf"
+  },
+  {
+   "id": "OA_W4417430575",
+   "title": "Physics\u2010Informed Graph Neural Networks to Reconstruct Local Fields Considering Finite Strain Hyperelasticity",
+   "link": "https://arxiv.org/pdf/2507.05291"
+  },
+  {
+   "id": "OA_W4410840274",
+   "title": "Can KAN CANs? Input-convex Kolmogorov-Arnold Networks (KANs) as hyperelastic constitutive artificial neural networks (CANs)",
+   "link": "https://arxiv.org/pdf/2503.05617"
+  },
+  {
+   "id": "OA_W3074703398",
+   "title": "Topology optimization and 3D printing of large deformation compliant mechanisms for straining biological tissues",
+   "link": "https://arxiv.org/pdf/2008.08902"
+  },
+  {
+   "id": "OA_W4413003483",
+   "title": "Empirical Hyper Element Integration Method (EHEIM) with unified integration criteria for efficient hyper-reduced FE2 simulations",
+   "link": "https://arxiv.org/pdf/2503.19483"
+  },
+  {
+   "id": "OA_W7167503181",
+   "title": "Lattice\u2010Spring Analogy for Isotropic Elasticity",
+   "link": "https://arxiv.org/pdf/2605.15209"
+  },
+  {
+   "id": "OA_W4402082828",
+   "title": "Hierarchical rank-one sequence convexification for the relaxation of variational problems with microstructures",
+   "link": "https://arxiv.org/pdf/2405.16866"
+  },
+  {
+   "id": "OA_W3003859396",
+   "title": "Computational shape optimisation for a gradient-enhanced continuum damage model",
+   "link": "https://link.springer.com/content/pdf/10.1007/s00466-019-01810-3.pdf"
+  },
+  {
+   "id": "OA_W7163016830",
+   "title": "A versatile FEM framework with native GPU scalability via globally-applied AD",
+   "link": "https://arxiv.org/pdf/2602.12365"
+  },
+  {
+   "id": "OA_W2110284698",
+   "title": "DAMAGE AND MATERIAL IDENTIFICATION USING INVERSE ANALYSIS",
+   "link": "https://uwindsor.scholaris.ca/bitstreams/2f828ce1-38f5-406b-83a9-70d5cdce0edd/download"
+  },
+  {
+   "id": "OA_W7211991454",
+   "title": "Beyond Residuals: Energy based solutions of partial differential equations using scientific machine learning",
+   "link": "https://arxiv.org/pdf/2609.08239"
+  },
+  {
+   "id": "OA_W105588671",
+   "title": "Contract stresses in hip replacements.",
+   "link": "https://etheses.dur.ac.uk/1502/1/1502.pdf"
+  },
+  {
+   "id": "OA_W3034547484",
+   "title": "Frontiers in Mortar Methods for Isogeometric Analysis",
+   "link": "https://arxiv.org/pdf/2006.06677"
+  },
+  {
+   "id": "OA_W4413003572",
+   "title": "Finite elements of multiscale mixtures (FE2M) in three dimensions: theory, numerical implementation, and analyses",
+   "link": "https://www.researchsquare.com/article/rs-4414761/latest.pdf"
+  },
+  {
+   "id": "OA_W4406160160",
+   "title": "Gradient-enhanced ductile fracture constitutive modeling in implicit two-scale finite element analysis",
+   "link": "https://mdr.nims.go.jp/filesets/399f8cd6-d0df-435f-bde8-de978c17e394/download"
+  },
+  {
+   "id": "OA_W4405253941",
+   "title": "Polyhedral Discretizations for Elliptic PDEs",
+   "link": "https://arxiv.org/pdf/2412.06164"
+  },
+  {
+   "id": "OA_W125998274",
+   "title": "Experimental and numerical investigations on the fluid contribution to the tensile-compressive mechanical behavior of the bovine periodontal ligament",
+   "link": "https://infoscience.epfl.ch/record/117925/files/EPFL_TH4065.pdf"
+  },
+  {
+   "id": "OA_W2286628183",
+   "title": "Design of novel fixators for percutaneous annuloplasty: optimization procedures and supporting experiments",
+   "link": "https://mcgill.scholaris.ca/bitstreams/e0402003-8115-4823-8d7d-bd3cec77e41d/download"
+  },
+  {
+   "id": "OA_W7220871736",
+   "title": "\u3072\u305a\u307f\u4eee\u5b9a\u3092\u7528\u3044\u305f\u975e\u5727\u7e2e\u8d85\u5f3e\u6027\u30b7\u30a7\u30eb\u8981\u7d20\u306e\u958b\u767a\u3068\u8584\u8089\u5186\u7ba1\u306e\u66f2\u3052\u5ea7\u5c48\u89e3\u6790\u3078\u306e\u5fdc\u7528 (\u672c\u6587)",
+   "link": "https://koara.lib.keio.ac.jp/xoonips/modules/xoonips/download.php?koara_id=KO50002002-20062746-0003"
+  },
+  {
+   "id": "OA_W7239992273",
+   "title": "S\u00dcRT\u00dcNMEL\u0130 VE ELASTOMERL\u0130 S\u0130SM\u0130K ENERJ\u0130 S\u00d6N\u00dcMLEME C\u0130HAZI \u0130\u00c7EREN BETONARME K\u0130R\u0130\u015eLER\u0130N SONLU ELEMANLAR ANAL\u0130Z\u0130",
+   "link": "https://avesis.yildiz.edu.tr/file?id=05d9f56d-e3c4-4666-97f3-048588d31d09"
+  },
+  {
+   "id": "OA_W4234536486",
+   "title": "",
+   "link": "https://msp.org/jomms/2016/11-3/jomms-v11-n3-s.pdf"
+  },
+  {
+   "id": "OA_W2891675226",
+   "title": "Shaft-hub press fit subjected to couples and radial forces: analytical evaluation of the shaft-hub detachment loading",
+   "link": "https://msp.org/jomms/2018/13-3/jomms-v13-n3-p03-s.pdf"
+  },
+  {
+   "id": "OA_W3123836768",
+   "title": "Mesh Deformation in the Context of Isogeometric Analysis",
+   "link": "https://kluedo.ub.uni-kl.de/files/6082/Doktorarbeit%20Shamanskiy.pdf"
+  },
+  {
+   "id": "OA_W4407569203",
+   "title": "Implication of region-dependent material properties of articular cartilage in the contact mechanics of porcine knee joint",
+   "link": "https://ucalgary.scholaris.ca/bitstreams/1f43b3b4-1b1c-4d7f-ac5c-154a701c0cc4/download"
+  },
+  {
+   "id": "OA_W2611710652",
+   "title": "The cardiovascular system: Mathematical modelling, numerical algorithms and clinical applications",
+   "link": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/B79D5D7B17499F8758150FEEC4207916/S0962492917000046a.pdf/div-class-title-the-cardiovascular-system-mathematical-modelling-numerical-algorithms-and-clinical-applications-a-href-tfn1-ref-type-fn-span-class-sup-span-a-div.pdf"
+  },
+  {
+   "id": "OA_W2566559943",
+   "title": "Hybrid finite difference/finite element immersed boundary method",
+   "link": "https://eprints.gla.ac.uk/139913/13/139913.pdf"
+  },
+  {
+   "id": "OA_W2767799825",
+   "title": "A unified continuum and variational multiscale formulation for fluids, solids, and fluid\u2013structure interaction",
+   "link": "https://arxiv.org/pdf/1711.01322"
+  },
+  {
+   "id": "OA_W2777262831",
+   "title": "Adaptive time stepping for fluid-structure interaction solvers",
+   "link": "https://www.osti.gov/servlets/purl/1429664"
+  },
+  {
+   "id": "OA_W2117929748",
+   "title": "Hierarchical NURBS in frictionless contact",
+   "link": "https://repository.bilkent.edu.tr/bitstreams/5144f431-04d1-4757-b0aa-3bfb771f6af8/download"
+  },
+  {
+   "id": "OA_W4295204455",
+   "title": "A smeared crack modeling framework accommodating multi-directional fracture at finite strains",
+   "link": "https://www.osti.gov/servlets/purl/1959546"
+  },
+  {
+   "id": "OA_W4404644107",
+   "title": "A multi-field decomposed model order reduction approach for thermo-mechanically coupled gradient-extended damage simulations",
+   "link": "https://arxiv.org/pdf/2407.02435"
+  },
+  {
+   "id": "OA_W4205961268",
+   "title": "Simulation of crack propagation based on eigenerosion in brittle and ductile materials subject to finite strains",
+   "link": "https://hss-opus.ub.ruhr-uni-bochum.de/opus4/files/8617/WoS2022BalzaniDaniel1.pdf"
+  },
+  {
+   "id": "OA_W3001649573",
+   "title": "A class of analytic solutions for verification and convergence analysis of linear and nonlinear fluid-structure interaction algorithms",
+   "link": "https://arxiv.org/pdf/1906.04033"
+  },
+  {
+   "id": "OA_W7213560089",
+   "title": "A mixed finite element formulation for stabilized third medium contact",
+   "link": "https://arxiv.org/pdf/2606.28036"
+  },
+  {
+   "id": "OA_W7163188064",
+   "title": "The energy release function as a closed form fracture criterion for rubber-like materials",
+   "link": "https://www.dora.lib4ri.ch/empa/dload/empa:45592/PDF/view"
+  },
+  {
+   "id": "OA_W4388527803",
+   "title": "Analysis of transversely isotropic compressible and nearly-incompressible soft material structures by high order unified finite elements",
+   "link": "https://iris.polito.it/bitstream/11583/2983830/2/tr_iso_1D2DCUF_final.pdf"
+  },
+  {
+   "id": "OA_W7165658075",
+   "title": "Total-Lagrangian vectorial lattice Boltzmann method for finite-strain hyperelasticity with curved boundaries",
+   "link": "https://arxiv.org/pdf/2606.20646"
+  },
+  {
+   "id": "OA_W7169191766",
+   "title": "Biophysical modeling of anatomically realistic prenatal cortical folding development",
+   "link": "https://www.researchsquare.com/article/rs-8033969/latest.pdf"
+  },
+  {
+   "id": "OA_W3018856356",
+   "title": "A Combined Geometric Morphometric and Discrete Element Modeling Approach for Hip Cartilage Contact Mechanics",
+   "link": "https://www.frontiersin.org/articles/10.3389/fbioe.2020.00318/pdf"
+  },
+  {
+   "id": "OA_W7225182874",
+   "title": "DiffStent: Surrogate Adjoint Differentiation for Stent Deployment in Anisotropic Arteries",
+   "link": "https://arxiv.org/pdf/2611.00014"
+  },
+  {
+   "id": "OA_W4417460451",
+   "title": "Preconditioning techniques for Hybridizable discontinuous Galerkin discretizations on GPU architectures",
+   "link": "https://arxiv.org/pdf/2512.13619"
+  },
+  {
+   "id": "OA_W4385694737",
+   "title": "Recommendations for finite element modelling of nickel-titanium stents\u2014Verification and validation activities",
+   "link": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0283492&type=printable"
+  },
+  {
+   "id": "OA_W2051478223",
+   "title": "Improved hybrid elements for structural analysis",
+   "link": "https://msp.org/jomms/2010/5-3/jomms-v5-n3-p09-s.pdf"
+  },
+  {
+   "id": "OA_W4390463850",
+   "title": "Vibration of solid and thin-walled slender structures made of soft materials by high-order beam finite elements",
+   "link": "https://iris.polito.it/bitstream/11583/2985068/1/1-s2.0-S002074622300286X-main.pdf"
+  },
+  {
+   "id": "OA_W2611737950",
+   "title": "A novel finite element model of the ovine lumbar intervertebral disc with anisotropic hyperelastic material properties",
+   "link": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0177088&type=printable"
+  },
+  {
+   "id": "OA_W4407704526",
+   "title": "A Bioinspired Multi-Level Numerical Model of the Tibiofemoral Joint for Biomechanical and Biomimetic Applications",
+   "link": "https://ora.ox.ac.uk/objects/uuid:df3f0009-daf9-4c97-b0ff-2b04c09b0e14/files/rrn301303h"
+  },
+  {
+   "id": "OA_W4417210274",
+   "title": "Dual-variable force characterisation method for human\u2013robot interaction in wearable robotics",
+   "link": "https://arxiv.org/pdf/2511.14327"
+  },
+  {
+   "id": "OA_W2969915039",
+   "title": "A Nonlinear Finite Element Heterogeneous Multiscale Method for the Homogenization of Hyperelastic Solids and a Novel Staggered Two-Scale Solution Algorithm",
+   "link": "https://arxiv.org/pdf/1908.08292"
+  },
+  {
+   "id": "OA_W4381854330",
+   "title": "A numerical framework for modelling tire mechanics accounting for composite materials, large strains and frictional contact",
+   "link": "https://repo.uni-hannover.de/bitstreams/0c0fe582-80da-4ba1-8737-581b80b070e4/download"
+  },
+  {
+   "id": "OA_W3081090820",
+   "title": "A Review on Finite Element Modeling and Simulation of the Anterior Cruciate Ligament Reconstruction",
+   "link": "https://www.frontiersin.org/articles/10.3389/fbioe.2020.00967/pdf"
+  },
+  {
+   "id": "OA_W2941805673",
+   "title": "An upwind vertex centred finite volume algorithm for nearly and truly incompressible explicit fast solid dynamic applications: Total and Updated Lagrangian formulations",
+   "link": "https://eprints.gla.ac.uk/182787/7/182787.pdf"
+  },
+  {
+   "id": "OA_W2021411444",
+   "title": "Numerical simulations of arteries with an adaptive finite element method",
+   "link": "http://ptmts.org.pl/jtam/index.php/jtam/article/download/v52n4p917/1878"
+  },
+  {
+   "id": "OA_W3084025187",
+   "title": "An integrative smoothed particle hydrodynamics method for modeling cardiac function",
+   "link": "https://arxiv.org/pdf/2009.03759"
+  },
+  {
+   "id": "OA_W4412837575",
+   "title": "Evaluating the accuracy of 3D printing and finite element analysis in transcatheter aortic valveimplantation: a comparative study against post-TAVI CT imaging",
+   "link": "https://iris.unipa.it/bitstream/10447/688024/5/manuscript-r1.pdf"
+  },
+  {
+   "id": "OA_W2036067687",
+   "title": "An Animal-Specific FSI Model of the Abdominal Aorta in Anesthetized Mice",
+   "link": "https://biblio.ugent.be/publication/5929586/file/5929589.pdf"
+  },
+  {
+   "id": "OA_W7220670093",
+   "title": "A differentiable Lagrangian-coupled 3D Gaussian Splatting-SPH model for forward simulation and inverse analysis in solid mechanics",
+   "link": "https://arxiv.org/pdf/2610.04336"
+  },
+  {
+   "id": "OA_W4391151041",
+   "title": "Improving early detection of keratoconus by Non Contact Tonometry. A computational study and new biomarkers proposal",
+   "link": "https://zaguan.unizar.es/record/133124/files/texto_completo.pdf"
+  },
+  {
+   "id": "OA_W4405863607",
+   "title": "Generalised tangent stabilised nonlinear elasticity: An automated framework for controlling material and geometric instabilities",
+   "link": "https://arxiv.org/pdf/2409.17822"
+  },
+  {
+   "id": "OA_W7168168772",
+   "title": "A Method for Image-Based Modeling of Uterine Passive Mechanics During Late Pregnancy",
+   "link": "https://www.biorxiv.org/content/biorxiv/early/2026/07/13/2026.07.10.737823.full.pdf"
+  },
+  {
+   "id": "OA_W7171783365",
+   "title": "A nonlinear 10-node tetrahedral element based on a Hu-Washizu variational formulation",
+   "link": "https://publikationen.bibliothek.kit.edu/1000196121/187132733"
+  },
+  {
+   "id": "OA_W4408283603",
+   "title": "Patient-specific coronary angioplasty simulations \u2014 A mixed-dimensional finite element modeling approach",
+   "link": "https://arxiv.org/pdf/2407.13276"
+  },
+  {
+   "id": "OA_W4402298999",
+   "title": "Finite element model reveals the involvement of cartilage endplate in quasi-static biomechanics of intervertebral disc degeneration",
+   "link": "https://www.researchsquare.com/article/rs-4153204/latest.pdf"
+  },
+  {
+   "id": "OA_W7162474208",
+   "title": "YASPS: A Symbolic Framework for Extensible, High-Performance IPC Simulation",
+   "link": "https://arxiv.org/pdf/2605.23088"
+  },
+  {
+   "id": "OA_W4416185725",
+   "title": "Indentation-based anisotropic material parameter identifiability: Validation on a synthetic soft tissue phantom",
+   "link": "https://engrxiv.org/preprint/download/4872/9171"
+  },
+  {
+   "id": "OA_W7163196682",
+   "title": "Topology-optimized pneumatic soft actuator: design and experimental validation",
+   "link": "https://arxiv.org/pdf/2605.20101"
+  },
+  {
+   "id": "OA_W7225228744",
+   "title": "Influence of Geometry and Tissue Damage on the Mechanical Behaviour of Skin Meshing",
+   "link": "https://www.researchsquare.com/article/rs-11446547/latest.pdf"
+  },
+  {
+   "id": "OA_W7168423859",
+   "title": "Model-informed joint material-structural optimization of hard-magnetic soft materials",
+   "link": "https://arxiv.org/pdf/2607.14397"
+  },
+  {
+   "id": "OA_W4361861426",
+   "title": "Numerical Study of Dynamic Hydroplaning Effects on Motorcycle Tires",
+   "link": "https://journal.ump.edu.my/ijame/article/download/7723/2738"
+  },
+  {
+   "id": "OA_W7143387836",
+   "title": "HyperSym: a MATLAB code for symbolic differentiation of ready-to-use tensors in hyperelastic finite element analysis",
+   "link": "https://publicacoes.softaliza.com.br/cilamce-2025/article/view/14068/9554"
+  },
+  {
+   "id": "OA_W2900093303",
+   "title": "Modelling Thermo-Electro-Mechanical Effects in Orthotropic Cardiac Tissue",
+   "link": "https://ora.ox.ac.uk/objects/uuid:1f6af7db-0243-4423-b5b2-392f51ec8d26/files/rsq87bt60b"
+  },
+  {
+   "id": "OA_W2112207551",
+   "title": "On a recursive formulation for solving inverse form finding problems in isotropic elastoplasticity",
+   "link": "https://eprints.gla.ac.uk/192187/1/192187.pdf"
+  },
+  {
+   "id": "OA_W3115565740",
+   "title": "A new variational approach for the thermodynamic topology optimization of hyperelastic structures",
+   "link": "https://hss-opus.ub.ruhr-uni-bochum.de/opus4/files/9586/JunkerPhilipp29122020.pdf"
+  },
+  {
+   "id": "OA_W2258494233",
+   "title": "Computational modeling of electro-elasto-capillary phenomena in dielectric elastomers",
+   "link": "https://arxiv.org/pdf/1512.04012"
+  },
+  {
+   "id": "OA_W3119092717",
+   "title": "Interpreting and predicting tactile signals for the SynTouch BioTac",
+   "link": "https://arxiv.org/pdf/2101.05452"
+  },
+  {
+   "id": "OA_W93311493",
+   "title": "Finite element analysis of aircraft tyres",
+   "link": "https://etheses.bham.ac.uk//id/eprint/5390/1/Behroozi14PhD%5B1%5D.pdf"
+  },
+  {
+   "id": "OA_W4410974486",
+   "title": "A consistent mixed-dimensional coupling approach for 1D Cosserat beams and 2D surfaces in 3D space",
+   "link": "https://arxiv.org/pdf/2210.16010"
+  },
+  {
+   "id": "OA_W4388451510",
+   "title": "Elucidating the impact of microstructure on mechanical properties of phase-segregated polyurea: Finite element modeling of molecular dynamics derived microstructures",
+   "link": "https://arxiv.org/pdf/2310.00065"
+  },
+  {
+   "id": "OA_W4416995404",
+   "title": "Coupling Models of Resistive Valves to Muscle Mechanics in Cardiac Fluid\u2013Structure Interaction Simulations",
+   "link": "https://arxiv.org/pdf/2506.03869"
+  },
+  {
+   "id": "OA_W2581984358",
+   "title": "Level set shape and topology optimization of finite strain bilateral contact problems",
+   "link": "https://arxiv.org/pdf/1701.06092"
+  },
+  {
+   "id": "OA_W4391504650",
+   "title": "3D stabilization-free virtual element method for linear elastic analysis",
+   "link": "https://repo.uni-hannover.de/bitstreams/dddd3623-45bc-495f-a9a9-0e6121c285e3/download"
+  },
+  {
+   "id": "OA_W2312232088",
+   "title": "Development of Complex Elements for 3D Elastoplastic FEM Analysis",
+   "link": "https://www.jstage.jst.go.jp/article/kikaia/77/773/77_773_4/_pdf"
+  },
+  {
+   "id": "OA_W2887403096",
+   "title": "Weakly symmetric stress equilibration and a posteriori error estimation for linear elasticity",
+   "link": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/num.22741"
+  },
+  {
+   "id": "OA_W2970037492",
+   "title": "Elastoplastic Analysis Of 2D And 3D Structural Elements Using Meshless Methods",
+   "link": "https://repositorio-aberto.up.pt/bitstream/10216/122026/2/348107.pdf"
+  },
+  {
+   "id": "OA_W4413390086",
+   "title": "An Ordinary State-Based Peridynamic Model for the Simulation of Anisotropic Materials Under Finite Deformation",
+   "link": "https://www.ctresources.info/ccc/free.html?id=10589"
+  },
+  {
+   "id": "OA_W7154888864",
+   "title": "Monolithic solution and null-space condensation of internal variables in finite viscoelasticity",
+   "link": "https://link.springer.com/content/pdf/10.1007/s00707-026-04891-3.pdf"
+  },
+  {
+   "id": "OA_W2897423412",
+   "title": "Mixed displacement\u2013rotation\u2013pressure formulations for linear elasticity",
+   "link": "https://www.sciencedirect.com/science/article/pii/S004578251830481X/pdf"
+  },
+  {
+   "id": "OA_W4416397782",
+   "title": "POLYDIM: A C++ library for POLYtopal DIscretization Methods",
+   "link": "https://arxiv.org/pdf/2505.14063"
+  },
+  {
+   "id": "OA_W2469458255",
+   "title": "An Improved Linear Tetrahedral Element for Plasticity",
+   "link": "https://www.osti.gov/servlets/purl/918409"
+  },
+  {
+   "id": "OA_W2515400674",
+   "title": "Advanced solid elements for sheet metal forming simulation",
+   "link": "https://iopscience.iop.org/article/10.1088/1742-6596/734/3/032128/pdf"
+  },
+  {
+   "id": "OA_W3092044377",
+   "title": "Three-Field Fluid-Structure Interaction by Means of the Variational Multiscale Method",
+   "link": "https://arxiv.org/pdf/2010.05770"
+  },
+  {
+   "id": "OA_W7161479524",
+   "title": "A unified fluid\u2013solid formulation for thermo-mechanical problems using the Particle Finite Element Method: Application to metal additive manufacturing",
+   "link": "https://orbi.uliege.be/bitstream/2268/346197/1/Bogucki_et_al_2026_postprint.pdf"
+  },
+  {
+   "id": "OA_W7236998399",
+   "title": "A GPU Interior-Point Solver with Macro-Element Condensation for Equilibrium-Based Plasticity",
+   "link": "https://arxiv.org/pdf/2611.25386"
+  },
+  {
+   "id": "OA_W3172176197",
+   "title": "Meshfree modelling of metal cutting using phenomenological and data-driven material models",
+   "link": "https://repo.uni-hannover.de/bitstreams/a56c117f-0b34-4a3d-af16-90d994afa03d/download"
+  },
+  {
+   "id": "OA_W4319601611",
+   "title": "FE$${}^\\textrm{ANN}$$: an efficient data-driven multiscale approach based on physics-constrained neural networks and automated data mining",
+   "link": "https://arxiv.org/pdf/2207.01045"
+  },
+  {
+   "id": "OA_W3149234073",
+   "title": "Model-data-driven constitutive responses: Application to a multiscale computational framework",
+   "link": "https://arxiv.org/pdf/2104.02650"
+  },
+  {
+   "id": "OA_W1976624602",
+   "title": "New enhanced strain elements for incompressible problems",
+   "link": "https://repositorio-aberto.up.pt/bitstream/10216/545/2/56268.pdf"
+  },
+  {
+   "id": "OA_W2893516819",
+   "title": "A virtual element method for transversely isotropic elasticity",
+   "link": "https://arxiv.org/pdf/1810.00688"
+  },
+  {
+   "id": "OA_W2909005940",
+   "title": "A Hybrid High\u2010Order method for finite elastoplastic deformations within a logarithmic strain framework",
+   "link": "https://arxiv.org/pdf/1901.04480"
+  },
+  {
+   "id": "OA_W4229459980",
+   "title": "Treatment of near-incompressibility and volumetric locking in higher order material point methods",
+   "link": "https://arxiv.org/pdf/2407.03826"
+  },
+  {
+   "id": "OA_W3014712254",
+   "title": "Elastoplastic analysis of plane structures using improved membrane finite element with rotational DOFs: Elastoplastic analysis of plane structures",
+   "link": "https://www.fracturae.com/index.php/fis/article/download/2691/2939"
+  },
+  {
+   "id": "OA_W2508656281",
+   "title": "Finite element formulations for large strain anisotropic material with inextensible fibers",
+   "link": "https://repo.uni-hannover.de/bitstreams/f1285407-8ab7-4b15-b9a4-acc13bb2093f/download"
+  },
+  {
+   "id": "OA_W4212901646",
+   "title": "Computational homogenization of higher\u2010order continua",
+   "link": "https://arxiv.org/pdf/2112.04563"
+  },
+  {
+   "id": "OA_W4401667765",
+   "title": "A mixed-order quasicontinuum approach for beam-based architected materials with application to fracture",
+   "link": "https://arxiv.org/pdf/2403.09495"
+  },
+  {
+   "id": "OA_W4396582663",
+   "title": "Stabilization\u2010free virtual element method for 2D elastoplastic problems",
+   "link": "https://repo.uni-hannover.de/bitstreams/eeaee112-acc4-4e37-9c69-a39eb5a258ab/download"
+  },
+  {
+   "id": "OA_W2953721129",
+   "title": "Hybrid coupling of CG and HDG discretizations based on Nitsche\u2019s method",
+   "link": "https://arxiv.org/pdf/1906.10711"
+  },
+  {
+   "id": "OA_W2610557236",
+   "title": "The material non linear analysis of 2D strutures using a radial point interpolation method",
+   "link": "https://repositorio-aberto.up.pt/bitstream/10216/84114/2/31931.pdf"
+  },
+  {
+   "id": "OA_W2475255399",
+   "title": "Hierarchical finite elements for stress concentration and stress singularity problems",
+   "link": "https://memorial.scholaris.ca/bitstreams/1216a132-1aa5-41b4-b740-88749df973da/download"
+  },
+  {
+   "id": "OA_W4412527726",
+   "title": "A four-field mixed formulation for incompressible finite elasticity",
+   "link": "https://arxiv.org/pdf/2503.00989"
+  },
+  {
+   "id": "OA_W7161162968",
+   "title": "Pretrain finite element method: A pretraining and warm-start framework for PDEs via physics-informed neural operators",
+   "link": "https://arxiv.org/pdf/2601.03086"
+  },
+  {
+   "id": "OA_W3136283148",
+   "title": "Open Issues on the EAS Method and Mesh Distortion Insensitive Locking-Free Low-Order Unsymmetric EAS Elements",
+   "link": "https://www.scipedia.com/wd/images/0/03/Draft_Content_450596284p1577.pdf"
+  },
+  {
+   "id": "OA_W2555188859",
+   "title": "Mixed Arlequin method for multiscale poromechanics problems",
+   "link": "https://www.osti.gov/servlets/purl/1418518"
+  },
+  {
+   "id": "OA_W4403570089",
+   "title": "Adaptive finite element methods based on flux and stress equilibration using FEniCSx",
+   "link": "https://arxiv.org/pdf/2410.09764"
+  },
+  {
+   "id": "OA_W4405696020",
+   "title": "Space-time virtual element method for elastodynamics: Theory, applications, and code development",
+   "link": "https://repo.uni-hannover.de/bitstreams/93fee2c0-3811-4bfd-a598-8be5a9071590/download"
+  },
+  {
+   "id": "OA_W2763229881",
+   "title": "Evaluation of the stiffness matrix in static and dynamic elasticity problems",
+   "link": "https://research.tees.ac.uk/ws/files/6506418/Evaluation_of_stiffness_matrix_in_the_static_and_dynamic_elasticity_problems.pdf"
+  },
+  {
+   "id": "OA_W4411148619",
+   "title": "Polyconvex physics-augmented neural network constitutive models in principal stretches",
+   "link": "https://arxiv.org/pdf/2503.00575"
+  },
+  {
+   "id": "OA_W7167898280",
+   "title": "Peridynamic Modeling of Nearly-Incompressible Soft Materials for Aerospace Systems",
+   "link": "https://d21zja6o12zyp0.cloudfront.net/9781644904251/249.pdf"
+  },
+  {
+   "id": "OA_W2598487476",
+   "title": "A NEW SHELL FINITE ELEMENT WITH DRILLING DEGREES OF FREEDOM AND ITS RELATION TO EXISTING FORMULATIONS",
+   "link": "https://files.eccomasproceedia.org/papers/eccomas-congress-2016/11192.pdf?mtime=20170308163746"
+  },
+  {
+   "id": "OA_W3198315255",
+   "title": "Mesh distortion insensitive and locking\u2010free Petrov\u2013Galerkin low\u2010order EAS elements for linear elasticity",
+   "link": "https://publikationen.bibliothek.kit.edu/1000137764/127232002"
+  },
+  {
+   "id": "OA_W2164104482",
+   "title": "Quadrilateral elements for the solution of elasto\u2010plastic finite strain problems",
+   "link": "https://repositorio-aberto.up.pt/bitstream/10216/438/2/55346.pdf"
+  },
+  {
+   "id": "OA_W4388211527",
+   "title": "Vanquishing volumetric locking in quadratic NURBS-based discretizations of nearly-incompressible linear elasticity: CAS elements",
+   "link": "https://arxiv.org/pdf/2311.02259"
+  },
+  {
+   "id": "OA_W9163986",
+   "title": "A computational study of nodal-based tetrahedral element behavior.",
+   "link": "https://www.osti.gov/servlets/purl/1007319"
+  },
+  {
+   "id": "OA_W4394630113",
+   "title": "Stress-hybrid virtual element method on six-noded triangular meshes for compressible and nearly-incompressible linear elasticity",
+   "link": "https://arxiv.org/pdf/2401.06280"
+  }
+ ],
+ "data_screen_pass": [
+  {
+   "id": "OA_W4399047981",
+   "title": "Stabilization-free virtual element method for 3D hyperelastic problems",
+   "nu": "\u03bd = 0.35",
+   "E": "E=\n\n1"
+  },
+  {
+   "id": "OA_W3004526166",
+   "title": "Mixed peridynamic formulations for compressible and incompressible finite deformations",
+   "nu": "\u03bd = 0.5",
+   "E": "Young's modulus of E = 4"
+  },
+  {
+   "id": "OA_W3017333764",
+   "title": "Stabilization approaches for the hyperelastic immersed boundary method for problems of large-deformation incompressible elasticity",
+   "nu": "Poisson ratio are considered, \u03bdstab = .4",
+   "E": "Young's modulus E is\nE\nrelated to G via "
+  },
+  {
+   "id": "OA_W2257157258",
+   "title": "Local maximum entropy approximation-based modelling of the canine heart",
+   "nu": "\u03bd = 0.3",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W4415353590",
+   "title": "FerriteHyperelastic.jl: A Julia Package for Finite Element Analysis of Hyperelastic Materials",
+   "nu": "\u03bd = 0.4",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W4253748260",
+   "title": "Discrete gradient method in solid mechanics",
+   "nu": "Poisson's ratio \u03bd = 0.3",
+   "E": "E = 2"
+  },
+  {
+   "id": "OA_W7162121564",
+   "title": "High-order cell-centred finite-volume solid mechanics using a Jacobian-free Newton-Krylov method",
+   "nu": "Poisson's ratio of \u03bd = 0.3",
+   "E": "Young's modulus of E = 2"
+  },
+  {
+   "id": "OA_W2963689550",
+   "title": "On stability, convergence and accuracy of bES-FEM and bFS-FEM for nearly incompressible elasticity",
+   "nu": "Poisson's ratio \u03bd = 0.4999",
+   "E": "Young's modulus\nE = 2"
+  },
+  {
+   "id": "OA_W2145781189",
+   "title": "A simple, stable, and accurate linear tetrahedral finite element for transient, nearly, and fully incompressible solid dynamics: a dynamic variational multiscale approach",
+   "nu": "Poisson's ratio \u03bd = 0.49995",
+   "E": "e=1"
+  },
+  {
+   "id": "OA_W2619297330",
+   "title": "A finite element implementation of the isotropic exponentiated Hencky-logarithmic model and simulation of the eversion of elastic tubes",
+   "nu": "Poisson's\nratio \u03bd = 0.4",
+   "E": "E = 3"
+  },
+  {
+   "id": "OA_W3093157625",
+   "title": "Innovative mathematical and numerical models for studying the deformation of shells during industrial forming processes with the Finite Element Method",
+   "nu": "Poisson ratio \u03bd = 0.25",
+   "E": "Youngs modulus E = 1"
+  },
+  {
+   "id": "OA_W2947509235",
+   "title": "An extension of assumed stress finite elements to a general hyperelastic framework",
+   "nu": "Poisson's ratio of \u03bd = 0.3",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W3124693045",
+   "title": "Stabilized finite element method for incompressible solid dynamics using an updated Lagrangian formulation",
+   "nu": "\u03bd = 0.49995",
+   "E": "E = 2"
+  },
+  {
+   "id": "OA_W3170539680",
+   "title": "Learning constitutive models from microstructural simulations via a non-intrusive reduced basis method",
+   "nu": "Poisson ratio remaining the same (\u03bd = 0.",
+   "E": "Young's modulus E and Poisson ratio \u03bd by"
+  },
+  {
+   "id": "OA_W4321372413",
+   "title": "Artificial instabilities of finite elements for nonlinear elasticity: Analysis and remedies",
+   "nu": "\u03bd = 0.45",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W2938980537",
+   "title": "Treatment of near-incompressibility in meshfree and immersed-particle methods",
+   "nu": "Poisson's ratio v = 0.30",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W4236651541",
+   "title": "TOPOLOGY OPTIMIZATION OF HYPERELASTIC STRUCTURES BASED ON INTERPOLATION METHODS",
+   "nu": "\u03bd = 0.3",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W3087343349",
+   "title": "A Selection of Benchmark Problems in Solid Mechanics and Applied Mathematics",
+   "nu": "Poisson ratio of \ud835\udf08 = 0.4983",
+   "E": "E = 2"
+  },
+  {
+   "id": "OA_W4386510386",
+   "title": "Circumventing volumetric locking in explicit material point methods: A simple, efficient, and general approach",
+   "nu": "Poisson's ratio of \u03bd = 0.499",
+   "E": "Young's\nmodulus of E = 7"
+  },
+  {
+   "id": "OA_W2803582430",
+   "title": "Optimal transportation meshfree method in geotechnical engineering problems under large deformation regime",
+   "nu": "Poisson's\nratio, \ud835\udf08, of 0.4999",
+   "E": "E = 2"
+  },
+  {
+   "id": "OA_W7117569490",
+   "title": "PoDESL: An Integrated Declarative Domain-Specific Language Ecosystem for Finite Element Analysis in Engineering Education and Rapid Prototyping",
+   "nu": "\u03bd = 0.3",
+   "E": "E = 2"
+  },
+  {
+   "id": "OA_W4414849170",
+   "title": "A Jacobian\u2010Free Newton\u2010Krylov Method for Cell\u2010Centred Finite Volume Solid Mechanics",
+   "nu": "\u03bd = 0.3",
+   "E": "E = 2"
+  },
+  {
+   "id": "OA_W2270895988",
+   "title": "Three-field mixed finite element approximations for problems in elasticity",
+   "nu": "Poisson's ratio of 0.4999",
+   "E": "E = 2"
+  },
+  {
+   "id": "OA_W4388300716",
+   "title": "One-point quadrature of higher-order finite and virtual elements in nonlinear analysis",
+   "nu": "Poisson's ratio \u03bd = 0.3",
+   "E": "E =\n\n1"
+  },
+  {
+   "id": "OA_W7212384402",
+   "title": "WINO: A weak-form physics informed neural operator for hyperelasticity on variable domains",
+   "nu": "Poisson ratio are E = 10, \u03bd = 0.3",
+   "E": "Young's modulus and the Poisson ratio ar"
+  },
+  {
+   "id": "OA_W3045625209",
+   "title": "Fluid structure interaction by means of reduced order models",
+   "nu": "\u03bd = 0.49",
+   "E": "Young modulus of 1"
+  },
+  {
+   "id": "OA_W1147306085",
+   "title": "Formulation, analysis and solution algorithms for a model of gradient plasticity within a discontinuous Galerkin framework",
+   "nu": "Poisson's ratio\n\u03bd = 0.49",
+   "E": "e = 1"
+  },
+  {
+   "id": "OA_W4407733941",
+   "title": "An enhanced single Gaussian point continuum finite element formulation using automatic differentiation",
+   "nu": "\u03bd = 0.25",
+   "E": "e=1"
+  },
+  {
+   "id": "OA_W7213550093",
+   "title": "A nonlinear 4-node shell element with one point quadrature and stabilization based on a Hu\u2013Washizu variational formulation",
+   "nu": "\u03bd = 0.3",
+   "E": "e=1"
+  },
+  {
+   "id": "OA_W3014200899",
+   "title": "Structure-preserving space-time discretization in a mixed framework for multi-field problems in large strain elasticity",
+   "nu": "Poisson's ratio of \u03bd = 0.3",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W2985036096",
+   "title": "Development of a non-ordinary state-based peridynamics solver",
+   "nu": "\u03bd = 0.45",
+   "E": "E = 2"
+  },
+  {
+   "id": "OA_W3048769302",
+   "title": "A virtual element formulation for general element shapes",
+   "nu": "Poisson ratio \u03bd\u0302 is kept constant as \u03bd\u0302 ",
+   "E": "e=1"
+  },
+  {
+   "id": "OA_W2797394941",
+   "title": "Static bistability of spherical caps",
+   "nu": "\u03bd = 0.5",
+   "E": "E = 0"
+  },
+  {
+   "id": "OA_W4409538315",
+   "title": "Mechanical state estimation with a Polynomial-Chaos-Based Statistical Finite Element Method",
+   "nu": "Poisson's ratio is \u03bd = 0.5",
+   "E": "Young's modulus, with a predefined \u03c1 = 1"
+  },
+  {
+   "id": "OA_W4399152082",
+   "title": "Deterministic and statistical calibration of constitutive models from full-field data with parametric physics-informed neural networks",
+   "nu": "Poisson's ratio \u03bd = 0.3",
+   "E": "Young's modulus E = 2"
+  },
+  {
+   "id": "OA_W3045572195",
+   "title": "Development and Characterisation of Stimuli-Responsive Waterborne Pressure-Sentitive Adhesives",
+   "nu": "Poisson's ratio v=0.5",
+   "E": "E = 2"
+  },
+  {
+   "id": "OA_W2618917969",
+   "title": "Electromechanical Modeling and Simulation of Thin Cardiac Tissue Constructs",
+   "nu": "\u03bd = 0.3",
+   "E": "E =\n2"
+  },
+  {
+   "id": "OA_W4417430575",
+   "title": "Physics\u2010Informed Graph Neural Networks to Reconstruct Local Fields Considering Finite Strain Hyperelasticity",
+   "nu": "Poisson ratio\nof 0.3",
+   "E": "Young's modulus of 1"
+  },
+  {
+   "id": "OA_W4413003483",
+   "title": "Empirical Hyper Element Integration Method (EHEIM) with unified integration criteria for efficient hyper-reduced FE2 simulations",
+   "nu": "\u03bd = 0.3",
+   "E": "e=1"
+  },
+  {
+   "id": "OA_W7163016830",
+   "title": "A versatile FEM framework with native GPU scalability via globally-applied AD",
+   "nu": "\u03bd = 0.3",
+   "E": "e=1"
+  },
+  {
+   "id": "OA_W2110284698",
+   "title": "DAMAGE AND MATERIAL IDENTIFICATION USING INVERSE ANALYSIS",
+   "nu": "Poisson's ratio, where a step size of \u2206\ud835\udf08",
+   "E": "E = 6"
+  },
+  {
+   "id": "OA_W7211991454",
+   "title": "Beyond Residuals: Energy based solutions of partial differential equations using scientific machine learning",
+   "nu": "Poisson's ratio is \u03bd = 0.3",
+   "E": "E = 2"
+  },
+  {
+   "id": "OA_W105588671",
+   "title": "Contract stresses in hip replacements.",
+   "nu": "Poisson's ratio of 0.48",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W7220871736",
+   "title": "\u3072\u305a\u307f\u4eee\u5b9a\u3092\u7528\u3044\u305f\u975e\u5727\u7e2e\u8d85\u5f3e\u6027\u30b7\u30a7\u30eb\u8981\u7d20\u306e\u958b\u767a\u3068\u8584\u8089\u5186\u7ba1\u306e\u66f2\u3052\u5ea7\u5c48\u89e3\u6790\u3078\u306e\u5fdc\u7528 (\u672c\u6587)",
+   "nu": "\u03bd = 0.5",
+   "E": "E = 6"
+  },
+  {
+   "id": "OA_W4234536486",
+   "title": "",
+   "nu": "\u03bd = 0.3",
+   "E": "E = 3"
+  },
+  {
+   "id": "OA_W3123836768",
+   "title": "Mesh Deformation in the Context of Isogeometric Analysis",
+   "nu": "Poisson's ratio of 0.49",
+   "E": "Young's modulus E =\n1"
+  },
+  {
+   "id": "OA_W2767799825",
+   "title": "A unified continuum and variational multiscale formulation for fluids, solids, and fluid\u2013structure interaction",
+   "nu": "Poisson's ratio is 0.35",
+   "E": "Young's modulus E s = 1"
+  },
+  {
+   "id": "OA_W2777262831",
+   "title": "Adaptive time stepping for fluid-structure interaction solvers",
+   "nu": "Poisson's ratio \u03bdS = 0.0",
+   "E": "Young's\nmodulus E S = 5"
+  },
+  {
+   "id": "OA_W2117929748",
+   "title": "Hierarchical NURBS in frictionless contact",
+   "nu": "\u03bd = 0.3",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W4295204455",
+   "title": "A smeared crack modeling framework accommodating multi-directional fracture at finite strains",
+   "nu": "Poisson's ratio \u03bd = 0.0",
+   "E": "Young's modulus E = 1"
+  },
+  {
+   "id": "OA_W7165658075",
+   "title": "Total-Lagrangian vectorial lattice Boltzmann method for finite-strain hyperelasticity with curved boundaries",
+   "nu": "Poisson ratio \ud835\udf08 = 0.20",
+   "E": "Young's modulus is\n\ud835\udc38 = 2"
+  },
+  {
+   "id": "OA_W3018856356",
+   "title": "A Combined Geometric Morphometric and Discrete Element Modeling Approach for Hip Cartilage Contact Mechanics",
+   "nu": "\u03bd = 0.45",
+   "E": "Young's modulus, E,\nusing data from the "
+  },
+  {
+   "id": "OA_W4385694737",
+   "title": "Recommendations for finite element modelling of nickel-titanium stents\u2014Verification and validation activities",
+   "nu": "Poisson's ratio \u03bd = 0.3",
+   "E": "E = 0"
+  },
+  {
+   "id": "OA_W2051478223",
+   "title": "Improved hybrid elements for structural analysis",
+   "nu": "\u03bd = 0.3",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W4390463850",
+   "title": "Vibration of solid and thin-walled slender structures made of soft materials by high-order beam finite elements",
+   "nu": "Poisson's\nratio tends to the limit value",
+   "E": "Young's modulus \ud835\udc38 = 2"
+  },
+  {
+   "id": "OA_W4407704526",
+   "title": "A Bioinspired Multi-Level Numerical Model of the Tibiofemoral Joint for Biomechanical and Biomimetic Applications",
+   "nu": "\u03bd = 0.3",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W2969915039",
+   "title": "A Nonlinear Finite Element Heterogeneous Multiscale Method for the Homogenization of Hyperelastic Solids and a Novel Staggered Two-Scale Solution Algorithm",
+   "nu": "\u03bd = 0.2",
+   "E": "e = 1"
+  },
+  {
+   "id": "OA_W2941805673",
+   "title": "An upwind vertex centred finite volume algorithm for nearly and truly incompressible explicit fast solid dynamic applications: Total and Updated Lagrangian formulations",
+   "nu": "Poisson's ratio of \u03bd = (1 \u2212 \u03bc/\u03ba )/2 = 0.",
+   "E": "Young's modulus E = 1"
+  },
+  {
+   "id": "OA_W3084025187",
+   "title": "An integrative smoothed particle hydrodynamics method for modeling cardiac function",
+   "nu": "Poisson ratio \u03bd = 0.45",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W7220670093",
+   "title": "A differentiable Lagrangian-coupled 3D Gaussian Splatting-SPH model for forward simulation and inverse analysis in solid mechanics",
+   "nu": "\u03bd = 0.35",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W7171783365",
+   "title": "A nonlinear 10-node tetrahedral element based on a Hu-Washizu variational formulation",
+   "nu": "Poisson's ratio \u03bd = 0.3",
+   "E": "e=1"
+  },
+  {
+   "id": "OA_W4408283603",
+   "title": "Patient-specific coronary angioplasty simulations \u2014 A mixed-dimensional finite element modeling approach",
+   "nu": "Poisson's ratio \u03bd = 0.45",
+   "E": "Young's modulus E, which is 1"
+  },
+  {
+   "id": "OA_W4402298999",
+   "title": "Finite element model reveals the involvement of cartilage endplate in quasi-static biomechanics of intervertebral disc degeneration",
+   "nu": "Poisson's ratio \u03bd = 0.321",
+   "E": "Young's modulus E = 1"
+  },
+  {
+   "id": "OA_W4416185725",
+   "title": "Indentation-based anisotropic material parameter identifiability: Validation on a synthetic soft tissue phantom",
+   "nu": "Poisson's ratio\n\u03bd = 0.5",
+   "E": "E\n=\n1"
+  },
+  {
+   "id": "OA_W7163196682",
+   "title": "Topology-optimized pneumatic soft actuator: design and experimental validation",
+   "nu": "\u03bd = 0.48",
+   "E": "E = 2"
+  },
+  {
+   "id": "OA_W7168423859",
+   "title": "Model-informed joint material-structural optimization of hard-magnetic soft materials",
+   "nu": "\u03bd = 0.5",
+   "E": "e=1"
+  },
+  {
+   "id": "OA_W2897423412",
+   "title": "Mixed displacement\u2013rotation\u2013pressure formulations for linear elasticity",
+   "nu": "\u03bd = 0.5",
+   "E": "Young modulus E = 1"
+  },
+  {
+   "id": "OA_W7161479524",
+   "title": "A unified fluid\u2013solid formulation for thermo-mechanical problems using the Particle Finite Element Method: Application to metal additive manufacturing",
+   "nu": "\u03bd = 0.4999",
+   "E": "e=1"
+  },
+  {
+   "id": "OA_W7236998399",
+   "title": "A GPU Interior-Point Solver with Macro-Element Condensation for Equilibrium-Based Plasticity",
+   "nu": "Poisson's ratio\n\u03bd = 0.499",
+   "E": "e=1"
+  },
+  {
+   "id": "OA_W3172176197",
+   "title": "Meshfree modelling of metal cutting using phenomenological and data-driven material models",
+   "nu": "\u03bd = 0.499",
+   "E": "E = 7"
+  },
+  {
+   "id": "OA_W2893516819",
+   "title": "A virtual element method for transversely isotropic elasticity",
+   "nu": "Poisson's ratio\n\u03bd = 0.3",
+   "E": "e = 1"
+  },
+  {
+   "id": "OA_W2909005940",
+   "title": "A Hybrid High\u2010Order method for finite elastoplastic deformations within a logarithmic strain framework",
+   "nu": "Poisson ratio\n\u03bd = 0.29",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W4229459980",
+   "title": "Treatment of near-incompressibility and volumetric locking in higher order material point methods",
+   "nu": "Poisson's ratio \u03bd = 0.499",
+   "E": "Young's modulus E = 1"
+  },
+  {
+   "id": "OA_W3014712254",
+   "title": "Elastoplastic analysis of plane structures using improved membrane finite element with rotational DOFs: Elastoplastic analysis of plane structures",
+   "nu": "Poisson's ration \u03bd = 0.2",
+   "E": "Young modulus E = 7"
+  },
+  {
+   "id": "OA_W4401667765",
+   "title": "A mixed-order quasicontinuum approach for beam-based architected materials with application to fracture",
+   "nu": "Poisson's ratio of \u03bd = 0.3",
+   "E": "Young's modulus of E = 4"
+  },
+  {
+   "id": "OA_W2953721129",
+   "title": "Hybrid coupling of CG and HDG discretizations based on Nitsche\u2019s method",
+   "nu": "Poisson's ratio \u03bd=0.3",
+   "E": "e=1"
+  },
+  {
+   "id": "OA_W2610557236",
+   "title": "The material non linear analysis of 2D strutures using a radial point interpolation method",
+   "nu": "\u03bd = 0.3",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W7161162968",
+   "title": "Pretrain finite element method: A pretraining and warm-start framework for PDEs via physics-informed neural operators",
+   "nu": "Poisson's ratio \u03bd = 0.25",
+   "E": "Young's modulus E = 1"
+  },
+  {
+   "id": "OA_W3136283148",
+   "title": "Open Issues on the EAS Method and Mesh Distortion Insensitive Locking-Free Low-Order Unsymmetric EAS Elements",
+   "nu": "\u03bd = 0.25",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W2763229881",
+   "title": "Evaluation of the stiffness matrix in static and dynamic elasticity problems",
+   "nu": "Poisson's ratio v=0.499",
+   "E": "Young's\nmodulus is E=1"
+  },
+  {
+   "id": "OA_W2598487476",
+   "title": "A NEW SHELL FINITE ELEMENT WITH DRILLING DEGREES OF FREEDOM AND ITS RELATION TO EXISTING FORMULATIONS",
+   "nu": "\u03bd = 1/3",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W3198315255",
+   "title": "Mesh distortion insensitive and locking\u2010free Petrov\u2013Galerkin low\u2010order EAS elements for linear elasticity",
+   "nu": "Poisson's ratio \ud835\udf08 = 0.3",
+   "E": "e = 0"
+  },
+  {
+   "id": "OA_W4388211527",
+   "title": "Vanquishing volumetric locking in quadratic NURBS-based discretizations of nearly-incompressible linear elasticity: CAS elements",
+   "nu": "\u03bd = 0.4999",
+   "E": "E = 2"
+  },
+  {
+   "id": "OA_W9163986",
+   "title": "A computational study of nodal-based tetrahedral element behavior.",
+   "nu": "Poisson's ratio of 0.333",
+   "E": "Young's modulus of 7"
+  },
+  {
+   "id": "OA_W4394630113",
+   "title": "Stress-hybrid virtual element method on six-noded triangular meshes for compressible and nearly-incompressible linear elasticity",
+   "nu": "Poisson's\nratio \u03bd = 0.49995",
+   "E": "Young's modulus EY = 1"
+  }
+ ],
+ "duplicates": [],
+ "llm_cost_usd": 1.1277846
+}

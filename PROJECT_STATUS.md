@@ -26557,3 +26557,9 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
     torch-fem, tensormesh-fem, torch-sla exist in conda env omar; the cluster has no internet).
   * 3D problem definition from a paper (point b): definition3d.py (extruded sections), run(dim=3),
     capabilities updated, tests; search round 11 (3D cases) pre-registered and running.
+- 2026-11-30 Round 11 (3D cases, pre-registered) scored 2/5, USD 1.13: 231 readable, 85 pass the data
+  screen, 12 assessed, no feasible 3D case (3D benchmarks found are nearly incompressible, general 3D,
+  anisotropic or report stresses at points). POST HOC define-only test on the closest one
+  (OA_W3198315255, 3D Cook linear): definition3d refused correctly (no thickness, E, nu or load in
+  the passage), USD ~0.1. The 3D definition step exists and refuses correctly; it has not yet formulated
+  a real 3D paper. Two feasible 2D Cook papers seen in round 11 (OA_W7117569490, OA_W2763229881).
