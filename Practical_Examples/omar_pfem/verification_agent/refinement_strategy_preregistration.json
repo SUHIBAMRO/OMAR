@@ -1,0 +1,23 @@
+{
+ "name": "Refinement strategy chosen by efficiency (reply of 30 Nov, point a)",
+ "frozen_utc": "2026-11-30T05:04:19.067442",
+ "procedure": "refinement_strategy.py: pilot (Q2 levels 4, 8, 16 of uniform, intensity and all_singular), choice per QoI and tolerance (1e-2, 1e-3, 1e-4) by the predicted number of unknowns N_tol (a-priori rate in N, condition-number limit 1e12); truth: every strategy on levels 2-64, reference = the converged five-level fit with the smallest U among the three families; a case is scored only if its reference has U <= tol/10",
+ "problems": [
+  "cook_linear",
+  "2206.14610 (Cook, plane strain, nu 0.3)",
+  "t_bracket",
+  "t4_step_plate",
+  "t7_missing_modulus",
+  "t5_quarter_cutout"
+ ],
+ "qois": "strain energy and point displacements (corner averages and peaks excluded)",
+ "predictions": {
+  "S1": "in at least 75% of scored cases the chosen strategy reaches the tolerance with at most 1.5 times the unknowns of the cheapest strategy",
+  "S2": "in at least 75% of scored cases the predicted N_tol of the chosen strategy is within a factor 3 of its actual N_tol",
+  "S3": "at tol 1e-4 a graded strategy is chosen for at least one QoI in at least half of the problems",
+  "S4": "at tol 1e-2 uniform refinement is chosen for at least one QoI in at least half of the problems",
+  "S5": "the chosen strategy never fails to reach the tolerance within level 64 when another strategy reaches it"
+ },
+ "objective_rule": "objective 'optimal_rate' -> all_singular (g >= p/lambda at every singular corner), by the reply of 30 Nov; not scored here",
+ "known_before_freezing": "the re-entrant corner study (g >= p/lambda restores the optimal rate) and the a-priori finding that intensity grading does not reach 2p; no pilot or truth solve of these six problems with the new strategies has been run"
+}
