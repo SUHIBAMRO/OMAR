@@ -138,8 +138,16 @@ def _probe_vec(b, u, xq):
     for i in range(6):
         vmap[bs.element_dofs[i], 0] = b.element_dofs[2 * i]
         vmap[bs.element_dofs[i], 1] = b.element_dofs[2 * i + 1]
-    lin = fem.MeshTri(msh.p, msh.t)
-    cells = lin.element_finder()(xq[:, 0], xq[:, 1])
+    # matplotlib's trapezoid-map finder: O(N log N) memory and time (scikit-fem's finder tried to
+    # allocate 83 GB for 80 thousand points)
+    import matplotlib.tri as mtri
+    tri = mtri.Triangulation(msh.p[0], msh.p[1], msh.t.T)
+    cells = tri.get_trifinder()(xq[:, 0], xq[:, 1])
+    if (cells < 0).any():                       # a point on a hole edge between chord and arc
+        from scipy.spatial import cKDTree
+        cen = msh.p[:, msh.t].mean(axis=1).T
+        miss = cells < 0
+        cells[miss] = cKDTree(cen).query(xq[miss])[1]
     ed = bs.element_dofs[:, cells]                                # (6, N)
     X = bs.doflocs[:, ed]                                         # (2, 6, N)
 

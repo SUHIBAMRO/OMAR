@@ -1,0 +1,126 @@
+"""KINN against GPU FEM at matched accuracy (30 Nov 2026; pre-registration
+kinn_vs_fem_preregistration.json, frozen before any GPU run).
+
+The same error measures for both methods:
+  rel_L2_displacement  over the KINN integration points (triangular grid, about 65-80 thousand
+                       points), against the fine FE reference field (P2, level 128);
+  QoI errors           strain energy and point displacements against the numerically verified
+                       references of the problems.
+Cost: wall time on the same device. KINN: training time to the first record at or below the
+accuracy (setup and the reference field are not charged). FEM: the fastest implementation and
+level whose solution reaches the accuracy (mesh generation and post-processing not charged, as
+for KINN).
+
+    python -m omar_pfem.verification_agent.kinn_vs_fem fem --device cuda      (FEM side)
+    python -m omar_pfem.verification_agent.kinn_vs_fem score                   (analysis)
+"""
+import argparse
+import glob
+import json
+import math
+import os
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "kinn_runs")
+N_MESH = {"plate_le": 80, "plate_nh": 88}          # KINN integration meshes (~75 thousand points)
+FEM_LEVELS = (4, 8, 16, 32, 64, 128)
+FEM_IMPLS_GPU = ("torchfem_direct", "torchfem_cg_jacobi", "tensormesh_newton_cudss",
+                 "tensormesh_newton_cg", "tensormesh_newton_scipy_lu")
+THRESHOLDS = (1e-2, 3e-3, 1e-3, 3e-4, 1e-4)
+GA_NAME = {"plate_le": "plate_le", "plate_nh": "nh_plate_hole_pe"}
+
+
+def fem_side(device="cpu", impls=None, levels=FEM_LEVELS, log=print):
+    import torch
+    from omar_pfem.verification_agent import gpu_fem_assessment as GA
+    from omar_pfem.verification_agent import kinn as K
+    impls = list(impls or (FEM_IMPLS_GPU if device.startswith("cuda") else
+                           ("skfem_pardiso_cpu", "torchfem_direct", "tensormesh_newton_scipy_lu")))
+    if "skfem_pardiso_cpu" not in impls:
+        impls = ["skfem_pardiso_cpu"] + impls            # the CPU baseline on the same node
+    rows = []
+    for name in ("plate_le", "plate_nh"):
+        S = K.setup(name, n_mesh=N_MESH[name])
+        xq, wq, uref = (S["xq"].cpu().numpy(), S["wq"].cpu().numpy(), S["uref"].cpu().numpy())
+        prob, ref = GA.problem(GA_NAME[name])
+        Lw = GA.level(prob, 4)
+        for im in impls:                                   # warm-up
+            try:
+                GA.IMPLEMENTATIONS[im](prob, Lw, device)
+            except Exception:
+                pass
+        for n in levels:
+            L = GA.level(prob, n)
+            for im in impls:
+                dev = "cpu" if im == "skfem_pardiso_cpu" else device
+                try:
+                    u, meta = GA.IMPLEMENTATIONS[im](prob, L, dev)
+                except Exception as e:
+                    rows.append({"problem": name, "impl": im, "device": dev, "n": n,
+                                 "failed": f"{type(e).__name__}: {e!s:.200}"})
+                    log(f"{name} n={n} {im} FAILED {e!s:.120}")
+                    continue
+                q = GA.qois(prob, L, u)
+                uh = K._probe_vec(L["bv"], u, xq)
+                l2 = float(np.sqrt((((uh - uref) ** 2).sum(1) @ wq) / ((uref ** 2).sum(1) @ wq)))
+                err = {k: abs(q[k] - ref[k]["value"]) / abs(ref[k]["value"]) for k in ref if k in q}
+                rows.append({"problem": name, "impl": im, "device": dev, "n": n, "n_dof": L["n_dof"],
+                             "seconds": meta["seconds"], "peak_mem_mb": meta.get("peak_mem_mb"),
+                             "rel_L2_displacement": l2, "rel_err": err})
+                log(f"{name} n={n:4d} dof={L['n_dof']:8d} {im:28s} {meta['seconds']:9.3f} s  L2 {l2:.2e}")
+    os.makedirs(OUT, exist_ok=True)
+    json.dump({"device": device, "torch": torch.__version__,
+               "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,
+               "rows": rows}, open(os.path.join(OUT, f"fem_side_{device.split(':')[0]}.json"), "w"),
+              indent=1, default=float)
+    return rows
+
+
+def time_to(records, key, thr):
+    best = math.inf
+    for r in records:
+        v = r[key] if key == "rel_L2_displacement" else r.get("rel_err", {}).get(key)
+        if v is not None and v <= thr:
+            best = min(best, r["seconds"])
+    return best
+
+
+def score():
+    pre = json.load(open(os.path.join(HERE, "kinn_vs_fem_preregistration.json")))
+    fem = json.load(open(os.path.join(OUT, "fem_side_cuda.json")))
+    out = {"preregistration_frozen": pre["frozen_utc"], "problems": {}}
+    for name in ("plate_le", "plate_nh"):
+        runs = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(OUT, f"{name}_cuda*_seed*.json")))]
+        frows = [r for r in fem["rows"] if r["problem"] == name and "failed" not in r and r["device"] != "cpu"]
+        res = {"kinn_final_L2": [r["history"][-1]["rel_L2_displacement"] for r in runs],
+               "kinn_best_L2": [min(h["rel_L2_displacement"] for h in r["history"]) for r in runs],
+               "thresholds": {}}
+        for thr in THRESHOLDS:
+            kt = [min((h["train_seconds"] for h in r["history"] if h["rel_L2_displacement"] <= thr),
+                      default=math.inf) for r in runs]
+            ft = time_to(frows, "rel_L2_displacement", thr)
+            res["thresholds"][f"{thr:g}"] = {"kinn_seconds_per_seed": kt, "fem_seconds": ft,
+                                             "fem_faster_by": (min(kt) / ft if ft > 0 and math.isfinite(min(kt))
+                                                               else None)}
+        res["fem_best_L2"] = min(r["rel_L2_displacement"] for r in frows) if frows else None
+        out["problems"][name] = res
+    json.dump(out, open(os.path.join(HERE, "kinn_vs_fem_score.json"), "w"), indent=1, default=float)
+    print(json.dumps(out, indent=1, default=float))
+    return out
+
+
+if __name__ == "__main__":
+    import warnings
+    warnings.filterwarnings("ignore")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cmd")
+    ap.add_argument("--device", default="cpu")
+    ap.add_argument("--levels", type=int, nargs="+", default=list(FEM_LEVELS))
+    ap.add_argument("--impls", nargs="*")
+    a = ap.parse_args()
+    if a.cmd == "fem":
+        fem_side(a.device, a.impls, a.levels)
+    else:
+        score()

@@ -1,0 +1,28 @@
+{
+ "name": "KINN-DEM against GPU FEM at matched accuracy, and the assessment of GPU FEM implementations (reply of 30 Nov)",
+ "frozen_utc": "2026-11-30T07:38:43.963612",
+ "problems": {
+  "plate_le": "the KINN paper's plate with a central hole (arXiv 2406.11045, Sec. 4.2.2): quarter 20 x 20 mm, r = 5 mm, t = 100 N/mm, E = 1000 MPa, nu = 0.3, plane stress, linear elastic",
+  "plate_nh": "2D static hyperelasticity: quarter plate 10 x 10, r = 1, t = 1, E = 50, nu = 0.3, compressible neo-Hookean, plane strain"
+ },
+ "kinn": "kinn.py: KAN [2,5,5,5,2], order 3, grid 10, grid range [0, L]; DEM energy loss; admissible field u_x = x N_x, u_y = y N_y; triangular-grid integration (P2 mesh, 3 points per triangle; about 81,000 points for plate_le, 79,000 for plate_nh); Adam lr 1e-3 for 5000 epochs, then 100 L-BFGS steps of 20 iterations; float64; seeds 0, 1, 2; records every 100 epochs",
+ "fem": "gpu_fem_assessment.py implementations on P2 meshes, levels 4-128: torch-fem direct, torch-fem CG+Jacobi, TensorMesh Newton with cuDSS / CG / CPU SuperLU; the CPU baseline scikit-fem+PARDISO on the same node",
+ "measures": "relative L2 displacement error at the KINN integration points against the FE reference field (P2 level 128), and QoI errors against the numerically verified references; cost = wall time on the same GPU (KINN: training only; FEM: solve only, assembly included)",
+ "thresholds": [
+  0.01,
+  0.003,
+  0.001,
+  0.0003,
+  0.0001
+ ],
+ "predictions": {
+  "K1": "KINN-DEM reaches relative L2 displacement error <= 1e-2 on both problems within its budget (all three seeds)",
+  "K2": "KINN-DEM reaches <= 1e-3 on plate_le with at least one seed (the paper reports 9.19e-4)",
+  "K3": "at every threshold that KINN reaches, the fastest GPU FEM implementation reaches it at least 10 times faster",
+  "K4": "FEM reaches <= 1e-5 on both problems; KINN reaches 1e-4 on neither",
+  "K5": "the final KINN errors of the three seeds differ by at least a factor 1.5 on at least one problem",
+  "G1": "at the finest level the fastest GPU implementation is faster than the CPU baseline (scikit-fem+PARDISO) on both problems",
+  "G2": "all implementations agree within twice the larger of their errors at every level (consistency of the comparison)"
+ },
+ "known_before_freezing": "CPU tests only: KINN-DEM on coarse integration meshes reached L2 2.6e-3 (plate_le, 243 s) and 1.8e-3 (plate_nh, 92 s); CPU FEM reached 1e-4 (plate_le, P2 level 8, 0.13 s) and 8e-5 (plate_nh, level 8, 0.25 s). Professor Rabczuk expects FEM to beat KINN; the protocol and the predictions above are ours, and the result is measured, not assumed."
+}

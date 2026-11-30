@@ -1,0 +1,216 @@
+{
+ "problem": "tensormesh_newton_scipy_lu",
+ "reference": {
+  "strain_energy": {
+   "value": 2354.666196404707,
+   "U_rel": 5.156481762703088e-10
+  },
+  "v_hole_top": {
+   "value": -0.7501858529130898,
+   "U_rel": 2.5241056118424956e-06
+  },
+  "u_hole_right": {
+   "value": 1.8116585627150879,
+   "U_rel": 3.319158902108294e-06
+  },
+  "peak_von_mises": {
+   "value": 358.21031840749527,
+   "U_rel": 0.001124078984274677
+  },
+  "u_right_bottom": {
+   "value": 2.75514474256492,
+   "U_rel": 1.0921721432208753e-08
+  }
+ },
+ "rows": [
+  {
+   "impl": "skfem_pardiso_cpu",
+   "device": "cpu",
+   "n": 8,
+   "n_dof": 1330,
+   "seconds": 0.03119850200005203,
+   "newton_iterations": 1,
+   "peak_mem_mb": null,
+   "strain_energy": 2354.6185444229454,
+   "v_top_left": -1.0856982253389675,
+   "v_hole_top": -0.7501150470234362,
+   "u_right_bottom": 2.7552127413969107,
+   "u_hole_right": 1.8115493665538644,
+   "u_right_top": 1.8400290987898091,
+   "rel_error": {
+    "strain_energy": 2.023725563920915e-05,
+    "v_hole_top": 9.438446403465185e-05,
+    "u_hole_right": 6.0274139658938825e-05,
+    "u_right_bottom": 2.4680675007887317e-05
+   }
+  },
+  {
+   "impl": "torchfem_direct",
+   "device": "cpu",
+   "n": 8,
+   "n_dof": 1330,
+   "seconds": 0.032200011999975686,
+   "peak_mem_mb": null,
+   "strain_energy": 2354.6187442235823,
+   "v_top_left": -1.085698478408583,
+   "v_hole_top": -0.7501104083661565,
+   "u_right_bottom": 2.7552130162687494,
+   "u_hole_right": 1.8115451152349638,
+   "u_right_top": 1.8400289705472648,
+   "rel_error": {
+    "strain_energy": 2.015240257714997e-05,
+    "v_hole_top": 0.00010056780815093884,
+    "u_hole_right": 6.262078432377178e-05,
+    "u_right_bottom": 2.4780441758569073e-05
+   }
+  },
+  {
+   "impl": "tensormesh_newton_scipy_lu",
+   "device": "cpu",
+   "n": 8,
+   "n_dof": 1330,
+   "seconds": 0.013547155999958704,
+   "newton_iterations": 1,
+   "peak_mem_mb": null,
+   "linear": "scipy_lu",
+   "strain_energy": 2354.6185441967,
+   "v_top_left": -1.0856982250745684,
+   "v_hole_top": -0.7501150495965085,
+   "u_right_bottom": 2.7552127411240126,
+   "u_hole_right": 1.8115493681550567,
+   "u_right_top": 1.8400290988887595,
+   "rel_error": {
+    "strain_energy": 2.0237351723081933e-05,
+    "v_hole_top": 9.438103412151661e-05,
+    "u_hole_right": 6.027325583219419e-05,
+    "u_right_bottom": 2.4680575957501938e-05
+   }
+  },
+  {
+   "impl": "skfem_pardiso_cpu",
+   "device": "cpu",
+   "n": 16,
+   "n_dof": 4686,
+   "seconds": 0.07354948200008948,
+   "newton_iterations": 1,
+   "peak_mem_mb": null,
+   "strain_energy": 2354.662520565673,
+   "v_top_left": -1.0857008528837337,
+   "v_hole_top": -0.7501843469832179,
+   "u_right_bottom": 2.75517004739712,
+   "u_hole_right": 1.8116565557567494,
+   "u_right_top": 1.840024416570773,
+   "rel_error": {
+    "strain_energy": 1.5610871043509069e-06,
+    "v_hole_top": 2.007409052125795e-06,
+    "u_hole_right": 1.1078016463542076e-06,
+    "u_right_bottom": 9.184574519578501e-06
+   }
+  },
+  {
+   "impl": "torchfem_direct",
+   "device": "cpu",
+   "n": 16,
+   "n_dof": 4686,
+   "seconds": 0.054258140999991156,
+   "peak_mem_mb": null,
+   "strain_energy": 2354.6625252034373,
+   "v_top_left": -1.0857008597419604,
+   "v_hole_top": -0.750183849128902,
+   "u_right_bottom": 2.755170055570141,
+   "u_hole_right": 1.811656060771767,
+   "u_right_top": 1.8400244119996108,
+   "rel_error": {
+    "strain_energy": 1.559117498420368e-06,
+    "v_hole_top": 2.671050353745598e-06,
+    "u_hole_right": 1.3810236499494353e-06,
+    "u_right_bottom": 9.18754097749283e-06
+   }
+  },
+  {
+   "impl": "tensormesh_newton_scipy_lu",
+   "device": "cpu",
+   "n": 16,
+   "n_dof": 4686,
+   "seconds": 0.04722362300003624,
+   "newton_iterations": 1,
+   "peak_mem_mb": null,
+   "linear": "scipy_lu",
+   "strain_energy": 2354.662520562205,
+   "v_top_left": -1.0857008528794925,
+   "v_hole_top": -0.7501843470734912,
+   "u_right_bottom": 2.755170047392853,
+   "u_hole_right": 1.8116565558171345,
+   "u_right_top": 1.8400244165724118,
+   "rel_error": {
+    "strain_energy": 1.5610885771300648e-06,
+    "v_hole_top": 2.0072887174860456e-06,
+    "u_hole_right": 1.107768315001627e-06,
+    "u_right_bottom": 9.184572970747635e-06
+   }
+  },
+  {
+   "impl": "skfem_pardiso_cpu",
+   "device": "cpu",
+   "n": 32,
+   "n_dof": 17792,
+   "seconds": 0.31596865200003776,
+   "newton_iterations": 1,
+   "peak_mem_mb": null,
+   "strain_energy": 2354.6659526995095,
+   "v_top_left": -1.0856903191877691,
+   "v_hole_top": -0.7501861535771894,
+   "u_right_bottom": 2.755149007103594,
+   "u_hole_right": 1.8116606732077984,
+   "u_right_top": 1.8400228532348062,
+   "rel_error": {
+    "strain_energy": 1.0349883051891795e-07,
+    "v_hole_top": 4.0078614979173343e-07,
+    "u_hole_right": 1.164950589492545e-06,
+    "u_right_bottom": 1.547845602558909e-06
+   }
+  },
+  {
+   "impl": "torchfem_direct",
+   "device": "cpu",
+   "n": 32,
+   "n_dof": 17792,
+   "seconds": 0.14906513999994786,
+   "peak_mem_mb": null,
+   "strain_energy": 2354.6659530953257,
+   "v_top_left": -1.0856903197704828,
+   "v_hole_top": -0.7501860973137228,
+   "u_right_bottom": 2.75514900773719,
+   "u_hole_right": 1.8116606063786571,
+   "u_right_top": 1.8400228529017784,
+   "rel_error": {
+    "strain_energy": 1.0333073187820951e-07,
+    "v_hole_top": 3.257867793757878e-07,
+    "u_hole_right": 1.1280622139965678e-06,
+    "u_right_bottom": 1.5480755708188955e-06
+   }
+  },
+  {
+   "impl": "tensormesh_newton_scipy_lu",
+   "device": "cpu",
+   "n": 32,
+   "n_dof": 17792,
+   "seconds": 0.26402425900005255,
+   "newton_iterations": 1,
+   "peak_mem_mb": null,
+   "linear": "scipy_lu",
+   "strain_energy": 2354.6659526994727,
+   "v_top_left": -1.085690319187642,
+   "v_hole_top": -0.7501861535803768,
+   "u_right_bottom": 2.755149007103553,
+   "u_hole_right": 1.8116606732097078,
+   "u_right_top": 1.8400228532348402,
+   "rel_error": {
+    "strain_energy": 1.0349884616212694e-07,
+    "v_hole_top": 4.0079039852458947e-07,
+    "u_hole_right": 1.1649516434226822e-06,
+    "u_right_bottom": 1.5478455877298488e-06
+   }
+  }
+ ]
+}

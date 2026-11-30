@@ -22,13 +22,15 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "gpu_fem_runs")
-PROBLEM = "nh_plate_hole_pe"           # 2D plane-strain compressible neo-Hookean, verified reference
+PROBLEMS = {"nh_plate_hole_pe": "nh_plate_hole_pe",      # 2D plane-strain compressible neo-Hookean
+            "plate_le": "OA_W4404468356"}                 # the KINN plate: linear elastic plane stress
+PROBLEM = "nh_plate_hole_pe"
 
 
 # ------------------------------------------------------------------ problem data -----------
-def problem():
+def problem(name=None):
     from omar_pfem.verification_agent import geometry2d as G2
-    run = json.load(open(os.path.join(HERE, "autonomous_runs", PROBLEM, "run.json")))
+    run = json.load(open(os.path.join(HERE, "autonomous_runs", PROBLEMS[name or PROBLEM], "run.json")))
     d = {k: v for k, v in run["description"].items() if k != "assumed"}
     ref = {q: {"value": e["limit"], "U_rel": e["U"]} for q, e in run["certified_info"].items()}
     return G2.make(d), ref
@@ -88,11 +90,32 @@ def dirichlet_and_load(prob, msh, b):
     return np.unique(np.concatenate(D)), f
 
 
+def is_linear(prob):
+    return getattr(prob, "material", "linear_elastic") != "neo_hookean"
+
+
+def lame(prob):
+    E, nu = prob.desc["E"], prob.desc["nu"]
+    mu = E / (2 * (1 + nu))
+    lam = E * nu / (1 - nu ** 2) if prob.desc.get("plane", "strain") == "stress" else E * nu / ((1 + nu) * (1 - 2 * nu))
+    return lam, mu
+
+
 def qois(prob, L, u):
     """Post-processing shared by all implementations: strain energy and point values."""
     from omar_pfem.verification_agent.pipeline2d_nh import _kin
-    b, mu, lam = L["bv"], prob.mu, prob.lame
+    b = L["bv"]
     Uf = b.interpolate(u)
+    if is_linear(prob):
+        lam, mu = lame(prob)
+        g = Uf.grad
+        eps = 0.5 * (g + np.einsum("ij...->ji...", g))
+        tr = eps[0, 0] + eps[1, 1]
+        W = 0.5 * lam * tr ** 2 + mu * (eps ** 2).sum((0, 1))
+        out = {"strain_energy": float((W * b.dx).sum())}
+        out.update(prob.point_values(u, b, L["msh"]))
+        return out
+    mu, lam = prob.mu, prob.lame
     F, J, _ = _kin(Uf.grad)
     C11 = F[0, 0] ** 2 + F[1, 0] ** 2
     C22 = F[0, 1] ** 2 + F[1, 1] ** 2
@@ -108,6 +131,13 @@ def solve_skfem_pardiso(prob, L, nsteps=4):
     import pypardiso
     import skfem as fem
     from omar_pfem.verification_agent.pipeline2d_nh import _kin
+    if is_linear(prob):
+        from skfem.models.elasticity import linear_elasticity
+        b, D = L["bv"], L["D"]
+        t0 = time.perf_counter()
+        K = fem.asm(linear_elasticity(*lame(prob)), b)
+        u = fem.solve(*fem.condense(K, L["fext"], D=D), solver=lambda A, r: pypardiso.spsolve(A.tocsr(), r))
+        return u, {"seconds": time.perf_counter() - t0, "newton_iterations": 1, "peak_mem_mb": None}
     b, mu, lam, D = L["bv"], prob.mu, prob.lame, L["D"]
 
     @fem.LinearForm
@@ -162,7 +192,14 @@ def solve_torchfem(prob, L, device="cpu", method="direct", preconditioner=None, 
     try:
         dev = torch.device(device)
         with torch.device(dev):
-            mat = HyperelasticPlaneStrain(_psi_nh, [prob.mu, prob.lame])
+            if is_linear(prob):
+                from torchfem.materials import IsotropicElasticityPlaneStrain, IsotropicElasticityPlaneStress
+                cls = (IsotropicElasticityPlaneStress if prob.desc.get("plane", "strain") == "stress"
+                       else IsotropicElasticityPlaneStrain)
+                mat = cls(E=float(prob.desc["E"]), nu=float(prob.desc["nu"]))
+                nsteps = 1
+            else:
+                mat = HyperelasticPlaneStrain(_psi_nh, [prob.mu, prob.lame])
             model = Planar(torch.tensor(L["nodes"]), torch.tensor(L["elements"]), mat)
             model.forces = torch.tensor(L["forces"])
             model.constraints = torch.tensor(L["fixed"])
@@ -202,6 +239,37 @@ def solve_tensormesh(prob, L, device="cpu", nsteps=4, linear="scipy_lu"):
     from tensormesh.assemble import ElementAssembler, NeoHookeanModel
     dev = torch.device(device)
     mu, lam = float(prob.mu), float(prob.lame)
+
+    if is_linear(prob):
+        lam_l, mu_l = lame(prob)
+
+        class LinTangent(ElementAssembler):
+            def forward(self, gradu, gradv):
+                I = torch.eye(2, dtype=gradu.dtype, device=gradu.device)
+                A = (mu_l * torch.einsum("ik,JL->iJkL", I, I) + mu_l * torch.einsum("iL,Jk->iJkL", I, I)
+                     + lam_l * torch.einsum("iJ,kL->iJkL", I, I))
+                return torch.einsum("iJkL,J,L->ki", A, gradv, gradu)
+        meshL = Mesh(meshio.Mesh(L["nodes"], [("triangle6", L["elements"])]), reorder=True).to(dev)
+        Nn = L["nodes"].shape[0]
+        fixed = torch.tensor(L["fixed"].reshape(-1), device=dev)
+        free = (~fixed).nonzero().squeeze(1)
+        f = torch.tensor(L["forces"].reshape(-1), dtype=torch.float64, device=dev)
+        tg = LinTangent.from_mesh(meshL, quadrature_order=4)
+        if device.startswith("cuda"):
+            torch.cuda.synchronize()
+            torch.cuda.reset_peak_memory_stats()
+        t0 = time.perf_counter()
+        K = tg(meshL.points)
+        u = _linear_solve(K.row.detach(), K.col.detach(), K.edata.detach(), Nn * 2, free, f, linear)
+        if device.startswith("cuda"):
+            torch.cuda.synchronize()
+        sec = time.perf_counter() - t0
+        mem = torch.cuda.max_memory_allocated() / 2 ** 20 if device.startswith("cuda") else None
+        U = u.detach().cpu().numpy().reshape(Nn, 2)
+        out = np.zeros(L["fext"].size)
+        out[L["vmap"][:, 0]] = U[:, 0]
+        out[L["vmap"][:, 1]] = U[:, 1]
+        return out, {"seconds": sec, "newton_iterations": 1, "peak_mem_mb": mem, "linear": linear}
 
     class NHTangent(ElementAssembler):
         def forward(self, gradu, gradv, graddisplacement):
@@ -325,8 +393,9 @@ CAPABILITY = {
 }
 
 
-def run(device="cpu", levels=(4, 8, 16), impls=None, log=print):
-    prob, ref = problem()
+def run(device="cpu", levels=(4, 8, 16), impls=None, log=print, name=None):
+    name = name or PROBLEM
+    prob, ref = problem(name)
     os.makedirs(OUT, exist_ok=True)
     rows = []
     # warm-up: one solve of every implementation on the coarsest mesh, not timed (imports, JIT,
@@ -354,8 +423,8 @@ def run(device="cpu", levels=(4, 8, 16), impls=None, log=print):
                 rows.append({"impl": name, "device": device, "n": n, "n_dof": L["n_dof"],
                              "failed": f"{type(e).__name__}: {e!s:.300}"})
                 log(f"n={n:4d} {name:26s} FAILED {type(e).__name__}: {e!s:.150}")
-    f = os.path.join(OUT, f"run_{device}_{'_'.join(map(str, levels))}.json")
-    json.dump({"problem": PROBLEM, "reference": ref, "rows": rows}, open(f, "w"), indent=1, default=float)
+    f = os.path.join(OUT, f"run_{name}_{device}_{'_'.join(map(str, levels))}.json")
+    json.dump({"problem": name, "reference": ref, "rows": rows}, open(f, "w"), indent=1, default=float)
     return rows
 
 
@@ -367,8 +436,9 @@ if __name__ == "__main__":
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--levels", type=int, nargs="+", default=[4, 8, 16])
     ap.add_argument("--impls", nargs="*")
+    ap.add_argument("--problem", default=PROBLEM)
     a = ap.parse_args()
     if a.cmd == "capability":
         print(json.dumps(CAPABILITY, indent=1))
     else:
-        run(a.device, a.levels, a.impls)
+        run(a.device, a.levels, a.impls, name=a.problem)
