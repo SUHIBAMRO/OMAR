@@ -1,0 +1,277 @@
+{
+ "device": "cpu",
+ "torch": "2.15.0+cu132",
+ "gpu": null,
+ "rows": [
+  {
+   "problem": "plate_le",
+   "impl": "skfem_pardiso_cpu",
+   "device": "cpu",
+   "n": 4,
+   "n_dof": 434,
+   "seconds": 0.010724234000008437,
+   "peak_mem_mb": null,
+   "rel_L2_displacement": 0.0008705983057091279,
+   "rel_err": {
+    "strain_energy": 0.00022304764816066572,
+    "v_hole_top": 0.0011552689017495853,
+    "u_hole_right": 0.0007643202767786548,
+    "u_right_bottom": 0.00011831017757805466
+   }
+  },
+  {
+   "problem": "plate_le",
+   "impl": "torchfem_direct",
+   "device": "cpu",
+   "n": 4,
+   "n_dof": 434,
+   "seconds": 0.028830375000097774,
+   "peak_mem_mb": null,
+   "rel_L2_displacement": 0.0008676579027122603,
+   "rel_err": {
+    "strain_energy": 0.00022043981741954693,
+    "v_hole_top": 0.0012173068832571987,
+    "u_hole_right": 0.000781314379842401,
+    "u_right_bottom": 0.00011538691543762726
+   }
+  },
+  {
+   "problem": "plate_le",
+   "impl": "tensormesh_newton_scipy_lu",
+   "device": "cpu",
+   "n": 4,
+   "n_dof": 434,
+   "seconds": 0.005420042999958241,
+   "peak_mem_mb": null,
+   "rel_L2_displacement": 0.0008706021945558724,
+   "rel_err": {
+    "strain_energy": 0.00022305141911455712,
+    "v_hole_top": 0.0011551760936581606,
+    "u_hole_right": 0.0007643009760374081,
+    "u_right_bottom": 0.00011831402655960299
+   }
+  },
+  {
+   "problem": "plate_le",
+   "impl": "skfem_pardiso_cpu",
+   "device": "cpu",
+   "n": 8,
+   "n_dof": 1330,
+   "seconds": 0.025887426000053892,
+   "peak_mem_mb": null,
+   "rel_L2_displacement": 0.00010004623105297128,
+   "rel_err": {
+    "strain_energy": 2.023725563920915e-05,
+    "v_hole_top": 9.438446403465185e-05,
+    "u_hole_right": 6.0274139658938825e-05,
+    "u_right_bottom": 2.4680675007887317e-05
+   }
+  },
+  {
+   "problem": "plate_le",
+   "impl": "torchfem_direct",
+   "device": "cpu",
+   "n": 8,
+   "n_dof": 1330,
+   "seconds": 0.15008427399993707,
+   "peak_mem_mb": null,
+   "rel_L2_displacement": 9.995959559009087e-05,
+   "rel_err": {
+    "strain_energy": 2.015240257714997e-05,
+    "v_hole_top": 0.00010056780815093884,
+    "u_hole_right": 6.262078432377178e-05,
+    "u_right_bottom": 2.4780441758569073e-05
+   }
+  },
+  {
+   "problem": "plate_le",
+   "impl": "tensormesh_newton_scipy_lu",
+   "device": "cpu",
+   "n": 8,
+   "n_dof": 1330,
+   "seconds": 0.12878125199995338,
+   "peak_mem_mb": null,
+   "rel_L2_displacement": 0.00010004630802471287,
+   "rel_err": {
+    "strain_energy": 2.0237351723081933e-05,
+    "v_hole_top": 9.438103412151661e-05,
+    "u_hole_right": 6.027325583219419e-05,
+    "u_right_bottom": 2.4680575957501938e-05
+   }
+  },
+  {
+   "problem": "plate_le",
+   "impl": "skfem_pardiso_cpu",
+   "device": "cpu",
+   "n": 16,
+   "n_dof": 4686,
+   "seconds": 0.07003823900004136,
+   "peak_mem_mb": null,
+   "rel_L2_displacement": 1.3100614856301881e-05,
+   "rel_err": {
+    "strain_energy": 1.5610871043509069e-06,
+    "v_hole_top": 2.007409052125795e-06,
+    "u_hole_right": 1.1078016463542076e-06,
+    "u_right_bottom": 9.184574519578501e-06
+   }
+  },
+  {
+   "problem": "plate_le",
+   "impl": "torchfem_direct",
+   "device": "cpu",
+   "n": 16,
+   "n_dof": 4686,
+   "seconds": 0.06760265499997331,
+   "peak_mem_mb": null,
+   "rel_L2_displacement": 1.3098913046611437e-05,
+   "rel_err": {
+    "strain_energy": 1.559117498420368e-06,
+    "v_hole_top": 2.671050353745598e-06,
+    "u_hole_right": 1.3810236499494353e-06,
+    "u_right_bottom": 9.18754097749283e-06
+   }
+  },
+  {
+   "problem": "plate_le",
+   "impl": "tensormesh_newton_scipy_lu",
+   "device": "cpu",
+   "n": 16,
+   "n_dof": 4686,
+   "seconds": 0.055828852000104234,
+   "peak_mem_mb": null,
+   "rel_L2_displacement": 1.3100615579844187e-05,
+   "rel_err": {
+    "strain_energy": 1.5610885771300648e-06,
+    "v_hole_top": 2.0072887174860456e-06,
+    "u_hole_right": 1.107768315001627e-06,
+    "u_right_bottom": 9.184572970747635e-06
+   }
+  },
+  {
+   "problem": "plate_nh",
+   "impl": "skfem_pardiso_cpu",
+   "device": "cpu",
+   "n": 4,
+   "n_dof": 354,
+   "seconds": 0.2514680200001749,
+   "peak_mem_mb": null,
+   "rel_L2_displacement": 0.0005429010152138329,
+   "rel_err": {
+    "strain_energy": 0.00012957719993379963,
+    "u_right": 0.00024453455419582196
+   }
+  },
+  {
+   "problem": "plate_nh",
+   "impl": "torchfem_direct",
+   "device": "cpu",
+   "n": 4,
+   "n_dof": 354,
+   "seconds": 0.6930522789998577,
+   "peak_mem_mb": null,
+   "rel_L2_displacement": 0.0005356289669533849,
+   "rel_err": {
+    "strain_energy": 0.00012452143129988746,
+    "u_right": 0.00023863120076240147
+   }
+  },
+  {
+   "problem": "plate_nh",
+   "impl": "tensormesh_newton_scipy_lu",
+   "device": "cpu",
+   "n": 4,
+   "n_dof": 354,
+   "seconds": 0.13338170999986687,
+   "peak_mem_mb": null,
+   "rel_L2_displacement": 0.0005429200725465689,
+   "rel_err": {
+    "strain_energy": 0.00012959140127345308,
+    "u_right": 0.0002445507613965503
+   }
+  },
+  {
+   "problem": "plate_nh",
+   "impl": "skfem_pardiso_cpu",
+   "device": "cpu",
+   "n": 8,
+   "n_dof": 1096,
+   "seconds": 0.59629719700024,
+   "peak_mem_mb": null,
+   "rel_L2_displacement": 8.11383092138632e-05,
+   "rel_err": {
+    "strain_energy": 1.7759661882136546e-05,
+    "u_right": 2.5923624560587878e-05
+   }
+  },
+  {
+   "problem": "plate_nh",
+   "impl": "torchfem_direct",
+   "device": "cpu",
+   "n": 8,
+   "n_dof": 1096,
+   "seconds": 0.9521847840001101,
+   "peak_mem_mb": null,
+   "rel_L2_displacement": 8.041241153272322e-05,
+   "rel_err": {
+    "strain_energy": 1.7235520656307412e-05,
+    "u_right": 2.5294612446581255e-05
+   }
+  },
+  {
+   "problem": "plate_nh",
+   "impl": "tensormesh_newton_scipy_lu",
+   "device": "cpu",
+   "n": 8,
+   "n_dof": 1096,
+   "seconds": 0.2457654840000032,
+   "peak_mem_mb": null,
+   "rel_L2_displacement": 8.113961196938632e-05,
+   "rel_err": {
+    "strain_energy": 1.776066331739905e-05,
+    "u_right": 2.592481125749824e-05
+   }
+  },
+  {
+   "problem": "plate_nh",
+   "impl": "skfem_pardiso_cpu",
+   "device": "cpu",
+   "n": 16,
+   "n_dof": 3860,
+   "seconds": 2.091137219000302,
+   "peak_mem_mb": null,
+   "rel_L2_displacement": 9.237143193179834e-06,
+   "rel_err": {
+    "strain_energy": 1.5541607432449715e-06,
+    "u_right": 9.91427317539497e-07
+   }
+  },
+  {
+   "problem": "plate_nh",
+   "impl": "torchfem_direct",
+   "device": "cpu",
+   "n": 16,
+   "n_dof": 3860,
+   "seconds": 1.5932879619999767,
+   "peak_mem_mb": null,
+   "rel_L2_displacement": 9.20757784671632e-06,
+   "rel_err": {
+    "strain_energy": 1.5268953932250044e-06,
+    "u_right": 9.58926632874984e-07
+   }
+  },
+  {
+   "problem": "plate_nh",
+   "impl": "tensormesh_newton_scipy_lu",
+   "device": "cpu",
+   "n": 16,
+   "n_dof": 3860,
+   "seconds": 0.5363883260001785,
+   "peak_mem_mb": null,
+   "rel_L2_displacement": 9.237179229075171e-06,
+   "rel_err": {
+    "strain_energy": 1.554196186940302e-06,
+    "u_right": 9.914696636329815e-07
+   }
+  }
+ ]
+}

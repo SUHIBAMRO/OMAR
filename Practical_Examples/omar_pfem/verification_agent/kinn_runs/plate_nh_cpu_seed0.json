@@ -1,0 +1,243 @@
+{
+ "problem": "plate_nh",
+ "device": "cpu",
+ "n_param": 1050,
+ "n_quad": 5937,
+ "seed": 0,
+ "history": [
+  {
+   "stage": "adam",
+   "iter": 0,
+   "train_seconds": 0.0,
+   "rel_L2_displacement": 0.908849761111993,
+   "strain_energy": 0.09342192595483498,
+   "u_right": 0.05453104764827323,
+   "v_hole_top": -4.615121006345716e-05,
+   "rel_err": {
+    "strain_energy": 0.9018158740651275,
+    "u_right": 0.7190491084733746
+   }
+  },
+  {
+   "stage": "adam",
+   "iter": 150,
+   "train_seconds": 22.15771048200054,
+   "rel_L2_displacement": 0.18890767330573974,
+   "strain_energy": 0.8195193751693515,
+   "u_right": 0.16351729930460376,
+   "v_hole_top": -0.004746083855854985,
+   "rel_err": {
+    "strain_energy": 0.13870547288228754,
+    "u_right": 0.15753808149861928
+   }
+  },
+  {
+   "stage": "adam",
+   "iter": 300,
+   "train_seconds": 44.16316334599878,
+   "rel_L2_displacement": 0.06549298940984394,
+   "strain_energy": 0.9300680789633882,
+   "u_right": 0.18390072491286996,
+   "v_hole_top": -0.007694945200037082,
+   "rel_err": {
+    "strain_energy": 0.0225215284354769,
+    "u_right": 0.05252008085526695
+   }
+  },
+  {
+   "stage": "lbfgs",
+   "iter": 20,
+   "train_seconds": 47.289642077998906,
+   "rel_L2_displacement": 0.04495859400767621,
+   "strain_energy": 0.9304071572391297,
+   "u_right": 0.1864854827059969,
+   "v_hole_top": -0.009185522606796321,
+   "rel_err": {
+    "strain_energy": 0.022165165581822167,
+    "u_right": 0.03920308003321501
+   }
+  },
+  {
+   "stage": "lbfgs",
+   "iter": 40,
+   "train_seconds": 50.38916068299886,
+   "rel_L2_displacement": 0.03894423140741503,
+   "strain_energy": 0.9362835941733181,
+   "u_right": 0.18961756051506665,
+   "v_hole_top": -0.008495880352682209,
+   "rel_err": {
+    "strain_energy": 0.015989176186424498,
+    "u_right": 0.02306621689307016
+   }
+  },
+  {
+   "stage": "lbfgs",
+   "iter": 60,
+   "train_seconds": 53.43732941899884,
+   "rel_L2_displacement": 0.031915696100026474,
+   "strain_energy": 0.9221596152352505,
+   "u_right": 0.18681676949189402,
+   "v_hole_top": -0.010587710065076495,
+   "rel_err": {
+    "strain_energy": 0.030833127567036607,
+    "u_right": 0.037496248386606604
+   }
+  },
+  {
+   "stage": "lbfgs",
+   "iter": 80,
+   "train_seconds": 56.30756974599899,
+   "rel_L2_displacement": 0.023404610939889593,
+   "strain_energy": 0.9455707061219258,
+   "u_right": 0.1903693915933227,
+   "v_hole_top": -0.011022807970651785,
+   "rel_err": {
+    "strain_energy": 0.006228651985990041,
+    "u_right": 0.019192687576782587
+   }
+  },
+  {
+   "stage": "lbfgs",
+   "iter": 100,
+   "train_seconds": 59.41669016699893,
+   "rel_L2_displacement": 0.021343059179512736,
+   "strain_energy": 0.9491484373464267,
+   "u_right": 0.1927255377915148,
+   "v_hole_top": -0.009662324499536148,
+   "rel_err": {
+    "strain_energy": 0.0024685452496191174,
+    "u_right": 0.00705352276156007
+   }
+  },
+  {
+   "stage": "lbfgs",
+   "iter": 120,
+   "train_seconds": 62.5280483739989,
+   "rel_L2_displacement": 0.016697688795822077,
+   "strain_energy": 0.9483722560562771,
+   "u_right": 0.19215646342396245,
+   "v_hole_top": -0.008723185118497952,
+   "rel_err": {
+    "strain_energy": 0.0032842925248057807,
+    "u_right": 0.009985466265378792
+   }
+  },
+  {
+   "stage": "lbfgs",
+   "iter": 140,
+   "train_seconds": 66.15433650199884,
+   "rel_L2_displacement": 0.016856332373004605,
+   "strain_energy": 0.9506594566884874,
+   "u_right": 0.19279174649733594,
+   "v_hole_top": -0.007077021598448136,
+   "rel_err": {
+    "strain_energy": 0.0008805014167116704,
+    "u_right": 0.006712407090222675
+   }
+  },
+  {
+   "stage": "lbfgs",
+   "iter": 160,
+   "train_seconds": 69.4599729399988,
+   "rel_L2_displacement": 0.016857831326344046,
+   "strain_energy": 0.9486352311453746,
+   "u_right": 0.19195571419116927,
+   "v_hole_top": -0.009403637449647314,
+   "rel_err": {
+    "strain_energy": 0.003007912231830746,
+    "u_right": 0.011019751839540399
+   }
+  },
+  {
+   "stage": "lbfgs",
+   "iter": 180,
+   "train_seconds": 72.69317455399892,
+   "rel_L2_displacement": 0.011145337175060294,
+   "strain_energy": 0.9488286444413055,
+   "u_right": 0.19343307720862343,
+   "v_hole_top": -0.01357740202633797,
+   "rel_err": {
+    "strain_energy": 0.002804639657313912,
+    "u_right": 0.0034081897155298453
+   }
+  },
+  {
+   "stage": "lbfgs",
+   "iter": 200,
+   "train_seconds": 75.90794894799888,
+   "rel_L2_displacement": 0.005717044846139023,
+   "strain_energy": 0.9520197750368964,
+   "u_right": 0.19338135653227334,
+   "v_hole_top": -0.01798774526777108,
+   "rel_err": {
+    "strain_energy": 0.00054915941147846,
+    "u_right": 0.0036746612167678845
+   }
+  },
+  {
+   "stage": "lbfgs",
+   "iter": 220,
+   "train_seconds": 78.99065500499887,
+   "rel_L2_displacement": 0.004571131138724673,
+   "strain_energy": 0.9516840742389208,
+   "u_right": 0.19378634664698,
+   "v_hole_top": -0.01903465469904419,
+   "rel_err": {
+    "strain_energy": 0.0001963462031443622,
+    "u_right": 0.0015881006481867682
+   }
+  },
+  {
+   "stage": "lbfgs",
+   "iter": 240,
+   "train_seconds": 82.2157854789989,
+   "rel_L2_displacement": 0.0027415256581304094,
+   "strain_energy": 0.9509753274551926,
+   "u_right": 0.1935340573261825,
+   "v_hole_top": -0.01948160196889397,
+   "rel_err": {
+    "strain_energy": 0.0005485290791650588,
+    "u_right": 0.002887927309465771
+   }
+  },
+  {
+   "stage": "lbfgs",
+   "iter": 260,
+   "train_seconds": 85.31641959299895,
+   "rel_L2_displacement": 0.0018201989630185992,
+   "strain_energy": 0.9522751879335454,
+   "u_right": 0.19412747325491417,
+   "v_hole_top": -0.01915986256723999,
+   "rel_err": {
+    "strain_energy": 0.0008175920278441141,
+    "u_right": 0.00016942701276573843
+   }
+  },
+  {
+   "stage": "lbfgs",
+   "iter": 280,
+   "train_seconds": 88.43002199299895,
+   "rel_L2_displacement": 0.001958077771804678,
+   "strain_energy": 0.951671538920662,
+   "u_right": 0.19397794185721978,
+   "v_hole_top": -0.01937705002999806,
+   "rel_err": {
+    "strain_energy": 0.0001831718947154806,
+    "u_right": 0.000600977762224686
+   }
+  },
+  {
+   "stage": "lbfgs",
+   "iter": 300,
+   "train_seconds": 91.77952043799883,
+   "rel_L2_displacement": 0.0017581093555473432,
+   "strain_energy": 0.9511370591908577,
+   "u_right": 0.19377342195695524,
+   "v_hole_top": -0.018817868008830802,
+   "rel_err": {
+    "strain_energy": 0.0003785530383170303,
+    "u_right": 0.0016546902946682027
+   }
+  }
+ ]
+}
