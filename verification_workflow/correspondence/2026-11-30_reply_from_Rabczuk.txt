@@ -1,0 +1,15 @@
+(Reply of Professor Rabczuk to the update sent on 30 November 2026; pasted by Omar. Verbatim.)
+
+Dear Omar,
+
+Excellent progress, particularly the autonomous literature-to-simulation demonstration and the re-entrant-corner study :). I am very happy about this. To your questions. a) Regarding grading, you can use this inequality at the relevant singular corners when recovering the optimal asymptotic rate is the objective, but not in general. The agent should consider the QoI, mesh quality, numerical conditioning and computational cost and finally choose the most efficient refinement strategy itself. b) For the 3D capabilities, let’s focus on the automatic problem formulation from the literature, followed by robust general 3D geometry and meshing. We can initially retain compressible neo-Hookean elasticity and subsequently address near-incompressibility and more complex constitutive models.
+
+Finally, I’d like the agent to gain experience with different elements, discretizations, solvers and numerical methods and eventually select the most accurate and efficient approach for a given problem automatically. As a first step, it should identify and benchmark our best available GPU-native FEM implementation (or ideally optimise new implementations in terms of speed itself). This includes element choice, refinement and different solvers. We have already tested torch-fem and TensorMesh and you have your own code, which is already a great start. The agent should critically assess these alternatives rather than develop everything from scratch.
+
+The second step is to do the same for neural operators, investigating and selecting suitable architectures for different problem classes. Finally, the agent should create an automated benchmark and dataset platform consisting of hundreds or thousands of parametrized problem classes, each with many training and testing samples. The agent should generate numerically verified reference data, maintain the associated evidence and costs, and compare optimized GPU FEM with neural operators at matched physical accuracy, including data generation, training, inference and break-even costs; basically what you have done in your first paper manually :). This will be a first step to trustworthy NOs, finding out when NOs are really faster and for which QoIs, in our case limited to problems in hyperelasticity with complex geometries but of course, this could be further extended.
+
+So, let us first focus on 2D static hyperelasticity, later 3D and complex geometries. It is interesting that the agent found KINN. I am very happy about it, since this is our paper :). A good test for the agent would be to implement KINN and compare it against the GPU optimized FEM solvers we have and see what it finds. I would expect that the agent finds that for the problems you have mentioned, FEM will beat KINN. That is my intuition and let us see what the agent will find independently.
+
+Best regards,
+
+Timon

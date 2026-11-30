@@ -26505,3 +26505,26 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   quarter plate peak 3.0757 +- 0.0136 (as printed in the SENT 26 Nov report) -> 3.0865 +- 0.0104;
   every earlier interval contains the later value; no verdict changes. Sent-report claims read the
   earlier records (round_r_claims._run). Email: 9 pages, 358.2 +- 0.4.
+
+## 2026-11-30: update SENT; reply of Professor Rabczuk received
+- Omar sent the 9-page update + email on 30 Nov (copies: verification_workflow/sent/). Reply stored
+  verbatim: verification_workflow/correspondence/2026-11-30_reply_from_Rabczuk.txt.
+- Decisions/requests in the reply:
+  a) Grading: g >= p/lambda at the relevant singular corners ONLY when recovering the optimal
+     asymptotic rate is the objective; in general the agent chooses the most efficient refinement
+     strategy itself (QoI, mesh quality, conditioning, cost).
+  b) 3D: first automatic 3D problem formulation from the literature, then robust general 3D geometry
+     and meshing; keep compressible neo-Hookean; near-incompressibility and other models later.
+  c) New direction: the agent gains experience with elements, discretizations, solvers, methods and
+     selects the most accurate and efficient approach automatically.
+     Step 1: identify and benchmark the best available GPU-native FEM (torch-fem, TensorMesh, own
+     code in omar_pfem/gpu_fem_solver.py, matrix_free_solver.py, torchfem_comparison.py,
+     tensormesh_comparison.py); assess critically, do not build from scratch.
+     Step 2: same for neural operators (architectures per problem class).
+     Step 3: automated benchmark/dataset platform (hundreds-thousands of parametrized problem
+     classes), verified reference data, evidence and costs, GPU FEM vs NO at matched accuracy incl.
+     data generation, training, inference, break-even.
+  d) Scope first: 2D static hyperelasticity; later 3D and complex geometries.
+  e) Test: implement KINN (his group's paper) and compare with the GPU FEM solvers; his intuition is
+     that FEM beats KINN; the agent must find out independently (pre-register before running).
+- No GPU in the cloud container; GPU benchmarks run on the TU Ilmenau cluster (Omar submits).
