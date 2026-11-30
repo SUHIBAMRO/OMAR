@@ -1669,3 +1669,32 @@ def test_graded_strategy_selection_rules(monkeypatch):
     s = A.select_graded_strategy(Prob(), Lad({"intensity": 1.0, "all_singular": 1.0}), [])
     assert s["choice"] == "intensity" and "same corners" in s["reason"]
     assert A.GRADED_KEYS["intensity"] == ("Q2 graded", "P2 graded")
+
+
+def test_kinn_vs_fem_compact_scoring(tmp_path, monkeypatch):
+    """The reference level is excluded from accuracy; predictions follow the frozen wording."""
+    import json
+    import os
+    import shutil
+    from omar_pfem.verification_agent import kinn_vs_fem as KF
+    shutil.copy(os.path.join(KF.HERE, "kinn_vs_fem_preregistration.json"), tmp_path)
+    monkeypatch.setattr(KF, "HERE", str(tmp_path))
+    fem = []
+    for name in ("plate_le", "plate_nh"):
+        for n, e in ((8, 1e-4), (32, 3e-6), (128, 1e-15)):
+            fem.append({"problem": name, "impl": "skfem_pardiso_cpu", "device": "cpu", "n": n,
+                        "seconds": 0.5 * n, "rel_L2_displacement": e})
+            fem.append({"problem": name, "impl": "torchfem_direct", "device": "cuda", "n": n,
+                        "seconds": 0.1 * n, "rel_L2_displacement": 1.1 * e})
+    th = lambda a: {f"{t:g}": (a if t >= 1e-3 else None) for t in KF.THRESHOLDS}
+    kinn = [{"problem": name, "seed": s, "first_seconds_at": th(100.0 + s),
+             "final": {"rel_L2_displacement": 9e-4 * (1 + s), "train_seconds": 900}, "best_L2": 8e-4}
+            for name in ("plate_le", "plate_nh") for s in range(3)]
+    p = tmp_path / "r.json"
+    p.write_text(json.dumps({"gpu": "test", "fem": fem, "kinn": kinn}))
+    out = KF.score_compact(str(p))
+    pr = out["predictions"]
+    assert pr["K1"] and pr["K2"] and pr["K3"] and pr["K4"] and pr["K5"] and pr["G1"]
+    assert out["problems"]["plate_le"]["fem_best_L2_below_ref_level"] == 3.3e-6 * 1 or \
+        abs(out["problems"]["plate_le"]["fem_best_L2_below_ref_level"] - 3.3e-6) < 1e-12
+    assert 128 not in out["problems"]["plate_le"]["error_spread_by_level"]

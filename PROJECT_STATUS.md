@@ -26580,3 +26580,8 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   T-bracket intensity (5550 vs 7829 unknowns), L-bracket tie -> intensity, stepped plate and square
   cut-out identical plans. Old test of the capability gap "3D problem definition from a paper" updated
   (the step exists since definition3d). 132 tests pass; claims checks 66/50/113/35/28 all consistent.
+- 2026-11-30 Prepared BEFORE the cluster result: kinn_vs_fem.score_compact (python -m ...kinn_vs_fem
+  score_compact) scores cluster_jobs/kinn_fem_result.json against K1-K5, G1-G2. Clarification written
+  before seeing results: FEM rows at the reference level (n = 128, the FE reference field itself) are
+  excluded from accuracy measures (timing only, G1); G2 as worded holds by the triangle inequality and
+  is reported as uninformative, with the error spread per level as a supporting measure labelled post hoc.
