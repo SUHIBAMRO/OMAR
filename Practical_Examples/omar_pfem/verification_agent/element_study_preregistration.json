@@ -1,0 +1,57 @@
+{
+ "name": "Element choice for 2D static (hyper)elasticity: P1, P2, Q1, Q2 at matched accuracy (reply of 30 Nov, step 1: element choice)",
+ "frozen_utc": "2026-12-02T23:40:55.847658",
+ "status": "frozen before any solve of this study",
+ "problems": {
+  "plate_le": "linear elastic plate with a hole of the KINN paper (plane stress)",
+  "plate_nh": "compressible neo-Hookean plate with a hole (plane strain)"
+ },
+ "elements": {
+  "P1": "linear triangles on the vertices of the quadratic gmsh mesh",
+  "P2": "quadratic triangles (curved hole edges)",
+  "Q1": "bilinear quadrilaterals on the vertices of the quadratic quadrilateral mesh",
+  "Q2": "biquadratic (9-node) quadrilaterals"
+ },
+ "levels": {
+  "P1": [
+   4,
+   8,
+   16,
+   32,
+   64,
+   128,
+   256
+  ],
+  "Q1": [
+   4,
+   8,
+   16,
+   32,
+   64,
+   128,
+   256
+  ],
+  "P2": [
+   4,
+   8,
+   16,
+   32,
+   64
+  ],
+  "Q2": [
+   4,
+   8,
+   16,
+   32,
+   64
+  ]
+ },
+ "solver": "scikit-fem assembly + PARDISO (CPU), Newton with 4 load steps for neo-Hookean; time = assembly + solve",
+ "measures": "relative errors of the strain energy and of the point displacements against the numerically verified references of the two problems; cost = CPU time and number of unknowns; at each target accuracy 1e-2, 1e-3, 1e-4, 1e-5 (strain energy) the cheapest element is the one whose interpolated time to the target is smallest",
+ "predictions": {
+  "E1": "for strain-energy accuracy 1e-4 the quadratic elements (P2 or Q2) need less CPU time than both linear elements on both problems",
+  "E2": "at 1e-4, P2 and Q2 differ by at most a factor 2 in CPU time on each problem",
+  "E3": "a linear element is the cheapest only at 1e-2, if at all",
+  "E4": "the linear elements do not reach 1e-5 in strain energy by level 256 on the neo-Hookean plate"
+ }
+}
