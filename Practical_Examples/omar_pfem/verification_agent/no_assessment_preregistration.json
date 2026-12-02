@@ -1,0 +1,53 @@
+{
+ "name": "Neural operators against verified FEM at matched accuracy, problem class A (step 2 of the reply of 30 Nov)",
+ "frozen_utc": "2026-12-02T22:45:04.682832",
+ "status": "frozen before any sample was generated and before any model was trained",
+ "problem_class": {
+  "id": "A_nh_plate_hole",
+  "description": "2D static compressible neo-Hookean (W = mu/2 (tr C - 3 - 2 ln J) + lam/2 (ln J)^2), plane strain, quarter plate 10 x 10 with a circular hole of radius r at the origin, symmetry on x = 0 and y = 0, dead traction tx on x = 10 and ty on y = 10, E = 50",
+  "parameters": {
+   "r": [
+    0.5,
+    4.0
+   ],
+   "nu": [
+    0.2,
+    0.45
+   ],
+   "tx": [
+    0.5,
+    4.0
+   ],
+   "ty": [
+    0.0,
+    2.0
+   ]
+  },
+  "sampling": "Latin hypercube, seed 0 (train, 400 samples) and seed 1 (test, 100 samples)",
+  "reference": "P2 elements, level 16 (about 4 thousand unknowns), scikit-fem + PARDISO, 4 load steps; adequacy shown on 10 pilot samples (the 4 extreme corners of (r, tx) and 6 Latin-hypercube samples) by levels 8, 16, 32: the relative L2 difference of levels 16 and 32 must be <= 1e-4, otherwise the reference level is 32"
+ },
+ "architectures": {
+  "transolver": "Transolver with physics attention on the irregular mesh (Wu et al. 2024; the implementation of the first paper, omar_pfem/model/Transolver_Irregular_Mesh.py): node input (x, y) and the four parameters, 5 layers, width 128, 8 heads, 32 slices",
+  "deeponet": "DeepONet: branch MLP on the four parameters, trunk MLP on (x, y), 4 x 128 each, inner product of width 128, two outputs",
+  "fno_masked": "FNO on a 64 x 64 grid over [0, 10]^2 with the domain mask as input channel (geometry by masking), 4 Fourier layers, 16 modes, width 32; prediction interpolated back to the mesh nodes",
+  "assessed_not_run": {
+   "Geo-FNO / GINO": "need a learned deformation or a graph kernel; not in the available code base; candidates for a second round",
+   "MeshGraphNet / GNN": "torch_geometric not installed on the cluster; candidate for a second round",
+   "PINO / VINO": "physics-informed variants of the first paper; the comparison here is data-driven only"
+  }
+ },
+ "training": "same budget for all: Adam, learning rate 1e-3 with cosine decay, 400 epochs, relative L2 loss on the nodal displacements, normalised inputs; two seeds (0, 1); GPU of the TU Ilmenau cluster",
+ "measures": {
+  "accuracy": "relative L2 displacement error with the P2 mass matrix of each test mesh, against the reference; and the relative errors of u at (10, 0) (x) and v at (0, r) (y)",
+  "fem_matched": "FEM on the same test samples at levels 2, 3, 4, 6, 8 (P2), error measured in the same norm on the reference mesh; the matched level is the coarsest whose mean error is at or below the NO's mean error",
+  "costs": "data generation (reference solves, CPU seconds per sample), training wall time (GPU), inference per sample (GPU, batch 1, after warm-up), FEM solve at the matched level (CPU scikit-fem + PARDISO and GPU torch-fem); break-even number of queries N* = (generation + training) / (t_FEM_matched - t_NO)"
+ },
+ "predictions": {
+  "N1": "the best architecture reaches a mean test relative L2 error <= 1e-2",
+  "N2": "no architecture reaches a mean test relative L2 error <= 1e-3",
+  "N3": "Transolver has the smallest mean test error of the three",
+  "N4": "FEM reaches the best architecture's mean error at level 4 or coarser, at <= 0.2 s per sample on the CPU",
+  "N5": "the break-even number of queries of the best architecture against FEM at matched accuracy is at least 10,000 (or the NO is never cheaper)"
+ },
+ "known_before_freezing": "FEM on the fixed-geometry plate (nh_plate_hole_pe, t = 1): level 8 relative energy error 1.8e-5 in 0.5 s, level 16 1.6e-6 in 2.0 s (CPU). The first paper reported Transolver errors of the order of 1e-2 on hyperelastic benchmarks."
+}
