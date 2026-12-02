@@ -1,0 +1,20 @@
+(Draft prepared on 3 December 2026 for Omar, to be sent with Autonomous_Verification_Workflow_Update.pdf, 7 pages.)
+
+Subject: Re: Autonomous verification workflow: progress report
+
+Dear Professor Rabczuk,
+
+Thank you for your reply of 30 November and for the programme. The attached update (7 pages) summarises the work carried out since then.
+
+The agent now chooses the refinement strategy itself. It pilots uniform refinement and two grading variants on coarse meshes, predicts the number of unknowns each needs for a given accuracy, rejects strategies with excessive conditioning, and takes the cheapest. The rule g ≥ p/λ at every rate-limiting corner is used only when the optimal asymptotic rate is the stated objective. In a test on six problems, fixed in advance, its choice was within a factor 1.5 of the cheapest strategy in 38 of 39 cases. Uniform refinement is cheapest at 1% accuracy, and grading is needed at 0.1% and below.
+
+For the GPU-native FEM, torch-fem and TensorMesh were benchmarked against a CPU baseline (scikit-fem with PARDISO) on identical meshes, with five GPU solver variants; all reproduce the verified reference values. Because TensorMesh's own nonlinear driver forms a dense Jacobian, a Newton solver with a consistent sparse tangent was built on top of it. The fastest choice depends on the problem size. At about 222,000 unknowns, TensorMesh with cuDSS is 13 times faster than the CPU baseline; below about 5,000 unknowns, GPU assembly with a direct solve on the CPU is fastest.
+
+KINN was implemented with the settings of your paper and compared with GPU FEM on the same A100, using the same error measure. On the plate with a hole it reaches a relative L2 displacement error of 1.6 × 10⁻⁴, below the value reported in the paper. At every accuracy KINN reaches, FEM is faster by a factor of 1,054 to 43,978. This confirms your expectation for these problems. One prediction made before the run was refuted: KINN reached 10⁻⁴ on the neo-Hookean plate.
+
+The problem definition from a paper now covers 3D extruded sections, but a targeted search found no suitable 3D hyperelastic benchmark yet. General 3D geometry and meshing will follow.
+
+For the neural operators, a first parametrised problem class (a neo-Hookean plate with a hole, with variable radius, Poisson's ratio and loads) was generated with numerically verified reference data. Transolver, DeepONet and an FNO are now being trained on the cluster. They will be compared with FEM at matched accuracy, including data generation, training and break-even costs.
+
+Best regards,
+Omar

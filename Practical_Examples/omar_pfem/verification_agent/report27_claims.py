@@ -10,8 +10,9 @@ import re
 import subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PDF = os.path.abspath(os.path.join(HERE, "..", "..", "..", "verification_workflow",
-                                   "Autonomous_Verification_Workflow_Update.pdf"))
+# 3 Dec: the update file is updated in place; the update of 27-29 Nov is checked in its sent copy
+PDF = os.path.abspath(os.path.join(HERE, "..", "..", "..", "verification_workflow", "sent",
+                                   "2026-11-30_Update_27-29_Nov_SENT.pdf"))
 j = lambda *p: json.load(open(os.path.join(HERE, *p)))
 
 

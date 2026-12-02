@@ -26626,3 +26626,9 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
 - 2026-12-03 00:29 (cluster time): class A job no_class_A_gpu SUBMITTED as 3441127 (BatchGPU, 32 GB, 24 h),
   bundle md5 aa98ecdb verified on the cluster, unpacked into ~/OMAR_no. On return: step 4 of
   transfer/no_class_A_gpu.md (print cluster_jobs/no_class_A_result.json), then no_score.
+- 2026-12-03 UPDATE FILE REWRITTEN IN PLACE for the period 30 Nov - 3 Dec (Claude Doc
+  https://claude.ai/artifact/C3FWCqKa1SQSCF5pMjTYps; PDF verification_workflow/Autonomous_Verification_Workflow_Update.pdf,
+  7 pages, Figure 1 = KINN vs FEM time to accuracy). Sections: refinement strategy, GPU FEM, KINN vs FEM, 3D,
+  neural operators (in progress), Cook carries, next steps. Claims check update_1203_claims.py: 47/47.
+  report27_claims now reads the SENT copy of the 27-29 Nov update (35/35). Email draft:
+  verification_workflow/2026-12-03_email_DRAFT.txt. NOT SENT (Omar sends).
