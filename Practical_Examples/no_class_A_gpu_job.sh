@@ -9,7 +9,7 @@
 set -e
 source ~/miniconda3/etc/profile.d/conda.sh
 conda activate omar
-cd ~/OMAR/Practical_Examples
+cd ~/OMAR_no/Practical_Examples
 python -c "import torch, timm, skfem; print('torch', torch.__version__, 'cuda', torch.cuda.is_available(), torch.cuda.get_device_name(0) if torch.cuda.is_available() else '')"
 python -u -m omar_pfem.verification_agent.no_models fem_gpu --device cuda
 for a in deeponet fno_masked transolver; do
