@@ -42,6 +42,14 @@ def build(arch):
     import torch
     import torch.nn as nn
     if arch == "transolver":
+        try:
+            import timm.models.layers  # noqa: F401  (the model uses its trunc_normal_ only)
+        except Exception:                  # the cluster has no internet: same function from torch
+            import sys
+            import types
+            for name in ("timm", "timm.models", "timm.models.layers"):
+                sys.modules.setdefault(name, types.ModuleType(name))
+            sys.modules["timm.models.layers"].trunc_normal_ = torch.nn.init.trunc_normal_
         from omar_pfem.model.Transolver_Irregular_Mesh import Model
         return Model(space_dim=2, n_layers=5, n_hidden=128, n_head=8, fun_dim=4, out_dim=2,
                      slice_num=32, mlp_ratio=1)
