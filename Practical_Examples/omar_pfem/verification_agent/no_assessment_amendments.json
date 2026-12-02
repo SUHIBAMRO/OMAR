@@ -1,0 +1,12 @@
+{
+ "preregistration": "no_assessment_preregistration.json",
+ "amendments": [
+  {
+   "utc": "2026-12-02T23:13:14.112249",
+   "before_any_result": true,
+   "change": "FEM on the test set at the coarse levels is also timed with TensorMesh (GPU assembly, SciPy LU solve) as a SUPPLEMENTARY measurement",
+   "reason": "the KINN job (scored 2 Dec) showed this implementation to be the fastest FEM below about 5,000 unknowns; the class-A samples have 2,000-5,000 unknowns at the coarse levels",
+   "effect_on_scoring": "none: N4 uses the CPU baseline and N5 the CPU baseline and torch-fem as pre-registered; the TensorMesh matched time and break-even are reported beside them"
+  }
+ ]
+}

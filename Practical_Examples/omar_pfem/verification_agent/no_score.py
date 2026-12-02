@@ -39,7 +39,9 @@ def score(result=None):
     R = json.load(open(result or os.path.join(HERE, "cluster_jobs", "no_class_A_result.json")))
     gen = float(np.sum(np.load(os.path.join(OUT, "train.npz"))["seconds"]))
     cpu = json.load(open(os.path.join(OUT, "fem_coarse_cpu.json")))["rows"]
-    gpu = R.get("fem_gpu") or []
+    gpu_all = R.get("fem_gpu") or []
+    gpu = [r for r in gpu_all if r.get("impl", "torchfem_direct") == "torchfem_direct"]   # pre-registered
+    tm = [r for r in gpu_all if r.get("impl") == "tensormesh_newton_scipy_lu"]           # supplementary
     arch = {}
     for r in R["runs"]:
         a = arch.setdefault(r["arch"], {"seeds": []})
@@ -54,7 +56,7 @@ def score(result=None):
                "qoi_mean_rel": {q: float(np.mean(best[q])) for q in ("u_right", "v_hole_top")},
                "train_seconds": best["train_seconds"], "inference_seconds": best["inference_model_seconds_mean"],
                "inference_total_seconds": best["inference_total_seconds_mean"]}
-        for dev, rows in (("cpu", cpu), ("gpu", gpu)):
+        for dev, rows in (("cpu", cpu), ("gpu", gpu), ("tensormesh_supplementary", tm)):
             n, t, ef = matched(rows, e)
             ent[f"fem_matched_{dev}"] = {"level": n, "seconds": t, "mean_rel_L2": ef}
             if t is not None:

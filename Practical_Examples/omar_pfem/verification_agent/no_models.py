@@ -253,34 +253,42 @@ def train(arch, seed=0, device="cuda", epochs=400, lr=1e-3, log=print):
     return res
 
 
-def fem_gpu(device="cuda", log=print):
-    """torch-fem (direct) on the test samples at the coarse levels; errors in the reference norm."""
+FEM_IMPLS = ("torchfem_direct", "tensormesh_newton_scipy_lu")
+
+
+def fem_gpu(device="cuda", impls=FEM_IMPLS, log=print):
+    """FEM on the test samples at the coarse levels, errors in the reference norm.
+    torch-fem direct is the pre-registered GPU implementation; TensorMesh with GPU assembly and a
+    SciPy LU solve is timed as a SUPPLEMENTARY measurement (added 2 Dec, before any neural-operator
+    result, because the KINN job showed it to be the fastest FEM below about 5,000 unknowns)."""
     from omar_pfem.verification_agent import gpu_fem_assessment as GA
     from omar_pfem.verification_agent import no_data as D
     T = D.load("test")
     warm = D.make(T["params"][0])
-    try:
-        GA.solve_torchfem(warm, GA.level(warm, 2), device)
-    except Exception as e:
-        log(f"warm-up failed: {e}")
+    for im in impls:
+        try:
+            GA.IMPLEMENTATIONS[im](warm, GA.level(warm, 2), device)
+        except Exception as e:
+            log(f"warm-up {im} failed: {e}")
     rows = []
     for i, p in enumerate(T["params"]):
         prob = D.make(p)
         x, e, u = T["nodes"][i], T["elements"][i], T["u"][i]
         for n in D.COARSE:
             lev = GA.level(prob, n)
-            try:
-                uu, meta = GA.solve_torchfem(prob, lev, device)
-            except Exception as ex:
-                rows.append({"i": i, "n": n, "failed": f"{type(ex).__name__}: {ex!s:.150}"})
-                continue
-            s = {"level": lev, "u": uu}
-            rows.append({"i": i, "n": n, "n_dof": int(lev["n_dof"]), "seconds": meta["seconds"],
-                         "rel_L2": D.rel_l2(x, e, D.on_nodes(s, x), u)})
+            for im in impls:
+                try:
+                    uu, meta = GA.IMPLEMENTATIONS[im](prob, lev, device)
+                except Exception as ex:
+                    rows.append({"i": i, "n": n, "impl": im, "failed": f"{type(ex).__name__}: {ex!s:.150}"})
+                    continue
+                s = {"level": lev, "u": uu}
+                rows.append({"i": i, "n": n, "impl": im, "n_dof": int(lev["n_dof"]),
+                             "seconds": meta["seconds"], "rel_L2": D.rel_l2(x, e, D.on_nodes(s, x), u)})
         if i % 10 == 0:
-            log(f"fem gpu test {i}: " + ", ".join(f"n={r['n']} {r.get('seconds', float('nan')):.3f}s"
-                                                  for r in rows[-len(D.COARSE):]))
-    json.dump({"device": device, "solver": "torch-fem direct", "rows": rows},
+            log(f"fem gpu test {i}: " + ", ".join(f"{r['impl'][:9]} n={r['n']} {r.get('seconds', float('nan')):.3f}s"
+                                                  for r in rows[-len(D.COARSE) * len(impls):]))
+    json.dump({"device": device, "rows": rows},
               open(os.path.join(OUT, f"fem_coarse_{device.split(':')[0]}_torchfem.json"), "w"), indent=1)
     return rows
 
