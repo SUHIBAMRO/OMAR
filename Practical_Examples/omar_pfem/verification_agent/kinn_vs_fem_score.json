@@ -1,0 +1,212 @@
+{
+ "preregistration_frozen": "2026-11-30T07:38:43.963612",
+ "gpu": "NVIDIA A100-SXM4-40GB",
+ "problems": {
+  "plate_le": {
+   "kinn_final_L2": [
+    0.00016417495878531157,
+    0.0001889143901886733,
+    0.0001713254941206173
+   ],
+   "kinn_best_L2": [
+    0.00016417495878531157,
+    0.0001889143901886733,
+    0.00016836511885879953
+   ],
+   "kinn_train_seconds": [
+    486.15109236794524,
+    482.10080743324943,
+    487.66470674728043
+   ],
+   "fem_best_L2_below_ref_level": 1.8744953347078986e-07,
+   "thresholds": {
+    "0.01": {
+     "kinn_seconds_per_seed": [
+      52.074523291084915,
+      142.66224072384648,
+      77.91767074540257
+     ],
+     "fem_seconds": 0.0046972911804914474,
+     "fem_impl_level": [
+      "tensormesh_newton_scipy_lu",
+      4
+     ],
+     "kinn_over_fem": 11086.075205931069
+    },
+    "0.003": {
+     "kinn_seconds_per_seed": [
+      97.48866999847814,
+      168.59593256749213,
+      129.84294147067703
+     ],
+     "fem_seconds": 0.0046972911804914474,
+     "fem_impl_level": [
+      "tensormesh_newton_scipy_lu",
+      4
+     ],
+     "kinn_over_fem": 20754.2318013759
+    },
+    "0.001": {
+     "kinn_seconds_per_seed": [
+      201.2982732115779,
+      325.7800561708864,
+      214.20407126727514
+     ],
+     "fem_seconds": 0.0046972911804914474,
+     "fem_impl_level": [
+      "tensormesh_newton_scipy_lu",
+      4
+     ],
+     "kinn_over_fem": 42854.118571060644
+    },
+    "0.0003": {
+     "kinn_seconds_per_seed": [
+      348.30892794416286,
+      413.915827086661,
+      380.72720905882306
+     ],
+     "fem_seconds": 0.007920091040432453,
+     "fem_impl_level": [
+      "tensormesh_newton_scipy_lu",
+      8
+     ],
+     "kinn_over_fem": 43977.894466872756
+    },
+    "0.0001": {
+     "kinn_seconds_per_seed": [
+      Infinity,
+      Infinity,
+      Infinity
+     ],
+     "fem_seconds": 0.026322087971493602,
+     "fem_impl_level": [
+      "tensormesh_newton_scipy_lu",
+      16
+     ],
+     "kinn_over_fem": null
+    }
+   },
+   "finest_level": {
+    "n": 128,
+    "cpu_baseline_seconds": 5.606543704168871,
+    "fastest_gpu": "tensormesh_newton_cudss",
+    "fastest_gpu_seconds": 0.975715161068365
+   },
+   "error_spread_by_level": {
+    "4": 1.003393379132049,
+    "8": 1.0008674748266446,
+    "16": 1.0001299773272059,
+    "32": 1.0000467477351813,
+    "64": 1.0000121482524793
+   }
+  },
+  "plate_nh": {
+   "kinn_final_L2": [
+    8.049975270821331e-05,
+    0.0003423078356024373,
+    4.57291051188179e+75
+   ],
+   "kinn_best_L2": [
+    8.043638751504699e-05,
+    0.00033397241190291134,
+    0.00011205518383639269
+   ],
+   "kinn_train_seconds": [
+    480.0084784233477,
+    478.2833532069344,
+    481.63833049614914
+   ],
+   "fem_best_L2_below_ref_level": 1.306081405963604e-07,
+   "thresholds": {
+    "0.01": {
+     "kinn_seconds_per_seed": [
+      89.42810668610036,
+      217.03630862315185,
+      76.70051311189309
+     ],
+     "fem_seconds": 0.07280280604027212,
+     "fem_impl_level": [
+      "tensormesh_newton_scipy_lu",
+      4
+     ],
+     "kinn_over_fem": 1053.537868711611
+    },
+    "0.003": {
+     "kinn_seconds_per_seed": [
+      108.57929476932622,
+      255.32463775249198,
+      121.39720894326456
+     ],
+     "fem_seconds": 0.07280280604027212,
+     "fem_impl_level": [
+      "tensormesh_newton_scipy_lu",
+      4
+     ],
+     "kinn_over_fem": 1491.4163433379715
+    },
+    "0.001": {
+     "kinn_seconds_per_seed": [
+      153.2631873935461,
+      293.6130373335909,
+      210.80806049727835
+     ],
+     "fem_seconds": 0.07280280604027212,
+     "fem_impl_level": [
+      "tensormesh_newton_scipy_lu",
+      4
+     ],
+     "kinn_over_fem": 2105.1824198749423
+    },
+    "0.0003": {
+     "kinn_seconds_per_seed": [
+      255.39190170238726,
+      Infinity,
+      325.5835452689789
+     ],
+     "fem_seconds": 0.10274741100147367,
+     "fem_impl_level": [
+      "tensormesh_newton_scipy_lu",
+      8
+     ],
+     "kinn_over_fem": 2485.628583855259
+    },
+    "0.0001": {
+     "kinn_seconds_per_seed": [
+      405.1184896591585,
+      Infinity,
+      Infinity
+     ],
+     "fem_seconds": 0.10274741100147367,
+     "fem_impl_level": [
+      "tensormesh_newton_scipy_lu",
+      8
+     ],
+     "kinn_over_fem": 3942.8583719092258
+    }
+   },
+   "finest_level": {
+    "n": 128,
+    "cpu_baseline_seconds": 123.62486428814009,
+    "fastest_gpu": "tensormesh_newton_cudss",
+    "fastest_gpu_seconds": 9.333980462979525
+   },
+   "error_spread_by_level": {
+    "4": 1.013612231681877,
+    "8": 1.0090433855033516,
+    "16": 1.0032148935140635,
+    "32": 1.000621170115838,
+    "64": 1.0002529135639322
+   }
+  }
+ },
+ "predictions": {
+  "K1": true,
+  "K2": true,
+  "K3": true,
+  "K4": false,
+  "K5": true,
+  "G1": true,
+  "G2": "holds by the triangle inequality; not informative from errors alone",
+  "G2_supporting_post_hoc_spread_within_2": true
+ }
+}

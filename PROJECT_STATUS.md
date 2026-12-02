@@ -26601,3 +26601,15 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   "confirmed" in run.json, the open request marked resolved, person_confirmations; results unchanged
   (the runs already used 1/16); the request still counts as one human intervention per run. Reports
   rebuilt. 134 tests pass; claims checks all consistent.
+- 2026-12-02 KINN vs GPU FEM cluster job 3425896 RESULT INGESTED (finished 30 Nov 18:31, ~1 h, err empty).
+  cluster_jobs/kinn_fem_result.json md5 a864fd7472cb4552e417b367d67ab9df (matches the cluster).
+  Scored with kinn_vs_fem.score_compact -> kinn_vs_fem_score.json. GPU: A100-SXM4-40GB.
+  K1 TRUE (all seeds <= 1e-2 on both). K2 TRUE (plate_le: all three seeds reach 1e-3; final 1.6-1.9e-4,
+  better than the paper's 9.19e-4). K3 TRUE: at every threshold KINN reaches, the fastest FEM is
+  1,054-43,978 x faster (plate_le 1e-3: KINN 201 s vs FEM 0.0047 s at level 4; plate_nh 1e-3: 153 s
+  vs 0.073 s). K4 FALSE: FEM reaches 1e-5 on both, but KINN plate_nh seed 0 reached 1e-4 (405 s; final
+  8.0e-5). K5 TRUE (plate_nh 8.0e-5 vs 3.4e-4 even without the diverged seed). plate_nh seed 2: L-BFGS
+  DIVERGED after reaching 1.1e-4 (final 4.6e75) -- reported; best-so-far 1.1e-4. G1 TRUE: at n = 128
+  TensorMesh+cuDSS 0.98 s vs CPU scikit-fem+PARDISO 5.6 s (plate_le, 5.7x), 9.3 s vs 123.6 s (plate_nh,
+  13x). G2 uninformative as worded; error spread across implementations <= 1.4% at every level.
+  Below ~20k unknowns the fastest is TensorMesh with CPU SuperLU (GPU assembly, CPU solve) or plain CPU.
