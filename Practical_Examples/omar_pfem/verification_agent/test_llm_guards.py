@@ -1727,3 +1727,17 @@ def test_fem_selector_choice_by_size():
     assert FS.choose("linear_elastic", 60000)["implementation"] == "tensormesh_newton_cudss"
     assert FS.choose("neo_hookean", 50000, gpu=False)["implementation"] == "skfem_pardiso_cpu"
     assert FS.predict_time([(100, 1.0), (1000, 10.0)], 10000) == pytest.approx(100.0)
+
+
+def test_dataset_platform_classes_are_valid_descriptions():
+    """3 Dec: every problem class gives a valid geometry2d description at its box corners."""
+    from omar_pfem.verification_agent import dataset_platform as P
+    from omar_pfem.verification_agent import geometry2d as G2
+    for cls, C in P.CLASSES.items():
+        for side in (0, 1):
+            p = [C["box"][k][side] for k in C["names"]]
+            d = C["description"](p)
+            assert d["material"] == "neo_hookean" and d["plane"] == "strain"
+            assert list(G2.validate(d)) == [], (cls, side)
+        s = P.sample(cls, 5, 0)
+        assert s.shape == (5, len(C["names"]))
