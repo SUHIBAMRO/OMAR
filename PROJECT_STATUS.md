@@ -26596,3 +26596,8 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   1/16 is a declared assumption (paper 1 states t = (0, 1) N/mm but quotes the reference for total load
   1; paper 2 gives F = 1 as a resultant) and the sensitivity step asks a person to confirm it. First
   real use of the strategy selection in the loop: intensity both times (equal predictions / same corners).
+- 2026-12-02 Omar CONFIRMED the assumed Cook load (total shear load 1, traction 1/16 on the 16-unit
+  edge) for OA_W7117569490 and OA_W2763229881. Recorded with the new confirm_input.py: a person step
+  "confirmed" in run.json, the open request marked resolved, person_confirmations; results unchanged
+  (the runs already used 1/16); the request still counts as one human intervention per run. Reports
+  rebuilt. 134 tests pass; claims checks all consistent.

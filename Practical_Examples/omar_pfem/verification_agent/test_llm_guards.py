@@ -1698,3 +1698,22 @@ def test_kinn_vs_fem_compact_scoring(tmp_path, monkeypatch):
     assert out["problems"]["plate_le"]["fem_best_L2_below_ref_level"] == 3.3e-6 * 1 or \
         abs(out["problems"]["plate_le"]["fem_best_L2_below_ref_level"] - 3.3e-6) < 1e-12
     assert 128 not in out["problems"]["plate_le"]["error_spread_by_level"]
+
+
+def test_confirm_input_records_person_confirmation(tmp_path, monkeypatch):
+    import json
+    import os
+    from omar_pfem.verification_agent import confirm_input as CI
+    monkeypatch.setattr(CI, "RUNS", str(tmp_path))
+    os.makedirs(tmp_path / "r")
+    run = {"description": {"assumed": ["bcs[1].t"]},
+           "steps": [{"stage": "A", "actor": "person", "status": "needs_person",
+                      "detail": "assumed bcs[1].t: changes v by 0.1; a person must confirm this input"}]}
+    (tmp_path / "r" / "run.json").write_text(json.dumps(run))
+    CI.confirm("r", "bcs[1].t", "total load 1", date="2026-12-02")
+    out = json.loads((tmp_path / "r" / "run.json").read_text())
+    assert out["steps"][0]["resolved"]["answer"] == "confirmed"
+    assert out["steps"][-1]["kind"] == "human intervention" and out["person_confirmations"][0]["param"] == "bcs[1].t"
+    import pytest
+    with pytest.raises(ValueError):
+        CI.confirm("r", "bcs[1].t", "again")

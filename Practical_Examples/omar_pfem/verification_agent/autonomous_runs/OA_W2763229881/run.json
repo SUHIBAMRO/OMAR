@@ -535,7 +535,22 @@
    "actor": "person",
    "status": "needs_person",
    "kind": "human intervention",
-   "detail": "assumed bcs[1].t: changes corner0_gk_avg_von_mises by 0.1 (numerical U 0.00093), corner2_gk_avg_von_mises by 0.1 (numerical U 0.0007), v_tip_centre by 0.1 (numerical U 0.00032) [above the accuracy target for ['corner0_gk_avg_von_mises', 'corner2_gk_avg_von_mises', 'v_tip_centre']]; a person must confirm this input"
+   "detail": "assumed bcs[1].t: changes corner0_gk_avg_von_mises by 0.1 (numerical U 0.00093), corner2_gk_avg_von_mises by 0.1 (numerical U 0.0007), v_tip_centre by 0.1 (numerical U 0.00032) [above the accuracy target for ['corner0_gk_avg_von_mises', 'corner2_gk_avg_von_mises', 'v_tip_centre']]; a person must confirm this input",
+   "resolved": {
+    "by": "Omar Amro",
+    "date": "2026-12-02",
+    "answer": "confirmed"
+   }
+  },
+  {
+   "stage": "A",
+   "actor": "person",
+   "status": "confirmed",
+   "kind": "human intervention",
+   "detail": "Omar Amro confirmed the assumed input bcs[1].t: the total shear load on the loaded edge is 1, i.e. the traction 1/16 per unit length on the 16-unit edge (the standard Cook membrane load) (recorded 2026-12-02)",
+   "confirms_steps": [
+    32
+   ]
   }
  ],
  "human_points": [
@@ -1552,6 +1567,17 @@
    "k": 4,
    "action": "finer_independent_level",
    "confirmed": true
+  }
+ ],
+ "person_confirmations": [
+  {
+   "param": "bcs[1].t",
+   "statement": "the total shear load on the loaded edge is 1, i.e. the traction 1/16 per unit length on the 16-unit edge (the standard Cook membrane load)",
+   "by": "Omar Amro",
+   "date": "2026-12-02",
+   "assumed_inputs": [
+    "bcs[1].t"
+   ]
   }
  ]
 }
