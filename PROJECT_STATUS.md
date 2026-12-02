@@ -26623,3 +26623,6 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   no_score.py (N1-N5). Cluster job PREPARED, NOT submitted: transfer/no_class_A_gpu.tar.gz
   (md5 aa98ecdb60a652f8222135dd1030a71e, 40 MB, unpacks into ~/OMAR_no) + transfer/no_class_A_gpu.md.
   FEM at coarse levels on the CPU (no_data fem) running locally.
+- 2026-12-03 00:29 (cluster time): class A job no_class_A_gpu SUBMITTED as 3441127 (BatchGPU, 32 GB, 24 h),
+  bundle md5 aa98ecdb verified on the cluster, unpacked into ~/OMAR_no. On return: step 4 of
+  transfer/no_class_A_gpu.md (print cluster_jobs/no_class_A_result.json), then no_score.
