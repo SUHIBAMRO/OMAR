@@ -370,6 +370,21 @@ IMPLEMENTATIONS = {
 }
 
 
+def solve_auto(prob, L, device="cuda"):
+    """3 Dec: the implementation chosen by fem_selector for this material and size (the choice and its
+    reason are returned in the metadata)."""
+    import torch
+    from omar_pfem.verification_agent import fem_selector as FS
+    gpu = device.startswith("cuda") and torch.cuda.is_available()
+    mat = "linear_elastic" if is_linear(prob) else "neo_hookean"
+    ch = FS.choose(mat, L["n_dof"], gpu=gpu)
+    u, meta = IMPLEMENTATIONS[ch["implementation"]](prob, L, device if gpu else "cpu")
+    return u, dict(meta, selected=ch["implementation"], selection_reason=ch["reason"])
+
+
+IMPLEMENTATIONS["auto"] = solve_auto
+
+
 # ------------------------------------------------------------------ capability table -------
 CAPABILITY = {
     "skfem_pardiso_cpu": {"general unstructured meshes": True, "quadratic elements": True,

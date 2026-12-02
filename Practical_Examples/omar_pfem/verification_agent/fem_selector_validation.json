@@ -1,0 +1,81 @@
+{
+ "rows": [
+  {
+   "material": "linear_elastic",
+   "n_dof": 1330,
+   "chosen": "tensormesh_newton_scipy_lu",
+   "fastest": "tensormesh_newton_scipy_lu",
+   "regret": 1.0
+  },
+  {
+   "material": "linear_elastic",
+   "n_dof": 4686,
+   "chosen": "tensormesh_newton_scipy_lu",
+   "fastest": "tensormesh_newton_scipy_lu",
+   "regret": 1.0
+  },
+  {
+   "material": "linear_elastic",
+   "n_dof": 17792,
+   "chosen": "tensormesh_newton_cudss",
+   "fastest": "tensormesh_newton_cudss",
+   "regret": 1.0
+  },
+  {
+   "material": "linear_elastic",
+   "n_dof": 69654,
+   "chosen": "tensormesh_newton_cudss",
+   "fastest": "tensormesh_newton_cudss",
+   "regret": 1.0
+  },
+  {
+   "material": "linear_elastic",
+   "n_dof": 276860,
+   "chosen": "tensormesh_newton_cg",
+   "fastest": "tensormesh_newton_cudss",
+   "regret": 1.3478398712178334
+  },
+  {
+   "material": "neo_hookean",
+   "n_dof": 1096,
+   "chosen": "tensormesh_newton_scipy_lu",
+   "fastest": "tensormesh_newton_scipy_lu",
+   "regret": 1.0
+  },
+  {
+   "material": "neo_hookean",
+   "n_dof": 3860,
+   "chosen": "tensormesh_newton_scipy_lu",
+   "fastest": "tensormesh_newton_scipy_lu",
+   "regret": 1.0
+  },
+  {
+   "material": "neo_hookean",
+   "n_dof": 14398,
+   "chosen": "tensormesh_newton_cudss",
+   "fastest": "tensormesh_newton_cudss",
+   "regret": 1.0
+  },
+  {
+   "material": "neo_hookean",
+   "n_dof": 56540,
+   "chosen": "tensormesh_newton_cudss",
+   "fastest": "tensormesh_newton_cudss",
+   "regret": 1.0
+  },
+  {
+   "material": "neo_hookean",
+   "n_dof": 222276,
+   "chosen": "tensormesh_newton_cudss",
+   "fastest": "tensormesh_newton_cudss",
+   "regret": 1.0
+  }
+ ],
+ "hit_rate": 0.9,
+ "within_1.2": 0.9,
+ "max_regret": 1.3478398712178334,
+ "default_gpu_direct_regret": {
+  "mean": 2.4874216431848364,
+  "max": 6.4326528177398625
+ }
+}

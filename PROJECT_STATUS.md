@@ -26632,3 +26632,10 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   neural operators (in progress), Cook carries, next steps. Claims check update_1203_claims.py: 47/47.
   report27_claims now reads the SENT copy of the 27-29 Nov update (35/35). Email draft:
   verification_workflow/2026-12-03_email_DRAFT.txt. NOT SENT (Omar sends).
+- 2026-12-03 AUTOMATIC FEM IMPLEMENTATION CHOICE (fem_selector.py; gpu_fem_assessment IMPLEMENTATIONS["auto"]):
+  log-log interpolation of the measured A100 solve times per material and implementation; choose the
+  fastest available (GPU or CPU only). Validation leave-one-size-out (POST HOC evaluation, not
+  pre-registered): fastest chosen in 9 of 10 sizes, max regret 1.35x (extrapolation to 276,860 linear);
+  always torch-fem direct: mean regret 2.49x, max 6.43x. fem_selector_validation.json. Test added.
+- 2026-12-03 ELEMENT-CHOICE STUDY pre-registered (element_study_preregistration.json, E1-E4) and RUNNING:
+  P1/P2/Q1/Q2 on plate_le and plate_nh, CPU scikit-fem+PARDISO (element_study.py).

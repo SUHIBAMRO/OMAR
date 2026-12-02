@@ -1717,3 +1717,13 @@ def test_confirm_input_records_person_confirmation(tmp_path, monkeypatch):
     import pytest
     with pytest.raises(ValueError):
         CI.confirm("r", "bcs[1].t", "again")
+
+
+def test_fem_selector_choice_by_size():
+    """3 Dec: GPU assembly + CPU LU for small problems, cuDSS for large ones, CPU baseline without GPU."""
+    from omar_pfem.verification_agent import fem_selector as FS
+    assert FS.choose("neo_hookean", 2000)["implementation"] == "tensormesh_newton_scipy_lu"
+    assert FS.choose("neo_hookean", 200000)["implementation"] == "tensormesh_newton_cudss"
+    assert FS.choose("linear_elastic", 60000)["implementation"] == "tensormesh_newton_cudss"
+    assert FS.choose("neo_hookean", 50000, gpu=False)["implementation"] == "skfem_pardiso_cpu"
+    assert FS.predict_time([(100, 1.0), (1000, 10.0)], 10000) == pytest.approx(100.0)
