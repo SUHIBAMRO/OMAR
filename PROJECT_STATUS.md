@@ -26613,3 +26613,13 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   TensorMesh+cuDSS 0.98 s vs CPU scikit-fem+PARDISO 5.6 s (plate_le, 5.7x), 9.3 s vs 123.6 s (plate_nh,
   13x). G2 uninformative as worded; error spread across implementations <= 1.4% at every level.
   Below ~20k unknowns the fastest is TensorMesh with CPU SuperLU (GPU assembly, CPU solve) or plain CPU.
+- 2026-12-02 STEP 2 (neural operators) STARTED. Pre-registration no_assessment_preregistration.json frozen
+  (commit da9a590) BEFORE any data or training; amendment no_assessment_amendments.json (supplementary
+  TensorMesh timing, scoring unchanged). Problem class A: NH plane strain quarter plate with hole,
+  parameters r, nu, tx, ty (LHS; 400 train seed 0, 100 test seed 1). Reference P2 level 16: pilot on 10
+  samples, worst L2 difference 16 vs 32 = 1.25e-5 (criterion 1e-4) -> level 16 adequate. Data generated
+  on CPU (no_data.py; no_runs/class_A/{train,test}.npz). Models (no_models.py): Transolver (first paper's
+  code; timm shim), DeepONet, FNO on masked 64x64 grid; CPU smoke test of all three passed; scoring
+  no_score.py (N1-N5). Cluster job PREPARED, NOT submitted: transfer/no_class_A_gpu.tar.gz
+  (md5 aa98ecdb60a652f8222135dd1030a71e, 40 MB, unpacks into ~/OMAR_no) + transfer/no_class_A_gpu.md.
+  FEM at coarse levels on the CPU (no_data fem) running locally.
