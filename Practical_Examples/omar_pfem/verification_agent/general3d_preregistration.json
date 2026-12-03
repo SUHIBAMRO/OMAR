@@ -126,6 +126,24 @@
     "G5c": "meshes graded toward the detected edge with g = 2.5: the five-level check passes with rate evidence and the fitted order exceeds the uniform one by at least 0.5",
     "G5d": "the graded strain energy at level 8 is closer to the graded limit than the uniform strain energy at level 16"
    }
+  },
+  {
+   "utc": "2026-12-03T20:21:34.960614",
+   "name": "G6 mixed formulation on a general body",
+   "status": "frozen before the mixed formulation was added to general3d.py",
+   "description": "G2 (plate with a hole, box minus cylinder) with nu = 0.4999 and formulation 'mixed' (Taylor-Hood P2/P1 tetrahedra, as mixed3d.py); for comparison the same body with the displacement-only formulation",
+   "levels": [
+    4,
+    6,
+    8,
+    12,
+    16
+   ],
+   "predictions": {
+    "G6a": "mixed: the five-level check passes with rate evidence for the strain energy and for u_right",
+    "G6b": "mixed: the code-verification stage of verify() on the reference body with nu = 0.4999 gives orders L2 >= 2.5 and H1 >= 1.5 between the two finest levels",
+    "G6c": "displacement-only: u_right at the finest level differs from the mixed limit by more than 1% (locking)"
+   }
   }
  ]
 }
