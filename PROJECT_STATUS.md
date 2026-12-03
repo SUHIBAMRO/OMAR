@@ -26663,3 +26663,6 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   next steps revised; update_1203_claims 63/63 (it caught a wrong value: class B graded-32 worst pilot
   difference is 7.3e-5, not 6.3e-5; corrected in the update, the master record and this file). Email draft
   updated to match (verification_workflow/2026-12-03_email_DRAFT.txt). 137 tests pass; all claims checks pass.
+- 2026-12-03 14:16 (cluster time): job no_platform_BC_gpu SUBMITTED as 3441871 (bundle md5 e027c1bc verified,
+  unpacked into ~/OMAR_bc). Job 3441127 (class A) no longer listed by bjobs at 14:16 -> finished; result
+  to be pasted (step 4 of transfer/no_class_A_gpu.md).
