@@ -1741,3 +1741,10 @@ def test_dataset_platform_classes_are_valid_descriptions():
             assert list(G2.validate(d)) == [], (cls, side)
         s = P.sample(cls, 5, 0)
         assert s.shape == (5, len(C["names"]))
+
+
+def test_fem_selector_element_by_accuracy():
+    from omar_pfem.verification_agent import fem_selector as FS
+    assert FS.choose_element("neo_hookean", 1e-2)["element"] == "P1"
+    assert FS.choose_element("neo_hookean", 1e-4)["element"] == "P2"
+    assert FS.choose_element("linear_elastic", 5e-5)["at_accuracy"] == 1e-5

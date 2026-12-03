@@ -69,6 +69,20 @@ def choose(material, n_dof, gpu=True, meas=None):
                       "accuracy on the same mesh"}
 
 
+def choose_element(material, tol):
+    """3 Dec: the element with the smallest CPU time to the strain-energy accuracy tol on the problem
+    of this material class in the element-choice study (repeated timings). Between the measured
+    accuracies the next stricter one is used."""
+    sc = json.load(open(os.path.join(HERE, "element_study_score_retimed_posthoc.json")))
+    prob = "plate_le" if material == "linear_elastic" else "plate_nh"
+    tols = sorted((float(t) for t in sc["problems"][prob]), reverse=True)
+    use = next((t for t in tols if t <= tol), tols[-1])
+    ent = sc["problems"][prob][f"{use:g}"]
+    return {"element": ent["cheapest"], "at_accuracy": use, "seconds": ent["seconds"],
+            "reason": f"cheapest element to a strain-energy accuracy of {use:g} in the element-choice "
+                      f"study ({prob}, CPU)"}
+
+
 def validate(log=print):
     full = measurements()
     rows = []
