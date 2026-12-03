@@ -1,0 +1,119 @@
+{
+ "class": "E_nh_square_hole",
+ "definition": {
+  "names": [
+   "s",
+   "theta",
+   "nu",
+   "tx"
+  ],
+  "box": {
+   "s": [
+    0.8,
+    1.6
+   ],
+   "theta": [
+    0.0,
+    45.0
+   ],
+   "nu": [
+    0.2,
+    0.45
+   ],
+   "tx": [
+    0.3,
+    1.5
+   ]
+  },
+  "main": [
+   "s",
+   "tx"
+  ],
+  "text": "plate 20 x 10 with a square hole of half-size s rotated by theta degrees at the centre, clamped at x = 0, traction tx at x = 20, E = 50; re-entrant hole corners"
+ },
+ "material": "compressible neo-Hookean, plane strain",
+ "element": "P2 (quadratic triangles)",
+ "solver": "scikit-fem + PARDISO, Newton, 4 load steps (8, 16, 32, 64 if needed)",
+ "code_fingerprint": "b5a35fb18507d5141ccf1c5f25b59b2f1084da5489267a2b95a73f97bee28008",
+ "evidence": {
+  "criterion": 0.0001,
+  "reference": {
+   "mesh": "graded",
+   "level": 32
+  },
+  "candidates_tried": [
+   {
+    "mesh": "uniform",
+    "level": 16,
+    "worst": 0.0010054025867610415,
+    "adequate": false,
+    "samples": 1
+   },
+   {
+    "mesh": "graded",
+    "level": 16,
+    "worst": 0.0001159372320488676,
+    "adequate": false,
+    "samples": 10
+   },
+   {
+    "mesh": "uniform",
+    "level": 32,
+    "worst": 0.0004158537277531479,
+    "adequate": false,
+    "samples": 1
+   },
+   {
+    "mesh": "graded",
+    "level": 32,
+    "worst": 1.16841212825068e-05,
+    "adequate": true,
+    "samples": 10
+   }
+  ]
+ },
+ "pilot_seconds": 0.0005321502685546875,
+ "pilot_reused": true,
+ "splits": {
+  "test": {
+   "n": 25,
+   "seed": 1,
+   "cpu_seconds_total": 1100.325988610999,
+   "cpu_seconds_per_sample": 44.01303954443996,
+   "load_steps_max": 4,
+   "reused": true
+  },
+  "train": {
+   "n": 98,
+   "n_requested": 100,
+   "excluded": [
+    {
+     "index": 70,
+     "params": {
+      "s": 1.4359705841663954,
+      "theta": 32.060949057637245,
+      "nu": 0.2777154058308171,
+      "tx": 1.422286235136375
+     },
+     "error": "no convergence with 64 load steps: non-finite solution"
+    },
+    {
+     "index": 82,
+     "params": {
+      "s": 1.5570974243930966,
+      "theta": 42.151546875377726,
+      "nu": 0.31764080558692703,
+      "tx": 1.2336084199118462
+     },
+     "error": "no convergence with 64 load steps: non-finite solution"
+    }
+   ],
+   "seed": 0,
+   "cpu_seconds_total": 3358.945467220012,
+   "cpu_seconds_per_sample": 34.27495374714298,
+   "load_steps_max": 4
+  }
+ },
+ "status": "generated",
+ "wall_seconds": 4810.731242656708
+}

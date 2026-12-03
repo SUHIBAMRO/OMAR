@@ -26760,3 +26760,7 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   the affine graded meshes) -> fixed (_ccw_tria2 in gpu_fem_assessment.solve_torchfem; agrees with CPU to
   <= 1.5e-4 on B, C, D). Class D job 3442183 runs the old code: its torch-fem rows will fail too; rerun torch-fem
   for B, C, D together with the E/F job. Update section 6 + summary + next steps, email; PDF 11 pages; claims 117/117.
+- 2026-12-03 CLASS E GENERATED (no_runs/E_nh_square_hole, reference graded level 32): train 98 of 100 (samples 70
+  and 82 EXCLUDED: no convergence with 64 load steps, non-finite; listed in manifest.json), test 25; 34 s per
+  train sample (3 workers). fem_coarse_cpu.json: CPU levels 2/3/4/6/8 ~ 1-3e-2 / 0.4-1.1e-2 / 2-7e-3 / 0.6-2e-3 /
+  3-8e-4. Class F pilot/generation running (uniform 16: 6.4e-3, uniform 32: 4.0e-3, graded 16: 1.4e-4).
