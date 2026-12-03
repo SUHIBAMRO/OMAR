@@ -110,6 +110,25 @@ def claims():
         rows = [r for r in j("no_runs", c, "fem_coarse_cpu.json")["rows"] if r["n"] == 4]
         m, ex = f"{np.mean([r['rel_L2'] for r in rows]):.1e}".split("e")
         out.append((f"{c} level 4", f"{m} x 10^{int(ex)}", l4))
+    # class A neural operators (added 3 Dec, after job 3441127)
+    sc = j("no_assessment_score.json")
+    A = sc["architectures"]
+    for a, err, tr, inf, lev, be in (("deeponet", "3.0 x 10^-3", "373 s", "0.6 ms", "3 (0.20 s)", "8,049 / 2,527"),
+                                     ("transolver", "5.0 x 10^-3", "2,345 s", "4.4 ms", "2 (0.15 s)", "24,984 / 5,833"),
+                                     ("fno_masked", "5.5 x 10^-3", "63 s", "2.4 ms", "2 (0.15 s)", "8,770 / 2,069")):
+        e = A[a]
+        m, ex = f"{e['mean_rel_L2']:.1e}".split("e")
+        out.append((f"{a} error", f"{m} x 10^{int(ex)}", err))
+        grid = 10.2 if a == "fno_masked" else 0.0
+        out.append((f"{a} training", f"{e['train_seconds'] + grid:,.0f} s", tr))
+        out.append((f"{a} inference", f"{e['inference_total_seconds'] * 1e3:.1f} ms", inf))
+        fm = e["fem_matched_cpu"]
+        out.append((f"{a} matched", f"{fm['level']} ({fm['seconds']:.2f} s)", lev))
+        out.append((f"{a} break-even", f"{e['break_even_cpu']:,.0f} / {e['break_even_gpu']:,.0f}", be))
+    out.append(("supplementary break-even", f"about {round(A['deeponet']['break_even_tensormesh_supplementary'], -3):,.0f}", "about 26,000"))
+    out.append(("tensormesh level 3", f"{A['deeponet']['fem_matched_tensormesh_supplementary']['seconds']:.3f} s", "0.061 s"))
+    out.append(("v_hole_top NO", f"{A['deeponet']['qoi_mean_rel']['v_hole_top'] * 100:.0f}%", "mean error of 15%"))
+    out.append(("v_hole_top FEM", f"{sc['fem_cpu_qoi_mean_rel_err_by_level']['3']['v_hole_top'] * 100:.1f}%", "3.0% for FEM"))
     return out
 
 

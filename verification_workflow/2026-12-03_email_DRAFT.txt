@@ -14,7 +14,7 @@ KINN was implemented with the settings of your paper and compared with GPU FEM o
 
 The problem definition from a paper now covers 3D extruded sections, but a targeted search found no suitable 3D hyperelastic benchmark yet. General 3D geometry and meshing will follow.
 
-For the neural operators, three parametrised problem classes were generated with numerically verified reference data: a neo-Hookean plate with a hole, a Cook-type panel and an L-bracket. The last two have singular corners and needed graded reference meshes. Transolver, DeepONet and an FNO are being trained on the cluster, on the first class so far. They will be compared with FEM at matched accuracy, including data generation, training and break-even costs.
+For the neural operators, three parametrised problem classes were generated with numerically verified reference data: a neo-Hookean plate with a hole, a Cook-type panel and an L-bracket. The last two have singular corners and needed graded reference meshes. Transolver, DeepONet and an FNO were trained on the first class and compared with FEM at matched accuracy. The best, DeepONet, reaches a mean error of 0.3%, which FEM matches at 0.2 s per sample; including data generation and training, it pays off only after about 2,500 to 26,000 queries, depending on the FEM implementation, and its point values are clearly less accurate than FEM's. The runs on the other two classes are under way.
 
 Best regards,
 Omar

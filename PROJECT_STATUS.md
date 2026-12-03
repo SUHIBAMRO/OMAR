@@ -26675,3 +26675,5 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   DeepONet vs FEM at matched accuracy = 8,049 queries (CPU, level 3) and 2,527 (torch-fem on GPU, 0.63 s);
   supplementary TensorMesh+LU (0.061 s): 26,086. Point QoIs: DeepONet u_right 0.55%, v_hole_top 15%;
   FEM level 3: 0.11%, 3.0% -> at matched field error FEM is also better on the point values.
+- 2026-12-03 Update (8 pages) and email draft now include the class-A neural-operator result; claims 82/82;
+  master record updated (section 15, "Class A result"). Waiting: job 3441871 (classes B, C).
