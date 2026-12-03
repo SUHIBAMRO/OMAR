@@ -151,5 +151,61 @@
    }
   ],
   "reading": "uniform level 16 (38,487 unknowns) 0.81%; graded level 6 (24,090) 0.48%, level 8 (48,819) 0.30%: grading reaches a given error with roughly 2-4x fewer unknowns on this body"
+ },
+ "G5": {
+  "prereg": "general3d_preregistration.json amendment G5",
+  "G5a": {
+   "detected_concave_edges": 1,
+   "edge": "x = y = 5, z 0-4",
+   "confirmed": true
+  },
+  "uniform": {
+   "unknowns": [
+    1194,
+    3039,
+    6108,
+    14553,
+    31179
+   ],
+   "strain_energy": [
+    1.7143480823503658,
+    1.7172665258439794,
+    1.72000790013128,
+    1.7220548104651914,
+    1.7230384664504408
+   ],
+   "gate": "PASS, band (failed: leave_one_out), fitted order 0.63"
+  },
+  "graded": {
+   "unknowns": [
+    2943,
+    7605,
+    15306,
+    40287,
+    84612
+   ],
+   "strain_energy": [
+    1.7209470247445506,
+    1.724724392493324,
+    1.7256090940218778,
+    1.7262579029613647,
+    1.7264549944384384
+   ],
+   "gate": "PASS, rate, fitted order 2.69 (leave-one-out 2.04-2.77), limit 1.72656 +- 0.008%"
+  },
+  "G5b": {
+   "uniform_fitted_order": 0.6329390748923002,
+   "confirmed": true
+  },
+  "G5c": {
+   "graded_rate": true,
+   "graded_order": 2.685597958953185,
+   "confirmed": true
+  },
+  "G5d": {
+   "graded_level8_rel_dist": 0.0005484881017483456,
+   "uniform_level16_rel_dist": 0.002037363897373634,
+   "confirmed": true
+  }
  }
 }

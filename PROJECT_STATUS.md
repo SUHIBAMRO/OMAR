@@ -26733,3 +26733,9 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
 - 2026-12-03 Platform E/F: ranges narrowed before any data (E s <= 1.6, tx 0.3-1.5; F d <= 2.5, tx 0.3-1.5);
   pilot/generation parallel (3 spawned workers; forked workers deadlocked). E: uniform 16 (1.0e-3) and 32
   (4.2e-4) fail, graded 16 fails (1.16e-4), graded 32 adequate (worst <= 1.2e-5 at shown samples); generating.
+- 2026-12-03 CONCAVE EDGES IN 3D (G5, pre-registered as an amendment of general3d_preregistration.json before any
+  solve): General3D.concave_edges (point-in-volume test on a small circle around each curve midpoint; > 180 deg
+  interior) added to singular_edges (G1-G3 unchanged: none found). L-shaped block 10 x 10 x 4 minus 5 x 5,
+  symmetry x0/y0/z0/z4, traction x10. ALL FOUR CONFIRMED (general3d_score.json G5): one edge found; uniform order
+  0.63 (band, leave-one-out fails); graded g = 2.5 PASS rate order 2.69, limit 1.72656 +- 0.008%; graded level 8
+  (15,306 unknowns) 0.055% from the limit vs uniform level 16 (31,179) 0.20%. Update section 4 and email updated.

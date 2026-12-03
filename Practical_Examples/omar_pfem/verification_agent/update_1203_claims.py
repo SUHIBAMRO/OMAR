@@ -149,6 +149,14 @@ def claims():
     lo, hi = min(b / a for a, b in zip(pm[1:3], pd[1:3])), max(b / a for a, b in zip(pm[:3], pd[:3]))
     out.append(("pressure ratio range", "30 to 100" if lo >= 25 and hi <= 110 else f"{lo:.0f} to {hi:.0f}", "30 to 100 times"))
     out.append(("M3 max ratio", f"up to {max(mx['M3']['ratio_H1_mixed_over_displacement_nu_0.3']):.1f}", "up to 2.6"))
+    # concave edges (G5)
+    g5 = g["G5"]
+    out.append(("G5 uniform order", f"order of {g5['G5b']['uniform_fitted_order']:.2f} without", "order of 0.63 without"))
+    out.append(("G5 graded", f"with an order of {g5['G5c']['graded_order']:.1f} (limit", "with an order of 2.7 (limit"))
+    out.append(("G5 limit", "limit " + g5["graded"]["gate"].split("limit ")[1], "limit 1.72656 +- 0.008%"))
+    out.append(("G5 unknowns", f"{g5['graded']['unknowns'][2]:,} unknowns, the graded", "15,306 unknowns, the graded"))
+    out.append(("G5 dist", f"({g5['G5d']['graded_level8_rel_dist'] * 100:.3f}%) than the uniform mesh with {g5['uniform']['unknowns'][4]:,} unknowns ({g5['G5d']['uniform_level16_rel_dist'] * 100:.2f}%)",
+                "(0.055%) than the uniform mesh with 31,179 unknowns (0.20%)"))
     # mixed formulation in 3D
     x3 = j("mixed3d_score.json")
     rows3 = j("mixed3d_mms.json")["rows"]
