@@ -26697,3 +26697,7 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   base edges + pre-asymptotic level 2. Edge grading for general 3D bodies is a known gap.
 - 2026-12-03 Platform class D (plate 20 x 10, two interior holes r1, r2 in (0.8, 2.2), offset dy in
   (-1.5, 1.5), tx in (0.5, 3)) added; generation started.
+- 2026-12-03 Platform class D GENERATED: uniform 16 fails (3.0e-4), graded 16 adequate (worst 7.4e-5); 100 + 25
+  samples, 4.6 CPU s per sample. Coarse graded CPU FEM is weak on D: level 2 4.7e-2, level 4 1.8e-2, level 8
+  4.6e-3 (1.39 s). Pre-registration no_platform_D_preregistration.json (D1-D3). Cluster bundle
+  transfer/no_platform_D_gpu.tar.gz md5 8b86cd5f7d23600fa0ac9de962864535 (19 MB, ~/OMAR_d) + .md. NOT submitted.

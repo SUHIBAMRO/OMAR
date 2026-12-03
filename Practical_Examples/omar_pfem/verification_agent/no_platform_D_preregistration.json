@@ -1,0 +1,12 @@
+{
+ "name": "Neural operators against verified FEM on platform class D (plate with two holes)",
+ "frozen_utc": "2026-12-03T14:10:45.457859",
+ "status": "frozen before any training on class D; class A results known, classes B and C not",
+ "class": "D_nh_two_holes, 100 training / 25 test samples, reference graded P2 level 16",
+ "architectures_and_training": "as classes B and C (no_platform_BC_preregistration.json)",
+ "predictions": {
+  "D1": "the best architecture reaches a mean test relative L2 error <= 3e-2",
+  "D2": "the best architecture's mean error is below that of FEM at level 4 (1.8e-2), so the matched FEM level is finer than 4",
+  "D3": "DeepONet has the smallest mean error (as on class A)"
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "class": "D_nh_two_holes",
+ "definition": {
+  "names": [
+   "r1",
+   "r2",
+   "dy",
+   "tx"
+  ],
+  "box": {
+   "r1": [
+    0.8,
+    2.2
+   ],
+   "r2": [
+    0.8,
+    2.2
+   ],
+   "dy": [
+    -1.5,
+    1.5
+   ],
+   "tx": [
+    0.5,
+    3.0
+   ]
+  },
+  "main": [
+   "r1",
+   "tx"
+  ],
+  "text": "plate 20 x 10 with two interior circular holes (radii r1, r2; vertical offsets -dy, +dy from the mid-line), clamped at x = 0, traction tx at x = 20, E = 50, nu = 0.3"
+ },
+ "material": "compressible neo-Hookean, plane strain",
+ "element": "P2 (quadratic triangles)",
+ "solver": "scikit-fem + PARDISO, Newton, 4 load steps (8, 16 if needed)",
+ "code_fingerprint": "3103f5b4f8851513d2cd305506ca27ef51f4dcc55dc7fdd6821380edc8a5376d",
+ "evidence": {
+  "criterion": 0.0001,
+  "reference": {
+   "mesh": "graded",
+   "level": 16
+  },
+  "candidates_tried": [
+   {
+    "mesh": "uniform",
+    "level": 16,
+    "worst": 0.0003011056882592504,
+    "adequate": false,
+    "samples": 1
+   },
+   {
+    "mesh": "graded",
+    "level": 16,
+    "worst": 7.352516514602682e-05,
+    "adequate": true,
+    "samples": 10
+   }
+  ]
+ },
+ "pilot_seconds": 289.4372308254242,
+ "splits": {
+  "test": {
+   "n": 25,
+   "seed": 1,
+   "cpu_seconds_total": 129.4136052340009,
+   "cpu_seconds_per_sample": 5.176544209360036,
+   "load_steps_max": 4
+  },
+  "train": {
+   "n": 100,
+   "seed": 0,
+   "cpu_seconds_total": 461.9038088599991,
+   "cpu_seconds_per_sample": 4.619038088599991,
+   "load_steps_max": 4
+  }
+ },
+ "status": "generated",
+ "wall_seconds": 965.376631975174
+}
