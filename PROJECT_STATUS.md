@@ -26711,3 +26711,11 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
 - 2026-12-03 general3d.verify (M, V with MMS on the body, S five-level gate, X independent HXT mesh family +
   crosscheck.decide) and autonomous.run routing for "geometry" descriptions; dim=3 falls back to the
   general-body modeler when the extruded modeler refuses (not for nu refusals).
+- 2026-12-03 MIXED u-p RESULT (mixed2d_mms.json, mixed2d_score.json): M1 TRUE (nu 0.4999 mixed: orders L2 3.08,
+  H1 2.16, pressure 2.04). M2 FALSE (mixed H1 smaller at levels 8, 16 by 2x, 4x but larger at level 4;
+  displacement-only fails Newton at level 32 with 64 load steps). M3 FALSE (nu 0.3: mixed/displacement H1 ratio
+  2.62, 1.61, 1.38, 1.25). Pressure at nu 0.4999: mixed 1.5e-2 -> 9.7e-4, displacement 0.42 -> 0.13 (locking).
+- 2026-12-03 General-3D pipeline end-to-end on the CSG plate (autonomous_runs/g2_plate_hole_csg_pipeline):
+  code verification on the reference body (post hoc rule, as R2), curved-surface refinement added to the 3D
+  meshing, finer-level experiment; strain energy 0.951507 +- 2.7e-5 and u_right 0.194098 +- 9.2e-6 CERTIFIED
+  (cross-checked Delaunay vs HXT) -- agree with the extruded verified values (0.951497, 0.194095).

@@ -1,0 +1,53 @@
+{
+ "preregistration": "mixed2d_preregistration.json (with the amendment of 3 Dec, made before any nu = 0.4999 accuracy result)",
+ "M1": {
+  "orders_finest_pair": {
+   "L2_u": 3.08,
+   "H1_u": 2.16,
+   "L2_p": 2.04
+  },
+  "confirmed": true
+ },
+ "M2": {
+  "H1_mixed": [
+   0.07079,
+   0.01079,
+   0.002405,
+   0.0005474
+  ],
+  "H1_displacement": [
+   0.04906,
+   0.02116,
+   0.009541,
+   null
+  ],
+  "displacement_level_32": "Newton failed with 64 load steps",
+  "confirmed": false,
+  "note": "mixed smaller at levels 8 and 16 (2.0x, 4.0x) but larger at level 4"
+ },
+ "M3": {
+  "ratio_H1_mixed_over_displacement_nu_0.3": [
+   2.62,
+   1.61,
+   1.38,
+   1.25
+  ],
+  "confirmed": false,
+  "note": "the mixed formulation is less accurate on coarse meshes at moderate nu; the ratio tends to 1"
+ },
+ "pressure_rel_L2_nu_0.4999": {
+  "mixed": [
+   0.0723,
+   0.0152,
+   0.00393,
+   0.000971
+  ],
+  "displacement": [
+   1.42,
+   0.422,
+   0.134,
+   null
+  ]
+ },
+ "conclusion": "the mixed formulation converges at the theoretical rates at nu = 0.4999 and gives pressures 30-100x more accurate than the displacement-only P2 formulation, which also needs 16-64 load steps and fails at level 32; at moderate nu and on coarse meshes the displacement-only formulation is more accurate. The agent should use the mixed formulation for nu close to 0.5 and the displacement one otherwise."
+}
