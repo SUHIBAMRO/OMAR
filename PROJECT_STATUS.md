@@ -26692,3 +26692,8 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   torch-fem vs scikit-fem agree to <= 1e-6; Q2 9-node not in torch-fem); pre-registration
   element_study_gpu_preregistration.json (GE1-GE3); bundle transfer/element_study_gpu.tar.gz md5
   cb5119614466fc4f4cb8e7c0462e2174 + transfer/element_study_gpu.md. NOT submitted.
+- 2026-12-03 G3b (POST HOC, cavity radius 1.5): energies 1.4865, 1.5059, 1.5550, 1.5714, 1.5792; five-level
+  gate FAIL (order 1.04); levels 4-32 only (post hoc) PASS (order 1.64). Tangency not the cause; clamped
+  base edges + pre-asymptotic level 2. Edge grading for general 3D bodies is a known gap.
+- 2026-12-03 Platform class D (plate 20 x 10, two interior holes r1, r2 in (0.8, 2.2), offset dy in
+  (-1.5, 1.5), tx in (0.5, 3)) added; generation started.

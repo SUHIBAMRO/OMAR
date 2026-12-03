@@ -57,6 +57,16 @@ def _l_bracket(p):
             "points": {"v_tip": [W, t1 / 2, "y"]}}
 
 
+def _two_holes(p):
+    r1, r2, dy, tx = (float(v) for v in p)
+    return {"name": "class_D", "material": "neo_hookean", "E": 50.0, "nu": 0.3, "plane": "strain",
+            "domain": {"outer": [[0, 0], [20, 0], [20, 10], [0, 10]],
+                       "holes": [{"circle": [6.5, 5.0 - dy, r1]}, {"circle": [13.5, 5.0 + dy, r2]}]},
+            "bcs": [{"segment": [[0, 0], [0, 10]], "type": "clamped"},
+                    {"segment": [[20, 0], [20, 10]], "type": "traction", "t": [tx, 0.0]}],
+            "points": {"u_right_mid": [20, 5, "x"]}}
+
+
 CLASSES = {
     "A_nh_plate_hole": {"names": ("r", "nu", "tx", "ty"),
                         "box": {"r": (0.5, 4.0), "nu": (0.2, 0.45), "tx": (0.5, 4.0), "ty": (0.0, 2.0)},
@@ -70,6 +80,10 @@ CLASSES = {
                        "box": {"t1": (2.0, 5.0), "t2": (2.0, 5.0), "nu": (0.2, 0.45), "ty": (-0.15, -0.02)},     # 3 Dec: narrowed from (-0.4, -0.05) before any data: tip deflection up to ~2/3 of the arm length made the fine graded pilot solves restart Newton repeatedly
                        "description": _l_bracket, "main": ("t1", "ty"),
                        "text": "L-bracket 10 x 10 with arm thicknesses t1 (horizontal) and t2 (vertical), clamped at the top of the vertical arm, traction ty on the end of the horizontal arm, E = 50; re-entrant corner at (t2, t1)"},
+    "D_nh_two_holes": {"names": ("r1", "r2", "dy", "tx"),
+                       "box": {"r1": (0.8, 2.2), "r2": (0.8, 2.2), "dy": (-1.5, 1.5), "tx": (0.5, 3.0)},
+                       "description": _two_holes, "main": ("r1", "tx"),
+                       "text": "plate 20 x 10 with two interior circular holes (radii r1, r2; vertical offsets -dy, +dy from the mid-line), clamped at x = 0, traction tx at x = 20, E = 50, nu = 0.3"},
 }
 
 

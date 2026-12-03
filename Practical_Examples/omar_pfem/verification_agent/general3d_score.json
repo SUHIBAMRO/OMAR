@@ -43,5 +43,18 @@
   "five_level_gate": "FAIL (fitted order 0.89, no rate evidence)",
   "confirmed": false,
   "diagnosis_posthoc": "the cavity (centre z = 2, radius 2) touches the clamped base z = 0 in one point (degenerate tangency of the test design); the clamped base also meets free faces along edges (edge singularities); the coarsest level is pre-asymptotic"
+ },
+ "G3b_posthoc": {
+  "label": "POST HOC (after G3 failed): cavity radius 1.5, no tangency",
+  "strain_energy": [
+   1.4865042246546372,
+   1.505877097032407,
+   1.555028109476702,
+   1.5713887439893133,
+   1.5791659945348482
+  ],
+  "five_level_gate": "FAIL (evidence rate, fitted order 1.04)",
+  "levels_4_to_32_gate_posthoc": "PASS (rate, order 1.64)",
+  "conclusion": "the tangency was not the cause: the same behaviour without it; the coarsest level is pre-asymptotic and the clamped base meets free faces along edges (edge singularities); general bodies need edge grading or finer levels"
  }
 }
