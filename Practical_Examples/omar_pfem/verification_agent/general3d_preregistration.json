@@ -20,6 +20,112 @@
    "G4": "edge grading for general bodies: the size field is graded toward the edges where a clamped face meets a face that is not clamped (found automatically from the geometry), h(d) = max(h_min, h min(1, (d / R)^(1 - 1/g))), R = L/4, g = 2.5 (below 3, so that the number of elements stays proportional to the number of unknowns for a line singularity; the rule g >= p / lambda is not used because the objective is efficient verification, not the optimal rate)",
    "G4_prediction": "the G3 body with edge grading, levels 4, 6, 8, 12, 16: the strain energy passes the five-level convergence check with rate evidence and an order in (0.5, 5)",
    "G4_control": "the same levels without grading are run as a control; no prediction"
+  },
+  {
+   "utc": "2026-12-03T20:15:54.345568",
+   "name": "G5 concave (re-entrant) edges",
+   "status": "frozen before any G5 solve; the detection itself (concave_edges) was run once on G1-G3 and on the G5 geometry before freezing (G1-G3: none; G5: one edge, x = y = 5)",
+   "description": {
+    "name": "g5_l_block",
+    "dim": 3,
+    "material": "neo_hookean",
+    "E": 50.0,
+    "nu": 0.3,
+    "geometry": [
+     {
+      "op": "add",
+      "shape": {
+       "box": [
+        0,
+        0,
+        0,
+        10,
+        10,
+        4
+       ]
+      }
+     },
+     {
+      "op": "cut",
+      "shape": {
+       "box": [
+        5,
+        5,
+        0,
+        5,
+        5,
+        4
+       ]
+      }
+     }
+    ],
+    "bcs": [
+     {
+      "select": {
+       "plane": [
+        "x",
+        0
+       ]
+      },
+      "type": "symmetry"
+     },
+     {
+      "select": {
+       "plane": [
+        "y",
+        0
+       ]
+      },
+      "type": "symmetry"
+     },
+     {
+      "select": {
+       "plane": [
+        "z",
+        0
+       ]
+      },
+      "type": "symmetry"
+     },
+     {
+      "select": {
+       "plane": [
+        "z",
+        4
+       ]
+      },
+      "type": "symmetry"
+     },
+     {
+      "select": {
+       "plane": [
+        "x",
+        10
+       ]
+      },
+      "type": "traction",
+      "t": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "points": {}
+   },
+   "levels": [
+    4,
+    6,
+    8,
+    12,
+    16
+   ],
+   "predictions": {
+    "G5a": "the singular-edge detection finds exactly one edge, the re-entrant line x = y = 5",
+    "G5b": "uniform meshes: the fitted order of the strain energy (in h) is below 1.8 (the re-entrant edge limits it, about 2 lambda = 1.09 expected)",
+    "G5c": "meshes graded toward the detected edge with g = 2.5: the five-level check passes with rate evidence and the fitted order exceeds the uniform one by at least 0.5",
+    "G5d": "the graded strain energy at level 8 is closer to the graded limit than the uniform strain energy at level 16"
+   }
   }
  ]
 }

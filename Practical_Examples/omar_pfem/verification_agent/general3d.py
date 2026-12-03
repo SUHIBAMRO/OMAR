@@ -116,10 +116,37 @@ class General3D:
         finally:
             gmsh.finalize()
 
+    def concave_edges(self, gmsh, samples=16):
+        """Re-entrant (concave) edges (3 Dec): curves along which the body occupies more than half of
+        a small circle around the edge, in the plane normal to it (interior dihedral angle > 180 deg).
+        Tested at the curve's midpoint with gmsh's point-in-volume test; radius 1e-3 of the body size."""
+        vols = [t for _, t in gmsh.model.getEntities(3)]
+        out = []
+        for _, c in gmsh.model.getEntities(1):
+            lo, hi = gmsh.model.getParametrizationBounds(1, c)
+            tm = 0.5 * (lo[0] + hi[0])
+            m = np.array(gmsh.model.getValue(1, c, [tm]))
+            d = np.array(gmsh.model.getDerivative(1, c, [tm]))
+            if np.linalg.norm(d) == 0:
+                continue
+            d /= np.linalg.norm(d)
+            a = np.cross(d, [1.0, 0, 0] if abs(d[0]) < 0.9 else [0, 1.0, 0])
+            a /= np.linalg.norm(a)
+            b = np.cross(d, a)
+            r = 1e-3 * self.a
+            ins = 0
+            for k in range(samples):
+                th = 2 * np.pi * (k + 0.5) / samples
+                q = m + r * (np.cos(th) * a + np.sin(th) * b)
+                ins += any(gmsh.model.isInside(3, v, list(q)) for v in vols)
+            if ins > samples / 2 + 1:              # > 180 deg (a 270 deg edge gives 12 of 16)
+                out.append(c)
+        return sorted(out)
+
     def singular_edges(self, gmsh):
         """Curves where a clamped plane face meets a face that is not clamped (3 Dec): the edge
-        singularities of a clamped base meeting free or loaded faces. Concave (re-entrant) edges are
-        not detected yet."""
+        singularities of a clamped base meeting free or loaded faces; and (3 Dec, G5) re-entrant
+        edges, see concave_edges."""
         tol = 1e-6 * self.a
         planes = [b["select"]["plane"] for b in self.desc["bcs"] if b["type"] == "clamped" and "plane" in b["select"]]
 
@@ -133,7 +160,8 @@ class General3D:
                 up, _ = gmsh.model.getAdjacencies(1, abs(c))
                 if any(t not in cl for t in up):
                     curves.add(abs(c))
-        return sorted(curves)
+        self.concave = self.concave_edges(gmsh)
+        return sorted(curves | set(self.concave))
 
     def build_mesh(self, n, grading=None, algorithm3d=None):
         """grading: None, or {"g": g} to grade toward the singular edges (G4).
@@ -447,11 +475,15 @@ G3B_DESC = dict(G3_DESC, name="g3b_block_spherical_cavity_r15_posthoc",
                           {"op": "cut", "shape": {"sphere": [0, 0, 2, 1.5]}}])
 
 
+G5_DESC = json.load(open(os.path.join(HERE, "general3d_preregistration.json")))["amendments"][-1]["description"]
+
+
 def run_test(which, levels, log=print):
-    desc = {"g1": G1_DESC, "g2": G2_DESC, "g3": G3_DESC, "g3b": G3B_DESC, "g4": G3_DESC, "g4_control": G3_DESC}[which]
+    desc = {"g1": G1_DESC, "g2": G2_DESC, "g3": G3_DESC, "g3b": G3B_DESC, "g4": G3_DESC, "g4_control": G3_DESC,
+            "g5": G5_DESC, "g5_uniform": G5_DESC}[which]
     prob = General3D(desc)
     mms = manufactured(prob) if which == "g1" else None
-    grading = {"g": 2.5} if which == "g4" else None
+    grading = {"g": 2.5} if which in ("g4", "g5") else None
     rows = []
     for n in levels:
         r = prob.solve(n, mms, grading)
