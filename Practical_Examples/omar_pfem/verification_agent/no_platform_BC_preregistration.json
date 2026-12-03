@@ -1,0 +1,18 @@
+{
+ "name": "Neural operators against verified FEM on platform classes B (Cook-type panel) and C (L-bracket)",
+ "frozen_utc": "2026-12-03T03:17:27.017780",
+ "status": "frozen before any neural-operator training on classes B and C and before their coarse FEM runs; the class-A result was not known",
+ "classes": {
+  "B_nh_cook": "dataset_platform.CLASSES['B_nh_cook'], 100 training / 25 test samples, reference graded P2",
+  "C_nh_l_bracket": "dataset_platform.CLASSES['C_nh_l_bracket'], 100 training / 25 test samples, reference graded P2 level 32"
+ },
+ "architectures_and_training": "as class A (no_assessment_preregistration.json): Transolver, DeepONet, FNO on a masked 64 x 64 grid over the class bounding box; 400 epochs, Adam 1e-3 cosine, relative L2 loss, seeds 0 and 1",
+ "fem": "coarse levels 2, 3, 4, 6, 8 with the class's reference mesh type (graded), CPU scikit-fem + PARDISO, GPU torch-fem direct, TensorMesh + LU, TensorMesh + cuDSS",
+ "measures": "as class A: relative L2 displacement error with the P2 mass matrix against the reference; the point displacement of the class; matched FEM level and break-even",
+ "predictions": {
+  "P1": "on each class the best architecture reaches a mean test relative L2 error <= 3e-2 (fewer training samples than class A)",
+  "P2": "on each class FEM reaches the best architecture's mean error at level 4 or coarser",
+  "P3": "Transolver has the smallest mean error on each class",
+  "P4": "the errors on class C (re-entrant corner) are larger than on class B for every architecture"
+ }
+}
