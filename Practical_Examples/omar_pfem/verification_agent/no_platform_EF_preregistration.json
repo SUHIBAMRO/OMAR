@@ -1,0 +1,19 @@
+{
+ "name": "Neural operators against verified FEM on platform classes E (plate with a rotated square hole) and F (bar with a V-notch); GPU FEM of classes B, C, D repeated with the corrected torch-fem",
+ "frozen_utc": "2026-12-03T23:57:23.035344",
+ "status": "frozen before any training on classes E and F, before the class-F data and coarse FEM exist, and before the corrected torch-fem runs on the GPU; known at freezing: class A, B and C neural-operator results (best DeepONet on each; B 7.7e-3, C 1.0e-2), class E data (98 of 100 training samples; 2 excluded because the reference solve did not converge with 64 load steps) and class E CPU coarse-level errors (mean relative L2 at levels 2/3/4/6/8: 2.3e-2, 9.4e-3, 4.9e-3, 1.6e-3, 6.3e-4)",
+ "classes": {
+  "E_nh_square_hole": "dataset_platform.CLASSES['E_nh_square_hole'], 98 training (100 requested) / 25 test samples, reference graded P2 level 32",
+  "F_nh_notched_bar": "dataset_platform.CLASSES['F_nh_notched_bar'], 100 training requested / 25 test samples, reference from its own pilot"
+ },
+ "architectures_and_training": "as classes B and C (no_platform_BC_preregistration.json): Transolver, DeepONet, FNO on a masked 64 x 64 grid; 400 epochs, Adam 1e-3 cosine, relative L2 loss, seeds 0 and 1",
+ "fem": "coarse levels 2, 3, 4, 6, 8 with the class's reference mesh type, CPU scikit-fem + PARDISO, GPU torch-fem direct (clockwise elements reordered to counter-clockwise), TensorMesh + LU, TensorMesh + cuDSS; torch-fem and TensorMesh also on the test samples of B, C and D",
+ "measures": "as classes B and C: relative L2 displacement error with the P2 mass matrix against the reference; the point displacement of the class; matched FEM level and break-even",
+ "predictions": {
+  "EF1": "on each of E and F the best architecture reaches a mean test relative L2 error <= 3e-2",
+  "EF2": "DeepONet has the smallest mean error on each of E and F (as on classes A, B and C)",
+  "EF3": "on each of E and F the CPU FEM reaches the best architecture's mean error at level 4 or coarser",
+  "EF4": "every architecture has a larger mean error on F (V-notch) than on E",
+  "EF5": "the corrected torch-fem solves every test sample of B, C, D, E and F at every coarse level, and its mean error per level differs from the CPU mean error at the same level by at most 10% or 2e-4, whichever is larger"
+ }
+}

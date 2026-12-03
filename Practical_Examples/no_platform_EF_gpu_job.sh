@@ -13,6 +13,7 @@ cd ~/OMAR_ef/Practical_Examples
 python -c "import torch; print('torch', torch.__version__, 'cuda', torch.cuda.is_available())"
 for c in B_nh_cook C_nh_l_bracket D_nh_two_holes; do
   python -u -m omar_pfem.verification_agent.no_platform_models fem_gpu "$c" --device cuda
+  python -u -m omar_pfem.verification_agent.no_platform_models summarize "$c"
 done
 for c in E_nh_square_hole F_nh_notched_bar; do
   python -u -m omar_pfem.verification_agent.no_platform_models fem_gpu "$c" --device cuda
@@ -23,3 +24,4 @@ for c in E_nh_square_hole F_nh_notched_bar; do
   done
   python -u -m omar_pfem.verification_agent.no_platform_models summarize "$c"
 done
+python -m omar_pfem.verification_agent.no_platform_compact
