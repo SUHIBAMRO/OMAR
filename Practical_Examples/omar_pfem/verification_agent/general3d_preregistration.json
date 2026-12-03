@@ -12,5 +12,14 @@
   "G1": "observed orders between the two finest levels: L2 >= 2.5 and H1 >= 1.5 (P2 tetrahedra: 3 and 2 asymptotically)",
   "G2": "at the finest affordable level the strain energy agrees with the verified value 0.951497 within 1e-3 relative, and u_right with 0.194095 within 1e-3",
   "G3": "the strain energy of G3 passes the five-level convergence check of the framework with an observed order in (0.5, 5), or, with fewer levels, its successive differences decrease monotonically"
- }
+ },
+ "amendments": [
+  {
+   "utc": "2026-12-03T17:26:37.138683",
+   "label": "NEW pre-registered test after G3 was refuted (G3 stays refuted)",
+   "G4": "edge grading for general bodies: the size field is graded toward the edges where a clamped face meets a face that is not clamped (found automatically from the geometry), h(d) = max(h_min, h min(1, (d / R)^(1 - 1/g))), R = L/4, g = 2.5 (below 3, so that the number of elements stays proportional to the number of unknowns for a line singularity; the rule g >= p / lambda is not used because the objective is efficient verification, not the optimal rate)",
+   "G4_prediction": "the G3 body with edge grading, levels 4, 6, 8, 12, 16: the strain energy passes the five-level convergence check with rate evidence and an order in (0.5, 5)",
+   "G4_control": "the same levels without grading are run as a control; no prediction"
+  }
+ ]
 }
