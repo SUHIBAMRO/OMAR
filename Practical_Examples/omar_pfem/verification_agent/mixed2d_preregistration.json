@@ -1,0 +1,18 @@
+{
+ "name": "Mixed displacement-pressure formulation for nearly incompressible neo-Hookean material (reply of 30 Nov: 'subsequently address near-incompressibility')",
+ "frozen_utc": "2026-12-03T17:28:00.280071",
+ "status": "frozen before the solver was written",
+ "formulation": "two-field perturbed Lagrangian: W(u, p) = mu/2 (tr C - 3 - 2 ln J) + p ln J - p^2 / (2 lam), plane strain; stationarity in p gives p = lam ln J (the compressible material of the pipeline); Taylor-Hood P2 displacement / P1 continuous pressure; Newton with load stepping",
+ "manufactured_solution": "u = curl of a stream function (divergence-free to first order) on a 10 x 10 square, amplitude for a peak Green-Lagrange strain of 5%; clamped (exact displacement) on x = 0, exact nominal traction elsewhere; exact pressure lam ln J(u)",
+ "levels": [
+  4,
+  8,
+  16,
+  32
+ ],
+ "predictions": {
+  "M1": "nu = 0.4999, mixed: observed orders between the two finest levels L2(u) >= 2.5, H1(u) >= 1.5, L2(p) >= 1.5",
+  "M2": "nu = 0.4999: the H1 displacement error of the mixed formulation is smaller than that of the displacement-only P2 formulation at every level",
+  "M3": "nu = 0.3: the H1 displacement errors of the two formulations agree within a factor 1.5 at every level"
+ }
+}
