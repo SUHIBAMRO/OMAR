@@ -1,10 +1,10 @@
-(Draft prepared on 3 December 2026 for Omar, to be sent with Autonomous_Verification_Workflow_Update.pdf, 9 pages.)
+(Draft prepared on 3 December 2026 for Omar, to be sent with Autonomous_Verification_Workflow_Update.pdf, 10 pages.)
 
 Subject: Re: Autonomous verification workflow: progress report
 
 Dear Professor Rabczuk,
 
-Thank you for your reply of 30 November and for the programme. The attached update (9 pages) summarises the work carried out since then.
+Thank you for your reply of 30 November and for the programme. The attached update (10 pages) summarises the work carried out since then.
 
 The agent now chooses the refinement strategy itself. It pilots uniform refinement and two grading variants on coarse meshes, predicts the number of unknowns each needs for a given accuracy, rejects strategies with excessive conditioning, and takes the cheapest. The rule g ≥ p/λ at every rate-limiting corner is used only when the optimal asymptotic rate is the stated objective. In a test on six problems, fixed in advance, its choice was within a factor 1.5 of the cheapest strategy in 38 of 39 cases. Uniform refinement is cheapest at 1% accuracy, and grading is needed at 0.1% and below.
 
