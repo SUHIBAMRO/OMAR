@@ -26666,3 +26666,12 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
 - 2026-12-03 14:16 (cluster time): job no_platform_BC_gpu SUBMITTED as 3441871 (bundle md5 e027c1bc verified,
   unpacked into ~/OMAR_bc). Job 3441127 (class A) no longer listed by bjobs at 14:16 -> finished; result
   to be pasted (step 4 of transfer/no_class_A_gpu.md).
+- 2026-12-03 CLASS A NEURAL-OPERATOR RESULT (job 3441127, NVIDIA L40S, 02:30-04:11, err empty). Full result
+  file stays on the cluster (md5 4fe62a62a6f99596c19caf1dac1d4e0d, 113 kB); per-run and per-level summary
+  pasted -> cluster_jobs/no_class_A_summary.json; scored with no_score.score_summary -> no_assessment_score.json.
+  Mean test rel L2 (2 seeds): DeepONet 3.03e-3 / 3.43e-3 (train 373 s), FNO 5.51e-3 / 5.82e-3 (53 s + 10 s grid),
+  Transolver 7.11e-3 / 4.98e-3 (2,335 s). N1 TRUE (best 3.0e-3 <= 1e-2). N2 TRUE (none <= 1e-3). N3 FALSE
+  (DeepONet best, not Transolver). N4 TRUE (FEM level 3 on CPU: 1.28e-3 in 0.198 s). N5 FALSE: break-even of
+  DeepONet vs FEM at matched accuracy = 8,049 queries (CPU, level 3) and 2,527 (torch-fem on GPU, 0.63 s);
+  supplementary TensorMesh+LU (0.061 s): 26,086. Point QoIs: DeepONet u_right 0.55%, v_hole_top 15%;
+  FEM level 3: 0.11%, 3.0% -> at matched field error FEM is also better on the point values.

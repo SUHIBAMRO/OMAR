@@ -1,0 +1,204 @@
+{
+ "preregistration_frozen": "2026-12-02T22:45:04.682832",
+ "gpu": "NVIDIA L40S",
+ "generation_seconds_cpu_400": 1213.2026707560021,
+ "fem_by_level": {
+  "cpu": {
+   "2": [
+    0.003600439392060229,
+    0.14679627791999791
+   ],
+   "3": [
+    0.001282849245654424,
+    0.1976247215499734
+   ],
+   "4": [
+    0.000629434758407842,
+    0.2639002031600103
+   ],
+   "6": [
+    0.00019940692041687874,
+    0.4261105502800001
+   ],
+   "8": [
+    8.063138380014597e-05,
+    0.6343374926600063
+   ]
+  },
+  "gpu": {
+   "2": [
+    0.0035696,
+    0.61441
+   ],
+   "3": [
+    0.0012727,
+    0.62823
+   ],
+   "4": [
+    0.00062497,
+    0.6297
+   ],
+   "6": [
+    0.00019827,
+    0.6486
+   ],
+   "8": [
+    8.0248e-05,
+    0.68183
+   ]
+  },
+  "tensormesh_supplementary": {
+   "2": [
+    0.0036005,
+    0.058382
+   ],
+   "3": [
+    0.0012829,
+    0.061399
+   ],
+   "4": [
+    0.00062944,
+    0.064917
+   ],
+   "6": [
+    0.00019941,
+    0.076016
+   ],
+   "8": [
+    8.0631e-05,
+    0.097455
+   ]
+  }
+ },
+ "fem_cpu_qoi_mean_rel_err_by_level": {
+  "2": {
+   "u_right": 0.0031242368545355693,
+   "v_hole_top": 0.09021912198564508
+  },
+  "3": {
+   "u_right": 0.0011020539047436528,
+   "v_hole_top": 0.03016924899923637
+  },
+  "4": {
+   "u_right": 0.00043080360647102173,
+   "v_hole_top": 0.015568172737536497
+  },
+  "6": {
+   "u_right": 0.0001482142929681337,
+   "v_hole_top": 0.00337427950925019
+  },
+  "8": {
+   "u_right": 6.39035030049934e-05,
+   "v_hole_top": 0.0022318502918088445
+  }
+ },
+ "architectures": {
+  "deeponet": {
+   "mean_rel_L2_per_seed": [
+    0.0030273,
+    0.0034339
+   ],
+   "best_seed": 0,
+   "mean_rel_L2": 0.0030273,
+   "qoi_mean_rel": {
+    "u_right": 0.0055262,
+    "v_hole_top": 0.15043
+   },
+   "train_seconds": 372.7,
+   "inference_seconds": 0.0005634,
+   "inference_total_seconds": 0.0006048,
+   "fem_matched_cpu": {
+    "level": 3,
+    "seconds": 0.1976247215499734,
+    "mean_rel_L2": 0.001282849245654424
+   },
+   "break_even_cpu": 8049.453366337594,
+   "fem_matched_gpu": {
+    "level": 3,
+    "seconds": 0.62823,
+    "mean_rel_L2": 0.0012727
+   },
+   "break_even_gpu": 2526.830775367213,
+   "fem_matched_tensormesh_supplementary": {
+    "level": 3,
+    "seconds": 0.061399,
+    "mean_rel_L2": 0.0012829
+   },
+   "break_even_tensormesh_supplementary": 26086.41401245517
+  },
+  "fno_masked": {
+   "mean_rel_L2_per_seed": [
+    0.0055138,
+    0.0058158
+   ],
+   "best_seed": 0,
+   "mean_rel_L2": 0.0055138,
+   "qoi_mean_rel": {
+    "u_right": 0.06226,
+    "v_hole_top": 1.0332
+   },
+   "train_seconds": 52.9,
+   "inference_seconds": 0.001753,
+   "inference_total_seconds": 0.002424,
+   "fem_matched_cpu": {
+    "level": 2,
+    "seconds": 0.14679627791999791,
+    "mean_rel_L2": 0.003600439392060229
+   },
+   "break_even_cpu": 8769.707654384987,
+   "fem_matched_gpu": {
+    "level": 2,
+    "seconds": 0.61441,
+    "mean_rel_L2": 0.0035696
+   },
+   "break_even_gpu": 2068.8425401169343,
+   "fem_matched_tensormesh_supplementary": {
+    "level": 2,
+    "seconds": 0.058382,
+    "mean_rel_L2": 0.0036005
+   },
+   "break_even_tensormesh_supplementary": 22625.945722792134
+  },
+  "transolver": {
+   "mean_rel_L2_per_seed": [
+    0.0071054,
+    0.0049789
+   ],
+   "best_seed": 1,
+   "mean_rel_L2": 0.0049789,
+   "qoi_mean_rel": {
+    "u_right": 0.014858,
+    "v_hole_top": 0.068694
+   },
+   "train_seconds": 2345.0,
+   "inference_seconds": 0.004332,
+   "inference_total_seconds": 0.004379,
+   "fem_matched_cpu": {
+    "level": 2,
+    "seconds": 0.14679627791999791,
+    "mean_rel_L2": 0.003600439392060229
+   },
+   "break_even_cpu": 24984.34686242776,
+   "fem_matched_gpu": {
+    "level": 2,
+    "seconds": 0.61441,
+    "mean_rel_L2": 0.0035696
+   },
+   "break_even_gpu": 5832.822710249155,
+   "fem_matched_tensormesh_supplementary": {
+    "level": 2,
+    "seconds": 0.058382,
+    "mean_rel_L2": 0.0036005
+   },
+   "break_even_tensormesh_supplementary": 65888.98155206196
+  }
+ },
+ "best": "deeponet",
+ "predictions": {
+  "N1": true,
+  "N2": true,
+  "N3": false,
+  "N4": true,
+  "N5": false
+ }
+}
