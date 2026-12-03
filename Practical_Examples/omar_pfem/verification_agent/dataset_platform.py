@@ -147,7 +147,7 @@ def solve(cls, p, n, mesh="uniform"):
     lev = GA.level(prob, n, grading_plan(prob) if mesh == "graded" else None,
                    straight=straight and mesh == "graded")
     err = None
-    for steps in (4, 8, 16):
+    for steps in STEPS:
         try:
             t0 = time.perf_counter()
             u, _ = GA.solve_skfem_pardiso(prob, lev, nsteps=steps)
@@ -158,7 +158,12 @@ def solve(cls, p, n, mesh="uniform"):
                     "qois": {k: float(v) for k, v in GA.qois(prob, lev, u).items()}}
         except Exception as e:                       # noqa: PERF203
             err = e
-    raise RuntimeError(f"no convergence with 16 load steps: {err}")
+    raise RuntimeError(f"no convergence with {STEPS[-1]} load steps: {err}")
+
+
+# 3 Dec: 32 and 64 added after one class-E training sample failed with 16 (a sample that converges
+# with fewer steps is unchanged, so data generated before are unaffected)
+STEPS = (4, 8, 16, 32, 64)
 
 
 def fingerprint():
@@ -241,15 +246,21 @@ def run(cls, n_train=100, n_test=25, log=print):
     out = os.path.join(ROOT, cls)
     os.makedirs(out, exist_ok=True)
     t0 = time.time()
-    pil = pilot(cls, log)
-    json.dump(pil, open(os.path.join(out, "pilot.json"), "w"), indent=1)
+    pf = os.path.join(out, "pilot.json")
+    reused = os.path.exists(pf) and json.load(open(pf)).get("reference") is not None
+    if reused:                                   # 3 Dec: resume after an interrupted generation
+        pil = json.load(open(pf))
+        log(f"{cls}: pilot reused from {pf}: reference {pil['reference']}")
+    else:
+        pil = pilot(cls, log)
+        json.dump(pil, open(pf, "w"), indent=1)
     man = {"class": cls, "definition": {k: v for k, v in CLASSES[cls].items() if k != "description"},
            "material": "compressible neo-Hookean, plane strain", "element": "P2 (quadratic triangles)",
-           "solver": "scikit-fem + PARDISO, Newton, 4 load steps (8, 16 if needed)",
+           "solver": "scikit-fem + PARDISO, Newton, 4 load steps (8, 16, 32, 64 if needed)",
            "code_fingerprint": fingerprint(), "evidence": {"criterion": CRITERION,
                                                           "reference": pil["reference"],
                                                           "candidates_tried": pil["tried"]},
-           "pilot_seconds": time.time() - t0, "splits": {}}
+           "pilot_seconds": time.time() - t0, "pilot_reused": reused, "splits": {}}
     if pil["reference"] is None:
         man["status"] = "not verified with uniform or graded meshes at levels 16 and 32: no data generated"
         json.dump(man, open(os.path.join(out, "manifest.json"), "w"), indent=1, default=float)
@@ -257,6 +268,15 @@ def run(cls, n_train=100, n_test=25, log=print):
         return man
     for split, n, seed in (("test", n_test, 1), ("train", n_train, 0)):
         P = sample(cls, n, seed)
+        f_split = os.path.join(out, f"{split}.npz")
+        if os.path.exists(f_split):                # resume: a completed split is kept
+            z = np.load(f_split)
+            if len(z["params"]) == n and np.allclose(z["params"], P):
+                man["splits"][split] = {"n": n, "seed": seed, "cpu_seconds_total": float(z["seconds"].sum()),
+                                        "cpu_seconds_per_sample": float(z["seconds"].mean()),
+                                        "load_steps_max": int(z["load_steps"].max()), "reused": True}
+                log(f"{cls} {split}: reused {f_split}")
+                continue
         arr, secs, steps, q = {}, [], [], {}
         from concurrent.futures import ProcessPoolExecutor
         args = [(cls, p, pil["reference"]["level"], pil["reference"]["mesh"]) for p in P]
