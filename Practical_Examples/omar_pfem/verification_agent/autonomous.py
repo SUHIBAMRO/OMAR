@@ -654,8 +654,14 @@ def run(desc=None, text=None, pdf=None, hint=None, section=None, backend_name="r
             from omar_pfem.verification_agent.literature_agent import extract_text
             full = extract_text(pdf)
         if dim == 3:        # 30 Nov: 3D problem definition from a paper (extruded sections)
-            from omar_pfem.verification_agent.definition3d import define3d
+            from omar_pfem.verification_agent.definition3d import define3d, define3d_general
             desc, m = define3d(backend, problem_text, log, full_text=full)
+            if desc is None and m is not None and not m.get("supported", True) and "nu =" not in str(
+                    m.get("unsupported_reason", "")):
+                # 3 Dec: not an extruded section -> the general-body (CSG) modeler
+                log.step("D", "code", "note", "not representable as an extruded section; trying the "
+                         "general-body (constructive solid geometry) modeler")
+                desc, m = define3d_general(backend, problem_text, log)
         else:
             desc, m = define(backend, problem_text, log, full_text=full)
         result["modeler"] = m
@@ -664,6 +670,13 @@ def run(desc=None, text=None, pdf=None, hint=None, section=None, backend_name="r
             return result
     from omar_pfem.verification_agent import geometry2d as G
     result["description"] = desc                # stored early: runs that stop keep it too
+    if "geometry" in desc:                      # 3 Dec: general 3D body (CSG), its own pipeline
+        from omar_pfem.verification_agent import general3d as GG
+        res = GG.verify(desc, log)
+        result.update(res)
+        result["certified_info"] = res.get("certified_info", {})
+        log.save(result)
+        return result
     prob = G.make(desc)
     if getattr(prob, "dim", 2) == 3:
         levels = tuple(l for l in levels if l <= 16)      # 3D: 8x DOF per level

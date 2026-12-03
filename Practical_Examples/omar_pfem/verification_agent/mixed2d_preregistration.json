@@ -14,5 +14,14 @@
   "M1": "nu = 0.4999, mixed: observed orders between the two finest levels L2(u) >= 2.5, H1(u) >= 1.5, L2(p) >= 1.5",
   "M2": "nu = 0.4999: the H1 displacement error of the mixed formulation is smaller than that of the displacement-only P2 formulation at every level",
   "M3": "nu = 0.3: the H1 displacement errors of the two formulations agree within a factor 1.5 at every level"
- }
+ },
+ "amendments": [
+  {
+   "utc": "2026-12-03T17:30:24.393068",
+   "before_any_accuracy_result_at_nu_0.4999": true,
+   "observed": "with the pre-registered manufactured solution (exact pressure lam ln J(u)), the pressure is about 200 against mu = 16.7 at nu = 0.4999, and Newton fails with 64 load steps for BOTH formulations (no accuracy result exists)",
+   "change": "the exact pressure is an independent bounded field p_e = 0.5 mu cos(kx x + 0.7) cos(ky y + 0.1); a source g = ln J(u_e) - p_e / lam enters the constraint (mixed: ln J - g - p / lam = 0; displacement-only: P = mu (F - F^-T) + lam (ln J - g) F^-T), so both formulations have the same exact solution (u_e, p_e) and the pressure stays bounded as lam -> infinity",
+   "predictions": "unchanged (M1-M3)"
+  }
+ ]
 }

@@ -26701,3 +26701,13 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   samples, 4.6 CPU s per sample. Coarse graded CPU FEM is weak on D: level 2 4.7e-2, level 4 1.8e-2, level 8
   4.6e-3 (1.39 s). Pre-registration no_platform_D_preregistration.json (D1-D3). Cluster bundle
   transfer/no_platform_D_gpu.tar.gz md5 8b86cd5f7d23600fa0ac9de962864535 (19 MB, ~/OMAR_d) + .md. NOT submitted.
+- 2026-12-03 G4 CONFIRMED (pre-registered after G3 failed): edge grading toward clamped-face edges (auto-detected,
+  4 edges), g = 2.5 (< 3 keeps elements ~ unknowns in 3D), levels 4-16 (8k-254k unknowns): strain energy
+  1.5694, 1.5822, 1.5850, 1.5882, 1.5890 -> five-level gate PASS with rate, order 2.58, limit 1.58984 +- 0.10%.
+  u_right_top band-only. Uniform control running.
+- 2026-12-03 MIXED u-p (mixed2d.py, Taylor-Hood P2/P1, perturbed Lagrangian). Amendment recorded BEFORE any
+  nu = 0.4999 accuracy result (the pre-registered MMS pressure lam ln J ~ 200 >> mu made Newton fail for both
+  formulations; now independent bounded p_e with a constraint source g). Study running.
+- 2026-12-03 general3d.verify (M, V with MMS on the body, S five-level gate, X independent HXT mesh family +
+  crosscheck.decide) and autonomous.run routing for "geometry" descriptions; dim=3 falls back to the
+  general-body modeler when the extruded modeler refuses (not for nu refusals).

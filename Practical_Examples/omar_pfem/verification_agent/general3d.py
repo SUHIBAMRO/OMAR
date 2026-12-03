@@ -116,7 +116,29 @@ class General3D:
         finally:
             gmsh.finalize()
 
-    def build_mesh(self, n):
+    def singular_edges(self, gmsh):
+        """Curves where a clamped plane face meets a face that is not clamped (3 Dec): the edge
+        singularities of a clamped base meeting free or loaded faces. Concave (re-entrant) edges are
+        not detected yet."""
+        tol = 1e-6 * self.a
+        planes = [b["select"]["plane"] for b in self.desc["bcs"] if b["type"] == "clamped" and "plane" in b["select"]]
+
+        def clamped(s):
+            bb = gmsh.model.getBoundingBox(2, s)
+            return any(abs(bb[AX[ax]] - v) <= tol and abs(bb[AX[ax] + 3] - v) <= tol for ax, v in planes)
+        cl = {s for _, s in gmsh.model.getEntities(2) if clamped(s)}
+        curves = set()
+        for s in cl:
+            for _, c in gmsh.model.getBoundary([(2, s)], oriented=False):
+                up, _ = gmsh.model.getAdjacencies(1, abs(c))
+                if any(t not in cl for t in up):
+                    curves.add(abs(c))
+        return sorted(curves)
+
+    def build_mesh(self, n, grading=None, algorithm3d=None):
+        """grading: None, or {"g": g} to grade toward the singular edges (G4).
+        algorithm3d: gmsh 3D meshing algorithm (default Delaunay; 10 = HXT, 4 = Frontal) for an
+        independent mesh family in the cross-check."""
         import gmsh
         h = self.a / n
         gmsh.initialize()
@@ -129,6 +151,23 @@ class General3D:
             gmsh.option.setNumber("Mesh.MeshSizeExtendFromBoundary", 0)
             gmsh.option.setNumber("Mesh.MeshSizeMax", h)
             gmsh.option.setNumber("Mesh.MeshSizeMin", 0.0)
+            self.graded_edges = []
+            if grading:
+                edges = self.singular_edges(gmsh)
+                self.graded_edges = edges
+                if edges:
+                    g, R = float(grading["g"]), 0.25 * self.a
+                    e = 1.0 - 1.0 / g
+                    hmin = max(h * (h / self.a) ** (g - 1), 1e-6 * self.a)
+                    fd = gmsh.model.mesh.field.add("Distance")
+                    gmsh.model.mesh.field.setNumbers(fd, "CurvesList", edges)
+                    gmsh.model.mesh.field.setNumber(fd, "Sampling", 100)
+                    fm = gmsh.model.mesh.field.add("MathEval")
+                    gmsh.model.mesh.field.setString(fm, "F", f"Max({hmin}, {h} * Min(1, (F{fd} / {R})^{e}))")
+                    gmsh.model.mesh.field.setAsBackgroundMesh(fm)
+            if algorithm3d:
+                gmsh.option.setNumber("Mesh.Algorithm3D", int(algorithm3d))
+                gmsh.option.setNumber("Mesh.Algorithm", 6)        # Frontal-Delaunay surfaces
             gmsh.option.setNumber("Mesh.ElementOrder", 2)
             gmsh.option.setNumber("Mesh.SecondOrderIncomplete", 0)
             gmsh.option.setNumber("Mesh.HighOrderOptimize", 1)
@@ -172,17 +211,17 @@ class General3D:
             out.append(np.nonzero(m)[0])
         return out, ~used
 
-    def solve(self, n, mms=None):
+    def solve(self, n, mms=None, grading=None, algorithm3d=None):
         from omar_pfem.verification_agent.remedy_preregister import _relaxed_invF
         with _relaxed_invF():
-            return self._solve(n, mms)
+            return self._solve(n, mms, grading, algorithm3d)
 
-    def _solve(self, n, mms):
+    def _solve(self, n, mms, grading=None, algorithm3d=None):
         import pypardiso
         import scipy.sparse as spr
         from omar_pfem.verification_agent.geometry3d_nh import _kin3
         t0 = time.time()
-        msh, el = self.build_mesh(n)
+        msh, el = self.build_mesh(n, grading, algorithm3d)
         mu, lam = self.mu, self.lame
         E3 = fem.ElementVector(el)
         io = 4
@@ -310,6 +349,7 @@ class General3D:
                 break
             nsteps *= 2
         row = {"n": n, "h_nominal": self.a / n, "element": "P2 tetrahedra", "n_elem": int(msh.t.shape[1]),
+               "grading": grading, "graded_edges": len(getattr(self, "graded_edges", [])),
                "n_dof": int(b.N), "load_steps": nsteps, "load_steps_tried": tried, "material": self.material}
         row["h"] = (self.volume / row["n_elem"]) ** (1 / 3)
         if u is None:
@@ -392,18 +432,118 @@ G3B_DESC = dict(G3_DESC, name="g3b_block_spherical_cavity_r15_posthoc",
 
 
 def run_test(which, levels, log=print):
-    desc = {"g1": G1_DESC, "g2": G2_DESC, "g3": G3_DESC, "g3b": G3B_DESC}[which]
+    desc = {"g1": G1_DESC, "g2": G2_DESC, "g3": G3_DESC, "g3b": G3B_DESC, "g4": G3_DESC, "g4_control": G3_DESC}[which]
     prob = General3D(desc)
     mms = manufactured(prob) if which == "g1" else None
+    grading = {"g": 2.5} if which == "g4" else None
     rows = []
     for n in levels:
-        r = prob.solve(n, mms)
+        r = prob.solve(n, mms, grading)
         rows.append(r)
         log(f"{which} n={n} dof={r['n_dof']} {r.get('wall_clock_s', 0):.1f} s " +
             " ".join(f"{k}={r[k]:.6g}" for k in ("L2", "H1", "strain_energy", "u_right", "u_right_top", "min_detF") if k in r))
         out = os.path.join(HERE, f"general3d_{which}.json")
         json.dump({"description": desc, "rows": rows}, open(out, "w"), indent=1, default=float)
     return rows
+
+
+# ------------------------------------------------------------------ verification pipeline -------
+MAX_DOF_3D = 450_000          # 15 GB machine: larger levels become cluster jobs (not run here)
+
+
+def verify(desc, log, levels=(4, 6, 8, 12, 16), grading_g=2.5, mms_levels=(4, 8, 12)):
+    """The stages of the autonomous loop for a general body (3 Dec):
+    M  singular edges (clamped faces meeting other faces) -> graded meshes with g (efficiency rule);
+    V  code verification: the manufactured neo-Hookean solution on the body itself, with its own
+       supports (clamped -> exact displacement, all other faces -> exact traction): PASS if the
+       orders between the two finest levels are L2 >= 2.5 and H1 >= 1.5;
+    S  solution verification: the five-level check of the framework on every quantity (strain
+       energy and point values), production family = Delaunay meshes;
+    X  cross-check: the same check on an independent mesh family (HXT algorithm); a quantity is
+       numerically verified only if both families pass with rate evidence and their limits agree
+       within the two uncertainties (crosscheck.decide).
+    Levels above MAX_DOF_3D unknowns are not run here (recorded as needing the cluster)."""
+    from omar_pfem.verification_agent import gates, trees
+    from omar_pfem.verification_agent.crosscheck import decide
+    prob = General3D(desc)
+    out = {"kind": "general 3D body", "levels": list(levels), "grading_g": grading_g}
+    # M
+    import gmsh
+    gmsh.initialize()
+    try:
+        gmsh.option.setNumber("General.Terminal", 0)
+        gmsh.model.add(prob.name)
+        prob._build(gmsh)
+        edges = prob.singular_edges(gmsh)
+    finally:
+        gmsh.finalize()
+    grading = {"g": grading_g} if edges else None
+    log.step("M", "code", "done", f"general body (CSG, {len(desc['geometry'])} operations), size {prob.a:g}, "
+             f"volume {prob.volume:.6g}; singular edges (clamped faces meeting other faces): {len(edges)}"
+             + (f"; graded toward them with g = {grading_g} (efficiency rule: g < 3 keeps the element "
+                "count proportional to the unknowns)" if edges else "; uniform meshes"))
+    # V
+    mms = manufactured(prob)
+    mrows = [prob.solve(n, mms, grading) for n in mms_levels]
+    import math
+    o = lambda a, b, k: math.log(a[k] / b[k]) / math.log(a["h"] / b["h"])
+    oL2, oH1 = o(mrows[-2], mrows[-1], "L2"), o(mrows[-2], mrows[-1], "H1")
+    vstat = "PASS" if (oL2 >= 2.5 and oH1 >= 1.5) else "FAIL"
+    log.step("V", "code", vstat, f"manufactured neo-Hookean solution on the body: L2 order {oL2:.2f}, "
+             f"H1 order {oH1:.2f} (levels {list(mms_levels)}; criterion 2.5 / 1.5)")
+    out["mms"] = {"rows": mrows, "orders": {"L2": oL2, "H1": oH1}, "verdict": vstat}
+    if vstat != "PASS":
+        return out
+    # S and X
+    fam = {}
+    for key, alg in (("production", None), ("independent", 10)):
+        rows = []
+        for n in levels:
+            r = prob.solve(n, None, grading, alg)
+            if r.get("failed"):
+                log.step("S", "code", "failed", f"{key} level {n}: Newton failed ({r.get('newton')})")
+                break
+            rows.append(r)
+            if r["n_dof"] > MAX_DOF_3D:
+                log.step("S", "code", "note", f"{key} level {n}: {r['n_dof']} unknowns; finer levels need the cluster")
+                break
+        fam[key] = rows
+        log.step("S", "code", "done", f"{key} family ({'HXT' if alg else 'Delaunay'} meshes): levels "
+                 f"{[r['n'] for r in rows]}, unknowns {[r['n_dof'] for r in rows]}")
+    qois = ["strain_energy"] + list(desc.get("points", {}))
+    verdicts, certified = {}, {}
+    for q in qois:
+        cp = trees.class_params("qoi_convergence_multilevel", trees.classify_qoi(q))
+        res = {}
+        for key, rows in fam.items():
+            if len(rows) < 5:
+                res[key] = {"verdict": "INCONCLUSIVE", "reason": f"{len(rows)} levels"}
+                continue
+            g = gates.multilevel_convergence_gate([r["h"] for r in rows], [r[q] for r in rows],
+                                                  band_tol=cp["band_tol"], gci_tol=cp["gci_tol"], order_window=(0.5, 5))
+            res[key] = {k: g.get(k) for k in ("verdict", "evidence", "fit_limit", "fit_order", "uncertainty_fine")}
+        p_, i_ = res["production"], res["independent"]
+        final = "INCONCLUSIVE"
+        if p_.get("verdict") == "PASS" and p_.get("evidence") == "rate":
+            if i_.get("verdict") == "PASS" and i_.get("evidence") == "rate":
+                sc = abs(p_["fit_limit"])
+                st, gap = decide(p_["fit_limit"], p_["uncertainty_fine"], i_["fit_limit"], i_["uncertainty_fine"] * sc, sc)
+                res["crosscheck"], res["gap_rel"] = st, gap
+                if st == "cross_checked":
+                    final = "CERTIFIED"
+                    certified[q] = {"limit": p_["fit_limit"], "U": p_["uncertainty_fine"],
+                                    "U_abs": abs(p_["fit_limit"] * p_["uncertainty_fine"]), "finest": fam["production"][-1][q]}
+            else:
+                res["crosscheck"] = "independent_unconverged"
+        res["final"] = final
+        verdicts[q] = res
+        log.step("X", "code", final, f"{q}: production {p_.get('verdict')} ({p_.get('evidence')}, order "
+                 f"{p_.get('fit_order')}), independent {i_.get('verdict')} ({i_.get('evidence')}); "
+                 f"cross-check {res.get('crosscheck')}" + (f", limit {certified[q]['limit']:.6g} +- {certified[q]['U_abs']:.2g}"
+                                                          if q in certified else ""))
+    out.update(families={k: v for k, v in fam.items()}, verdicts=verdicts, certified_info=certified,
+               final={"certified": sorted(certified), "open": sorted(set(qois) - set(certified))})
+    return out
 
 
 if __name__ == "__main__":

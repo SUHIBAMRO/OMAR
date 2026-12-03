@@ -56,5 +56,32 @@
   "five_level_gate": "FAIL (evidence rate, fitted order 1.04)",
   "levels_4_to_32_gate_posthoc": "PASS (rate, order 1.64)",
   "conclusion": "the tangency was not the cause: the same behaviour without it; the coarsest level is pre-asymptotic and the clamped base meets free faces along edges (edge singularities); general bodies need edge grading or finer levels"
+ },
+ "G4": {
+  "prediction": "G3 body with edge grading (g = 2.5), levels 4-16: strain energy passes the five-level check with rate evidence and order in (0.5, 5)",
+  "levels": [
+   4,
+   6,
+   8,
+   12,
+   16
+  ],
+  "unknowns": [
+   8364,
+   24090,
+   48819,
+   128592,
+   253716
+  ],
+  "strain_energy": [
+   1.5693717262773097,
+   1.58219871358396,
+   1.5850202223422767,
+   1.5881618935701889,
+   1.589006568352016
+  ],
+  "gate": "PASS, rate, fitted order 2.58 (leave-one-out 1.55-2.74), limit 1.58984, U_fine 0.10%",
+  "confirmed": true,
+  "u_right_top": "PASS band only (no rate evidence)"
  }
 }
