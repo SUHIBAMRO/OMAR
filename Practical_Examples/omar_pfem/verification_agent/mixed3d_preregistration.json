@@ -1,0 +1,19 @@
+{
+ "name": "Mixed displacement-pressure formulation in 3D for nearly incompressible neo-Hookean material (reply of 30 Nov: 'subsequently address near-incompressibility'; extends mixed2d to 3D)",
+ "frozen_utc": "2026-12-03T19:35:29.759692",
+ "status": "frozen before mixed3d.py was written; written after the 2D results (mixed2d_score.json), whose outcomes informed X2 and X3",
+ "formulation": "two-field perturbed Lagrangian W(u, p) = mu/2 (tr C - 3 - 2 ln J) + p ln J - p^2 / (2 lam), 3D; Taylor-Hood P2/P1 tetrahedra; Newton with load stepping (4 steps, doubled on failure up to 64); displacement-only P2 tetrahedra with the same mesh, loads and Newton loop for comparison",
+ "manufactured_solution": "u = curl of a vector potential (divergence-free to first order) on a 10 x 10 x 10 cube, amplitude for a peak Green-Lagrange strain (Frobenius norm) of 5%; independent bounded exact pressure p_e = 0.5 mu cos cos cos; constraint source g = ln J(u_e) - p_e / lam (as the 2D amendment); clamped (exact displacement) on x = 0, exact nominal traction elsewhere",
+ "mesh": "structured cube n x n x n, 6 tetrahedra per cell",
+ "levels": [
+  4,
+  8,
+  12
+ ],
+ "predictions": {
+  "X1": "nu = 0.4999, mixed: observed orders between levels 8 and 12: L2(u) >= 2.5, H1(u) >= 1.5, L2(p) >= 1.5",
+  "X2": "nu = 0.4999: the relative L2 pressure error of the mixed formulation is at least 10 times smaller than that of the displacement-only formulation (p = lam (ln J - g)) at every level where both converge",
+  "X3": "nu = 0.4999: the mixed formulation converges with at most 8 load steps at every level",
+  "X4": "nu = 0.3: the H1 displacement errors of the two formulations agree within a factor 3 at every level"
+ }
+}

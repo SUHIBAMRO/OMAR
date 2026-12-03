@@ -83,5 +83,73 @@
   "gate": "PASS, rate, fitted order 2.58 (leave-one-out 1.55-2.74), limit 1.58984, U_fine 0.10%",
   "confirmed": true,
   "u_right_top": "PASS band only (no rate evidence)"
+ },
+ "G4_control": {
+  "note": "descriptive comparison, no prediction; error relative to the G4 limit 1.58984 (itself +-0.10%)",
+  "uniform": [
+   {
+    "level": 4,
+    "unknowns": 1416,
+    "strain_energy": 1.510137431261105,
+    "rel_error_vs_G4_limit": 0.05013244649706572
+   },
+   {
+    "level": 6,
+    "unknowns": 3348,
+    "strain_energy": 1.5481739895181068,
+    "rel_error_vs_G4_limit": 0.026207675289270038
+   },
+   {
+    "level": 8,
+    "unknowns": 7032,
+    "strain_energy": 1.5601782187760573,
+    "rel_error_vs_G4_limit": 0.018657085759537173
+   },
+   {
+    "level": 12,
+    "unknowns": 18345,
+    "strain_energy": 1.5709175650880627,
+    "rel_error_vs_G4_limit": 0.011902100155951056
+   },
+   {
+    "level": 16,
+    "unknowns": 38487,
+    "strain_energy": 1.576917232387769,
+    "rel_error_vs_G4_limit": 0.008128344746786476
+   }
+  ],
+  "graded": [
+   {
+    "level": 4,
+    "unknowns": 8364,
+    "strain_energy": 1.5693717262773097,
+    "rel_error_vs_G4_limit": 0.012874423666966672
+   },
+   {
+    "level": 6,
+    "unknowns": 24090,
+    "strain_energy": 1.58219871358396,
+    "rel_error_vs_G4_limit": 0.004806324168494913
+   },
+   {
+    "level": 8,
+    "unknowns": 48819,
+    "strain_energy": 1.5850202223422767,
+    "rel_error_vs_G4_limit": 0.003031611770821785
+   },
+   {
+    "level": 12,
+    "unknowns": 128592,
+    "strain_energy": 1.5881618935701889,
+    "rel_error_vs_G4_limit": 0.0010555190646927004
+   },
+   {
+    "level": 16,
+    "unknowns": 253716,
+    "strain_energy": 1.589006568352016,
+    "rel_error_vs_G4_limit": 0.0005242235998489386
+   }
+  ],
+  "reading": "uniform level 16 (38,487 unknowns) 0.81%; graded level 6 (24,090) 0.48%, level 8 (48,819) 0.30%: grading reaches a given error with roughly 2-4x fewer unknowns on this body"
  }
 }
