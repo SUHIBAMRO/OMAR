@@ -197,7 +197,10 @@ def _gen_one(args):
     warnings.filterwarnings("ignore")
     from omar_pfem.verification_agent import no_data as D
     cls, p, n, mesh = args
-    s = solve(cls, p, n, mesh)
+    try:
+        s = solve(cls, p, n, mesh)
+    except RuntimeError as ex:                     # 3 Dec: recorded and excluded, see run()
+        return None, str(ex)[:200]
     x, e, u = D.nodal(s)
     return x, e.astype(np.int32), u, s["seconds"], s["load_steps"], s["qois"]
 
@@ -271,7 +274,7 @@ def run(cls, n_train=100, n_test=25, log=print):
         f_split = os.path.join(out, f"{split}.npz")
         if os.path.exists(f_split):                # resume: a completed split is kept
             z = np.load(f_split)
-            if len(z["params"]) == n and np.allclose(z["params"], P):
+            if len(z["params"]) == n and np.allclose(z["params"], P):     # (exclusions: regenerate)
                 man["splits"][split] = {"n": n, "seed": seed, "cpu_seconds_total": float(z["seconds"].sum()),
                                         "cpu_seconds_per_sample": float(z["seconds"].mean()),
                                         "load_steps_max": int(z["load_steps"].max()), "reused": True}
@@ -280,8 +283,19 @@ def run(cls, n_train=100, n_test=25, log=print):
         arr, secs, steps, q = {}, [], [], {}
         from concurrent.futures import ProcessPoolExecutor
         args = [(cls, p, pil["reference"]["level"], pil["reference"]["mesh"]) for p in P]
+        failed, kept = [], []
         with ProcessPoolExecutor(max_workers=WORKERS, mp_context=_mp.get_context("spawn")) as ex:     # 3 Dec: parallel; each sample timed in its process
-            for i, (x, e, u, sec, st, qq) in enumerate(ex.map(_gen_one, args)):
+            for j, res in enumerate(ex.map(_gen_one, args)):
+                if res[0] is None:
+                    # 3 Dec rule (after class E sample 70 failed with 64 load steps, before any training on
+                    # E): a sample whose reference solve fails is excluded and listed in the manifest
+                    failed.append({"index": j, "params": dict(zip(CLASSES[cls]["names"], map(float, P[j]))),
+                                   "error": res[1]})
+                    log(f"{cls} {split} sample {j} EXCLUDED: {res[1]}")
+                    continue
+                x, e, u, sec, st, qq = res
+                i = len(kept)
+                kept.append(j)
                 arr[f"nodes_{i}"], arr[f"elements_{i}"], arr[f"u_{i}"] = x, e, u
                 secs.append(sec)
                 steps.append(st)
@@ -289,11 +303,12 @@ def run(cls, n_train=100, n_test=25, log=print):
                     q.setdefault(k, []).append(v)
                 if i % 25 == 0:
                     log(f"{cls} {split} {i}/{n}: {sec:.2f} s, {len(x)} nodes")
-        np.savez_compressed(os.path.join(out, f"{split}.npz"), params=P, seconds=np.array(secs),
+        np.savez_compressed(os.path.join(out, f"{split}.npz"), params=P[kept], seconds=np.array(secs),
                             load_steps=np.array(steps), level=pil["reference"]["level"],
                             mesh=pil["reference"]["mesh"],
                             **{k: np.array(v) for k, v in q.items()}, **arr)
-        man["splits"][split] = {"n": n, "seed": seed, "cpu_seconds_total": float(sum(secs)),
+        man["splits"][split] = {"n": len(kept), "n_requested": n, "excluded": failed, "seed": seed,
+                                "cpu_seconds_total": float(sum(secs)),
                                 "cpu_seconds_per_sample": float(np.mean(secs)),
                                 "load_steps_max": int(max(steps))}
     man["status"] = "generated"
