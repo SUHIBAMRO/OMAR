@@ -1,0 +1,94 @@
+{
+ "class": "C_nh_l_bracket",
+ "definition": {
+  "names": [
+   "t1",
+   "t2",
+   "nu",
+   "ty"
+  ],
+  "box": {
+   "t1": [
+    2.0,
+    5.0
+   ],
+   "t2": [
+    2.0,
+    5.0
+   ],
+   "nu": [
+    0.2,
+    0.45
+   ],
+   "ty": [
+    -0.15,
+    -0.02
+   ]
+  },
+  "main": [
+   "t1",
+   "ty"
+  ],
+  "text": "L-bracket 10 x 10 with arm thicknesses t1 (horizontal) and t2 (vertical), clamped at the top of the vertical arm, traction ty on the end of the horizontal arm, E = 50; re-entrant corner at (t2, t1)"
+ },
+ "material": "compressible neo-Hookean, plane strain",
+ "element": "P2 (quadratic triangles)",
+ "solver": "scikit-fem + PARDISO, Newton, 4 load steps (8, 16 if needed)",
+ "code_fingerprint": "53da449eac12279d6d3fd1cf19ad372df6e71c32af5bc36615bc95e1edd6a98d",
+ "evidence": {
+  "criterion": 0.0001,
+  "reference": {
+   "mesh": "graded",
+   "level": 32
+  },
+  "candidates_tried": [
+   {
+    "mesh": "uniform",
+    "level": 16,
+    "worst": 0.004910452381534284,
+    "adequate": false,
+    "samples": 1
+   },
+   {
+    "mesh": "graded",
+    "level": 16,
+    "worst": 0.00012413562689462474,
+    "adequate": false,
+    "samples": 1
+   },
+   {
+    "mesh": "uniform",
+    "level": 32,
+    "worst": 0.002309558771118072,
+    "adequate": false,
+    "samples": 1
+   },
+   {
+    "mesh": "graded",
+    "level": 32,
+    "worst": 1.2241300969554123e-05,
+    "adequate": true,
+    "samples": 10
+   }
+  ]
+ },
+ "pilot_seconds": 3352.2245507240295,
+ "splits": {
+  "test": {
+   "n": 25,
+   "seed": 1,
+   "cpu_seconds_total": 404.34883916199396,
+   "cpu_seconds_per_sample": 16.17395356647976,
+   "load_steps_max": 4
+  },
+  "train": {
+   "n": 100,
+   "seed": 0,
+   "cpu_seconds_total": 1828.5681595269944,
+   "cpu_seconds_per_sample": 18.285681595269942,
+   "load_steps_max": 8
+  }
+ },
+ "status": "generated",
+ "wall_seconds": 6017.3107805252075
+}

@@ -67,7 +67,7 @@ CLASSES = {
                   "description": _cook, "main": ("H", "F"),
                   "text": "Cook-type tapered panel: clamped edge 0 <= y <= a at x = 0, loaded edge a <= y <= a + H at x = 48, total shear force F, E = 1"},
     "C_nh_l_bracket": {"names": ("t1", "t2", "nu", "ty"),
-                       "box": {"t1": (2.0, 5.0), "t2": (2.0, 5.0), "nu": (0.2, 0.45), "ty": (-0.4, -0.05)},
+                       "box": {"t1": (2.0, 5.0), "t2": (2.0, 5.0), "nu": (0.2, 0.45), "ty": (-0.15, -0.02)},     # 3 Dec: narrowed from (-0.4, -0.05) before any data: tip deflection up to ~2/3 of the arm length made the fine graded pilot solves restart Newton repeatedly
                        "description": _l_bracket, "main": ("t1", "ty"),
                        "text": "L-bracket 10 x 10 with arm thicknesses t1 (horizontal) and t2 (vertical), clamped at the top of the vertical arm, traction ty on the end of the horizontal arm, E = 50; re-entrant corner at (t2, t1)"},
 }
