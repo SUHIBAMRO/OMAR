@@ -1,0 +1,16 @@
+{
+ "name": "General 3D geometry and meshing for compressible neo-Hookean material (reply of 30 Nov, point b)",
+ "frozen_utc": "2026-12-03T13:28:31.468107",
+ "status": "frozen before any solve with general3d.py",
+ "module": "general3d.py: constructive solid geometry (boxes, cylinders, spheres; union, cut, intersection) with gmsh OpenCASCADE, quadratic tetrahedra, faces selected by plane, cylinder or sphere, compressible neo-Hookean or linear elastic, Newton with load stepping",
+ "tests": {
+  "G1_code_verification": "manufactured neo-Hookean solution (peak Green-Lagrange strain about 10%) on a box with a cylindrical hole and a spherical cavity cut from it; quadratic tetrahedra at levels 2, 4, 8 (and 12 if affordable); clamped faces get the exact displacement, all others the exact traction",
+  "G2_cross_check": "the verified 3D plane-strain neo-Hookean plate with a hole (extruded solver, strain energy 0.951497, u_right 0.194095) described as a box minus a cylinder in general3d",
+  "G3_new_geometry": "a geometry that is not an extruded section: a block 10 x 10 x 4 with a spherical cavity of radius 2 centred at (0, 0, 2) cut from a corner quarter (symmetry on x = 0 and y = 0), clamped at z = 0, traction on x = 10"
+ },
+ "predictions": {
+  "G1": "observed orders between the two finest levels: L2 >= 2.5 and H1 >= 1.5 (P2 tetrahedra: 3 and 2 asymptotically)",
+  "G2": "at the finest affordable level the strain energy agrees with the verified value 0.951497 within 1e-3 relative, and u_right with 0.194095 within 1e-3",
+  "G3": "the strain energy of G3 passes the five-level convergence check of the framework with an observed order in (0.5, 5), or, with fewer levels, its successive differences decrease monotonically"
+ }
+}
