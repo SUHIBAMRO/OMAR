@@ -63,7 +63,7 @@ CLASSES = {
                         "description": _plate_hole, "main": ("r", "tx"),
                         "text": "quarter plate 10 x 10 with a circular hole of radius r at the corner, symmetry on the cut edges, dead tractions tx, ty"},
     "B_nh_cook": {"names": ("a", "H", "nu", "F"),
-                  "box": {"a": (36.0, 52.0), "H": (8.0, 24.0), "nu": (0.2, 0.45), "F": (0.02, 0.2)},
+                  "box": {"a": (36.0, 52.0), "H": (8.0, 24.0), "nu": (0.2, 0.45), "F": (0.02, 0.1)},     # 3 Dec: narrowed from (0.02, 0.2) before any data: at F = 0.2 the finest graded pilot mesh (level 64) inverts elements at the loaded corner and Newton fails with 16 load steps
                   "description": _cook, "main": ("H", "F"),
                   "text": "Cook-type tapered panel: clamped edge 0 <= y <= a at x = 0, loaded edge a <= y <= a + H at x = 48, total shear force F, E = 1"},
     "C_nh_l_bracket": {"names": ("t1", "t2", "nu", "ty"),
