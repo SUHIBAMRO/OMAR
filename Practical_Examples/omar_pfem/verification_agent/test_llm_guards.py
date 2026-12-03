@@ -1748,3 +1748,27 @@ def test_fem_selector_element_by_accuracy():
     assert FS.choose_element("neo_hookean", 1e-2)["element"] == "P1"
     assert FS.choose_element("neo_hookean", 1e-4)["element"] == "P2"
     assert FS.choose_element("linear_elastic", 5e-5)["at_accuracy"] == 1e-5
+
+
+def test_definition3d_general_body_conversion_and_tracing():
+    """3 Dec: general 3D bodies (CSG) from a paper: conversion, validation and number tracing."""
+    from omar_pfem.verification_agent import definition3d as D3
+    from omar_pfem.verification_agent import general3d as GG
+    m = {"name": "block_cavity", "material": "neo_hookean", "E": 50.0, "nu": 0.3,
+         "geometry": [{"op": "add", "kind": "box", "params": [0, 0, 0, 10, 10, 4]},
+                      {"op": "cut", "kind": "sphere", "params": [0, 0, 2, 2]}],
+         "bcs": [{"select": "plane_z", "params": [0], "type": "clamped", "t": []},
+                 {"select": "plane_x", "params": [10], "type": "traction", "t": [1.0, 0.0]}],
+         "points": [{"name": "u_corner", "x": 10, "y": 0, "z": 4, "component": "x"}]}
+    d = D3.to_general3d(m)
+    assert d["bcs"][0]["select"] == {"plane": ["z", 0]} and d["bcs"][1]["t"] == [1.0, 0.0, 0.0]
+    assert GG.validate(d) == []
+    text = "A block of 10 x 10 x 4 mm with a spherical cavity of radius 2 mm, E = 50 MPa, nu = 0.3, traction 1 MPa."
+    unsup, flagged = D3.trace_general(d, text, [])
+    assert unsup == [] and flagged == []
+    unsup, _ = D3.trace_general(d, text.replace("radius 2 mm", "radius 3 mm"), [])
+    assert unsup == []          # 2 is not stated any more, but it is half of the stated 4
+    d2 = dict(d, geometry=d["geometry"] + [{"op": "cut", "shape": {"cylinder": [5, 5, 0, 0, 0, 4, 1.7]}}])
+    unsup, _ = D3.trace_general(d2, text, [])
+    assert any("1.7" in u for u in unsup)
+    assert "geometry" in D3.GENERAL_SCHEMA["properties"]["description"]["required"]
