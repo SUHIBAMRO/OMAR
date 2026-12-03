@@ -1,0 +1,12 @@
+{
+ "name": "Element choice on the GPU (torch-fem direct) against the CPU baseline on the same node",
+ "frozen_utc": "2026-12-03T13:46:52.439446",
+ "status": "frozen before any GPU run of the element study; the CPU element study (E1-E4) is known",
+ "elements": "P1, P2, Q1 (torch-fem has no 9-node quadrilateral); levels as element_study_preregistration.json",
+ "measure": "time to a strain-energy accuracy target (log-log interpolation), as the CPU study",
+ "predictions": {
+  "GE1": "on the GPU (torch-fem direct) the cheapest element at 1e-2 is a linear element on both problems",
+  "GE2": "on the GPU the cheapest element at 1e-4 is P2 on both problems",
+  "GE3": "at 1e-4, the GPU (torch-fem direct, best element) is slower than the CPU baseline (best element) on the linear plate and faster on the neo-Hookean plate"
+ }
+}

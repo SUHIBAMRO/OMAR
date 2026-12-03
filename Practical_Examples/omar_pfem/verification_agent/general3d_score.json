@@ -1,0 +1,47 @@
+{
+ "G1": {
+  "orders_L2": [
+   3.371686966260174,
+   3.2330366916789584,
+   3.2114960545135127
+  ],
+  "orders_H1": [
+   2.1201365142475366,
+   2.171055119483146,
+   2.0865567330512955
+  ],
+  "confirmed": true
+ },
+ "G2": {
+  "level": 32,
+  "strain_energy": 0.9514660881623912,
+  "rel_diff_energy": 3.2654705097674776e-05,
+  "u_right": 0.19407917886330256,
+  "rel_diff_u_right": 7.943433176833901e-05,
+  "verified_reference": {
+   "strain_energy": 0.9514971590215203,
+   "u_right": 0.19409459663788634,
+   "source": "autonomous_runs/nh_plate_hole_3d_pe (extruded solver)"
+  },
+  "confirmed": true
+ },
+ "G3": {
+  "strain_energy": [
+   1.4955720056384827,
+   1.5101374312611169,
+   1.5601782187760525,
+   1.5769172323877685,
+   1.5846493960714052
+  ],
+  "h": [
+   1.7123438614355986,
+   1.226998113861793,
+   0.6768431924958874,
+   0.36708696824696896,
+   0.1869473662398763
+  ],
+  "five_level_gate": "FAIL (fitted order 0.89, no rate evidence)",
+  "confirmed": false,
+  "diagnosis_posthoc": "the cavity (centre z = 2, radius 2) touches the clamped base z = 0 in one point (degenerate tangency of the test design); the clamped base also meets free faces along edges (edge singularities); the coarsest level is pre-asymptotic"
+ }
+}

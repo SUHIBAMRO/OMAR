@@ -36,6 +36,68 @@ def level(prob, n, element):
     return {"msh": msh, "bv": bv, "D": D, "fext": fext, "n_dof": int(bv.N)}
 
 
+def level_tf(prob, n, element):
+    """A level in torch-fem form (nodes, elements, vector-dof map, constraints, forces) for P1, Q1
+    (vertices of the quadratic gmsh mesh) and P2 (gpu_fem_assessment.level). torch-fem has no
+    9-node quadrilateral (its Quad2 is the 8-node serendipity element), so Q2 is not run on the GPU."""
+    from omar_pfem.verification_agent import gpu_fem_assessment as GA
+    if element == "P2":
+        return GA.level(prob, n)
+    import skfem as fem
+    L = level(prob, n, element)
+    msh, bv = L["msh"], L["bv"]
+    bs = fem.Basis(msh, fem.ElementTriP1() if element == "P1" else fem.ElementQuad1())
+    nodes, elems = bs.doflocs.T.copy(), bs.element_dofs.T.copy()         # used vertices only
+    vmap = np.zeros((bs.N, 2), int)
+    for i in range(elems.shape[1]):
+        vmap[bs.element_dofs[i], 0] = bv.element_dofs[2 * i]
+        vmap[bs.element_dofs[i], 1] = bv.element_dofs[2 * i + 1]
+    # torch-fem needs counter-clockwise elements (gmsh / scikit-fem orientation varies)
+    v = nodes[elems]
+    area = 0.5 * ((v[:, 1, 0] - v[:, 0, 0]) * (v[:, 2, 1] - v[:, 0, 1]) - (v[:, 2, 0] - v[:, 0, 0]) * (v[:, 1, 1] - v[:, 0, 1]))
+    flip = area < 0
+    elems[flip] = elems[flip][:, ::-1]
+    fixed = np.zeros((nodes.shape[0], 2), bool)
+    fixed.flat[np.isin(vmap.ravel(), L["D"]).nonzero()[0]] = True
+    return dict(L, nodes=nodes, elements=elems, vmap=vmap, fixed=fixed, forces=L["fext"][vmap])
+
+
+def run_gpu(device="cuda", log=print):
+    """The element study on the GPU with torch-fem (direct), and the CPU baseline on the same node."""
+    from omar_pfem.verification_agent import gpu_fem_assessment as GA
+    pre = json.load(open(os.path.join(HERE, "element_study_preregistration.json")))
+    rows = []
+    for name, src in PROBLEMS.items():
+        prob, ref = GA.problem(src)
+        for el in ("P1", "P2", "Q1"):
+            try:
+                GA.solve_torchfem(prob, level_tf(prob, 4, el), device)           # warm-up
+            except Exception as e:
+                log(f"warm-up {name} {el}: {e!s:.100}")
+            for n in pre["levels"][el]:
+                for impl in ("torchfem_direct", "skfem_pardiso_cpu"):
+                    try:
+                        L = level_tf(prob, n, el)
+                        if impl == "torchfem_direct":
+                            u, meta = GA.solve_torchfem(prob, L, device)
+                        else:
+                            u, meta = GA.solve_skfem_pardiso(prob, L)
+                        q = GA.qois(prob, L, u)
+                    except Exception as e:
+                        rows.append({"problem": name, "element": el, "n": n, "impl": impl,
+                                     "failed": f"{type(e).__name__}: {e!s:.150}"})
+                        continue
+                    err = {k: abs(q[k] - ref[k]["value"]) / abs(ref[k]["value"]) for k in ref if k in q}
+                    rows.append({"problem": name, "element": el, "n": n, "impl": impl, "n_dof": int(L["bv"].N),
+                                 "seconds": meta["seconds"], "rel_err": err})
+                    log(f"{name} {el} n={n} {impl} {meta['seconds']:.3f} s energy {err.get('strain_energy', float('nan')):.2e}")
+    out = os.path.join(HERE, "cluster_jobs", "element_study_gpu_result.json")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    json.dump({"device": device, "rows": rows}, open(out, "w"), separators=(",", ":"), default=float)
+    log(f"wrote {out}")
+    return rows
+
+
 def run(log=print):
     from omar_pfem.verification_agent import gpu_fem_assessment as GA
     pre = json.load(open(os.path.join(HERE, "element_study_preregistration.json")))
@@ -133,7 +195,9 @@ def score(path=None, out_name="element_study_score.json"):
 if __name__ == "__main__":
     import warnings
     warnings.filterwarnings("ignore")
-    if sys.argv[1] == "retimed_score":
+    if sys.argv[1] == "run_gpu":
+        run_gpu(sys.argv[2] if len(sys.argv) > 2 else "cuda")
+    elif sys.argv[1] == "retimed_score":
         score(OUT.replace(".json", "_retimed.json"), "element_study_score_retimed_posthoc.json")
     else:
         {"run": run, "score": score, "retime": retime}[sys.argv[1]]()

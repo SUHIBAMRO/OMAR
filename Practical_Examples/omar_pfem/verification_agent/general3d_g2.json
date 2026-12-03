@@ -1,0 +1,168 @@
+{
+ "description": {
+  "name": "g2_plate_hole_csg",
+  "dim": 3,
+  "material": "neo_hookean",
+  "E": 50.0,
+  "nu": 0.3,
+  "geometry": [
+   {
+    "op": "add",
+    "shape": {
+     "box": [
+      0,
+      0,
+      0,
+      10,
+      10,
+      1
+     ]
+    }
+   },
+   {
+    "op": "cut",
+    "shape": {
+     "cylinder": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1
+     ]
+    }
+   }
+  ],
+  "bcs": [
+   {
+    "select": {
+     "plane": [
+      "x",
+      0
+     ]
+    },
+    "type": "symmetry"
+   },
+   {
+    "select": {
+     "plane": [
+      "y",
+      0
+     ]
+    },
+    "type": "symmetry"
+   },
+   {
+    "select": {
+     "plane": [
+      "z",
+      0
+     ]
+    },
+    "type": "symmetry"
+   },
+   {
+    "select": {
+     "plane": [
+      "z",
+      1
+     ]
+    },
+    "type": "symmetry"
+   },
+   {
+    "select": {
+     "plane": [
+      "x",
+      10
+     ]
+    },
+    "type": "traction",
+    "t": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "points": {
+   "u_right": [
+    10,
+    0,
+    0,
+    "x"
+   ]
+  }
+ },
+ "rows": [
+  {
+   "n": 4,
+   "h_nominal": 2.500000050000002,
+   "element": "P2 tetrahedra",
+   "n_elem": 199,
+   "n_dof": 1353,
+   "load_steps": 4,
+   "load_steps_tried": [
+    4
+   ],
+   "material": "neo_hookean",
+   "h": 0.7929409360465609,
+   "min_detF": 0.9888296070810673,
+   "strain_energy": 0.9503780626918794,
+   "u_right": 0.19357454185419873,
+   "wall_clock_s": 0.7400550842285156
+  },
+  {
+   "n": 8,
+   "h_nominal": 1.250000025000001,
+   "element": "P2 tetrahedra",
+   "n_elem": 608,
+   "n_dof": 3885,
+   "load_steps": 4,
+   "load_steps_tried": [
+    4
+   ],
+   "material": "neo_hookean",
+   "h": 0.5464586919036023,
+   "min_detF": 0.9892871878820626,
+   "strain_energy": 0.9511581024899899,
+   "u_right": 0.19393459350726291,
+   "wall_clock_s": 1.4056463241577148
+  },
+  {
+   "n": 16,
+   "h_nominal": 0.6250000125000005,
+   "element": "P2 tetrahedra",
+   "n_elem": 2072,
+   "n_dof": 13005,
+   "load_steps": 4,
+   "load_steps_tried": [
+    4
+   ],
+   "material": "neo_hookean",
+   "h": 0.36312984776812407,
+   "min_detF": 0.9884227208071352,
+   "strain_energy": 0.9512962756668126,
+   "u_right": 0.19399658445517143,
+   "wall_clock_s": 5.594640016555786
+  },
+  {
+   "n": 32,
+   "h_nominal": 0.31250000625000024,
+   "element": "P2 tetrahedra",
+   "n_elem": 17553,
+   "n_dof": 87585,
+   "load_steps": 4,
+   "load_steps_tried": [
+    4
+   ],
+   "material": "neo_hookean",
+   "h": 0.17813178246491929,
+   "min_detF": 0.98841931982834,
+   "strain_energy": 0.9514660881623912,
+   "u_right": 0.19407917886330256,
+   "wall_clock_s": 74.5848069190979
+  }
+ ]
+}

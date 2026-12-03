@@ -383,8 +383,16 @@ G3_DESC = {"name": "g3_block_spherical_cavity", "dim": 3, "material": "neo_hooke
            "points": {"u_right_top": [10, 0, 4, "x"]}}
 
 
+# POST HOC (3 Dec, after G3 failed the five-level check): in G3 the cavity (centre z = 2, radius 2)
+# touches the clamped base z = 0 in one point, a degenerate tangency of the test design; the variant
+# has radius 1.5 (no contact with any face). Labelled post hoc; G3 stays refuted.
+G3B_DESC = dict(G3_DESC, name="g3b_block_spherical_cavity_r15_posthoc",
+                geometry=[{"op": "add", "shape": {"box": [0, 0, 0, 10, 10, 4]}},
+                          {"op": "cut", "shape": {"sphere": [0, 0, 2, 1.5]}}])
+
+
 def run_test(which, levels, log=print):
-    desc = {"g1": G1_DESC, "g2": G2_DESC, "g3": G3_DESC}[which]
+    desc = {"g1": G1_DESC, "g2": G2_DESC, "g3": G3_DESC, "g3b": G3B_DESC}[which]
     prob = General3D(desc)
     mms = manufactured(prob) if which == "g1" else None
     rows = []

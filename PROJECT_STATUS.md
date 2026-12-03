@@ -26677,3 +26677,18 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   FEM level 3: 0.11%, 3.0% -> at matched field error FEM is also better on the point values.
 - 2026-12-03 Update (8 pages) and email draft now include the class-A neural-operator result; claims 82/82;
   master record updated (section 15, "Class A result"). Waiting: job 3441871 (classes B, C).
+- 2026-12-03 GENERAL 3D GEOMETRY (point b): general3d.py = CSG (box/cylinder/sphere, add/cut/intersect) with
+  gmsh OpenCASCADE, quadratic tetrahedra, face selectors (plane/cylinder/sphere), NH or linear, Newton
+  with load stepping. Pre-registered general3d_preregistration.json. G1 MMS TRUE: orders L2 3.37/3.23/3.21,
+  H1 2.12/2.17/2.09 (levels 4-16; level 2 fails the inverse isoparametric map on the curved surfaces).
+  G2 TRUE: CSG plate with hole vs verified extruded value at level 32: strain energy 0.951466 vs 0.951497
+  (3.3e-5), u_right 0.194079 vs 0.194095 (7.9e-5). G3 FALSE: block with spherical cavity, five-level
+  gate FAIL (energies 1.4956, 1.5101, 1.5602, 1.5769, 1.5846; fitted order 0.89). Diagnosis (post hoc): the
+  cavity touches the clamped base in one point (tangency), clamped base meets free faces (edge
+  singularities), level 2 pre-asymptotic. POST HOC variant g3b (radius 1.5) running. general3d_score.json.
+  definition3d: GENERAL_SCHEMA / GENERAL_PROMPT / to_general3d / trace_general / define3d_general (CSG
+  bodies from papers), offline test; no LLM run yet (needs approval for cost).
+- 2026-12-03 GPU ELEMENT STUDY PREPARED: element_study.level_tf / run_gpu (P1, P2, Q1 with torch-fem direct;
+  torch-fem vs scikit-fem agree to <= 1e-6; Q2 9-node not in torch-fem); pre-registration
+  element_study_gpu_preregistration.json (GE1-GE3); bundle transfer/element_study_gpu.tar.gz md5
+  cb5119614466fc4f4cb8e7c0462e2174 + transfer/element_study_gpu.md. NOT submitted.

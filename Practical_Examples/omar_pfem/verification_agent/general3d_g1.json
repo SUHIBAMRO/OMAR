@@ -1,0 +1,136 @@
+{
+ "description": {
+  "name": "g1_mms_body",
+  "dim": 3,
+  "material": "neo_hookean",
+  "E": 50.0,
+  "nu": 0.3,
+  "geometry": [
+   {
+    "op": "add",
+    "shape": {
+     "box": [
+      0,
+      0,
+      0,
+      4,
+      3,
+      2
+     ]
+    }
+   },
+   {
+    "op": "cut",
+    "shape": {
+     "cylinder": [
+      2,
+      1.5,
+      0,
+      0,
+      0,
+      2,
+      0.6
+     ]
+    }
+   },
+   {
+    "op": "cut",
+    "shape": {
+     "sphere": [
+      4,
+      3,
+      2,
+      0.8
+     ]
+    }
+   }
+  ],
+  "bcs": [
+   {
+    "select": {
+     "plane": [
+      "x",
+      0
+     ]
+    },
+    "type": "clamped"
+   },
+   {
+    "select": {
+     "plane": [
+      "z",
+      0
+     ]
+    },
+    "type": "clamped"
+   }
+  ],
+  "points": {}
+ },
+ "rows": [
+  {
+   "n": 4,
+   "h_nominal": 1.0000000500000001,
+   "element": "P2 tetrahedra",
+   "n_elem": 292,
+   "n_dof": 1914,
+   "load_steps": 4,
+   "load_steps_tried": [
+    4
+   ],
+   "material": "neo_hookean",
+   "h": 0.4189377863128855,
+   "L2": 0.0066918704854243985,
+   "H1": 0.05905617834414383,
+   "wall_clock_s": 1.210907220840454
+  },
+  {
+   "n": 8,
+   "h_nominal": 0.5000000250000001,
+   "element": "P2 tetrahedra",
+   "n_elem": 1100,
+   "n_dof": 6411,
+   "load_steps": 4,
+   "load_steps_tried": [
+    4
+   ],
+   "material": "neo_hookean",
+   "h": 0.26924413741476694,
+   "L2": 0.0015072058720039631,
+   "H1": 0.02313088125136116,
+   "wall_clock_s": 3.864288568496704
+  },
+  {
+   "n": 12,
+   "h_nominal": 0.33333335000000003,
+   "element": "P2 tetrahedra",
+   "n_elem": 3092,
+   "n_dof": 16329,
+   "load_steps": 4,
+   "load_steps_tried": [
+    4
+   ],
+   "material": "neo_hookean",
+   "h": 0.1907790384739174,
+   "L2": 0.0004948343652719407,
+   "H1": 0.010948848958831406,
+   "wall_clock_s": 12.584296464920044
+  },
+  {
+   "n": 16,
+   "h_nominal": 0.25000001250000004,
+   "element": "P2 tetrahedra",
+   "n_elem": 7053,
+   "n_dof": 35178,
+   "load_steps": 4,
+   "load_steps_tried": [
+    4
+   ],
+   "material": "neo_hookean",
+   "h": 0.14492807466553728,
+   "L2": 0.00020468096233848947,
+   "H1": 0.0061699155218202205,
+   "wall_clock_s": 36.02378177642822
+  }
+ ]
+}
