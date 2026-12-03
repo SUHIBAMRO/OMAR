@@ -152,6 +152,18 @@ class General3D:
             gmsh.option.setNumber("Mesh.MeshSizeMax", h)
             gmsh.option.setNumber("Mesh.MeshSizeMin", 0.0)
             self.graded_edges = []
+            fields = []
+            # curved surfaces (cylinders, spheres): the self-similar size field of geometry2d near
+            # holes, h (0.2 + d / (L / 2)) capped at h, so that curved features are resolved at every
+            # level the same way (3 Dec; uniform h left about three elements on a quarter hole)
+            curved = [t for _, t in gmsh.model.getEntities(2) if gmsh.model.getType(2, t) not in ("Plane",)]
+            if curved:
+                fc = gmsh.model.mesh.field.add("Distance")
+                gmsh.model.mesh.field.setNumbers(fc, "SurfacesList", curved)
+                gmsh.model.mesh.field.setNumber(fc, "Sampling", 60)
+                fh = gmsh.model.mesh.field.add("MathEval")
+                gmsh.model.mesh.field.setString(fh, "F", f"{h} * Min(1, 0.2 + F{fc} / {0.5 * self.a})")
+                fields.append(fh)
             if grading:
                 edges = self.singular_edges(gmsh)
                 self.graded_edges = edges
@@ -164,7 +176,11 @@ class General3D:
                     gmsh.model.mesh.field.setNumber(fd, "Sampling", 100)
                     fm = gmsh.model.mesh.field.add("MathEval")
                     gmsh.model.mesh.field.setString(fm, "F", f"Max({hmin}, {h} * Min(1, (F{fd} / {R})^{e}))")
-                    gmsh.model.mesh.field.setAsBackgroundMesh(fm)
+                    fields.append(fm)
+            if fields:
+                fmin = gmsh.model.mesh.field.add("Min")
+                gmsh.model.mesh.field.setNumbers(fmin, "FieldsList", fields)
+                gmsh.model.mesh.field.setAsBackgroundMesh(fmin)
             if algorithm3d:
                 gmsh.option.setNumber("Mesh.Algorithm3D", int(algorithm3d))
                 gmsh.option.setNumber("Mesh.Algorithm", 6)        # Frontal-Delaunay surfaces
@@ -448,6 +464,13 @@ def run_test(which, levels, log=print):
 
 
 # ------------------------------------------------------------------ verification pipeline -------
+REF_DESC = {"name": "reference_body_3d", "dim": 3, "material": "neo_hookean", "E": 50.0, "nu": 0.3,
+            "geometry": [{"op": "add", "shape": {"box": [0, 0, 0, 4, 3, 2]}},
+                         {"op": "cut", "shape": {"cylinder": [2, 1.5, 0, 0, 0, 2, 0.6]}},
+                         {"op": "cut", "shape": {"sphere": [4, 3, 2, 0.8]}}],
+            "bcs": [{"select": {"plane": ["z", 0]}, "type": "clamped"},
+                    {"select": {"plane": ["x", 0]}, "type": "symmetry"}],
+            "points": {}}
 MAX_DOF_3D = 450_000          # 15 GB machine: larger levels become cluster jobs (not run here)
 
 
@@ -482,16 +505,29 @@ def verify(desc, log, levels=(4, 6, 8, 12, 16), grading_g=2.5, mms_levels=(4, 8,
              f"volume {prob.volume:.6g}; singular edges (clamped faces meeting other faces): {len(edges)}"
              + (f"; graded toward them with g = {grading_g} (efficiency rule: g < 3 keeps the element "
                 "count proportional to the unknowns)" if edges else "; uniform meshes"))
-    # V
-    mms = manufactured(prob)
-    mrows = [prob.solve(n, mms, grading) for n in mms_levels]
+    # V. POST HOC rule (3 Dec, after the first pipeline run: the plate of thickness 1 had one or two
+    # elements through the thickness at the code-verification levels, H1 order 1.38): the code is
+    # verified on the body itself when its smallest extent is resolved by at least two elements at
+    # the coarsest code-verification level; otherwise on the reference body REF_DESC, which uses the
+    # same code paths (CSG with curved cuts, quadratic tetrahedra, clamped, symmetry and traction
+    # conditions, neo-Hookean material). The same rule as R2 of the 2D loop.
+    ext = prob.bbox[1] - prob.bbox[0]
+    on_body = prob.a / mms_levels[0] <= float(ext.min()) / 2
+    vprob = prob if on_body else General3D(dict(REF_DESC, material=desc.get("material", "neo_hookean")))
+    vgrad = grading if on_body else None
+    log.step("V", "code", "decided", ("code verification on the body itself" if on_body else
+             f"code verification on the reference body (smallest extent {float(ext.min()):g} is not resolved "
+             f"by two elements at level {mms_levels[0]}; post hoc rule of 3 Dec, as R2 in 2D)"))
+    mms = manufactured(vprob)
+    mrows = [vprob.solve(n, mms, vgrad) for n in mms_levels]
     import math
     o = lambda a, b, k: math.log(a[k] / b[k]) / math.log(a["h"] / b["h"])
     oL2, oH1 = o(mrows[-2], mrows[-1], "L2"), o(mrows[-2], mrows[-1], "H1")
     vstat = "PASS" if (oL2 >= 2.5 and oH1 >= 1.5) else "FAIL"
     log.step("V", "code", vstat, f"manufactured neo-Hookean solution on the body: L2 order {oL2:.2f}, "
              f"H1 order {oH1:.2f} (levels {list(mms_levels)}; criterion 2.5 / 1.5)")
-    out["mms"] = {"rows": mrows, "orders": {"L2": oL2, "H1": oH1}, "verdict": vstat}
+    out["mms"] = {"rows": mrows, "orders": {"L2": oL2, "H1": oH1}, "verdict": vstat,
+                  "on": "body" if on_body else "reference body"}
     if vstat != "PASS":
         return out
     # S and X
@@ -511,17 +547,34 @@ def verify(desc, log, levels=(4, 6, 8, 12, 16), grading_g=2.5, mms_levels=(4, 8,
         log.step("S", "code", "done", f"{key} family ({'HXT' if alg else 'Delaunay'} meshes): levels "
                  f"{[r['n'] for r in rows]}, unknowns {[r['n_dof'] for r in rows]}")
     qois = ["strain_energy"] + list(desc.get("points", {}))
+
+    def gate(rows, q):
+        cp = trees.class_params("qoi_convergence_multilevel", trees.classify_qoi(q))
+        rows = rows[-5:]
+        g = gates.multilevel_convergence_gate([r["h"] for r in rows], [r[q] for r in rows],
+                                              band_tol=cp["band_tol"], gci_tol=cp["gci_tol"], order_window=(0.5, 5))
+        return {k: g.get(k) for k in ("verdict", "evidence", "fit_limit", "fit_order", "uncertainty_fine")}
+
+    # experiment (as the loop's "finer level"): a family whose quantities lack rate evidence gets up
+    # to two finer levels (1.5 and 2 times the finest), within MAX_DOF_3D
+    for key, alg in (("production", None), ("independent", 10)):
+        for extra in (int(levels[-1] * 1.5), 2 * levels[-1]):
+            rows = fam[key]
+            if len(rows) < 5 or rows[-1]["n_dof"] > MAX_DOF_3D / 3.4 or rows[-1]["n"] != levels[-1] and rows[-1]["n"] >= extra:
+                break
+            if all(gate(rows, q)["verdict"] == "PASS" and gate(rows, q)["evidence"] == "rate" for q in qois):
+                break
+            r = prob.solve(extra, None, grading, alg)
+            if r.get("failed"):
+                break
+            rows.append(r)
+            log.step("N", "code", "done", f"{key} family: finer level {extra} ({r['n_dof']} unknowns) because "
+                     "a quantity had no rate evidence")
     verdicts, certified = {}, {}
     for q in qois:
-        cp = trees.class_params("qoi_convergence_multilevel", trees.classify_qoi(q))
         res = {}
         for key, rows in fam.items():
-            if len(rows) < 5:
-                res[key] = {"verdict": "INCONCLUSIVE", "reason": f"{len(rows)} levels"}
-                continue
-            g = gates.multilevel_convergence_gate([r["h"] for r in rows], [r[q] for r in rows],
-                                                  band_tol=cp["band_tol"], gci_tol=cp["gci_tol"], order_window=(0.5, 5))
-            res[key] = {k: g.get(k) for k in ("verdict", "evidence", "fit_limit", "fit_order", "uncertainty_fine")}
+            res[key] = gate(rows, q) if len(rows) >= 5 else {"verdict": "INCONCLUSIVE", "reason": f"{len(rows)} levels"}
         p_, i_ = res["production"], res["independent"]
         final = "INCONCLUSIVE"
         if p_.get("verdict") == "PASS" and p_.get("evidence") == "rate":

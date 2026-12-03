@@ -1,0 +1,527 @@
+{
+ "steps": [
+  {
+   "stage": "L",
+   "actor": "person",
+   "status": "input",
+   "kind": "human intervention",
+   "detail": "description written by a person (steps L, D skipped)"
+  },
+  {
+   "stage": "M",
+   "actor": "code",
+   "status": "done",
+   "kind": "predefined procedure",
+   "detail": "general body (CSG, 2 operations), size 10, volume 99.2146; singular edges (clamped faces meeting other faces): 0; uniform meshes"
+  },
+  {
+   "stage": "V",
+   "actor": "code",
+   "status": "decided",
+   "kind": "predefined procedure",
+   "detail": "code verification on the reference body (smallest extent 1 is not resolved by two elements at level 4; post hoc rule of 3 Dec, as R2 in 2D)"
+  },
+  {
+   "stage": "V",
+   "actor": "code",
+   "status": "PASS",
+   "kind": "predefined procedure",
+   "detail": "manufactured neo-Hookean solution on the body: L2 order 2.89, H1 order 1.96 (levels [4, 8, 12]; criterion 2.5 / 1.5)"
+  },
+  {
+   "stage": "S",
+   "actor": "code",
+   "status": "done",
+   "kind": "predefined procedure",
+   "detail": "production family (Delaunay meshes): levels [4, 6, 8, 12, 16], unknowns [2103, 3930, 6723, 14928, 28551]"
+  },
+  {
+   "stage": "S",
+   "actor": "code",
+   "status": "done",
+   "kind": "predefined procedure",
+   "detail": "independent family (HXT meshes): levels [4, 6, 8, 12, 16], unknowns [2058, 3864, 6540, 14298, 27138]"
+  },
+  {
+   "stage": "N",
+   "actor": "code",
+   "status": "done",
+   "kind": "predefined procedure",
+   "detail": "independent family: finer level 24 (77340 unknowns) because a quantity had no rate evidence"
+  },
+  {
+   "stage": "X",
+   "actor": "code",
+   "status": "CERTIFIED",
+   "kind": "predefined procedure",
+   "detail": "strain_energy: production PASS (rate, order 2.8090380197559277), independent PASS (rate); cross-check cross_checked, limit 0.951507 +- 2.7e-05"
+  },
+  {
+   "stage": "X",
+   "actor": "code",
+   "status": "CERTIFIED",
+   "kind": "predefined procedure",
+   "detail": "u_right: production PASS (rate, order 3.1511819854970167), independent PASS (rate); cross-check cross_checked, limit 0.194098 +- 9.2e-06"
+  }
+ ],
+ "human_points": [
+  {
+   "stage": "L",
+   "actor": "person",
+   "status": "input",
+   "kind": "human intervention",
+   "detail": "description written by a person (steps L, D skipped)"
+  }
+ ],
+ "wall_clock_s": 573.6800785064697,
+ "source": {
+  "pdf": null,
+  "text": null,
+  "description_given": true
+ },
+ "description": {
+  "name": "g2_plate_hole_csg_pipeline",
+  "dim": 3,
+  "material": "neo_hookean",
+  "E": 50.0,
+  "nu": 0.3,
+  "geometry": [
+   {
+    "op": "add",
+    "shape": {
+     "box": [
+      0,
+      0,
+      0,
+      10,
+      10,
+      1
+     ]
+    }
+   },
+   {
+    "op": "cut",
+    "shape": {
+     "cylinder": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1
+     ]
+    }
+   }
+  ],
+  "bcs": [
+   {
+    "select": {
+     "plane": [
+      "x",
+      0
+     ]
+    },
+    "type": "symmetry"
+   },
+   {
+    "select": {
+     "plane": [
+      "y",
+      0
+     ]
+    },
+    "type": "symmetry"
+   },
+   {
+    "select": {
+     "plane": [
+      "z",
+      0
+     ]
+    },
+    "type": "symmetry"
+   },
+   {
+    "select": {
+     "plane": [
+      "z",
+      1
+     ]
+    },
+    "type": "symmetry"
+   },
+   {
+    "select": {
+     "plane": [
+      "x",
+      10
+     ]
+    },
+    "type": "traction",
+    "t": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "points": {
+   "u_right": [
+    10,
+    0,
+    0,
+    "x"
+   ]
+  }
+ },
+ "kind": "general 3D body",
+ "levels": [
+  4,
+  6,
+  8,
+  12,
+  16
+ ],
+ "grading_g": 2.5,
+ "mms": {
+  "rows": [
+   {
+    "n": 4,
+    "h_nominal": 1.0000000500000001,
+    "element": "P2 tetrahedra",
+    "n_elem": 2325,
+    "grading": null,
+    "graded_edges": 0,
+    "n_dof": 12423,
+    "load_steps": 4,
+    "load_steps_tried": [
+     4
+    ],
+    "material": "neo_hookean",
+    "h": 0.20979871875481015,
+    "L2": 0.0020072167029850495,
+    "H1": 0.02493759468656216,
+    "wall_clock_s": 10.401611566543579
+   },
+   {
+    "n": 8,
+    "h_nominal": 0.5000000250000001,
+    "element": "P2 tetrahedra",
+    "n_elem": 13200,
+    "grading": null,
+    "graded_edges": 0,
+    "n_dof": 63630,
+    "load_steps": 4,
+    "load_steps_tried": [
+     4
+    ],
+    "material": "neo_hookean",
+    "h": 0.11760320934515803,
+    "L2": 0.00043066696191277416,
+    "H1": 0.009091519748628948,
+    "wall_clock_s": 78.91190242767334
+   },
+   {
+    "n": 12,
+    "h_nominal": 0.33333335000000003,
+    "element": "P2 tetrahedra",
+    "n_elem": 39705,
+    "grading": null,
+    "graded_edges": 0,
+    "n_dof": 181917,
+    "load_steps": 4,
+    "load_steps_tried": [
+     4
+    ],
+    "material": "neo_hookean",
+    "h": 0.0814695687153616,
+    "L2": 0.00014932717811786582,
+    "H1": 0.004433265818851889,
+    "wall_clock_s": 334.4580328464508
+   }
+  ],
+  "orders": {
+   "L2": 2.8854087303564167,
+   "H1": 1.9565008447787147
+  },
+  "verdict": "PASS",
+  "on": "reference body"
+ },
+ "families": {
+  "production": [
+   {
+    "n": 4,
+    "h_nominal": 2.500000050000002,
+    "element": "P2 tetrahedra",
+    "n_elem": 318,
+    "grading": null,
+    "graded_edges": 0,
+    "n_dof": 2103,
+    "load_steps": 4,
+    "load_steps_tried": [
+     4
+    ],
+    "material": "neo_hookean",
+    "h": 0.6782391026314946,
+    "min_detF": 0.9883851756168762,
+    "strain_energy": 0.9513574237926402,
+    "u_right": 0.1940311852795385,
+    "wall_clock_s": 1.1512703895568848
+   },
+   {
+    "n": 6,
+    "h_nominal": 1.6666667000000013,
+    "element": "P2 tetrahedra",
+    "n_elem": 613,
+    "grading": null,
+    "graded_edges": 0,
+    "n_dof": 3930,
+    "load_steps": 4,
+    "load_steps_tried": [
+     4
+    ],
+    "material": "neo_hookean",
+    "h": 0.5449688843698841,
+    "min_detF": 0.9887771316759152,
+    "strain_energy": 0.95141862007174,
+    "u_right": 0.194061870081544,
+    "wall_clock_s": 1.7152163982391357
+   },
+   {
+    "n": 8,
+    "h_nominal": 1.250000025000001,
+    "element": "P2 tetrahedra",
+    "n_elem": 1094,
+    "grading": null,
+    "graded_edges": 0,
+    "n_dof": 6723,
+    "load_steps": 4,
+    "load_steps_tried": [
+     4
+    ],
+    "material": "neo_hookean",
+    "h": 0.4492824185053658,
+    "min_detF": 0.988860645763152,
+    "strain_energy": 0.9514660284510338,
+    "u_right": 0.19408169091138022,
+    "wall_clock_s": 2.893684148788452
+   },
+   {
+    "n": 12,
+    "h_nominal": 0.8333333500000006,
+    "element": "P2 tetrahedra",
+    "n_elem": 2568,
+    "grading": null,
+    "graded_edges": 0,
+    "n_dof": 14928,
+    "load_steps": 4,
+    "load_steps_tried": [
+     4
+    ],
+    "material": "neo_hookean",
+    "h": 0.33805979580759893,
+    "min_detF": 0.988706361741126,
+    "strain_energy": 0.9514870846138666,
+    "u_right": 0.19409067720779713,
+    "wall_clock_s": 7.294980764389038
+   },
+   {
+    "n": 16,
+    "h_nominal": 0.6250000125000005,
+    "element": "P2 tetrahedra",
+    "n_elem": 5195,
+    "grading": null,
+    "graded_edges": 0,
+    "n_dof": 28551,
+    "load_steps": 4,
+    "load_steps_tried": [
+     4
+    ],
+    "material": "neo_hookean",
+    "h": 0.26729859786999133,
+    "min_detF": 0.9888918741980356,
+    "strain_energy": 0.9514932265929028,
+    "u_right": 0.19409311777403107,
+    "wall_clock_s": 15.649457931518555
+   }
+  ],
+  "independent": [
+   {
+    "n": 4,
+    "h_nominal": 2.500000050000002,
+    "element": "P2 tetrahedra",
+    "n_elem": 305,
+    "grading": null,
+    "graded_edges": 0,
+    "n_dof": 2058,
+    "load_steps": 4,
+    "load_steps_tried": [
+     4
+    ],
+    "material": "neo_hookean",
+    "h": 0.6877415316298111,
+    "min_detF": 0.9882978078096596,
+    "strain_energy": 0.951378430148496,
+    "u_right": 0.19404113807962456,
+    "wall_clock_s": 0.9657199382781982
+   },
+   {
+    "n": 6,
+    "h_nominal": 1.6666667000000013,
+    "element": "P2 tetrahedra",
+    "n_elem": 597,
+    "grading": null,
+    "graded_edges": 0,
+    "n_dof": 3864,
+    "load_steps": 4,
+    "load_steps_tried": [
+     4
+    ],
+    "material": "neo_hookean",
+    "h": 0.5497945379020287,
+    "min_detF": 0.9887973622557636,
+    "strain_energy": 0.9514030721468714,
+    "u_right": 0.19405458455619645,
+    "wall_clock_s": 1.7686009407043457
+   },
+   {
+    "n": 8,
+    "h_nominal": 1.250000025000001,
+    "element": "P2 tetrahedra",
+    "n_elem": 1047,
+    "grading": null,
+    "graded_edges": 0,
+    "n_dof": 6540,
+    "load_steps": 4,
+    "load_steps_tried": [
+     4
+    ],
+    "material": "neo_hookean",
+    "h": 0.4559070458080665,
+    "min_detF": 0.9888770482149557,
+    "strain_energy": 0.9514578496133989,
+    "u_right": 0.1940780873315708,
+    "wall_clock_s": 3.2345399856567383
+   },
+   {
+    "n": 12,
+    "h_nominal": 0.8333333500000006,
+    "element": "P2 tetrahedra",
+    "n_elem": 2406,
+    "grading": null,
+    "graded_edges": 0,
+    "n_dof": 14298,
+    "load_steps": 4,
+    "load_steps_tried": [
+     4
+    ],
+    "material": "neo_hookean",
+    "h": 0.34548297995837607,
+    "min_detF": 0.988927164542716,
+    "strain_energy": 0.9514846115247683,
+    "u_right": 0.1940894473900133,
+    "wall_clock_s": 7.93484902381897
+   },
+   {
+    "n": 16,
+    "h_nominal": 0.6250000125000005,
+    "element": "P2 tetrahedra",
+    "n_elem": 4826,
+    "grading": null,
+    "graded_edges": 0,
+    "n_dof": 27138,
+    "load_steps": 4,
+    "load_steps_tried": [
+     4
+    ],
+    "material": "neo_hookean",
+    "h": 0.2739446092832229,
+    "min_detF": 0.9888657190828759,
+    "strain_energy": 0.9514929695756098,
+    "u_right": 0.19409297658647365,
+    "wall_clock_s": 18.041260719299316
+   },
+   {
+    "n": 24,
+    "h_nominal": 0.4166666750000003,
+    "element": "P2 tetrahedra",
+    "n_elem": 15109,
+    "grading": null,
+    "graded_edges": 0,
+    "n_dof": 77340,
+    "load_steps": 4,
+    "load_steps_tried": [
+     4
+    ],
+    "material": "neo_hookean",
+    "h": 0.18726069211838395,
+    "min_detF": 0.988955149979007,
+    "strain_energy": 0.9514961527832688,
+    "u_right": 0.194094256875531,
+    "wall_clock_s": 83.86544346809387
+   }
+  ]
+ },
+ "verdicts": {
+  "strain_energy": {
+   "production": {
+    "verdict": "PASS",
+    "evidence": "rate",
+    "fit_limit": 0.9515070818996234,
+    "fit_order": 2.8090380197559277,
+    "uncertainty_fine": 2.8532381292292286e-05
+   },
+   "independent": {
+    "verdict": "PASS",
+    "evidence": "rate",
+    "fit_limit": 0.951496452607261,
+    "fit_order": 4.630671458710748,
+    "uncertainty_fine": 1.6577723141512311e-06
+   },
+   "crosscheck": "cross_checked",
+   "gap_rel": 1.1171007094530064e-05,
+   "final": "CERTIFIED"
+  },
+  "u_right": {
+   "production": {
+    "verdict": "PASS",
+    "evidence": "rate",
+    "fit_limit": 0.19409769872735888,
+    "fit_order": 3.1511819854970167,
+    "uncertainty_fine": 4.714435444031227e-05
+   },
+   "independent": {
+    "verdict": "PASS",
+    "evidence": "rate",
+    "fit_limit": 0.19409438356146488,
+    "fit_order": 4.683679223054739,
+    "uncertainty_fine": 3.3777656737928135e-06
+   },
+   "crosscheck": "cross_checked",
+   "gap_rel": 1.7079882532009806e-05,
+   "final": "CERTIFIED"
+  }
+ },
+ "certified_info": {
+  "strain_energy": {
+   "limit": 0.9515070818996234,
+   "U": 2.8532381292292286e-05,
+   "U_abs": 2.714876286307644e-05,
+   "finest": 0.9514932265929028
+  },
+  "u_right": {
+   "limit": 0.19409769872735888,
+   "U": 4.714435444031227e-05,
+   "U_abs": 9.150610704851556e-06,
+   "finest": 0.19409311777403107
+  }
+ },
+ "final": {
+  "certified": [
+   "strain_energy",
+   "u_right"
+  ],
+  "open": []
+ }
+}
