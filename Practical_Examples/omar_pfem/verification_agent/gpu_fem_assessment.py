@@ -36,10 +36,15 @@ def problem(name=None):
     return G2.make(d), ref
 
 
-def level(prob, n):
-    """Mesh, P2 node numbering in torch-fem order, fixed DOFs and the consistent load vector."""
+def level(prob, n, plan=None, straight=False):
+    """Mesh, P2 node numbering in torch-fem order, fixed DOFs and the consistent load vector.
+    plan: an optional corner-grading plan of geometry2d (3 Dec, dataset platform).
+    straight: midside nodes at the edge midpoints (exact for straight-edged domains); needed on
+    strongly graded meshes, where the inverse isoparametric map of the facet quadrature fails."""
     import skfem as fem
-    msh, el = prob.build_mesh(n, None, "P2")
+    msh, el = prob.build_mesh(n, plan, "P2")
+    if straight:                       # affine geometry: exact inverse map on tiny graded elements
+        msh = fem.MeshTri(msh.p, msh.t)
     bs = fem.Basis(msh, el)
     bv = fem.Basis(msh, fem.ElementVector(el), intorder=6)
     nodes = bs.doflocs.T.copy()                                  # (Nn, 2)

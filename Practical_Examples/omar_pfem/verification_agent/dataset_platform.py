@@ -4,10 +4,12 @@ training and testing samples ... numerically verified reference data ... evidenc
 
 A problem class is a parameter box and a function from parameters to a geometry2d description.
 For every class the platform
-  1. checks the adequacy of the reference level on pilot samples (the extreme corners of the two
+  1. checks the adequacy of the reference mesh on pilot samples (the extreme corners of the two
      main parameters and Latin-hypercube samples): the relative L2 difference of the quadratic
-     solutions at levels n and 2n must be at most 1e-4; the first adequate level of 16, 32 is used,
-     otherwise the class is recorded as not verified at these levels;
+     solutions at levels n and 2n must be at most 1e-4. Candidates, cheapest first: uniform 16,
+     graded 16, uniform 32, graded 32, where "graded" grades every rate-limiting corner with
+     g > p / lambda (the full-grading plan of the refinement-strategy module); the first adequate one
+     is used, otherwise the class is recorded as not verified;
   2. generates training and test samples (Latin hypercube, fixed seeds) at that level;
   3. writes a manifest with the class definition, the code fingerprint, the evidence of step 1 and
      the costs (CPU seconds per sample, total).
@@ -79,11 +81,28 @@ def sample(cls, n, seed):
     return lo + qmc.LatinHypercube(d=len(lo), seed=seed).random(n) * (hi - lo)
 
 
-def solve(cls, p, n):
+CANDIDATES = (("uniform", 16), ("graded", 16), ("uniform", 32), ("graded", 32))
+
+
+def grading_plan(prob, degree=2):
+    """Full grading: every corner with lambda < p, g > p / lambda (refinement_strategy.plans)."""
+    from omar_pfem.verification_agent.remedy import plan_grading
+    plan = {"x": {}, "y": {}}
+    for c in prob.corners:
+        if c["rate_limiting"] and min(c["rate_limiting"]) < degree:
+            g = plan_grading(min(c["rate_limiting"]), degree)["g"]
+            plan["x"][c["x"]] = max(plan["x"].get(c["x"], 0), g)
+            plan["y"][c["y"]] = max(plan["y"].get(c["y"], 0), g)
+    return plan if (plan["x"] or plan["y"]) else None
+
+
+def solve(cls, p, n, mesh="uniform"):
     from omar_pfem.verification_agent import geometry2d as G2
     from omar_pfem.verification_agent import gpu_fem_assessment as GA
     prob = G2.make(CLASSES[cls]["description"](p))
-    lev = GA.level(prob, n)
+    straight = not any("circle" in h for h in prob.desc.get("domain", {}).get("holes", []))
+    lev = GA.level(prob, n, grading_plan(prob) if mesh == "graded" else None,
+                   straight=straight and mesh == "graded")
     err = None
     for steps in (4, 8, 16):
         try:
@@ -101,7 +120,7 @@ def solve(cls, p, n):
 
 def fingerprint():
     h = hashlib.sha256()
-    for f in ("dataset_platform.py", "geometry2d.py", "gpu_fem_assessment.py", "pipeline2d.py",
+    for f in ("dataset_platform.py", "remedy.py", "geometry2d.py", "gpu_fem_assessment.py", "pipeline2d.py",
               "pipeline2d_nh.py", "no_data.py", "kinn.py"):
         p = os.path.join(HERE, f)
         if os.path.exists(p):
@@ -110,6 +129,7 @@ def fingerprint():
 
 
 def pilot(cls, log=print):
+    from omar_pfem.verification_agent import geometry2d as G2
     from omar_pfem.verification_agent import no_data as D
     C = CLASSES[cls]
     mid = {k: float(np.mean(C["box"][k])) for k in C["names"]}
@@ -120,23 +140,29 @@ def pilot(cls, log=print):
             q = dict(mid, **{m1: a, m2: b})
             pts.append([q[k] for k in C["names"]])
     pts += [list(x) for x in sample(cls, 6, 7)]
-    res = {"criterion": CRITERION, "rows": []}
-    for n in LEVELS:
+    singular = grading_plan(G2.make(C["description"](pts[0]))) is not None
+    res = {"criterion": CRITERION, "rows": [], "tried": []}
+    for mesh, n in CANDIDATES:
+        if mesh == "graded" and not singular:
+            continue
         worst, rows = 0.0, []
         for p in pts:
-            a, b = solve(cls, p, n), solve(cls, p, 2 * n)
+            a, b = solve(cls, p, n, mesh), solve(cls, p, 2 * n, mesh)
             x, e, ub = D.nodal(b)
             d = D.rel_l2(x, e, D.on_nodes(a, x), ub)
             worst = max(worst, d)
-            rows.append({"params": dict(zip(C["names"], map(float, p))), "level": n,
+            rows.append({"params": dict(zip(C["names"], map(float, p))), "mesh": mesh, "level": n,
                          "rel_L2_vs_2n": d, "seconds": a["seconds"]})
-            log(f"{cls} pilot n={n}: {rows[-1]['params']} L2 {n}/{2 * n} {d:.2e}")
+            log(f"{cls} pilot {mesh} n={n}: {rows[-1]['params']} L2 {n}/{2 * n} {d:.2e}")
+            if d > CRITERION:
+                break                                  # this candidate fails: next one
         res["rows"] += rows
-        res[f"worst_{n}_vs_{2 * n}"] = worst
+        res["tried"].append({"mesh": mesh, "level": n, "worst": worst, "adequate": worst <= CRITERION,
+                             "samples": len(rows)})
         if worst <= CRITERION:
-            res["reference_level"] = n
+            res["reference"] = {"mesh": mesh, "level": n}
             break
-    res.setdefault("reference_level", None)
+    res.setdefault("reference", None)
     return res
 
 
@@ -151,12 +177,11 @@ def run(cls, n_train=100, n_test=25, log=print):
            "material": "compressible neo-Hookean, plane strain", "element": "P2 (quadratic triangles)",
            "solver": "scikit-fem + PARDISO, Newton, 4 load steps (8, 16 if needed)",
            "code_fingerprint": fingerprint(), "evidence": {"criterion": CRITERION,
-                                                          "reference_level": pil["reference_level"],
-                                                          **{k: v for k, v in pil.items() if k.startswith("worst")}},
+                                                          "reference": pil["reference"],
+                                                          "candidates_tried": pil["tried"]},
            "pilot_seconds": time.time() - t0, "splits": {}}
-    n_ref = pil["reference_level"]
-    if n_ref is None:
-        man["status"] = "not verified at levels 16 and 32: no data generated"
+    if pil["reference"] is None:
+        man["status"] = "not verified with uniform or graded meshes at levels 16 and 32: no data generated"
         json.dump(man, open(os.path.join(out, "manifest.json"), "w"), indent=1, default=float)
         log(f"{cls}: {man['status']}")
         return man
@@ -164,7 +189,7 @@ def run(cls, n_train=100, n_test=25, log=print):
         P = sample(cls, n, seed)
         arr, secs, steps, q = {}, [], [], {}
         for i, p in enumerate(P):
-            s = solve(cls, p, n_ref)
+            s = solve(cls, p, pil["reference"]["level"], pil["reference"]["mesh"])
             x, e, u = D.nodal(s)
             arr[f"nodes_{i}"], arr[f"elements_{i}"], arr[f"u_{i}"] = x, e.astype(np.int32), u
             secs.append(s["seconds"])
@@ -174,7 +199,8 @@ def run(cls, n_train=100, n_test=25, log=print):
             if i % 25 == 0:
                 log(f"{cls} {split} {i}/{n}: {s['seconds']:.2f} s, {len(x)} nodes")
         np.savez_compressed(os.path.join(out, f"{split}.npz"), params=P, seconds=np.array(secs),
-                            load_steps=np.array(steps), level=n_ref,
+                            load_steps=np.array(steps), level=pil["reference"]["level"],
+                            mesh=pil["reference"]["mesh"],
                             **{k: np.array(v) for k, v in q.items()}, **arr)
         man["splits"][split] = {"n": n, "seed": seed, "cpu_seconds_total": float(sum(secs)),
                                 "cpu_seconds_per_sample": float(np.mean(secs)),
@@ -182,7 +208,7 @@ def run(cls, n_train=100, n_test=25, log=print):
     man["status"] = "generated"
     man["wall_seconds"] = time.time() - t0
     json.dump(man, open(os.path.join(out, "manifest.json"), "w"), indent=1, default=float)
-    log(f"{cls}: generated; reference level {n_ref}; {man['splits']}")
+    log(f"{cls}: generated; reference {pil['reference']}; {man['splits']}")
     return man
 
 
