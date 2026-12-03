@@ -171,7 +171,9 @@ def fingerprint():
     return h.hexdigest()
 
 
-WORKERS = 3
+import multiprocessing as _mp
+
+WORKERS = 3      # spawned workers (forked ones deadlock in the threaded sparse solvers)
 
 
 def _pilot_one(args):
@@ -218,7 +220,7 @@ def pilot(cls, log=print):
         results = [first]
         if first["rel_L2_vs_2n"] <= CRITERION and len(pts) > 1:
             from concurrent.futures import ProcessPoolExecutor
-            with ProcessPoolExecutor(max_workers=WORKERS) as ex:
+            with ProcessPoolExecutor(max_workers=WORKERS, mp_context=_mp.get_context("spawn")) as ex:
                 results += list(ex.map(_pilot_one, [(cls, p, n, mesh) for p in pts[1:]]))
         for r in results:
             worst = max(worst, r["rel_L2_vs_2n"])
@@ -258,7 +260,7 @@ def run(cls, n_train=100, n_test=25, log=print):
         arr, secs, steps, q = {}, [], [], {}
         from concurrent.futures import ProcessPoolExecutor
         args = [(cls, p, pil["reference"]["level"], pil["reference"]["mesh"]) for p in P]
-        with ProcessPoolExecutor(max_workers=WORKERS) as ex:     # 3 Dec: parallel; each sample timed in its process
+        with ProcessPoolExecutor(max_workers=WORKERS, mp_context=_mp.get_context("spawn")) as ex:     # 3 Dec: parallel; each sample timed in its process
             for i, (x, e, u, sec, st, qq) in enumerate(ex.map(_gen_one, args)):
                 arr[f"nodes_{i}"], arr[f"elements_{i}"], arr[f"u_{i}"] = x, e, u
                 secs.append(sec)
