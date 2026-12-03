@@ -26719,3 +26719,6 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   code verification on the reference body (post hoc rule, as R2), curved-surface refinement added to the 3D
   meshing, finer-level experiment; strain energy 0.951507 +- 2.7e-5 and u_right 0.194098 +- 9.2e-6 CERTIFIED
   (cross-checked Delaunay vs HXT) -- agree with the extruded verified values (0.951497, 0.194095).
+- 2026-12-03 Update (9 pages) extended: section 4 general 3D (G1, G2, G3 refuted, G4 grading, pipeline), new
+  section 5 nearly incompressible (mixed u-p), renumbered 6-8; summary and next steps revised; claims 92/92;
+  email draft matched. Master record section 17 added.

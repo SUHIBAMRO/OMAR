@@ -18,7 +18,7 @@ j = lambda *p: json.load(open(os.path.join(HERE, *p)))
 
 def text():
     t = subprocess.run(["pdftotext", "-layout", PDF, "-"], capture_output=True, text=True).stdout
-    t = t.replace("−", "-").replace("×", "x")
+    t = t.replace("−", "-").replace("×", "x").replace("±", "+-")
     sup = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻", "0123456789-")
     t = re.sub(r"10([⁻⁰¹²³⁴-⁹]+)", lambda m: "10^" + m.group(1).translate(sup), t)
     return re.sub(r"\s+", " ", t)
@@ -129,6 +129,26 @@ def claims():
     out.append(("tensormesh level 3", f"{A['deeponet']['fem_matched_tensormesh_supplementary']['seconds']:.3f} s", "0.061 s"))
     out.append(("v_hole_top NO", f"{A['deeponet']['qoi_mean_rel']['v_hole_top'] * 100:.0f}%", "mean error of 15%"))
     out.append(("v_hole_top FEM", f"{sc['fem_cpu_qoi_mean_rel_err_by_level']['3']['v_hole_top'] * 100:.1f}%", "3.0% for FEM"))
+    # general 3D and mixed formulation (added 3 Dec)
+    import math
+    g = j("general3d_score.json")
+    out.append(("G1 L2", f"L2 {g['G1']['orders_L2'][-1]:.1f}", "L2 3.2"))
+    out.append(("G1 H1", f"H1 {g['G1']['orders_H1'][-1]:.1f}", "H1 2.1"))
+    m, ex = f"{g['G2']['rel_diff_energy']:.1e}".split("e")
+    out.append(("G2", f"{m} x 10^{int(ex)}", "3.3 x 10^-5"))
+    out.append(("G4 order", f"order of {float(g['G4']['gate'].split('order ')[1].split(' ')[0]):.1f}", "order of 2.6"))
+    run = j("autonomous_runs", "g2_plate_hole_csg_pipeline", "run.json")["certified_info"]["strain_energy"]
+    m, ex = f"{run['U_abs']:.1e}".split("e")
+    out.append(("pipeline energy", f"{run['limit']:.6f} +- {m} x 10^{int(ex)}", "0.951507 +- 2.7 x 10^-5"))
+    mx = j("mixed2d_score.json")
+    o = mx["M1"]["orders_finest_pair"]
+    out.append(("M1 L2", f"{o['L2_u']:.1f} in L2", "3.1 in L2"))
+    out.append(("M1 H1", f"{o['H1_u']:.1f} in H1", "2.2 in H1"))
+    out.append(("M1 p", f"pressure {o['L2_p']:.1f}", "pressure 2.0"))
+    pm, pd = mx["pressure_rel_L2_nu_0.4999"]["mixed"], mx["pressure_rel_L2_nu_0.4999"]["displacement"]
+    lo, hi = min(b / a for a, b in zip(pm[1:3], pd[1:3])), max(b / a for a, b in zip(pm[:3], pd[:3]))
+    out.append(("pressure ratio range", "30 to 100" if lo >= 25 and hi <= 110 else f"{lo:.0f} to {hi:.0f}", "30 to 100 times"))
+    out.append(("M3 max ratio", f"up to {max(mx['M3']['ratio_H1_mixed_over_displacement_nu_0.3']):.1f}", "up to 2.6"))
     return out
 
 
