@@ -163,6 +163,8 @@ def claims():
     out.append(("G6 displacement band", "only the stability band" if "band" in g6["displacement"]["gate_u_right"] else "rate",
                 "only the stability band"))
     out.append(("G6c", f"by only {g6['G6c']['rel_dev'] * 100:.3f}%", "by only 0.019%"))
+    po = g6["G6b_posthoc"]["orders_finest_pair"]
+    out.append(("G6b post hoc", f"orders {po['L2']:.1f} in L2 and {po['H1']:.1f} in H1 between", "orders 2.7 in L2 and 1.8 in H1 between"))
     # mixed formulation in 3D
     x3 = j("mixed3d_score.json")
     rows3 = j("mixed3d_mms.json")["rows"]

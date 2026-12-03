@@ -281,6 +281,34 @@
    "rel_dev": 0.00018704221035770185,
    "confirmed": false,
    "reading": "for this tension-dominated plate, the quadratic displacement-only tetrahedra lock only mildly at nu = 0.4999"
+  },
+  "G6b_posthoc": {
+   "label": "POST HOC (after G6b was refuted): code-verification stage of mixed bodies uses MixedMMSBody (bounded independent pressure, constraint source)",
+   "levels": [
+    4,
+    8,
+    12
+   ],
+   "L2": [
+    0.0014113656614465821,
+    0.0003214515362002041,
+    0.00010937835383746789
+   ],
+   "H1": [
+    0.014853198824191576,
+    0.005243367374873526,
+    0.0025044226762982336
+   ],
+   "load_steps": [
+    4,
+    4,
+    4
+   ],
+   "orders_finest_pair": {
+    "L2": 2.658758448322788,
+    "H1": 1.8223656401521429
+   },
+   "passes_V_criterion": true
   }
  }
 }

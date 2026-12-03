@@ -26746,3 +26746,6 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   pressure lam ln J ~ 1e3 >> mu: Newton fails at 64 steps; same cause as the 2D amendment). G6c FALSE
   (displacement-only u_right differs from the mixed limit by 0.019% only: mild locking in tension).
   Update section 5 extended; next step: bounded-pressure MMS for the code-verification stage of mixed bodies.
+- 2026-12-03 G6b POST HOC: MixedMMSBody (mixed3d.Manufactured3D on the cube of side a: bounded independent pressure +
+  constraint source g) is the code-verification MMS of mixed bodies; reference body nu 0.4999 mixed, levels 4/8/12:
+  4 load steps each, orders (8 -> 12) L2 2.66, H1 1.82 -> passes the V criterion. G6b itself stays refuted.
