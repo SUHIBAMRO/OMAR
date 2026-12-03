@@ -187,6 +187,17 @@ def _psi_nh(F, params):
     return 0.5 * mu * (torch.diagonal(C, dim1=-2, dim2=-1).sum(-1) - 3.0 - 2.0 * lnJ) + 0.5 * lam * lnJ ** 2
 
 
+def _ccw_tria2(nodes, elems):
+    """torch-fem needs counter-clockwise elements (3 Dec: the affine graded meshes of the dataset platform
+    contain clockwise ones, and torch-fem failed with "Negative Jacobian" on every platform sample).
+    Tria2 order v0, v1, v2, m01, m12, m20 -> reversed v0, v2, v1, m20, m12, m01."""
+    v = nodes[elems[:, :3]]
+    area = (v[:, 1, 0] - v[:, 0, 0]) * (v[:, 2, 1] - v[:, 0, 1]) - (v[:, 2, 0] - v[:, 0, 0]) * (v[:, 1, 1] - v[:, 0, 1])
+    out = elems.copy()
+    out[area < 0] = elems[area < 0][:, [0, 2, 1, 5, 4, 3]]
+    return out
+
+
 def solve_torchfem(prob, L, device="cpu", method="direct", preconditioner=None, nsteps=4):
     """torch-fem (Planar, Tria2, HyperelasticPlaneStrain, its own Newton and linear solvers)."""
     import torch
@@ -205,7 +216,7 @@ def solve_torchfem(prob, L, device="cpu", method="direct", preconditioner=None, 
                 nsteps = 1
             else:
                 mat = HyperelasticPlaneStrain(_psi_nh, [prob.mu, prob.lame])
-            model = Planar(torch.tensor(L["nodes"]), torch.tensor(L["elements"]), mat)
+            model = Planar(torch.tensor(L["nodes"]), torch.tensor(_ccw_tria2(L["nodes"], L["elements"])), mat)
             model.forces = torch.tensor(L["forces"])
             model.constraints = torch.tensor(L["fixed"])
             model.displacements = torch.zeros_like(model.forces)

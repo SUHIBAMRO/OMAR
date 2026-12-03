@@ -4,6 +4,7 @@
     python -m omar_pfem.verification_agent.update_1203_claims
 """
 import json
+import math
 import os
 import re
 import subprocess
@@ -165,6 +166,22 @@ def claims():
     out.append(("G6c", f"by only {g6['G6c']['rel_dev'] * 100:.3f}%", "by only 0.019%"))
     po = g6["G6b_posthoc"]["orders_finest_pair"]
     out.append(("G6b post hoc", f"orders {po['L2']:.1f} in L2 and {po['H1']:.1f} in H1 between", "orders 2.7 in L2 and 1.8 in H1 between"))
+    # neural operators on classes B and C
+    bc = j("no_platform_BC_score.json")
+    tbl = {"B_nh_cook": "Cook-type panel", "C_nh_l_bracket": "L-bracket"}
+    nm = {"deeponet": "DeepONet", "fno_masked": "FNO, masked grid", "transolver": "Transolver"}
+    for c, lab in tbl.items():
+        for a, e in bc["classes"][c]["architectures"].items():
+            m, ex = f"{e['mean_rel_L2']:.1e}".split("e")
+            mc, mg = e["matched"]["cpu (scikit-fem + PARDISO)"], e["matched"]["tensormesh_newton_cudss"]
+            row = (f"{m} x 10^{int(ex)} {mc['level']} ({mc['seconds']:.2f} s) "
+                   f"{mc['break_even_queries']:,.0f} / {mg['break_even_queries']:,.0f}")
+            out.append((f"{lab} {nm[a]}", row, row))
+    out.append(("BC confirmed", f"{sum(bc[k]['confirmed'] for k in ('P1', 'P2', 'P3', 'P4'))} of the four predictions".replace("3 of", "Three of"),
+                "Three of the four predictions"))
+    lu = [e["matched"]["tensormesh_newton_scipy_lu"]["break_even_queries"] for c in tbl for e in bc["classes"][c]["architectures"].values()]
+    out.append(("BC LU break-even", f"between {math.floor(min(lu) / 100) * 100:,} and {math.ceil(max(lu) / 100) * 100:,} queries",
+                "between 10,600 and 27,300 queries"))
     # mixed formulation in 3D
     x3 = j("mixed3d_score.json")
     rows3 = j("mixed3d_mms.json")["rows"]

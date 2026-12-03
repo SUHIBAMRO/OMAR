@@ -1,10 +1,10 @@
-(Draft prepared on 3 December 2026 for Omar, to be sent with Autonomous_Verification_Workflow_Update.pdf, 10 pages.)
+(Draft prepared on 3 December 2026 for Omar, to be sent with Autonomous_Verification_Workflow_Update.pdf, 11 pages.)
 
 Subject: Re: Autonomous verification workflow: progress report
 
 Dear Professor Rabczuk,
 
-Thank you for your reply of 30 November and for the programme. The attached update (10 pages) summarises the work carried out since then.
+Thank you for your reply of 30 November and for the programme. The attached update (11 pages) summarises the work carried out since then.
 
 The agent now chooses the refinement strategy itself. It pilots uniform refinement and two grading variants on coarse meshes, predicts the number of unknowns each needs for a given accuracy, rejects strategies with excessive conditioning, and takes the cheapest. The rule g ≥ p/λ at every rate-limiting corner is used only when the optimal asymptotic rate is the stated objective. In a test on six problems, fixed in advance, its choice was within a factor 1.5 of the cheapest strategy in 38 of 39 cases. Uniform refinement is cheapest at 1% accuracy, and grading is needed at 0.1% and below.
 
@@ -14,7 +14,7 @@ KINN was implemented with the settings of your paper and compared with GPU FEM o
 
 For 3D, general bodies built from boxes, cylinders and spheres are now meshed with quadratic tetrahedra, graded automatically toward the singular edges of clamped faces and toward re-entrant edges, and verified by the same workflow, including a cross-check on an independent mesh family; the 3D plate with a hole reproduces the value obtained earlier with the extruded-section solver. The problem definition from a paper covers these bodies, although a targeted search has not yet found a suitable 3D hyperelastic benchmark paper. For near-incompressibility, a mixed displacement-pressure formulation (Taylor-Hood) converges at the theoretical rates at Poisson's ratio 0.4999 and gives pressures 30 to 100 times more accurate than the displacement-only formulation; in 3D, with quadratic and linear tetrahedra, it behaves the same way, with pressures 45 to 53 times more accurate.
 
-For the neural operators, three parametrised problem classes were generated with numerically verified reference data: a neo-Hookean plate with a hole, a Cook-type panel and an L-bracket. The last two have singular corners and needed graded reference meshes. Transolver, DeepONet and an FNO were trained on the first class and compared with FEM at matched accuracy. The best, DeepONet, reaches a mean error of 0.3%, which FEM matches at 0.2 s per sample; including data generation and training, it pays off only after about 2,500 to 26,000 queries, depending on the FEM implementation, and its point values are clearly less accurate than FEM's. The runs on the other two classes are under way.
+For the neural operators, three parametrised problem classes were generated with numerically verified reference data: a neo-Hookean plate with a hole, a Cook-type panel and an L-bracket. The last two have singular corners and needed graded reference meshes. Transolver, DeepONet and an FNO were trained on the first class and compared with FEM at matched accuracy. The best, DeepONet, reaches a mean error of 0.3%, which FEM matches at 0.2 s per sample; including data generation and training, it pays off only after about 2,500 to 26,000 queries, depending on the FEM implementation, and its point values are clearly less accurate than FEM's. On the other two classes, DeepONet is again the most accurate (mean errors of 0.8% and 1.0%), FEM matches it at level 3 or 4, and the break-even lies between about 3,100 and 7,500 queries against CPU FEM and TensorMesh on the GPU. A fourth class, a plate with two holes, is running, and two more are being generated.
 
 Best regards,
 Omar

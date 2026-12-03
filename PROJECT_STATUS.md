@@ -26751,3 +26751,12 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   4 load steps each, orders (8 -> 12) L2 2.66, H1 1.82 -> passes the V criterion. G6b itself stays refuted.
 - 2026-12-03 Class D cluster job SUBMITTED 20:30 as 3442183 (RUNNING; duplicate 3442272 of 21:55 killed by Omar); bundle md5
   8b86cd5f... verified on the cluster). On return: step 4 of transfer/no_platform_D_gpu.md.
+- 2026-12-03 CLASSES B/C NEURAL OPERATORS SCORED (job 3441871, L40S; compact summary pasted, result files stay on
+  the cluster: B md5 5d377a0aed60b321a870cad6ba9e0985, C md5 c032a5636296e90967b4b988ffb61f65;
+  cluster_jobs/no_platform_BC_summary.json; no_platform_score.py; no_platform_BC_score.json). P1 TRUE (best
+  DeepONet B 7.7e-3, C 1.0e-2), P2 TRUE (matched CPU level 3 / 4), P3 FALSE (DeepONet, not Transolver), P4
+  TRUE (every architecture worse on C). Break-even DeepONet: CPU 3,096 / 3,660; TensorMesh cuDSS 4,192 / 7,450;
+  TensorMesh LU 10,986 / 20,732. torch-fem FAILED on every sample ("Negative Jacobian": clockwise elements of
+  the affine graded meshes) -> fixed (_ccw_tria2 in gpu_fem_assessment.solve_torchfem; agrees with CPU to
+  <= 1.5e-4 on B, C, D). Class D job 3442183 runs the old code: its torch-fem rows will fail too; rerun torch-fem
+  for B, C, D together with the E/F job. Update section 6 + summary + next steps, email; PDF 11 pages; claims 117/117.
