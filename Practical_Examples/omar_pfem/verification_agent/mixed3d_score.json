@@ -1,0 +1,65 @@
+{
+ "source": "mixed3d_mms.json; pre-registration mixed3d_preregistration.json",
+ "X1": {
+  "orders_8_12": {
+   "L2": 3.7505071051635417,
+   "H1": 2.449294134910676,
+   "L2_p_rel": 2.093764176351321
+  },
+  "confirmed": true
+ },
+ "X2": {
+  "levels": [
+   {
+    "level": 4,
+    "mixed": 0.1651718417529883,
+    "displacement": 8.676333463075808,
+    "ratio": 52.52913190888262
+   },
+   {
+    "level": 8,
+    "mixed": 0.037098357678691476,
+    "displacement": 1.686763541712037,
+    "ratio": 45.467337296197314
+   }
+  ],
+  "confirmed": true,
+  "note": "displacement-only failed Newton at level 12 with 64 load steps; it needed 32 and 64 steps at levels 4 and 8"
+ },
+ "X3": {
+  "load_steps": [
+   4,
+   4,
+   4
+  ],
+  "confirmed": true
+ },
+ "X4": {
+  "levels": [
+   {
+    "level": 4,
+    "ratio_mixed_over_displacement": 2.6990852721672223
+   },
+   {
+    "level": 8,
+    "ratio_mixed_over_displacement": 1.772708955852508
+   },
+   {
+    "level": 12,
+    "ratio_mixed_over_displacement": 1.4500508980466877
+   }
+  ],
+  "confirmed": true
+ },
+ "descriptive": {
+  "nu_0.4999_H1_displacement_over_mixed": [
+   1.1099522998896902,
+   2.962857651734342
+  ],
+  "nu_0.3_pressure": "P1 pressure of the mixed formulation is less accurate than lam ln J of the displacement-only formulation at nu = 0.3 (1.6e-1 vs 1.8e-2 at level 4, 1.6e-2 vs 2.8e-3 at level 12)",
+  "seconds_level_8_nu_0.4999": {
+   "mixed": 46.1539101600647,
+   "displacement": 1070.00097990036
+  }
+ }
+}

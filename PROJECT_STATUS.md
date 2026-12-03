@@ -26722,3 +26722,14 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
 - 2026-12-03 Update (9 pages) extended: section 4 general 3D (G1, G2, G3 refuted, G4 grading, pipeline), new
   section 5 nearly incompressible (mixed u-p), renumbered 6-8; summary and next steps revised; claims 92/92;
   email draft matched. Master record section 17 added.
+- 2026-12-03 MIXED u-p IN 3D (mixed3d.py, Taylor-Hood P2/P1 tetrahedra; pre-registration mixed3d_preregistration.json
+  frozen before the code; cube 10^3, curl MMS, independent pressure, levels 4, 8, 12): ALL FOUR CONFIRMED
+  (mixed3d_score.json). X1 nu 0.4999 mixed orders (8 -> 12) L2 3.75, H1 2.45, pressure 2.09. X2 pressure 45-53x
+  more accurate than displacement-only (which needs 32/64 load steps at levels 4/8 and fails Newton at level 12).
+  X3 mixed always 4 load steps. X4 nu 0.3 H1 ratio mixed/displacement 2.70, 1.77, 1.45 (<= 3). Level 8 at nu
+  0.4999: mixed 46 s vs displacement-only 1,070 s. At nu 0.3 the P1 pressure is less accurate than lam ln J.
+- 2026-12-03 G4 uniform control recorded (general3d_score.json G4_control): uniform level 16 (38,487 unknowns)
+  0.81% from the G4 limit; graded level 6 (24,090) 0.48%, level 8 (48,819) 0.30%.
+- 2026-12-03 Platform E/F: ranges narrowed before any data (E s <= 1.6, tx 0.3-1.5; F d <= 2.5, tx 0.3-1.5);
+  pilot/generation parallel (3 spawned workers; forked workers deadlocked). E: uniform 16 (1.0e-3) and 32
+  (4.2e-4) fail, graded 16 fails (1.16e-4), graded 32 adequate (worst <= 1.2e-5 at shown samples); generating.
