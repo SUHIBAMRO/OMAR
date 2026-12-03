@@ -26651,7 +26651,7 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   (Newton failure on the finest graded pilot meshes). Pilot criterion 1e-4 (levels n vs 2n); candidates
   uniform 16, graded 16, uniform 32, graded 32 (full corner grading, affine P2 geometry on graded meshes:
   the isoparametric inverse map fails on the tiniest elements). B and C: uniform fails (6.5e-4, 4.9e-3 at
-  16; 2.6e-4, 2.3e-3 at 32), graded 16 marginal (1.1e-4, 1.2e-4), graded 32 adequate (worst 6.3e-5 B,
+  16; 2.6e-4, 2.3e-3 at 32), graded 16 marginal (1.1e-4, 1.2e-4), graded 32 adequate (worst 7.3e-5 B,
   1.2e-5 C). Generated 100 train + 25 test each; CPU 7.5 s (B) and 18 s (C) per sample; manifests with
   code fingerprint, evidence, costs. Coarse CPU FEM on the test sets: B level 4 2.1e-3 (0.36 s), level 8
   6.3e-4; C level 4 6.7e-3 (0.53 s), level 8 8.7e-4 (1.24 s).
@@ -26659,3 +26659,7 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   no_platform_BC_preregistration.json (P1-P4); cluster bundle transfer/no_platform_BC_gpu.tar.gz md5
   e027c1bcd3adb3d8f60d52b2af6265c7 (49 MB, unpacks into ~/OMAR_bc) + transfer/no_platform_BC_gpu.md.
   PREPARED, NOT submitted.
+- 2026-12-03 Update file extended (8 pages): element choice, automatic implementation choice, classes B and C,
+  next steps revised; update_1203_claims 63/63 (it caught a wrong value: class B graded-32 worst pilot
+  difference is 7.3e-5, not 6.3e-5; corrected in the update, the master record and this file). Email draft
+  updated to match (verification_workflow/2026-12-03_email_DRAFT.txt). 137 tests pass; all claims checks pass.

@@ -78,6 +78,38 @@ def claims():
         m, ex = me.split("e")
         out.append((f"coarse {n} error", f"{m} x 10^{int(ex)}", e))
         out.append((f"coarse {n} time", f"{np.mean([x['seconds'] for x in r]):.2f} s", s))
+    # element choice, implementation choice (added 3 Dec)
+    es = j("element_study_score_retimed_posthoc.json")["problems"]
+    sec = lambda p, t, el: es[p][t]["seconds"][el]
+    out.append(("Q2/P2 at 1e-4 NH", f"about {round(sec('plate_nh', '0.0001', 'Q2') / sec('plate_nh', '0.0001', 'P2')):d} times",
+                "about three times slower"))
+    for p in es:
+        lin = all(es[p][t]["cheapest"] in ("P1", "Q1") for t in ("0.01", "0.001"))
+        out.append((f"cheapest {p} 1e-2, 1e-3", "Linear elements are the cheapest at 1%" if lin else "not linear",
+                    "Linear elements are the cheapest at 1%"))
+        p2 = all(es[p][t]["cheapest"] == "P2" for t in ("0.0001", "1e-05"))
+        out.append((f"cheapest {p} 1e-4, 1e-5", "Quadratic triangles (P2) are the cheapest at 0.01%" if p2 else "not P2",
+                    "Quadratic triangles (P2) are the cheapest at 0.01%"))
+    ep = j("element_study_score.json")["predictions"]
+    one = sum(v is True for v in ep.values()) == 1 and ep["E1"] is True
+    out.append(("element predictions confirmed", "only the advantage" if one else "other", "only the advantage"))
+    fs = j("fem_selector_validation.json")
+    out.append(("selector hits", f"{round(fs['hit_rate'] * len(fs['rows']))} of {len(fs['rows'])}", "9 of 10 sizes"))
+    out.append(("selector max regret", f"{fs['max_regret']:.2f}", "1.35 times slower"))
+    out.append(("default mean", f"{fs['default_gpu_direct_regret']['mean']:.1f}", "2.5 times slower on average"))
+    out.append(("default max", f"{fs['default_gpu_direct_regret']['max']:.1f}", "up to 6.4 times"))
+    # classes B and C
+    for c, w, s, l4 in (("B_nh_cook", "7.3 x 10^-5", "7.5", "2.1 x 10^-3"), ("C_nh_l_bracket", "1.2 x 10^-5", "18", "6.7 x 10^-3")):
+        pil = j("no_runs", c, "pilot.json")
+        g32 = [t for t in pil["tried"] if t["mesh"] == "graded" and t["level"] == 32][0]
+        m, ex = f"{g32['worst']:.1e}".split("e")
+        out.append((f"{c} pilot", f"{m} x 10^{int(ex)}", w))
+        man = j("no_runs", c, "manifest.json")
+        v = man["splits"]["train"]["cpu_seconds_per_sample"]
+        out.append((f"{c} cost", f"{v:.1f}" if s == "7.5" else f"{v:.0f}", s))
+        rows = [r for r in j("no_runs", c, "fem_coarse_cpu.json")["rows"] if r["n"] == 4]
+        m, ex = f"{np.mean([r['rel_L2'] for r in rows]):.1e}".split("e")
+        out.append((f"{c} level 4", f"{m} x 10^{int(ex)}", l4))
     return out
 
 
