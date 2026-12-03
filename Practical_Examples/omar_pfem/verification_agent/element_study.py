@@ -64,6 +64,31 @@ def run(log=print):
     return rows
 
 
+def retime(reps=5, max_seconds=2.0, log=print):
+    """POST HOC robustness check (3 Dec, after the score): the solves under max_seconds are timed
+    again reps times in one process after a warm-up of every element, and the median replaces the
+    single timing in a separate file. The pre-registered score stays the one of the single timings."""
+    from omar_pfem.verification_agent import gpu_fem_assessment as GA
+    rows = json.load(open(OUT))["rows"]
+    out = []
+    for name, src in PROBLEMS.items():
+        prob, _ = GA.problem(src)
+        for el in ("P1", "P2", "Q1", "Q2"):
+            GA.solve_skfem_pardiso(prob, level(prob, 4, el))
+        for r in rows:
+            r = dict(r)
+            if r["problem"] == name and "failed" not in r and r["seconds"] <= max_seconds:
+                L = level(prob, r["n"], r["element"])
+                ts = [GA.solve_skfem_pardiso(prob, L)[1]["seconds"] for _ in range(reps)]
+                r["seconds_single"], r["seconds"] = r["seconds"], float(np.median(ts))
+                log(f"{name} {r['element']} n={r['n']}: {r['seconds_single']:.3f} -> median {r['seconds']:.3f} s")
+            if r["problem"] == name:
+                out.append(r)
+    json.dump({"rows": out, "note": "post hoc: median of repeated timings for solves under 2 s"},
+              open(OUT.replace(".json", "_retimed.json"), "w"), indent=1)
+    return out
+
+
 def time_to(rows, key, tol):
     """Log-log interpolation of CPU time at the first crossing of tol (None if not reached)."""
     r = sorted((x for x in rows if "failed" not in x and key in x["rel_err"]), key=lambda x: x["n_dof"])
@@ -79,8 +104,8 @@ def time_to(rows, key, tol):
     return None
 
 
-def score():
-    rows = json.load(open(OUT))["rows"]
+def score(path=None, out_name="element_study_score.json"):
+    rows = json.load(open(path or OUT))["rows"]
     out = {"problems": {}, "predictions": {}}
     for name in PROBLEMS:
         R = [r for r in rows if r["problem"] == name]
@@ -100,7 +125,7 @@ def score():
                                    for p in P)
     out["predictions"]["E3"] = all(P[p][f"{tol:g}"]["cheapest"] in ("P2", "Q2", None) for p in P for tol in TARGETS[1:])
     out["predictions"]["E4"] = s("plate_nh", 1e-5, "P1") is None and s("plate_nh", 1e-5, "Q1") is None
-    json.dump(out, open(os.path.join(HERE, "element_study_score.json"), "w"), indent=1)
+    json.dump(out, open(os.path.join(HERE, out_name), "w"), indent=1)
     print(json.dumps(out, indent=1))
     return out
 
@@ -108,4 +133,7 @@ def score():
 if __name__ == "__main__":
     import warnings
     warnings.filterwarnings("ignore")
-    {"run": run, "score": score}[sys.argv[1]]()
+    if sys.argv[1] == "retimed_score":
+        score(OUT.replace(".json", "_retimed.json"), "element_study_score_retimed_posthoc.json")
+    else:
+        {"run": run, "score": score, "retime": retime}[sys.argv[1]]()

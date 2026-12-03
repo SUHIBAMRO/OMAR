@@ -26639,3 +26639,10 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   always torch-fem direct: mean regret 2.49x, max 6.43x. fem_selector_validation.json. Test added.
 - 2026-12-03 ELEMENT-CHOICE STUDY pre-registered (element_study_preregistration.json, E1-E4) and RUNNING:
   P1/P2/Q1/Q2 on plate_le and plate_nh, CPU scikit-fem+PARDISO (element_study.py).
+- 2026-12-03 ELEMENT-CHOICE STUDY DONE (element_study_runs.json, element_study_score.json; post hoc retimed
+  medians for solves < 2 s: element_study_runs_retimed.json, element_study_score_retimed_posthoc.json; same
+  verdicts). E1 TRUE (quadratic cheaper than linear at 1e-4 on both). E2 FALSE (Q2 slower than P2 by more
+  than 2x at 1e-4: NH 1.08 vs 0.32 s retimed; linear 0.043 vs 0.020). E3 FALSE (a linear element is cheapest
+  at 1e-2 AND 1e-3 on both problems: P1/Q1). E4 FALSE (P1 and Q1 reach 1e-5 in strain energy on NH by
+  level 256/128, at 13-19 s vs P2 1.0 s). Conclusion: linear elements for engineering accuracy (>= 0.1%),
+  P2 for 0.01% and below; Q2 never cheapest except a tie at 1e-5 (linear plate).
