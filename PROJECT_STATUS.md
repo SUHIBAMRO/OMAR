@@ -26739,3 +26739,10 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   symmetry x0/y0/z0/z4, traction x10. ALL FOUR CONFIRMED (general3d_score.json G5): one edge found; uniform order
   0.63 (band, leave-one-out fails); graded g = 2.5 PASS rate order 2.69, limit 1.72656 +- 0.008%; graded level 8
   (15,306 unknowns) 0.055% from the limit vs uniform level 16 (31,179) 0.20%. Update section 4 and email updated.
+- 2026-12-03 G6 MIXED FORMULATION ON GENERAL 3D BODIES (General3D formulation "mixed", Taylor-Hood P2/P1 on the
+  CSG meshes; validate() now accepts nu > 0.49 only with it; pre-registered amendment G6 before the code).
+  3D plate with a hole at nu 0.4999: G6a TRUE (mixed strain energy and u_right PASS rate; u_right 0.161197 +-
+  0.053%; displacement-only only band). G6b FALSE (code-verification MMS on the reference body has exact
+  pressure lam ln J ~ 1e3 >> mu: Newton fails at 64 steps; same cause as the 2D amendment). G6c FALSE
+  (displacement-only u_right differs from the mixed limit by 0.019% only: mild locking in tension).
+  Update section 5 extended; next step: bounded-pressure MMS for the code-verification stage of mixed bodies.

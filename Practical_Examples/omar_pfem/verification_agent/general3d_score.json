@@ -207,5 +207,80 @@
    "uniform_level16_rel_dist": 0.002037363897373634,
    "confirmed": true
   }
+ },
+ "G6": {
+  "prereg": "general3d_preregistration.json amendment G6",
+  "mixed": {
+   "unknowns": [
+    2232,
+    4165,
+    7113,
+    15761,
+    30080
+   ],
+   "strain_energy": [
+    0.791908632899774,
+    0.7919400090441373,
+    0.79197277604999,
+    0.7919869267691227,
+    0.7919910471282987
+   ],
+   "u_right": [
+    0.16114389073018484,
+    0.16116533633037275,
+    0.16118021666252003,
+    0.16118743546350747,
+    0.16118914101383025
+   ],
+   "load_steps": [
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "gate_strain_energy": "PASS, rate, order 1.11, limit 0.792018 +- 0.0069%",
+   "gate_u_right": "PASS, rate, order 1.48, limit 0.161197 +- 0.0533%"
+  },
+  "displacement": {
+   "unknowns": [
+    2103,
+    3930,
+    6723,
+    14928,
+    28551
+   ],
+   "strain_energy": [
+    0.7911334402409989,
+    0.7913511895640126,
+    0.7916967573995581,
+    0.7918773699736132,
+    0.7919366836292032
+   ],
+   "u_right": [
+    0.16079502203969995,
+    0.1609241126812025,
+    0.1610644612883875,
+    0.1611439146870014,
+    0.16116708383954859
+   ],
+   "gate_strain_energy": "PASS, band (failed: fit_quality, leave_one_out)",
+   "gate_u_right": "PASS, band (failed: leave_one_out)"
+  },
+  "G6a": {
+   "confirmed": true
+  },
+  "G6b": {
+   "confirmed": false,
+   "observed": "Newton failed with 64 load steps at levels 4, 8, 12: the manufactured neo-Hookean solution of the code-verification stage has exact pressure lam ln J(u_e), about 10^3 against mu = 16.7 at nu = 0.4999 (the cause already met in 2D, mixed2d amendment); no accuracy result",
+   "note": "the mixed equations themselves are verified on the cube with an independent bounded pressure (mixed3d.py, X1); a manufactured solution of that kind for general bodies would be a post hoc change of the code-verification stage"
+  },
+  "G6c": {
+   "u_right_displacement_finest": 0.16116708383954859,
+   "mixed_limit": 0.16119723452659798,
+   "rel_dev": 0.00018704221035770185,
+   "confirmed": false,
+   "reading": "for this tension-dominated plate, the quadratic displacement-only tetrahedra lock only mildly at nu = 0.4999"
+  }
  }
 }

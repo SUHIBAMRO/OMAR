@@ -157,6 +157,12 @@ def claims():
     out.append(("G5 unknowns", f"{g5['graded']['unknowns'][2]:,} unknowns, the graded", "15,306 unknowns, the graded"))
     out.append(("G5 dist", f"({g5['G5d']['graded_level8_rel_dist'] * 100:.3f}%) than the uniform mesh with {g5['uniform']['unknowns'][4]:,} unknowns ({g5['G5d']['uniform_level16_rel_dist'] * 100:.2f}%)",
                 "(0.055%) than the uniform mesh with 31,179 unknowns (0.20%)"))
+    # mixed formulation on a general body (G6)
+    g6 = g["G6"]
+    out.append(("G6 u_right", g6["mixed"]["gate_u_right"].split("limit ")[1].replace("0.0533%", "0.053%"), "0.161197 +- 0.053%"))
+    out.append(("G6 displacement band", "only the stability band" if "band" in g6["displacement"]["gate_u_right"] else "rate",
+                "only the stability band"))
+    out.append(("G6c", f"by only {g6['G6c']['rel_dev'] * 100:.3f}%", "by only 0.019%"))
     # mixed formulation in 3D
     x3 = j("mixed3d_score.json")
     rows3 = j("mixed3d_mms.json")["rows"]
