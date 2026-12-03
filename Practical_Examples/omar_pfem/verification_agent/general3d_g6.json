@@ -1,0 +1,142 @@
+{
+ "description": {
+  "name": "g6_plate_hole_csg_nu4999_mixed",
+  "dim": 3,
+  "material": "neo_hookean",
+  "E": 50.0,
+  "nu": 0.4999,
+  "geometry": [
+   {
+    "op": "add",
+    "shape": {
+     "box": [
+      0,
+      0,
+      0,
+      10,
+      10,
+      1
+     ]
+    }
+   },
+   {
+    "op": "cut",
+    "shape": {
+     "cylinder": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1
+     ]
+    }
+   }
+  ],
+  "bcs": [
+   {
+    "select": {
+     "plane": [
+      "x",
+      0
+     ]
+    },
+    "type": "symmetry"
+   },
+   {
+    "select": {
+     "plane": [
+      "y",
+      0
+     ]
+    },
+    "type": "symmetry"
+   },
+   {
+    "select": {
+     "plane": [
+      "z",
+      0
+     ]
+    },
+    "type": "symmetry"
+   },
+   {
+    "select": {
+     "plane": [
+      "z",
+      1
+     ]
+    },
+    "type": "symmetry"
+   },
+   {
+    "select": {
+     "plane": [
+      "x",
+      10
+     ]
+    },
+    "type": "traction",
+    "t": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "points": {
+   "u_right": [
+    10,
+    0,
+    0,
+    "x"
+   ]
+  },
+  "formulation": "mixed"
+ },
+ "formulation": "mixed",
+ "rows": [
+  {
+   "n": 4,
+   "h_nominal": 2.500000050000002,
+   "element": "P2 tetrahedra",
+   "n_elem": 318,
+   "grading": null,
+   "graded_edges": 0,
+   "n_dof": 2232,
+   "formulation": "mixed",
+   "load_steps": 4,
+   "load_steps_tried": [
+    4
+   ],
+   "material": "neo_hookean",
+   "h": 0.6782391026314946,
+   "min_detF": 0.9936321916479581,
+   "strain_energy": 0.791908632899774,
+   "u_right": 0.16114389073018484,
+   "wall_clock_s": 2.1322388648986816
+  },
+  {
+   "n": 6,
+   "h_nominal": 1.6666667000000013,
+   "element": "P2 tetrahedra",
+   "n_elem": 613,
+   "grading": null,
+   "graded_edges": 0,
+   "n_dof": 4165,
+   "formulation": "mixed",
+   "load_steps": 4,
+   "load_steps_tried": [
+    4
+   ],
+   "material": "neo_hookean",
+   "h": 0.5449688843698841,
+   "min_detF": 0.9932445223280042,
+   "strain_energy": 0.7919400090441373,
+   "u_right": 0.16116533633037275,
+   "wall_clock_s": 4.208001136779785
+  }
+ ]
+}
