@@ -67,6 +67,27 @@ def _two_holes(p):
             "points": {"u_right_mid": [20, 5, "x"]}}
 
 
+def _square_hole(p):
+    import math
+    s, th, nu, tx = (float(v) for v in p)
+    c, sn = math.cos(math.radians(th)), math.sin(math.radians(th))
+    sq = [[10 + s * (c * a - sn * b), 5 + s * (sn * a + c * b)] for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    return {"name": "class_E", "material": "neo_hookean", "E": 50.0, "nu": nu, "plane": "strain",
+            "domain": {"outer": [[0, 0], [20, 0], [20, 10], [0, 10]], "holes": [{"polygon": sq}]},
+            "bcs": [{"segment": [[0, 0], [0, 10]], "type": "clamped"},
+                    {"segment": [[20, 0], [20, 10]], "type": "traction", "t": [tx, 0.0]}],
+            "points": {"u_right_mid": [20, 5, "x"]}}
+
+
+def _notched_bar(p):
+    d, w, nu, tx = (float(v) for v in p)
+    return {"name": "class_F", "material": "neo_hookean", "E": 50.0, "nu": nu, "plane": "strain",
+            "domain": {"outer": [[0, 0], [20, 0], [20, 6], [10 + w, 6], [10, 6 - d], [10 - w, 6], [0, 6]], "holes": []},
+            "bcs": [{"segment": [[0, 0], [0, 6]], "type": "clamped"},
+                    {"segment": [[20, 0], [20, 6]], "type": "traction", "t": [tx, 0.0]}],
+            "points": {"u_right_bottom": [20, 0, "x"]}}
+
+
 CLASSES = {
     "A_nh_plate_hole": {"names": ("r", "nu", "tx", "ty"),
                         "box": {"r": (0.5, 4.0), "nu": (0.2, 0.45), "tx": (0.5, 4.0), "ty": (0.0, 2.0)},
@@ -84,6 +105,14 @@ CLASSES = {
                        "box": {"r1": (0.8, 2.2), "r2": (0.8, 2.2), "dy": (-1.5, 1.5), "tx": (0.5, 3.0)},
                        "description": _two_holes, "main": ("r1", "tx"),
                        "text": "plate 20 x 10 with two interior circular holes (radii r1, r2; vertical offsets -dy, +dy from the mid-line), clamped at x = 0, traction tx at x = 20, E = 50, nu = 0.3"},
+    "E_nh_square_hole": {"names": ("s", "theta", "nu", "tx"),
+                         "box": {"s": (0.8, 1.6), "theta": (0.0, 45.0), "nu": (0.2, 0.45), "tx": (0.3, 1.5)},     # 3 Dec: narrowed before any data (s up to 2.0 and tx up to 3.0 needed many load steps at the finest graded pilot level)
+                         "description": _square_hole, "main": ("s", "tx"),
+                         "text": "plate 20 x 10 with a square hole of half-size s rotated by theta degrees at the centre, clamped at x = 0, traction tx at x = 20, E = 50; re-entrant hole corners"},
+    "F_nh_notched_bar": {"names": ("d", "w", "nu", "tx"),
+                         "box": {"d": (1.0, 2.5), "w": (0.5, 2.0), "nu": (0.2, 0.45), "tx": (0.3, 1.5)},     # 3 Dec: narrowed before any data, as class E
+                         "description": _notched_bar, "main": ("d", "tx"),
+                         "text": "bar 20 x 6 with a V-notch of depth d and half-width w at the top mid-span, clamped at x = 0, traction tx at x = 20, E = 50; re-entrant notch tip"},
 }
 
 
@@ -142,6 +171,30 @@ def fingerprint():
     return h.hexdigest()
 
 
+WORKERS = 3
+
+
+def _pilot_one(args):
+    import warnings
+    warnings.filterwarnings("ignore")
+    from omar_pfem.verification_agent import no_data as D
+    cls, p, n, mesh = args
+    a, b = solve(cls, p, n, mesh), solve(cls, p, 2 * n, mesh)
+    x, e, ub = D.nodal(b)
+    return {"params": dict(zip(CLASSES[cls]["names"], map(float, p))), "mesh": mesh, "level": n,
+            "rel_L2_vs_2n": D.rel_l2(x, e, D.on_nodes(a, x), ub), "seconds": a["seconds"]}
+
+
+def _gen_one(args):
+    import warnings
+    warnings.filterwarnings("ignore")
+    from omar_pfem.verification_agent import no_data as D
+    cls, p, n, mesh = args
+    s = solve(cls, p, n, mesh)
+    x, e, u = D.nodal(s)
+    return x, e.astype(np.int32), u, s["seconds"], s["load_steps"], s["qois"]
+
+
 def pilot(cls, log=print):
     from omar_pfem.verification_agent import geometry2d as G2
     from omar_pfem.verification_agent import no_data as D
@@ -160,16 +213,17 @@ def pilot(cls, log=print):
         if mesh == "graded" and not singular:
             continue
         worst, rows = 0.0, []
-        for p in pts:
-            a, b = solve(cls, p, n, mesh), solve(cls, p, 2 * n, mesh)
-            x, e, ub = D.nodal(b)
-            d = D.rel_l2(x, e, D.on_nodes(a, x), ub)
-            worst = max(worst, d)
-            rows.append({"params": dict(zip(C["names"], map(float, p))), "mesh": mesh, "level": n,
-                         "rel_L2_vs_2n": d, "seconds": a["seconds"]})
-            log(f"{cls} pilot {mesh} n={n}: {rows[-1]['params']} L2 {n}/{2 * n} {d:.2e}")
-            if d > CRITERION:
-                break                                  # this candidate fails: next one
+        # 3 Dec: the first sample alone (a failing candidate stops at once), the others in parallel
+        first = _pilot_one((cls, pts[0], n, mesh))
+        results = [first]
+        if first["rel_L2_vs_2n"] <= CRITERION and len(pts) > 1:
+            from concurrent.futures import ProcessPoolExecutor
+            with ProcessPoolExecutor(max_workers=WORKERS) as ex:
+                results += list(ex.map(_pilot_one, [(cls, p, n, mesh) for p in pts[1:]]))
+        for r in results:
+            worst = max(worst, r["rel_L2_vs_2n"])
+            rows.append(r)
+            log(f"{cls} pilot {mesh} n={n}: {r['params']} L2 {n}/{2 * n} {r['rel_L2_vs_2n']:.2e}")
         res["rows"] += rows
         res["tried"].append({"mesh": mesh, "level": n, "worst": worst, "adequate": worst <= CRITERION,
                              "samples": len(rows)})
@@ -202,16 +256,17 @@ def run(cls, n_train=100, n_test=25, log=print):
     for split, n, seed in (("test", n_test, 1), ("train", n_train, 0)):
         P = sample(cls, n, seed)
         arr, secs, steps, q = {}, [], [], {}
-        for i, p in enumerate(P):
-            s = solve(cls, p, pil["reference"]["level"], pil["reference"]["mesh"])
-            x, e, u = D.nodal(s)
-            arr[f"nodes_{i}"], arr[f"elements_{i}"], arr[f"u_{i}"] = x, e.astype(np.int32), u
-            secs.append(s["seconds"])
-            steps.append(s["load_steps"])
-            for k, v in s["qois"].items():
-                q.setdefault(k, []).append(v)
-            if i % 25 == 0:
-                log(f"{cls} {split} {i}/{n}: {s['seconds']:.2f} s, {len(x)} nodes")
+        from concurrent.futures import ProcessPoolExecutor
+        args = [(cls, p, pil["reference"]["level"], pil["reference"]["mesh"]) for p in P]
+        with ProcessPoolExecutor(max_workers=WORKERS) as ex:     # 3 Dec: parallel; each sample timed in its process
+            for i, (x, e, u, sec, st, qq) in enumerate(ex.map(_gen_one, args)):
+                arr[f"nodes_{i}"], arr[f"elements_{i}"], arr[f"u_{i}"] = x, e, u
+                secs.append(sec)
+                steps.append(st)
+                for k, v in qq.items():
+                    q.setdefault(k, []).append(v)
+                if i % 25 == 0:
+                    log(f"{cls} {split} {i}/{n}: {sec:.2f} s, {len(x)} nodes")
         np.savez_compressed(os.path.join(out, f"{split}.npz"), params=P, seconds=np.array(secs),
                             load_steps=np.array(steps), level=pil["reference"]["level"],
                             mesh=pil["reference"]["mesh"],
