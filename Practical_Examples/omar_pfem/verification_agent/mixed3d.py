@@ -46,7 +46,7 @@ class Manufactured3D:
     pressure p_e = 0.5 mu cos cos cos; constraint source g = ln J(u_e) - p_e / lam. Load fraction f:
     (f u_e, f p_e) is exact with the body force, traction and source evaluated at f."""
 
-    def __init__(self, mu, lam, strain=0.05):
+    def __init__(self, mu, lam, strain=0.05, L=L):
         x, y, z, a, s = sp.symbols("x y z a s", real=True)
         k = 1.3 * sp.pi / L
         ph = [(0.3, 0.2, 0.1), (0.5, 0.4, 0.7), (0.9, 0.6, 0.2)]

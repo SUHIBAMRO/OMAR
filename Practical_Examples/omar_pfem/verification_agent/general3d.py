@@ -396,7 +396,8 @@ class General3D:
                     R[D] = 0.0
                     if mixed:
                         _, Jq, Fitq = _kin3(Uf.grad)
-                        R = np.concatenate([R, fem.asm(rp_form, bp, RP=np.log(Jq) - Pq / lam)])
+                        Gq = mms.g(X[0], X[1], X[2], fr) if (mms is not None and hasattr(mms, "g")) else 0.0
+                        R = np.concatenate([R, fem.asm(rp_form, bp, RP=np.log(Jq) - Gq - Pq / lam)])
                     nr = float(np.linalg.norm(R))
                     r0 = nr if r0 is None else r0
                     if it > 0 and (nr <= 1e-10 * max(r0, 1e-30) or last_du <= 1e-12 * max(float(np.linalg.norm(u)), 1e-30)
@@ -474,7 +475,43 @@ class _MMSProxy:
         self.T = float(hi[2])
 
 
+class MixedMMSBody:
+    """POST HOC (3 Dec, after G6b failed): manufactured solution for the code-verification stage of
+    the mixed formulation on a general body, with an independent bounded pressure and a constraint
+    source g (mixed3d.Manufactured3D on the cube of side prob.a), in the call convention of
+    General3D._solve."""
+
+    def __init__(self, prob):
+        from omar_pfem.verification_agent.mixed3d import Manufactured3D
+        self.m = Manufactured3D(prob.mu, prob.lame, L=prob.a)
+
+    def u(self, x, y, z, fr=1.0):
+        return self.m.u(np.array([x, y, z]), fr)
+
+    def grad(self, x, y, z):
+        return self.m.grad(np.array([x, y, z]))
+
+    def body(self, x, y, z, fr=1.0):
+        return self.m.body(np.array([x, y, z]), fr)
+
+    def traction(self, x, y, z, nx, ny, nz, fr=1.0):
+        return self.m.traction(np.array([x, y, z]), np.array([nx, ny, nz]), fr)
+
+    def g(self, x, y, z, fr=1.0):
+        return self.m.g(np.array([x, y, z]), fr)
+
+    def p(self, x, y, z, fr=1.0):
+        return self.m.p(np.array([x, y, z]), fr)
+
+
+def ManufacturedNH3D_for(prob):
+    from omar_pfem.verification_agent.geometry3d_nh import ManufacturedNH3D
+    return ManufacturedNH3D(_MMSProxy(prob))
+
+
 def manufactured(prob):
+    if prob.desc.get("formulation") == "mixed":           # post hoc (G6b), see MixedMMSBody
+        return MixedMMSBody(prob)
     from omar_pfem.verification_agent.geometry3d_nh import ManufacturedNH3D
     return ManufacturedNH3D(_MMSProxy(prob))
 
@@ -522,15 +559,17 @@ G6_DESC = dict(G2_DESC, name="g6_plate_hole_csg_nu4999_mixed", nu=0.4999, formul
 
 
 def run_test(which, levels, log=print):
-    if which == "g6_code":                                 # G6b: code verification, reference body
+    if which in ("g6_code", "g6_code_posthoc"):          # G6b: code verification, reference body
+        # g6_code ran with the compressible manufactured solution (refuted); g6_code_posthoc uses
+        # MixedMMSBody (post hoc, bounded pressure)
         prob = General3D(dict(REF_DESC, nu=0.4999, formulation="mixed"))
-        mms, rows = manufactured(prob), []
+        mms, rows = (manufactured(prob) if which == "g6_code_posthoc" else ManufacturedNH3D_for(prob)), []
         for n in levels:
             r = prob.solve(n, mms)
             rows.append(r)
             log(f"{which} n={n} dof={r['n_dof']} steps={r['load_steps']} L2={r.get('L2', float('nan')):.4e} "
                 f"H1={r.get('H1', float('nan')):.4e} failed={r.get('failed', False)}")
-            json.dump({"rows": rows}, open(os.path.join(HERE, "general3d_g6_code.json"), "w"), indent=1, default=float)
+            json.dump({"rows": rows}, open(os.path.join(HERE, f"general3d_{which}.json"), "w"), indent=1, default=float)
         return rows
     if which.startswith("g6"):
         prob = General3D(G6_DESC)
