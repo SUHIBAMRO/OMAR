@@ -149,6 +149,24 @@ def claims():
     lo, hi = min(b / a for a, b in zip(pm[1:3], pd[1:3])), max(b / a for a, b in zip(pm[:3], pd[:3]))
     out.append(("pressure ratio range", "30 to 100" if lo >= 25 and hi <= 110 else f"{lo:.0f} to {hi:.0f}", "30 to 100 times"))
     out.append(("M3 max ratio", f"up to {max(mx['M3']['ratio_H1_mixed_over_displacement_nu_0.3']):.1f}", "up to 2.6"))
+    # mixed formulation in 3D
+    x3 = j("mixed3d_score.json")
+    rows3 = j("mixed3d_mms.json")["rows"]
+    o3 = x3["X1"]["orders_8_12"]
+    out.append(("X1 L2", f"{o3['L2']:.1f} in L2", "3.8 in L2"))
+    out.append(("X1 H1", f"{o3['H1']:.1f} in H1", "2.4 in H1"))
+    out.append(("X1 p", f"{o3['L2_p_rel']:.1f} for the pressure", "2.1 for the pressure"))
+    rr = [x["ratio"] for x in x3["X2"]["levels"]]
+    out.append(("X2 range", f"{min(rr):.0f} to {max(rr):.0f} times", "45 to 53 times"))
+    out.append(("X3 steps", f"needs {['zero', 'one', 'two', 'three', 'four'][max(x3['X3']['load_steps'])]} load steps",
+                "needs four load steps"))
+    d3 = [r for r in rows3 if r["nu"] == 0.4999 and r["formulation"] == "displacement"]
+    out.append(("displacement steps", f"needs {d3[0]['load_steps']} and {d3[1]['load_steps']} load steps",
+                "needs 32 and 64 load steps"))
+    sec = x3["descriptive"]["seconds_level_8_nu_0.4999"]
+    out.append(("time ratio", f"takes {sec['displacement'] / sec['mixed']:.0f} times longer", "takes 23 times longer"))
+    r4 = [x["ratio_mixed_over_displacement"] for x in x3["X4"]["levels"]]
+    out.append(("X4", f"factor of {r4[0]:.1f}, which decreases to {r4[-1]:.2f}", "factor of 2.7, which decreases to 1.45"))
     return out
 
 
