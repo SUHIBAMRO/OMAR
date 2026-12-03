@@ -475,7 +475,8 @@ G3B_DESC = dict(G3_DESC, name="g3b_block_spherical_cavity_r15_posthoc",
                           {"op": "cut", "shape": {"sphere": [0, 0, 2, 1.5]}}])
 
 
-G5_DESC = json.load(open(os.path.join(HERE, "general3d_preregistration.json")))["amendments"][-1]["description"]
+G5_DESC = next(a for a in json.load(open(os.path.join(HERE, "general3d_preregistration.json")))["amendments"]
+               if a.get("name", "").startswith("G5"))["description"]
 
 
 def run_test(which, levels, log=print):
