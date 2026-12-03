@@ -56,8 +56,10 @@ def validate(desc):
             err.append("symmetry is supported on planes only")
     if desc.get("material", "linear_elastic") not in ("neo_hookean", "linear_elastic"):
         err.append("material must be neo_hookean or linear_elastic")
-    if float(desc.get("nu", 0.3)) > 0.49:
-        err.append("nu > 0.49: displacement-only elements lock")
+    if float(desc.get("nu", 0.3)) > 0.49 and desc.get("formulation") != "mixed":
+        err.append("nu > 0.49: displacement-only elements lock (use formulation 'mixed')")
+    if desc.get("formulation") == "mixed" and desc.get("material", "neo_hookean") != "neo_hookean":
+        err.append("formulation 'mixed' is implemented for neo-Hookean material only")
     return err
 
 
@@ -255,12 +257,15 @@ class General3D:
             out.append(np.nonzero(m)[0])
         return out, ~used
 
-    def solve(self, n, mms=None, grading=None, algorithm3d=None):
+    def solve(self, n, mms=None, grading=None, algorithm3d=None, formulation=None):
         from omar_pfem.verification_agent.remedy_preregister import _relaxed_invF
         with _relaxed_invF():
-            return self._solve(n, mms, grading, algorithm3d)
+            return self._solve(n, mms, grading, algorithm3d,
+                               formulation or self.desc.get("formulation", "displacement"))
 
-    def _solve(self, n, mms, grading=None, algorithm3d=None):
+    def _solve(self, n, mms, grading=None, algorithm3d=None, formulation="displacement"):
+        """formulation "mixed" (3 Dec, G6): Taylor-Hood P2/P1 two-field perturbed Lagrangian
+        W = mu/2 (tr C - 3 - 2 ln J) + p ln J - p^2 / (2 lam), as mixed3d.py; for nu -> 0.5."""
         import pypardiso
         import scipy.sparse as spr
         from omar_pfem.verification_agent.geometry3d_nh import _kin3
@@ -271,6 +276,8 @@ class General3D:
         io = 4
         b = fem.Basis(msh, E3, intorder=io)
         bs = fem.Basis(msh, el, intorder=io)
+        mixed = formulation == "mixed"
+        bp = fem.Basis(msh, fem.ElementTetP1(), intorder=io) if mixed else None
         X = b.global_coordinates().value
         bf = msh.boundary_facets()
         sets, free = self.facet_sets(msh, bf)
@@ -317,7 +324,23 @@ class General3D:
         def rblock(v_, w):
             return np.einsum("j...,j...->...", w["Pi"], v_.grad)
 
-        def PA(grad):
+        @fem.BilinearForm
+        def kup_block(dp, v_, w):
+            return dp * np.einsum("j...,j...->...", w["Fi"], v_.grad)
+
+        @fem.LinearForm
+        def rp_form(q, w):
+            return w["RP"] * q
+
+        Kpp = fem.asm(fem.BilinearForm(lambda dp, q, w: -dp * q / lam), bp) if mixed else None
+
+        def PA(grad, P=None):
+            if P is not None:                               # mixed: p is an unknown field
+                F, J, Fit = _kin3(grad)
+                Pk = mu * (F - Fit) + P * Fit
+                A = (mu * np.einsum("ik,jl->ijkl", I3, I3)[..., None, None]
+                     + (mu - P) * np.einsum("il...,kj...->ijkl...", Fit, Fit))
+                return Pk, A
             if linear:
                 eps = 0.5 * (grad + np.einsum("ij...->ji...", grad))
                 tr = eps[0, 0] + eps[1, 1] + eps[2, 2]
@@ -352,8 +375,10 @@ class General3D:
                 f += fem.asm(fem.LinearForm(lambda v, w, tf=tf: sum(tf(fr, w)[i] * v.value[i] for i in range(3))), fbas)
             return f
 
+        Np = bp.N if mixed else 0
+
         def attempt(nsteps):
-            u = np.zeros(b.N)
+            u = np.zeros(b.N + Np)
             hist = []
             for s in range(1, nsteps + 1):
                 fr = s / nsteps
@@ -362,12 +387,16 @@ class General3D:
                 fext = external(fr)
                 r0, prev, last_du = None, np.inf, np.inf
                 for it in range(26):
-                    Uf = b.interpolate(u)
+                    Uf = b.interpolate(u[:b.N])
                     if not linear and not np.all(_kin3(Uf.grad)[1] > 0):
                         return None, hist + [[s, it, "J<=0"]]
-                    Pk, A = PA(Uf.grad)
+                    Pq = np.asarray(bp.interpolate(u[b.N:]).value) if mixed else None
+                    Pk, A = PA(Uf.grad, Pq)
                     R = asm_internal(Pk) - fext
                     R[D] = 0.0
+                    if mixed:
+                        _, Jq, Fitq = _kin3(Uf.grad)
+                        R = np.concatenate([R, fem.asm(rp_form, bp, RP=np.log(Jq) - Pq / lam)])
                     nr = float(np.linalg.norm(R))
                     r0 = nr if r0 is None else r0
                     if it > 0 and (nr <= 1e-10 * max(r0, 1e-30) or last_du <= 1e-12 * max(float(np.linalg.norm(u)), 1e-30)
@@ -377,9 +406,13 @@ class General3D:
                     if it == 25:
                         return None, hist + [[s, it, "no convergence"]]
                     K = asm_tangent(A)
+                    if mixed:
+                        Kup = spr.vstack([fem.asm(kup_block, bp, bs, Fi=Fitq[i]) for i in range(3)]).tocsr()
+                        Kup = Kup[np.argsort(perm)]                 # rows to the interleaved numbering
+                        K = spr.bmat([[K, Kup], [Kup.T, Kpp]]).tocsr()
                     du = fem.solve(*fem.condense(K, -R, D=D), solver=lambda M, rhs: pypardiso.spsolve(M.tocsr(), rhs))
                     u += du
-                    last_du = float(np.linalg.norm(du))
+                    last_du = float(np.linalg.norm(du[:b.N]))
                     if linear:
                         break
                 hist.append([s, it, nr])
@@ -394,11 +427,13 @@ class General3D:
             nsteps *= 2
         row = {"n": n, "h_nominal": self.a / n, "element": "P2 tetrahedra", "n_elem": int(msh.t.shape[1]),
                "grading": grading, "graded_edges": len(getattr(self, "graded_edges", [])),
-               "n_dof": int(b.N), "load_steps": nsteps, "load_steps_tried": tried, "material": self.material}
+               "n_dof": int(b.N + Np), "formulation": formulation, "load_steps": nsteps, "load_steps_tried": tried, "material": self.material}
         row["h"] = (self.volume / row["n_elem"]) ** (1 / 3)
         if u is None:
             row.update(failed=True, newton=hist[-3:], wall_clock_s=time.time() - t0)
             return row
+        if mixed:
+            p_nodal, u = u[b.N:], u[:b.N]
         Uf = b.interpolate(u)
         if mms is not None:
             ue, ge = mms.u(X[0], X[1], X[2], 1.0), mms.grad(X[0], X[1], X[2])
@@ -412,7 +447,11 @@ class General3D:
         else:
             F, J, _ = _kin3(Uf.grad)
             lnJ = np.log(J)
-            W = mu / 2 * (np.einsum("ij...,ij...->...", F, F) - 3 - 2 * lnJ) + lam / 2 * lnJ ** 2
+            if mixed:                                       # the two-field energy at the solution
+                P = np.asarray(bp.interpolate(p_nodal).value)
+                W = mu / 2 * (np.einsum("ij...,ij...->...", F, F) - 3 - 2 * lnJ) + P * lnJ - P ** 2 / (2 * lam)
+            else:
+                W = mu / 2 * (np.einsum("ij...,ij...->...", F, F) - 3 - 2 * lnJ) + lam / 2 * lnJ ** 2
             row["min_detF"] = float(J.min())
         row["strain_energy"] = float((W * b.dx).sum())
         for name, (px, py, pz, comp) in self.desc.get("points", {}).items():
@@ -479,7 +518,32 @@ G5_DESC = next(a for a in json.load(open(os.path.join(HERE, "general3d_preregist
                if a.get("name", "").startswith("G5"))["description"]
 
 
+G6_DESC = dict(G2_DESC, name="g6_plate_hole_csg_nu4999_mixed", nu=0.4999, formulation="mixed")
+
+
 def run_test(which, levels, log=print):
+    if which == "g6_code":                                 # G6b: code verification, reference body
+        prob = General3D(dict(REF_DESC, nu=0.4999, formulation="mixed"))
+        mms, rows = manufactured(prob), []
+        for n in levels:
+            r = prob.solve(n, mms)
+            rows.append(r)
+            log(f"{which} n={n} dof={r['n_dof']} steps={r['load_steps']} L2={r.get('L2', float('nan')):.4e} "
+                f"H1={r.get('H1', float('nan')):.4e} failed={r.get('failed', False)}")
+            json.dump({"rows": rows}, open(os.path.join(HERE, "general3d_g6_code.json"), "w"), indent=1, default=float)
+        return rows
+    if which.startswith("g6"):
+        prob = General3D(G6_DESC)
+        form = "mixed" if which == "g6" else "displacement"
+        rows = []
+        for n in levels:
+            r = prob.solve(n, None, None, None, form)
+            rows.append(r)
+            log(f"{which} n={n} dof={r['n_dof']} steps={r['load_steps']} {r.get('wall_clock_s', 0):.1f} s "
+                f"strain_energy={r.get('strain_energy', float('nan')):.6g} u_right={r.get('u_right', float('nan')):.6g}")
+            json.dump({"description": G6_DESC, "formulation": form, "rows": rows},
+                      open(os.path.join(HERE, f"general3d_{which}.json"), "w"), indent=1, default=float)
+        return rows
     desc = {"g1": G1_DESC, "g2": G2_DESC, "g3": G3_DESC, "g3b": G3B_DESC, "g4": G3_DESC, "g4_control": G3_DESC,
             "g5": G5_DESC, "g5_uniform": G5_DESC}[which]
     prob = General3D(desc)
@@ -546,7 +610,9 @@ def verify(desc, log, levels=(4, 6, 8, 12, 16), grading_g=2.5, mms_levels=(4, 8,
     # conditions, neo-Hookean material). The same rule as R2 of the 2D loop.
     ext = prob.bbox[1] - prob.bbox[0]
     on_body = prob.a / mms_levels[0] <= float(ext.min()) / 2
-    vprob = prob if on_body else General3D(dict(REF_DESC, material=desc.get("material", "neo_hookean")))
+    vprob = prob if on_body else General3D(dict(REF_DESC, material=desc.get("material", "neo_hookean"),
+                                                   nu=desc.get("nu", REF_DESC["nu"]),
+                                                   formulation=desc.get("formulation", "displacement")))
     vgrad = grading if on_body else None
     log.step("V", "code", "decided", ("code verification on the body itself" if on_body else
              f"code verification on the reference body (smallest extent {float(ext.min()):g} is not resolved "
