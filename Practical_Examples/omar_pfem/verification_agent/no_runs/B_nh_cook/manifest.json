@@ -1,0 +1,94 @@
+{
+ "class": "B_nh_cook",
+ "definition": {
+  "names": [
+   "a",
+   "H",
+   "nu",
+   "F"
+  ],
+  "box": {
+   "a": [
+    36.0,
+    52.0
+   ],
+   "H": [
+    8.0,
+    24.0
+   ],
+   "nu": [
+    0.2,
+    0.45
+   ],
+   "F": [
+    0.02,
+    0.1
+   ]
+  },
+  "main": [
+   "H",
+   "F"
+  ],
+  "text": "Cook-type tapered panel: clamped edge 0 <= y <= a at x = 0, loaded edge a <= y <= a + H at x = 48, total shear force F, E = 1"
+ },
+ "material": "compressible neo-Hookean, plane strain",
+ "element": "P2 (quadratic triangles)",
+ "solver": "scikit-fem + PARDISO, Newton, 4 load steps (8, 16 if needed)",
+ "code_fingerprint": "9e5265e01df4ea4e591d576d15ac28e705128f4e58c6ddf51c207a94d17ca303",
+ "evidence": {
+  "criterion": 0.0001,
+  "reference": {
+   "mesh": "graded",
+   "level": 32
+  },
+  "candidates_tried": [
+   {
+    "mesh": "uniform",
+    "level": 16,
+    "worst": 0.000653396934277377,
+    "adequate": false,
+    "samples": 1
+   },
+   {
+    "mesh": "graded",
+    "level": 16,
+    "worst": 0.00011058991039727777,
+    "adequate": false,
+    "samples": 1
+   },
+   {
+    "mesh": "uniform",
+    "level": 32,
+    "worst": 0.00026050207608638624,
+    "adequate": false,
+    "samples": 1
+   },
+   {
+    "mesh": "graded",
+    "level": 32,
+    "worst": 7.250770610429549e-05,
+    "adequate": true,
+    "samples": 10
+   }
+  ]
+ },
+ "pilot_seconds": 812.263916015625,
+ "splits": {
+  "test": {
+   "n": 25,
+   "seed": 1,
+   "cpu_seconds_total": 200.05281547100276,
+   "cpu_seconds_per_sample": 8.00211261884011,
+   "load_steps_max": 16
+  },
+  "train": {
+   "n": 100,
+   "seed": 0,
+   "cpu_seconds_total": 751.7717314239944,
+   "cpu_seconds_per_sample": 7.5177173142399445,
+   "load_steps_max": 8
+  }
+ },
+ "status": "generated",
+ "wall_seconds": 2006.439269542694
+}
