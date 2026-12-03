@@ -26749,3 +26749,5 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
 - 2026-12-03 G6b POST HOC: MixedMMSBody (mixed3d.Manufactured3D on the cube of side a: bounded independent pressure +
   constraint source g) is the code-verification MMS of mixed bodies; reference body nu 0.4999 mixed, levels 4/8/12:
   4 load steps each, orders (8 -> 12) L2 2.66, H1 1.82 -> passes the V criterion. G6b itself stays refuted.
+- 2026-12-03 21:55 Class D cluster job SUBMITTED as 3442272 (BatchGPU, ~/OMAR_d/Practical_Examples; bundle md5
+  8b86cd5f... verified on the cluster). On return: step 4 of transfer/no_platform_D_gpu.md.
