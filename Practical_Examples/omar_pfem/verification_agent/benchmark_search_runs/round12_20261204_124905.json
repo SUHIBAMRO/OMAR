@@ -1,0 +1,4376 @@
+{
+ "round": 12,
+ "source": "OpenAlex full text, pages 1-3, 3D cases",
+ "started": "20261204_124905",
+ "candidates": [
+  {
+   "query": "\"cantilever\" neo-Hookean three-dimensional",
+   "id": "OA_W3209595355",
+   "title": "A 3D cell-centered ADER MOOD Finite Volume method for solving updated Lagrangian hyperelasticity on unstructured grids",
+   "doi": "https://doi.org/10.1016/j.jcp.2021.110779",
+   "requirements": {
+    "example": "cantilever three-dimensional neo-Hookean block",
+    "cases": [
+     {
+      "name": "Twisting column: 3D neo-Hookean column (1 x 1 x 6 m) clamped at z=0, initial sinusoidal angular velocity field",
+      "needs": {
+       "dimension": [
+        "3D extruded section"
+       ],
+       "geometry": [
+        "straight edges"
+       ],
+       "material": [
+        "compressible neo-Hookean"
+       ],
+       "loading": [],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "dynamics",
+        "load stepping (finite strain)"
+       ],
+       "outputs": []
+      },
+      "unlisted_needs": [
+       "Loading by initial condition only: initial angular velocity field v0 = 100 sin(pi z/(2H)) (y, -x, 0)^T rad/s, with no applied tractions or body force",
+       "Transient time integration to t_final = 0.3 s with mass density rho0 = 1100 kg/m^3",
+       "Traction-free lateral and top faces",
+       "The stated aim is behaviour near the incompressible limit (nu = 0.45), so volumetric locking robustness is relevant",
+       "The quantity of interest is qualitative: deformed shape and rotation direction at about t = 0.1 s"
+      ],
+      "missing_information": [
+       "No quantitative output is specified, such as a point displacement, energy or stress at a given time; only a qualitative description of the deformed shape is given, and that is cut off in the passage",
+       "No reference values are given",
+       "The exact neo-Hookean strain-energy form (volumetric term) is not stated",
+       "The mesh and dofs used for this case are not given in the passage",
+       "The figure 12 sketch is not reproduced"
+      ],
+      "reference_values": []
+     }
+    ],
+    "size": {
+     "dimension": 3,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "An initial unit squared cross section column of height H = 6 m is considered, \u03a9 = [\u22120.5; 0.5] \u00d7 [\u22120.5; 0.5] \u00d7 [0; 6].",
+     "The z = 0 face of the column is embedded into a wall.",
+     "A neo-Hookean material is used with material density \u03c10 = 1100 kg/m3 , Young's modulus E = 1.7 \u00b7 107 Pa and Poisson's ratio \u03bd = 0.45.",
+     "The simulation is run till time tfinal = 0.3 s.",
+     "The main objective of this problem is to assess the capability of the proposed methodology to still perform when approaching the limit of incompressibility."
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "Twisting column: 3D neo-Hookean column (1 x 1 x 6 m) clamped at z=0, initial sinusoidal angular velocity field",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "analysis",
+        "need": "dynamics",
+        "would_require": "time integration and its verification"
+       },
+       {
+        "category": "unlisted",
+        "need": "Loading by initial condition only: initial angular velocity field v0 = 100 sin(pi z/(2H)) (y, -x, 0)^T rad/s, with no applied tractions or body force",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Transient time integration to t_final = 0.3 s with mass density rho0 = 1100 kg/m^3",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Traction-free lateral and top faces",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "The stated aim is behaviour near the incompressible limit (nu = 0.45), so volumetric locking robustness is relevant",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "The quantity of interest is qualitative: deformed shape and rotation direction at about t = 0.1 s",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 6 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "No quantitative output is specified, such as a point displacement, energy or stress at a given time; only a qualitative description of the deformed shape is given, and that is cut off in the passage",
+       "No reference values are given",
+       "The exact neo-Hookean strain-energy form (volumetric term) is not stated",
+       "The mesh and dofs used for this case are not given in the passage",
+       "The figure 12 sketch is not reproduced"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "\"cantilever\" neo-Hookean three-dimensional",
+   "id": "OA_W3069012646",
+   "title": "Modeling flexoelectricity in soft dielectrics at finite deformation",
+   "doi": "https://doi.org/10.1016/j.jmps.2020.104182",
+   "requirements": {
+    "example": "Flexoelectric neo-Hookean cantilever rod (L = 2 \u00b5m, H = 100 nm, L/H = 20) with strain-gradient elasticity, under a tip point load of up to 20 nN, for several transversal flexoelectric coefficients \u00b5T (Section 5.1.2, General flexoelectric problem)",
+    "cases": [
+     {
+      "name": "Cantilever rod, \u00b5T = 1, point load ramped 0\u201320 nN",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges"
+       ],
+       "material": [
+        "compressible neo-Hookean"
+       ],
+       "loading": [
+        "point load"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "load stepping (finite strain)"
+       ],
+       "outputs": [
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [
+       "strain gradient elasticity (length scale l = 0.1 \u00b5m), which needs C1 or higher-order continuity",
+       "flexoelectric electromechanical coupling with the electric potential as an extra field",
+       "electric boundary conditions on the potential",
+       "output: electric field E1 at S = 0 (clamped end)",
+       "output: load\u2013displacement curve of tip displacement r1 at S = L"
+      ],
+      "missing_information": [
+       "Young's modulus or shear modulus not given in the passage",
+       "electric permittivity not given",
+       "longitudinal and shear flexoelectric coefficients and the units of \u00b5T not given",
+       "electric boundary conditions (grounded or electrode surfaces) not stated",
+       "plane strain or plane stress (or 3D) not stated",
+       "the exact point and direction where the load is applied are not stated in the text (shown only in the figure)",
+       "the clamped-end boundary conditions for higher-order (gradient) terms are not stated"
+      ],
+      "reference_values": [
+       "Tip displacement r1(S=L) and E1(S=0) against load 0\u201320 nN are given only as plots (Fig. a/b); the text gives no numeric values"
+      ]
+     },
+     {
+      "name": "Cantilever rod, \u00b5T = 5, point load 20 nN",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges"
+       ],
+       "material": [
+        "compressible neo-Hookean"
+       ],
+       "loading": [
+        "point load"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "load stepping (finite strain)"
+       ],
+       "outputs": [
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [
+       "strain gradient elasticity (l = 0.1 \u00b5m)",
+       "flexoelectric coupling with an electric potential field",
+       "electric boundary conditions",
+       "output: electric potential distribution and electric field E1 at S = 0"
+      ],
+      "missing_information": [
+       "Young's modulus not given",
+       "permittivity not given",
+       "other flexoelectric constants and units of \u00b5T not given",
+       "electric boundary conditions not stated",
+       "plane strain or plane stress not stated",
+       "exact load location and direction not stated in the text"
+      ],
+      "reference_values": [
+       "Deformed shape and potential shown only in a figure; the text gives no numeric values"
+      ]
+     },
+     {
+      "name": "Cantilever rod, \u00b5T = 10, point load 20 nN",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges"
+       ],
+       "material": [
+        "compressible neo-Hookean"
+       ],
+       "loading": [
+        "point load"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "load stepping (finite strain)"
+       ],
+       "outputs": [
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [
+       "strain gradient elasticity (l = 0.1 \u00b5m)",
+       "flexoelectric coupling with an electric potential field",
+       "electric boundary conditions",
+       "output: electric potential distribution and electric field E1 at S = 0"
+      ],
+      "missing_information": [
+       "Young's modulus not given",
+       "permittivity not given",
+       "other flexoelectric constants and units of \u00b5T not given",
+       "electric boundary conditions not stated",
+       "plane strain or plane stress not stated",
+       "exact load location and direction not stated in the text"
+      ],
+      "reference_values": [
+       "Deformed shape and potential shown only in a figure; the text gives no numeric values"
+      ]
+     },
+     {
+      "name": "Cantilever rod, \u00b5T = 50, point load 20 nN",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "straight edges"
+       ],
+       "material": [
+        "compressible neo-Hookean"
+       ],
+       "loading": [
+        "point load"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "load stepping (finite strain)"
+       ],
+       "outputs": [
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [
+       "strain gradient elasticity (l = 0.1 \u00b5m)",
+       "flexoelectric coupling with an electric potential field",
+       "electric boundary conditions",
+       "output: electric potential distribution and electric field E1 at S = 0"
+      ],
+      "missing_information": [
+       "Young's modulus not given",
+       "permittivity not given",
+       "other flexoelectric constants and units of \u00b5T not given",
+       "electric boundary conditions not stated",
+       "plane strain or plane stress not stated",
+       "exact load location and direction not stated in the text"
+      ],
+      "reference_values": [
+       "Deformed shape and potential (colour scale about \u22126 to 6 V) shown only in a figure; the text gives no numeric values"
+      ]
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "We consider an L = 2\u00b5m by H = 100nm isotropic Neo-Hookean hyperelastic rod, cf. Eq. (A.2), augmented with strain gradient elasticity, with \u03bd = 0.3, ` = 0.1 \u00b5m and varying flexoelectric constants.",
+     "Deformed shape and electric potential [V] distribution of cantilever rods of slenderness L/H = 20 under a point load of 20 nN, for different transversal flexoelectric coefficients \u00b5T .",
+     "E1 [V/\u03bcm] at S=0",
+     "r1 [\u03bcm] at S=L"
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "Cantilever rod, \u00b5T = 1, point load ramped 0\u201320 nN",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "loading",
+        "need": "point load",
+        "would_require": "singular by nature; a regularised load or a quantity away from it"
+       },
+       {
+        "category": "unlisted",
+        "need": "strain gradient elasticity (length scale l = 0.1 \u00b5m), which needs C1 or higher-order continuity",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "flexoelectric electromechanical coupling with the electric potential as an extra field",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "electric boundary conditions on the potential",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "output: electric field E1 at S = 0 (clamped end)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "output: load\u2013displacement curve of tip displacement r1 at S = L",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 6 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "Young's modulus or shear modulus not given in the passage",
+       "electric permittivity not given",
+       "longitudinal and shear flexoelectric coefficients and the units of \u00b5T not given",
+       "electric boundary conditions (grounded or electrode surfaces) not stated",
+       "plane strain or plane stress (or 3D) not stated",
+       "the exact point and direction where the load is applied are not stated in the text (shown only in the figure)",
+       "the clamped-end boundary conditions for higher-order (gradient) terms are not stated"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Cantilever rod, \u00b5T = 5, point load 20 nN",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "loading",
+        "need": "point load",
+        "would_require": "singular by nature; a regularised load or a quantity away from it"
+       },
+       {
+        "category": "unlisted",
+        "need": "strain gradient elasticity (l = 0.1 \u00b5m)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "flexoelectric coupling with an electric potential field",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "electric boundary conditions",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "output: electric potential distribution and electric field E1 at S = 0",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 5 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "Young's modulus not given",
+       "permittivity not given",
+       "other flexoelectric constants and units of \u00b5T not given",
+       "electric boundary conditions not stated",
+       "plane strain or plane stress not stated",
+       "exact load location and direction not stated in the text"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Cantilever rod, \u00b5T = 10, point load 20 nN",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "loading",
+        "need": "point load",
+        "would_require": "singular by nature; a regularised load or a quantity away from it"
+       },
+       {
+        "category": "unlisted",
+        "need": "strain gradient elasticity (l = 0.1 \u00b5m)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "flexoelectric coupling with an electric potential field",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "electric boundary conditions",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "output: electric potential distribution and electric field E1 at S = 0",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 5 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "Young's modulus not given",
+       "permittivity not given",
+       "other flexoelectric constants and units of \u00b5T not given",
+       "electric boundary conditions not stated",
+       "plane strain or plane stress not stated",
+       "exact load location and direction not stated in the text"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Cantilever rod, \u00b5T = 50, point load 20 nN",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "loading",
+        "need": "point load",
+        "would_require": "singular by nature; a regularised load or a quantity away from it"
+       },
+       {
+        "category": "unlisted",
+        "need": "strain gradient elasticity (l = 0.1 \u00b5m)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "flexoelectric coupling with an electric potential field",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "electric boundary conditions",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "output: electric potential distribution and electric field E1 at S = 0",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 5 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "Young's modulus not given",
+       "permittivity not given",
+       "other flexoelectric constants and units of \u00b5T not given",
+       "electric boundary conditions not stated",
+       "plane strain or plane stress not stated",
+       "exact load location and direction not stated in the text"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "\"cantilever\" neo-Hookean three-dimensional",
+   "id": "OA_W3009831145",
+   "title": "A hyperelastic model for simulating cells in flow",
+   "doi": "https://doi.org/10.1007/s10237-020-01397-2",
+   "requirements": {
+    "example": "cantilever three-dimensional neo-Hookean block",
+    "cases": [
+     {
+      "name": "REF52 cell compression between two parallel plates (3D Mooney-Rivlin sphere, fitted to FluidFM data)",
+      "needs": {
+       "dimension": [
+        "3D general"
+       ],
+       "geometry": [
+        "spherical or cylindrical surfaces"
+       ],
+       "material": [
+        "Mooney-Rivlin"
+       ],
+       "loading": [
+        "prescribed displacement"
+       ],
+       "boundary": [
+        "contact"
+       ],
+       "analysis": [
+        "load stepping (finite strain)"
+       ],
+       "outputs": [
+        "reaction force"
+       ]
+      },
+      "unlisted_needs": [
+       "Contact between the cell and two rigid plates: the lower plate is fixed and the upper plate moves down",
+       "Output is the full force vs. non-dimensional deformation curve (compression divided by cell diameter), not a single value",
+       "Parametric sweep over the Mooney-Rivlin shear-modulus ratio w = 0.25, 0.5, 1 and Young's modulus E = 110-160 Pa"
+      ],
+      "missing_information": [
+       "Which radius each simulated cell uses (the text gives only the measured range 7.1-10.4 um and the mean 8.6 +/- 0.7 um)",
+       "Exact strain-energy form and the definition of the ratio w (given in Sect. 3, not in this passage)",
+       "Which E goes with which w for each fitted curve (shown only in Fig. 4)",
+       "Largest compression level simulated",
+       "Friction condition at the plates",
+       "How rigid-body motion of the cell is suppressed",
+       "Experimental force-deformation data are only in Fig. 4"
+      ],
+      "reference_values": [
+       "nu = 0.48",
+       "E fitted in the range 110 Pa to 160 Pa",
+       "w = 0.25, 0.5 and 1",
+       "Cell radii 7.1 um to 10.4 um, mean 8.6 +/- 0.7 um",
+       "Force setpoint 100 nN",
+       "Hertz comparison curve uses E = 180 Pa"
+      ]
+     },
+     {
+      "name": "Axisymmetric validation: neo-Hookean sphere r = 15 um compressed between two planes (Abaqus comparison)",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "spherical or cylindrical surfaces",
+        "curved outer boundary"
+       ],
+       "material": [
+        "compressible neo-Hookean"
+       ],
+       "loading": [
+        "prescribed displacement"
+       ],
+       "boundary": [
+        "contact"
+       ],
+       "analysis": [
+        "load stepping (finite strain)"
+       ],
+       "outputs": [
+        "reaction force"
+       ]
+      },
+      "unlisted_needs": [
+       "Axisymmetric (rotationally symmetric) formulation: a semicircle revolved about the axis",
+       "Contact with two rigid planes",
+       "Output is the full force-deformation curve, compared against the 3D model and Hertz theory"
+      ],
+      "missing_information": [
+       "Largest compression level",
+       "Friction condition at the planes",
+       "Whether the 3D counterpart uses w (the Mooney-Rivlin ratio) or pure neo-Hookean, and which w",
+       "Exact neo-Hookean form (Abaqus built-in; how the bulk term is set from nu)",
+       "Reference force values are only in Fig. 5"
+      ],
+      "reference_values": [
+       "r = 15 um",
+       "E = 2.25 kPa",
+       "nu = 0.48"
+      ]
+     }
+    ],
+    "size": {
+     "dimension": 3,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 30000
+    },
+    "quotes": [
+     "The undeformed spherical cell rests on a fixed plate while a second plate approaches from above to compress the cell",
+     "A repulsive force prevents the cell vertices from penetrating the plates or the spherical indenter.",
+     "We use meshes consisting of 2000 to 5000 vertices and about 10000 to 30000 tetrahedra",
+     "The Poisson ratio is chosen as \u03bd = 0.48",
+     "We find Young's moduli in the range 110Pa to 160Pa and w = 0.25, 0.5, and 1.",
+     "The semicircle has a radius r = 15\u03bcm, a Young's modulus of E = 2.25kPa and a Poisson ratio of \u03bd = 0.48.",
+     "the built-in implementation of the hyperelastic neo-Hookean model"
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "REF52 cell compression between two parallel plates (3D Mooney-Rivlin sphere, fitted to FluidFM data)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "material",
+        "need": "Mooney-Rivlin",
+        "would_require": "the strain-energy function, its stress and tangent, MMS body force"
+       },
+       {
+        "category": "boundary",
+        "need": "contact",
+        "would_require": "contact formulation and its verification"
+       },
+       {
+        "category": "outputs",
+        "need": "reaction force",
+        "would_require": "boundary reaction integration"
+       },
+       {
+        "category": "unlisted",
+        "need": "Contact between the cell and two rigid plates: the lower plate is fixed and the upper plate moves down",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Output is the full force vs. non-dimensional deformation curve (compression divided by cell diameter), not a single value",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Parametric sweep over the Mooney-Rivlin shear-modulus ratio w = 0.25, 0.5, 1 and Young's modulus E = 110-160 Pa",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 6 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "Which radius each simulated cell uses (the text gives only the measured range 7.1-10.4 um and the mean 8.6 +/- 0.7 um)",
+       "Exact strain-energy form and the definition of the ratio w (given in Sect. 3, not in this passage)",
+       "Which E goes with which w for each fitted curve (shown only in Fig. 4)",
+       "Largest compression level simulated",
+       "Friction condition at the plates",
+       "How rigid-body motion of the cell is suppressed",
+       "Experimental force-deformation data are only in Fig. 4"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Axisymmetric validation: neo-Hookean sphere r = 15 um compressed between two planes (Abaqus comparison)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "geometry",
+        "need": "curved outer boundary",
+        "would_require": "arcs/splines on the outer boundary in the description, the mesher and the corner analysis"
+       },
+       {
+        "category": "boundary",
+        "need": "contact",
+        "would_require": "contact formulation and its verification"
+       },
+       {
+        "category": "outputs",
+        "need": "reaction force",
+        "would_require": "boundary reaction integration"
+       },
+       {
+        "category": "unlisted",
+        "need": "Axisymmetric (rotationally symmetric) formulation: a semicircle revolved about the axis",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Contact with two rigid planes",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Output is the full force-deformation curve, compared against the 3D model and Hertz theory",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 6 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "Largest compression level",
+       "Friction condition at the planes",
+       "Whether the 3D counterpart uses w (the Mooney-Rivlin ratio) or pure neo-Hookean, and which w",
+       "Exact neo-Hookean form (Abaqus built-in; how the bulk term is set from nu)",
+       "Reference force values are only in Fig. 5"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "\"block\" \"cylindrical hole\" hyperelastic",
+   "id": "OA_W2802732340",
+   "title": "Edge-laminated Transparent Structural Silicone Adhesive (TSSA) Steel-to-Glass Connections",
+   "doi": "https://doi.org/10.7480/cgc.6.2159",
+   "requirements": {
+    "example": "block cylindrical hole hyperelastic three-dimensional",
+    "cases": [
+     {
+      "name": "TSSA edge-laminated steel-to-glass connection under shear (glass panel + stainless steel block + TSSA adhesive layer), 3D",
+      "needs": {
+       "dimension": [
+        "3D general"
+       ],
+       "geometry": [
+        "straight edges",
+        "cylindrical hole through the thickness"
+       ],
+       "material": [
+        "Mooney-Rivlin",
+        "linear elastic, isotropic"
+       ],
+       "loading": [
+        "prescribed displacement",
+        "point load"
+       ],
+       "boundary": [
+        "symmetry / roller",
+        "clamped"
+       ],
+       "analysis": [
+        "static",
+        "load stepping (finite strain)"
+       ],
+       "outputs": [
+        "reaction force",
+        "point displacement",
+        "region-averaged stress",
+        "peak stress"
+       ]
+      },
+      "unlisted_needs": [
+       "multi-material assembly: linear elastic glass (E=70000 MPa, nu=0.23) and stainless steel (E=200000 MPa, nu=0.30) bonded to a thin hyperelastic TSSA layer (perfect bond / tied interfaces)",
+       "eccentric shear load applied through an M10 rod at the connector centre, producing a moment on the connection",
+       "linear (line) support of the glass panel in z at the bottom",
+       "force-displacement curve of the connection (relative glass-steel displacement measured by LVDTs on both sides of the block)",
+       "compressible Mooney-Rivlin with initial bulk modulus K0 = 26.3 MPa (implies nu = 0.45 by K0 = 2(C10+C01)/(1-2nu))"
+      ],
+      "missing_information": [
+       "all geometry and dimensions (glass panel size and thickness, steel block size, adhesive thickness, bonded area, hole positions) are only in Fig. 10",
+       "boundary-condition description is truncated after the z-direction line support; exact locations of the lateral (y) restraints and of the M8 bolt restraints against uplift are only in figures",
+       "exact point/area of load application and lever arm of the eccentric rod load not given in text",
+       "form of the volumetric term is garbled in the extracted text (Wvol = K0 (J-1) followed by stray '2'; presumably K0 (J-1)^2) - exact convention unclear",
+       "whether the threaded holes in the steel block are modelled is not stated",
+       "magnitude of the applied load/displacement in the model not stated in the passage",
+       "which stress measure/location is to be reported from the model is not stated"
+      ],
+      "reference_values": [
+       "Experimental failure force: EB-01 3.45 kN, EB-02 3.35 kN, EB-03 4.06 kN, EB-04 3.26 kN; average 3.53 kN (std 0.36 kN)",
+       "Nominal shear stress at failure: 4.60, 4.47, 5.41, 4.35 MPa; average 4.71 MPa",
+       "Displacement at failure: 1.494, 1.339, 1.184, 1.507 mm; average 1.381 mm (std 0.15 mm)",
+       "Response reported as linear up to failure; cohesive failure in adhesive",
+       "Material: C10 = 1.159 MPa, C01 = 0.1554 MPa, K0 = 26.3 MPa"
+      ]
+     }
+    ],
+    "size": {
+     "dimension": 3,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "C10 = 1.159MPa and C01 = 0.1554MPa",
+     "= 26.3MPa",
+     "Glass \u03c1 = 2.50g/cm3 E = 70000 MPa \u03bd = 0.23",
+     "Stainless steel \u03c1 = 7.85g/cm3 E = 200000 MPa \u03bd = 0.30",
+     "The eccentricity of the shear load is expected to cause a moment to the connection",
+     "The glass panel is restrained laterally (y-direction) at the position where the steel plates clamp the glass. It is also restrained vertically (z-direction) with a linear support at the bottom",
+     "The specimens are loaded in displacement control at a displacement rate of 1mm/min.",
+     "Average 3.53 4.71 1.381",
+     "Fig. 10 Geometry, dimensions and boundary conditions of the model (units in mm)"
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "TSSA edge-laminated steel-to-glass connection under shear (glass panel + stainless steel block + TSSA adhesive layer), 3D",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "material",
+        "need": "Mooney-Rivlin",
+        "would_require": "the strain-energy function, its stress and tangent, MMS body force"
+       },
+       {
+        "category": "loading",
+        "need": "point load",
+        "would_require": "singular by nature; a regularised load or a quantity away from it"
+       },
+       {
+        "category": "outputs",
+        "need": "reaction force",
+        "would_require": "boundary reaction integration"
+       },
+       {
+        "category": "unlisted",
+        "need": "multi-material assembly: linear elastic glass (E=70000 MPa, nu=0.23) and stainless steel (E=200000 MPa, nu=0.30) bonded to a thin hyperelastic TSSA layer (perfect bond / tied interfaces)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "eccentric shear load applied through an M10 rod at the connector centre, producing a moment on the connection",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "linear (line) support of the glass panel in z at the bottom",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "force-displacement curve of the connection (relative glass-steel displacement measured by LVDTs on both sides of the block)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "compressible Mooney-Rivlin with initial bulk modulus K0 = 26.3 MPa (implies nu = 0.45 by K0 = 2(C10+C01)/(1-2nu))",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 8 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "all geometry and dimensions (glass panel size and thickness, steel block size, adhesive thickness, bonded area, hole positions) are only in Fig. 10",
+       "boundary-condition description is truncated after the z-direction line support; exact locations of the lateral (y) restraints and of the M8 bolt restraints against uplift are only in figures",
+       "exact point/area of load application and lever arm of the eccentric rod load not given in text",
+       "form of the volumetric term is garbled in the extracted text (Wvol = K0 (J-1) followed by stray '2'; presumably K0 (J-1)^2) - exact convention unclear",
+       "whether the threaded holes in the steel block are modelled is not stated",
+       "magnitude of the applied load/displacement in the model not stated in the passage",
+       "which stress measure/location is to be reported from the model is not stated"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "\"block\" \"cylindrical hole\" hyperelastic",
+   "id": "OA_W7225268034",
+   "title": "Process-zone condensation: a discretization-exact reduced cell model for FE$^2$ analysis of composites with fibre-matrix debonding and matrix plasticity",
+   "doi": "https://doi.org/10.48550/arxiv.2611.05065",
+   "requirements": {
+    "example": "Quarter plate with a central hole in transverse tension (unidirectional fibre lamina transverse section, plane strain), multiscale FE\u00b2 / microstructure-resolved verification with matrix plasticity and fibre\u2013matrix interface damage",
+    "cases": [
+     {
+      "name": "Plate 20L x 20L (567 \u00b5m), hole radius 4L (113 \u00b5m), U up to 1.70 \u00b5m (0.30 % nominal strain), epoxy pair",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "circular holes",
+        "straight edges"
+       ],
+       "material": [
+        "anisotropic / fibre-reinforced",
+        "plasticity or damage"
+       ],
+       "loading": [
+        "prescribed displacement"
+       ],
+       "boundary": [
+        "symmetry / roller"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "reaction force"
+       ]
+      },
+      "unlisted_needs": [
+       "two-scale homogenisation (FE\u00b2) or microstructure-resolved model with periodic fibre/matrix cells of size L",
+       "matrix elastoplasticity with linear hardening",
+       "cohesive fibre\u2013matrix interface with damage (mixed-mode traction\u2013separation law)",
+       "path-dependent incremental loading in 16 equal increments (small-strain, history variables)",
+       "outputs: interface damage D and accumulated plastic strain p per point, onset displacement of first debonding and first yielding, number of damaged/plastic points, secant stiffness loss 1-(F/U)/(F/U)_0"
+      ],
+      "missing_information": [
+       "fibre and epoxy matrix elastic/plastic constants for the epoxy pair (only the polypropylene pair constants appear in the passage)",
+       "interface law parameters for the epoxy pair",
+       "fibre radius and fibre volume fraction / cell geometry (L = 28.35 \u00b5m implied by 20L = 567 \u00b5m)",
+       "plate thickness / reaction per unit length convention (\u00b5N/\u00b5m implied)",
+       "whether small-strain kinematics is used (not stated explicitly)",
+       "exact form of the interface traction\u2013separation law and plasticity model (yield criterion)"
+      ],
+      "reference_values": [
+       "First debonding: U* = 1.203 \u00b5m, 0.212 %, increment 12, at (x, y) = (2.38, 114.51) \u00b5m, 1.20 \u00b5m from hole edge, polar angle 88.8\u00b0",
+       "First plasticity: U = 1.275 \u00b5m (0.225 %, increment 12)",
+       "At U = 1.70 \u00b5m: 28 damaged / 30 plastic of 768 integration points",
+       "Plastic reach from hole edge 13.1 \u00b5m (0.12 hole radii)",
+       "Largest interface damage over all cells 0.586",
+       "Reaction at the end 11 268.5 \u00b5N/\u00b5m; initial elastic slope 6631.9 \u00b5N/\u00b5m per \u00b5m",
+       "Resolved and FE\u00b2 reactions agree to 0.57 % along the path; resolved model: matrix yields at 0.28 %, three interface elements damage at 0.30 %, 14 \u00b5m from the edge"
+      ]
+     },
+     {
+      "name": "Plate 20L x 20L, hole radius 4L, U up to 3.40 \u00b5m (0.60 % nominal strain), epoxy pair",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "circular holes",
+        "straight edges"
+       ],
+       "material": [
+        "anisotropic / fibre-reinforced",
+        "plasticity or damage"
+       ],
+       "loading": [
+        "prescribed displacement"
+       ],
+       "boundary": [
+        "symmetry / roller"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "reaction force",
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [
+       "two-scale homogenisation (FE\u00b2) with periodic fibre/matrix cells",
+       "matrix elastoplasticity and cohesive interface damage",
+       "path-dependent incremental loading",
+       "cell stresses at integration points"
+      ],
+      "missing_information": [
+       "fibre, matrix and interface constants for the epoxy pair",
+       "fibre radius / volume fraction",
+       "number of increments for the doubled load (presumably 16, not stated)",
+       "reference reaction values given only in Fig. 9 / Table C.2 (not in passage)"
+      ],
+      "reference_values": []
+     },
+     {
+      "name": "Plate 30L x 30L (850.5 \u00b5m), hole radius 10L (283 \u00b5m), U path as first plate",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "circular holes",
+        "straight edges"
+       ],
+       "material": [
+        "anisotropic / fibre-reinforced",
+        "plasticity or damage"
+       ],
+       "loading": [
+        "prescribed displacement"
+       ],
+       "boundary": [
+        "symmetry / roller"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "reaction force"
+       ]
+      },
+      "unlisted_needs": [
+       "microstructure-resolved model with 817 inclusions and cohesive interfaces, or FE\u00b2 homogenised model",
+       "matrix elastoplasticity and interface damage",
+       "path-dependent incremental loading",
+       "onset of debonding / yielding"
+      ],
+      "missing_information": [
+       "prescribed displacement magnitude for the larger plate (only implied to match)",
+       "material constants for the epoxy pair",
+       "fibre radius / volume fraction",
+       "reference reaction and onset values for this plate (not in passage)"
+      ],
+      "reference_values": [
+       "Reduced and full-cell FE\u00b2 drivers agree to 2e-11 in reaction"
+      ]
+     },
+     {
+      "name": "Polypropylene pair (matrix PP, same geometry and loading as Sections 4.1\u20134.5)",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "circular holes",
+        "straight edges"
+       ],
+       "material": [
+        "anisotropic / fibre-reinforced",
+        "plasticity or damage"
+       ],
+       "loading": [
+        "prescribed displacement"
+       ],
+       "boundary": [
+        "symmetry / roller"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "reaction force"
+       ]
+      },
+      "unlisted_needs": [
+       "matrix elastoplasticity with linear hardening (E = 2200 MPa, nu = 0.42, sigma_y = 26.7 MPa, H = 319 MPa)",
+       "cohesive interface: tau_max = 26.6 MPa, sigma_max = 22.2 MPa, G_Ic = G_IIc = 9.7 J/m\u00b2, delta_cn = 0.875 \u00b5m, delta_ct = 0.729 \u00b5m",
+       "path-dependent incremental loading"
+      ],
+      "missing_information": [
+       "fibre elastic constants",
+       "fibre radius / volume fraction",
+       "reference results for the PP pair (truncated)"
+      ],
+      "reference_values": []
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 2700000,
+     "elements_in_paper": 466491
+    },
+    "quotes": [
+     "The macroscopic model is a quarter of a square plate of side 20L = 567 \u00b5m, with a central hole of radius 4L = 113 \u00b5m, in plane strain.",
+     "Symmetry conditions are imposed on x = 0 and y = 0, the top edge is free, and displacement U is prescribed at x = 567 \u00b5m.",
+     "Loading reaches 1.70 \u00b5m, or 0.30 % nominal strain, in 16 equal increments.",
+     "Loading is doubled to U = 3.40 \u00b5m, or 0.60 %, so that points farther from the hole reach damage and plasticity.",
+     "A second 30L\u00d730L plate has a hole radius of 10L = 283 \u00b5m, improving the separation of scales.",
+     "414 203 quadratic bulk elements, 52 288 interface elements and 1 345 402 nodes, or 2.7 million equations.",
+     "Matrix properties are taken from a polypropylene homopolymer data sheet: E = 2200 MPa, \u03bd = 0.42, \u03c3y = 26.7 MPa and H = 319 MPa.",
+     "Reaction at the end / initial elastic slope 11 268.5 \u00b5N/\u00b5m / 6631.9 \u00b5N/\u00b5m per \u00b5m"
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "Plate 20L x 20L (567 \u00b5m), hole radius 4L (113 \u00b5m), U up to 1.70 \u00b5m (0.30 % nominal strain), epoxy pair",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "material",
+        "need": "anisotropic / fibre-reinforced",
+        "would_require": "anisotropic invariants, fibre fields"
+       },
+       {
+        "category": "material",
+        "need": "plasticity or damage",
+        "would_require": "history variables, return mapping, incremental verification"
+       },
+       {
+        "category": "outputs",
+        "need": "reaction force",
+        "would_require": "boundary reaction integration"
+       },
+       {
+        "category": "unlisted",
+        "need": "two-scale homogenisation (FE\u00b2) or microstructure-resolved model with periodic fibre/matrix cells of size L",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "matrix elastoplasticity with linear hardening",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "cohesive fibre\u2013matrix interface with damage (mixed-mode traction\u2013separation law)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "path-dependent incremental loading in 16 equal increments (small-strain, history variables)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "outputs: interface damage D and accumulated plastic strain p per point, onset displacement of first debonding and first yielding, number of damaged/plastic points, secant stiffness loss 1-(F/U)/(F/U)_0",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 2700000,
+       "ladder_dofs_estimate": 3600000.0,
+       "where": "cluster (manual submission)"
+      },
+      "decision": "cannot be carried through: 8 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "fibre and epoxy matrix elastic/plastic constants for the epoxy pair (only the polypropylene pair constants appear in the passage)",
+       "interface law parameters for the epoxy pair",
+       "fibre radius and fibre volume fraction / cell geometry (L = 28.35 \u00b5m implied by 20L = 567 \u00b5m)",
+       "plate thickness / reaction per unit length convention (\u00b5N/\u00b5m implied)",
+       "whether small-strain kinematics is used (not stated explicitly)",
+       "exact form of the interface traction\u2013separation law and plasticity model (yield criterion)"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Plate 20L x 20L, hole radius 4L, U up to 3.40 \u00b5m (0.60 % nominal strain), epoxy pair",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "material",
+        "need": "anisotropic / fibre-reinforced",
+        "would_require": "anisotropic invariants, fibre fields"
+       },
+       {
+        "category": "material",
+        "need": "plasticity or damage",
+        "would_require": "history variables, return mapping, incremental verification"
+       },
+       {
+        "category": "outputs",
+        "need": "reaction force",
+        "would_require": "boundary reaction integration"
+       },
+       {
+        "category": "unlisted",
+        "need": "two-scale homogenisation (FE\u00b2) with periodic fibre/matrix cells",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "matrix elastoplasticity and cohesive interface damage",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "path-dependent incremental loading",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "cell stresses at integration points",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 2700000,
+       "ladder_dofs_estimate": 3600000.0,
+       "where": "cluster (manual submission)"
+      },
+      "decision": "cannot be carried through: 7 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "fibre, matrix and interface constants for the epoxy pair",
+       "fibre radius / volume fraction",
+       "number of increments for the doubled load (presumably 16, not stated)",
+       "reference reaction values given only in Fig. 9 / Table C.2 (not in passage)"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Plate 30L x 30L (850.5 \u00b5m), hole radius 10L (283 \u00b5m), U path as first plate",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "material",
+        "need": "anisotropic / fibre-reinforced",
+        "would_require": "anisotropic invariants, fibre fields"
+       },
+       {
+        "category": "material",
+        "need": "plasticity or damage",
+        "would_require": "history variables, return mapping, incremental verification"
+       },
+       {
+        "category": "outputs",
+        "need": "reaction force",
+        "would_require": "boundary reaction integration"
+       },
+       {
+        "category": "unlisted",
+        "need": "microstructure-resolved model with 817 inclusions and cohesive interfaces, or FE\u00b2 homogenised model",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "matrix elastoplasticity and interface damage",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "path-dependent incremental loading",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "onset of debonding / yielding",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 2700000,
+       "ladder_dofs_estimate": 3600000.0,
+       "where": "cluster (manual submission)"
+      },
+      "decision": "cannot be carried through: 7 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "prescribed displacement magnitude for the larger plate (only implied to match)",
+       "material constants for the epoxy pair",
+       "fibre radius / volume fraction",
+       "reference reaction and onset values for this plate (not in passage)"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Polypropylene pair (matrix PP, same geometry and loading as Sections 4.1\u20134.5)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "material",
+        "need": "anisotropic / fibre-reinforced",
+        "would_require": "anisotropic invariants, fibre fields"
+       },
+       {
+        "category": "material",
+        "need": "plasticity or damage",
+        "would_require": "history variables, return mapping, incremental verification"
+       },
+       {
+        "category": "outputs",
+        "need": "reaction force",
+        "would_require": "boundary reaction integration"
+       },
+       {
+        "category": "unlisted",
+        "need": "matrix elastoplasticity with linear hardening (E = 2200 MPa, nu = 0.42, sigma_y = 26.7 MPa, H = 319 MPa)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "cohesive interface: tau_max = 26.6 MPa, sigma_max = 22.2 MPa, G_Ic = G_IIc = 9.7 J/m\u00b2, delta_cn = 0.875 \u00b5m, delta_ct = 0.729 \u00b5m",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "path-dependent incremental loading",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 2700000,
+       "ladder_dofs_estimate": 3600000.0,
+       "where": "cluster (manual submission)"
+      },
+      "decision": "cannot be carried through: 6 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "fibre elastic constants",
+       "fibre radius / volume fraction",
+       "reference results for the PP pair (truncated)"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "\"block\" \"cylindrical hole\" hyperelastic",
+   "id": "OA_W654564301",
+   "title": "Application of Polyurethane Products in Accelerated Construction of Innovative Noise Barrier",
+   "doi": null,
+   "requirements": {
+    "example": "block cylindrical hole hyperelastic three-dimensional",
+    "cases": [
+     {
+      "name": "Rebar tied into a linear-elastic concrete foundation, tensile displacement on the rebar (Chapter 3, Fig. 3.2\u20133.3)",
+      "needs": {
+       "dimension": [
+        "3D general"
+       ],
+       "geometry": [
+        "spherical or cylindrical surfaces",
+        "straight edges"
+       ],
+       "material": [
+        "linear elastic, isotropic",
+        "plasticity or damage"
+       ],
+       "loading": [
+        "prescribed displacement"
+       ],
+       "boundary": [
+        "clamped"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "peak stress"
+       ]
+      },
+      "unlisted_needs": [
+       "tie (bonded) constraint between the rebar and the concrete foundation",
+       "multi-material assembly: concrete foundation plus steel rebar",
+       "stress-strain response history taken from the most highly stressed elements"
+      ],
+      "missing_information": [
+       "foundation dimensions and geometry",
+       "rebar diameter, embedded length and free length",
+       "steel rebar constitutive data (the Lowes 1999 curve appears only in Fig. 3.3: yield stress, hardening, modulus)",
+       "size of the applied tensile displacement and how it is stepped",
+       "exact location and direction of the tensile displacement (only labelled in Fig. 3.2)",
+       "whether a finite-strain or small-strain formulation is used",
+       "no hyperelastic material is given; the model has no hyperelastic part"
+      ],
+      "reference_values": [
+       "Concrete foundation: E = 25 GPa, nu = 0.2 (linear)",
+       "Numerical stress-strain curve matches the Lowes (1999) steel curve (plotted in Fig. 3.3 only; no numbers in the text)"
+      ]
+     }
+    ],
+    "size": {
+     "dimension": 3,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "All translational and rotational degrees of freedom at the bottom surface of the foundation were restrained.",
+     "Concrete was modeled as a linear material and its elastic properties (E=25 GPa, \u03bd=0.2) were assigned to the foundation.",
+     "displays the typical stress-strain behavior of steel rebar (Lowes, 1999), which was employed in the FE model.",
+     "A static displacement-control analysis was conducted and the stress-strain values were directly obtained from the elements that underwent the highest tensile stress.",
+     "Tie contact"
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "Rebar tied into a linear-elastic concrete foundation, tensile displacement on the rebar (Chapter 3, Fig. 3.2\u20133.3)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "material",
+        "need": "plasticity or damage",
+        "would_require": "history variables, return mapping, incremental verification"
+       },
+       {
+        "category": "unlisted",
+        "need": "tie (bonded) constraint between the rebar and the concrete foundation",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "multi-material assembly: concrete foundation plus steel rebar",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "stress-strain response history taken from the most highly stressed elements",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 4 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "foundation dimensions and geometry",
+       "rebar diameter, embedded length and free length",
+       "steel rebar constitutive data (the Lowes 1999 curve appears only in Fig. 3.3: yield stress, hardening, modulus)",
+       "size of the applied tensile displacement and how it is stepped",
+       "exact location and direction of the tensile displacement (only labelled in Fig. 3.2)",
+       "whether a finite-strain or small-strain formulation is used",
+       "no hyperelastic material is given; the model has no hyperelastic part"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "\"spherical cavity\" hyperelastic",
+   "id": "OA_W4414849170",
+   "title": "A Jacobian\u2010Free Newton\u2010Krylov Method for Cell\u2010Centred Finite Volume Solid Mechanics",
+   "doi": "https://doi.org/10.1002/nme.70268",
+   "requirements": {
+    "example": "spherical cavity hyperelastic block",
+    "cases": [
+     {
+      "name": "Spherical cavity in a cube under far-field axial (zz) loading, one-eighth symmetric model",
+      "needs": {
+       "dimension": [
+        "3D general"
+       ],
+       "geometry": [
+        "spherical or cylindrical surfaces",
+        "straight edges"
+       ],
+       "material": [
+        "linear elastic, isotropic"
+       ],
+       "loading": [
+        "non-constant distributed load"
+       ],
+       "boundary": [
+        "symmetry / roller"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "peak stress",
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [
+       "Analytical (Southwell\u2013Gough stress, Goodier displacement) tractions must be applied on the outer cube faces, so the boundary load varies across each face and depends on the closed-form solution",
+       "Field-wide L2 (mean) and L-infinity (max) error of displacement magnitude and axial (zz) stress against the analytical solution, reported against mesh size, with observed order of accuracy"
+      ],
+      "missing_information": [
+       "Cavity radius is not given in the passage; it appears only in Fig. 6 or earlier text",
+       "Young's modulus and Poisson's ratio are not given",
+       "Magnitude of the far-field axial stress or applied load is not given",
+       "The title calls it a hyperelastic block, but the reference solutions (Southwell\u2013Gough, Goodier) are linear-elastic small-strain solutions. The constitutive model is not stated in the passage, so linear elastic is assumed",
+       "Closed-form stress and displacement expressions are in Appendix G and are not reproduced",
+       "Symmetry conditions on the three cut planes are implied by 'one-eighth' but not stated explicitly"
+      ],
+      "reference_values": []
+     }
+    ],
+    "size": {
+     "dimension": 3,
+     "dofs_in_paper": 4842783,
+     "elements_in_paper": 1614261
+    },
+    "quotes": [
+     "The computational solution domain is taken to be one-eighth of a 1 \u00d7 1 \u00d7 1 m cube, aligned with the Cartesian axes, with one corner at the centre of the sphere.",
+     "Analytical tractions are applied at the domain boundaries to mitigate the effects of the finite geometry.",
+     "The problem is characterised by a localised stress concentration near the cavity on the plane perpendicular to the loading, which drops off rapidly away from the cavity.",
+     "The predicted mean (L2 ) and maximum (L\u221e ) displacement and axial stress discretisation errors as a function of the average cell width are presented in Figure 7."
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "Spherical cavity in a cube under far-field axial (zz) loading, one-eighth symmetric model",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "loading",
+        "need": "non-constant distributed load",
+        "would_require": "load functions in the description"
+       },
+       {
+        "category": "unlisted",
+        "need": "Analytical (Southwell\u2013Gough stress, Goodier displacement) tractions must be applied on the outer cube faces, so the boundary load varies across each face and depends on the closed-form solution",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "Field-wide L2 (mean) and L-infinity (max) error of displacement magnitude and axial (zz) stress against the analytical solution, reported against mesh size, with observed order of accuracy",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 4842783,
+       "ladder_dofs_estimate": 5534609.142857143,
+       "where": "cluster (manual submission)"
+      },
+      "decision": "cannot be carried through: 3 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "Cavity radius is not given in the passage; it appears only in Fig. 6 or earlier text",
+       "Young's modulus and Poisson's ratio are not given",
+       "Magnitude of the far-field axial stress or applied load is not given",
+       "The title calls it a hyperelastic block, but the reference solutions (Southwell\u2013Gough, Goodier) are linear-elastic small-strain solutions. The constitutive model is not stated in the passage, so linear elastic is assumed",
+       "Closed-form stress and displacement expressions are in Appendix G and are not reproduced",
+       "Symmetry conditions on the three cut planes are implied by 'one-eighth' but not stated explicitly"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "\"spherical cavity\" hyperelastic",
+   "id": "OA_W2122083970",
+   "title": "Predicting the pressure\u2013volume curve of an elastic microsphere composite",
+   "doi": "https://doi.org/10.1016/j.jmps.2012.11.005",
+   "requirements": {
+    "example": "spherical cavity hyperelastic block (microsphere composite under hydrostatic pressure)",
+    "cases": [
+     {
+      "name": "Baseline: thin spherical shell (microsphere) in matrix composite sphere of radius S, hydrostatic far-field pressure, Phi = 0.05 (solid curve)",
+      "needs": {
+       "dimension": [
+        "3D CAD, revolved or swept body"
+       ],
+       "geometry": [
+        "spherical or cylindrical surfaces"
+       ],
+       "material": [
+        "linear elastic, isotropic",
+        "nearly incompressible (nu > 0.49)",
+        "Mooney-Rivlin"
+       ],
+       "loading": [
+        "follower pressure (finite strain)"
+       ],
+       "boundary": [
+        "symmetry / roller"
+       ],
+       "analysis": [
+        "buckling / limit points",
+        "load stepping (finite strain)"
+       ],
+       "outputs": []
+      },
+      "unlisted_needs": [
+       "two-phase body: stiff linear-elastic thin shell bonded to soft rubber matrix",
+       "constant internal gas pressure inside the hollow microsphere",
+       "shell buckling (cavity collapse) under hydrostatic far-field pressure",
+       "output: macroscopic pressure vs relative volume change curve (p/mu_m vs dV/V)",
+       "onset of shell buckling (critical pressure)",
+       "microsphere volume fraction Phi and distribution as parameters"
+      ],
+      "missing_information": [
+       "baseline shell moduli mu_s, kappa_s (only the softer alternative eq. 28 is in the passage)",
+       "baseline matrix moduli mu_m, kappa_m (only the more compressible alternative eq. 29 is in the passage)",
+       "microsphere radius, shell thickness (shell-to-diameter ratio only described as typically ~0.01) and composite-sphere radius S",
+       "Mooney-Rivlin constants for the post-buckling rubber matrix",
+       "value of the internal gas pressure",
+       "load range of p/mu and the quantity at which results are reported",
+       "whether the far-field pressure is applied as a dead or follower load"
+      ],
+      "reference_values": [
+       "Phi = 0.05"
+      ]
+     },
+     {
+      "name": "Increased microsphere volume fraction Phi = 0.1",
+      "needs": {
+       "dimension": [
+        "3D CAD, revolved or swept body"
+       ],
+       "geometry": [
+        "spherical or cylindrical surfaces"
+       ],
+       "material": [
+        "linear elastic, isotropic",
+        "nearly incompressible (nu > 0.49)",
+        "Mooney-Rivlin"
+       ],
+       "loading": [
+        "follower pressure (finite strain)"
+       ],
+       "boundary": [
+        "symmetry / roller"
+       ],
+       "analysis": [
+        "buckling / limit points",
+        "load stepping (finite strain)"
+       ],
+       "outputs": []
+      },
+      "unlisted_needs": [
+       "two-phase shell/matrix body",
+       "pressure vs relative volume change curve",
+       "shell buckling under hydrostatic pressure"
+      ],
+      "missing_information": [
+       "baseline shell and matrix moduli",
+       "geometric dimensions (shell radius, thickness, S)",
+       "Mooney-Rivlin constants"
+      ],
+      "reference_values": [
+       "Phi = 0.1",
+       "distribution of microspheres kept fixed"
+      ]
+     },
+     {
+      "name": "Boyle's law gas inside the microsphere (dotted curve)",
+      "needs": {
+       "dimension": [
+        "3D CAD, revolved or swept body"
+       ],
+       "geometry": [
+        "spherical or cylindrical surfaces"
+       ],
+       "material": [
+        "linear elastic, isotropic",
+        "nearly incompressible (nu > 0.49)",
+        "Mooney-Rivlin"
+       ],
+       "loading": [
+        "follower pressure (finite strain)"
+       ],
+       "boundary": [
+        "symmetry / roller"
+       ],
+       "analysis": [
+        "buckling / limit points",
+        "load stepping (finite strain)"
+       ],
+       "outputs": []
+      },
+      "unlisted_needs": [
+       "internal gas pressure following Boyle's law (eq. 17), i.e. volume-dependent cavity pressure",
+       "pressure vs relative volume change curve"
+      ],
+      "missing_information": [
+       "equation (17) and initial gas pressure",
+       "baseline moduli and geometry",
+       "Mooney-Rivlin constants"
+      ],
+      "reference_values": [
+       "identical to solid curve until post-buckling effects become important"
+      ]
+     },
+     {
+      "name": "Softer shell material (thick dashed curve)",
+      "needs": {
+       "dimension": [
+        "3D CAD, revolved or swept body"
+       ],
+       "geometry": [
+        "spherical or cylindrical surfaces"
+       ],
+       "material": [
+        "linear elastic, isotropic",
+        "nearly incompressible (nu > 0.49)",
+        "Mooney-Rivlin"
+       ],
+       "loading": [
+        "follower pressure (finite strain)"
+       ],
+       "boundary": [
+        "symmetry / roller"
+       ],
+       "analysis": [
+        "buckling / limit points",
+        "load stepping (finite strain)"
+       ],
+       "outputs": []
+      },
+      "unlisted_needs": [
+       "two-phase shell/matrix body",
+       "pressure vs relative volume change curve",
+       "shell buckling under hydrostatic pressure"
+      ],
+      "missing_information": [
+       "baseline matrix moduli",
+       "geometric dimensions",
+       "Mooney-Rivlin constants",
+       "volume fraction for this case (presumably 0.05, not stated explicitly)"
+      ],
+      "reference_values": [
+       "mu_s = 0.126 GPa",
+       "kappa_s = 0.21 GPa"
+      ]
+     },
+     {
+      "name": "More compressible matrix (dot-dashed curve)",
+      "needs": {
+       "dimension": [
+        "3D CAD, revolved or swept body"
+       ],
+       "geometry": [
+        "spherical or cylindrical surfaces"
+       ],
+       "material": [
+        "linear elastic, isotropic",
+        "nearly incompressible (nu > 0.49)",
+        "Mooney-Rivlin"
+       ],
+       "loading": [
+        "follower pressure (finite strain)"
+       ],
+       "boundary": [
+        "symmetry / roller"
+       ],
+       "analysis": [
+        "buckling / limit points",
+        "load stepping (finite strain)"
+       ],
+       "outputs": []
+      },
+      "unlisted_needs": [
+       "two-phase shell/matrix body",
+       "pressure vs relative volume change curve",
+       "shell buckling under hydrostatic pressure"
+      ],
+      "missing_information": [
+       "baseline shell moduli",
+       "geometric dimensions",
+       "Mooney-Rivlin constants for the post-buckling regime",
+       "volume fraction for this case (presumably 0.05, not stated explicitly)"
+      ],
+      "reference_values": [
+       "mu_m = 1.2 MPa",
+       "kappa_m = 0.4 GPa",
+       "nu_m = 0.4985"
+      ]
+     }
+    ],
+    "size": {
+     "dimension": 3,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "given some hydrostatic pressure p in the farfield with this region inside S (containing the microsphere and which we will term the composite sphere (CS)) embedded in a purely matrix material",
+     "Before the microsphere shell buckles (which we shall term the pre-buckling stage) we consider the elastic behaviour of both the matrix and microsphere shell to be linear.",
+     "The dotted curve corresponds to incorporating Boyle's law (17) for the gas interior to the microsphere instead of constant pressure.",
+     "\u00b5s = 0.126 GPa, \u03bas = 0.21 GPa,",
+     "\u00b5m = 1.2 MPa, \u03bam = 0.4 GPa.",
+     "These correspond to a Poisson's ratio of \u03bdm = 0.4985."
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "Baseline: thin spherical shell (microsphere) in matrix composite sphere of radius S, hydrostatic far-field pressure, Phi = 0.05 (solid curve)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "dimension",
+        "need": "3D CAD, revolved or swept body",
+        "would_require": "CAD import or revolution/sweep in the general-body description; vertex singularity analysis"
+       },
+       {
+        "category": "material",
+        "need": "nearly incompressible (nu > 0.49)",
+        "would_require": "a mixed u-p (or F-bar / enhanced-strain) formulation with its own code verification; displacement elements lock"
+       },
+       {
+        "category": "material",
+        "need": "Mooney-Rivlin",
+        "would_require": "the strain-energy function, its stress and tangent, MMS body force"
+       },
+       {
+        "category": "loading",
+        "need": "follower pressure (finite strain)",
+        "would_require": "configuration-dependent load and its tangent"
+       },
+       {
+        "category": "analysis",
+        "need": "buckling / limit points",
+        "would_require": "arc-length continuation, stability analysis"
+       },
+       {
+        "category": "unlisted",
+        "need": "two-phase body: stiff linear-elastic thin shell bonded to soft rubber matrix",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "constant internal gas pressure inside the hollow microsphere",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "shell buckling (cavity collapse) under hydrostatic far-field pressure",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "output: macroscopic pressure vs relative volume change curve (p/mu_m vs dV/V)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "onset of shell buckling (critical pressure)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "microsphere volume fraction Phi and distribution as parameters",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 11 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "baseline shell moduli mu_s, kappa_s (only the softer alternative eq. 28 is in the passage)",
+       "baseline matrix moduli mu_m, kappa_m (only the more compressible alternative eq. 29 is in the passage)",
+       "microsphere radius, shell thickness (shell-to-diameter ratio only described as typically ~0.01) and composite-sphere radius S",
+       "Mooney-Rivlin constants for the post-buckling rubber matrix",
+       "value of the internal gas pressure",
+       "load range of p/mu and the quantity at which results are reported",
+       "whether the far-field pressure is applied as a dead or follower load"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Increased microsphere volume fraction Phi = 0.1",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "dimension",
+        "need": "3D CAD, revolved or swept body",
+        "would_require": "CAD import or revolution/sweep in the general-body description; vertex singularity analysis"
+       },
+       {
+        "category": "material",
+        "need": "nearly incompressible (nu > 0.49)",
+        "would_require": "a mixed u-p (or F-bar / enhanced-strain) formulation with its own code verification; displacement elements lock"
+       },
+       {
+        "category": "material",
+        "need": "Mooney-Rivlin",
+        "would_require": "the strain-energy function, its stress and tangent, MMS body force"
+       },
+       {
+        "category": "loading",
+        "need": "follower pressure (finite strain)",
+        "would_require": "configuration-dependent load and its tangent"
+       },
+       {
+        "category": "analysis",
+        "need": "buckling / limit points",
+        "would_require": "arc-length continuation, stability analysis"
+       },
+       {
+        "category": "unlisted",
+        "need": "two-phase shell/matrix body",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "pressure vs relative volume change curve",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "shell buckling under hydrostatic pressure",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 8 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "baseline shell and matrix moduli",
+       "geometric dimensions (shell radius, thickness, S)",
+       "Mooney-Rivlin constants"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Boyle's law gas inside the microsphere (dotted curve)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "dimension",
+        "need": "3D CAD, revolved or swept body",
+        "would_require": "CAD import or revolution/sweep in the general-body description; vertex singularity analysis"
+       },
+       {
+        "category": "material",
+        "need": "nearly incompressible (nu > 0.49)",
+        "would_require": "a mixed u-p (or F-bar / enhanced-strain) formulation with its own code verification; displacement elements lock"
+       },
+       {
+        "category": "material",
+        "need": "Mooney-Rivlin",
+        "would_require": "the strain-energy function, its stress and tangent, MMS body force"
+       },
+       {
+        "category": "loading",
+        "need": "follower pressure (finite strain)",
+        "would_require": "configuration-dependent load and its tangent"
+       },
+       {
+        "category": "analysis",
+        "need": "buckling / limit points",
+        "would_require": "arc-length continuation, stability analysis"
+       },
+       {
+        "category": "unlisted",
+        "need": "internal gas pressure following Boyle's law (eq. 17), i.e. volume-dependent cavity pressure",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "pressure vs relative volume change curve",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 7 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "equation (17) and initial gas pressure",
+       "baseline moduli and geometry",
+       "Mooney-Rivlin constants"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Softer shell material (thick dashed curve)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "dimension",
+        "need": "3D CAD, revolved or swept body",
+        "would_require": "CAD import or revolution/sweep in the general-body description; vertex singularity analysis"
+       },
+       {
+        "category": "material",
+        "need": "nearly incompressible (nu > 0.49)",
+        "would_require": "a mixed u-p (or F-bar / enhanced-strain) formulation with its own code verification; displacement elements lock"
+       },
+       {
+        "category": "material",
+        "need": "Mooney-Rivlin",
+        "would_require": "the strain-energy function, its stress and tangent, MMS body force"
+       },
+       {
+        "category": "loading",
+        "need": "follower pressure (finite strain)",
+        "would_require": "configuration-dependent load and its tangent"
+       },
+       {
+        "category": "analysis",
+        "need": "buckling / limit points",
+        "would_require": "arc-length continuation, stability analysis"
+       },
+       {
+        "category": "unlisted",
+        "need": "two-phase shell/matrix body",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "pressure vs relative volume change curve",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "shell buckling under hydrostatic pressure",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 8 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "baseline matrix moduli",
+       "geometric dimensions",
+       "Mooney-Rivlin constants",
+       "volume fraction for this case (presumably 0.05, not stated explicitly)"
+      ],
+      "note": ""
+     },
+     {
+      "case": "More compressible matrix (dot-dashed curve)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "dimension",
+        "need": "3D CAD, revolved or swept body",
+        "would_require": "CAD import or revolution/sweep in the general-body description; vertex singularity analysis"
+       },
+       {
+        "category": "material",
+        "need": "nearly incompressible (nu > 0.49)",
+        "would_require": "a mixed u-p (or F-bar / enhanced-strain) formulation with its own code verification; displacement elements lock"
+       },
+       {
+        "category": "material",
+        "need": "Mooney-Rivlin",
+        "would_require": "the strain-energy function, its stress and tangent, MMS body force"
+       },
+       {
+        "category": "loading",
+        "need": "follower pressure (finite strain)",
+        "would_require": "configuration-dependent load and its tangent"
+       },
+       {
+        "category": "analysis",
+        "need": "buckling / limit points",
+        "would_require": "arc-length continuation, stability analysis"
+       },
+       {
+        "category": "unlisted",
+        "need": "two-phase shell/matrix body",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "pressure vs relative volume change curve",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "shell buckling under hydrostatic pressure",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 8 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "baseline shell moduli",
+       "geometric dimensions",
+       "Mooney-Rivlin constants for the post-buckling regime",
+       "volume fraction for this case (presumably 0.05, not stated explicitly)"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "\"spherical cavity\" hyperelastic",
+   "id": "OA_W2150804717",
+   "title": "Continuum analysis of sharp indentation experiments in metallic materials: theory and finite element simulations",
+   "doi": "https://doi.org/10.5821/dissertation-2117-93356",
+   "requirements": {
+    "example": "spherical cavity hyperelastic block",
+    "cases": [
+     {
+      "name": "Cone indentation, solid undergoing pile-up (E = 200 GPa, sigma_ys = 100 MPa, n = 0.1)",
+      "needs": {
+       "dimension": [
+        "3D CAD, revolved or swept body"
+       ],
+       "geometry": [
+        "straight edges",
+        "inclined edges"
+       ],
+       "material": [
+        "plasticity or damage"
+       ],
+       "loading": [
+        "prescribed displacement"
+       ],
+       "boundary": [
+        "contact",
+        "symmetry / roller",
+        "clamped"
+       ],
+       "analysis": [
+        "load stepping (finite strain)"
+       ],
+       "outputs": [
+        "reaction force"
+       ]
+      },
+      "unlisted_needs": [
+       "axisymmetric (revolved) formulation of a semi-infinite indented solid",
+       "rigid conical indenter as contact partner (half-apex angle not stated for this case)",
+       "von Mises (J2) isotropic-hardening flow plasticity with power-law strain hardening exponent n",
+       "normalized contact pressure distribution p/p_max and mean pressure p_m/p_max over the contact radius",
+       "load-penetration (P-h_s) curve including unloading and residual depth h_r",
+       "pile-up profile of the free surface near the contact"
+      ],
+      "missing_information": [
+       "Poisson ratio",
+       "form of the hardening law (power law assumed from exponent n, exact expression not given)",
+       "indenter half-apex angle for this case",
+       "indenter stiffness (rigid or elastic)",
+       "contact friction coefficient",
+       "specimen dimensions and far-field support conditions",
+       "maximum penetration depth or load",
+       "whether finite-strain kinematics are used"
+      ],
+      "reference_values": [
+       "E = 200 GPa",
+       "sigma_ys = 100 MPa",
+       "n = 0.1"
+      ]
+     },
+     {
+      "name": "Cone indentation, solid exhibiting sink-in (E = 70 GPa, sigma_ys = 400 MPa, n = 0.4)",
+      "needs": {
+       "dimension": [
+        "3D CAD, revolved or swept body"
+       ],
+       "geometry": [
+        "straight edges",
+        "inclined edges"
+       ],
+       "material": [
+        "plasticity or damage"
+       ],
+       "loading": [
+        "prescribed displacement"
+       ],
+       "boundary": [
+        "contact",
+        "symmetry / roller",
+        "clamped"
+       ],
+       "analysis": [
+        "load stepping (finite strain)"
+       ],
+       "outputs": [
+        "reaction force"
+       ]
+      },
+      "unlisted_needs": [
+       "axisymmetric (revolved) formulation of a semi-infinite indented solid",
+       "rigid conical indenter as contact partner",
+       "von Mises (J2) isotropic-hardening flow plasticity with power-law strain hardening exponent n",
+       "normalized contact pressure distribution p/p_max and mean pressure p_m/p_max",
+       "load-penetration (P-h_s) curve including unloading",
+       "sink-in profile of the free surface"
+      ],
+      "missing_information": [
+       "Poisson ratio",
+       "exact hardening law",
+       "indenter half-apex angle for this case",
+       "indenter stiffness",
+       "contact friction coefficient",
+       "specimen dimensions and far-field boundary conditions",
+       "maximum penetration depth or load"
+      ],
+      "reference_values": [
+       "E = 70 GPa",
+       "sigma_ys = 400 MPa",
+       "n = 0.4"
+      ]
+     },
+     {
+      "name": "Cone indentation (theta = 70 deg) of elastic solid vs rigid-perfectly plastic solid",
+      "needs": {
+       "dimension": [
+        "3D CAD, revolved or swept body"
+       ],
+       "geometry": [
+        "straight edges",
+        "inclined edges"
+       ],
+       "material": [
+        "linear elastic, isotropic",
+        "plasticity or damage"
+       ],
+       "loading": [
+        "prescribed displacement"
+       ],
+       "boundary": [
+        "contact",
+        "symmetry / roller"
+       ],
+       "analysis": [
+        "static",
+        "load stepping (finite strain)"
+       ],
+       "outputs": [
+        "reaction force"
+       ]
+      },
+      "unlisted_needs": [
+       "rigid conical indenter with half-apex angle 70 deg",
+       "rigid-perfectly plastic material model (second sub-case)",
+       "normalized contact pressure distribution p/p_m"
+      ],
+      "missing_information": [
+       "elastic modulus and Poisson ratio",
+       "yield stress for the rigid-perfectly plastic solid",
+       "friction",
+       "specimen size and supports",
+       "penetration depth"
+      ],
+      "reference_values": [
+       "theta = 70 deg (half-apex angle)"
+      ]
+     },
+     {
+      "name": "Johnson expanding spherical cavity model (hydrostatic core p = H in infinite medium)",
+      "needs": {
+       "dimension": [
+        "3D CAD, revolved or swept body"
+       ],
+       "geometry": [
+        "spherical or cylindrical surfaces"
+       ],
+       "material": [
+        "plasticity or damage",
+        "nearly incompressible (nu > 0.49)"
+       ],
+       "loading": [
+        "pressure (linear)"
+       ],
+       "boundary": [
+        "symmetry / roller"
+       ],
+       "analysis": [
+        "load stepping (finite strain)"
+       ],
+       "outputs": [
+        "point displacement"
+       ]
+      },
+      "unlisted_needs": [
+       "infinite (unbounded) surrounding medium",
+       "hydrostatic core of radius a_s exerting pressure p = H",
+       "radius of elastic-plastic boundary (plastic zone size)",
+       "incompressible material nu = 0.5"
+      ],
+      "missing_information": [
+       "elastic modulus and yield stress",
+       "hardening law (perfectly plastic or hardening not stated)",
+       "core radius a_s value",
+       "pressure magnitude H",
+       "truncation radius of the domain"
+      ],
+      "reference_values": [
+       "nu = 0.5",
+       "p = H"
+      ]
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "Normalized pressure distribution p/pmax and normalized mean pressure pm /pmax for cone indentations in (a) a solid undergoing pileup (E = 200 GPa, \u03c3ys = 100 MPa, n = 0.1), and (b) a solid exhibiting sinking-in (E = 70 GPa, \u03c3ys = 400 MPa, n = 0.4).",
+     "Normalized pressure distribution p/pm for cone indentations in an elastic solid (solid line) and in a rigid\u2013perfectly plastic solid (dashed line). The results pertain to a conical indenter with half-apex angle \u03b8 of 70\u25e6",
+     "Johnson's indentation model considers a core of radius as which replaces the expanding cavity.",
+     "plastic deformations are taken to be incompressible, \u03bd = 0.5",
+     "In the present thesis, we assume that the material follows the Levy-Mises yield condition"
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "Cone indentation, solid undergoing pile-up (E = 200 GPa, sigma_ys = 100 MPa, n = 0.1)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "dimension",
+        "need": "3D CAD, revolved or swept body",
+        "would_require": "CAD import or revolution/sweep in the general-body description; vertex singularity analysis"
+       },
+       {
+        "category": "material",
+        "need": "plasticity or damage",
+        "would_require": "history variables, return mapping, incremental verification"
+       },
+       {
+        "category": "boundary",
+        "need": "contact",
+        "would_require": "contact formulation and its verification"
+       },
+       {
+        "category": "outputs",
+        "need": "reaction force",
+        "would_require": "boundary reaction integration"
+       },
+       {
+        "category": "unlisted",
+        "need": "axisymmetric (revolved) formulation of a semi-infinite indented solid",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "rigid conical indenter as contact partner (half-apex angle not stated for this case)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "von Mises (J2) isotropic-hardening flow plasticity with power-law strain hardening exponent n",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "normalized contact pressure distribution p/p_max and mean pressure p_m/p_max over the contact radius",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "load-penetration (P-h_s) curve including unloading and residual depth h_r",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "pile-up profile of the free surface near the contact",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 10 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "Poisson ratio",
+       "form of the hardening law (power law assumed from exponent n, exact expression not given)",
+       "indenter half-apex angle for this case",
+       "indenter stiffness (rigid or elastic)",
+       "contact friction coefficient",
+       "specimen dimensions and far-field support conditions",
+       "maximum penetration depth or load",
+       "whether finite-strain kinematics are used"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Cone indentation, solid exhibiting sink-in (E = 70 GPa, sigma_ys = 400 MPa, n = 0.4)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "dimension",
+        "need": "3D CAD, revolved or swept body",
+        "would_require": "CAD import or revolution/sweep in the general-body description; vertex singularity analysis"
+       },
+       {
+        "category": "material",
+        "need": "plasticity or damage",
+        "would_require": "history variables, return mapping, incremental verification"
+       },
+       {
+        "category": "boundary",
+        "need": "contact",
+        "would_require": "contact formulation and its verification"
+       },
+       {
+        "category": "outputs",
+        "need": "reaction force",
+        "would_require": "boundary reaction integration"
+       },
+       {
+        "category": "unlisted",
+        "need": "axisymmetric (revolved) formulation of a semi-infinite indented solid",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "rigid conical indenter as contact partner",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "von Mises (J2) isotropic-hardening flow plasticity with power-law strain hardening exponent n",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "normalized contact pressure distribution p/p_max and mean pressure p_m/p_max",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "load-penetration (P-h_s) curve including unloading",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "sink-in profile of the free surface",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 10 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "Poisson ratio",
+       "exact hardening law",
+       "indenter half-apex angle for this case",
+       "indenter stiffness",
+       "contact friction coefficient",
+       "specimen dimensions and far-field boundary conditions",
+       "maximum penetration depth or load"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Cone indentation (theta = 70 deg) of elastic solid vs rigid-perfectly plastic solid",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "dimension",
+        "need": "3D CAD, revolved or swept body",
+        "would_require": "CAD import or revolution/sweep in the general-body description; vertex singularity analysis"
+       },
+       {
+        "category": "material",
+        "need": "plasticity or damage",
+        "would_require": "history variables, return mapping, incremental verification"
+       },
+       {
+        "category": "boundary",
+        "need": "contact",
+        "would_require": "contact formulation and its verification"
+       },
+       {
+        "category": "outputs",
+        "need": "reaction force",
+        "would_require": "boundary reaction integration"
+       },
+       {
+        "category": "unlisted",
+        "need": "rigid conical indenter with half-apex angle 70 deg",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "rigid-perfectly plastic material model (second sub-case)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "normalized contact pressure distribution p/p_m",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 7 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "elastic modulus and Poisson ratio",
+       "yield stress for the rigid-perfectly plastic solid",
+       "friction",
+       "specimen size and supports",
+       "penetration depth"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Johnson expanding spherical cavity model (hydrostatic core p = H in infinite medium)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "dimension",
+        "need": "3D CAD, revolved or swept body",
+        "would_require": "CAD import or revolution/sweep in the general-body description; vertex singularity analysis"
+       },
+       {
+        "category": "material",
+        "need": "plasticity or damage",
+        "would_require": "history variables, return mapping, incremental verification"
+       },
+       {
+        "category": "material",
+        "need": "nearly incompressible (nu > 0.49)",
+        "would_require": "a mixed u-p (or F-bar / enhanced-strain) formulation with its own code verification; displacement elements lock"
+       },
+       {
+        "category": "unlisted",
+        "need": "infinite (unbounded) surrounding medium",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "hydrostatic core of radius a_s exerting pressure p = H",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "radius of elastic-plastic boundary (plastic zone size)",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "incompressible material nu = 0.5",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 7 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "elastic modulus and yield stress",
+       "hardening law (perfectly plastic or hardening not stated)",
+       "core radius a_s value",
+       "pressure magnitude H",
+       "truncation radius of the domain"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  },
+  {
+   "query": "\"plate with a hole\" three-dimensional hyperelastic",
+   "id": "OA_W7163016830",
+   "title": "A versatile FEM framework with native GPU scalability via globally-applied AD",
+   "doi": "https://doi.org/10.1016/j.cma.2026.119118",
+   "requirements": {
+    "example": "plate hole three-dimensional hyperelastic",
+    "cases": [
+     {
+      "name": "Plate with central circular hole under uniaxial tension (linear elastic, half model, Kirsch comparison)",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "circular holes",
+        "straight edges"
+       ],
+       "material": [
+        "linear elastic, isotropic"
+       ],
+       "loading": [
+        "constant traction (dead)"
+       ],
+       "boundary": [
+        "symmetry / roller"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "stress at a given point"
+       ]
+      },
+      "unlisted_needs": [
+       "stress components sigma_rr, sigma_thetatheta, sigma_rtheta along radial lines at theta = 0 and theta = 45 deg (polar stress transformation along paths)"
+      ],
+      "missing_information": [
+       "plate outer dimensions (only in figure)",
+       "Young's modulus E and Poisson ratio nu (mu, lambda not given)",
+       "plane strain or plane stress not stated",
+       "constraint against rigid-body motion in y beyond the left-edge ux = 0 symmetry condition not stated",
+       "extent of the radial paths (figure shows r up to about 0.3)"
+      ],
+      "reference_values": [
+       "Kirsch analytical solution for an infinite plate with a circular hole under remote tension (finite-plate effects not quantified)",
+       "Hole radius R = 0.05, traction tx = 0.01"
+      ]
+     },
+     {
+      "name": "Hyperelastic slit plate with hole driven by a rigid disk (rigid-body MPC, half model)",
+      "needs": {
+       "dimension": [
+        "2D"
+       ],
+       "geometry": [
+        "circular holes",
+        "straight edges"
+       ],
+       "material": [],
+       "loading": [
+        "prescribed displacement"
+       ],
+       "boundary": [
+        "symmetry / roller"
+       ],
+       "analysis": [
+        "load stepping (finite strain)"
+       ],
+       "outputs": [
+        "reaction force",
+        "strain energy"
+       ]
+      },
+      "unlisted_needs": [
+       "slit (crack-like discontinuity) running from the hole centre up to the top boundary",
+       "rigid inclusion / rigid-body multi-point constraint: all nodes within R_disk = 0.15 of (0.75, 0.75) follow the disk's rigid motion",
+       "free disk rotation theta_disk set by zero moment on the disk (generalized DOF); theta_disk vs u_disk,x is an output"
+      ],
+      "missing_information": [
+       "hyperelastic constitutive model and its constants",
+       "plate dimensions and hole radius (only in figure; figure suggests x in [0, 1.5])",
+       "plane strain or plane stress not stated",
+       "exact symmetry-edge conditions and any other supports in the half model",
+       "number of load steps over u_disk,x in [0, 0.8]"
+      ],
+      "reference_values": [
+       "No reference values in the text; curves of F_disk,x, Psi_eps and -theta_disk vs u_disk,x appear only in Fig. 6"
+      ]
+     },
+     {
+      "name": "3D Hertzian frictionless contact of a sphere on an elastic half-space (quarter-symmetry model)",
+      "needs": {
+       "dimension": [
+        "3D general"
+       ],
+       "geometry": [
+        "spherical or cylindrical surfaces",
+        "straight edges"
+       ],
+       "material": [
+        "linear elastic, isotropic"
+       ],
+       "loading": [],
+       "boundary": [
+        "contact",
+        "symmetry / roller"
+       ],
+       "analysis": [
+        "static"
+       ],
+       "outputs": [
+        "stress at a given point"
+       ]
+      },
+      "unlisted_needs": [
+       "contact pressure distribution p(r)/p0 vs r/a",
+       "subsurface sigma_zz/p0 along the symmetry axis"
+      ],
+      "missing_information": [
+       "applied indentation load or displacement",
+       "size of the half-space block and its supports",
+       "truncation and support of the sphere (load application)",
+       "contact radius a and peak pressure p0 values"
+      ],
+      "reference_values": [
+       "Analytical Hertz solution for p(r)/p0 and sigma_zz/p0 on the axis",
+       "R_Hertz = 0.6, E = 1.0, nu = 0.3 for both bodies"
+      ]
+     }
+    ],
+    "size": {
+     "dimension": 2,
+     "dofs_in_paper": 0,
+     "elements_in_paper": 0
+    },
+    "quotes": [
+     "The example consists of a plate with a circular hole at its center being subjected to a uniaxial tension",
+     "Owing to symmetry, we model only one half of the domain, with symmetry boundary conditions imposed along the left edge.",
+     "Plate with a circular hole of radius R = 0.05 subjected to horizontal uniaxial tension tx = 0.01.",
+     "compared with Kirsch's analytical solution for an infinite plate with a circular hole",
+     "there is a discontinuity going from the center of the hole upwards to the top boundary (see Fig. 6) and the material is assumed to be hyperelastic",
+     "We attach a rigid disk of radius (centered at x = 0.75, y = 0.75) to the top-right part of the plate",
+     "All nodes located within a radius Rdisk = 0.15 of the disk center follow the rigid-body kinematics of the disk through MPC relations.",
+     "with the horizontal displacement udisk,x prescribed and udisk,y = 0",
+     "The sphere radius is RHertz = 0.6, and both bodies are assumed to behave linear elastically with identical material parameters E = 1.0 and \u03bd = 0.3",
+     "Quarter-symmetry model of a spherical indenter in frictionless contact with an elastic half-space"
+    ]
+   },
+   "assessment": {
+    "feasible": false,
+    "feasible_cases": [],
+    "cases": [
+     {
+      "case": "Plate with central circular hole under uniaxial tension (linear elastic, half model, Kirsch comparison)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "outputs",
+        "need": "stress at a given point",
+        "would_require": "pointwise stress recovery at a requested point"
+       },
+       {
+        "category": "unlisted",
+        "need": "stress components sigma_rr, sigma_thetatheta, sigma_rtheta along radial lines at theta = 0 and theta = 45 deg (polar stress transformation along paths)",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 2 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "plate outer dimensions (only in figure)",
+       "Young's modulus E and Poisson ratio nu (mu, lambda not given)",
+       "plane strain or plane stress not stated",
+       "constraint against rigid-body motion in y beyond the left-edge ux = 0 symmetry condition not stated",
+       "extent of the radial paths (figure shows r up to about 0.3)"
+      ],
+      "note": ""
+     },
+     {
+      "case": "Hyperelastic slit plate with hole driven by a rigid disk (rigid-body MPC, half model)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "outputs",
+        "need": "reaction force",
+        "would_require": "boundary reaction integration"
+       },
+       {
+        "category": "unlisted",
+        "need": "slit (crack-like discontinuity) running from the hole centre up to the top boundary",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "rigid inclusion / rigid-body multi-point constraint: all nodes within R_disk = 0.15 of (0.75, 0.75) follow the disk's rigid motion",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "free disk rotation theta_disk set by zero moment on the disk (generalized DOF); theta_disk vs u_disk,x is an output",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 4 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "hyperelastic constitutive model and its constants",
+       "plate dimensions and hole radius (only in figure; figure suggests x in [0, 1.5])",
+       "plane strain or plane stress not stated",
+       "exact symmetry-edge conditions and any other supports in the half model",
+       "number of load steps over u_disk,x in [0, 0.8]"
+      ],
+      "note": ""
+     },
+     {
+      "case": "3D Hertzian frictionless contact of a sphere on an elastic half-space (quarter-symmetry model)",
+      "feasible": false,
+      "missing": [
+       {
+        "category": "boundary",
+        "need": "contact",
+        "would_require": "contact formulation and its verification"
+       },
+       {
+        "category": "outputs",
+        "need": "stress at a given point",
+        "would_require": "pointwise stress recovery at a requested point"
+       },
+       {
+        "category": "unlisted",
+        "need": "contact pressure distribution p(r)/p0 vs r/a",
+        "would_require": "not in the registry: a person must judge"
+       },
+       {
+        "category": "unlisted",
+        "need": "subsurface sigma_zz/p0 along the symmetry axis",
+        "would_require": "not in the registry: a person must judge"
+       }
+      ],
+      "size": {
+       "finest_dofs_in_paper": 0,
+       "ladder_dofs_estimate": 0,
+       "where": "unknown (no size in the paper)"
+      },
+      "decision": "cannot be carried through: 4 missing capabilities (listed, not implemented)",
+      "missing_information": [
+       "applied indentation load or displacement",
+       "size of the half-space block and its supports",
+       "truncation and support of the sphere (load application)",
+       "contact radius a and peak pressure p0 values"
+      ],
+      "note": ""
+     }
+    ],
+    "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+   }
+  }
+ ],
+ "carried": [],
+ "unreadable": 210,
+ "readable": [
+  {
+   "id": "OA_W3127241283",
+   "title": "Meshless physics\u2010informed deep learning method for three\u2010dimensional solid mechanics",
+   "link": "https://arxiv.org/pdf/2012.01547"
+  },
+  {
+   "id": "OA_W4414613932",
+   "title": "Mechanical properties of adherent cell sheets analyzed by deflection of supporting membrane",
+   "link": "https://www.biorxiv.org/content/biorxiv/early/2025/04/10/2025.04.03.647015.full.pdf"
+  },
+  {
+   "id": "OA_W1621389080",
+   "title": "Higher order closed-form model for isotropic hyperelastic spherical shell (3D solid)",
+   "link": "https://arxiv.org/pdf/1401.0204"
+  },
+  {
+   "id": "OA_W4309634876",
+   "title": "Large deformations of hyperelastic curved beams based on the absolute nodal coordinate formulation",
+   "link": "https://www.researchsquare.com/article/rs-1554250/latest.pdf"
+  },
+  {
+   "id": "OA_W200039650",
+   "title": "Three dimensional fluid structural interaction of tissue valves",
+   "link": "https://iro.uiowa.edu/view/delivery/01IOWA_INST/12730587070002771/13730717310002771"
+  },
+  {
+   "id": "OA_W4365458496",
+   "title": "Data-driven topology optimization (DDTO) for three-dimensional continuum structures",
+   "link": "https://arxiv.org/pdf/2211.05370"
+  },
+  {
+   "id": "OA_W4380489137",
+   "title": "Unified plate finite elements for the large strain analysis of hyperelastic material structures",
+   "link": "https://iris.polito.it/bitstream/11583/2980312/2/HyperPlate.pdf"
+  },
+  {
+   "id": "OA_W4281288626",
+   "title": "Nonlinear Vibration and Stability of a Dielectric Elastomer Balloon Based on a Strain-Stiffening Model",
+   "link": "https://arxiv.org/pdf/2407.08370"
+  },
+  {
+   "id": "OA_W3197023340",
+   "title": "Volume Preserving Simulation of Soft Tissue with Skin",
+   "link": "https://arxiv.org/pdf/2109.01170"
+  },
+  {
+   "id": "OA_W4385900452",
+   "title": "Sonics: develop intuition on biomechanical systems through interactive error controlled simulations",
+   "link": "https://arxiv.org/pdf/2208.11676"
+  },
+  {
+   "id": "OA_W4390796239",
+   "title": "A three-dimensional micropolar beam model with application to the finite deformation analysis of hard-magnetic soft beams",
+   "link": "https://cronfa.swan.ac.uk/Record/cronfa65504/Download/65504__29469__bc7f8c481c1c47f4b898990de27fc032.pdf"
+  },
+  {
+   "id": "OA_W4365506177",
+   "title": "Simple and efficient GPU accelerated topology optimisation: Codes and applications",
+   "link": "https://backend.orbit.dtu.dk/ws/files/317991078/1_s2.0_S0045782523001676_main.pdf"
+  },
+  {
+   "id": "OA_W2791420089",
+   "title": "Deformation of elastomeric pyramid pen arrays in cantilever\u2010free scanning probe lithography",
+   "link": "https://www.osti.gov/servlets/purl/1470549"
+  },
+  {
+   "id": "OA_W2126217750",
+   "title": "ANALYSIS OF STRAIN-RATE DEPENDENT MECHANICAL BEHAVIOR OF SINGLE CHONDROCYTE: A FINITE ELEMENT STUDY",
+   "link": "https://eprints.qut.edu.au/70522/1/IJCM_Revised_Manuscript.pdf"
+  },
+  {
+   "id": "OA_W4417513818",
+   "title": "COUPLED CANN-DEM SIMULATION FOR HYPERELASTIC SOLIDS",
+   "link": "https://files.eccomasproceedia.org/papers/uncecomp-2025/U25_21346.pdf?mtime=20251219223715"
+  },
+  {
+   "id": "OA_W7131392526",
+   "title": "Dynamic versus quasi-static response of a cantilevered beam rotated harmonically",
+   "link": "https://arxiv.org/pdf/2602.20803"
+  },
+  {
+   "id": "OA_W2003437606",
+   "title": "Compressive Deformation Analysis of Alginate-Poly(L)lysine-Alginate (APA) Microcapsule",
+   "link": "https://www.jstage.jst.go.jp/article/jbse/8/1/8_40/_pdf"
+  },
+  {
+   "id": "OA_W2093582950",
+   "title": "The efficient computation of bounds for functionals of finite element solutions in large strain elasticity",
+   "link": "https://upcommons.upc.edu/server/api/core/bitstreams/76f31e0b-46fe-4ddb-913a-315a19988c77/content"
+  },
+  {
+   "id": "OA_W4391946903",
+   "title": "Identifying Heterogeneous Micromechanical Properties of Biological Tissues via Physics\u2010Informed Neural Networks",
+   "link": "https://arxiv.org/pdf/2402.10741"
+  },
+  {
+   "id": "OA_W4411114798",
+   "title": "Wrinkling of thin plates and shells on shrinking substrates",
+   "link": "https://repozitorij.uni-lj.si/Dokument.php?id=233902&dn="
+  },
+  {
+   "id": "OA_W3209595355",
+   "title": "A 3D cell-centered ADER MOOD Finite Volume method for solving updated Lagrangian hyperelasticity on unstructured grids",
+   "link": "https://arxiv.org/pdf/2104.02139"
+  },
+  {
+   "id": "OA_W7168037867",
+   "title": "Hybrid Equilibrium Element Formulation for Large Displacement Nonlinear Elasticity",
+   "link": "https://iris.unipa.it/bitstream/10447/716176/2/Parrinello-LoFrancoBorino-IJNME-2026.pdf"
+  },
+  {
+   "id": "OA_W7130765350",
+   "title": "Bas\u0131n\u00e7la \u00e7al\u0131\u015fan yumu\u015fak akt\u00fcat\u00f6rler kullan\u0131larak kanat profili \u015fekil de\u011fi\u015ftirmesi",
+   "link": "https://avesis.metu.edu.tr/file?id=003bf608-0d1e-47fe-bdc0-106becfdcc3a"
+  },
+  {
+   "id": "OA_W4385186208",
+   "title": "A Platform for Assessing Cellular Contractile Function Based on Magnetic Manipulation of Magnetoresponsive Hydrogel Films",
+   "link": "https://ora.uniurb.it/bitstream/11576/2719851/1/Advanced%20Science%20-%202023%20-.pdf"
+  },
+  {
+   "id": "OA_W4308756412",
+   "title": "Self-sustained oscillations in whiskers without vortex shedding",
+   "link": "https://arxiv.org/pdf/2211.04536"
+  },
+  {
+   "id": "OA_W7164751167",
+   "title": "SoliDualSPHysics: An extension of DualSPHysics for solid mechanics with hyperelasticity, plasticity, and fracture",
+   "link": "https://arxiv.org/pdf/2602.15149"
+  },
+  {
+   "id": "OA_W7160718925",
+   "title": "An overlapping Schwarz space-time refinement framework for multi-resolution material point method",
+   "link": "https://arxiv.org/pdf/2605.09097"
+  },
+  {
+   "id": "OA_W4401108221",
+   "title": "High-order 3D virtual element method for linear and nonlinear elasticity",
+   "link": "https://repo.uni-hannover.de/bitstreams/c9490685-5936-4b1e-8b05-4e5b0427da21/download"
+  },
+  {
+   "id": "OA_W4200437529",
+   "title": "Unified one-dimensional finite element for the analysis of hyperelastic soft materials and structures",
+   "link": "https://iris.polito.it/bitstream/11583/2947806/3/Unified%20one%20dimensional%20finite%20element%20for%20the%20analysis%20of%20hyperelastic%20soft%20materials%20and%20structures.pdf"
+  },
+  {
+   "id": "OA_W7135184515",
+   "title": "Mechanical gating of tendon fibrogenic transcription in systemic sclerosis",
+   "link": "https://www.zora.uzh.ch/server/api/core/bitstreams/2dd1d13f-2f35-4037-8676-865a70d88ea8/content"
+  },
+  {
+   "id": "OA_W943495451",
+   "title": "Fluid-structure interaction by a coupled lattice Boltzmann-finite element approach",
+   "link": "https://amsdottorato.unibo.it/5934/1/derosis_alessandro_tesi.pdf"
+  },
+  {
+   "id": "OA_W4361191053",
+   "title": "Optimal Control of Dielectric Elastomer Actuated Multibody Dynamical Systems",
+   "link": "https://arxiv.org/pdf/2207.06424"
+  },
+  {
+   "id": "OA_W81270645",
+   "title": "Geometry and Material Nonlinearity Effects on Static and Dynamics Performance of MEMS",
+   "link": "https://spectrum.library.concordia.ca/36193/1/Changizi_PhD_S2012.pdf"
+  },
+  {
+   "id": "OA_W4400362412",
+   "title": "Quantifying mechanical forces during vertebrate morphogenesis",
+   "link": "https://www.researchsquare.com/article/rs-1095730/latest.pdf"
+  },
+  {
+   "id": "OA_W3047476395",
+   "title": "A fast and efficient MATLAB-based MPM solver: fMPMM-solver v1.1",
+   "link": "https://gmd.copernicus.org/articles/13/6265/2020/gmd-13-6265-2020.pdf"
+  },
+  {
+   "id": "OA_W3046809272",
+   "title": "Topology optimization of multiple deformable bodies in contact with large deformations",
+   "link": "https://www.osti.gov/servlets/purl/1647145"
+  },
+  {
+   "id": "OA_W2267555729",
+   "title": "A computational framework for polyconvex large strain elasticity for geometrically exact beam theory",
+   "link": "https://gala.gre.ac.uk/id/eprint/14189/5/14189_BONET_Geometrically_Exact_Beam_Theory_2015.pdf"
+  },
+  {
+   "id": "OA_W2804388774",
+   "title": "Swimming performance, resonance and shape evolution in heaving flexible panels",
+   "link": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/66F0BCAA1C4A04A6DB0EE8A75F80F7D8/S0022112018003051a.pdf/div-class-title-swimming-performance-resonance-and-shape-evolution-in-heaving-flexible-panels-div.pdf"
+  },
+  {
+   "id": "OA_W2767808461",
+   "title": "A 3D common-refinement method for non-matching meshes in partitioned variational fluid\u2013structure analysis",
+   "link": "https://arxiv.org/pdf/1711.01773"
+  },
+  {
+   "id": "OA_W3069012646",
+   "title": "Modeling flexoelectricity in soft dielectrics at finite deformation",
+   "link": "https://arxiv.org/pdf/2008.09045"
+  },
+  {
+   "id": "OA_W3009831145",
+   "title": "A hyperelastic model for simulating cells in flow",
+   "link": "https://epub.uni-bayreuth.de/id/eprint/5339/1/M%C3%BCller2020_Article_AHyperelasticModelForSimulatin.pdf"
+  },
+  {
+   "id": "OA_W4405111060",
+   "title": "Fractional order models of viscoelastic polymeric solids undergoing large deformations",
+   "link": "https://ojs.cvut.cz/ojs/index.php/APP/article/download/10202/7249"
+  },
+  {
+   "id": "OA_W4365144873",
+   "title": "Time-dependent modelling of thin poroelastic films drying on deformable plates",
+   "link": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/7E5871AB8D1C020EBDFEA49D172EF554/S0956792523000062a.pdf/div-class-title-time-dependent-modelling-of-thin-poroelastic-films-drying-on-deformable-plates-div.pdf"
+  },
+  {
+   "id": "OA_W4387664485",
+   "title": "Electrochemo-poromechanics of ionic polymer metal composites: identification of the model parameters",
+   "link": "https://iris.unibs.it/bitstream/11379/588865/1/IPMC_parameters_Bardella_Panteghini_SMS_2023.pdf"
+  },
+  {
+   "id": "OA_W4309723652",
+   "title": "Enhanced physics\u2010informed neural networks for hyperelasticity",
+   "link": "https://arxiv.org/pdf/2205.14148"
+  },
+  {
+   "id": "OA_W3209556977",
+   "title": "A comprehensive framework for hard-magnetic beams: Reduced-order theory, 3D simulations, and experiments",
+   "link": "https://arxiv.org/pdf/2106.14878"
+  },
+  {
+   "id": "OA_W7220448325",
+   "title": "A Parallel One\u2010Field Fictitious\u2010Domain Finite Element Method for Large\u2010Scale Fluid\u2013Structure Interaction",
+   "link": "https://eprints.whiterose.ac.uk/id/eprint/246353/8/Parallel_FSI_IJNMF_AAM.pdf"
+  },
+  {
+   "id": "OA_W4320167716",
+   "title": "Snap buckling of bistable beams under combined mechanical and magnetic loading",
+   "link": "https://arxiv.org/pdf/2208.14278"
+  },
+  {
+   "id": "OA_W7162660905",
+   "title": "LEIA: Learned Environment for Interactive Architected Materials",
+   "link": "https://arxiv.org/pdf/2605.28368"
+  },
+  {
+   "id": "OA_W4306179719",
+   "title": "On the use of graph neural networks and shape\u2010function\u2010based gradient computation in the deep energy method",
+   "link": "https://arxiv.org/pdf/2207.07216"
+  },
+  {
+   "id": "OA_W4415065748",
+   "title": "EFFICIENT DESIGN OF COMPLIANT MECHANISMS USING MULTI-OBJECTIVE OPTIMIZATION",
+   "link": "https://arxiv.org/pdf/2504.16451"
+  },
+  {
+   "id": "OA_W4412651340",
+   "title": "Modelling the flexoelectric effect in human bone\u2014A micromorphic approach",
+   "link": "https://eprints.gla.ac.uk/359691/1/359691.pdf"
+  },
+  {
+   "id": "OA_W2591849992",
+   "title": "ASSESSMENT OF THE FLUID-STRUCTURE INTERACTION CAPABILITIES FOR AERONAUTICAL APPLICATIONS OF THE OPEN-SOURCE SOLVER SU2.",
+   "link": "https://files.eccomasproceedia.org/papers/eccomas-congress-2016/6597.pdf?mtime=20170308161946"
+  },
+  {
+   "id": "OA_W3119917666",
+   "title": "Large nonuniform bending of beams with compressible stored energy functions of polynomial-type",
+   "link": "https://iris.unimore.it/bitstream/11380/1227019/1/Large%20bending.2.pdf"
+  },
+  {
+   "id": "OA_W3216048189",
+   "title": "Virtual Element Formulation for Finite Strain Elastodynamics",
+   "link": "https://arxiv.org/pdf/2002.02680"
+  },
+  {
+   "id": "OA_W3199316300",
+   "title": "DeepPhysics: a physics aware deep learning framework for real-time simulation",
+   "link": "https://arxiv.org/pdf/2109.09491"
+  },
+  {
+   "id": "OA_W4417529430",
+   "title": "SORS: A Modular, High-Fidelity Simulator for Soft Robots",
+   "link": "https://arxiv.org/pdf/2512.15994"
+  },
+  {
+   "id": "OA_W3004526166",
+   "title": "Mixed peridynamic formulations for compressible and incompressible finite deformations",
+   "link": "https://link.springer.com/content/pdf/10.1007/s00466-020-01824-2.pdf"
+  },
+  {
+   "id": "OA_W7162013539",
+   "title": "Hyperelastic modelling of rubber behaviour in finite element software",
+   "link": "https://mcgill.scholaris.ca/bitstreams/d50ec3c2-c021-4cfc-b0bb-3ca5d930f041/download"
+  },
+  {
+   "id": "OA_W4415353590",
+   "title": "FerriteHyperelastic.jl: A Julia Package for Finite Element Analysis of Hyperelastic Materials",
+   "link": "https://engrxiv.org/preprint/download/5615/9412/7840"
+  },
+  {
+   "id": "OA_W4309722184",
+   "title": "Numerical modeling of nonlinear photoelasticity",
+   "link": "https://eprints.gla.ac.uk/287022/1/287022.pdf"
+  },
+  {
+   "id": "OA_W4413920352",
+   "title": "Finite-Strain Constitutive Model for Shape Memory Alloys Formulated in the Logarithmic Strain Space",
+   "link": "https://arxiv.org/pdf/2504.16629"
+  },
+  {
+   "id": "OA_W4392620631",
+   "title": "Prediction of contact characteristics of abrasive belt compliant grinding for aircraft blades",
+   "link": "https://www.researchsquare.com/article/rs-2995012/latest.pdf"
+  },
+  {
+   "id": "OA_W4377141560",
+   "title": "Mechanics and transient morphing of soft hygroscopic bilayers",
+   "link": "https://zenodo.org/records/8132011/files/Mechanic%20and%20Morphing%20of%20Soft%20hygroscopic%20Bilayer.pdf?download=1"
+  },
+  {
+   "id": "OA_W7222943675",
+   "title": "Proceedings of the Materials Science and Technology Society of Nigeria (MSN), Kaduna State Chapter 2017 Conference",
+   "link": "https://njmse.msn.ng/proceedings/msn-kaduna-chapter-2017-proceedings/download"
+  },
+  {
+   "id": "OA_W3156360975",
+   "title": "A new 3D finite element-based approach for computing cell surface tractions assuming nonlinear conditions",
+   "link": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0249018&type=printable"
+  },
+  {
+   "id": "OA_W7155193897",
+   "title": "An Implicit Compact-Kernel Material Point Method for Computational Solid Mechanics",
+   "link": "https://arxiv.org/pdf/2604.18917"
+  },
+  {
+   "id": "OA_W2905372494",
+   "title": "A Mechanics-Based Model for 3-D Steering of Programmable Bevel-Tip Needles",
+   "link": "https://ieeexplore.ieee.org/ielx7/8860/8681206/08572770.pdf"
+  },
+  {
+   "id": "OA_W2167104994",
+   "title": "Part I: A novel in-vitro system for simultaneous mechanical stimulation and time-lapse microscopy in 3D",
+   "link": "https://infoscience.epfl.ch/bitstreams/eb8726ca-fa69-41f6-af51-f5094d8f9647/download"
+  },
+  {
+   "id": "OA_W4401882476",
+   "title": "Stress and Free Vibration Analysis of Fibre-Reinforced Soft Structures by 2D High Order Finite Elements",
+   "link": "https://www.ctresources.info/ccc/free.html?id=10047"
+  },
+  {
+   "id": "OA_W7168423859",
+   "title": "Model-informed joint material-structural optimization of hard-magnetic soft materials",
+   "link": "https://arxiv.org/pdf/2607.14397"
+  },
+  {
+   "id": "OA_W7161986899",
+   "title": "A Design Framework for Compositional Hierarchical Mechanical Metamaterials via a Qualitative Unit\u2010Cell Library",
+   "link": "https://arxiv.org/pdf/2605.20219"
+  },
+  {
+   "id": "OA_W2956463271",
+   "title": "Novel Experimental Characterisation of Hyperelastic Materials",
+   "link": "https://shura.shu.ac.uk/24584/1/Ahmed_2018_PhD_NovelExperimentalCharacterisation.pdf"
+  },
+  {
+   "id": "OA_W4224903327",
+   "title": "Performance Portable Solid Mechanics via Matrix-Free $p$-Multigrid",
+   "link": "https://arxiv.org/pdf/2204.01722"
+  },
+  {
+   "id": "OA_W3088989875",
+   "title": "Towards real-time finite-strain anisotropic thermo-visco-elastodynamic analysis of soft tissues for thermal ablative therapy",
+   "link": "https://arxiv.org/pdf/2009.10400"
+  },
+  {
+   "id": "OA_W654564301",
+   "title": "Application of Polyurethane Products in Accelerated Construction of Innovative Noise Barrier",
+   "link": "https://uwo.scholaris.ca/bitstreams/986c180c-2d82-4b93-9314-1b1a651411a3/download"
+  },
+  {
+   "id": "OA_W7118023196",
+   "title": "Data-adaptive spline-based viscoelasticity for soft solids",
+   "link": "https://eprints.gla.ac.uk/398171/1/398171.pdf"
+  },
+  {
+   "id": "OA_W4293671335",
+   "title": "Ogden material calibration via magnetic resonance cartography, parameter sensitivity and variational system identification",
+   "link": "https://arxiv.org/pdf/2204.03122"
+  },
+  {
+   "id": "OA_W4388036494",
+   "title": "A graph-based probabilistic geometric deep learning framework with online enforcement of physical constraints to predict the criticality of defects in porous materials",
+   "link": "https://arxiv.org/pdf/2205.06562"
+  },
+  {
+   "id": "OA_W3183492559",
+   "title": "An anthropomorphic deformable phantom of the vaginal wall and cavity",
+   "link": "https://pure.amsterdamumc.nl/ws/files/139759629/An-anthropomorphic-deformable-phantom-of-the-vaginal-wall-and-cavity.pdf"
+  },
+  {
+   "id": "OA_W3170808406",
+   "title": "DiffPD: Differentiable Projective Dynamics",
+   "link": "https://arxiv.org/pdf/2101.05917"
+  },
+  {
+   "id": "OA_W3204232975",
+   "title": "Calibration of elastoplastic constitutive model parameters from full\u2010field data with automatic differentiation\u2010based sensitivities",
+   "link": "https://arxiv.org/pdf/2010.03649"
+  },
+  {
+   "id": "OA_W2802732340",
+   "title": "Edge-laminated Transparent Structural Silicone Adhesive (TSSA) Steel-to-Glass Connections",
+   "link": "https://proceedings.challengingglass.com/index.php/cgc/article/download/127/127"
+  },
+  {
+   "id": "OA_W2761747017",
+   "title": "Inverse poroelasticity as a fundamental mechanism in biomechanics and mechanobiology",
+   "link": "https://www.dora.lib4ri.ch/empa/dload/empa:15132/PDF/view"
+  },
+  {
+   "id": "OA_W4414201784",
+   "title": "Impact of pupillary dilation on the efficacy of laser peripheral iridotomy",
+   "link": "https://www.aivojournal.com/index.php/AIVO/article/download/140/264"
+  },
+  {
+   "id": "OA_W2621157773",
+   "title": "Effects of stretching on the frictional stress of rubber",
+   "link": "https://arxiv.org/pdf/1706.00304"
+  },
+  {
+   "id": "OA_W2106614544",
+   "title": "Numerical Simulation of Fully Grouted Rock Bolts",
+   "link": "https://www.intechopen.com/citation-pdf-url/39235"
+  },
+  {
+   "id": "OA_W4414397373",
+   "title": "Anisotropic shrinkage and finite strains in confined frictional contacts",
+   "link": "https://arxiv.org/pdf/2509.20313"
+  },
+  {
+   "id": "OA_W2937517685",
+   "title": "Task 1: Evaluation of M&S tools for micro-reactor concepts",
+   "link": "https://www.osti.gov/servlets/purl/1505953"
+  },
+  {
+   "id": "OA_W7161694591",
+   "title": "Simultaneous measurement of bending angle and direction with magnetic cilia tactile sensors",
+   "link": "https://discovery.ucl.ac.uk/id/eprint/10232014/1/s44182-026-00091-2.pdf"
+  },
+  {
+   "id": "OA_W4318315263",
+   "title": "Central venous pressure estimation with force-coupled ultrasound of the internal jugular vein",
+   "link": "https://www.researchsquare.com/article/rs-1713270/latest.pdf"
+  },
+  {
+   "id": "OA_W4415252504",
+   "title": "Ductile fracture of HDPE thin films: failure mechanisms and tuning of fracture properties by bonding a rubber layer",
+   "link": "https://arxiv.org/pdf/2509.16731"
+  },
+  {
+   "id": "OA_W2950992791",
+   "title": "Mathematical modelling of membrane filtration",
+   "link": "https://ora.ox.ac.uk/objects/uuid:ae6dd9e4-a862-4476-a8d9-35156848297f/files/m5868e7574172bcb6aa3a1b692550a4d0"
+  },
+  {
+   "id": "OA_W4206945556",
+   "title": "DEVELOPMENT OF A PLUGIN BASED SIMULATOR FOR WELLBORE STABILITY ANALYSIS AND MUD WEIGHT WINDOW OPTIMIZATION",
+   "link": "https://www.maxwell.vrac.puc-rio.br/57093/57093.PDF"
+  },
+  {
+   "id": "OA_W116427140",
+   "title": "Depth Control for Blind Water Jet Drilling in Bone",
+   "link": "https://repository.tudelft.nl/file/File_b0ff6c96-5e99-49ad-820f-6bdb3e4acd59"
+  },
+  {
+   "id": "OA_W7225268034",
+   "title": "Process-zone condensation: a discretization-exact reduced cell model for FE$^2$ analysis of composites with fibre-matrix debonding and matrix plasticity",
+   "link": "https://arxiv.org/pdf/2611.05065"
+  },
+  {
+   "id": "OA_W2324516737",
+   "title": "Nucleation and growth of a spherical void in a nonlinear elastic material.",
+   "link": "https://www.jstage.jst.go.jp/article/kikaia1979/56/532/56_532_2464/_pdf"
+  },
+  {
+   "id": "OA_W2883757614",
+   "title": "Nonlinear and Linear Elastodynamic Transformation Cloaking",
+   "link": "https://arxiv.org/pdf/1807.10403"
+  },
+  {
+   "id": "OA_W4405533932",
+   "title": "Liquid Filled Elastomers: From Linearization to Elastic Enhancement",
+   "link": "https://arxiv.org/pdf/2309.03630"
+  },
+  {
+   "id": "OA_W821076186",
+   "title": "Waves in Nonlinear Elastic Media with Inhomogeneous Pre-Stress",
+   "link": "https://pure.manchester.ac.uk/ws/files/54533143/FULL_TEXT.PDF"
+  },
+  {
+   "id": "OA_W3015132686",
+   "title": "Modeling dynamic spherical cavity expansion in elasto-viscoplastic media",
+   "link": "https://e-archivo.uc3m.es/bitstreams/2f2cb522-64a1-4100-83fc-6175b8da4148/download"
+  },
+  {
+   "id": "OA_W2942049046",
+   "title": "Dynamic spherical cavity expansion in Gurson materials with uniform and non-uniform distributions of porosity",
+   "link": "https://e-archivo.uc3m.es/bitstreams/9910e3f9-c11c-4435-a6af-9ef0c88fca1d/download"
+  },
+  {
+   "id": "OA_W2910957806",
+   "title": "Likely oscillatory motions of stochastic hyperelastic solids",
+   "link": "https://arxiv.org/pdf/1901.06145"
+  },
+  {
+   "id": "OA_W2754437144",
+   "title": "Hybrid High-Order methods for finite deformations of hyperelastic materials",
+   "link": "https://arxiv.org/pdf/1709.03747"
+  },
+  {
+   "id": "OA_W3008140716",
+   "title": "On the inflation and deflation dynamics of liquid-filled, hyperelastic balloons",
+   "link": "https://arxiv.org/pdf/1908.04074"
+  },
+  {
+   "id": "OA_W7204836750",
+   "title": "Migration of inflated cavities in graded hyperelastic solids",
+   "link": "https://arxiv.org/pdf/2608.27689"
+  },
+  {
+   "id": "OA_W2794185682",
+   "title": "Cavitation Phenomena in Hyperelastic Solids: A Finite-Element Approach",
+   "link": "https://dspace.sunyconnect.suny.edu/server/api/core/bitstreams/1e0ab601-2426-4e19-ab0d-a791c46d44d3/content"
+  },
+  {
+   "id": "OA_W4407255231",
+   "title": "Elastic Interaction of Pressurized Cavities in Hyperelastic Media: Attraction and Repulsion",
+   "link": "https://arxiv.org/pdf/2501.07664"
+  },
+  {
+   "id": "OA_W7136298146",
+   "title": "Large dilatational hyperelasticity of glasses en route to cavitation failure",
+   "link": "https://arxiv.org/pdf/2603.12964"
+  },
+  {
+   "id": "OA_W2122083970",
+   "title": "Predicting the pressure\u2013volume curve of an elastic microsphere composite",
+   "link": "https://eprints.maths.manchester.ac.uk/1878/1/microsphere_app.pdf"
+  },
+  {
+   "id": "OA_W4411310260",
+   "title": "Radial Deformations and Cavitation on Riemannian Manifolds with Applications to Nonlinear Membrane Shells",
+   "link": "https://arxiv.org/pdf/1401.8054"
+  },
+  {
+   "id": "OA_W2068822299",
+   "title": "Simulation of penetration into porous geologic media",
+   "link": "https://www.osti.gov/servlets/purl/878217"
+  },
+  {
+   "id": "OA_W3011612832",
+   "title": "Likely cavitation and radial motion of stochastic elastic spheres",
+   "link": "https://ora.ox.ac.uk/objects/uuid:b3478d7e-ad7c-42b5-a5bc-bd7dfc34cf0a/files/sn009w228j"
+  },
+  {
+   "id": "OA_W3040082724",
+   "title": "Constitutive Modeling of Nonlinear Strain and Time Dependent Behaviors of Ballistic Gelatin at Low Strain Rates",
+   "link": "https://mechanika.ktu.lt/index.php/Mech/article/download/22000/13836"
+  },
+  {
+   "id": "OA_W2786129880",
+   "title": "Motion of the vitreous humour in a deforming eye\u2013fluid-structure interaction between a nonlinear elastic solid and viscoleastic fluid",
+   "link": "https://arxiv.org/pdf/1802.04002"
+  },
+  {
+   "id": "OA_W2887492879",
+   "title": "Likely Cavitation in Stochastic Elasticity",
+   "link": "https://arxiv.org/pdf/1808.01263"
+  },
+  {
+   "id": "OA_W2786555262",
+   "title": "Creeping motion of a solid particle inside a spherical elastic cavity",
+   "link": "https://arxiv.org/pdf/1802.00353"
+  },
+  {
+   "id": "OA_W3033957216",
+   "title": "Compaction of mixtures of rigid and highly deformable particles: A micromechanical model",
+   "link": "https://arxiv.org/pdf/2006.02867"
+  },
+  {
+   "id": "OA_W2626240850",
+   "title": "Critical Hydrogen Pressure at Crack Initiation of Silica-Filled EDPM Composite in High Pressure Hydrogen Gas",
+   "link": "https://www.jstage.jst.go.jp/article/kikaia1979/75/760/75_KJ00005928684/_pdf"
+  },
+  {
+   "id": "OA_W7149353506",
+   "title": "A Geometric Theory of Surface Elasticity and Anelasticity",
+   "link": "https://arxiv.org/pdf/2512.07056"
+  },
+  {
+   "id": "OA_W7218180034",
+   "title": "Finite Fracture Mechanics: Size effects on spheroidal voids and corrosion pits",
+   "link": "https://iris.polito.it/bitstream/11583/2979913/1/cfrac_abstract.pdf"
+  },
+  {
+   "id": "OA_W2150804717",
+   "title": "Continuum analysis of sharp indentation experiments in metallic materials: theory and finite element simulations",
+   "link": "https://www.tdx.cat/bitstream/10803/6042/1/01Mmb01de01.pdf"
+  },
+  {
+   "id": "OA_W7167817656",
+   "title": "The Effect of Interactions on Elastic Cavitation",
+   "link": "https://arxiv.org/pdf/2603.19603"
+  },
+  {
+   "id": "OA_W4396907186",
+   "title": "Cavitation in elastomers: A review of the evidence against elasticity",
+   "link": "https://arxiv.org/pdf/2312.14797"
+  },
+  {
+   "id": "OA_W2949168483",
+   "title": "Capturing strain stiffening using Volume Controlled Cavity Expansion",
+   "link": "https://arxiv.org/pdf/1906.07048"
+  },
+  {
+   "id": "OA_W3135190921",
+   "title": "Instabilities in liquid crystal elastomers",
+   "link": "https://ora.ox.ac.uk/objects/uuid:15c09c8e-bf9a-4e21-aef5-3dde79c19009/files/r7d278t499"
+  },
+  {
+   "id": "OA_W4414849170",
+   "title": "A Jacobian\u2010Free Newton\u2010Krylov Method for Cell\u2010Centred Finite Volume Solid Mechanics",
+   "link": "https://arxiv.org/pdf/2502.17217"
+  },
+  {
+   "id": "OA_W3015584492",
+   "title": "Cavitation in soft matter",
+   "link": "https://scholarworks.umass.edu/server/api/core/bitstreams/dd3a7d6c-1f78-4c2d-b77e-d4e92c9d3db5/content"
+  },
+  {
+   "id": "OA_W7162121564",
+   "title": "High-order cell-centred finite-volume solid mechanics using a Jacobian-free Newton-Krylov method",
+   "link": "https://www.sciencedirect.com/science/article/pii/S0021999126004092/pdf"
+  },
+  {
+   "id": "OA_W7163555827",
+   "title": "High-order cell-centred finite-volume solid mechanics using a Jacobian-free Newton-Krylov method",
+   "link": "https://zenodo.org/records/20543289/files/2026_May_Journal%20of%20Physics_Batistic.pdf"
+  },
+  {
+   "id": "OA_W2022099215",
+   "title": "A hydroelastic model of hydrocephalus",
+   "link": "https://ora.ox.ac.uk/objects/uuid:e798d436-432f-4a2f-a364-8386b0440df3/files/m33f8299ccbbb5fb930f6af37ea9c983a"
+  },
+  {
+   "id": "OA_W7165649753",
+   "title": "Inverse Identification of Surface Elastic Parameters in Soft Solids Using GA-ANN Surrogate Model",
+   "link": "https://arxiv.org/pdf/2606.22120"
+  },
+  {
+   "id": "OA_W2950613890",
+   "title": "Dynamic enlargement of a hole in a sheet: Crater formation and propagation of cylindrical shock waves",
+   "link": "https://arxiv.org/pdf/1906.09514"
+  },
+  {
+   "id": "OA_W2613631089",
+   "title": "On the incremental torsional stiffness of an annular disc bonded to a finitely deformed elastic halfspace",
+   "link": "https://mcgill.scholaris.ca/bitstreams/58f56475-a1de-40ed-a9c6-5d2184d5f0a5/download"
+  },
+  {
+   "id": "OA_W2027224495",
+   "title": "Nonlinear oscillations following the Rayleigh collapse of a gas bubble in a linear viscoelastic (tissue-like) medium",
+   "link": "https://authors.library.caltech.edu/41566/1/PhysFluids_25_083101.pdf"
+  },
+  {
+   "id": "OA_W4391234423",
+   "title": "Estimating viscoelastic, soft material properties using a modified Rayleigh cavitation bubble collapse time",
+   "link": "https://arxiv.org/pdf/2310.02475"
+  },
+  {
+   "id": "OA_W7220506280",
+   "title": "Characterizations of the mathematical models of Ultrasound Contrast Agents: a review",
+   "link": "https://edumag.uomustansiriyah.edu.iq/index.php/mjse/article/download/340/247"
+  },
+  {
+   "id": "OA_W2961444115",
+   "title": "Creeping motion of a solid particle inside a spherical elastic cavity: II. Asymmetric motion",
+   "link": "https://arxiv.org/pdf/1903.04464"
+  },
+  {
+   "id": "OA_W3214063028",
+   "title": "A robust method for quantification of surface elasticity in soft solids",
+   "link": "https://arxiv.org/pdf/2111.05702"
+  },
+  {
+   "id": "OA_W2087098337",
+   "title": "MULTISCALE MECHANICAL MODELLING OF COMPLEX MATERIALS AND ENGINEERING APPLICATIONS 2",
+   "link": "https://iris.uniroma1.it/bitstream/11573/1150201/2/Trovalusci_Multiscale_2012.pdf"
+  },
+  {
+   "id": "OA_W4221140954",
+   "title": "A Reciprocal Theorem for Finite Deformations in Incompressible Bodies",
+   "link": "https://arxiv.org/pdf/2201.08338"
+  },
+  {
+   "id": "OA_W3206948515",
+   "title": "Migration of active rings in porous media",
+   "link": "https://arxiv.org/pdf/2110.04567"
+  },
+  {
+   "id": "OA_W4409673201",
+   "title": "An accessible instrument for measuring soft material mechanical properties",
+   "link": "https://arxiv.org/pdf/2404.15036"
+  },
+  {
+   "id": "OA_W7214168361",
+   "title": "Viscous Dissipation Governs Bubble Morphology and Failure in Soft Matter",
+   "link": "https://arxiv.org/pdf/2609.26943"
+  },
+  {
+   "id": "OA_W4387762610",
+   "title": "Analysis of heat transfer in various cavity geometries with and without nano-enhanced phase change material: A review",
+   "link": "https://researchonline.ljmu.ac.uk/id/eprint/24087/1/Analysis%20of%20heat%20transfer%20in%20various%20cavity%20geometries%20with%20and%20without%20nano-enhanced%20phase%20change%20material%20a%20review.pdf"
+  },
+  {
+   "id": "OA_W2898496716",
+   "title": "The inflation of viscoelastic balloons and hollow viscera",
+   "link": "https://eprints.maths.manchester.ac.uk/2671/1/20180102.full.pdf"
+  },
+  {
+   "id": "OA_W4365503818",
+   "title": "A relation between undrained CPTu results and the state parameter for liquefiable soils",
+   "link": "https://arxiv.org/pdf/2303.03841"
+  },
+  {
+   "id": "OA_W3147371087",
+   "title": "Predicting complex nonspherical instability shapes of inertial cavitation bubbles in viscoelastic soft matter",
+   "link": "https://arxiv.org/pdf/2104.03157"
+  },
+  {
+   "id": "OA_W4412757156",
+   "title": "Parsimonious inertial cavitation rheometry via bubble collapse time",
+   "link": "https://arxiv.org/pdf/2302.04227"
+  },
+  {
+   "id": "OA_W4200226696",
+   "title": "On the Potential Self-Amplification of Aneurysms Due to Tissue Degradation and Blood Flow Revealed From FSI Simulations",
+   "link": "https://www.frontiersin.org/articles/10.3389/fphys.2021.785780/pdf"
+  },
+  {
+   "id": "OA_W4389818870",
+   "title": "Progress of auxetic and semi-auxetic materials",
+   "link": "https://hrcak.srce.hr/file/448943"
+  },
+  {
+   "id": "OA_W2527536968",
+   "title": "Benchmark solution of the dynamic response of a spherical shell at finite strain",
+   "link": "https://www.osti.gov/servlets/purl/1337111"
+  },
+  {
+   "id": "OA_W4410357826",
+   "title": "Cylindrical cavity expansion for characterizing mechanical properties of soft materials",
+   "link": "https://arxiv.org/pdf/2408.12920"
+  },
+  {
+   "id": "OA_W1762236121",
+   "title": "Entangled single-wire NiTi material: A porous metal with tunable superelastic and shape memory properties",
+   "link": "https://arxiv.org/pdf/1505.02522"
+  },
+  {
+   "id": "OA_W1969584005",
+   "title": "The deformation of rubber cylinders and tubes by rotation",
+   "link": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/63C3F93A7C71F1C6F404E05A74E1A6D2/S0334270000001454a.pdf/div-class-title-the-deformation-of-rubber-cylinders-and-tubes-by-rotation-div.pdf"
+  },
+  {
+   "id": "OA_W2054999870",
+   "title": "Singular Limiting Induced from Continuum Solutions and the Problem of Dynamic Cavitation",
+   "link": "https://arxiv.org/pdf/1306.6084"
+  },
+  {
+   "id": "OA_W4395066619",
+   "title": "Localization patterns emerging in CPTu tests in a saturated natural clay soil",
+   "link": "https://boa.unimib.it/bitstream/10281/476440/1/Oliynyk-2024-Comput%20Geotech-VoR.pdf"
+  },
+  {
+   "id": "OA_W2293514323",
+   "title": "Indentation of pressurized viscoplastic polymer spherical shells",
+   "link": "https://backend.orbit.dtu.dk/ws/files/140583410/2016_AN_VT_psphere_8.pdf"
+  },
+  {
+   "id": "OA_W3039514900",
+   "title": "Modeling of surface mechanical behaviors of soft elastic solids: theory and examples",
+   "link": "https://www.osti.gov/servlets/purl/1800521"
+  },
+  {
+   "id": "OA_W4385304309",
+   "title": "On crack nucleation and propagation in elastomers: I. In situ optical and X-ray experimental observations",
+   "link": "https://www.researchsquare.com/article/rs-2379182/latest.pdf"
+  },
+  {
+   "id": "OA_W3125661028",
+   "title": "Material modelling of FDM printed PLA part",
+   "link": "https://doi.org/10.5267/j.esm.2020.12.004"
+  },
+  {
+   "id": "OA_W4415818143",
+   "title": "XFEM Simulation of Functionally Graded Plates with Arbitrary Openings",
+   "link": "https://stdj.scienceandtechnology.com.vn/index.php/stdj/article/download/4484/4553"
+  },
+  {
+   "id": "OA_W3157127629",
+   "title": "Unsupervised discovery of interpretable hyperelastic constitutive laws",
+   "link": "https://www.sciencedirect.com/science/article/pii/S0045782521001894/pdf"
+  },
+  {
+   "id": "OA_W7153952233",
+   "title": "Three-Dimensional Large Strain Elasto Viscoplastic Constitutive Model",
+   "link": "https://cimec.org.ar/ojs/index.php/mc/article/download/4144/4070"
+  },
+  {
+   "id": "OA_W4280584675",
+   "title": "NN-EUCLID: Deep-learning hyperelasticity without stress data",
+   "link": "https://www.sciencedirect.com/science/article/pii/S0022509622002538/pdf"
+  },
+  {
+   "id": "OA_W7239421726",
+   "title": "Sparse Constitutive Neural Networks for Hyperelasticity",
+   "link": "https://arxiv.org/pdf/2611.30378"
+  },
+  {
+   "id": "OA_W7125977310",
+   "title": "Automated discovery of effective material models for nonhomogeneous hyperelastic materials",
+   "link": "https://link.springer.com/content/pdf/10.1007/s00366-026-02274-9.pdf"
+  },
+  {
+   "id": "OA_W3112497018",
+   "title": "A physics-guided machine learning model for two-dimensional structures based on ordinary state-based peridynamics",
+   "link": "https://strathprints.strath.ac.uk/74801/1/Nguyen_etal_TAFM_2020_A_physics_guided_machine_learning_model_for_two_dimensional_structures.pdf"
+  },
+  {
+   "id": "OA_W7212384402",
+   "title": "WINO: A weak-form physics informed neural operator for hyperelasticity on variable domains",
+   "link": "https://www.sciencedirect.com/science/article/pii/S0045782526006298/pdf"
+  },
+  {
+   "id": "OA_W7237272754",
+   "title": "Constitutive Kolmogorov-Arnold Networks in Finite Element Model Updating: Closed-Form Hyperelastic Strain Energies from Heterogeneous Experiments",
+   "link": "https://arxiv.org/pdf/2611.26528"
+  },
+  {
+   "id": "OA_W4410840274",
+   "title": "Can KAN CANs? Input-convex Kolmogorov-Arnold Networks (KANs) as hyperelastic constitutive artificial neural networks (CANs)",
+   "link": "https://arxiv.org/pdf/2503.05617"
+  },
+  {
+   "id": "OA_W4417430575",
+   "title": "Physics\u2010Informed Graph Neural Networks to Reconstruct Local Fields Considering Finite Strain Hyperelasticity",
+   "link": "https://arxiv.org/pdf/2507.05291"
+  },
+  {
+   "id": "OA_W2245197308",
+   "title": "Fully anisotropic finite strain viscoelasticity based on a reverse multiplicative decomposition and logarithmic strains",
+   "link": "https://arxiv.org/pdf/2104.02192"
+  },
+  {
+   "id": "OA_W2985036096",
+   "title": "Development of a non-ordinary state-based peridynamics solver",
+   "link": "https://repository.bilkent.edu.tr/bitstreams/901b3282-7b03-4b8a-b1af-9e414f41e9f4/download"
+  },
+  {
+   "id": "OA_W4234536486",
+   "title": "",
+   "link": "https://msp.org/jomms/2016/11-3/jomms-v11-n3-s.pdf"
+  },
+  {
+   "id": "OA_W2897237562",
+   "title": "OpenFOAM Finite Volume Solver for Fluid-Solid Interaction",
+   "link": "https://hrcak.srce.hr/file/304091"
+  },
+  {
+   "id": "OA_W2895936232",
+   "title": "Compression of pressurised elastic pockets",
+   "link": "https://discovery.ucl.ac.uk/10065392/1/Compression_of_pressurised_elastic_pockets.pdf"
+  },
+  {
+   "id": "OA_W7108222170",
+   "title": "Material Fingerprinting: A shortcut to material model discovery without solving optimization problems",
+   "link": "https://arxiv.org/pdf/2508.07831"
+  },
+  {
+   "id": "OA_W4388468472",
+   "title": "Dual-tunable phononic waveguides for manipulation of guided Lamb waves",
+   "link": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/5832C6A250610535CA21671B8E57A6E7/S2752807323000106a.pdf/div-class-title-dual-tunable-phononic-waveguides-for-manipulation-of-guided-lamb-waves-div.pdf"
+  },
+  {
+   "id": "OA_W2007233124",
+   "title": "On elastic solids with limiting small strain: modelling and analysis",
+   "link": "https://ems.press/content/serial-article-files/36991"
+  },
+  {
+   "id": "OA_W7161162968",
+   "title": "Pretrain finite element method: A pretraining and warm-start framework for PDEs via physics-informed neural operators",
+   "link": "https://arxiv.org/pdf/2601.03086"
+  },
+  {
+   "id": "OA_W7164809707",
+   "title": "Machine learning-accelerated time integration of plasticity models",
+   "link": "https://arxiv.org/pdf/2606.14548"
+  },
+  {
+   "id": "OA_W7163217146",
+   "title": "Deep energy method with large language model-assisted geometry modeling: an open-source streamlit-based platform for solving variational PDEs",
+   "link": "https://arxiv.org/pdf/2602.07838"
+  },
+  {
+   "id": "OA_W7170039198",
+   "title": "Efficient strain-space hyperreduction in large-deformation solid mechanics",
+   "link": "https://arxiv.org/pdf/2607.19330"
+  },
+  {
+   "id": "OA_W4396912126",
+   "title": "Finite kinematics diffuse interface mechanics coupled to solid composite propellant deflagration",
+   "link": "https://www.sciencedirect.com/science/article/am/pii/S0045782524002962"
+  },
+  {
+   "id": "OA_W2153755387",
+   "title": "Numerical analysis of inhomogeneous deformation in plane strain compression",
+   "link": "https://ris.utwente.nl/ws/files/6075165/t0000012.pdf"
+  },
+  {
+   "id": "OA_W4396921067",
+   "title": "A finite element implementation of phase-field approach of fracture for nonlinear solid shells including inelastic material behavior",
+   "link": "https://repositum.tuwien.at/bitstream/20.500.12708/197806/1/Valverde-Gonzalez-2024-Engineering%20Fracture%20Mechanics-vor.pdf"
+  },
+  {
+   "id": "OA_W7221636614",
+   "title": "Autoencoder-based non-intrusive model order reduction for anisotropic and multi-physics problems",
+   "link": "https://arxiv.org/pdf/2509.02237"
+  },
+  {
+   "id": "OA_W2943014739",
+   "title": "Gradient-enhanced continuum models of healing in damaged soft tissues",
+   "link": "https://arxiv.org/pdf/1912.07434"
+  },
+  {
+   "id": "OA_W7164814096",
+   "title": "CANN-EUCLID: unsupervised constitutive artificial neural network model discovery from full-field data",
+   "link": "https://arxiv.org/pdf/2606.14565"
+  },
+  {
+   "id": "OA_W4316127176",
+   "title": "Evolving microstructures in relaxed continuum damage mechanics for the modeling of strain softening",
+   "link": "https://arxiv.org/pdf/2208.14695"
+  },
+  {
+   "id": "OA_W7110662091",
+   "title": "Modeling the coupling between viscoelasticity and soft elasticity in nematic liquid crystal elastomers",
+   "link": "https://openresearch.okstate.edu/server/api/core/bitstreams/35458317-2350-4d0c-9625-53dc884a5cd1/content"
+  },
+  {
+   "id": "OA_W7164152901",
+   "title": "A Constrained Natural-Language Interface for Variational Multi-Physics Finite Element Simulations in FEniCS",
+   "link": "https://arxiv.org/pdf/2606.10928"
+  },
+  {
+   "id": "OA_W125998274",
+   "title": "Experimental and numerical investigations on the fluid contribution to the tensile-compressive mechanical behavior of the bovine periodontal ligament",
+   "link": "https://infoscience.epfl.ch/record/117925/files/EPFL_TH4065.pdf"
+  },
+  {
+   "id": "OA_W2903515874",
+   "title": "Micromechanical Failure Analysis of Unidirectional Composites",
+   "link": "https://www.intechopen.com/citation-pdf-url/63584"
+  },
+  {
+   "id": "OA_W2912140808",
+   "title": "Fast explicit dynamics finite element algorithm for transient heat transfer",
+   "link": "https://arxiv.org/pdf/1909.03355"
+  },
+  {
+   "id": "OA_W4414691625",
+   "title": "Crack-tip field characterization in nonlinearly constituted and geometrically linear elastoporous solid containing a star-shaped crack: A finite element study",
+   "link": "https://arxiv.org/pdf/2507.09263"
+  },
+  {
+   "id": "OA_W7118445517",
+   "title": "Computational crystal plasticity homogenization using empirically corrected cluster cubature (E3C) hyper-reduction",
+   "link": "https://arxiv.org/pdf/2510.11187"
+  },
+  {
+   "id": "OA_W2209781039",
+   "title": "Cymatics for the cloaking of flexural vibrations in a structured plate",
+   "link": "https://researchonline.ljmu.ac.uk/id/eprint/3786/1/SREP23929_DJC.pdf"
+  },
+  {
+   "id": "OA_W3048769302",
+   "title": "A virtual element formulation for general element shapes",
+   "link": "https://link.springer.com/content/pdf/10.1007/s00466-020-01891-5.pdf"
+  },
+  {
+   "id": "OA_W4416021316",
+   "title": "A physics-informed neural network for modeling fracture without gradient damage: Formulation, application, and assessment",
+   "link": "https://arxiv.org/pdf/2507.07272"
+  },
+  {
+   "id": "OA_W4407089611",
+   "title": "Variational Physics-informed Neural Operator (VINO) for solving partial differential equations",
+   "link": "https://arxiv.org/pdf/2411.06587"
+  },
+  {
+   "id": "OA_W4402528757",
+   "title": "DCEM: A deep complementary energy method for linear elasticity",
+   "link": "https://arxiv.org/pdf/2302.01538"
+  },
+  {
+   "id": "OA_W4401250870",
+   "title": "Reduced and All-At-Once Approaches for Model Calibration and Discovery in Computational Solid Mechanics",
+   "link": "https://arxiv.org/pdf/2404.16980"
+  },
+  {
+   "id": "OA_W7163012687",
+   "title": "Solid Mechanics Segregated Solver Acceleration With Jacobian\u2010Free Newton\u2010Krylov",
+   "link": "https://www.dora.lib4ri.ch/psi/dload/psi:87053/PDF/view"
+  },
+  {
+   "id": "OA_W4399659962",
+   "title": "N-adaptive ritz method: A neural network enriched partition of unity for boundary value problems",
+   "link": "https://arxiv.org/pdf/2401.08544"
+  },
+  {
+   "id": "OA_W7128475925",
+   "title": "FEM-Informed Hypergraph Neural Networks for Efficient Elastoplasticity",
+   "link": "https://arxiv.org/pdf/2602.07364"
+  },
+  {
+   "id": "OA_W4409839489",
+   "title": "Learning constitutive relations from experiments: 1. PDE constrained optimization",
+   "link": "https://arxiv.org/pdf/2412.02864"
+  },
+  {
+   "id": "OA_W3151559182",
+   "title": "The Use of Contravariant Tensors to Model Anisotropic Soft Tissues",
+   "link": "https://cronfa.swan.ac.uk/Record/cronfa56784/Download/56784__20050__1fa24976cf99429e880993e86548207e.pdf"
+  },
+  {
+   "id": "OA_W2964010774",
+   "title": "A framework for coupled deformation\u2013diffusion analysis with application to degradation/healing",
+   "link": "https://arxiv.org/pdf/1106.2327"
+  },
+  {
+   "id": "OA_W4395463763",
+   "title": "I-FENN for thermoelasticity based on physics-informed temporal convolutional network (PI-TCN)",
+   "link": "https://arxiv.org/pdf/2305.17799"
+  },
+  {
+   "id": "OA_W3074703398",
+   "title": "Topology optimization and 3D printing of large deformation compliant mechanisms for straining biological tissues",
+   "link": "https://arxiv.org/pdf/2008.08902"
+  },
+  {
+   "id": "OA_W4211166196",
+   "title": "Peridynamic stress is the static first Piola\u2013Kirchhoff Virial stress",
+   "link": "https://arxiv.org/pdf/2201.06983"
+  },
+  {
+   "id": "OA_W2176678011",
+   "title": "Exact and efficient interpolation using finite elements shape functions",
+   "link": "https://journals.riverpublishers.com/index.php/EJCM/article/download/1755/983"
+  },
+  {
+   "id": "OA_W3118554780",
+   "title": "Quasi-static anti-plane shear crack propagation in nonlinear strain-limiting elastic solids using phase-field approach",
+   "link": "https://arxiv.org/pdf/2007.10327"
+  },
+  {
+   "id": "OA_W2811386183",
+   "title": "Biorthogonal splines for optimal weak patch-coupling in isogeometric analysis with applications to finite deformation elasticity",
+   "link": "https://arxiv.org/pdf/1806.11535"
+  },
+  {
+   "id": "OA_W4387591563",
+   "title": "A monolithic hyper ROM FE2 method with clustered training at finite deformations",
+   "link": "https://arxiv.org/pdf/2306.02687"
+  },
+  {
+   "id": "OA_W2173771136",
+   "title": "Determination of material parameters of isotropic and anisotropic hyper-elastic materials using boundary measured data",
+   "link": "http://ptmts.org.pl/jtam/index.php/jtam/article/download/3055/2467"
+  },
+  {
+   "id": "OA_W4408764978",
+   "title": "Fusion\u2010Based Constitutive Model (FuCe): Toward Model\u2010Data Augmentation in Constitutive Modeling",
+   "link": "https://arxiv.org/pdf/2411.03318"
+  },
+  {
+   "id": "OA_W7127981428",
+   "title": "EquiNO: A physics-informed neural operator for multiscale simulations",
+   "link": "https://arxiv.org/pdf/2504.07976"
+  },
+  {
+   "id": "OA_W2883514886",
+   "title": "Large deformation mixed finite elements for smart structures",
+   "link": "https://arxiv.org/pdf/1807.11270"
+  },
+  {
+   "id": "OA_W7134805407",
+   "title": "Fully data-driven inverse characterization of heterogeneous materials with hyper-network neural ODEs",
+   "link": "https://www.nature.com/articles/s41524-026-02027-8_reference.pdf"
+  },
+  {
+   "id": "OA_W4320519002",
+   "title": "Physically recurrent neural networks for path-dependent heterogeneous materials: Embedding constitutive models in a data-driven surrogate",
+   "link": "https://arxiv.org/pdf/2209.07320"
+  },
+  {
+   "id": "OA_W3044370604",
+   "title": "Nonlinear Strain-limiting Elasticity for Fracture Propagation with Phase-Field Approach",
+   "link": "https://arxiv.org/pdf/2007.11101"
+  },
+  {
+   "id": "OA_W2886918032",
+   "title": "Fracture and Fatigue Analysis of Welded Structures Using Finite Element Analysis",
+   "link": "https://repository.library.carleton.ca/downloads/3n203z946"
+  },
+  {
+   "id": "OA_W4309379602",
+   "title": "Review and prospects of metamaterials used to control elastic waves and vibrations",
+   "link": "https://www.frontiersin.org/articles/10.3389/fphy.2022.1069454/pdf"
+  },
+  {
+   "id": "OA_W3202928271",
+   "title": "A simple levelset contact algorithm for large overlap removal and robust preloads",
+   "link": "https://www.osti.gov/servlets/purl/1819813"
+  },
+  {
+   "id": "OA_W7165365219",
+   "title": "Nonlinear geotechnical analysis using a polygonal cell-based smoothed finite element framework",
+   "link": "https://arxiv.org/pdf/2606.20384"
+  },
+  {
+   "id": "OA_W4296686346",
+   "title": "Mechanostructures: Rational mechanical design, fabrication, performance evaluation, and industrial application of advanced structures",
+   "link": "https://iris.uniroma1.it/bitstream/11573/1656015/3/Wu_Mechanostructures-Rational_2022.pdf"
+  },
+  {
+   "id": "OA_W7163016830",
+   "title": "A versatile FEM framework with native GPU scalability via globally-applied AD",
+   "link": "https://arxiv.org/pdf/2602.12365"
+  },
+  {
+   "id": "OA_W7241977610",
+   "title": "Matrix-free GPU energy minimization enables direct finite-strain simulation of the chain network underlying the Arruda-Boyce model",
+   "link": "https://arxiv.org/pdf/2611.38509"
+  },
+  {
+   "id": "OA_W2977069230",
+   "title": "Second-order cone interior-point method for quasistatic and moderate dynamic cohesive fracture",
+   "link": "https://arxiv.org/pdf/1909.10641"
+  },
+  {
+   "id": "OA_W2064102864",
+   "title": "An adaptive finite element/meshless coupled method based on local maximum entropy shape functions for linear and nonlinear problems",
+   "link": "https://pure.ulster.ac.uk/ws/files/11626619/3.pdf"
+  },
+  {
+   "id": "OA_W4388211527",
+   "title": "Vanquishing volumetric locking in quadratic NURBS-based discretizations of nearly-incompressible linear elasticity: CAS elements",
+   "link": "https://arxiv.org/pdf/2311.02259"
+  },
+  {
+   "id": "OA_W4403128802",
+   "title": "Special Issue: Scientific Machine Learning for Manufacturing Processes and Material Systems",
+   "link": "https://zaguan.unizar.es/record/147247/files/texto_completo.pdf"
+  }
+ ],
+ "data_screen_pass": [
+  {
+   "id": "OA_W1621389080",
+   "title": "Higher order closed-form model for isotropic hyperelastic spherical shell (3D solid)",
+   "nu": "\u03bd = 0.3",
+   "E": "e = 0"
+  },
+  {
+   "id": "OA_W4380489137",
+   "title": "Unified plate finite elements for the large strain analysis of hyperelastic material structures",
+   "nu": "\u03bd = 0.5",
+   "E": "E = 2"
+  },
+  {
+   "id": "OA_W3197023340",
+   "title": "Volume Preserving Simulation of Soft Tissue with Skin",
+   "nu": "Poisson's ratio approach with \ud835\udf08 = 0.495",
+   "E": "Young's Modulus to \ud835\udf07 = 1"
+  },
+  {
+   "id": "OA_W4385900452",
+   "title": "Sonics: develop intuition on biomechanical systems through interactive error controlled simulations",
+   "nu": "Poisson's ratio\nof 0.3",
+   "E": "Young's Modulus of 3"
+  },
+  {
+   "id": "OA_W4390796239",
+   "title": "A three-dimensional micropolar beam model with application to the finite deformation analysis of hard-magnetic soft beams",
+   "nu": "Poisson ratio is \ud835\udf08 = 0.48",
+   "E": "Young\nmodulus is \ud835\udc38 = 1"
+  },
+  {
+   "id": "OA_W4365506177",
+   "title": "Simple and efficient GPU accelerated topology optimisation: Codes and applications",
+   "nu": "\u03bd = 0.3",
+   "E": "e=1"
+  },
+  {
+   "id": "OA_W4417513818",
+   "title": "COUPLED CANN-DEM SIMULATION FOR HYPERELASTIC SOLIDS",
+   "nu": "\u03bd = 0.3",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W2003437606",
+   "title": "Compressive Deformation Analysis of Alginate-Poly(L)lysine-Alginate (APA) Microcapsule",
+   "nu": "Poisson's ratio v of 0.5",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W4411114798",
+   "title": "Wrinkling of thin plates and shells on shrinking substrates",
+   "nu": "Poisson's ratios \ud835\udf08\ud835\udc53 = 0.4995",
+   "E": "Young's modulus of \ud835\udc38\ud835\udc53 = 4"
+  },
+  {
+   "id": "OA_W3209595355",
+   "title": "A 3D cell-centered ADER MOOD Finite Volume method for solving updated Lagrangian hyperelasticity on unstructured grids",
+   "nu": "Poisson ratio \u03bd = 0.45",
+   "E": "Young's modulus E = 1"
+  },
+  {
+   "id": "OA_W7164751167",
+   "title": "SoliDualSPHysics: An extension of DualSPHysics for solid mechanics with hyperelasticity, plasticity, and fracture",
+   "nu": "Poisson's ratio \u03bd = 0.3",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W7160718925",
+   "title": "An overlapping Schwarz space-time refinement framework for multi-resolution material point method",
+   "nu": "Poisson's ratio \ud835\udf08 = 0.3",
+   "E": "Young's modulus \ud835\udc38 = 2"
+  },
+  {
+   "id": "OA_W7135184515",
+   "title": "Mechanical gating of tendon fibrogenic transcription in systemic sclerosis",
+   "nu": "Poisson's ratio of\n0.499",
+   "E": "Young's modulus of 1"
+  },
+  {
+   "id": "OA_W943495451",
+   "title": "Fluid-structure interaction by a coupled lattice Boltzmann-finite element approach",
+   "nu": "\u03bd = 0.0133",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W81270645",
+   "title": "Geometry and Material Nonlinearity Effects on Static and Dynamics Performance of MEMS",
+   "nu": "Poisson Ratio\u03bd = 0.31",
+   "E": "E=\n\n1"
+  },
+  {
+   "id": "OA_W4400362412",
+   "title": "Quantifying mechanical forces during vertebrate morphogenesis",
+   "nu": "Poisson ratio of 0.5",
+   "E": "Young's modulus E =\n8"
+  },
+  {
+   "id": "OA_W3047476395",
+   "title": "A fast and efficient MATLAB-based MPM solver: fMPMM-solver v1.1",
+   "nu": "Poisson's ratio \u03bd = 0.3",
+   "E": "Young's modulus E = 1"
+  },
+  {
+   "id": "OA_W3046809272",
+   "title": "Topology optimization of multiple deformable bodies in contact with large deformations",
+   "nu": "Poisson's ratio \u03bd = 0.3",
+   "E": "Young's modulus E = 1"
+  },
+  {
+   "id": "OA_W2267555729",
+   "title": "A computational framework for polyconvex large strain elasticity for geometrically exact beam theory",
+   "nu": "\u03bd = 0.35",
+   "E": "E=\n\n1"
+  },
+  {
+   "id": "OA_W3069012646",
+   "title": "Modeling flexoelectricity in soft dielectrics at finite deformation",
+   "nu": "\u03bd = 0.3",
+   "E": "e = 0"
+  },
+  {
+   "id": "OA_W3009831145",
+   "title": "A hyperelastic model for simulating cells in flow",
+   "nu": "Poisson ratio is chosen as \ud835\udf08 = 0.48",
+   "E": "Young's modulus of 1"
+  },
+  {
+   "id": "OA_W4365144873",
+   "title": "Time-dependent modelling of thin poroelastic films drying on deformable plates",
+   "nu": "Poisson's ratio of \u03bdp = 0.27",
+   "E": "E = 3"
+  },
+  {
+   "id": "OA_W4306179719",
+   "title": "On the use of graph neural networks and shape\u2010function\u2010based gradient computation in the deep energy method",
+   "nu": "\u03bd = 0.3",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W4412651340",
+   "title": "Modelling the flexoelectric effect in human bone\u2014A micromorphic approach",
+   "nu": "Poissons ratio of \ud835\udf08 = 0.2",
+   "E": "Young's modulus of\n\ud835\udc38 = 2"
+  },
+  {
+   "id": "OA_W4417529430",
+   "title": "SORS: A Modular, High-Fidelity Simulator for Soft Robots",
+   "nu": "Poisson's\nratio of 0.439",
+   "E": "Young's modulus of 2"
+  },
+  {
+   "id": "OA_W3004526166",
+   "title": "Mixed peridynamic formulations for compressible and incompressible finite deformations",
+   "nu": "\u03bd = 0.5",
+   "E": "Young's modulus of E = 4"
+  },
+  {
+   "id": "OA_W7155193897",
+   "title": "An Implicit Compact-Kernel Material Point Method for Computational Solid Mechanics",
+   "nu": "Poisson ratio is taken as \u03bd = 0.1",
+   "E": "Young's\nmodulus of E = 5"
+  },
+  {
+   "id": "OA_W2167104994",
+   "title": "Part I: A novel in-vitro system for simultaneous mechanical stimulation and time-lapse microscopy in 3D",
+   "nu": "\u03bd = 0.5",
+   "E": "Young's\nmodulus of \u223c550 Pa (assuming \u03bd ="
+  },
+  {
+   "id": "OA_W7168423859",
+   "title": "Model-informed joint material-structural optimization of hard-magnetic soft materials",
+   "nu": "\u03bd = 0.5",
+   "E": "e=1"
+  },
+  {
+   "id": "OA_W654564301",
+   "title": "Application of Polyurethane Products in Accelerated Construction of Innovative Noise Barrier",
+   "nu": "\u03bd=0.2",
+   "E": "E=2"
+  },
+  {
+   "id": "OA_W3170808406",
+   "title": "DiffPD: Differentiable Projective Dynamics",
+   "nu": "Poisson's ratio of 0.4",
+   "E": "Young's modulus of 1"
+  },
+  {
+   "id": "OA_W2802732340",
+   "title": "Edge-laminated Transparent Structural Silicone Adhesive (TSSA) Steel-to-Glass Connections",
+   "nu": "\u03bd = 0.23",
+   "E": "E = 7"
+  },
+  {
+   "id": "OA_W7225268034",
+   "title": "Process-zone condensation: a discretization-exact reduced cell model for FE$^2$ analysis of composites with fibre-matrix debonding and matrix plasticity",
+   "nu": "\u03bd = 0.42",
+   "E": "E = 2"
+  },
+  {
+   "id": "OA_W2122083970",
+   "title": "Predicting the pressure\u2013volume curve of an elastic microsphere composite",
+   "nu": "Poisson's ratio of \u03bdm = 0.4985",
+   "E": "E = 9"
+  },
+  {
+   "id": "OA_W2150804717",
+   "title": "Continuum analysis of sharp indentation experiments in metallic materials: theory and finite element simulations",
+   "nu": "\u03bd = 0.5",
+   "E": "E = 2"
+  },
+  {
+   "id": "OA_W4414849170",
+   "title": "A Jacobian\u2010Free Newton\u2010Krylov Method for Cell\u2010Centred Finite Volume Solid Mechanics",
+   "nu": "\u03bd = 0.3",
+   "E": "E = 2"
+  },
+  {
+   "id": "OA_W7162121564",
+   "title": "High-order cell-centred finite-volume solid mechanics using a Jacobian-free Newton-Krylov method",
+   "nu": "Poisson's ratio of \u03bd = 0.3",
+   "E": "Young's modulus of E = 2"
+  },
+  {
+   "id": "OA_W7163555827",
+   "title": "High-order cell-centred finite-volume solid mechanics using a Jacobian-free Newton-Krylov method",
+   "nu": "Poisson's ratio of \ud835\udf08 = 0.3",
+   "E": "Young's modulus of \ud835\udc38 =\n2"
+  },
+  {
+   "id": "OA_W2022099215",
+   "title": "A hydroelastic model of hydrocephalus",
+   "nu": "Poisson's ratio used,\n\u03bd = 0.35",
+   "E": "Young's modulus Eu , can be defined as\n\u03bd"
+  },
+  {
+   "id": "OA_W2950613890",
+   "title": "Dynamic enlargement of a hole in a sheet: Crater formation and propagation of cylindrical shock waves",
+   "nu": "\u03bd = 0.3",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W2293514323",
+   "title": "Indentation of pressurized viscoplastic polymer spherical shells",
+   "nu": "Poisson's ratio are taken to be E = 760 ",
+   "E": "Young's modulus\nand Poisson's ratio are "
+  },
+  {
+   "id": "OA_W3112497018",
+   "title": "A physics-guided machine learning model for two-dimensional structures based on ordinary state-based peridynamics",
+   "nu": "Poisson's ratio of 1/ 3",
+   "E": "E = 2"
+  },
+  {
+   "id": "OA_W7212384402",
+   "title": "WINO: A weak-form physics informed neural operator for hyperelasticity on variable domains",
+   "nu": "Poisson ratio are E = 10, \u03bd = 0.3",
+   "E": "Young's modulus and the Poisson ratio ar"
+  },
+  {
+   "id": "OA_W4417430575",
+   "title": "Physics\u2010Informed Graph Neural Networks to Reconstruct Local Fields Considering Finite Strain Hyperelasticity",
+   "nu": "Poisson ratio\nof 0.3",
+   "E": "Young's modulus of 1"
+  },
+  {
+   "id": "OA_W2985036096",
+   "title": "Development of a non-ordinary state-based peridynamics solver",
+   "nu": "\u03bd = 0.45",
+   "E": "E = 2"
+  },
+  {
+   "id": "OA_W4234536486",
+   "title": "",
+   "nu": "\u03bd = 0.3",
+   "E": "E = 3"
+  },
+  {
+   "id": "OA_W2897237562",
+   "title": "OpenFOAM Finite Volume Solver for Fluid-Solid Interaction",
+   "nu": "\u03bd = 0.3",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W7110662091",
+   "title": "Modeling the coupling between viscoelasticity and soft elasticity in nematic liquid crystal elastomers",
+   "nu": "Poisson's ratio of \u03bd = 0.5",
+   "E": "e = 0"
+  },
+  {
+   "id": "OA_W3048769302",
+   "title": "A virtual element formulation for general element shapes",
+   "nu": "Poisson ratio \u03bd\u0302 is kept constant as \u03bd\u0302 ",
+   "E": "e=1"
+  },
+  {
+   "id": "OA_W4402528757",
+   "title": "DCEM: A deep complementary energy method for linear elasticity",
+   "nu": "Poisson's ratio \u03bd = 0.3",
+   "E": "Young's modulus E = 1"
+  },
+  {
+   "id": "OA_W4401250870",
+   "title": "Reduced and All-At-Once Approaches for Model Calibration and Discovery in Computational Solid Mechanics",
+   "nu": "\u03bd = 0.2889",
+   "E": "e=1"
+  },
+  {
+   "id": "OA_W4211166196",
+   "title": "Peridynamic stress is the static first Piola\u2013Kirchhoff Virial stress",
+   "nu": "\u03bd = 0.32",
+   "E": "E = 2"
+  },
+  {
+   "id": "OA_W2811386183",
+   "title": "Biorthogonal splines for optimal weak patch-coupling in isogeometric analysis with applications to finite deformation elasticity",
+   "nu": "\u03bd = 0.3",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W4387591563",
+   "title": "A monolithic hyper ROM FE2 method with clustered training at finite deformations",
+   "nu": "\u03bd = 0.29",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W2173771136",
+   "title": "Determination of material parameters of isotropic and anisotropic hyper-elastic materials using boundary measured data",
+   "nu": "\u03bd = 0.5",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W7165365219",
+   "title": "Nonlinear geotechnical analysis using a polygonal cell-based smoothed finite element framework",
+   "nu": "Poisson's ratio is \u03bd = 0.25",
+   "E": "e=1"
+  },
+  {
+   "id": "OA_W7163016830",
+   "title": "A versatile FEM framework with native GPU scalability via globally-applied AD",
+   "nu": "\u03bd = 0.3",
+   "E": "e=1"
+  },
+  {
+   "id": "OA_W2064102864",
+   "title": "An adaptive finite element/meshless coupled method based on local maximum entropy shape functions for linear and nonlinear problems",
+   "nu": "\u03bd = 0.3",
+   "E": "E = 1"
+  },
+  {
+   "id": "OA_W4388211527",
+   "title": "Vanquishing volumetric locking in quadratic NURBS-based discretizations of nearly-incompressible linear elasticity: CAS elements",
+   "nu": "\u03bd = 0.4999",
+   "E": "E = 2"
+  }
+ ],
+ "duplicates": [],
+ "llm_cost_usd": 1.0296876000000001
+}

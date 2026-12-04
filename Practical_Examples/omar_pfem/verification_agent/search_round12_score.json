@@ -1,0 +1,109 @@
+{
+ "preregistration_frozen": "2026-12-04T12:49:02.032305",
+ "run_file": "benchmark_search_runs/round12_20261204_124905.json",
+ "counts": {
+  "readable": 235,
+  "data_screen_pass": 59,
+  "assessed": 10,
+  "assessed_3d": 6,
+  "carried": 0
+ },
+ "P1": {
+  "assessed": 10,
+  "confirmed": true
+ },
+ "P2": {
+  "feasible_3d_cases": 0,
+  "confirmed": false
+ },
+ "P3": {
+  "note": "no case carried, so the definition step did not run",
+  "confirmed": false
+ },
+ "P4": {
+  "confirmed": false
+ },
+ "P5": {
+  "llm_cost_usd_incl_probe": 1.061,
+  "confirmed": true
+ },
+ "missing_registry_capabilities_by_paper": {
+  "reaction force": 5,
+  "contact": 3,
+  "Mooney-Rivlin": 3,
+  "plasticity or damage": 3,
+  "point load": 2,
+  "3D CAD, revolved or swept body": 2,
+  "nearly incompressible (nu > 0.49)": 2,
+  "dynamics": 1,
+  "curved outer boundary": 1,
+  "anisotropic / fibre-reinforced": 1,
+  "non-constant distributed load": 1,
+  "buckling / limit points": 1,
+  "follower pressure (finite strain)": 1,
+  "stress at a given point": 1
+ },
+ "candidates": [
+  {
+   "id": "OA_W3209595355",
+   "title": "A 3D cell-centered ADER MOOD Finite Volume method for solving updated Lagrangian hyperelasticity on unstructured grids",
+   "dimension": 3,
+   "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+  },
+  {
+   "id": "OA_W3069012646",
+   "title": "Modeling flexoelectricity in soft dielectrics at finite deformation",
+   "dimension": 2,
+   "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+  },
+  {
+   "id": "OA_W3009831145",
+   "title": "A hyperelastic model for simulating cells in flow",
+   "dimension": 3,
+   "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+  },
+  {
+   "id": "OA_W2802732340",
+   "title": "Edge-laminated Transparent Structural Silicone Adhesive (TSSA) Steel-to-Glass Connections",
+   "dimension": 3,
+   "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+  },
+  {
+   "id": "OA_W7225268034",
+   "title": "Process-zone condensation: a discretization-exact reduced cell model for FE$^2$ analysis of composites with fibre-matrix debonding and matrix plasticity",
+   "dimension": 2,
+   "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+  },
+  {
+   "id": "OA_W654564301",
+   "title": "Application of Polyurethane Products in Accelerated Construction of Innovative Noise Barrier",
+   "dimension": 3,
+   "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+  },
+  {
+   "id": "OA_W4414849170",
+   "title": "A Jacobian\u2010Free Newton\u2010Krylov Method for Cell\u2010Centred Finite Volume Solid Mechanics",
+   "dimension": 3,
+   "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+  },
+  {
+   "id": "OA_W2122083970",
+   "title": "Predicting the pressure\u2013volume curve of an elastic microsphere composite",
+   "dimension": 3,
+   "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+  },
+  {
+   "id": "OA_W2150804717",
+   "title": "Continuum analysis of sharp indentation experiments in metallic materials: theory and finite element simulations",
+   "dimension": 2,
+   "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+  },
+  {
+   "id": "OA_W7163016830",
+   "title": "A versatile FEM framework with native GPU scalability via globally-applied AD",
+   "dimension": 2,
+   "decision": "cannot be carried through: every case misses a capability (listed, not implemented)"
+  }
+ ],
+ "reading": "No 3D case among ten assessed papers could be carried: every case needs at least one capability the pipeline does not have (reaction forces, plasticity, axisymmetric/revolved bodies, Mooney-Rivlin, contact, near-incompressibility, point loads, follower pressure), or lacks material data in the text. The closest case (spherical cavity in a cube, OA_W4414849170) needs boundary tractions from the analytical solution (non-constant load). Same finding as round 11."
+}

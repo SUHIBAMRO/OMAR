@@ -26778,3 +26778,12 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   limit; xz did not help): transfer/no_platform_EF_gpu_1.tar.gz md5 4ae5ca2088eeb1676ee6c2304ffcb0a3 (code, B/C/D
   test, E), _2 md5 5a31a24d1b741ede87ed44b7b6a024bf (F); unpacked together and trained 1 epoch on CPU for every
   architecture (OK). Instructions transfer/no_platform_EF_gpu.md (folder ~/OMAR_ef). NOT yet submitted.
+- 2026-12-04 SEARCH ROUND 12 (general 3D bodies from papers; approved by Omar, ~USD 1; pre-registered
+  search_round12_preregistration.json before the run; registry now supports CSG bodies): scored 2/5
+  (search_round12_score.json, run benchmark_search_runs/round12_20261204_124905.json). 235 readable, 59 pass the
+  data screen, 10 assessed (6 of them 3D), 0 feasible, 0 carried; USD 1.06 incl. probe. P1 TRUE, P2-P4 FALSE,
+  P5 TRUE. Missing capabilities by paper: reaction force 5, contact 3, Mooney-Rivlin 3, plasticity 3, point load
+  2, revolved body 2, nu > 0.49 2. Closest: spherical cavity in a cube (analytical boundary tractions,
+  non-constant load). Same finding as round 11: the general-body definition step exists and is tested offline,
+  but no real 3D paper found so far is within the pipeline's capabilities. Also: campaign.py reads the general-
+  body MMS record (test_campaign_index_builds was failing).
