@@ -26829,3 +26829,4 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   2,330; H level 6, break-even 4,001; both: FEM at 100 and 1,000 queries, NO at 10,000 and 100,000. Bundle
   transfer/no_platform_GH_gpu.tar.gz md5 9b3e2949d4296904a2c6cbb7a6cbe19d (33 MB; 1-epoch CPU smoke test OK),
   instructions transfer/no_platform_GH_gpu.md (folder ~/OMAR_gh). NOT yet submitted.
+- 2026-12-05 00:56 (cluster time) G/H cluster job SUBMITTED by Omar as 3443891 (bundle md5 9b3e2949... verified; folder ~/OMAR_gh). On return: step 4 of transfer/no_platform_GH_gpu.md, then score GH1-GH3 and method_choice M4-M5.
