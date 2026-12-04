@@ -26814,3 +26814,10 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   sentence); master record (E/F result) re-exported. ALL CLUSTER WORK OF THIS ROUND DONE. Open: Omar sends the email
   (his decision); optional element-study GPU job; capability choice for 3D papers (advisor's decision).
 - 2026-12-04 Update doc: next step 3 (decide which missing 3D capability to add) REMOVED at Omar's remark: Professor Rabczuk already answered (27 Nov: list, do not implement; 30 Nov: other models later). PDF re-exported, 13 pages, claims 137/137.
+- 2026-12-04 NEXT STEP 1 (FEM vs trained NO): method_choice.py (predict break-even of a class before training from its
+  coarse FEM levels, its per-sample reference cost and the NO evidence of the other classes; recommend(cls, N)).
+  Pre-registered method_choice_preregistration.json (M1-M5) before any result. Leave-one-class-out A-F
+  (retrospective; method_choice_loo_score.json): M1-M3 ALL TRUE: break-even ratio predicted/actual 0.51-1.41
+  (A 1.13, B 1.06, C 0.51, D 0.70, E 1.27, F 1.41), 24/24 choices agree, regret 1.0. Confirmatory test M4-M5 on new
+  classes G (stepped plate) and H (cantilever with a hole, bending): data generating (scratchpad/platformGH.log);
+  predictions to be frozen in method_choice_GH_predictions.json before any training.

@@ -1,0 +1,295 @@
+{
+ "preregistration_frozen": "2026-12-04T21:00:15.574503",
+ "rows": [
+  {
+   "class": "A_nh_plate_hole",
+   "predicted": {
+    "architecture": "deeponet",
+    "expected_error": 0.007356326658076756,
+    "matched_level": 2,
+    "matched_level_error": 0.003600439392060229,
+    "fem_seconds": 0.14679627791999791,
+    "level_beyond_measured": false,
+    "generation_seconds": 928.5387049560019,
+    "training_seconds": 398.8,
+    "inference_seconds": 0.0006928,
+    "break_even": 9084.922028227245,
+    "choice": {
+     "100": "FEM",
+     "1000": "FEM",
+     "10000": "neural operator",
+     "100000": "neural operator"
+    }
+   },
+   "actual": {
+    "error": 0.0030273,
+    "matched_level": 3,
+    "fem_seconds": 0.1976247215499734,
+    "break_even": 8049.453366337594,
+    "best": {
+     "100": "FEM",
+     "1000": "FEM",
+     "10000": "neural operator",
+     "100000": "neural operator"
+    }
+   },
+   "break_even_ratio": 1.1286383826037092,
+   "agree": {
+    "100": true,
+    "1000": true,
+    "10000": true,
+    "100000": true
+   },
+   "regret": {
+    "100": 1.0,
+    "1000": 1.0,
+    "10000": 1.0,
+    "100000": 1.0
+   }
+  },
+  {
+   "class": "B_nh_cook",
+   "predicted": {
+    "architecture": "deeponet",
+    "expected_error": 0.006100106082166702,
+    "matched_level": 3,
+    "matched_level_error": 0.003929046411141676,
+    "fem_seconds": 0.2742531999602943,
+    "level_beyond_measured": false,
+    "generation_seconds": 800.211261884011,
+    "training_seconds": 99.7,
+    "inference_seconds": 0.0006928,
+    "break_even": 3289.625479472277,
+    "choice": {
+     "100": "FEM",
+     "1000": "FEM",
+     "10000": "neural operator",
+     "100000": "neural operator"
+    }
+   },
+   "actual": {
+    "error": 0.007721,
+    "matched_level": 3,
+    "fem_seconds": 0.2742531999602943,
+    "break_even": 3096.3052942919844,
+    "best": {
+     "100": "FEM",
+     "1000": "FEM",
+     "10000": "neural operator",
+     "100000": "neural operator"
+    }
+   },
+   "break_even_ratio": 1.0624357635329684,
+   "agree": {
+    "100": true,
+    "1000": true,
+    "10000": true,
+    "100000": true
+   },
+   "regret": {
+    "100": 1.0,
+    "1000": 1.0,
+    "10000": 1.0,
+    "100000": 1.0
+   }
+  },
+  {
+   "class": "C_nh_l_bracket",
+   "predicted": {
+    "architecture": "deeponet",
+    "expected_error": 0.005787727224474923,
+    "matched_level": 6,
+    "matched_level_error": 0.0021574647372417394,
+    "fem_seconds": 0.9154723506001028,
+    "level_beyond_measured": false,
+    "generation_seconds": 1617.395356647976,
+    "training_seconds": 98.7,
+    "inference_seconds": 0.0006544,
+    "break_even": 1875.8872795644763,
+    "choice": {
+     "100": "FEM",
+     "1000": "FEM",
+     "10000": "neural operator",
+     "100000": "neural operator"
+    }
+   },
+   "actual": {
+    "error": 0.010042,
+    "matched_level": 4,
+    "fem_seconds": 0.5275841807998222,
+    "break_even": 3660.00655179066,
+    "best": {
+     "100": "FEM",
+     "1000": "FEM",
+     "10000": "neural operator",
+     "100000": "neural operator"
+    }
+   },
+   "break_even_ratio": 0.5125365905825217,
+   "agree": {
+    "100": true,
+    "1000": true,
+    "10000": true,
+    "100000": true
+   },
+   "regret": {
+    "100": 1.0,
+    "1000": 1.0,
+    "10000": 1.0,
+    "100000": 1.0
+   }
+  },
+  {
+   "class": "D_nh_two_holes",
+   "predicted": {
+    "architecture": "deeponet",
+    "expected_error": 0.005784619934399776,
+    "matched_level": 8,
+    "matched_level_error": 0.004548158307060256,
+    "fem_seconds": 1.390628859999997,
+    "level_beyond_measured": false,
+    "generation_seconds": 517.6544209360036,
+    "training_seconds": 99.7,
+    "inference_seconds": 0.0006928,
+    "break_even": 444.1603025508993,
+    "choice": {
+     "100": "FEM",
+     "1000": "neural operator",
+     "10000": "neural operator",
+     "100000": "neural operator"
+    }
+   },
+   "actual": {
+    "error": 0.010069,
+    "matched_level": 6,
+    "fem_seconds": 0.881527161439899,
+    "break_even": 636.418599144354,
+    "best": {
+     "100": "FEM",
+     "1000": "neural operator",
+     "10000": "neural operator",
+     "100000": "neural operator"
+    }
+   },
+   "break_even_ratio": 0.6979059115306494,
+   "agree": {
+    "100": true,
+    "1000": true,
+    "10000": true,
+    "100000": true
+   },
+   "regret": {
+    "100": 1.0,
+    "1000": 1.0,
+    "10000": 1.0,
+    "100000": 1.0
+   }
+  },
+  {
+   "class": "E_nh_square_hole",
+   "predicted": {
+    "architecture": "deeponet",
+    "expected_error": 0.006372026291395221,
+    "matched_level": 4,
+    "matched_level_error": 0.004890092228206063,
+    "fem_seconds": 0.48267938619988854,
+    "level_beyond_measured": false,
+    "generation_seconds": 4313.2778753551165,
+    "training_seconds": 96.726,
+    "inference_seconds": 0.0006544,
+    "break_even": 9148.911366860873,
+    "choice": {
+     "100": "FEM",
+     "1000": "FEM",
+     "10000": "neural operator",
+     "100000": "neural operator"
+    }
+   },
+   "actual": {
+    "error": 0.0062083,
+    "matched_level": 4,
+    "fem_seconds": 0.48267938619988854,
+    "break_even": 7216.322298407375,
+    "best": {
+     "100": "FEM",
+     "1000": "FEM",
+     "10000": "neural operator",
+     "100000": "neural operator"
+    }
+   },
+   "break_even_ratio": 1.2678080313680027,
+   "agree": {
+    "100": true,
+    "1000": true,
+    "10000": true,
+    "100000": true
+   },
+   "regret": {
+    "100": 1.0,
+    "1000": 1.0,
+    "10000": 1.0,
+    "100000": 1.0
+   }
+  },
+  {
+   "class": "F_nh_notched_bar",
+   "predicted": {
+    "architecture": "deeponet",
+    "expected_error": 0.006812423732497304,
+    "matched_level": 6,
+    "matched_level_error": 0.006312902418226729,
+    "fem_seconds": 0.6869117292001465,
+    "level_beyond_measured": false,
+    "generation_seconds": 3219.897253536001,
+    "training_seconds": 98.7,
+    "inference_seconds": 0.0006544,
+    "break_even": 4835.791345797247,
+    "choice": {
+     "100": "FEM",
+     "1000": "FEM",
+     "10000": "neural operator",
+     "100000": "neural operator"
+    }
+   },
+   "actual": {
+    "error": 0.0044448,
+    "matched_level": 8,
+    "fem_seconds": 1.012529760480029,
+    "break_even": 3418.1851887681355,
+    "best": {
+     "100": "FEM",
+     "1000": "FEM",
+     "10000": "neural operator",
+     "100000": "neural operator"
+    }
+   },
+   "break_even_ratio": 1.4147247965637568,
+   "agree": {
+    "100": true,
+    "1000": true,
+    "10000": true,
+    "100000": true
+   },
+   "regret": {
+    "100": 1.0,
+    "1000": 1.0,
+    "10000": 1.0,
+    "100000": 1.0
+   }
+  }
+ ],
+ "M1": {
+  "within_factor_3": 6,
+  "of": 6,
+  "confirmed": true
+ },
+ "M2": {
+  "agree": 24,
+  "of": 24,
+  "confirmed": true
+ },
+ "M3": {
+  "worst_regret": 1.0,
+  "confirmed": true
+ }
+}

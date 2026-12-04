@@ -21,6 +21,7 @@ PARDISO), whose timings were all measured on the same machine; GPU timings diffe
 
     python -m omar_pfem.verification_agent.method_choice loo          # leave one class out, classes A-F
     python -m omar_pfem.verification_agent.method_choice predict G_nh_stepped_plate   # before training
+    python -m omar_pfem.verification_agent.method_choice recommend E_nh_square_hole 5000
 """
 import json
 import math
@@ -136,6 +137,17 @@ def evaluate(classes, ev, log=print):
     return rows
 
 
+def recommend(cls, n_queries, n_train=None):
+    """The agent's decision for a class and an expected number of queries, with its reason."""
+    p = predict(cls, evidence(), n_train)
+    m = "neural operator" if n_queries > p["break_even"] else "FEM"
+    why = (f"{m}: {n_queries:,} queries against a predicted break-even of {p['break_even']:,.0f} "
+           f"({p['architecture']}, expected error {p['expected_error']:.1e}, matched FEM level "
+           f"{p['matched_level']} at {p['fem_seconds']:.2f} s per query; generation {p['generation_seconds']:,.0f} s "
+           f"+ training {p['training_seconds']:,.0f} s)")
+    return {"method": m, "reason": why, "prediction": p}
+
+
 def loo(log=print):
     ev = evidence()
     rows = evaluate(sorted(ev), ev, log)
@@ -156,6 +168,8 @@ def loo(log=print):
 if __name__ == "__main__":
     if sys.argv[1] == "loo":
         loo()
+    elif sys.argv[1] == "recommend":
+        print(recommend(sys.argv[2], int(sys.argv[3]))["reason"])
     else:
         ev = evidence()
         p = predict(sys.argv[2], ev, n_train=int(sys.argv[3]) if len(sys.argv) > 3 else None)
