@@ -26764,3 +26764,11 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   and 82 EXCLUDED: no convergence with 64 load steps, non-finite; listed in manifest.json), test 25; 34 s per
   train sample (3 workers). fem_coarse_cpu.json: CPU levels 2/3/4/6/8 ~ 1-3e-2 / 0.4-1.1e-2 / 2-7e-3 / 0.6-2e-3 /
   3-8e-4. Class F pilot/generation running (uniform 16: 6.4e-3, uniform 32: 4.0e-3, graded 16: 1.4e-4).
+- 2026-12-04 CLASSES E/F: no_platform_EF_preregistration.json FROZEN 2026-12-03T23:57 (EF1-EF5) before any E/F
+  training and before the F data; cluster job Practical_Examples/no_platform_EF_gpu_job.sh (also torch-fem/TensorMesh
+  + summarize for B, C, D) and transfer/build_no_platform_EF_bundle.sh written; no_platform_compact.py prints the
+  compact summary read by no_platform_score.parse. Class F: pilot -> graded level 32 (worst 4.3e-5); test 25
+  generated; training stopped twice (container restart; then OverflowError in corners_ext.complex_exponents: a
+  diverging Newton seed overflowed sin -> seed now discarded; all 100 F training geometries build). Training
+  generation restarted 02:20 UTC (log scratchpad/platformF5.log). Next: commit F data, build bundle + md5, write
+  transfer/no_platform_EF_gpu.md, guide Omar step by step.
