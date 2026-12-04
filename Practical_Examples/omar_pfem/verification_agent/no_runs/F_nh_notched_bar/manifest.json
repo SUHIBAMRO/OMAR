@@ -1,0 +1,98 @@
+{
+ "class": "F_nh_notched_bar",
+ "definition": {
+  "names": [
+   "d",
+   "w",
+   "nu",
+   "tx"
+  ],
+  "box": {
+   "d": [
+    1.0,
+    2.5
+   ],
+   "w": [
+    0.5,
+    2.0
+   ],
+   "nu": [
+    0.2,
+    0.45
+   ],
+   "tx": [
+    0.3,
+    1.5
+   ]
+  },
+  "main": [
+   "d",
+   "tx"
+  ],
+  "text": "bar 20 x 6 with a V-notch of depth d and half-width w at the top mid-span, clamped at x = 0, traction tx at x = 20, E = 50; re-entrant notch tip"
+ },
+ "material": "compressible neo-Hookean, plane strain",
+ "element": "P2 (quadratic triangles)",
+ "solver": "scikit-fem + PARDISO, Newton, 4 load steps (8, 16, 32, 64 if needed)",
+ "code_fingerprint": "b5a35fb18507d5141ccf1c5f25b59b2f1084da5489267a2b95a73f97bee28008",
+ "evidence": {
+  "criterion": 0.0001,
+  "reference": {
+   "mesh": "graded",
+   "level": 32
+  },
+  "candidates_tried": [
+   {
+    "mesh": "uniform",
+    "level": 16,
+    "worst": 0.006388906137573168,
+    "adequate": false,
+    "samples": 1
+   },
+   {
+    "mesh": "graded",
+    "level": 16,
+    "worst": 0.00014047406964021872,
+    "adequate": false,
+    "samples": 1
+   },
+   {
+    "mesh": "uniform",
+    "level": 32,
+    "worst": 0.003986744808417498,
+    "adequate": false,
+    "samples": 1
+   },
+   {
+    "mesh": "graded",
+    "level": 32,
+    "worst": 4.2530176189358785e-05,
+    "adequate": true,
+    "samples": 10
+   }
+  ]
+ },
+ "pilot_seconds": 0.0005421638488769531,
+ "pilot_reused": true,
+ "splits": {
+  "test": {
+   "n": 25,
+   "seed": 1,
+   "cpu_seconds_total": 804.9743133840001,
+   "cpu_seconds_per_sample": 32.19897253536001,
+   "load_steps_max": 16,
+   "reused": true
+  },
+  "train": {
+   "n": 100,
+   "n_requested": 100,
+   "excluded": [],
+   "seed": 0,
+   "cpu_seconds_total": 3357.6461117610042,
+   "cpu_seconds_per_sample": 33.576461117610044,
+   "load_steps_max": 16
+  }
+ },
+ "status": "generated",
+ "wall_seconds": 3986.3510241508484
+}
