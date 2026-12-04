@@ -26772,3 +26772,9 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   diverging Newton seed overflowed sin -> seed now discarded; all 100 F training geometries build). Training
   generation restarted 02:20 UTC (log scratchpad/platformF5.log). Next: commit F data, build bundle + md5, write
   transfer/no_platform_EF_gpu.md, guide Omar step by step.
+- 2026-12-04 CLASS F GENERATED (no_runs/F_nh_notched_bar, graded level 32): train 100 of 100 (none excluded), test 25,
+  34 s per sample, <= 16 load steps. CPU coarse FEM mean rel L2 levels 2/3/4/6/8: 5.9e-2, 2.9e-2, 1.6e-2, 6.3e-3,
+  2.5e-3 (E: 2.3e-2, 9.4e-3, 4.9e-3, 1.6e-3, 6.3e-4). E/F CLUSTER BUNDLE in two parts (one archive 103 MB > GitHub
+  limit; xz did not help): transfer/no_platform_EF_gpu_1.tar.gz md5 4ae5ca2088eeb1676ee6c2304ffcb0a3 (code, B/C/D
+  test, E), _2 md5 5a31a24d1b741ede87ed44b7b6a024bf (F); unpacked together and trained 1 epoch on CPU for every
+  architecture (OK). Instructions transfer/no_platform_EF_gpu.md (folder ~/OMAR_ef). NOT yet submitted.
