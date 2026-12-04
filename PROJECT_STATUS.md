@@ -26813,3 +26813,4 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   (agent chooses FEM vs trained NO by expected queries) -> PDF 13 pages; claims 137/137; email draft (13 pages, E/F
   sentence); master record (E/F result) re-exported. ALL CLUSTER WORK OF THIS ROUND DONE. Open: Omar sends the email
   (his decision); optional element-study GPU job; capability choice for 3D papers (advisor's decision).
+- 2026-12-04 Update doc: next step 3 (decide which missing 3D capability to add) REMOVED at Omar's remark: Professor Rabczuk already answered (27 Nov: list, do not implement; 30 Nov: other models later). PDF re-exported, 13 pages, claims 137/137.
