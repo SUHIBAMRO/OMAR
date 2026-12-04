@@ -88,6 +88,24 @@ def _notched_bar(p):
             "points": {"u_right_bottom": [20, 0, "x"]}}
 
 
+def _stepped_plate(p):
+    a, h, nu, tx = (float(v) for v in p)
+    return {"name": "class_G", "material": "neo_hookean", "E": 50.0, "nu": nu, "plane": "strain",
+            "domain": {"outer": [[0, 0], [20, 0], [20, 10 - h], [a, 10 - h], [a, 10], [0, 10]], "holes": []},
+            "bcs": [{"segment": [[0, 0], [0, 10]], "type": "clamped"},
+                    {"segment": [[20, 0], [20, 10 - h]], "type": "traction", "t": [tx, 0.0]}],
+            "points": {"u_right_bottom": [20, 0, "x"]}}
+
+
+def _beam_hole(p):
+    xc, r, nu, ty = (float(v) for v in p)
+    return {"name": "class_H", "material": "neo_hookean", "E": 50.0, "nu": nu, "plane": "strain",
+            "domain": {"outer": [[0, 0], [20, 0], [20, 4], [0, 4]], "holes": [{"circle": [xc, 2.0, r]}]},
+            "bcs": [{"segment": [[0, 0], [0, 4]], "type": "clamped"},
+                    {"segment": [[20, 0], [20, 4]], "type": "traction", "t": [0.0, ty]}],
+            "points": {"v_tip": [20, 0, "y"]}}
+
+
 CLASSES = {
     "A_nh_plate_hole": {"names": ("r", "nu", "tx", "ty"),
                         "box": {"r": (0.5, 4.0), "nu": (0.2, 0.45), "tx": (0.5, 4.0), "ty": (0.0, 2.0)},
@@ -113,6 +131,14 @@ CLASSES = {
                          "box": {"d": (1.0, 2.5), "w": (0.5, 2.0), "nu": (0.2, 0.45), "tx": (0.3, 1.5)},     # 3 Dec: narrowed before any data, as class E
                          "description": _notched_bar, "main": ("d", "tx"),
                          "text": "bar 20 x 6 with a V-notch of depth d and half-width w at the top mid-span, clamped at x = 0, traction tx at x = 20, E = 50; re-entrant notch tip"},
+    "G_nh_stepped_plate": {"names": ("a", "h", "nu", "tx"),
+                           "box": {"a": (6.0, 14.0), "h": (2.0, 5.0), "nu": (0.2, 0.45), "tx": (0.3, 1.5)},
+                           "description": _stepped_plate, "main": ("h", "tx"),
+                           "text": "stepped plate 20 x 10, width reduced by h for x > a (step on the top edge), clamped at x = 0, traction tx at x = 20, E = 50; re-entrant corner at the step (4 Dec)"},
+    "H_nh_beam_hole": {"names": ("xc", "r", "nu", "ty"),
+                       "box": {"xc": (5.0, 15.0), "r": (0.5, 1.4), "nu": (0.2, 0.45), "ty": (-0.05, -0.01)},
+                       "description": _beam_hole, "main": ("r", "ty"),
+                       "text": "cantilever 20 x 4 with a circular hole of radius r at (xc, 2), clamped at x = 0, transverse traction ty at x = 20 (bending), E = 50 (4 Dec)"},
 }
 
 
