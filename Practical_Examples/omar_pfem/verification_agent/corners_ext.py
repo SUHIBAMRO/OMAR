@@ -93,12 +93,18 @@ def complex_exponents(angle, bc_in, bc_out, nu, plane="strain", pmax=2.2):
     for re in np.linspace(0.05, pmax, 44):
         for im in np.linspace(0.01, 0.8, 10):
             z = complex(re, im)
-            for _ in range(80):
-                d = (g(z + h) - g(z - h)) / (2 * h)
-                if d == 0:
-                    break
-                z -= g(z) / d
-            if abs(g(z)) < 1e-9 and 0 < z.real < pmax and z.imag > 1e-6:
+            try:
+                for _ in range(80):
+                    d = (g(z + h) - g(z - h)) / (2 * h)
+                    if d == 0:
+                        break
+                    z -= g(z) / d
+                    if abs(z) > 1e3:              # diverging seed (4 Dec: sin overflowed on a class-F notch)
+                        break
+                ok = abs(g(z)) < 1e-9
+            except (OverflowError, ZeroDivisionError):
+                ok = False
+            if ok and 0 < z.real < pmax and z.imag > 1e-6:
                 if not any(abs(z.real - r) < 1e-6 and abs(z.imag - i) < 1e-6 for r, i in found):
                     found.append((float(z.real), float(z.imag)))
     return sorted(found)
