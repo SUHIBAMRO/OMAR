@@ -182,6 +182,44 @@ def claims():
     lu = [e["matched"]["tensormesh_newton_scipy_lu"]["break_even_queries"] for c in tbl for e in bc["classes"][c]["architectures"].values()]
     out.append(("BC LU break-even", f"between {math.floor(min(lu) / 100) * 100:,} and {math.ceil(max(lu) / 100) * 100:,} queries",
                 "between 10,600 and 27,300 queries"))
+    # neural operators on class D (4 Dec)
+    dd = j("no_platform_D_score.json")
+    D = dd["classes"]["D_nh_two_holes"]["architectures"]
+    pc = lambda e: f"{e['mean_rel_L2'] * 100:.1f}%"
+    out.append(("D errors", f"mean error of {pc(D['deeponet'])} (Transolver {pc(D['transolver'])}, FNO {pc(D['fno_masked'])})",
+                "mean error of 1.0% (Transolver 1.3%, FNO 2.2%)"))
+    mc = D["deeponet"]["matched"]["cpu (scikit-fem + PARDISO)"]
+    m, ex = f"{mc['mean_rel_L2']:.1e}".split("e")
+    out.append(("D matched", f"only at level {mc['level']} ({m} x 10^{int(ex)}, {mc['seconds']:.2f} s per sample",
+                "only at level 6 (8.3 x 10^-3, 0.88 s per sample"))
+    be = [D["deeponet"]["matched"][k]["break_even_queries"] for k in
+          ("cpu (scikit-fem + PARDISO)", "tensormesh_newton_cudss", "tensormesh_newton_scipy_lu")]
+    out.append(("D break-even", f"about {round(be[0], -1):,.0f} queries against CPU FEM, {round(be[1], -2):,.0f} against "
+                f"TensorMesh with cuDSS and {round(be[2], -2):,.0f} against",
+                "about 640 queries against CPU FEM, 2,400 against TensorMesh with cuDSS and 5,100 against"))
+    out.append(("D confirmed", "All three predictions recorded beforehand for this class were confirmed"
+                if all(dd[k]["confirmed"] for k in ("D1", "D2", "D3")) else "not all",
+                "All three predictions recorded beforehand for this class were confirmed"))
+    md = j("no_runs", "D_nh_two_holes", "manifest.json")["splits"]["train"]
+    out.append(("D generation", f"took {md['cpu_seconds_per_sample']:.1f} CPU seconds each", "took 4.6 CPU seconds each"))
+    lv4 = lambda c: float(np.mean([r["rel_L2"] for r in j("no_runs", c, "fem_coarse_cpu.json")["rows"] if r["n"] == 4 and "rel_L2" in r]))
+    e4, f4 = (f"{lv4(c):.1e}".split("e") for c in ("E_nh_square_hole", "F_nh_notched_bar"))
+    out.append(("EF level 4", f"level 4: {e4[0]} x 10^{int(e4[1])} and {f4[0]} x 10^{int(f4[1])}",
+                "level 4: 4.9 x 10^-3 and 1.6 x 10^-2"))
+    me = j("no_runs", "E_nh_square_hole", "manifest.json")["splits"]["train"]
+    out.append(("E excluded", f"{['no', 'one', 'two', 'three'][len(me['excluded'])]} of the {me['n_requested']} training samples were excluded",
+                "two of the 100 training samples were excluded"))
+    # search round 12 (4 Dec)
+    r12 = j("search_round12_score.json")
+    c12 = r12["counts"]
+    out.append(("R12 counts", f"read {c12['readable']} further open-access papers. Of these, {c12['data_screen_pass']} state E and ν and "
+                f"{c12['assessed']} were assessed in detail ({['zero','one','two','three','four','five','six'][c12['assessed_3d']]} of them",
+                "read 235 further open-access papers. Of these, 59 state E and ν and 10 were assessed in detail (six of them"))
+    mm = r12["missing_registry_capabilities_by_paper"]
+    out.append(("R12 missing", f"reaction force as an output ({['', 'one', 'two', 'three', 'four', 'five'][mm['reaction force']]}); contact, "
+                f"Mooney-Rivlin material and plasticity ({['', 'one', 'two', 'three'][mm['contact']]} each)"
+                if mm["contact"] == mm["Mooney-Rivlin"] == mm["plasticity or damage"] else "unequal",
+                "reaction force as an output (five); contact, Mooney-Rivlin material and plasticity (three each)"))
     # mixed formulation in 3D
     x3 = j("mixed3d_score.json")
     rows3 = j("mixed3d_mms.json")["rows"]

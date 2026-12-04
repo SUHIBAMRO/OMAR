@@ -26796,3 +26796,7 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   (finer than 4); D3 DeepONet best (FNO 2.18e-2, Transolver 1.31e-2). Break-even DeepONet: CPU 636, TensorMesh
   cuDSS 2,386, TensorMesh LU 5,085 queries (generation 462 s). torch-fem failed on every sample (old code, expected;
   rerun with the fix inside job 3443560). Update doc / email / master record: to be updated together with E/F.
+- 2026-12-04 DOCUMENTS UPDATED with class D and round 12: update doc (title to 4 December; summary bullets; Section 4
+  round-12 paragraph; Section 6 class D paragraphs + E/F generation paragraph; next steps 1 and 3) -> PDF 12 pages;
+  claims check update_1203_claims.py 126/126; email draft (12 pages; class D and 3D search sentences); master record
+  (class D result, round 12, E/F generated + job 3443560) -> MASTER_RECORD.pdf re-exported. Pending: E/F job 3443560.
