@@ -26822,3 +26822,10 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   classes G (stepped plate) and H (cantilever with a hole, bending): data generating (scratchpad/platformGH.log);
   predictions to be frozen in method_choice_GH_predictions.json before any training.
 - 2026-12-04 22:27 (cluster time) GPU ELEMENT STUDY job SUBMITTED by Omar as 3443782 (bundle md5 cb5119614466fc4f4cb8e7c0462e2174 verified; folder ~/OMAR_el; pre-registration element_study_gpu_preregistration.json GE1-GE3). On return: step 4 of transfer/element_study_gpu.md.
+- 2026-12-04 CLASSES G/H GENERATED (two container restarts; resumed): G stepped plate, graded level 16 (worst 8.9e-5),
+  100 + 25, 4.3 CPU s/sample; H cantilever with a hole under end shear, graded 16 fails (1.85e-4), graded level 32,
+  100 + 25, 19.7 CPU s/sample; none excluded. Pre-registration no_platform_GH_preregistration.json (GH1-GH3) and
+  method_choice_GH_predictions.json (M4-M5; frozen before training): G DeepONet expected 6.3e-3, level 3, break-even
+  2,330; H level 6, break-even 4,001; both: FEM at 100 and 1,000 queries, NO at 10,000 and 100,000. Bundle
+  transfer/no_platform_GH_gpu.tar.gz md5 9b3e2949d4296904a2c6cbb7a6cbe19d (33 MB; 1-epoch CPU smoke test OK),
+  instructions transfer/no_platform_GH_gpu.md (folder ~/OMAR_gh). NOT yet submitted.
