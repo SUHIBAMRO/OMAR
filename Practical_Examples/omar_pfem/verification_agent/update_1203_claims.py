@@ -209,6 +209,28 @@ def claims():
     me = j("no_runs", "E_nh_square_hole", "manifest.json")["splits"]["train"]
     out.append(("E excluded", f"{['no', 'one', 'two', 'three'][len(me['excluded'])]} of the {me['n_requested']} training samples were excluded",
                 "two of the 100 training samples were excluded"))
+    # neural operators on classes E and F (4 Dec)
+    ef = j("no_platform_EF_score.json")
+    for c in ("E_nh_square_hole", "F_nh_notched_bar"):
+        for a, e in ef["classes"][c]["architectures"].items():
+            m, ex = f"{e['mean_rel_L2']:.1e}".split("e")
+            mc, mt = e["matched"]["cpu (scikit-fem + PARDISO)"], e["matched"]["torchfem_direct"]
+            row = (f"{m} x 10^{int(ex)} {mc['level']} ({mc['seconds']:.2f} s) "
+                   f"{mc['break_even_queries']:,.0f} / {mt['break_even_queries']:,.0f}")
+            out.append((f"{c[0]} {a}", row, row))
+    n_ok = sum(ef[k]["confirmed"] for k in ("EF1", "EF2", "EF3", "EF4", "EF5"))
+    out.append(("EF confirmed", f"{['Zero', 'One', 'Two', 'Three', 'Four', 'Five'][n_ok]} of the five predictions were confirmed",
+                "Three of the five predictions were confirmed"))
+    bE, bF = (ef["classes"][c]["architectures"]["deeponet"] for c in ("E_nh_square_hole", "F_nh_notched_bar"))
+    out.append(("EF best", f"({bE['mean_rel_L2'] * 100:.2f}% and {bF['mean_rel_L2'] * 100:.2f}%)", "(0.62% and 0.44%)"))
+    cpu = [b["matched"]["cpu (scikit-fem + PARDISO)"]["break_even_queries"] for b in (bF, bE)]
+    out.append(("EF be cpu", f"after {round(cpu[0], -2):,.0f} to {round(cpu[1], -2):,.0f} queries against CPU FEM",
+                "after 3,400 to 7,200 queries against CPU FEM"))
+    lu = [b["matched"]["tensormesh_newton_scipy_lu"]["break_even_queries"] for b in (bF, bE)]
+    out.append(("EF be lu", f"after {round(lu[0] / 5000) * 5000:,.0f} to {round(lu[1] / 5000) * 5000:,.0f} against GPU assembly",
+                "after 30,000 to 45,000 against GPU assembly"))
+    out.append(("EF5", f"to within {math.ceil(ef['EF5']['max_rel_diff'] * 1000) / 10:.1f}%, as predicted" if ef["EF5"]["confirmed"] else "no",
+                "to within 0.7%, as predicted"))
     # search round 12 (4 Dec)
     r12 = j("search_round12_score.json")
     c12 = r12["counts"]

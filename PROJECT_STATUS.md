@@ -26809,3 +26809,7 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   F CPU 3,418 / torch-fem 4,431 / cuDSS 10,828 / LU 29,661 (generation 3,359 CPU s each). At these sizes torch-fem
   is the slowest GPU option (0.58-0.84 s/sample), TensorMesh + LU the fastest (0.06-0.18 s). GPU differs from the
   B-D run (L40S): timings not comparable across runs.
+- 2026-12-04 DOCUMENTS UPDATED with E/F: update doc Section 6 (E/F table, 3 of 5, torch-fem rerun), summary, next step 1
+  (agent chooses FEM vs trained NO by expected queries) -> PDF 13 pages; claims 137/137; email draft (13 pages, E/F
+  sentence); master record (E/F result) re-exported. ALL CLUSTER WORK OF THIS ROUND DONE. Open: Omar sends the email
+  (his decision); optional element-study GPU job; capability choice for 3D papers (advisor's decision).
