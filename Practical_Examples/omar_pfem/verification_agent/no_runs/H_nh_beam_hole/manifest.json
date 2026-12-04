@@ -1,0 +1,99 @@
+{
+ "class": "H_nh_beam_hole",
+ "definition": {
+  "names": [
+   "xc",
+   "r",
+   "nu",
+   "ty"
+  ],
+  "box": {
+   "xc": [
+    5.0,
+    15.0
+   ],
+   "r": [
+    0.5,
+    1.4
+   ],
+   "nu": [
+    0.2,
+    0.45
+   ],
+   "ty": [
+    -0.05,
+    -0.01
+   ]
+  },
+  "main": [
+   "r",
+   "ty"
+  ],
+  "text": "cantilever 20 x 4 with a circular hole of radius r at (xc, 2), clamped at x = 0, transverse traction ty at x = 20 (bending), E = 50 (4 Dec)"
+ },
+ "material": "compressible neo-Hookean, plane strain",
+ "element": "P2 (quadratic triangles)",
+ "solver": "scikit-fem + PARDISO, Newton, 4 load steps (8, 16, 32, 64 if needed)",
+ "code_fingerprint": "b41be4770d13c99cab5a10f9bf84b2713175af3496a5be3c765d233c4c0f969f",
+ "evidence": {
+  "criterion": 0.0001,
+  "reference": {
+   "mesh": "graded",
+   "level": 32
+  },
+  "candidates_tried": [
+   {
+    "mesh": "uniform",
+    "level": 16,
+    "worst": 0.0014325347396787187,
+    "adequate": false,
+    "samples": 1
+   },
+   {
+    "mesh": "graded",
+    "level": 16,
+    "worst": 0.00018465001385328654,
+    "adequate": false,
+    "samples": 10
+   },
+   {
+    "mesh": "uniform",
+    "level": 32,
+    "worst": 0.0005804100309898536,
+    "adequate": false,
+    "samples": 1
+   },
+   {
+    "mesh": "graded",
+    "level": 32,
+    "worst": 1.7521646204233644e-05,
+    "adequate": true,
+    "samples": 10
+   }
+  ]
+ },
+ "pilot_seconds": 818.5813865661621,
+ "pilot_reused": false,
+ "splits": {
+  "test": {
+   "n": 25,
+   "n_requested": 25,
+   "excluded": [],
+   "seed": 1,
+   "cpu_seconds_total": 466.8690204240006,
+   "cpu_seconds_per_sample": 18.674760816960024,
+   "load_steps_max": 4
+  },
+  "train": {
+   "n": 100,
+   "n_requested": 100,
+   "excluded": [],
+   "seed": 0,
+   "cpu_seconds_total": 1966.385211791998,
+   "cpu_seconds_per_sample": 19.66385211791998,
+   "load_steps_max": 4
+  }
+ },
+ "status": "generated",
+ "wall_seconds": 1700.3025257587433
+}

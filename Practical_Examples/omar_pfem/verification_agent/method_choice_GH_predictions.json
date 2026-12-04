@@ -1,0 +1,43 @@
+{
+ "frozen_utc": "2026-12-04T22:19:43.520499",
+ "status": "frozen before any training on classes G and H (their data and CPU coarse FEM exist); evidence = classes A-F",
+ "rule": "method_choice_preregistration.json M4-M5",
+ "predictions": {
+  "G_nh_stepped_plate": {
+   "architecture": "deeponet",
+   "expected_error": 0.006344441759801935,
+   "matched_level": 3,
+   "matched_level_error": 0.005650408873937851,
+   "fem_seconds": 0.23487016528000054,
+   "level_beyond_measured": false,
+   "generation_seconds": 446.5800864640007,
+   "training_seconds": 99.2,
+   "inference_seconds": 0.0006736,
+   "break_even": 2330.435913146196,
+   "choice": {
+    "100": "FEM",
+    "1000": "FEM",
+    "10000": "neural operator",
+    "100000": "neural operator"
+   }
+  },
+  "H_nh_beam_hole": {
+   "architecture": "deeponet",
+   "expected_error": 0.006344441759801935,
+   "matched_level": 6,
+   "matched_level_error": 0.0049157304598516395,
+   "fem_seconds": 0.49216754699999,
+   "level_beyond_measured": false,
+   "generation_seconds": 1867.4760816960024,
+   "training_seconds": 99.2,
+   "inference_seconds": 0.0006736,
+   "break_even": 4001.4248266948493,
+   "choice": {
+    "100": "FEM",
+    "1000": "FEM",
+    "10000": "neural operator",
+    "100000": "neural operator"
+   }
+  }
+ }
+}
