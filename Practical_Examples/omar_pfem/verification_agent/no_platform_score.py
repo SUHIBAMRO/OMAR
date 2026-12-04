@@ -83,7 +83,8 @@ def score(tag):
     S = json.load(open(os.path.join(HERE, "cluster_jobs", f"no_platform_{tag}_summary.json")))
     cl = {c: score_class(s) for c, s in S.items()}
     out = {"preregistration_frozen": pre["frozen_utc"], "classes": cl}
-    best = {c: min(v["architectures"].items(), key=lambda kv: kv[1]["mean_rel_L2"]) for c, v in cl.items()}
+    best = {c: min(v["architectures"].items(), key=lambda kv: kv[1]["mean_rel_L2"]) for c, v in cl.items()
+            if v["architectures"]}
     if tag == "BC":
         cpu = "cpu (scikit-fem + PARDISO)"
         out["P1"] = {"best": {c: [b[0], b[1]["mean_rel_L2"]] for c, b in best.items()},
@@ -104,6 +105,32 @@ def score(tag):
         out["D1"] = {"best": [b[0], b[1]["mean_rel_L2"]], "confirmed": b[1]["mean_rel_L2"] <= 3e-2}
         out["D2"] = {"matched_cpu_level": lv, "confirmed": lv is None or lv > 4}
         out["D3"] = {"best_arch": b[0], "confirmed": b[0] == "deeponet"}
+    if tag == "EF":                     # 4 Dec: classes E and F; torch-fem (corrected) on B-F
+        cpu = "cpu (scikit-fem + PARDISO)"
+        ef = {c: b for c, b in best.items() if c[0] in "EF"}
+        out["EF1"] = {"best": {c: [b[0], b[1]["mean_rel_L2"]] for c, b in ef.items()},
+                      "confirmed": all(b[1]["mean_rel_L2"] <= 3e-2 for b in ef.values())}
+        out["EF2"] = {"best_arch": {c: b[0] for c, b in ef.items()},
+                      "confirmed": all(b[0] == "deeponet" for b in ef.values())}
+        out["EF3"] = {"matched_cpu_level_of_best": {c: b[1]["matched"][cpu]["level"] for c, b in ef.items()},
+                      "confirmed": all((b[1]["matched"][cpu]["level"] or 99) <= 4 for b in ef.values())}
+        E, F = cl["E_nh_square_hole"]["architectures"], cl["F_nh_notched_bar"]["architectures"]
+        out["EF4"] = {"E_vs_F": {a: [E[a]["mean_rel_L2"], F[a]["mean_rel_L2"]] for a in E},
+                      "confirmed": all(F[a]["mean_rel_L2"] > E[a]["mean_rel_L2"] for a in E)}
+        rows, ok = [], True
+        for c, s_ in S.items():
+            tf = {r["n"]: r for r in s_["fem_gpu_by_level"] if r["impl"] == "torchfem_direct"}
+            for n, (e_cpu, _) in sorted(cl[c]["fem_by_level"][cpu].items()):
+                r = tf.get(n, {})
+                good = r.get("n_ok") == r.get("n_total") == 25 and "mean_rel_L2" in r and \
+                    abs(r["mean_rel_L2"] - e_cpu) <= max(0.1 * e_cpu, 2e-4)
+                ok &= good
+                rows.append({"class": c, "level": n, "torchfem": r.get("mean_rel_L2"), "cpu": e_cpu,
+                             "solved": f"{r.get('n_ok')}/{r.get('n_total')}", "ok": good})
+        out["EF5"] = {"rows": rows, "max_rel_diff": max(abs(r["torchfem"] - r["cpu"]) / r["cpu"] for r in rows
+                                                        if r["torchfem"] is not None), "confirmed": ok}
+        out["note"] = ("GPU of this run: NVIDIA A100 80GB PCIe (classes A-D: L40S); GPU timings are not "
+                       "comparable across the two runs")
     path = os.path.join(HERE, f"no_platform_{tag}_score.json")
     json.dump(out, open(path, "w"), indent=1, default=float)
     return out

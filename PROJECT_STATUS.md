@@ -26800,3 +26800,12 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   round-12 paragraph; Section 6 class D paragraphs + E/F generation paragraph; next steps 1 and 3) -> PDF 12 pages;
   claims check update_1203_claims.py 126/126; email draft (12 pages; class D and 3D search sentences); master record
   (class D result, round 12, E/F generated + job 3443560) -> MASTER_RECORD.pdf re-exported. Pending: E/F job 3443560.
+- 2026-12-04 CLASSES E/F SCORED (job 3443560, NVIDIA A100 80GB PCIe; .err empty; result md5 E 420081b269a8d75bdeccb652ee6d7e46,
+  F 65cc3dca35fd9d957a4999fa77147ae2; B/C/D GPU FEM rerun md5 52a56e3c..., e07ea885..., cf91d984...;
+  cluster_jobs/no_platform_EF_summary.json, no_platform_EF_score.json). 3 of 5: EF1 TRUE (best DeepONet E 6.2e-3,
+  F 4.4e-3), EF2 TRUE (DeepONet best on both), EF3 FALSE (matched CPU level E 4, F 8), EF4 FALSE (every architecture
+  is MORE accurate on F than on E), EF5 TRUE (corrected torch-fem solves all 25 samples of B-F at every level; mean
+  error within 0.66% of the CPU mean). Break-even DeepONet: E CPU 7,216 / torch-fem 5,646 / cuDSS 14,385 / LU 44,652;
+  F CPU 3,418 / torch-fem 4,431 / cuDSS 10,828 / LU 29,661 (generation 3,359 CPU s each). At these sizes torch-fem
+  is the slowest GPU option (0.58-0.84 s/sample), TensorMesh + LU the fastest (0.06-0.18 s). GPU differs from the
+  B-D run (L40S): timings not comparable across runs.
