@@ -1,0 +1,17 @@
+{
+ "name": "Neural operators against verified FEM on platform classes G (stepped plate) and H (cantilever with a hole under end shear)",
+ "frozen_utc": "2026-12-04T21:48:41.934422",
+ "status": "frozen before any training on classes G and H and before the class-H data exist; known: classes A-F results, class G data (100 + 25 samples, graded level 16 reference)",
+ "classes": {
+  "G_nh_stepped_plate": "dataset_platform.CLASSES['G_nh_stepped_plate'], 100 training / 25 test samples",
+  "H_nh_beam_hole": "dataset_platform.CLASSES['H_nh_beam_hole'], 100 training / 25 test samples"
+ },
+ "architectures_and_training": "as classes B-F: Transolver, DeepONet, FNO on a masked 64 x 64 grid; 400 epochs, Adam 1e-3 cosine, relative L2 loss, seeds 0 and 1",
+ "fem": "coarse levels 2, 3, 4, 6, 8, CPU scikit-fem + PARDISO (local), GPU torch-fem direct, TensorMesh + LU, TensorMesh + cuDSS",
+ "predictions": {
+  "GH1": "on each of G and H the best architecture reaches a mean test relative L2 error <= 3e-2",
+  "GH2": "DeepONet has the smallest mean error on each of G and H (as on classes A-F)",
+  "GH3": "torch-fem solves every test sample of G and H at every coarse level"
+ },
+ "also": "the FEM vs neural-operator choice for G and H (method_choice_preregistration.json M4-M5) is predicted in method_choice_GH_predictions.json before any training"
+}
