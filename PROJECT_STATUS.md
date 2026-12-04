@@ -26821,3 +26821,4 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   (A 1.13, B 1.06, C 0.51, D 0.70, E 1.27, F 1.41), 24/24 choices agree, regret 1.0. Confirmatory test M4-M5 on new
   classes G (stepped plate) and H (cantilever with a hole, bending): data generating (scratchpad/platformGH.log);
   predictions to be frozen in method_choice_GH_predictions.json before any training.
+- 2026-12-04 22:27 (cluster time) GPU ELEMENT STUDY job SUBMITTED by Omar as 3443782 (bundle md5 cb5119614466fc4f4cb8e7c0462e2174 verified; folder ~/OMAR_el; pre-registration element_study_gpu_preregistration.json GE1-GE3). On return: step 4 of transfer/element_study_gpu.md.
