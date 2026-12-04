@@ -1,0 +1,13 @@
+{
+ "name": "Choice between FEM and a trained neural operator for a problem class (next step 1 of the update of 4 Dec)",
+ "frozen_utc": "2026-12-04T21:00:15.574503",
+ "status": "frozen after method_choice.py was written and its data loading checked, BEFORE any prediction or leave-one-out result was computed. The neural-operator results of classes A-F are known (they are the evidence), so the leave-one-out test (M1-M3) is retrospective; the confirmatory test is classes G and H (M4-M5), whose predictions will be frozen in method_choice_GH_predictions.json after their data and coarse FEM exist and before any training on them.",
+ "procedure": "method_choice.predict: architecture = smallest geometric-mean error over the other classes; expected error = that geometric mean; matched FEM level = coarsest CPU level of the class with mean error <= expected error; generation = test-set seconds per sample x training samples; training = median over the other classes of training seconds per training sample x training samples; inference = median over the other classes; break-even N* = (generation + training) / (FEM seconds - inference seconds); neural operator chosen for N > N*. Actual: the same quantities measured for that architecture on the class (best seed; matched level from its measured error). Queries N = 100, 1,000, 10,000, 100,000. FEM on the CPU (scikit-fem + PARDISO).",
+ "predictions": {
+  "M1": "leave one class out over A-F: the predicted break-even is within a factor 3 of the actual one for at least 5 of the 6 classes",
+  "M2": "the choice (FEM or neural operator) agrees with the actually cheaper method in at least 90% of the 24 (class, N) cases",
+  "M3": "where the choice is wrong, the chosen method costs at most 2 times the cheaper one",
+  "M4": "classes G and H (unseen; predictions frozen before training): the predicted break-even is within a factor 3 of the actual one for both",
+  "M5": "classes G and H: the choice agrees with the actually cheaper method in at least 7 of the 8 (class, N) cases"
+ }
+}
