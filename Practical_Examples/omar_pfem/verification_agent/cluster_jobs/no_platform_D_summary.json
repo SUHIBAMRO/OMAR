@@ -1,0 +1,199 @@
+{
+ "D_nh_two_holes": {
+  "class": "D_nh_two_holes",
+  "result_md5": "4659a0de4752a4fb2c785d4d45cf19f4",
+  "gpu": "NVIDIA L40S",
+  "runs": [
+   {
+    "arch": "deeponet",
+    "seed": 0,
+    "n_param": 149634,
+    "train_seconds": 98.7,
+    "mean_rel_L2": 0.010069,
+    "median_rel_L2": 0.0083634,
+    "inference_model_seconds_mean": 0.0006109,
+    "inference_total_seconds_mean": 0.0006544,
+    "qoi_mean_rel": {
+     "u_right_mid": 0.004526
+    }
+   },
+   {
+    "arch": "deeponet",
+    "seed": 1,
+    "n_param": 149634,
+    "train_seconds": 101.3,
+    "mean_rel_L2": 0.010533,
+    "median_rel_L2": 0.0081825,
+    "inference_model_seconds_mean": 0.0006136,
+    "inference_total_seconds_mean": 0.0006567,
+    "qoi_mean_rel": {
+     "u_right_mid": 0.004346
+    }
+   },
+   {
+    "arch": "fno_masked",
+    "seed": 0,
+    "n_param": 2106114,
+    "train_seconds": 14.3,
+    "mean_rel_L2": 0.021841,
+    "median_rel_L2": 0.01257,
+    "inference_model_seconds_mean": 0.001725,
+    "inference_total_seconds_mean": 0.002696,
+    "qoi_mean_rel": {
+     "u_right_mid": 0.01759
+    }
+   },
+   {
+    "arch": "fno_masked",
+    "seed": 1,
+    "n_param": 2106114,
+    "train_seconds": 14.6,
+    "mean_rel_L2": 0.022999,
+    "median_rel_L2": 0.01436,
+    "inference_model_seconds_mean": 0.001757,
+    "inference_total_seconds_mean": 0.002733,
+    "qoi_mean_rel": {
+     "u_right_mid": 0.01416
+    }
+   },
+   {
+    "arch": "transolver",
+    "seed": 0,
+    "n_param": 457418,
+    "train_seconds": 629.4,
+    "mean_rel_L2": 0.013067,
+    "median_rel_L2": 0.0097747,
+    "inference_model_seconds_mean": 0.00436,
+    "inference_total_seconds_mean": 0.004408,
+    "qoi_mean_rel": {
+     "u_right_mid": 0.008255
+    }
+   },
+   {
+    "arch": "transolver",
+    "seed": 1,
+    "n_param": 457418,
+    "train_seconds": 620.6,
+    "mean_rel_L2": 0.013836,
+    "median_rel_L2": 0.0089275,
+    "inference_model_seconds_mean": 0.00446,
+    "inference_total_seconds_mean": 0.004525,
+    "qoi_mean_rel": {
+     "u_right_mid": 0.009941
+    }
+   }
+  ],
+  "fem_gpu_by_level": [
+   {
+    "impl": "tensormesh_newton_cudss",
+    "n": 2,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.046656,
+    "mean_seconds": 0.1814
+   },
+   {
+    "impl": "tensormesh_newton_cudss",
+    "n": 3,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.029426,
+    "mean_seconds": 0.1902
+   },
+   {
+    "impl": "tensormesh_newton_cudss",
+    "n": 4,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.018116,
+    "mean_seconds": 0.2045
+   },
+   {
+    "impl": "tensormesh_newton_cudss",
+    "n": 6,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.0082875,
+    "mean_seconds": 0.2356
+   },
+   {
+    "impl": "tensormesh_newton_cudss",
+    "n": 8,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.0045481,
+    "mean_seconds": 0.2756
+   },
+   {
+    "impl": "tensormesh_newton_scipy_lu",
+    "n": 2,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.046656,
+    "mean_seconds": 0.0681
+   },
+   {
+    "impl": "tensormesh_newton_scipy_lu",
+    "n": 3,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.029426,
+    "mean_seconds": 0.07521
+   },
+   {
+    "impl": "tensormesh_newton_scipy_lu",
+    "n": 4,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.018116,
+    "mean_seconds": 0.08423
+   },
+   {
+    "impl": "tensormesh_newton_scipy_lu",
+    "n": 6,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.0082875,
+    "mean_seconds": 0.1109
+   },
+   {
+    "impl": "tensormesh_newton_scipy_lu",
+    "n": 8,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.0045481,
+    "mean_seconds": 0.1667
+   },
+   {
+    "impl": "torchfem_direct",
+    "n": 2,
+    "n_ok": 0,
+    "n_total": 25
+   },
+   {
+    "impl": "torchfem_direct",
+    "n": 3,
+    "n_ok": 0,
+    "n_total": 25
+   },
+   {
+    "impl": "torchfem_direct",
+    "n": 4,
+    "n_ok": 0,
+    "n_total": 25
+   },
+   {
+    "impl": "torchfem_direct",
+    "n": 6,
+    "n_ok": 0,
+    "n_total": 25
+   },
+   {
+    "impl": "torchfem_direct",
+    "n": 8,
+    "n_ok": 0,
+    "n_total": 25
+   }
+  ]
+ }
+}

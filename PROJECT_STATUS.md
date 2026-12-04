@@ -26790,3 +26790,9 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
 - 2026-12-04 17:22 (cluster time) E/F cluster job SUBMITTED by Omar as 3443560 (BatchGPU; both bundle md5 verified on the
   cluster; folder ~/OMAR_ef). On return: step 4 of transfer/no_platform_EF_gpu.md (no_platform_compact), then
   no_platform_score parse <paste> EF / BCD-torch-fem rows, score EF (EF1-EF5).
+- 2026-12-04 CLASS D NEURAL OPERATORS SCORED (job 3442183, L40S; compact summary printed with the OMAR_ef printer on the
+  OMAR_d results; result md5 4659a0de4752a4fb2c785d4d45cf19f4; cluster_jobs/no_platform_D_summary.json,
+  no_platform_D_score.json). ALL THREE CONFIRMED: D1 best DeepONet 1.007e-2 (<= 3e-2); D2 matched CPU level 6
+  (finer than 4); D3 DeepONet best (FNO 2.18e-2, Transolver 1.31e-2). Break-even DeepONet: CPU 636, TensorMesh
+  cuDSS 2,386, TensorMesh LU 5,085 queries (generation 462 s). torch-fem failed on every sample (old code, expected;
+  rerun with the fix inside job 3443560). Update doc / email / master record: to be updated together with E/F.

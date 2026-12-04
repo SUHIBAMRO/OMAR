@@ -1,0 +1,196 @@
+{
+ "preregistration_frozen": "2026-12-03T14:10:45.457859",
+ "classes": {
+  "D_nh_two_holes": {
+   "class": "D_nh_two_holes",
+   "result_md5": "4659a0de4752a4fb2c785d4d45cf19f4",
+   "gpu": "NVIDIA L40S",
+   "generation_cpu_seconds_train": 461.9038088599991,
+   "fem_by_level": {
+    "cpu (scikit-fem + PARDISO)": {
+     "2": [
+      0.04665703859555711,
+      0.2325203621199762
+     ],
+     "3": [
+      0.029425880842961463,
+      0.348547772919901
+     ],
+     "4": [
+      0.01811596654254483,
+      0.49460683583998616
+     ],
+     "6": [
+      0.008287604883748594,
+      0.881527161439899
+     ],
+     "8": [
+      0.004548158307060256,
+      1.390628859999997
+     ]
+    },
+    "tensormesh_newton_cudss": {
+     "2": [
+      0.046656,
+      0.1814
+     ],
+     "3": [
+      0.029426,
+      0.1902
+     ],
+     "4": [
+      0.018116,
+      0.2045
+     ],
+     "6": [
+      0.0082875,
+      0.2356
+     ],
+     "8": [
+      0.0045481,
+      0.2756
+     ]
+    },
+    "tensormesh_newton_scipy_lu": {
+     "2": [
+      0.046656,
+      0.0681
+     ],
+     "3": [
+      0.029426,
+      0.07521
+     ],
+     "4": [
+      0.018116,
+      0.08423
+     ],
+     "6": [
+      0.0082875,
+      0.1109
+     ],
+     "8": [
+      0.0045481,
+      0.1667
+     ]
+    },
+    "torchfem_direct": "failed on every sample"
+   },
+   "architectures": {
+    "deeponet": {
+     "mean_rel_L2_per_seed": [
+      0.010069,
+      0.010533
+     ],
+     "best_seed": 0,
+     "mean_rel_L2": 0.010069,
+     "qoi_mean_rel": {
+      "u_right_mid": 0.004526
+     },
+     "train_seconds": 98.7,
+     "inference_total_seconds": 0.0006544,
+     "matched": {
+      "cpu (scikit-fem + PARDISO)": {
+       "level": 6,
+       "seconds": 0.881527161439899,
+       "mean_rel_L2": 0.008287604883748594,
+       "break_even_queries": 636.418599144354
+      },
+      "tensormesh_newton_cudss": {
+       "level": 6,
+       "seconds": 0.2356,
+       "mean_rel_L2": 0.0082875,
+       "break_even_queries": 2386.1004796855063
+      },
+      "tensormesh_newton_scipy_lu": {
+       "level": 6,
+       "seconds": 0.1109,
+       "mean_rel_L2": 0.0082875,
+       "break_even_queries": 5085.044744280036
+      }
+     }
+    },
+    "fno_masked": {
+     "mean_rel_L2_per_seed": [
+      0.021841,
+      0.022999
+     ],
+     "best_seed": 0,
+     "mean_rel_L2": 0.021841,
+     "qoi_mean_rel": {
+      "u_right_mid": 0.01759
+     },
+     "train_seconds": 14.3,
+     "inference_total_seconds": 0.002696,
+     "matched": {
+      "cpu (scikit-fem + PARDISO)": {
+       "level": 4,
+       "seconds": 0.49460683583998616,
+       "mean_rel_L2": 0.01811596654254483,
+       "break_even_queries": 968.0693616899783
+      },
+      "tensormesh_newton_cudss": {
+       "level": 4,
+       "seconds": 0.2045,
+       "mean_rel_L2": 0.018116,
+       "break_even_queries": 2359.7342414421873
+      },
+      "tensormesh_newton_scipy_lu": {
+       "level": 4,
+       "seconds": 0.08423,
+       "mean_rel_L2": 0.018116,
+       "break_even_queries": 5840.554969215286
+      }
+     }
+    },
+    "transolver": {
+     "mean_rel_L2_per_seed": [
+      0.013067,
+      0.013836
+     ],
+     "best_seed": 0,
+     "mean_rel_L2": 0.013067,
+     "qoi_mean_rel": {
+      "u_right_mid": 0.008255
+     },
+     "train_seconds": 629.4,
+     "inference_total_seconds": 0.004408,
+     "matched": {
+      "cpu (scikit-fem + PARDISO)": {
+       "level": 6,
+       "seconds": 0.881527161439899,
+       "mean_rel_L2": 0.008287604883748594,
+       "break_even_queries": 1244.1910481906355
+      },
+      "tensormesh_newton_cudss": {
+       "level": 6,
+       "seconds": 0.2356,
+       "mean_rel_L2": 0.0082875,
+       "break_even_queries": 4720.33551705941
+      },
+      "tensormesh_newton_scipy_lu": {
+       "level": 6,
+       "seconds": 0.1109,
+       "mean_rel_L2": 0.0082875,
+       "break_even_queries": 10247.753905082063
+      }
+     }
+    }
+   }
+  }
+ },
+ "D1": {
+  "best": [
+   "deeponet",
+   0.010069
+  ],
+  "confirmed": true
+ },
+ "D2": {
+  "matched_cpu_level": 6,
+  "confirmed": true
+ },
+ "D3": {
+  "best_arch": "deeponet",
+  "confirmed": true
+ }
+}
