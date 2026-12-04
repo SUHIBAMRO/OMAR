@@ -1,0 +1,85 @@
+{
+ "class": "G_nh_stepped_plate",
+ "definition": {
+  "names": [
+   "a",
+   "h",
+   "nu",
+   "tx"
+  ],
+  "box": {
+   "a": [
+    6.0,
+    14.0
+   ],
+   "h": [
+    2.0,
+    5.0
+   ],
+   "nu": [
+    0.2,
+    0.45
+   ],
+   "tx": [
+    0.3,
+    1.5
+   ]
+  },
+  "main": [
+   "h",
+   "tx"
+  ],
+  "text": "stepped plate 20 x 10, width reduced by h for x > a (step on the top edge), clamped at x = 0, traction tx at x = 20, E = 50; re-entrant corner at the step (4 Dec)"
+ },
+ "material": "compressible neo-Hookean, plane strain",
+ "element": "P2 (quadratic triangles)",
+ "solver": "scikit-fem + PARDISO, Newton, 4 load steps (8, 16, 32, 64 if needed)",
+ "code_fingerprint": "b41be4770d13c99cab5a10f9bf84b2713175af3496a5be3c765d233c4c0f969f",
+ "evidence": {
+  "criterion": 0.0001,
+  "reference": {
+   "mesh": "graded",
+   "level": 16
+  },
+  "candidates_tried": [
+   {
+    "mesh": "uniform",
+    "level": 16,
+    "worst": 0.0018701020414813912,
+    "adequate": false,
+    "samples": 1
+   },
+   {
+    "mesh": "graded",
+    "level": 16,
+    "worst": 8.891597709000802e-05,
+    "adequate": true,
+    "samples": 10
+   }
+  ]
+ },
+ "pilot_seconds": 89.74474620819092,
+ "pilot_reused": false,
+ "splits": {
+  "test": {
+   "n": 25,
+   "n_requested": 25,
+   "excluded": [],
+   "seed": 1,
+   "cpu_seconds_total": 111.64502161600018,
+   "cpu_seconds_per_sample": 4.465800864640007,
+   "load_steps_max": 4
+  },
+  "train": {
+   "n": 100,
+   "n_requested": 100,
+   "excluded": [],
+   "seed": 0,
+   "cpu_seconds_total": 429.6038404200008,
+   "cpu_seconds_per_sample": 4.296038404200008,
+   "load_steps_max": 4
+  }
+ },
+ "status": "generated",
+ "wall_seconds": 322.8978900909424
+}
