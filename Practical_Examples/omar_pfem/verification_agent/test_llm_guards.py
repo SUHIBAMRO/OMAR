@@ -1530,13 +1530,15 @@ def test_capability_assessment_lists_missing_without_implementing():
     from omar_pfem.verification_agent import capabilities as C
     req = {"example": "twisted hyperelastic cylinder", "unlisted_needs": [], "reference_values": [],
            "quotes": [], "size": {"dimension": 3, "dofs_in_paper": 2.0e6, "elements_in_paper": 0},
-           "needs": {"dimension": ["3D general"], "geometry": ["spherical or revolved surfaces"],
+           "needs": {"dimension": ["3D CAD, revolved or swept body"],
+                     "geometry": ["revolved, toroidal or spline surfaces"],
                      "material": ["nearly incompressible (nu > 0.49)"], "loading": [],
                      "boundary": ["clamped"], "analysis": ["static"]}}
     a = C.assess(req)
     needs = {m["need"] for m in a["missing"]}
-    # the 3D definition step exists since 30 Nov (definition3d); general 3D geometry does not
-    assert not a["feasible"] and {"3D general", "nearly incompressible (nu > 0.49)"} <= needs
+    # the 3D definition step exists since 30 Nov (definition3d); CSG bodies since 4 Dec, revolved not
+    assert not a["feasible"] and {"3D CAD, revolved or swept body", "nearly incompressible (nu > 0.49)"} <= needs
+    assert C.REGISTRY["dimension"]["3D general"][0] and C.REGISTRY["geometry"]["spherical or cylindrical surfaces"][0]
     assert "3D problem definition from a paper" not in needs
     assert a["size"]["where"].startswith("cluster")
     ok = dict(req, size={"dimension": 2, "dofs_in_paper": 0, "elements_in_paper": 0},

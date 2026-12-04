@@ -66,6 +66,8 @@ def _row(name):
     desc = _desc(name, r)
     mms = r.get("mms", {})
     cv = ("reference domain (R2)" if r.get("code_verification") else
+          # 3 Dec: a general 3D body stores one MMS record (P2 tetrahedra on the reference body)
+          f"P2 tetrahedra {mms['verdict']} ({mms.get('on', 'body')})" if "verdict" in mms else
           ", ".join(f"{k} {v.get('verdict')}" for k, v in mms.items()) or "-")
     final = r.get("final") or {}
     steps = r.get("steps", [])

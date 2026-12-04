@@ -1,0 +1,19 @@
+{
+ "name": "search round 12: general 3D bodies (constructive solid geometry) defined from real papers",
+ "frozen_utc": "2026-12-04T12:49:02.032305",
+ "approved_by": "Omar, 4 Dec (\"ماشي، اعمل تجربة الأوراق\"; about USD 1)",
+ "procedure": "benchmark_search.run_r12 = run_r11 with QUERIES_R12 (cantilever neo-Hookean 3D; block with a cylindrical hole; spherical cavity; plate with a hole 3D hyperelastic), OpenAlex full text pages 1-3, papers seen in earlier rounds excluded, data screen for stated E and nu, assess_top 3, carry every feasible 3D case with autonomous.run(dim=3) (extruded-section modeler first, general-body modeler if refused), stop at the first new problem with a verified quantity, at most 5 carries; the budget USD 1.0 is checked before each assessment and carry, so one carried run can overshoot it",
+ "changes_before_this_round": [
+  "capabilities.REGISTRY: '3D general' supported (general3d.py: boxes, cylinders, spheres); new unsupported entries '3D CAD, revolved or swept body' and 'revolved, toroidal or spline surfaces'; 'spherical or revolved surfaces' split into 'spherical or cylindrical surfaces' (supported) and the revolved entry",
+  "benchmark_search.run_r11 takes queries and a round number (round 11 unchanged)",
+  "campaign.py reads the single MMS record of a general 3D body"
+ ],
+ "predictions": {
+  "P1": "at least 5 unseen candidates are assessed",
+  "P2": "at least one 3D case is assessed as feasible",
+  "P3": "the 3D definition step produces a valid description with every number traced for at least one carried case",
+  "P4": "that case passes the MMS code verification and reaches at least one numerically verified quantity locally",
+  "P5": "LLM cost at most USD 1.5"
+ },
+ "known_before_freezing": "rounds 8-11 (round 11: no feasible 3D case; 3D benchmarks found were nearly incompressible, anisotropic or lacked data); one probe call of the backend (USD 0.03)"
+}

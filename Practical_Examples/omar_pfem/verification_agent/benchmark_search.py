@@ -749,7 +749,7 @@ QUERIES_R11 = [
 
 
 def run_r11(backend_name="claude-cli", budget_usd=4.0, per_query=50, pages=3, assess_top=3,
-            max_new=1, max_runs=5, log=print):
+            max_new=1, max_runs=5, log=print, queries=None, round_no=11):
     """Round 11 (pre-registered in search_round11_preregistration.json): 3D cases only."""
     from omar_pfem.verification_agent import autonomous, capabilities as CAP, llm_roles
     from omar_pfem.verification_agent import literature_search as LS
@@ -766,12 +766,12 @@ def run_r11(backend_name="claude-cli", budget_usd=4.0, per_query=50, pages=3, as
     backend = llm_roles.make_backend(backend_name)
     seen = previously_seen()
     stamp = datetime.datetime.utcnow().strftime("%Y%m%d_%H%M%S")
-    rec = {"round": 11, "source": "OpenAlex full text, pages 1-3, 3D cases", "started": stamp, "candidates": [],
+    rec = {"round": round_no, "source": "OpenAlex full text, pages 1-3, 3D cases", "started": stamp, "candidates": [],
            "carried": [], "unreadable": 0, "readable": [], "data_screen_pass": [], "duplicates": []}
     papers = os.path.join(HERE, "literature_search_runs", "papers")
     new_ok = lambda: sum(1 for c in rec["carried"] if c.get("new_problem") and c.get("verified"))
     try:
-        for q, hint in QUERIES_R11:
+        for q, hint in (queries or QUERIES_R11):
             if new_ok() >= max_new or len(rec["carried"]) >= max_runs or cost() >= budget_usd:
                 break
             found = []
@@ -779,7 +779,7 @@ def run_r11(backend_name="claude-cli", budget_usd=4.0, per_query=50, pages=3, as
                 try:
                     found += _openalex_page(q, per_query, page)
                 except Exception as e:
-                    log(f"[r11] query failed {q!r} page {page}: {e!s:.100}")
+                    log(f"[r{round_no}] query failed {q!r} page {page}: {e!s:.100}")
             titles = previously_seen_titles() | {norm_title(c["title"]) for c in rec["readable"]}
             new = [c for c in found if c["id"] not in seen and norm_title(c["title"]) not in titles]
             ranked = []
@@ -801,7 +801,7 @@ def run_r11(backend_name="claude-cli", budget_usd=4.0, per_query=50, pages=3, as
                 passage = _with_data_sentences(text, passage)
                 ranked.append((sum(w.lower() in passage.lower() for w in hint.split()), c, pdf,
                                passage, where))
-            log(f"[r11] {q!r}: {len(found)} found, {len(new)} unseen, {len(ranked)} state E and nu")
+            log(f"[r{round_no}] {q!r}: {len(found)} found, {len(new)} unseen, {len(ranked)} state E and nu")
             ranked.sort(key=lambda t: -t[0])
             for _, c, pdf, passage, where in ranked[:assess_top]:
                 if new_ok() >= max_new or len(rec["carried"]) >= max_runs or cost() >= budget_usd:
@@ -810,14 +810,14 @@ def run_r11(backend_name="claude-cli", budget_usd=4.0, per_query=50, pages=3, as
                 a = CAP.assess_v2(req)
                 rec["candidates"].append({"query": q, "id": c["id"], "title": c["title"],
                                           "doi": c.get("doi"), "requirements": req, "assessment": a})
-                log(f"[r11] {c['id']} {c['title'][:60]!r}: {a['decision']}")
+                log(f"[r{round_no}] {c['id']} {c['title'][:60]!r}: {a['decision']}")
                 dim = req["size"].get("dimension") or 2
                 if not (a["feasible"] and dim == 3):
                     continue
                 before = existing_problem_keys()
                 res = autonomous.run(pdf=pdf, hint=a["feasible_cases"][0], backend_name=backend_name,
                                      budget_minutes=20.0, max_experiments=4,
-                                     chosen_by="search round 11 (frozen rule; 3D cases)", dim=3)
+                                     chosen_by=f"search round {round_no} (frozen rule; 3D cases)", dim=3)
                 rf = os.path.join(HERE, "autonomous_runs", c["id"], "run.json")
                 run = json.load(open(rf)) if os.path.exists(rf) else {}
                 refused = next((s["detail"] for s in run.get("steps", [])
@@ -832,16 +832,31 @@ def run_r11(backend_name="claude-cli", budget_usd=4.0, per_query=50, pages=3, as
                 rec["carried"].append(ent)
                 if dup:
                     rec["duplicates"].append({"id": c["id"], "same_as": dup})
-                log(f"[r11] carried {c['id']}: final {final} refused {refused} duplicate_of {dup}")
+                log(f"[r{round_no}] carried {c['id']}: final {final} refused {refused} duplicate_of {dup}")
     finally:
         llm_roles.make_backend = orig
         rec["llm_cost_usd"] = cost()
         os.makedirs(OUT, exist_ok=True)
-        json.dump(rec, open(os.path.join(OUT, f"round11_{stamp}.json"), "w"), indent=1, default=str)
-        log(f"[r11] {len(rec['readable'])} readable, {len(rec['data_screen_pass'])} pass the data "
+        json.dump(rec, open(os.path.join(OUT, f"round{round_no}_{stamp}.json"), "w"), indent=1, default=str)
+        log(f"[r{round_no}] {len(rec['readable'])} readable, {len(rec['data_screen_pass'])} pass the data "
             f"screen, {len(rec['candidates'])} assessed, {len(rec['carried'])} carried "
             f"({new_ok()} new with a verified quantity); LLM cost USD {cost():.2f}")
     return rec
+
+
+# 4 Dec (approved by Omar, about USD 1): the general-body (CSG) 3D definition on real papers. Queries
+# for 3D benchmarks whose bodies are boxes, cylinders and spheres combined; same rule as round 11.
+QUERIES_R12 = [
+    ('"cantilever" neo-Hookean three-dimensional', "cantilever three-dimensional neo-Hookean block"),
+    ('"block" "cylindrical hole" hyperelastic', "block cylindrical hole hyperelastic three-dimensional"),
+    ('"spherical cavity" hyperelastic', "spherical cavity hyperelastic block"),
+    ('"plate with a hole" three-dimensional hyperelastic', "plate hole three-dimensional hyperelastic"),
+]
+
+
+def run_r12(backend_name="claude-cli", budget_usd=1.0, log=print):
+    """Round 12 (pre-registered in search_round12_preregistration.json): general 3D bodies."""
+    return run_r11(backend_name, budget_usd=budget_usd, log=log, queries=QUERIES_R12, round_no=12)
 
 
 def _openalex_page(query, n, page):

@@ -15,8 +15,11 @@ REGISTRY = {
         "2D": (True, "geometry2d.py, pipeline2d.py"),
         "3D extruded section": (True, "geometry3d.py, geometry3d_nh.py (section x thickness, faces with "
                                       "their own conditions)"),
-        "3D general": (False, "a 3D geometry kernel and tetrahedral meshing of arbitrary solids (gmsh OCC "
-                              "import, revolved or CAD bodies), 3D corner/edge/vertex singularity analysis"),
+        # 4 Dec (before search round 12): general3d.py builds bodies from boxes, cylinders and spheres
+        "3D general": (True, "general3d.py (constructive solid geometry of boxes, cylinders and spheres, "
+                             "gmsh OpenCASCADE, quadratic tetrahedra, re-entrant and clamped-edge grading)"),
+        "3D CAD, revolved or swept body": (False, "CAD import or revolution/sweep in the general-body "
+                                                  "description; vertex singularity analysis"),
     },
     "geometry": {
         "straight edges": (True, "geometry2d.py"),
@@ -27,7 +30,8 @@ REGISTRY = {
                                          "and the corner analysis"),
         "elliptical or spline holes": (False, "ellipse/spline curves in geometry2d"),
         "cylindrical hole through the thickness": (True, "geometry3d.py (extruded circular hole)"),
-        "spherical or revolved surfaces": (False, "general 3D geometry (see dimension)"),
+        "spherical or cylindrical surfaces": (True, "general3d.py (spheres and cylinders, cut or added)"),
+        "revolved, toroidal or spline surfaces": (False, "revolved/spline shapes in general3d"),
         "notch with a small root radius": (True, "geometry2d.py if the notch is made of straight edges and "
                                                  "circular arcs as holes; a curved outer notch is not"),
     },
@@ -125,7 +129,8 @@ def assess(req):
     dim = req["size"].get("dimension") or 2
     # 30 Nov: the 3D problem definition from a paper exists for extruded sections
     # (definition3d.py); before, every 3D case was refused here as an automation gap. A general
-    # 3D body is still refused through the registry ("3D general").
+    # 3D body is still refused through the registry ("3D general"). 4 Dec: "3D general" is supported
+    # for bodies made of boxes, cylinders and spheres (general3d.py, definition3d.define3d_general).
     dofs = req["size"].get("dofs_in_paper") or 0
     # quadratic elements of this pipeline need roughly the paper's dofs for comparable accuracy;
     # the convergence ladder needs about 1 + 1/2^dim + ... = 2^dim / (2^dim - 1) of the finest
