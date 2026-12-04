@@ -26787,3 +26787,6 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   non-constant load). Same finding as round 11: the general-body definition step exists and is tested offline,
   but no real 3D paper found so far is within the pipeline's capabilities. Also: campaign.py reads the general-
   body MMS record (test_campaign_index_builds was failing).
+- 2026-12-04 17:22 (cluster time) E/F cluster job SUBMITTED by Omar as 3443560 (BatchGPU; both bundle md5 verified on the
+  cluster; folder ~/OMAR_ef). On return: step 4 of transfer/no_platform_EF_gpu.md (no_platform_compact), then
+  no_platform_score parse <paste> EF / BCD-torch-fem rows, score EF (EF1-EF5).
