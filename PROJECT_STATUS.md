@@ -5,6 +5,11 @@ It is the single source of truth for where things stand — more reliable than
 chat history, which resets between sessions. Update it whenever a task
 finishes or a new one starts.
 
+> ⏸️ **PAUSED 2026-12-05: the autonomous verification workflow (advisor programme of 30 Nov) is complete up to
+> this point and paused to return to the first paper (PFEM/Transolver manuscript).** Resume from
+> `verification_workflow/RESUME_POINT_2026-12-05.md` (state, documents, open items, cluster procedure).
+> Update PDF 14 pages (claims 150/150), email draft NOT sent, nothing running anywhere.
+
 > 🧭 **VERIFICATION FRAMEWORK — CURRENT STATE (updated 2026-11-17).** Code
 > and how-to: `Practical_Examples/omar_pfem/verification_agent/README.md`;
 > full history: the dated 2026-11-16/17 entries at the END of this file.
@@ -26839,3 +26844,4 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   and 6 + summary + next steps (1: extend choice to other targets and GPU FEM; 2: more classes) -> PDF 14 pages;
   claims 150/150; email draft (14 pages); master record. NOTHING RUNNING; all cluster jobs scored. Ready for the
   next large task.
+- 2026-12-05 PAUSED: resume point written (verification_workflow/RESUME_POINT_2026-12-05.md); switching to the first paper.
