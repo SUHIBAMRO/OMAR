@@ -26885,3 +26885,6 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   ||e||/||u||); Table 16's 5.25% = point7a_results/zeroshot_B1_neo_hookean.json 0.052473 (per-component mean); ratio
   1.42, inside the measured B1 band 1.36-1.71 -> both correct; the metric statement is already in the Nov main.tex,
   so status "corrected after submission" (now six of fourteen). Doc rev 24, PDF re-exported.
+- 2026-12-05 SENT by Omar: email to Professor Rabczuk with the 13-page plan (his own wording, Part C corrected to
+  "not raised by the reviewers" + "two points for your decision"). Waiting for his answers to the six questions.
+  Until then: only work that is needed under every answer (Part A); paper/main.tex stays untouched.
