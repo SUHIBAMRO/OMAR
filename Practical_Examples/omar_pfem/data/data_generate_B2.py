@@ -580,7 +580,7 @@ def main():
                              "pressure-loaded inner boundary) -- see generate_grid_Q4_ring's "
                              "docstring for the rationale.")
     parser.add_argument("--material", type=str, default="neo_hookean",
-                        choices=["neo_hookean", "mooney_rivlin", "arruda_boyce"])
+                        choices=["neo_hookean", "mooney_rivlin", "arruda_boyce", "arruda_boyce_ps"])
     parser.add_argument("--out_dir", type=str, default=None,
                         help="Override the default physics_training_data_B2_<material>_<num_index> dir name")
     parser.add_argument("--n_workers", type=int, default=1,

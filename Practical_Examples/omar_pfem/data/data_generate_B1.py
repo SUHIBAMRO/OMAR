@@ -441,7 +441,7 @@ def main():
     parser.add_argument("--Nx", type=int, default=21)
     parser.add_argument("--Ny", type=int, default=21)
     parser.add_argument("--material", type=str, default="neo_hookean",
-                        choices=["neo_hookean", "mooney_rivlin", "arruda_boyce"])
+                        choices=["neo_hookean", "mooney_rivlin", "arruda_boyce", "arruda_boyce_ps"])
     parser.add_argument("--out_dir", type=str, default=None,
                         help="Override the default physics_training_data_B1_<material>_<num_index> dir name")
     parser.add_argument("--n_workers", type=int, default=1,

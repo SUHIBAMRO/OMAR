@@ -14,6 +14,7 @@ import numpy as np
 from omar_pfem.data.material_models_jax import (
     mooney_rivlin_PK1_and_tangent,
     arruda_boyce_PK1_and_tangent,
+    arruda_boyce_plane_strain_PK1_and_tangent,
 )
 
 
@@ -90,6 +91,7 @@ MATERIALS = {
     "neo_hookean": (neo_hookean_PK1_and_tangent, E_nu_to_neo_hookean),
     "mooney_rivlin": (mooney_rivlin_PK1_and_tangent, E_nu_to_mooney_rivlin),
     "arruda_boyce": (arruda_boyce_PK1_and_tangent, E_nu_to_arruda_boyce),
+    "arruda_boyce_ps": (arruda_boyce_plane_strain_PK1_and_tangent, E_nu_to_arruda_boyce),
 }
 
 

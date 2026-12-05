@@ -61,7 +61,7 @@ def main():
     )
     parser.add_argument("--geometry", type=str, required=True, choices=["B1", "B2"])
     parser.add_argument("--material", type=str, required=True,
-                         choices=["neo_hookean", "mooney_rivlin", "arruda_boyce"])
+                         choices=["neo_hookean", "mooney_rivlin", "arruda_boyce", "arruda_boyce_ps"])
     parser.add_argument("--checkpoint", type=str, required=True,
                          help="Path to model_best.pt or model_final.pt from a normal training run")
     parser.add_argument("--dataset", type=str, required=True,

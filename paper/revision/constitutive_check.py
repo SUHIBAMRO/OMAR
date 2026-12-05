@@ -37,3 +37,10 @@ psi_AB3D_ps = mu*sum(ci/lm2**(i) * (Ib3**(i+1) - 3**(i+1)) for i, ci in enumerat
 m3 = moduli(psi_AB3D_ps)
 print("AB 3D plane strain (d=3):", [sp.simplify(m) for m in m3])
 print("AB shear factors 2D, 3D:", float(sp.simplify(moduli(psi_AB2D)[0]/mu)), float(sp.simplify(m3[0]/mu)))
+# --- 5 Dec 2026: the IMPLEMENTED volumetric terms (materials_torch.py / data/material_models_jax.py) differ from
+# the printed Eqs. (6)-(7): MR uses (lambda/2)(J-1)^2, AB uses (kappa/2)(J-1)^2 with kappa = lambda + 2 mu/3.
+kap = lam + sp.Rational(2, 3)*mu
+psi_AB_code = mu*sum(ci/lm2**(i) * (Ib2**(i+1) - 2**(i+1)) for i, ci in enumerate(cs)) + kap/2*(J-1)**2
+psi_MR_code = lam/2*(J-1)**2 - 2*(c1+c2)*sp.log(J) + c1*(I1-2) + c2*(J**2-1)
+print("AB 2D as implemented:", [sp.nsimplify(m) for m in moduli(psi_AB_code)])        # (1.0916 mu, lambda - 0.4250 mu)
+print("MR 2D as implemented:", [sp.simplify(m.subs({c1: 3*mu/4, c2: mu/4})) for m in moduli(psi_MR_code)])

@@ -1,0 +1,12 @@
+Subject: CAS-D-26-02380: correction to the planned-revision document
+
+Dear Professor Rabczuk,
+
+While preparing the evaluations, I found one error in the document I sent you today. Under Reviewer 4, comment 5, the small-strain moduli given for Arruda-Boyce were computed from Eq. (7) as printed in the submitted manuscript, but the code that produced all results uses a different volumetric term. The correct values are an effective shear modulus of 1.09 mu and an effective Lame constant of lambda - 0.42 mu (1.05 E and nu = 0.25 at a nominal nu = 0.3), not lambda - 1.09 mu (0.95 E, nu = 0.14). The other rows of the table are unchanged.
+
+The same check showed that the volumetric terms printed in Eqs. (6) and (7) differ from the implementation: the code uses (lambda/2)(J - 1)^2 for Mooney-Rivlin and (kappa/2)(J - 1)^2 with kappa = lambda + 2 mu/3 for Arruda-Boyce, instead of (lambda/2)(ln J)^2. The results themselves are not affected; I would correct the two equations to the implemented forms as part of this comment. The corrected document is attached.
+
+I apologise for the oversight.
+
+Best regards,
+Omar

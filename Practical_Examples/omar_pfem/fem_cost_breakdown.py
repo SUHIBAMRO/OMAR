@@ -281,7 +281,7 @@ def main():
     parser = argparse.ArgumentParser("Exact CPU vs. GPU FEM cost breakdown")
     parser.add_argument("--geometry", type=str, required=True, choices=["B1", "B2"])
     parser.add_argument("--material", type=str, default="neo_hookean",
-                         choices=["neo_hookean", "mooney_rivlin", "arruda_boyce"])
+                         choices=["neo_hookean", "mooney_rivlin", "arruda_boyce", "arruda_boyce_ps"])
     parser.add_argument("--N", type=int, default=21, help="Mesh resolution (21 = this study's mesh)")
     parser.add_argument("--n_repeats", type=int, default=5,
                          help="Timed repeats (median reported); each regenerates a fresh random "

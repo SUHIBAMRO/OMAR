@@ -1043,7 +1043,7 @@ def main():
     parser.add_argument("--R_out", type=float, default=2.0)
 
     parser.add_argument("--material", type=str, default="neo_hookean",
-                         choices=["neo_hookean", "mooney_rivlin", "arruda_boyce"])
+                         choices=["neo_hookean", "mooney_rivlin", "arruda_boyce", "arruda_boyce_ps"])
 
     parser.add_argument("--mode", type=str, default="plane_strain", choices=["plane_stress", "plane_strain"])
 

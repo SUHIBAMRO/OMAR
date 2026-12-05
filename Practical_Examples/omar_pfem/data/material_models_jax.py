@@ -65,6 +65,20 @@ def psi_arruda_boyce(F, mu_ab, N_ab, kappa_ab):
     return strain_energy
 
 
+def psi_arruda_boyce_plane_strain(F, mu_ab, N_ab, kappa_ab):
+    """3D Arruda-Boyce under plane strain, F3 = diag(F, 1): see materials_torch's function of the same model."""
+    I1, I2, J = _invariants(F)
+    I1_bar = (I1 + 1.0) * J ** (-2.0 / 3.0)
+    alpha = [1 / 2, 1 / 20, 11 / 1050, 19 / 7000, 519 / 673750]
+    strain_energy = 0.0
+    i1_bar_pow = I1_bar
+    for k, a in enumerate(alpha, start=1):
+        strain_energy = strain_energy + mu_ab * a / (N_ab ** (k - 1)) * (i1_bar_pow - 3.0 ** k)
+        i1_bar_pow = i1_bar_pow * I1_bar
+    strain_energy = strain_energy + kappa_ab / 2 * (J - 1) ** 2
+    return strain_energy
+
+
 def _make_P_and_A(psi_fn, n_params):
     """psi_fn(F, *params) -> scalar. Returns a numpy-in/numpy-out function
     computing (P, A) = (dpsi/dF, d^2psi/dF^2), JIT-compiled once (params
@@ -88,6 +102,7 @@ def _make_P_and_A(psi_fn, n_params):
 
 _mr_P_and_A = _make_P_and_A(psi_mooney_rivlin, 4)
 _ab_P_and_A = _make_P_and_A(psi_arruda_boyce, 3)
+_abps_P_and_A = _make_P_and_A(psi_arruda_boyce_plane_strain, 3)
 
 
 def mooney_rivlin_PK1_and_tangent(F, c, c1, c2, d):
@@ -102,3 +117,10 @@ def arruda_boyce_PK1_and_tangent(F, mu_ab, N_ab, kappa_ab):
     if J <= 0:
         raise ValueError(f"Nonphysical J={J} (det(F) <= 0).")
     return _ab_P_and_A(F, mu_ab, N_ab, kappa_ab)
+
+
+def arruda_boyce_plane_strain_PK1_and_tangent(F, mu_ab, N_ab, kappa_ab):
+    J = np.linalg.det(F)
+    if J <= 0:
+        raise ValueError(f"Nonphysical J={J} (det(F) <= 0).")
+    return _abps_P_and_A(F, mu_ab, N_ab, kappa_ab)

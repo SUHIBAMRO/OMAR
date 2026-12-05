@@ -53,6 +53,26 @@ def arruda_boyce_energy_density_vectorized(F, mu_ab, N_ab, kappa_ab, dtype=torch
     return psi
 
 
+def arruda_boyce_plane_strain_energy_density_vectorized(F, mu_ab, N_ab, kappa_ab, dtype=torch.float32):
+    """Three-dimensional Arruda-Boyce density evaluated under plane strain, F3 = diag(F, 1) (added 5 Dec 2026
+    for the revision, Reviewer 4 comment 5): I1(3D) = I1(2D) + 1, J(3D) = J(2D), I1_bar = J^(-2/3) I1(3D),
+    reference values 3^k. Same coefficients, same N, same calibration and the same volumetric term
+    kappa/2 (J-1)^2 as 'arruda_boyce', so the only change is the plane-strain kinematics of the 3D model."""
+    J = F[:, 0, 0] * F[:, 1, 1] - F[:, 0, 1] * F[:, 1, 0]
+    J = torch.clamp(J, min=1e-8)
+    I1 = torch.sum(F ** 2, dim=(1, 2)) + 1.0
+    I1_bar = I1 * J ** (-2.0 / 3.0)
+    I1_bar = torch.clamp(I1_bar, max=3.0 * N_ab - 1e-3)
+    alpha = [1 / 2, 1 / 20, 11 / 1050, 19 / 7000, 519 / 673750]
+    psi = torch.zeros_like(I1_bar)
+    i1_bar_pow = I1_bar
+    for k, a in enumerate(alpha, start=1):
+        psi = psi + mu_ab * a / (N_ab ** (k - 1)) * (i1_bar_pow - 3.0 ** k)
+        i1_bar_pow = i1_bar_pow * I1_bar
+    psi = psi + kappa_ab / 2 * (J - 1) ** 2
+    return psi
+
+
 def E_nu_to_neo_hookean(E, nu, mode="plane_strain"):
     if mode == "plane_strain":
         mu = E / (2.0 * (1.0 + nu))
@@ -93,6 +113,7 @@ MATERIALS = {
     "neo_hookean": (neo_hookean_energy_density_vectorized, E_nu_to_neo_hookean),
     "mooney_rivlin": (mooney_rivlin_energy_density_vectorized, E_nu_to_mooney_rivlin),
     "arruda_boyce": (arruda_boyce_energy_density_vectorized, E_nu_to_arruda_boyce),
+    "arruda_boyce_ps": (arruda_boyce_plane_strain_energy_density_vectorized, E_nu_to_arruda_boyce),
 }
 
 
