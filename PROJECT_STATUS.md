@@ -26921,3 +26921,5 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   guess, 1 step) 3.04 its, 0.58 s; 0 failures; warm1 = cold4 to 1.3e-11. Reading: most of the 4x comes from dropping
   load steps (possible here because class A is mildly nonlinear); the operator itself saves ~19% of iterations
   (3.76 -> 3.04). Worth testing on strongly nonlinear cases where cold1 fails (larger loads, near-incompressible).
+- 2026-12-05 PARKED (Omar: "save it to look at later"): warm-start idea + first result + B3 test plan +
+  submodelling idea written to IDEAS_FOR_LATER.md (repo root). Resume after the revision.
