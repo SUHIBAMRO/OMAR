@@ -26888,3 +26888,24 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
 - 2026-12-05 SENT by Omar: email to Professor Rabczuk with the 13-page plan (his own wording, Part C corrected to
   "not raised by the reviewers" + "two points for your decision"). Waiting for his answers to the six questions.
   Until then: only work that is needed under every answer (Part A); paper/main.tex stays untouched.
+- 2026-12-05 REVISION CLUSTER JOBS PREPARED (Omar: prepare everything that might be needed, so results are ready
+  whatever the professor decides). Bundle transfer/revision_2026_12.tar.gz (md5 4de8d4c3b6f3431ac53a9e6c0d7cae16),
+  guide transfer/revision_2026_12.md, folder ~/OMAR_rev, outputs in /scratch/gole3157/pfem_run/{revision_2026_12,ab_ps}.
+  (1) revision_b3_gpu_job.sh -> omar_pfem/revision_b3_eval.py: R4.7 operator on the 6,840 mesh through the SAME
+  transfer + formula as the FEM ladder (compute_one_resolution_vs_fine) vs 43,400 and 950,400, plus fine-node query
+  on the same samples, timing at 7,980 / 47,232 / 979,700 nodes and Q20 nodes, FEM 6,840 time on the same GPU;
+  R4.3 maps (Gauss points of the theta=0 element layer around the groove; refs 950,400 and Q20; PI, local refine
+  seed 1, DD200, DD hybrid; query and transfer; FEM 6,840 transferred) -> maps.npz + revision_b3_figures.py;
+  D.2 element-avg / element-max von Mises rel L2, region and body, same mesh and vs 950,400 / Q20, all 11 ckpts.
+  Then efficient_cpu_fem.py (C.16): element-level autodiff P/A + sparse assembly + SuperLU; identical to the
+  original CPU solver to 5e-14; locally 0.6-0.9 s vs 25-62 s. (2)/(3) revision_ab_ps_B{1,2}_job.sh: new material
+  key arruda_boyce_ps (3D AB under plane strain, same coefficients, same kappa/2 (J-1)^2; checked: stress-free,
+  mu_eff 1.1483 mu, lam_eff lam - 0.0989 mu, JAX = torch to 7e-16), 1,000 samples + paper protocol training.
+  Local end-to-end tests passed (small meshes, random checkpoints). Print: python -m omar_pfem.revision_compact ...
+- 2026-12-05 ERROR FOUND in the plan sent today (comment 4.5 table): AB moduli were computed from the PRINTED Eq. (7)
+  ((lambda/2)(ln J)^2), but the code uses (kappa/2)(J-1)^2, kappa = lambda + 2mu/3 -> AB (1.09 mu, lambda - 0.42 mu),
+  1.05 E, nu 0.25 at nu 0.3 (not lambda - 1.09 mu, 0.95 E, 0.14). MR code uses (lambda/2)(J-1)^2: moduli unchanged.
+  Eqs. (6)-(7) print volumetric terms that differ from the code -> to be corrected under 4.5. Doc fixed (rev 25),
+  PDF re-exported (13 pages); correction email draft paper/revision/2026-12-05_correction_email_DRAFT.txt (NOT SENT;
+  Omar sends). constitutive_check.py extended with the implemented forms. NOTE: 2026-12-05_revision_analysis.md still
+  has the old AB values (internal file).

@@ -36,7 +36,7 @@ def b3(out_dir):
             q = r["r47_fine_node_query"][tag]
             print(f"R47 {k} {tag} P d {pc(p['mean_disp_rel_l2_vs_950400'])} h {pc(p['mean_H1_seminorm_rel_vs_950400'])} "
                   f"e {pc(p['mean_energy_rel_vs_950400'])} m {pc(p['mean_reaction_moment_y_rel_vs_950400'])} "
-                  f"et {pc(p['mean_energy_transferred_integrated_on_reference'])} "
+                  f"et {pc(p['mean_energy_rel_transferred_integrated_on_reference'])} "
                   f"mt {pc(p['mean_reaction_moment_y_rel_transferred_integrated_on_reference'])} "
                   f"rg {pc(p['mean_region_cauchy_field_rel_vs_950400'])} | Q d {pc(q['mean_disp_rel_l2_fine_combined'])} "
                   f"h {pc(q['mean_H1_seminorm_rel_fine'])} e {pc(q['mean_rel_err_energy_fine'])} "
