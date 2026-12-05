@@ -26878,3 +26878,10 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   "compared element by element"; 3.1 regional stress "62.4% -> 29.8% one seed, three-seed mean 31.35% (16.95-47.33%)".
   Doc rev 22; PDF re-exported (12 pages, no "Timon", no Arabic). Email draft
   paper/revision/2026-12-05_email_to_Rabczuk_DRAFT.txt aligned (Part B dates, "text and figures"). NOT SENT; Omar sends.
+- 2026-12-05 Part C items 3 and 9 checked at source (Omar's request before sending). Item 3: Table 1 timings
+  (Report of 4 Oct, section 4.2, Table 4a) were measured on N = 21; fem_cost_breakdown.py and
+  generate_grid_Q4_ring(N, N) give 441 nodes for B1 and B2; "625" (= N = 25) entered in commit c29d832 with no source
+  -> correct to 441. Item 9: 3.69% = point2_results/pareto_B1_neo_hookean.json N=37 operator 0.036882 (combined
+  ||e||/||u||); Table 16's 5.25% = point7a_results/zeroshot_B1_neo_hookean.json 0.052473 (per-component mean); ratio
+  1.42, inside the measured B1 band 1.36-1.71 -> both correct; the metric statement is already in the Nov main.tex,
+  so status "corrected after submission" (now six of fourteen). Doc rev 24, PDF re-exported.
