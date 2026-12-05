@@ -26909,3 +26909,5 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   PDF re-exported (13 pages); correction email draft paper/revision/2026-12-05_correction_email_DRAFT.txt (NOT SENT;
   Omar sends). constitutive_check.py extended with the implemented forms. NOTE: 2026-12-05_revision_analysis.md still
   has the old AB values (internal file).
+- 2026-12-05 14:38 (cluster time) revision_b3_gpu_job.sh SUBMITTED by Omar as job 3470922 (bundle md5 verified,
+  ~/OMAR_rev; caches q20_41_25_50, 43400, 950400 present). AB plane-strain jobs B1/B2 next.
