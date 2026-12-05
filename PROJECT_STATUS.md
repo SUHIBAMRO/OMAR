@@ -26845,3 +26845,19 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   claims 150/150; email draft (14 pages); master record. NOTHING RUNNING; all cluster jobs scored. Ready for the
   next large task.
 - 2026-12-05 PAUSED: resume point written (verification_workflow/RESUME_POINT_2026-12-05.md); switching to the first paper.
+
+## 2026-12-05 PAPER REVISION STARTED (CAS-D-26-02380, Computers & Structures, MAJOR REVISION, due 1 Jan 2027)
+- Inputs saved in paper/revision/inputs/ (reviews R2/R4, R3 report, submitted PDF of 17 Oct, arXiv 2612.04257
+  Crashtral paper sent by Professor Rabczuk). His guidance (email 5 Dec): response letter FIRST, he reviews, then
+  corrections; include all requested references; one significantly more complex problem OR state the limitations;
+  optional Crashtral-style QoI comparison.
+- Full analysis: paper/revision/2026-12-05_revision_analysis.md (every comment -> action type; constitutive check
+  paper/revision/constitutive_check.py: NH exact plane-strain reduction; MR (Eq. 6) == plane-strain 3D MR with
+  C10 = c1 - c2 = mu/2, C01 = c2 = mu/4 (difference exactly 0), lin. moduli (1.5 mu, lambda + mu); AB (d = 2) is an
+  intrinsically 2D model, lin. (1.0916 mu, lambda - 1.0916 mu) -> nu_eff ~0.14 at nu 0.3; 13 further issues found
+  in the current main.tex (Pade, 441/625, 43.6 GB reserved vs allocated, 375-1,050 epochs, Fig. 24 caption, 3.69%,
+  4.13x, increments 11/21, population SD, "stress-concentrating", production-mesh 828%, locking, slow CPU baseline).
+- KEY: paper/main.tex is the POST-submission version (Nov corrections: B3 vs 950,400 ref 2.78/5.33/1.38%, Q20 groove
+  >1,700%, stress fix) -> revision base = current main.tex. R4.7 (fine-mesh query vs production timing) is STILL
+  present in it -> needs a cluster computation.
+- Next: decisions (analysis Sec. 6), then the response letter draft for Professor Rabczuk.
