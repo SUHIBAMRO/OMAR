@@ -26869,3 +26869,12 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   (include?); Part C 14 inconsistencies (5 already corrected after submission) + 2 decisions; Part D the 5 Dec
   suggestions with checked Crashtral facts; 6 questions. paper/main.tex NOT touched. Next: Omar sends it to the
   professor; after his answers, the response letter and the edits.
+- 2026-12-05 Precision check of the plan doc and email (Omar: "check every number before I send"). Every number
+  re-checked against the submitted PDF text, the reviews, main.tex and the Crashtral paper: no wrong number found.
+  Wording/date corrections only: Part B dates (B.2 requested 20 Oct, B.1 4 Nov, B.3 12 Nov -> "October and
+  November"); "text and figures only"; groove = smooth, finite radius, not a geometric singularity; 4.6 keeps the
+  stated purpose of the scaling; 146-173% stated against the 950,400 reference; "do not converge satisfactorily";
+  Part C item 16 "per sample on the N = 21 mesh"; D.1 professor's email "foresees" the benchmark set; D.2
+  "compared element by element"; 3.1 regional stress "62.4% -> 29.8% one seed, three-seed mean 31.35% (16.95-47.33%)".
+  Doc rev 22; PDF re-exported (12 pages, no "Timon", no Arabic). Email draft
+  paper/revision/2026-12-05_email_to_Rabczuk_DRAFT.txt aligned (Part B dates, "text and figures"). NOT SENT; Omar sends.
