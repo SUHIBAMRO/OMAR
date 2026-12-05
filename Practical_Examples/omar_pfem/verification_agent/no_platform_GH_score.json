@@ -1,0 +1,470 @@
+{
+ "preregistration_frozen": "2026-12-04T21:48:41.934422",
+ "classes": {
+  "G_nh_stepped_plate": {
+   "class": "G_nh_stepped_plate",
+   "result_md5": "cb2c64905cb544842e23af27852c03cb",
+   "gpu": "NVIDIA A100-PCIE-40GB",
+   "generation_cpu_seconds_train": 429.6038404200008,
+   "fem_by_level": {
+    "cpu (scikit-fem + PARDISO)": {
+     "2": [
+      0.012485493509246033,
+      0.15711553952000032
+     ],
+     "3": [
+      0.005650408873937851,
+      0.23487016528000054
+     ],
+     "4": [
+      0.002947759214349233,
+      0.32979395795999833
+     ],
+     "6": [
+      0.0010151990058449361,
+      0.5468121217599997
+     ],
+     "8": [
+      0.0004395444584861892,
+      0.7181004301200014
+     ]
+    },
+    "tensormesh_newton_cudss": {
+     "2": [
+      0.012485,
+      0.3165
+     ],
+     "3": [
+      0.0056504,
+      0.2513
+     ],
+     "4": [
+      0.0029476,
+      0.2648
+     ],
+     "6": [
+      0.0010151,
+      0.2865
+     ],
+     "8": [
+      0.00043954,
+      0.3103
+     ]
+    },
+    "tensormesh_newton_scipy_lu": {
+     "2": [
+      0.012485,
+      0.07628
+     ],
+     "3": [
+      0.0056504,
+      0.08119
+     ],
+     "4": [
+      0.0029476,
+      0.08875
+     ],
+     "6": [
+      0.0010151,
+      0.1055
+     ],
+     "8": [
+      0.00043954,
+      0.1326
+     ]
+    },
+    "torchfem_direct": {
+     "2": [
+      0.012489,
+      0.8353
+     ],
+     "3": [
+      0.0056508,
+      0.8479
+     ],
+     "4": [
+      0.002948,
+      0.8573
+     ],
+     "6": [
+      0.0010152,
+      0.8886
+     ],
+     "8": [
+      0.00043956,
+      0.9225
+     ]
+    }
+   },
+   "architectures": {
+    "deeponet": {
+     "mean_rel_L2_per_seed": [
+      0.0093743,
+      0.0098263
+     ],
+     "best_seed": 0,
+     "mean_rel_L2": 0.0093743,
+     "qoi_mean_rel": {
+      "u_right_bottom": 0.003559
+     },
+     "train_seconds": 129.7,
+     "inference_total_seconds": 0.0007376,
+     "matched": {
+      "cpu (scikit-fem + PARDISO)": {
+       "level": 3,
+       "seconds": 0.23487016528000054,
+       "mean_rel_L2": 0.005650408873937851,
+       "break_even_queries": 2388.834034048728
+      },
+      "tensormesh_newton_cudss": {
+       "level": 3,
+       "seconds": 0.2513,
+       "mean_rel_L2": 0.0056504,
+       "break_even_queries": 2232.193818465982
+      },
+      "tensormesh_newton_scipy_lu": {
+       "level": 3,
+       "seconds": 0.08119,
+       "mean_rel_L2": 0.0056504,
+       "break_even_queries": 6951.9845327174935
+      },
+      "torchfem_direct": {
+       "level": 3,
+       "seconds": 0.8479,
+       "mean_rel_L2": 0.0056508,
+       "break_even_queries": 660.2085272198115
+      }
+     }
+    },
+    "fno_masked": {
+     "mean_rel_L2_per_seed": [
+      0.011019,
+      0.011548
+     ],
+     "best_seed": 0,
+     "mean_rel_L2": 0.011019,
+     "qoi_mean_rel": {
+      "u_right_bottom": 0.009926
+     },
+     "train_seconds": 18.3,
+     "inference_total_seconds": 0.002802,
+     "matched": {
+      "cpu (scikit-fem + PARDISO)": {
+       "level": 3,
+       "seconds": 0.23487016528000054,
+       "mean_rel_L2": 0.005650408873937851,
+       "break_even_queries": 1930.0529216473312
+      },
+      "tensormesh_newton_cudss": {
+       "level": 3,
+       "seconds": 0.2513,
+       "mean_rel_L2": 0.0056504,
+       "break_even_queries": 1802.4444479231252
+      },
+      "tensormesh_newton_scipy_lu": {
+       "level": 3,
+       "seconds": 0.08119,
+       "mean_rel_L2": 0.0056504,
+       "break_even_queries": 5713.933770730224
+      },
+      "torchfem_direct": {
+       "level": 3,
+       "seconds": 0.8479,
+       "mean_rel_L2": 0.0056508,
+       "break_even_queries": 530.0022487569498
+      }
+     }
+    },
+    "transolver": {
+     "mean_rel_L2_per_seed": [
+      0.0085976,
+      0.0080616
+     ],
+     "best_seed": 1,
+     "mean_rel_L2": 0.0080616,
+     "qoi_mean_rel": {
+      "u_right_bottom": 0.004917
+     },
+     "train_seconds": 808.1,
+     "inference_total_seconds": 0.005247,
+     "matched": {
+      "cpu (scikit-fem + PARDISO)": {
+       "level": 3,
+       "seconds": 0.23487016528000054,
+       "mean_rel_L2": 0.005650408873937851,
+       "break_even_queries": 5390.152334633813
+      },
+      "tensormesh_newton_cudss": {
+       "level": 3,
+       "seconds": 0.2513,
+       "mean_rel_L2": 0.0056504,
+       "break_even_queries": 5030.232675155355
+      },
+      "tensormesh_newton_scipy_lu": {
+       "level": 3,
+       "seconds": 0.08119,
+       "mean_rel_L2": 0.0056504,
+       "break_even_queries": 16297.800197779923
+      },
+      "torchfem_direct": {
+       "level": 3,
+       "seconds": 0.8479,
+       "mean_rel_L2": 0.0056508,
+       "break_even_queries": 1468.8179362323526
+      }
+     }
+    }
+   }
+  },
+  "H_nh_beam_hole": {
+   "class": "H_nh_beam_hole",
+   "result_md5": "5c8d386c8a39aec64b1f184d94d729c1",
+   "gpu": "NVIDIA A100-PCIE-40GB",
+   "generation_cpu_seconds_train": 1966.385211791998,
+   "fem_by_level": {
+    "cpu (scikit-fem + PARDISO)": {
+     "2": [
+      0.02240191062279898,
+      0.21031893571996987
+     ],
+     "3": [
+      0.013404503544571815,
+      0.27785918232000767
+     ],
+     "4": [
+      0.009588145160587298,
+      0.334159297519991
+     ],
+     "6": [
+      0.0049157304598516395,
+      0.49216754699999
+     ],
+     "8": [
+      0.0027470483402714284,
+      0.7190777619600339
+     ]
+    },
+    "tensormesh_newton_cudss": {
+     "2": [
+      0.022402,
+      0.3498
+     ],
+     "3": [
+      0.013404,
+      0.3002
+     ],
+     "4": [
+      0.0095885,
+      0.3095
+     ],
+     "6": [
+      0.004916,
+      0.332
+     ],
+     "8": [
+      0.0027471,
+      0.3577
+     ]
+    },
+    "tensormesh_newton_scipy_lu": {
+     "2": [
+      0.022402,
+      0.08998
+     ],
+     "3": [
+      0.013404,
+      0.09446
+     ],
+     "4": [
+      0.0095885,
+      0.09934
+     ],
+     "6": [
+      0.004916,
+      0.1151
+     ],
+     "8": [
+      0.0027471,
+      0.1387
+     ]
+    },
+    "torchfem_direct": {
+     "2": [
+      0.022391,
+      0.8405
+     ],
+     "3": [
+      0.0134,
+      0.8479
+     ],
+     "4": [
+      0.0095855,
+      0.8537
+     ],
+     "6": [
+      0.004915,
+      0.8771
+     ],
+     "8": [
+      0.0027465,
+      0.9069
+     ]
+    }
+   },
+   "architectures": {
+    "deeponet": {
+     "mean_rel_L2_per_seed": [
+      0.0064561,
+      0.0069563
+     ],
+     "best_seed": 0,
+     "mean_rel_L2": 0.0064561,
+     "qoi_mean_rel": {
+      "v_tip": 0.004159
+     },
+     "train_seconds": 125.1,
+     "inference_total_seconds": 0.000842,
+     "matched": {
+      "cpu (scikit-fem + PARDISO)": {
+       "level": 6,
+       "seconds": 0.49216754699999,
+       "mean_rel_L2": 0.0049157304598516395,
+       "break_even_queries": 4256.8216217587415
+      },
+      "tensormesh_newton_cudss": {
+       "level": 6,
+       "seconds": 0.332,
+       "mean_rel_L2": 0.004916,
+       "break_even_queries": 6315.671708948593
+      },
+      "tensormesh_newton_scipy_lu": {
+       "level": 6,
+       "seconds": 0.1151,
+       "mean_rel_L2": 0.004916,
+       "break_even_queries": 18304.934549808313
+      },
+      "torchfem_direct": {
+       "level": 6,
+       "seconds": 0.8771,
+       "mean_rel_L2": 0.004915,
+       "break_even_queries": 2386.837223502665
+      }
+     }
+    },
+    "fno_masked": {
+     "mean_rel_L2_per_seed": [
+      0.0070731,
+      0.0059286
+     ],
+     "best_seed": 1,
+     "mean_rel_L2": 0.0059286,
+     "qoi_mean_rel": {
+      "v_tip": 0.006683
+     },
+     "train_seconds": 16.0,
+     "inference_total_seconds": 0.003601,
+     "matched": {
+      "cpu (scikit-fem + PARDISO)": {
+       "level": 6,
+       "seconds": 0.49216754699999,
+       "mean_rel_L2": 0.0049157304598516395,
+       "break_even_queries": 4057.554132522378
+      },
+      "tensormesh_newton_cudss": {
+       "level": 6,
+       "seconds": 0.332,
+       "mean_rel_L2": 0.004916,
+       "break_even_queries": 6036.514154403631
+      },
+      "tensormesh_newton_scipy_lu": {
+       "level": 6,
+       "seconds": 0.1151,
+       "mean_rel_L2": 0.004916,
+       "break_even_queries": 17779.39902413473
+      },
+      "torchfem_direct": {
+       "level": 6,
+       "seconds": 0.8771,
+       "mean_rel_L2": 0.004915,
+       "break_even_queries": 2269.476223546905
+      }
+     }
+    },
+    "transolver": {
+     "mean_rel_L2_per_seed": [
+      0.011857,
+      0.0077121
+     ],
+     "best_seed": 1,
+     "mean_rel_L2": 0.0077121,
+     "qoi_mean_rel": {
+      "v_tip": 0.005723
+     },
+     "train_seconds": 780.5,
+     "inference_total_seconds": 0.008057,
+     "matched": {
+      "cpu (scikit-fem + PARDISO)": {
+       "level": 6,
+       "seconds": 0.49216754699999,
+       "mean_rel_L2": 0.0049157304598516395,
+       "break_even_queries": 5674.086691178935
+      },
+      "tensormesh_newton_cudss": {
+       "level": 6,
+       "seconds": 0.332,
+       "mean_rel_L2": 0.004916,
+       "break_even_queries": 8479.5325467505
+      },
+      "tensormesh_newton_scipy_lu": {
+       "level": 6,
+       "seconds": 0.1151,
+       "mean_rel_L2": 0.004916,
+       "break_even_queries": 25661.51183909268
+      },
+      "torchfem_direct": {
+       "level": 6,
+       "seconds": 0.8771,
+       "mean_rel_L2": 0.004915,
+       "break_even_queries": 3160.8162217427653
+      }
+     }
+    }
+   }
+  }
+ },
+ "GH1": {
+  "best": {
+   "G_nh_stepped_plate": [
+    "transolver",
+    0.0080616
+   ],
+   "H_nh_beam_hole": [
+    "fno_masked",
+    0.0059286
+   ]
+  },
+  "confirmed": true
+ },
+ "GH2": {
+  "best_arch": {
+   "G_nh_stepped_plate": "transolver",
+   "H_nh_beam_hole": "fno_masked"
+  },
+  "confirmed": false
+ },
+ "GH3": {
+  "solved": [
+   "2: 25/25",
+   "3: 25/25",
+   "4: 25/25",
+   "6: 25/25",
+   "8: 25/25",
+   "2: 25/25",
+   "3: 25/25",
+   "4: 25/25",
+   "6: 25/25",
+   "8: 25/25"
+  ],
+  "confirmed": true
+ }
+}

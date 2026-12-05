@@ -1,0 +1,416 @@
+{
+ "G_nh_stepped_plate": {
+  "class": "G_nh_stepped_plate",
+  "result_md5": "cb2c64905cb544842e23af27852c03cb",
+  "gpu": "NVIDIA A100-PCIE-40GB",
+  "runs": [
+   {
+    "arch": "deeponet",
+    "seed": 0,
+    "n_param": 149634,
+    "train_seconds": 129.7,
+    "mean_rel_L2": 0.0093743,
+    "median_rel_L2": 0.0079715,
+    "inference_model_seconds_mean": 0.0006842,
+    "inference_total_seconds_mean": 0.0007376,
+    "qoi_mean_rel": {
+     "u_right_bottom": 0.003559
+    }
+   },
+   {
+    "arch": "deeponet",
+    "seed": 1,
+    "n_param": 149634,
+    "train_seconds": 129.5,
+    "mean_rel_L2": 0.0098263,
+    "median_rel_L2": 0.0090559,
+    "inference_model_seconds_mean": 0.0006887,
+    "inference_total_seconds_mean": 0.0007421,
+    "qoi_mean_rel": {
+     "u_right_bottom": 0.005677
+    }
+   },
+   {
+    "arch": "fno_masked",
+    "seed": 0,
+    "n_param": 2106114,
+    "train_seconds": 18.3,
+    "mean_rel_L2": 0.011019,
+    "median_rel_L2": 0.010616,
+    "inference_model_seconds_mean": 0.00209,
+    "inference_total_seconds_mean": 0.002802,
+    "qoi_mean_rel": {
+     "u_right_bottom": 0.009926
+    }
+   },
+   {
+    "arch": "fno_masked",
+    "seed": 1,
+    "n_param": 2106114,
+    "train_seconds": 16.1,
+    "mean_rel_L2": 0.011548,
+    "median_rel_L2": 0.01054,
+    "inference_model_seconds_mean": 0.002094,
+    "inference_total_seconds_mean": 0.002815,
+    "qoi_mean_rel": {
+     "u_right_bottom": 0.01144
+    }
+   },
+   {
+    "arch": "transolver",
+    "seed": 0,
+    "n_param": 457418,
+    "train_seconds": 785.1,
+    "mean_rel_L2": 0.0085976,
+    "median_rel_L2": 0.0078988,
+    "inference_model_seconds_mean": 0.005162,
+    "inference_total_seconds_mean": 0.005221,
+    "qoi_mean_rel": {
+     "u_right_bottom": 0.006425
+    }
+   },
+   {
+    "arch": "transolver",
+    "seed": 1,
+    "n_param": 457418,
+    "train_seconds": 808.1,
+    "mean_rel_L2": 0.0080616,
+    "median_rel_L2": 0.0069193,
+    "inference_model_seconds_mean": 0.005192,
+    "inference_total_seconds_mean": 0.005247,
+    "qoi_mean_rel": {
+     "u_right_bottom": 0.004917
+    }
+   }
+  ],
+  "fem_gpu_by_level": [
+   {
+    "impl": "tensormesh_newton_cudss",
+    "n": 2,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.012485,
+    "mean_seconds": 0.3165
+   },
+   {
+    "impl": "tensormesh_newton_cudss",
+    "n": 3,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.0056504,
+    "mean_seconds": 0.2513
+   },
+   {
+    "impl": "tensormesh_newton_cudss",
+    "n": 4,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.0029476,
+    "mean_seconds": 0.2648
+   },
+   {
+    "impl": "tensormesh_newton_cudss",
+    "n": 6,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.0010151,
+    "mean_seconds": 0.2865
+   },
+   {
+    "impl": "tensormesh_newton_cudss",
+    "n": 8,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.00043954,
+    "mean_seconds": 0.3103
+   },
+   {
+    "impl": "tensormesh_newton_scipy_lu",
+    "n": 2,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.012485,
+    "mean_seconds": 0.07628
+   },
+   {
+    "impl": "tensormesh_newton_scipy_lu",
+    "n": 3,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.0056504,
+    "mean_seconds": 0.08119
+   },
+   {
+    "impl": "tensormesh_newton_scipy_lu",
+    "n": 4,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.0029476,
+    "mean_seconds": 0.08875
+   },
+   {
+    "impl": "tensormesh_newton_scipy_lu",
+    "n": 6,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.0010151,
+    "mean_seconds": 0.1055
+   },
+   {
+    "impl": "tensormesh_newton_scipy_lu",
+    "n": 8,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.00043954,
+    "mean_seconds": 0.1326
+   },
+   {
+    "impl": "torchfem_direct",
+    "n": 2,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.012489,
+    "mean_seconds": 0.8353
+   },
+   {
+    "impl": "torchfem_direct",
+    "n": 3,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.0056508,
+    "mean_seconds": 0.8479
+   },
+   {
+    "impl": "torchfem_direct",
+    "n": 4,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.002948,
+    "mean_seconds": 0.8573
+   },
+   {
+    "impl": "torchfem_direct",
+    "n": 6,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.0010152,
+    "mean_seconds": 0.8886
+   },
+   {
+    "impl": "torchfem_direct",
+    "n": 8,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.00043956,
+    "mean_seconds": 0.9225
+   }
+  ]
+ },
+ "H_nh_beam_hole": {
+  "class": "H_nh_beam_hole",
+  "result_md5": "5c8d386c8a39aec64b1f184d94d729c1",
+  "gpu": "NVIDIA A100-PCIE-40GB",
+  "runs": [
+   {
+    "arch": "deeponet",
+    "seed": 0,
+    "n_param": 149634,
+    "train_seconds": 125.1,
+    "mean_rel_L2": 0.0064561,
+    "median_rel_L2": 0.0058273,
+    "inference_model_seconds_mean": 0.0007814,
+    "inference_total_seconds_mean": 0.000842,
+    "qoi_mean_rel": {
+     "v_tip": 0.004159
+    }
+   },
+   {
+    "arch": "deeponet",
+    "seed": 1,
+    "n_param": 149634,
+    "train_seconds": 135.3,
+    "mean_rel_L2": 0.0069563,
+    "median_rel_L2": 0.0060189,
+    "inference_model_seconds_mean": 0.0007878,
+    "inference_total_seconds_mean": 0.0008488,
+    "qoi_mean_rel": {
+     "v_tip": 0.0058
+    }
+   },
+   {
+    "arch": "fno_masked",
+    "seed": 0,
+    "n_param": 2106114,
+    "train_seconds": 16.4,
+    "mean_rel_L2": 0.0070731,
+    "median_rel_L2": 0.0060067,
+    "inference_model_seconds_mean": 0.002118,
+    "inference_total_seconds_mean": 0.003632,
+    "qoi_mean_rel": {
+     "v_tip": 0.008294
+    }
+   },
+   {
+    "arch": "fno_masked",
+    "seed": 1,
+    "n_param": 2106114,
+    "train_seconds": 16.0,
+    "mean_rel_L2": 0.0059286,
+    "median_rel_L2": 0.0049924,
+    "inference_model_seconds_mean": 0.002088,
+    "inference_total_seconds_mean": 0.003601,
+    "qoi_mean_rel": {
+     "v_tip": 0.006683
+    }
+   },
+   {
+    "arch": "transolver",
+    "seed": 0,
+    "n_param": 457418,
+    "train_seconds": 777.0,
+    "mean_rel_L2": 0.011857,
+    "median_rel_L2": 0.010423,
+    "inference_model_seconds_mean": 0.007956,
+    "inference_total_seconds_mean": 0.00802,
+    "qoi_mean_rel": {
+     "v_tip": 0.009466
+    }
+   },
+   {
+    "arch": "transolver",
+    "seed": 1,
+    "n_param": 457418,
+    "train_seconds": 780.5,
+    "mean_rel_L2": 0.0077121,
+    "median_rel_L2": 0.0071651,
+    "inference_model_seconds_mean": 0.007988,
+    "inference_total_seconds_mean": 0.008057,
+    "qoi_mean_rel": {
+     "v_tip": 0.005723
+    }
+   }
+  ],
+  "fem_gpu_by_level": [
+   {
+    "impl": "tensormesh_newton_cudss",
+    "n": 2,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.022402,
+    "mean_seconds": 0.3498
+   },
+   {
+    "impl": "tensormesh_newton_cudss",
+    "n": 3,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.013404,
+    "mean_seconds": 0.3002
+   },
+   {
+    "impl": "tensormesh_newton_cudss",
+    "n": 4,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.0095885,
+    "mean_seconds": 0.3095
+   },
+   {
+    "impl": "tensormesh_newton_cudss",
+    "n": 6,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.004916,
+    "mean_seconds": 0.332
+   },
+   {
+    "impl": "tensormesh_newton_cudss",
+    "n": 8,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.0027471,
+    "mean_seconds": 0.3577
+   },
+   {
+    "impl": "tensormesh_newton_scipy_lu",
+    "n": 2,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.022402,
+    "mean_seconds": 0.08998
+   },
+   {
+    "impl": "tensormesh_newton_scipy_lu",
+    "n": 3,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.013404,
+    "mean_seconds": 0.09446
+   },
+   {
+    "impl": "tensormesh_newton_scipy_lu",
+    "n": 4,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.0095885,
+    "mean_seconds": 0.09934
+   },
+   {
+    "impl": "tensormesh_newton_scipy_lu",
+    "n": 6,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.004916,
+    "mean_seconds": 0.1151
+   },
+   {
+    "impl": "tensormesh_newton_scipy_lu",
+    "n": 8,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.0027471,
+    "mean_seconds": 0.1387
+   },
+   {
+    "impl": "torchfem_direct",
+    "n": 2,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.022391,
+    "mean_seconds": 0.8405
+   },
+   {
+    "impl": "torchfem_direct",
+    "n": 3,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.0134,
+    "mean_seconds": 0.8479
+   },
+   {
+    "impl": "torchfem_direct",
+    "n": 4,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.0095855,
+    "mean_seconds": 0.8537
+   },
+   {
+    "impl": "torchfem_direct",
+    "n": 6,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.004915,
+    "mean_seconds": 0.8771
+   },
+   {
+    "impl": "torchfem_direct",
+    "n": 8,
+    "n_ok": 25,
+    "n_total": 25,
+    "mean_rel_L2": 0.0027465,
+    "mean_seconds": 0.9069
+   }
+  ]
+ }
+}

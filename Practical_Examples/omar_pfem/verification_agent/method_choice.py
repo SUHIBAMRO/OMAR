@@ -65,7 +65,9 @@ def evidence():
     out["A_nh_plate_hole"] = {"generation_seconds": A["generation_seconds_cpu_400"], "arch": {
         a: {"err": e["mean_rel_L2"], "train": e["train_seconds"], "inf": e["inference_total_seconds"]}
         for a, e in A["architectures"].items()}}
-    for tag in ("BC", "D", "EF"):
+    for tag in ("BC", "D", "EF", "GH"):
+        if not os.path.exists(os.path.join(HERE, f"no_platform_{tag}_score.json")):
+            continue
         S = json.load(open(os.path.join(HERE, f"no_platform_{tag}_score.json")))
         for c, v in S["classes"].items():
             if not v["architectures"]:
@@ -165,9 +167,40 @@ def loo(log=print):
     return out
 
 
+def score_gh(log=print):
+    """M4-M5: the predictions frozen in method_choice_GH_predictions.json against the measured G and H."""
+    fr = json.load(open(os.path.join(HERE, "method_choice_GH_predictions.json")))
+    S = json.load(open(os.path.join(HERE, "no_platform_GH_score.json")))
+    ev = evidence()                       # now includes G and H (measured)
+    rows = []
+    for c, p in fr["predictions"].items():
+        a = actual(c, ev, p["architecture"])
+        choice = {int(N): m for N, m in p["choice"].items()}
+        agree = {N: choice[N] == a["best"][N] for N in QUERIES}
+        regret = {N: a["cost"](N, choice[N]) / min(a["cost"](N, "FEM"), a["cost"](N, "neural operator"))
+                  for N in QUERIES}
+        rows.append({"class": c, "predicted_break_even": p["break_even"], "actual_break_even": a["break_even"],
+                     "ratio": p["break_even"] / a["break_even"], "predicted_level": p["matched_level"],
+                     "actual_level": a["matched_level"], "expected_error": p["expected_error"],
+                     "actual_error": a["error"], "agree": agree, "regret": regret})
+        log(f"{c}: break-even predicted {p['break_even']:,.0f}, actual {a['break_even']:,.0f} "
+            f"(ratio {p['break_even'] / a['break_even']:.2f}); level {p['matched_level']} vs {a['matched_level']}; "
+            f"agree {sum(agree.values())}/4; worst regret {max(regret.values()):.2f}")
+    ok = sum(sum(r["agree"].values()) for r in rows)
+    out = {"predictions_frozen": fr["frozen_utc"], "rows": rows,
+           "M4": {"ratios": [r["ratio"] for r in rows], "confirmed": all(1 / 3 <= r["ratio"] <= 3 for r in rows)},
+           "M5": {"agree": ok, "of": 4 * len(rows), "confirmed": ok >= 7},
+           "worst_regret": max(max(r["regret"].values()) for r in rows)}
+    json.dump(out, open(os.path.join(HERE, "method_choice_GH_score.json"), "w"), indent=1)
+    log({k: out[k] for k in ("M4", "M5", "worst_regret")})
+    return out
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "loo":
         loo()
+    elif sys.argv[1] == "score_gh":
+        score_gh()
     elif sys.argv[1] == "recommend":
         print(recommend(sys.argv[2], int(sys.argv[3]))["reason"])
     else:

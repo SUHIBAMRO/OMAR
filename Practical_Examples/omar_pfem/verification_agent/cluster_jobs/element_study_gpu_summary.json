@@ -1,0 +1,837 @@
+{
+"device": "cuda (NVIDIA A100; printed rows; result file md5 465cb36e53866d8d35fc0f1cafec6ebf stays on the cluster)",
+"rows": [
+{
+"problem": "plate_le",
+"element": "P1",
+"n": 4,
+"impl": "torchfem_direct",
+"n_dof": 124,
+"seconds": 0.01767,
+"rel_err": {
+"strain_energy": 0.01159
+}
+},
+{
+"problem": "plate_le",
+"element": "P1",
+"n": 4,
+"impl": "skfem_pardiso_cpu",
+"n_dof": 124,
+"seconds": 0.003975,
+"rel_err": {
+"strain_energy": 0.01159
+}
+},
+{
+"problem": "plate_le",
+"element": "P1",
+"n": 8,
+"impl": "torchfem_direct",
+"n_dof": 360,
+"seconds": 0.01971,
+"rel_err": {
+"strain_energy": 0.003641
+}
+},
+{
+"problem": "plate_le",
+"element": "P1",
+"n": 8,
+"impl": "skfem_pardiso_cpu",
+"n_dof": 360,
+"seconds": 0.005314,
+"rel_err": {
+"strain_energy": 0.003641
+}
+},
+{
+"problem": "plate_le",
+"element": "P1",
+"n": 16,
+"impl": "torchfem_direct",
+"n_dof": 1224,
+"seconds": 0.02273,
+"rel_err": {
+"strain_energy": 0.001021
+}
+},
+{
+"problem": "plate_le",
+"element": "P1",
+"n": 16,
+"impl": "skfem_pardiso_cpu",
+"n_dof": 1224,
+"seconds": 0.01175,
+"rel_err": {
+"strain_energy": 0.001021
+}
+},
+{
+"problem": "plate_le",
+"element": "P1",
+"n": 32,
+"impl": "torchfem_direct",
+"n_dof": 4550,
+"seconds": 0.03633,
+"rel_err": {
+"strain_energy": 0.0002705
+}
+},
+{
+"problem": "plate_le",
+"element": "P1",
+"n": 32,
+"impl": "skfem_pardiso_cpu",
+"n_dof": 4550,
+"seconds": 0.03628,
+"rel_err": {
+"strain_energy": 0.0002705
+}
+},
+{
+"problem": "plate_le",
+"element": "P1",
+"n": 64,
+"impl": "torchfem_direct",
+"n_dof": 17616,
+"seconds": 0.0787,
+"rel_err": {
+"strain_energy": 6.778e-05
+}
+},
+{
+"problem": "plate_le",
+"element": "P1",
+"n": 64,
+"impl": "skfem_pardiso_cpu",
+"n_dof": 17616,
+"seconds": 0.2002,
+"rel_err": {
+"strain_energy": 6.778e-05
+}
+},
+{
+"problem": "plate_le",
+"element": "P1",
+"n": 128,
+"impl": "torchfem_direct",
+"n_dof": 69618,
+"seconds": 0.3185,
+"rel_err": {
+"strain_energy": 1.69e-05
+}
+},
+{
+"problem": "plate_le",
+"element": "P1",
+"n": 128,
+"impl": "skfem_pardiso_cpu",
+"n_dof": 69618,
+"seconds": 0.808,
+"rel_err": {
+"strain_energy": 1.69e-05
+}
+},
+{
+"problem": "plate_le",
+"element": "P1",
+"n": 256,
+"impl": "torchfem_direct",
+"n_dof": 275190,
+"seconds": 1.273,
+"rel_err": {
+"strain_energy": 4.288e-06
+}
+},
+{
+"problem": "plate_le",
+"element": "P1",
+"n": 256,
+"impl": "skfem_pardiso_cpu",
+"n_dof": 275190,
+"seconds": 3.778,
+"rel_err": {
+"strain_energy": 4.288e-06
+}
+},
+{
+"problem": "plate_le",
+"element": "P2",
+"n": 4,
+"impl": "torchfem_direct",
+"n_dof": 434,
+"seconds": 0.03731,
+"rel_err": {
+"strain_energy": 0.0002204
+}
+},
+{
+"problem": "plate_le",
+"element": "P2",
+"n": 4,
+"impl": "skfem_pardiso_cpu",
+"n_dof": 434,
+"seconds": 0.01138,
+"rel_err": {
+"strain_energy": 0.000223
+}
+},
+{
+"problem": "plate_le",
+"element": "P2",
+"n": 8,
+"impl": "torchfem_direct",
+"n_dof": 1330,
+"seconds": 0.04029,
+"rel_err": {
+"strain_energy": 2.015e-05
+}
+},
+{
+"problem": "plate_le",
+"element": "P2",
+"n": 8,
+"impl": "skfem_pardiso_cpu",
+"n_dof": 1330,
+"seconds": 0.0217,
+"rel_err": {
+"strain_energy": 2.024e-05
+}
+},
+{
+"problem": "plate_le",
+"element": "P2",
+"n": 16,
+"impl": "torchfem_direct",
+"n_dof": 4686,
+"seconds": 0.05656,
+"rel_err": {
+"strain_energy": 1.559e-06
+}
+},
+{
+"problem": "plate_le",
+"element": "P2",
+"n": 16,
+"impl": "skfem_pardiso_cpu",
+"n_dof": 4686,
+"seconds": 0.05473,
+"rel_err": {
+"strain_energy": 1.561e-06
+}
+},
+{
+"problem": "plate_le",
+"element": "P2",
+"n": 32,
+"impl": "torchfem_direct",
+"n_dof": 17792,
+"seconds": 0.1108,
+"rel_err": {
+"strain_energy": 1.033e-07
+}
+},
+{
+"problem": "plate_le",
+"element": "P2",
+"n": 32,
+"impl": "skfem_pardiso_cpu",
+"n_dof": 17792,
+"seconds": 0.198,
+"rel_err": {
+"strain_energy": 1.035e-07
+}
+},
+{
+"problem": "plate_le",
+"element": "P2",
+"n": 64,
+"impl": "torchfem_direct",
+"n_dof": 69654,
+"seconds": 0.3485,
+"rel_err": {
+"strain_energy": 6.385e-09
+}
+},
+{
+"problem": "plate_le",
+"element": "P2",
+"n": 64,
+"impl": "skfem_pardiso_cpu",
+"n_dof": 69654,
+"seconds": 1.177,
+"rel_err": {
+"strain_energy": 6.391e-09
+}
+},
+{
+"problem": "plate_le",
+"element": "Q1",
+"n": 4,
+"impl": "torchfem_direct",
+"n_dof": 362,
+"seconds": 0.03204,
+"rel_err": {
+"strain_energy": 0.002118
+}
+},
+{
+"problem": "plate_le",
+"element": "Q1",
+"n": 4,
+"impl": "skfem_pardiso_cpu",
+"n_dof": 362,
+"seconds": 0.006702,
+"rel_err": {
+"strain_energy": 0.002124
+}
+},
+{
+"problem": "plate_le",
+"element": "Q1",
+"n": 8,
+"impl": "torchfem_direct",
+"n_dof": 1122,
+"seconds": 0.03471,
+"rel_err": {
+"strain_energy": 0.0006669
+}
+},
+{
+"problem": "plate_le",
+"element": "Q1",
+"n": 8,
+"impl": "skfem_pardiso_cpu",
+"n_dof": 1122,
+"seconds": 0.01318,
+"rel_err": {
+"strain_energy": 0.0006678
+}
+},
+{
+"problem": "plate_le",
+"element": "Q1",
+"n": 16,
+"impl": "torchfem_direct",
+"n_dof": 4170,
+"seconds": 0.04743,
+"rel_err": {
+"strain_energy": 0.0001694
+}
+},
+{
+"problem": "plate_le",
+"element": "Q1",
+"n": 16,
+"impl": "skfem_pardiso_cpu",
+"n_dof": 4170,
+"seconds": 0.03699,
+"rel_err": {
+"strain_energy": 0.0001695
+}
+},
+{
+"problem": "plate_le",
+"element": "Q1",
+"n": 32,
+"impl": "torchfem_direct",
+"n_dof": 15578,
+"seconds": 0.09104,
+"rel_err": {
+"strain_energy": 4.114e-05
+}
+},
+{
+"problem": "plate_le",
+"element": "Q1",
+"n": 32,
+"impl": "skfem_pardiso_cpu",
+"n_dof": 15578,
+"seconds": 0.1363,
+"rel_err": {
+"strain_energy": 4.116e-05
+}
+},
+{
+"problem": "plate_le",
+"element": "Q1",
+"n": 64,
+"impl": "torchfem_direct",
+"n_dof": 60606,
+"seconds": 0.2869,
+"rel_err": {
+"strain_energy": 1.012e-05
+}
+},
+{
+"problem": "plate_le",
+"element": "Q1",
+"n": 64,
+"impl": "skfem_pardiso_cpu",
+"n_dof": 60606,
+"seconds": 0.7948,
+"rel_err": {
+"strain_energy": 1.012e-05
+}
+},
+{
+"problem": "plate_le",
+"element": "Q1",
+"n": 128,
+"impl": "torchfem_direct",
+"n_dof": 239706,
+"seconds": 1.342,
+"rel_err": {
+"strain_energy": 2.537e-06
+}
+},
+{
+"problem": "plate_le",
+"element": "Q1",
+"n": 128,
+"impl": "skfem_pardiso_cpu",
+"n_dof": 239706,
+"seconds": 4.009,
+"rel_err": {
+"strain_energy": 2.537e-06
+}
+},
+{
+"problem": "plate_le",
+"element": "Q1",
+"n": 256,
+"impl": "torchfem_direct",
+"n_dof": 950894,
+"seconds": 6.052,
+"rel_err": {
+"strain_energy": 6.412e-07
+}
+},
+{
+"problem": "plate_le",
+"element": "Q1",
+"n": 256,
+"impl": "skfem_pardiso_cpu",
+"n_dof": 950894,
+"seconds": 16.69,
+"rel_err": {
+"strain_energy": 6.412e-07
+}
+},
+{
+"problem": "plate_nh",
+"element": "P1",
+"n": 4,
+"impl": "torchfem_direct",
+"n_dof": 102,
+"seconds": 0.275,
+"rel_err": {
+"strain_energy": 0.003253
+}
+},
+{
+"problem": "plate_nh",
+"element": "P1",
+"n": 4,
+"impl": "skfem_pardiso_cpu",
+"n_dof": 102,
+"seconds": 0.08864,
+"rel_err": {
+"strain_energy": 0.003253
+}
+},
+{
+"problem": "plate_nh",
+"element": "P1",
+"n": 8,
+"impl": "torchfem_direct",
+"n_dof": 298,
+"seconds": 0.2777,
+"rel_err": {
+"strain_energy": 0.001241
+}
+},
+{
+"problem": "plate_nh",
+"element": "P1",
+"n": 8,
+"impl": "skfem_pardiso_cpu",
+"n_dof": 298,
+"seconds": 0.1176,
+"rel_err": {
+"strain_energy": 0.001241
+}
+},
+{
+"problem": "plate_nh",
+"element": "P1",
+"n": 16,
+"impl": "torchfem_direct",
+"n_dof": 1010,
+"seconds": 0.3114,
+"rel_err": {
+"strain_energy": 0.0003891
+}
+},
+{
+"problem": "plate_nh",
+"element": "P1",
+"n": 16,
+"impl": "skfem_pardiso_cpu",
+"n_dof": 1010,
+"seconds": 0.3187,
+"rel_err": {
+"strain_energy": 0.0003891
+}
+},
+{
+"problem": "plate_nh",
+"element": "P1",
+"n": 32,
+"impl": "torchfem_direct",
+"n_dof": 3688,
+"seconds": 0.456,
+"rel_err": {
+"strain_energy": 9.969e-05
+}
+},
+{
+"problem": "plate_nh",
+"element": "P1",
+"n": 32,
+"impl": "skfem_pardiso_cpu",
+"n_dof": 3688,
+"seconds": 1.109,
+"rel_err": {
+"strain_energy": 9.969e-05
+}
+},
+{
+"problem": "plate_nh",
+"element": "P1",
+"n": 64,
+"impl": "torchfem_direct",
+"n_dof": 14310,
+"seconds": 0.9713,
+"rel_err": {
+"strain_energy": 2.638e-05
+}
+},
+{
+"problem": "plate_nh",
+"element": "P1",
+"n": 64,
+"impl": "skfem_pardiso_cpu",
+"n_dof": 14310,
+"seconds": 4.601,
+"rel_err": {
+"strain_energy": 2.638e-05
+}
+},
+{
+"problem": "plate_nh",
+"element": "P1",
+"n": 128,
+"impl": "torchfem_direct",
+"n_dof": 55916,
+"seconds": 2.957,
+"rel_err": {
+"strain_energy": 6.701e-06
+}
+},
+{
+"problem": "plate_nh",
+"element": "P1",
+"n": 128,
+"impl": "skfem_pardiso_cpu",
+"n_dof": 55916,
+"seconds": 20.12,
+"rel_err": {
+"strain_energy": 6.701e-06
+}
+},
+{
+"problem": "plate_nh",
+"element": "P1",
+"n": 256,
+"impl": "torchfem_direct",
+"n_dof": 221892,
+"seconds": 12.09,
+"rel_err": {
+"strain_energy": 1.723e-06
+}
+},
+{
+"problem": "plate_nh",
+"element": "P1",
+"n": 256,
+"impl": "skfem_pardiso_cpu",
+"n_dof": 221892,
+"seconds": 86.35,
+"rel_err": {
+"strain_energy": 1.723e-06
+}
+},
+{
+"problem": "plate_nh",
+"element": "P2",
+"n": 4,
+"impl": "torchfem_direct",
+"n_dof": 354,
+"seconds": 0.7559,
+"rel_err": {
+"strain_energy": 0.0001245
+}
+},
+{
+"problem": "plate_nh",
+"element": "P2",
+"n": 4,
+"impl": "skfem_pardiso_cpu",
+"n_dof": 354,
+"seconds": 0.2776,
+"rel_err": {
+"strain_energy": 0.0001296
+}
+},
+{
+"problem": "plate_nh",
+"element": "P2",
+"n": 8,
+"impl": "torchfem_direct",
+"n_dof": 1096,
+"seconds": 0.8023,
+"rel_err": {
+"strain_energy": 1.724e-05
+}
+},
+{
+"problem": "plate_nh",
+"element": "P2",
+"n": 8,
+"impl": "skfem_pardiso_cpu",
+"n_dof": 1096,
+"seconds": 0.6623,
+"rel_err": {
+"strain_energy": 1.776e-05
+}
+},
+{
+"problem": "plate_nh",
+"element": "P2",
+"n": 16,
+"impl": "torchfem_direct",
+"n_dof": 3860,
+"seconds": 0.978,
+"rel_err": {
+"strain_energy": 1.527e-06
+}
+},
+{
+"problem": "plate_nh",
+"element": "P2",
+"n": 16,
+"impl": "skfem_pardiso_cpu",
+"n_dof": 3860,
+"seconds": 2.123,
+"rel_err": {
+"strain_energy": 1.554e-06
+}
+},
+{
+"problem": "plate_nh",
+"element": "P2",
+"n": 32,
+"impl": "torchfem_direct",
+"n_dof": 14398,
+"seconds": 1.449,
+"rel_err": {
+"strain_energy": 1.156e-07
+}
+},
+{
+"problem": "plate_nh",
+"element": "P2",
+"n": 32,
+"impl": "skfem_pardiso_cpu",
+"n_dof": 14398,
+"seconds": 7.68,
+"rel_err": {
+"strain_energy": 1.163e-07
+}
+},
+{
+"problem": "plate_nh",
+"element": "P2",
+"n": 64,
+"impl": "torchfem_direct",
+"n_dof": 56540,
+"seconds": 3.632,
+"rel_err": {
+"strain_energy": 3.426e-09
+}
+},
+{
+"problem": "plate_nh",
+"element": "P2",
+"n": 64,
+"impl": "skfem_pardiso_cpu",
+"n_dof": 56540,
+"seconds": 34.03,
+"rel_err": {
+"strain_energy": 3.467e-09
+}
+},
+{
+"problem": "plate_nh",
+"element": "Q1",
+"n": 4,
+"impl": "torchfem_direct",
+"n_dof": 290,
+"seconds": 0.896,
+"rel_err": {
+"strain_energy": 0.0008718
+}
+},
+{
+"problem": "plate_nh",
+"element": "Q1",
+"n": 4,
+"impl": "skfem_pardiso_cpu",
+"n_dof": 290,
+"seconds": 0.1541,
+"rel_err": {
+"strain_energy": 0.0008743
+}
+},
+{
+"problem": "plate_nh",
+"element": "Q1",
+"n": 8,
+"impl": "torchfem_direct",
+"n_dof": 962,
+"seconds": 0.9466,
+"rel_err": {
+"strain_energy": 0.0002201
+}
+},
+{
+"problem": "plate_nh",
+"element": "Q1",
+"n": 8,
+"impl": "skfem_pardiso_cpu",
+"n_dof": 962,
+"seconds": 0.4012,
+"rel_err": {
+"strain_energy": 0.0002205
+}
+},
+{
+"problem": "plate_nh",
+"element": "Q1",
+"n": 16,
+"impl": "torchfem_direct",
+"n_dof": 3318,
+"seconds": 1.096,
+"rel_err": {
+"strain_energy": 6.188e-05
+}
+},
+{
+"problem": "plate_nh",
+"element": "Q1",
+"n": 16,
+"impl": "skfem_pardiso_cpu",
+"n_dof": 3318,
+"seconds": 1.267,
+"rel_err": {
+"strain_energy": 6.191e-05
+}
+},
+{
+"problem": "plate_nh",
+"element": "Q1",
+"n": 32,
+"impl": "torchfem_direct",
+"n_dof": 12326,
+"seconds": 1.523,
+"rel_err": {
+"strain_energy": 1.693e-05
+}
+},
+{
+"problem": "plate_nh",
+"element": "Q1",
+"n": 32,
+"impl": "skfem_pardiso_cpu",
+"n_dof": 12326,
+"seconds": 4.632,
+"rel_err": {
+"strain_energy": 1.693e-05
+}
+},
+{
+"problem": "plate_nh",
+"element": "Q1",
+"n": 64,
+"impl": "torchfem_direct",
+"n_dof": 48666,
+"seconds": 3.95,
+"rel_err": {
+"strain_energy": 4.201e-06
+}
+},
+{
+"problem": "plate_nh",
+"element": "Q1",
+"n": 64,
+"impl": "skfem_pardiso_cpu",
+"n_dof": 48666,
+"seconds": 21.04,
+"rel_err": {
+"strain_energy": 4.202e-06
+}
+},
+{
+"problem": "plate_nh",
+"element": "Q1",
+"n": 128,
+"impl": "torchfem_direct",
+"n_dof": 192294,
+"seconds": 14.55,
+"rel_err": {
+"strain_energy": 1.055e-06
+}
+},
+{
+"problem": "plate_nh",
+"element": "Q1",
+"n": 128,
+"impl": "skfem_pardiso_cpu",
+"n_dof": 192294,
+"seconds": 89.56,
+"rel_err": {
+"strain_energy": 1.055e-06
+}
+},
+{
+"problem": "plate_nh",
+"element": "Q1",
+"n": 256,
+"impl": "torchfem_direct",
+"failed": "ConvergenceError: Newton-Raphson did not converge in increment 2 after 10 cutbacks."
+},
+{
+"problem": "plate_nh",
+"element": "Q1",
+"n": 256,
+"impl": "skfem_pardiso_cpu",
+"n_dof": 762686,
+"seconds": 388.0,
+"rel_err": {
+"strain_energy": 2.646e-07
+}
+}
+]
+}

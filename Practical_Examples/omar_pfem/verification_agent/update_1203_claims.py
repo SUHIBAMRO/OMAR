@@ -231,6 +231,37 @@ def claims():
                 "after 30,000 to 45,000 against GPU assembly"))
     out.append(("EF5", f"to within {math.ceil(ef['EF5']['max_rel_diff'] * 1000) / 10:.1f}%, as predicted" if ef["EF5"]["confirmed"] else "no",
                 "to within 0.7%, as predicted"))
+    # classes G and H, choice between FEM and a neural operator, element study on the GPU (5 Dec)
+    gh = j("no_platform_GH_score.json")
+    for c in ("G_nh_stepped_plate", "H_nh_beam_hole"):
+        for a, e in gh["classes"][c]["architectures"].items():
+            m, ex = f"{e['mean_rel_L2']:.1e}".split("e")
+            mc, mt = e["matched"]["cpu (scikit-fem + PARDISO)"], e["matched"]["torchfem_direct"]
+            row = (f"{m} x 10^{int(ex)} {mc['level']} ({mc['seconds']:.2f} s) "
+                   f"{mc['break_even_queries']:,.0f} / {mt['break_even_queries']:,.0f}")
+            out.append((f"{c[0]} {a}", row, row))
+    n_ok = sum(gh[k]["confirmed"] for k in ("GH1", "GH2", "GH3"))
+    out.append(("GH confirmed", f"{['Zero', 'One', 'Two', 'Three'][n_ok]} of the three predictions were confirmed",
+                "Two of the three predictions were confirmed"))
+    G_, H_ = (gh["classes"][c]["architectures"] for c in ("G_nh_stepped_plate", "H_nh_beam_hole"))
+    out.append(("GH margins", f"({G_['transolver']['mean_rel_L2'] * 100:.2f}% against {G_['deeponet']['mean_rel_L2'] * 100:.2f}%) "
+                f"and the FNO on the cantilever ({H_['fno_masked']['mean_rel_L2'] * 100:.2f}% against {H_['deeponet']['mean_rel_L2'] * 100:.2f}%)",
+                "(0.81% against 0.94%) and the FNO on the cantilever (0.59% against 0.65%)"))
+    lo = j("method_choice_loo_score.json")
+    rr = [r["break_even_ratio"] for r in lo["rows"]]
+    out.append(("LOO ratios", f"{min(rr):.2f} and {max(rr):.2f} times the measured one", "0.51 and 1.41 times the measured one"))
+    mg = j("method_choice_GH_score.json")
+    pr = [round(r["predicted_break_even"]) for r in mg["rows"]]
+    ac = [round(r["actual_break_even"]) for r in mg["rows"]]
+    out.append(("M4 values", f"{pr[0]:,} and {pr[1]:,} queries, against {ac[0]:,} and {ac[1]:,} measured",
+                "2,330 and 4,001 queries, against 2,389 and 4,257 measured"))
+    out.append(("M4 within", f"within {math.ceil(max(abs(1 - r['ratio']) for r in mg['rows']) * 100)}% of the measured one",
+                "within 6% of the measured one"))
+    el = j("element_study_gpu_score.json")
+    g3 = el["GE3"]["gpu_vs_cpu_best_1e-4"]
+    out.append(("GE3 times", f"({g3['plate_le'][0]:.3f} s against {g3['plate_le'][1]:.3f} s, and {g3['plate_nh'][0]:.2f} s against {g3['plate_nh'][1]:.2f} s)",
+                "(0.038 s against 0.014 s, and 0.46 s against 0.31 s)"))
+    out.append(("GE2 nh", f"but {el['GE2']['cheapest_gpu_1e-4']['plate_nh']} for the neo-Hookean plate", "but P1 for the neo-Hookean plate"))
     # search round 12 (4 Dec)
     r12 = j("search_round12_score.json")
     c12 = r12["counts"]

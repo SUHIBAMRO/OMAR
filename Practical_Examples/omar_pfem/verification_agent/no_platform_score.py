@@ -131,6 +131,14 @@ def score(tag):
                                                         if r["torchfem"] is not None), "confirmed": ok}
         out["note"] = ("GPU of this run: NVIDIA A100 80GB PCIe (classes A-D: L40S); GPU timings are not "
                        "comparable across the two runs")
+    if tag == "GH":                     # 5 Dec: classes G and H
+        out["GH1"] = {"best": {c: [b[0], b[1]["mean_rel_L2"]] for c, b in best.items()},
+                      "confirmed": all(b[1]["mean_rel_L2"] <= 3e-2 for b in best.values())}
+        out["GH2"] = {"best_arch": {c: b[0] for c, b in best.items()},
+                      "confirmed": all(b[0] == "deeponet" for b in best.values())}
+        tf = [r for s_ in S.values() for r in s_["fem_gpu_by_level"] if r["impl"] == "torchfem_direct"]
+        out["GH3"] = {"solved": [f"{r['n']}: {r['n_ok']}/{r['n_total']}" for r in tf],
+                      "confirmed": bool(tf) and all(r["n_ok"] == r["n_total"] == 25 for r in tf)}
     path = os.path.join(HERE, f"no_platform_{tag}_score.json")
     json.dump(out, open(path, "w"), indent=1, default=float)
     return out

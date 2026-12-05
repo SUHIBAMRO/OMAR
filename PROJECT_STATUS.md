@@ -26830,3 +26830,12 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   transfer/no_platform_GH_gpu.tar.gz md5 9b3e2949d4296904a2c6cbb7a6cbe19d (33 MB; 1-epoch CPU smoke test OK),
   instructions transfer/no_platform_GH_gpu.md (folder ~/OMAR_gh). NOT yet submitted.
 - 2026-12-05 00:56 (cluster time) G/H cluster job SUBMITTED by Omar as 3443891 (bundle md5 9b3e2949... verified; folder ~/OMAR_gh). On return: step 4 of transfer/no_platform_GH_gpu.md, then score GH1-GH3 and method_choice M4-M5.
+- 2026-12-05 RESULTS IN: (1) G/H job 3443891: GH1 TRUE, GH2 FALSE (Transolver best on G 8.1e-3, FNO on H 5.9e-3;
+  DeepONet 9.4e-3 / 6.5e-3), GH3 TRUE (no_platform_GH_score.json). (2) method_choice M4 TRUE (break-even predicted
+  2,330 / 4,001 vs measured 2,389 / 4,257), M5 TRUE (8/8) (method_choice_GH_score.json) -> NEXT STEP 1 DONE.
+  (3) GPU element study 3443782: GE1 TRUE, GE2 FALSE (P1 cheapest at 1e-4 on the NH plate on the GPU), GE3 FALSE (CPU
+  faster at 1e-4 on both plates; torch-fem ~0.3 s fixed cost per NH solve; GPU wins only on fine meshes)
+  (element_study_gpu_score.json, rows cluster_jobs/element_study_gpu_summary.json). Documents: update doc Sections 2
+  and 6 + summary + next steps (1: extend choice to other targets and GPU FEM; 2: more classes) -> PDF 14 pages;
+  claims 150/150; email draft (14 pages); master record. NOTHING RUNNING; all cluster jobs scored. Ready for the
+  next large task.

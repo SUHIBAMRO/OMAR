@@ -1,0 +1,62 @@
+{
+ "predictions_frozen": "2026-12-04T22:19:43.520499",
+ "rows": [
+  {
+   "class": "G_nh_stepped_plate",
+   "predicted_break_even": 2330.435913146196,
+   "actual_break_even": 2388.834034048728,
+   "ratio": 0.9755537136233966,
+   "predicted_level": 3,
+   "actual_level": 3,
+   "expected_error": 0.006344441759801935,
+   "actual_error": 0.0093743,
+   "agree": {
+    "100": true,
+    "1000": true,
+    "10000": true,
+    "100000": true
+   },
+   "regret": {
+    "100": 1.0,
+    "1000": 1.0,
+    "10000": 1.0,
+    "100000": 1.0
+   }
+  },
+  {
+   "class": "H_nh_beam_hole",
+   "predicted_break_even": 4001.4248266948493,
+   "actual_break_even": 4256.8216217587415,
+   "ratio": 0.940002936989788,
+   "predicted_level": 6,
+   "actual_level": 6,
+   "expected_error": 0.006344441759801935,
+   "actual_error": 0.0064561,
+   "agree": {
+    "100": true,
+    "1000": true,
+    "10000": true,
+    "100000": true
+   },
+   "regret": {
+    "100": 1.0,
+    "1000": 1.0,
+    "10000": 1.0,
+    "100000": 1.0
+   }
+  }
+ ],
+ "M4": {
+  "ratios": [
+   0.9755537136233966,
+   0.940002936989788
+  ],
+  "confirmed": true
+ },
+ "M5": {
+  "agree": 8,
+  "of": 8,
+  "confirmed": true
+ },
+ "worst_regret": 1.0
+}
