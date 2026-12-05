@@ -26914,3 +26914,10 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
 - 2026-12-05 14:38 revision_ab_ps_B1_job.sh SUBMITTED as 3470933; revision_ab_ps_B2_job.sh SUBMITTED as 3470944.
   On return: step 4 of transfer/revision_2026_12.md (revision_compact), then step 5 (figures tar) if wanted.
   If B2 hits 24 h: resubmit the same bsub (resumes).
+- 2026-12-05 EXPLORATORY warm-start study (Omar's question: can we be fast AND accurate?), not pre-registered.
+  verification_agent/warm_start_study.py: DeepONet trained here on class A (400 train, 400 epochs, CPU, test rel L2
+  0.36%) as Newton initial guess at full load, P2 level-16 reference mesh, same absolute tolerance, 25 test samples.
+  cold4 (zero, 4 load steps) 12.08 Newton its, 2.36 s; cold1 (zero, 1 step, control) 3.76 its, 0.71 s; warm1 (operator
+  guess, 1 step) 3.04 its, 0.58 s; 0 failures; warm1 = cold4 to 1.3e-11. Reading: most of the 4x comes from dropping
+  load steps (possible here because class A is mildly nonlinear); the operator itself saves ~19% of iterations
+  (3.76 -> 3.04). Worth testing on strongly nonlinear cases where cold1 fails (larger loads, near-incompressible).
