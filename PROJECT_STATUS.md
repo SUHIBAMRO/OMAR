@@ -26911,3 +26911,6 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   has the old AB values (internal file).
 - 2026-12-05 14:38 (cluster time) revision_b3_gpu_job.sh SUBMITTED by Omar as job 3470922 (bundle md5 verified,
   ~/OMAR_rev; caches q20_41_25_50, 43400, 950400 present). AB plane-strain jobs B1/B2 next.
+- 2026-12-05 14:38 revision_ab_ps_B1_job.sh SUBMITTED as 3470933; revision_ab_ps_B2_job.sh SUBMITTED as 3470944.
+  On return: step 4 of transfer/revision_2026_12.md (revision_compact), then step 5 (figures tar) if wanted.
+  If B2 hits 24 h: resubmit the same bsub (resumes).
