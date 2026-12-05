@@ -26861,3 +26861,11 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   >1,700%, stress fix) -> revision base = current main.tex. R4.7 (fine-mesh query vs production timing) is STILL
   present in it -> needs a cluster computation.
 - Next: decisions (analysis Sec. 6), then the response letter draft for Professor Rabczuk.
+- 2026-12-05 Omar: edit the paper ONLY as the reviewers ask; November changes and our own findings SEPARATE, as
+  questions for Professor Rabczuk; first a document for him BEFORE any manuscript edit. Done: Claude Doc
+  "CAS-D-26-02380: Planned Revision" (doc c94ae738-cc43-4555-8c9a-d9d04b1e330a, tab 0efcf968-428c, node
+  fc64312e-f1b4) -> paper/revision/CAS-D-26-02380_Planned_Revision.pdf (12 pages): Part A all 16 reviewer comments
+  with planned change (14 text, 2 GPU evaluations: R4.3 maps, R4.7 consistency); Part B November results B.1-B.3
+  (include?); Part C 14 inconsistencies (5 already corrected after submission) + 2 decisions; Part D the 5 Dec
+  suggestions with checked Crashtral facts; 6 questions. paper/main.tex NOT touched. Next: Omar sends it to the
+  professor; after his answers, the response letter and the edits.
