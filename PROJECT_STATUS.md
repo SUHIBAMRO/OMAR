@@ -26933,3 +26933,17 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   + 1-9), responses from the plan, placeholders for cluster values, internal note listing open decisions and
   which inconsistencies are mentioned (AB modulus + volumetric terms under 4.5; CPU baseline under 3.1 if adopted)
   vs corrected silently. main.tex still untouched.
+- 2026-12-06 REVISION JOBS RETURNED (3470922, 3470933, 3470944), compact output saved verbatim in
+  Practical_Examples/omar_pfem/revision_results/2026-12-06_compact.txt. Consistency: FEM 6,840 vs 950,400 = 2.52/3.88/3.92
+  and PI fine query vs 950,400 = 2.78/12.3/5.33/1.38, both identical to B.1 -> pipeline consistent.
+  R4.7: PI on the 6,840 mesh (FEM-ladder transfer) vs 43,400: d 2.06, e 2.49, m 1.23 % (fine query 2.03/2.45/1.48);
+  vs 950,400: 2.73/4.15/1.83. Timing (A100-SXM4, batch 1, median): 9.02 ms at 7,980 nodes; 47.3 ms at 47,232;
+  949 ms at 979,700; 196 ms at Q20 nodes; FEM 6,840 on the same GPU 2.85 s. CHECK: paper Table 30 gives
+  2.03/2.30/2.22 for the fine query vs 43,400; here 2.03/2.45/1.48 on the 10 cached samples -> find Table 30's sample
+  set/metric before quoting.
+  D.2 (PI): element-avg von Mises rel L2, whole body: 2.28% vs FEM same mesh, 6.32% vs 950,400 (query), 6.03% vs Q20;
+  region: 21.1% same mesh (2 elements), 777% vs 950,400 (130 el.), 511% vs Q20 (9 el.).
+  C.16: efficient CPU 0.31-0.53 s vs original 15.0-36.2 s on the same AMD EPYC (48-78x), solutions equal to <=6.3e-14.
+  AB plane strain: B1 val 11.48% (epoch 500/700; paper AB 10.70%); B2 FAILED: 75.19% at epoch 100, early stop at 300
+  (paper B2 AB 9.81% at 525) -> diagnose from metrics_history before any rerun (rerun changes = post hoc, label).
+  Figures (18) on the cluster: bring back with step 5 of transfer/revision_2026_12.md.
