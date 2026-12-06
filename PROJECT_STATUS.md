@@ -26965,3 +26965,12 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   output /scratch/gole3157/pfem_run/revision_2026_12/groove_check.json; the job prints GC lines + the score.
 - 2026-12-06 23:40 (cluster time) groove check SUBMITTED by Omar as job 3548835 (md5 00b689dc... verified, ~/OMAR_gc).
   On return: grep "GC \|G1" ~/OMAR_gc/Practical_Examples/revision_gc.3548835.out, then score against the frozen G1-G3.
+- 2026-12-07 GROOVE CHECK RESULT (job 3548835; output revision_results/groove_check_2026-12-06_compact.txt), scored
+  against the frozen pre-registration: G1 TRUE (bottom-sphere mean vM / body mean vM = 0.9-2.3% (950,400) and
+  1.5-2.5% (Q20), all 10 samples); G2 FALSE (max of the groove neighbourhood at a shoulder in 8/10 (950,400) and
+  4/10 (Q20) samples; where the others are: in groove_check.json on the cluster); G3 FALSE (PI full-tensor error in
+  the low shoulder sphere 139% / 175%, predicted < 100%). Descriptive: shoulder spheres carry 1.35-1.38x the body
+  mean vM; von Mises rel L2 there: PI 12.4-15.1%, LR seed1 15.0-16.3%, DD200 15.2-17.7%, hybrid 15.4-16.8%,
+  FEM 6,840 transferred 17.7-19.1%; full-tensor field error there: operators 122-227%, FEM 6,840 86.7-120%.
+  In the bottom sphere the FEM 6,840 field error is 21,700-27,100% (operators 1,890-3,110%) -> the paper's regional
+  metric is dominated by a near-zero reference there.
