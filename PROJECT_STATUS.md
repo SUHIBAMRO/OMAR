@@ -26963,3 +26963,5 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   2026-12-06T22:36:53Z, G1-G3), script omar_pfem/revision_groove_check.py (tested locally on small meshes), job
   Practical_Examples/revision_groove_check_job.sh, bundle transfer/revision_groove_check.tar.gz (folder ~/OMAR_gc),
   output /scratch/gole3157/pfem_run/revision_2026_12/groove_check.json; the job prints GC lines + the score.
+- 2026-12-06 23:40 (cluster time) groove check SUBMITTED by Omar as job 3548835 (md5 00b689dc... verified, ~/OMAR_gc).
+  On return: grep "GC \|G1" ~/OMAR_gc/Practical_Examples/revision_gc.3548835.out, then score against the frozen G1-G3.
