@@ -26923,3 +26923,13 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   (3.76 -> 3.04). Worth testing on strongly nonlinear cases where cold1 fails (larger loads, near-incompressible).
 - 2026-12-05 PARKED (Omar: "save it to look at later"): warm-start idea + first result + B3 test plan +
   submodelling idea written to IDEAS_FOR_LATER.md (repo root). Resume after the revision.
+- 2026-12-06 PROFESSOR'S REPLY (paper/revision/correspondence/2026-12-06_reply_from_Rabczuk.txt): (1) Part C
+  inconsistencies: correct them in the manuscript; mention in the response only if related to a reviewer comment;
+  (2) point-by-point response to EACH reviewer separately, keep the reviewers' comments verbatim, repeat identical
+  answers; (3) D.2 Crashtral-style comparison = his suggestion for the stress weakness (R3 comment 1), "more forgiving".
+  NOT answered: Part B inclusion, AB re-run (Q3), "stress-concentrating" term, 2D CPU baseline, D.1.
+  DONE: Claude Doc "CAS-D-26-02380: Response to the Reviewers (draft)" (doc 46591438-5348-4ed3-852f-70f43d410540,
+  tab 395010ea-e827, node 23f1958d-37bd, rev 8): all comments verbatim (R2 1-5, R3 summary + 2 concerns, R4 general
+  + 1-9), responses from the plan, placeholders for cluster values, internal note listing open decisions and
+  which inconsistencies are mentioned (AB modulus + volumetric terms under 4.5; CPU baseline under 3.1 if adopted)
+  vs corrected silently. main.tex still untouched.
