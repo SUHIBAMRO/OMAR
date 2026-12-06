@@ -26947,3 +26947,15 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   AB plane strain: B1 val 11.48% (epoch 500/700; paper AB 10.70%); B2 FAILED: 75.19% at epoch 100, early stop at 300
   (paper B2 AB 9.81% at 525) -> diagnose from metrics_history before any rerun (rerun changes = post hoc, label).
   Figures (18) on the cluster: bring back with step 5 of transfer/revision_2026_12.md.
+- 2026-12-06 RESULTS ARCHIVE brought back (revision_results/: common.json, results_*.json, efficient_cpu_fem.json,
+  maps.npz, 18 figures, ab_ps metrics). Seed order confirmed (LR seed 1 = first lines).
+  KEY FINDING from the maps (3 samples, theta=0 slab, fine and Q20 references): the paper's spherical evaluation
+  region at the groove BOTTOM (r=0.30, z=0.50, radius 2rho=0.0456) is a LOW-stress pocket: reference von Mises mean
+  0.26-0.82 there vs window median 25-54 and max 32-81; the maximum sits at the groove SHOULDERS (r=0.50,
+  z~0.34-0.36 / 0.64), where the raised-cosine profile (C1, not C2) meets the straight wall at z = 0.5 +- 0.15.
+  -> the 1,000-5,000% regional errors are relative errors of a near-zero quantity; "stress-concentrating" (item 15)
+  not supported at the evaluation region. Groove-section window vM rel L2: operator fine query 8.9-13.4%, operator
+  transferred from 6,840 14.4-17.6%, FEM 6,840 transferred 14.6-18.2% (operator ~ FEM on the production mesh).
+  To confirm over all 10 samples / whole region before telling the professor as fact.
+  B2 AB_ps history: val 0.82 -> 0.75 (epoch 100) then flat 0.75-0.79 to epoch 300 -> never trained (B1 also noisy,
+  reached 0.115 at 500). Paper protocol stopped it; any rerun with other settings = post hoc.
