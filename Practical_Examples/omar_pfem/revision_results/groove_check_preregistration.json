@@ -1,0 +1,10 @@
+{
+ "frozen_utc": "2026-12-06T22:36:53Z",
+ "context": "Maps of 3 samples (theta=0 slab) suggested that the paper's spherical evaluation region at the groove bottom (centre (0.30, 0, 0.50), radius 2 rho = 0.0456) is a low-stress pocket and that the von Mises maximum near the groove sits at the groove shoulders (r = 0.50, z = 0.35 / 0.65). This job checks it on all 10 cached samples, over the full region (all Gauss points, no slab), for the 950,400-element and the Q20 references. Predictions written before the job ran.",
+ "hypotheses": {
+  "G1": "In every one of the 10 samples and for both references, the volume-weighted mean von Mises stress in the evaluation region is below 5% of the volume-weighted mean von Mises stress of the whole body.",
+  "G2": "In every one of the 10 samples and for both references, the largest von Mises stress among the Gauss points with r < 0.60 and |z - 0.5| < 0.25 (groove neighbourhood) lies at a shoulder: |z - 0.5| between 0.12 and 0.18 and r between 0.45 and 0.55.",
+  "G3": "For the physics-informed baseline queried at the reference nodes, the full-tensor regional error (the paper's metric, Eq. 10) in a sphere of the same radius centred at the shoulder point (0.50, 0, 0.35) is below 100% for both references (mean over the 10 samples)."
+ },
+ "not_hypotheses": "Shoulder-sphere errors for the other checkpoints and for FEM 6,840 are reported descriptively."
+}
