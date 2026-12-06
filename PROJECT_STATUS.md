@@ -26959,3 +26959,7 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   To confirm over all 10 samples / whole region before telling the professor as fact.
   B2 AB_ps history: val 0.82 -> 0.75 (epoch 100) then flat 0.75-0.79 to epoch 300 -> never trained (B1 also noisy,
   reached 0.115 at 500). Paper protocol stopped it; any rerun with other settings = post hoc.
+- 2026-12-06 GROOVE CHECK prepared: pre-registration revision_results/groove_check_preregistration.json (frozen
+  2026-12-06T22:36:53Z, G1-G3), script omar_pfem/revision_groove_check.py (tested locally on small meshes), job
+  Practical_Examples/revision_groove_check_job.sh, bundle transfer/revision_groove_check.tar.gz (folder ~/OMAR_gc),
+  output /scratch/gole3157/pfem_run/revision_2026_12/groove_check.json; the job prints GC lines + the score.
