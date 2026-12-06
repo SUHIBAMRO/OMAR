@@ -1,0 +1,18 @@
+Subject: CAS-D-26-02380: stress in the groove evaluation region, and draft response
+
+Dear Professor Rabczuk,
+
+Thank you for your guidance. While preparing the stress maps requested by Reviewer 4 (comment 3), I found a result that changes how the stress results should be presented, and I would like your opinion before writing it into the response.
+
+The spherical region at the bottom of the B3 groove, in which the manuscript evaluates the regional stress error, is a region of very low stress. Over all 10 test samples, the mean von Mises stress there is 0.9% to 2.5% of the mean over the whole body, against both the 950,400-element linear reference and the quadratic reference. The largest stresses near the groove occur mostly at its shoulders, where the groove meets the straight wall (in 8 of 10 samples with the linear reference and 4 of 10 with the quadratic one). The attached figure shows one sample.
+
+Because the reference stress in that region is close to zero, the relative errors there are very large for any approximation. The finite element solution on the 6,840-element production mesh has a regional error of 21,700% against the linear reference, larger than the 2,890% of the operator. The large regional stress errors in the manuscript therefore reflect mainly the choice of region.
+
+At the shoulders, in spheres of the same radius, the von Mises error of the physics-informed operator is 12% to 15%, against 18% to 19% for the finite element solution on the production mesh. With the full-tensor measure of the manuscript, the errors there are 134% to 175% for the operator and 87% to 120% for that finite element solution. Over the whole body, the element-wise von Mises error of the operator (the Crashtral-style measure you suggested) is 6.0% to 6.3% against the two references.
+
+I would propose to report this in the responses to Reviewer 3 (comment 1) and Reviewer 4 (comment 4), to add the shoulder region to the regional evaluation, and to rename the "stress-concentrating groove". Do you agree?
+
+The attached draft of the response letter answers each reviewer separately, keeps each reviewer's comments, and mentions the corrected inconsistencies only where they relate to a reviewer comment. Values still being finalised are marked.
+
+Best regards,
+Omar
