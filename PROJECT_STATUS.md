@@ -27005,3 +27005,15 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   /scratch/gole3157/pfem_run/revision_2026_12/shoulder_check.json. On return: grep "SC \|S1" revision_sc.<job>.out.
 - 2026-12-07 23:15 (cluster time) shoulder check SUBMITTED by Omar as job 3555668 (md5 114762f5... verified, ~/OMAR_sc).
   On return: cd ~/OMAR_sc/Practical_Examples && grep "SC \|S1" revision_sc.3555668.out ; score against the frozen S1-S5.
+- 2026-12-07 SHOULDER CHECK RESULT (job 3555668, ~30 min; output verbatim in revision_results/shoulder_check_2026-12-07_compact.txt).
+  Scored against the frozen pre-registration: S1 FALSE (part 1 holds: vM 950,400 vs Q20 7.8-8.4% < 10%; part 2 fails:
+  43,400 sphere-mean vM 7.0-7.5% below 950,400, threshold 5%); S2 TRUE (950,400 vs Q20 full tensor 42.8-54.7%, 97% hydrostatic);
+  S3 TRUE (PI query hydrostatic share 98%); S4 TRUE (PI query vM 11.7-15.2%); S5 TRUE (PI bottom vM RMS / body-mean vM 13.5-14.1%).
+  Shoulder sphere-mean vM, low/high: 6,840 31.52/31.16, 43,400 33.65/32.90, 950,400 36.37/35.38, Q20 36.69/35.68 (refs within
+  0.9%); mean pressure 950,400 -22.41/21.20 vs Q20 -20.81/19.37 (7.7/9.4%). Deviatoric 950,400 vs Q20 6.1-7.3%.
+  PI (query at reference nodes) at shoulders: vM 11.7-15.2%, dev 14.1-19.3%, full 132-173%. FEM 6,840: vM 17.5-19.7%,
+  dev 16.4-19.2%, full 108-118%. FEM 43,400: vM 15.9-16.6%, full 94-116%.
+  Global scale (RMS vM error / body-mean vM): bottom PI 13.5-14.1%, FEM 6,840 17.0-17.3%, FEM 43,400 1.6-1.9%, refs 0.44%;
+  shoulders PI 15.9-21.3%, FEM 6,840 23.8-27.0%, FEM 43,400 21.6-22.4%, refs 10.7-11.2%. Bottom mean vM 1.7-2.1% of body.
+  Reading: the full-tensor shoulder errors are pressure; point-wise pressure not converged even between the references.
+  Email draft paper/revision/2026-12-08_email_to_Rabczuk_shoulders_DRAFT.txt (Omar sends). Option offered: mixed u-p reference.

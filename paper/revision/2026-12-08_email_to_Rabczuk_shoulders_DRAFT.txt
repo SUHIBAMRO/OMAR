@@ -1,0 +1,16 @@
+Subject: CAS-D-26-02380: shoulder stresses at common points
+
+Dear Professor Rabczuk,
+
+Thank you for your reply. I have carried out the checks you asked for on all 10 test samples. Every solution is now evaluated at the same points (a regular grid with equal weights inside each sphere), each with its own mesh, so the locations and the integration are identical in every comparison.
+
+1. Convergence at the shoulders. The mean von Mises stress in the lower shoulder sphere is 31.5, 33.7 and 36.4 on the 6,840-, 43,400- and 950,400-element meshes, and 36.7 with the quadratic mesh; the upper shoulder is similar. The two finest references agree within 0.9% in this mean, within about 8% in von Mises point by point, and within 6% to 7% in the deviatoric stress. The pressure does not converge in the same way: point by point, the two references differ by 43% to 55% in the full tensor, and 97% of that difference is hydrostatic. Their mean pressures in the spheres differ by 7% to 9%.
+
+2. The large full-tensor errors at the shoulders come from the pressure. For the physics-informed operator, 98% of the squared full-tensor error there is hydrostatic, while its von Mises error is 12% to 15% and its deviatoric error 14% to 19%. Since the point-wise pressure is not converged even between the two references (displacement-based elements, Poisson's ratio up to 0.49), I think the full-tensor measure is not a reliable accuracy measure at the shoulders, whereas von Mises and the deviatoric stress are.
+
+3. Errors on a global scale. Divided by the mean von Mises stress of the whole body, the root-mean-square von Mises error of the operator is about 14% at the groove bottom and 16% to 21% at the shoulders. For the finite element solution on the 6,840-element production mesh the values are 17% and 24% to 27%, and between the two references 0.4% and 11%.
+
+I would propose to report von Mises and deviatoric errors at common points, together with the errors normalised by the global stress, and to state that the point-wise pressure is not resolved by the references. Do you agree, or would you prefer a mixed displacement-pressure reference solution to resolve the pressure as well?
+
+Best regards,
+Omar
