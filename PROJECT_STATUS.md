@@ -26989,3 +26989,17 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   no "Timon", no Arabic.
   NEXT: Omar decides on sending paper/revision/2026-12-07_email_to_Rabczuk_DRAFT.txt (attach the new PDF); later
   fill placeholders (4.7, D.2, C.16 after the Table 30 sample-set check) and edit main.tex once agreed.
+- 2026-12-07 PROFESSOR'S REPLY to the groove email (paper/revision/correspondence/2026-12-07_reply_from_Rabczuk.txt):
+  agrees with the proposal (report the low-stress groove bottom, add the shoulders, rename the groove). Asks for:
+  (1) absolute errors or errors normalised by a global stress scale; (2) convergence check of the shoulder stresses,
+  because the full-tensor errors there stay very large while von Mises errors are small; (3) comparisons at identical
+  physical locations with consistent integration; (4) "some simpler CRASHTRAL like comparisons" can stay (D.2).
+  PREPARED: omar_pfem/revision_shoulder_check.py. Common points (cell-centred grid, h = radius/10, equal weights) in the
+  three spheres; every solution evaluated at the same points with its own mesh (isoparametric Newton inversion;
+  self-test: reproduces cauchy_all at the Gauss points to 2e-14 for hex8 and 8.5e-14 for Q20); FEM 6,840/43,400/950,400/Q20
+  and PI, LR seed1, DD200, DD hybrid (on 6,840, query 950,400, query Q20); measures: rel_full, rel_dev, hydrostatic share,
+  rel_vm, RMS absolute errors, and errors / body-mean von Mises of the reference; sphere means of vM and pressure.
+  Pre-registration revision_results/shoulder_check_preregistration.json frozen 2026-12-07T12:55:45Z (S1-S5), committed
+  before any real run. Tested on small meshes (values not informative). Job Practical_Examples/revision_shoulder_check_job.sh,
+  bundle transfer/revision_shoulder_check.tar.gz md5 114762f530b6fccae68c2adf1755ed46 (folder ~/OMAR_sc), output
+  /scratch/gole3157/pfem_run/revision_2026_12/shoulder_check.json. On return: grep "SC \|S1" revision_sc.<job>.out.
