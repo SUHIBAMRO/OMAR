@@ -26974,3 +26974,9 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   FEM 6,840 transferred 17.7-19.1%; full-tensor field error there: operators 122-227%, FEM 6,840 86.7-120%.
   In the bottom sphere the FEM 6,840 field error is 21,700-27,100% (operators 1,890-3,110%) -> the paper's regional
   metric is dominated by a near-zero reference there.
+- 2026-12-07 Response draft: reviewer comments made VERBATIM (Omar: "the text exactly as the reviewer wrote it").
+  Quotes rebuilt by program from the reviews PDF text (paragraphs, R2 "1)"-"5)", R4 numbered titles inside the quotes,
+  "Minor comments.", the three references as separate paragraphs, the submission header lines, R3 report title and
+  recommendation line, R3 paragraphs kept whole). "Trains/FEM" checked against the rendered PDF: the reviewer wrote it so.
+  Automated check (pdftotext -raw of the exported draft, whitespace-normalised): 46/46 reviewer paragraphs present
+  exactly and in the original order. Doc rev 13; PDF paper/revision/CAS-D-26-02380_Response_to_Reviewers_DRAFT.pdf.
