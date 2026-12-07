@@ -26980,3 +26980,12 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   recommendation line, R3 paragraphs kept whole). "Trains/FEM" checked against the rendered PDF: the reviewer wrote it so.
   Automated check (pdftotext -raw of the exported draft, whitespace-normalised): 46/46 reviewer paragraphs present
   exactly and in the original order. Doc rev 13; PDF paper/revision/CAS-D-26-02380_Response_to_Reviewers_DRAFT.pdf.
+- 2026-12-07 Response draft: TONE revised for all responses (Omar approved the style on 2.1/2.2/4.6, then "apply it to
+  all"). Each response now: thanks the reviewer, states agreement explicitly, "We have revised/added ...", names the
+  location, and ends with "The revised passage reads (Section x, page [[x]]): [[new text from the manuscript]]".
+  Other reviewers are no longer named by number ("a related comment by another reviewer"; R3.1 now points to the new
+  figure instead of "Reviewer 4, comment 3"). Content, numbers and placeholders unchanged. Doc rev 16; PDF re-exported
+  (16 pages). Check: all reviewer sentences from the reviews PDF and the R3 report found verbatim in the PDF text,
+  no "Timon", no Arabic.
+  NEXT: Omar decides on sending paper/revision/2026-12-07_email_to_Rabczuk_DRAFT.txt (attach the new PDF); later
+  fill placeholders (4.7, D.2, C.16 after the Table 30 sample-set check) and edit main.tex once agreed.
