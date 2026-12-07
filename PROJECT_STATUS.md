@@ -27003,3 +27003,5 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   before any real run. Tested on small meshes (values not informative). Job Practical_Examples/revision_shoulder_check_job.sh,
   bundle transfer/revision_shoulder_check.tar.gz md5 114762f530b6fccae68c2adf1755ed46 (folder ~/OMAR_sc), output
   /scratch/gole3157/pfem_run/revision_2026_12/shoulder_check.json. On return: grep "SC \|S1" revision_sc.<job>.out.
+- 2026-12-07 23:15 (cluster time) shoulder check SUBMITTED by Omar as job 3555668 (md5 114762f5... verified, ~/OMAR_sc).
+  On return: cd ~/OMAR_sc/Practical_Examples && grep "SC \|S1" revision_sc.3555668.out ; score against the frozen S1-S5.
