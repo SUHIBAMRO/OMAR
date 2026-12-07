@@ -1,0 +1,16 @@
+{
+ "frozen_utc": "2026-12-07T12:55:45Z",
+ "frozen_before": "any run of omar_pfem.revision_shoulder_check on the real references (only a run on small test meshes, whose values carry no information about the real ones, had started)",
+ "request": "Professor Rabczuk, reply of 7 Dec 2026 (paper/revision/correspondence/2026-12-07_reply_from_Rabczuk.txt)",
+ "script": "Practical_Examples/omar_pfem/revision_shoulder_check.py",
+ "protocol": "common evaluation points (cell-centred grid, h = radius/10, equal weights) in the three spheres of the groove check (radius 2 rho); every solution evaluated at the same points with its own mesh (isoparametric inversion); points restricted to those inside the 43,400, 950,400 and Q20 meshes; 10 cached samples; means over samples",
+ "hypotheses": {
+  "S1": "Shoulder von Mises is converged: in both shoulder spheres, rel_vm(FEM 950,400 vs FEM Q20) < 10 %, and the sphere-mean von Mises of FEM 43,400 differs from that of FEM 950,400 by < 5 %.",
+  "S2": "The two references disagree in the full tensor mainly through the pressure: in both shoulder spheres, rel_full(FEM 950,400 vs FEM Q20) > 20 % and the hydrostatic share of that squared difference > 50 %.",
+  "S3": "The operator's full-tensor error at the shoulders is mainly hydrostatic: PI baseline queried at each reference's nodes, hydrostatic share of the squared error > 50 % in both shoulder spheres against both references.",
+  "S4": "The common-point protocol is consistent with the Gauss-point results of the groove check (12.4-15.1 %): PI baseline rel_vm at both shoulders against both references lies between 8 % and 22 %.",
+  "S5": "At the groove bottom the error is small on a global scale: PI baseline RMS von Mises error in the bottom sphere divided by the body-mean von Mises stress of the reference < 25 % against both references."
+ },
+ "reasoning": "The material is nearly incompressible (nu 0.40-0.49) and all solutions are displacement-based; the pressure is then poorly determined (locking, oscillation), while von Mises excludes it. This would explain small von Mises errors with large full-tensor errors (S2, S3). If S2 fails, the references agree in pressure and the full-tensor error is a property of the approximations, not of the references.",
+ "scoring": "printed by the script as {S1..S5}; any change of thresholds or protocol after the run is post hoc and labelled"
+}
