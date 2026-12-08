@@ -27129,3 +27129,5 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   (training 6,980.3 s). Tested on small meshes. Job Practical_Examples/revision_r47_breakeven_job.sh, bundle
   transfer/revision_r47_breakeven.tar.gz md5 e2c0b1d32152df22caa68e116c3bac9f (folder ~/OMAR_r47), output
   /scratch/gole3157/pfem_run/revision_2026_12/r47_breakeven/r47_breakeven.json. On return: grep "R47\|T30\|LAD".
+- 2026-12-09 00:37 (cluster time) R4.7 job SUBMITTED by Omar as 3610717 (md5 e2c0b1d3... verified, ~/OMAR_r47).
+  On return: cd ~/OMAR_r47/Practical_Examples && grep "R47\|T30\|LAD" revision_r47.3610717.out
