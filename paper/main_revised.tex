@@ -225,37 +225,49 @@ which yields the first Piola--Kirchhoff stress
 $\mathbf{P} = \partial\psi/\partial\mathbf{F} = \mu(\mathbf{F}-\mathbf{F}^{-\mathsf T}) + \lambda(\ln J)\mathbf{F}^{-\mathsf T}$.
 This expression, and the corresponding consistent material tangent, were
 derived analytically and used in the Newton\mbox{--}Raphson solver that generates
-the reference finite-element solutions.
+the reference finite-element solutions. For $d=2$, Eq.~\eqref{eq:neo-hookean} is
+exactly the plane-strain reduction of the three-dimensional compressible
+Neo-Hookean law: with $\mathbf{F}_{3\mathrm{D}}=\operatorname{diag}(\mathbf{F},1)$,
+$I_1^{3\mathrm{D}} = I_1 + 1$ and $\det\mathbf{F}_{3\mathrm{D}} = J$.
 
-\subsection{Mooney--Rivlin (2D, compressible)}
+\subsection{Mooney--Rivlin (compressible, plane strain)}
 In two dimensions the second invariant $I_2 = \tfrac12\big[(\operatorname{tr}\mathbf{C})^2 - \operatorname{tr}(\mathbf{C}^2)\big]$
 (with $\mathbf{C}=\mathbf{F}^{\mathsf T}\mathbf{F}$) satisfies the identity
 $I_2 \equiv J^2$, a consequence of the Cayley--Hamilton theorem for
-$2\times 2$ matrices; the conventional three-dimensional Mooney--Rivlin form,
-which treats $I_2$ as an independent invariant with reference value $3$, is
-therefore not applicable in 2D. The compressible Mooney--Rivlin density used
-here is instead
+$2\times 2$ matrices. Under plane strain,
+$\mathbf{F}_{3\mathrm{D}}=\operatorname{diag}(\mathbf{F},1)$, the invariants of the
+three-dimensional deformation are $I_1^{3\mathrm{D}} = I_1 + 1$ and
+$I_2^{3\mathrm{D}} = I_1 + J^2$, so a three-dimensional law can be evaluated
+consistently under plane-strain kinematics. The compressible Mooney--Rivlin
+density used here,
 \begin{equation}
-  \psi_{\text{MR}} = c_1(I_1-d) + c_2(J^2-1) - 2(c_1+c_2)\ln J + \frac{\lambda}{2}(\ln J)^2,
+  \psi_{\text{MR}} = c_1(I_1-d) + c_2(J^2-1) - 2(c_1+c_2)\ln J + \frac{\lambda}{2}(J-1)^2,
   \label{eq:mooney-rivlin}
 \end{equation}
-with the split between $c_1$ and $c_2$ fixed at a $3{:}1$ ratio of the
-linearized shear modulus ($c_1 = \tfrac34\mu$, $c_2=\tfrac14\mu$) for every
-sample.
+is exactly the plane-strain reduction of the three-dimensional compressible
+Mooney--Rivlin law
+$C_{10}(I_1^{3\mathrm{D}}-3) + C_{01}(I_2^{3\mathrm{D}}-3) - 2(C_{10}+2C_{01})\ln J + \frac{\lambda}{2}(J-1)^2$
+with $C_{10} = c_1 - c_2$ and $C_{01} = c_2$. The split between $c_1$ and $c_2$
+is fixed at a $3{:}1$ ratio of the linearized shear modulus
+($c_1 = \tfrac34\mu$, $c_2=\tfrac14\mu$, i.e.\ $C_{10}=\tfrac12\mu$,
+$C_{01}=\tfrac14\mu$) for every sample.
 
-\subsection{Arruda--Boyce (8-chain, compressible)}
+\subsection{Arruda--Boyce (8-chain, compressible, two-dimensional)}
 With the modified (isochoric) first invariant $\bar I_1 = J^{-2/d} I_1$, the
 Arruda--Boyce density is approximated by the standard five-term Pad\'e series
 of the 8-chain model,
 \begin{equation}
   \psi_{\text{AB}} = \mu \sum_{i=1}^{5} \frac{c_i}{\lambda_m^{2i-2}}\big(\bar I_1^{\,i} - d^{\,i}\big)
-  + \frac{\lambda}{2}(\ln J)^2,
+  + \frac{\kappa}{2}(J-1)^2, \qquad \kappa = \lambda + \tfrac23\mu,
   \label{eq:arruda-boyce}
 \end{equation}
 with $(c_1,\dots,c_5) = (\tfrac12,\tfrac{1}{20},\tfrac{11}{1050},\tfrac{19}{7000},\tfrac{519}{673750})$
 and the chain-locking stretch $\lambda_m=\sqrt{N}$, $N=5$ (so
 $\lambda_m\approx2.236$), fixed for every sample in this study (not
-sampled per instance).
+sampled per instance). With $d=2$, Eq.~\eqref{eq:arruda-boyce} is an
+intrinsically two-dimensional model, not the plane-strain reduction of the
+three-dimensional Arruda--Boyce law, whose isochoric invariant under plane
+strain would be $J^{-2/3}(I_1+1)$.
 
 For all three constitutive models the first Piola--Kirchhoff stress is
 $\mathbf{P} = \partial\psi/\partial\mathbf{F}$ and the consistent material
@@ -267,10 +279,33 @@ avoiding manual derivation of the more complex tangent operators. All three
 models are calibrated from the same sampled Young's modulus $E$ and
 Poisson's ratio $\nu$ fields via the standard isotropic linear-elasticity
 relations $\mu = E/[2(1+\nu)]$, $\lambda = E\nu/[(1+\nu)(1-2\nu)]$; this
-reproduces the target linear-elastic moduli exactly for Neo-Hookean, gives an
-effective shear modulus of $1.5\mu$ for the $3{:}1$ Mooney--Rivlin split, and
-reproduces the target shear modulus to within a few percent for Arruda--Boyce
-(a known consequence of the truncated Pad\'e series). All three models are
+reproduces the target linear-elastic moduli exactly for Neo-Hookean. For the
+other two models the small-strain moduli differ from the sampled ones
+(Table~\ref{tab:effective-moduli}): Mooney--Rivlin has an effective shear
+modulus of $1.5\mu$ and an effective Lam\'e constant of $\lambda+\mu$,
+Arruda--Boyce $1.09\mu$ and $\lambda-0.42\mu$; at the nominal $\nu=0.3$ these
+correspond to $1.51E$ with $\nu=0.31$ and to $1.05E$ with $\nu=0.25$,
+respectively.
+
+\begin{table}[h]
+\centering
+\caption{Small-strain effective moduli of the three constitutive models as
+  implemented, in terms of the moduli $\mu$, $\lambda$ computed from the
+  sampled $(E,\nu)$.}
+\label{tab:effective-moduli}
+\small
+\begin{tabular}{lccc}
+\toprule
+Model & Shear modulus & Lam\'e constant & At nominal $\nu=0.3$ \\
+\midrule
+Neo-Hookean        & $\mu$       & $\lambda$           & $E$, $\nu=0.30$ \\
+Mooney--Rivlin     & $1.5\mu$    & $\lambda+\mu$       & $1.51E$, $\nu=0.31$ \\
+Arruda--Boyce (2D) & $1.09\mu$   & $\lambda-0.42\mu$   & $1.05E$, $\nu=0.25$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All three models are
 parameterized from identical sampled $(E,\nu)$ realizations, but their
 effective small-strain responses are not exactly stiffness-matched as a
 result -- Mooney--Rivlin's $1.5\mu$ split in particular means its three
@@ -809,6 +844,9 @@ Eq.~\eqref{eq:discrete-energy},
 \end{equation}
 over the sampling distribution $\mathcal{D}$ of material and loading
 fields; no labeled displacement data are used during optimization.
+For B2, each sample's energy is divided by a sample-dependent positive
+constant before averaging (Section~\ref{sec:discussion-b2}), which changes
+the weighting of this expectation.
 Dirichlet boundary conditions are enforced as a hard
 constraint via an output transformation: the raw network output is
 multiplied by a smooth ramp function that vanishes on the constrained
@@ -959,13 +997,30 @@ pulling the network away from the trivial zero-displacement solution; the
 smaller, correct force weakens exactly that signal, and training stalls
 near the trivial solution instead of converging to the true equilibrium.
 
-The fix normalizes the training objective's \emph{scale} rather than its
-physics: each sample's $\Pi=U-W$ is divided by that sample's own mean
-boundary-force magnitude, a fixed, network-output-independent positive
-constant. Because $\arg\min_\theta[c\cdot f(\theta)] = \arg\min_\theta f(\theta)$
-for any constant $c>0$, this leaves the true energy minimizer -- and
-therefore the physics being fit -- completely unchanged; it only restores
-a well-conditioned gradient magnitude for the optimizer. Applying this
+The fix rescales the training objective: each sample's $\Pi_s=U_s-W_s$ is
+divided by that sample's own mean boundary-force magnitude $c_s$, a fixed,
+network-output-independent positive constant, and the network parameters
+$\theta$ minimize the sample mean of $\Pi_s(\theta)/c_s$. Two levels of
+optimization must be distinguished. For each individual sample, division
+by a positive constant leaves the minimizer of that sample's energy
+functional unchanged, $\arg\min_{\mathbf{u}}\Pi_s[\mathbf{u}]/c_s=\arg\min_{\mathbf{u}}\Pi_s[\mathbf{u}]$,
+so the physical solution being approximated is the same. The network,
+however, approximates all samples with shared parameters, and the
+sample-dependent constants change the weighting of the expected loss: the
+minimizer of $\mathbb{E}_s[\Pi_s(\theta)/c_s]$ need not coincide with that of
+$\mathbb{E}_s[\Pi_s(\theta)]$ unless every sample's minimizer is represented
+and reached exactly and simultaneously, so the best approximation within
+the network class can change. In the near-linear regime of B2 the minimum
+energy of a sample scales with the square of its load, so the unweighted
+objective is dominated by the most heavily loaded samples; division by
+$c_s$, which scales with the load, reduces this to a linear dependence and
+gives the lightly loaded samples relatively more weight, in line with the
+per-sample relative error used for evaluation. The purpose of the scaling
+is a well-conditioned gradient magnitude for the optimizer, and all B2
+results reported here are those of this weighted objective; since the
+unweighted objective with the consistent force did not train ($94.08\%$
+above), the effect of the weighting on accuracy cannot be isolated
+separately. Applying this
 corrected recipe reduced B2$\times$Neo-Hookean's validation error to
 $9.11\%$, comparable to and in fact marginally better than
 B1$\times$Neo-Hookean's own $9.59\%$, confirming that B2's high error was

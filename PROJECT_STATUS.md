@@ -27053,3 +27053,11 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   unapproved post-submission changes). No LaTeX installed in this container (compile elsewhere).
   Edits so far: R4.8 Table 11 heading Train_s/FEM -> FEM/Train_s, caption and the text sentence; R4.9 Table 23 caption
   (N = 13 seen for the coarse model, dagger on that entry, others zero-shot) and the same fix in the Fig. (dd-no) caption.
+- 2026-12-08 main_revised.tex: R4.5 done (Sec. 2.1 NH = exact plane-strain reduction; Sec. 2.3 MR heading "compressible,
+  plane strain", identities I1_3D = I1+1, I2_3D = I1+J^2, Eq. 6 = plane-strain 3D MR with C10 = c1-c2, C01 = c2, claim of
+  inapplicability removed; Eq. 6 volumetric -> (lambda/2)(J-1)^2; Eq. 7 -> (kappa/2)(J-1)^2, kappa = lambda + 2mu/3; Sec. 2.4
+  AB stated intrinsically 2D (plane-strain invariant would be J^(-2/3)(I1+1)); "within a few percent" replaced by values;
+  new Table tab:effective-moduli: NH mu/lambda/E,0.30; MR 1.5mu/lambda+mu/1.51E,0.31; AB 1.09mu/lambda-0.42mu/1.05E,0.25
+  (exact 45968449/42109375 = 1.0916 and 53686597/126328125 = 0.4250, constitutive_check.py)). R4.6 done (Sec. 6.2: two
+  levels of optimisation, per-sample minimiser unchanged, expected-loss weighting changes, near-linear load^2 vs load
+  argument, results are those of the weighted objective, effect not isolable; plus one sentence at Eq. dem-objective).
