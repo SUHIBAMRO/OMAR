@@ -27083,3 +27083,8 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   15.25); C13 reference 10 load increments (11-point ramp incl. unloaded state, linspace(0,1,11)[1:]), port 20 (was 11/21);
   C14 best epochs 475-850, stopped 675-1,050 (was 375-1,050; 2 places). C2 done with R4.5. Open: C15 rename groove (with the
   groove items), C16 CPU baseline (decision). Brace/begin-end/dollar balance identical to the submitted source.
+- 2026-12-08 R4.3 (B1/B2 part) done: paper/revision/make_b1_b2_schematics.py -> paper/figures/b1_b2_schematics.{png,pdf}
+  (BCs checked against data_generate_B1/B2: B1 bottom u=v=0, top t=(0,t_y), mean -5; B2 p on inner arc along the outward
+  (away-from-centre) normal of the reference boundary, dead load, mean 5; u_y=0 on y=0, u_x=0 on x=0; outer arc free).
+  New figure* fig:b1-b2-schematics in main_revised.tex after Sec. 3.2. Still TODO for R4.3: Fig. 1 (B3) annotations
+  and the groove stress maps (after the professor's reply on the groove/shoulders).
