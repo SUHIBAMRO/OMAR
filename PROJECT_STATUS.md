@@ -27033,3 +27033,6 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   PI vs FEM on the same 6,840 mesh 3.2-3.5% (body 2.28%). Absolute RMS vM error (body-mean vM 26.5): PI query bottom
   3.52-3.68, shoulders 4.23-5.61; FEM 6,840 4.34-4.43 / 6.26-7.14; refs 0.105 / 2.80-2.93.
   Email draft paper/revision/2026-12-08_email_to_Rabczuk_shoulders_DRAFT.txt updated with points 3 (absolute) and 4 (element-wise).
+- 2026-12-08 Omar SENT the shoulder email (paper/revision/2026-12-08_email_to_Rabczuk_shoulders_DRAFT.txt, points 1-4).
+  Waiting for: agreement on reporting vM/deviatoric at common points + absolute/normalised + element-wise; whether he
+  wants a mixed displacement-pressure reference. Still open from before: Part B inclusion, AB re-run (Q3), CPU baseline, D.1.
