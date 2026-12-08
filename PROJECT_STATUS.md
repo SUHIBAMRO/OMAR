@@ -27046,3 +27046,10 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
 - 2026-12-08 NOTE before editing the manuscript: paper/main.tex HEAD is the POST-submission version (10 commits after
   c7ee6ac = the submitted 2026-10-17 version; 421+/358- lines), i.e. it contains the October/November changes (Part B,
   e.g. Table 30 against 950,400) that the professor has not yet approved. Reviewer-only edits need a decision on the base.
+- 2026-12-08 MANUSCRIPT BASE settled with Omar: ONLY the submitted manuscript (Omar uploaded CAS-D-26-02380_8.pdf =
+  byte-identical to paper/revision/inputs/CAS-D-26-02380_submitted_2026-10-17.pdf, md5 4f666ba0...). Its source is git
+  c7ee6ac:paper/main.tex (contains the submitted Table 30 sentence "2.03%, energy 2.30% (pooled RMS) ..."). Created
+  paper/main_revised.tex = c7ee6ac:paper/main.tex; all revision edits go there only (paper/main.tex untouched; it holds
+  unapproved post-submission changes). No LaTeX installed in this container (compile elsewhere).
+  Edits so far: R4.8 Table 11 heading Train_s/FEM -> FEM/Train_s, caption and the text sentence; R4.9 Table 23 caption
+  (N = 13 seen for the coarse model, dagger on that entry, others zero-shot) and the same fix in the Fig. (dd-no) caption.
