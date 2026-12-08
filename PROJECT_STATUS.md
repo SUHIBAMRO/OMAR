@@ -27131,3 +27131,8 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   /scratch/gole3157/pfem_run/revision_2026_12/r47_breakeven/r47_breakeven.json. On return: grep "R47\|T30\|LAD".
 - 2026-12-09 00:37 (cluster time) R4.7 job SUBMITTED by Omar as 3610717 (md5 e2c0b1d3... verified, ~/OMAR_r47).
   On return: cd ~/OMAR_r47/Practical_Examples && grep "R47\|T30\|LAD" revision_r47.3610717.out
+- 2026-12-09 main_revised.tex: CONCLUSION rewritten as a numbered list of 8 findings (R2.5) + contributions/insights
+  paragraph (R4.1 mirror) + limitations paragraph (R3.2); ABSTRACT rewritten (R2.2/R4.2: problem, method, results,
+  limitations; 245 words; Table 19 caveat (R4.7); local stress shoulders 12-14% vs 19-20%; limitations (R3.2)).
+  B3 Table-30 numbers are \revisionvalue{x} placeholders (macro in the preamble, prints bold [x]) until job 3610717
+  returns. CPU claims kept but qualified ("CPU reference solver ... whose element loop is not vectorized").

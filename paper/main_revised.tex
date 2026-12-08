@@ -15,6 +15,7 @@
 
 \bibliographystyle{elsarticle-num}
 
+\newcommand{\revisionvalue}[1]{\textbf{[#1]}}
 \begin{document}
 
 \begin{frontmatter}
@@ -31,30 +32,33 @@
 \address[fudan]{Institute of CMxAI, Fudan University, Shanghai, China}
 
 \begin{abstract}
-A physics-informed neural operator (Transolver) is trained to predict the
-displacement field of hyperelastic solids under random material and
-loading, without labeled displacement data, by minimizing the total
-potential energy of the body (a Deep Energy Method), following the PFEM
-pretraining approach. Two 2D benchmarks (a unit square in top-edge
-traction, a quarter ring under internal pressure), with three hyperelastic
-materials (Neo-Hookean, Mooney--Rivlin, Arruda--Boyce), are evaluated
-against an independent finite-element reference and characterized for
-resolution generalization, out-of-distribution robustness, and break-even
-cost against native and GPU-native solvers. Three GPU-native solvers are
-developed -- batched, matrix-free/multigrid, and an assembled, direct
-cuDSS solver with analysis-phase reuse and symmetric storage -- the last
-used to solve a 1,962,801-node 2D problem in $23.68$~s at $17.1$~GB, down
-from $58.54$~s unoptimized. The approach is extended to a more demanding
-3D benchmark: a rocking rubber-mount bushing with a grooved rigid core. Displacement, strain energy, and reaction moment are reproduced
-accurately ($1.9\%$, $0.3\%$, and $3.0\%$ error), and, against the
-cheapest finite-element mesh matching its accuracy, the operator is
-589--739$\times$ faster per sample, with its training cost repaid within
-fewer than 1{,}900 solves. The regional Cauchy-stress field near the
-groove is the one quantity that falls short: a training instability is
-resolved by an input-normalization fix, after which the error is traced
-partly to under-resolved background integration, and is halved by a local
-integration refinement, from $62\%$ to a 3-seed mean of $31\%\pm12\%$.
-The remaining gap is reported as an open limitation.
+Speed-ups reported for neural operators are often measured against
+finite-element codes on a CPU and without the cost of training. This study
+asks whether a physics-informed neural operator keeps a cost advantage over
+finite-element solutions on the same GPU, at matched accuracy, with
+training included, for hyperelasticity. A Transolver operator is trained
+without labeled data by minimizing the total potential energy, following
+PFEM pretraining, and three GPU-native finite-element solvers are
+developed; the fastest, an assembled direct cuDSS solver with
+analysis-phase reuse and symmetric storage, solves a 1,962,801-node plane
+problem in $23.68$~s. On two plane-strain benchmarks with three
+hyperelastic materials and random material and load fields, the
+operator's displacement error is $7.3$--$11.2\%$ against finite-element
+solutions on the same mesh; the 2D GPU cost comparison is made at a
+prescribed accuracy target, not at matched accuracy. On a
+three-dimensional rubber bushing with a grooved core, the operator's
+prediction on the production mesh has \revisionvalue{x}\% displacement,
+\revisionvalue{x}\% energy and \revisionvalue{x}\% reaction-moment error
+against a 43,400-element reference, and, with accuracy and cost from this
+same configuration on one GPU, is
+\revisionvalue{x}--\revisionvalue{x}$\times$ faster than the cheapest
+finite-element mesh of matching accuracy, repaying its training within
+\revisionvalue{x} solves. Local stresses are not reproduced to engineering
+accuracy: at the groove shoulders, where stresses are largest, the von
+Mises error is $12$--$14\%$, against $19$--$20\%$ for the finite-element
+solution on the production mesh. The benchmarks are simple and free of
+instabilities, so the conclusions are not extrapolated to strongly
+nonlinear problems or variable geometry.
 \end{abstract}
 
 \begin{keyword}
@@ -3166,64 +3170,80 @@ would likely cost more than the finite-element solutions themselves.
 \section{Conclusion}
 \label{sec:conclusion}
 
-A physics-informed neural operator, trained by directly minimizing total
-potential energy with no labeled displacement data, reproduces the
-displacement field of six 2D hyperelastic benchmark cases (two geometries,
-three constitutive models) to within $7$--$11\%$ relative error, at a
-training cost below one native finite-element solve for five of six cases
-and an inference cost three to four orders of magnitude below a native
-solve thereafter. The same approach extends to a substantially more
-demanding 3D benchmark -- a rocking rubber-mount bushing with a
-grooved rigid core -- where it reproduces displacement ($1.9\%$),
-total strain energy ($0.3\%$), and reaction moment ($3.0\%$) accurately,
-and, judged against the cheapest finite-element mesh matching its own
-accuracy, remains $589$--$739\times$ faster per sample across all studied
-comparisons while repaying its training cost within fewer than $1{,}900$
-solves at most.
+The main findings are as follows.
+\begin{enumerate}
+\item \emph{2D accuracy.} Trained by minimizing the total potential energy,
+  without labeled displacement data, the operator reproduces the
+  displacement field of the six 2D cases (two geometries, three materials)
+  with $7.3$--$11.2\%$ mean relative error against held-out
+  finite-element solutions on the same mesh (Table~\ref{tab:final-results}).
+\item \emph{2D cost.} Against the CPU reference solver of this study, whose
+  element loop is not vectorized, the amortized training cost per sample is
+  below one solve in five of six cases (Table~\ref{tab:cost}). On the GPU,
+  the cost of reaching a prescribed $5\%$ target with finite elements is
+  compared with the operator's inference cost
+  (Table~\ref{tab:accuracy-matched-cost}); this is a cost comparison at a
+  prescribed target, not at matched accuracy, because the operator does not
+  reach that target in the $H^1$ semi-norm.
+\item \emph{GPU-native finite-element solvers.} The assembled, direct
+  (cuDSS) solver with analysis-phase reuse and symmetric storage solves a
+  $1{,}962{,}801$-node 2D problem in $23.68$~s at $17.1$~GB (from $58.54$~s
+  unoptimized), the strongest finite-element baseline of this study.
+\item \emph{3D accuracy and cost from one configuration.} On the B3 bushing,
+  the operator's prediction on the $6{,}840$-element production mesh,
+  evaluated against the $43{,}400$-element reference, has
+  \revisionvalue{x}\% displacement, \revisionvalue{x}\% energy and
+  \revisionvalue{x}\% reaction-moment error; with accuracy and cost taken
+  from this same configuration on one GPU, it is
+  \revisionvalue{x}--\revisionvalue{x}$\times$ faster per sample than the
+  cheapest finite-element mesh of matching accuracy and repays its training
+  within \revisionvalue{x} solves (Section~\ref{sec:b3-breakeven}).
+\item \emph{Local stresses.} Local stresses are not reproduced to engineering
+  accuracy. The paper's evaluation sphere at the groove bottom lies in a
+  low-stress pocket, so its relative errors are large for every
+  approximation; at the groove shoulders, where the von Mises stress is
+  largest and converged, the operator's von Mises error is $12$--$14\%$
+  against the $950{,}400$-element reference, compared with $19$--$20\%$ for
+  the finite-element solution on the production mesh, and its
+  element-averaged von Mises error over the whole body is $6.0$--$6.3\%$
+  (Section~\ref{sec:b3-local-stress}). Local refinement of the training
+  integration halves the operator's regional error on the production mesh
+  ($62\%$ to a 3-seed mean of $31\%\pm12\%$).
+\item \emph{Derived quantities and optimization error.} Stress, energy norms
+  and gradients are harder to reproduce than displacement, and the
+  operator's error does not shrink with mesh refinement at a fixed training
+  budget, because it is dominated by optimization error rather than
+  discretization error; operator accuracy should therefore be reported per
+  quantity of interest.
+\item \emph{Generalization.} A single operator generalizes across nearby
+  unseen resolutions, but a deployment resolution far outside the training
+  range requires training resolutions that span toward it; under combined
+  material and loading shifts of $2$--$2.5$ standard deviations the error
+  grows by a factor of about four to six.
+\item \emph{Integration resolution.} In the manufactured-solution study,
+  refining the operator's own integration discretization at a fixed
+  training budget does not uniformly reduce the error, so there is no
+  simple ``finer is better'' rule for the operator's integration
+  resolution.
+\end{enumerate}
 
-Alongside the operator, this study contributes three GPU-native
-finite-element solvers developed and benchmarked on the same hardware as
-the operator itself: a batched solver for many independent small
-problems, a matrix-free multigrid solver for large meshes under memory
-constraints, and an assembled, direct (cuDSS) solver with analysis-phase
-reuse and symmetric-matrix storage, which together push this study's own
-strongest finite-element baseline to $23.68$~s at $17.1$~GB for a
-$1{,}962{,}801$-node reference problem (from $58.54$~s unoptimized) --
-the baseline every break-even figure above is judged against most
-strictly.
+Relative to the existing PFEM and VINO studies, the energy-based objective,
+the PFEM pretraining, the Transolver architecture and variational
+operator learning are inherited; the contributions are the GPU-native
+finite-element solvers, the same-hardware, matched-accuracy comparison
+protocol with training cost and break-even, and the benchmark evidence
+above. The general insights are that the operator error is dominated by
+the optimization error, that derivative quantities are harder to learn
+than displacements, and that the break-even depends strongly on the
+finite-element baseline against which it is measured.
 
-Three further findings qualify the operator's own result and point to
-concrete future work.
-First, derived physical quantities (stress, energy norms, gradients) are
-systematically harder to reproduce than displacement itself, and a trained
-operator's error in these quantities does not shrink with mesh refinement
-the way a finite element's does, since it is dominated by optimization
-error rather than discretization error -- an operator's accuracy should
-therefore be reported, and targeted, per quantity of interest rather than
-assumed to transfer from displacement accuracy alone. Second,
-generalization -- across both out-of-distribution material/loading shifts
-and deployment resolutions far from the training range -- is not free:
-a single network generalizes well across nearby, unseen resolutions, but
-a deployment resolution far outside the training range requires a
-training set whose resolutions already span toward it, not merely a larger
-optimization budget. Third, a quantity of interest that is both
-geometrically localized and derivative-based -- here, regional Cauchy
-stress near a groove -- can suffer from a confounded,
-separable deficiency: this paper shows that refining the DEM background
-integration in the region of interest, independently of the operator's own
-discretization, recovers roughly half of a large initial error, but closing
-the remainder is left as an open problem with several concrete candidate
-directions identified above. Fourth, the manufactured-solution study
-shows that refining the operator's own spatial integration discretization
-is not uniformly beneficial at fixed training budget -- family-mean
-displacement and energy error both worsen, not improve, from $N{=}9$ to
-$N{=}33$ -- so, unlike a finite element's mesh size, there is no simple
-"finer is always better" rule for selecting an operator's integration
-resolution; this is left here as an open selection problem rather than a
-resolved one, since this paper's own operators were trained at a handful
-of resolutions chosen for comparability with the finite-element study
-they are scored against, not as the result of a search over this
-trade-off.
+The benchmarks are two plane problems on coarse meshes and one
+three-dimensional problem with a fixed geometry and a single load
+parameter, without instabilities, where a nonlinear finite-element
+solution is comparatively cheap. The conclusions are therefore not
+extrapolated to strongly nonlinear problems, instabilities or variable
+geometry, where training to acceptable accuracy would likely cost more
+than the finite-element solutions themselves.
 
 \section*{CRediT Author Contributions}
 \textbf{Suhib Amro}: Software, Formal analysis, Investigation, Data
