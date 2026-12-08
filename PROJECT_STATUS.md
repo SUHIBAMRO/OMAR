@@ -27017,3 +27017,11 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   shoulders PI 15.9-21.3%, FEM 6,840 23.8-27.0%, FEM 43,400 21.6-22.4%, refs 10.7-11.2%. Bottom mean vM 1.7-2.1% of body.
   Reading: the full-tensor shoulder errors are pressure; point-wise pressure not converged even between the references.
   Email draft paper/revision/2026-12-08_email_to_Rabczuk_shoulders_DRAFT.txt (Omar sends). Option offered: mixed u-p reference.
+- 2026-12-08 Omar: complete the two missing items before sending the shoulder email (send everything at once).
+  PREPARED omar_pfem/revision_shoulder_elementwise.py (descriptive, nothing scored): (1) prints the absolute RMS errors
+  (vM and full tensor, units of E) stored in shoulder_check.json ("AB" lines); (2) Crashtral-style element-wise von Mises
+  (D.2 construction: element-avg and element-max vM rel L2, plus RMS abs error and / body-mean vM) in the bottom and
+  shoulder spheres and over the body, for FEM 6,840 transferred, and PI/LR seed1/DD200/DD hybrid (same mesh 6,840; query
+  and transfer to 950,400 and Q20) ("EW" lines). Tested on small meshes. Job Practical_Examples/revision_shoulder_elementwise_job.sh,
+  bundle transfer/revision_shoulder_elementwise.tar.gz md5 0187239d23fed3ab8ea0d24993703d05 (folder ~/OMAR_ew),
+  output /scratch/gole3157/pfem_run/revision_2026_12/shoulder_elementwise.json. On return: grep "^AB\|^EW" revision_ew.<job>.out.
