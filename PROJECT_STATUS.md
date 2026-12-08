@@ -27120,3 +27120,12 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   R4.4 discussion paragraph rewritten (mechanism incl. shoulders / C1 not C2, 6 Gauss points, 828% from Table b3-ladder,
   LR halves the gap, convergence vs model adequacy incl. pressure). All numbers re-checked against the compact outputs.
   NOTE for the professor: this uses the 950,400 and Q20 references (Part B, not yet formally approved) -- flag in reply.
+- 2026-12-08 R4.7 FOUND: the submitted Table 30 matching ladder (600/3,240/9,464 el., break_even_B3.py CONVERGENCE_LADDER)
+  was scored against a 243,360-element reference (81,40,79), while the operator was scored against 43,400 -> the text's
+  "against the same fine reference" does not hold. PREPARED omar_pfem/revision_r47_breakeven.py (descriptive): operator PI
+  on the 6,840 mesh (transferred, energy/moment on own mesh) + fine-node query (self-check: must reproduce 2.03/2.30/2.22)
+  vs 43,400; FEM ladder (4k+1,2k,4k-1), k=3,5,7,9,11 (600-38,808 el.) + production (21,20,19), all solved NOW on the same
+  GPU; disp mean, energy/moment pooled RMS (+ means); operator timing on the same GPU; matched mesh, speed-up, break-even
+  (training 6,980.3 s). Tested on small meshes. Job Practical_Examples/revision_r47_breakeven_job.sh, bundle
+  transfer/revision_r47_breakeven.tar.gz md5 e2c0b1d32152df22caa68e116c3bac9f (folder ~/OMAR_r47), output
+  /scratch/gole3157/pfem_run/revision_2026_12/r47_breakeven/r47_breakeven.json. On return: grep "R47\|T30\|LAD".
