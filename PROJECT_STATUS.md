@@ -27025,3 +27025,5 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   and transfer to 950,400 and Q20) ("EW" lines). Tested on small meshes. Job Practical_Examples/revision_shoulder_elementwise_job.sh,
   bundle transfer/revision_shoulder_elementwise.tar.gz md5 0187239d23fed3ab8ea0d24993703d05 (folder ~/OMAR_ew),
   output /scratch/gole3157/pfem_run/revision_2026_12/shoulder_elementwise.json. On return: grep "^AB\|^EW" revision_ew.<job>.out.
+- 2026-12-08 14:34 (cluster time) shoulder element-wise SUBMITTED by Omar as job 3586565 (md5 0187239d... verified, ~/OMAR_ew).
+  On return: cd ~/OMAR_ew/Practical_Examples && grep "^AB\|^EW" revision_ew.3586565.out
