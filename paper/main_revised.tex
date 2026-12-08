@@ -206,7 +206,7 @@ direct solver with analysis reuse and symmetric storage; as methodology of
 the comparison, a protocol that compares the operator and the
 finite-element solution on one GPU at matched accuracy, with the training
 cost and the break-even number of queries; and, as benchmark evidence,
-results on out-of-distribution behaviour with the material and loading
+results on out-of-distribution behavior with the material and loading
 factors isolated, resolution generalization,
 manufactured solutions for the operator, and physics-informed against
 data-driven training. Beyond the existing PFEM and VINO studies, the
@@ -390,21 +390,8 @@ deformed boundary), is sampled as a Gaussian random field (mean
 $5.0$, standard deviation $2.0$, correlation length $0.5\theta_{\max}$) along
 the inner arc $r=R_{\text{in}}$; the outer arc is traction-free; symmetry
 boundary conditions are imposed on the two radial edges. $E$ and $\nu$ use
-the same sampling distributions as B1.
-
-\begin{figure*}[htb]
-\centering
-\includegraphics[width=0.95\textwidth]{figures/b1_b2_schematics.png}
-\caption{Mechanical schematics of the 2D benchmarks. (a) B1: unit square,
-  bottom edge fixed, vertical traction $t_y(x)$ on the top edge (Gaussian
-  random field, mean $-5.0$), vertical edges traction-free. (b) B2: quarter
-  ring, pressure $p(\theta)$ (Gaussian random field, mean $5.0$) acting on
-  the inner arc normal to the reference boundary as a dead load, outer arc
-  traction-free, symmetry conditions on the two straight edges. Both are
-  plane-strain problems with Young's modulus and Poisson's ratio sampled as
-  random fields; the arrow lengths show one illustrative load realization.}
-\label{fig:b1-b2-schematics}
-\end{figure*}
+the same sampling distributions as B1. Figure~\ref{fig:b1-b2-schematics}
+shows both 2D benchmarks with their boundary conditions.
 
 \subsection{B3: rubber-mount bushing with a stress-concentrating groove}
 \label{sec:b3-geometry}
@@ -429,7 +416,10 @@ sample (mean $0.0504$, standard deviation $0.0184$) rather than a spatial
 field, since the load here is a rigid-body rotation amplitude rather than a
 distributed pressure. The geometry itself (groove depth/half-width,
 $R_{\text{in}}$, $R_{\text{out}}$, $L_z$) is held fixed across every sample,
-as in B1/B2.
+as in B1/B2. Because the rocking rotation is about the $y$-axis, only the
+half model $\theta\in[0,\pi]$ is solved, with $u_y=0$ on the mirror plane
+$y=0$; Figure~\ref{fig:b3-bc} shows the boundary conditions and the
+stress-evaluation region.
 
 This grooved design (``B3'') was carried to a full GPU mesh-convergence
 study on the regional Cauchy-stress field-error metric used throughout
@@ -463,6 +453,20 @@ accuracy band taken as sufficient for the FEM-operator comparison.
   Section~\ref{sec:b3-stress} (centre $(0.30,0,0.50)$ at the groove
   bottom, radius $2\rho=0.0456$).}
 \label{fig:b3-bc}
+\end{figure*}
+
+\begin{figure*}[htb]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/b1_b2_schematics.png}
+\caption{Mechanical schematics of the 2D benchmarks. (a) B1: unit square,
+  bottom edge fixed, vertical traction $t_y(x)$ on the top edge (Gaussian
+  random field, mean $-5.0$), vertical edges traction-free. (b) B2: quarter
+  ring, pressure $p(\theta)$ (Gaussian random field, mean $5.0$) acting on
+  the inner arc normal to the reference boundary as a dead load, outer arc
+  traction-free, symmetry conditions on the two straight edges. Both are
+  plane-strain problems with Young's modulus and Poisson's ratio sampled as
+  random fields; the arrow lengths show one illustrative load realization.}
+\label{fig:b1-b2-schematics}
 \end{figure*}
 
 \FloatBarrier
@@ -2233,7 +2237,7 @@ comparison.
   in their training-label mesh ($N{=}13$ vs.\ $N{=}33$). $N{=}13$ is the
   training resolution of the coarse-trained model, so its $N{=}13$ entry
   (marked $^{\dagger}$) is an evaluation at a seen resolution; all other
-  entries are zero-shot resolution generalisation.}
+  entries are zero-shot resolution generalization.}
 \label{tab:dd-coarse-fine}
 \small
 \begin{tabular}{lcc}
