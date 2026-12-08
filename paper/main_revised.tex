@@ -449,6 +449,22 @@ accuracy band taken as sufficient for the FEM-operator comparison.
 \label{fig:b3-geometry}
 \end{figure*}
 
+\begin{figure*}[htb]
+\centering
+\includegraphics[width=\textwidth]{figures/b3_bc_schematic.png}
+\caption{B3 boundary conditions. (a) Top view of the half model
+  $\theta\in[0,\pi]$: mirror plane $y=0$ with $u_y=0$, outer housing fixed
+  ($\mathbf{u}=\mathbf{0}$), rocking axis $y$ through $(0,0,L_z/2)$.
+  (b) Meridian section $y=0$: rigid core bonded to the rubber over the whole
+  groove profile and given the prescribed rigid-body rotation $\phi$ about
+  the rocking axis (all three displacement components prescribed on the
+  bonded interface), housing fixed, end faces traction-free. (c) Enlarged
+  groove with the spherical stress-evaluation region of
+  Section~\ref{sec:b3-stress} (centre $(0.30,0,0.50)$ at the groove
+  bottom, radius $2\rho=0.0456$).}
+\label{fig:b3-bc}
+\end{figure*}
+
 \FloatBarrier
 \section{Spatial Discretization and Dataset Generation}
 \label{sec:discretization}

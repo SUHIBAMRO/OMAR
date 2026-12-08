@@ -27088,3 +27088,10 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   (away-from-centre) normal of the reference boundary, dead load, mean 5; u_y=0 on y=0, u_x=0 on x=0; outer arc free).
   New figure* fig:b1-b2-schematics in main_revised.tex after Sec. 3.2. Still TODO for R4.3: Fig. 1 (B3) annotations
   and the groove stress maps (after the professor's reply on the groove/shoulders).
+- 2026-12-08 R4.3 (B3 part) done: paper/revision/make_b3_bc_schematic.py -> paper/figures/b3_bc_schematic.{png,pdf};
+  new figure* fig:b3-bc right after the unchanged Fig. 1 (reviewer: "supplemented"): (a) top view half model, mirror
+  plane y=0 with u_y=0 (solver: constraints[sym,1]), housing fixed (constraints[outer,:]), rocking axis y at z=L_z/2;
+  (b) meridian section: core bonded over the whole groove profile, prescribed rigid rotation phi (all 3 components,
+  rigid_rotation_displacement), end faces free; (c) enlarged groove with the paper's evaluation sphere (0.30,0,0.50),
+  radius 2rho = 0.0456. Shoulder spheres to be added only if the professor agrees. All \ref resolve, braces balanced.
+  Still TODO for R4.3: the groove stress maps (after the professor's reply).
