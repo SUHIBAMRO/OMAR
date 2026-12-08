@@ -308,8 +308,8 @@ $C_{01}=\tfrac14\mu$) for every sample.
 
 \subsection{Arruda--Boyce (8-chain, compressible, two-dimensional)}
 With the modified (isochoric) first invariant $\bar I_1 = J^{-2/d} I_1$, the
-Arruda--Boyce density is approximated by the standard five-term Pad\'e series
-of the 8-chain model,
+Arruda--Boyce density is approximated by the standard five-term series
+expansion of the 8-chain model,
 \begin{equation}
   \psi_{\text{AB}} = \mu \sum_{i=1}^{5} \frac{c_i}{\lambda_m^{2i-2}}\big(\bar I_1^{\,i} - d^{\,i}\big)
   + \frac{\kappa}{2}(J-1)^2, \qquad \kappa = \lambda + \tfrac23\mu,
@@ -495,12 +495,12 @@ steps, all six geometry/material cases): assembly dominates total cost
 by two to three orders of magnitude over the linear solve itself, and
 the per-sample FLOP count (also reported) is two to three orders of
 magnitude lower for the solve than for assembly, consistent with the
-small ($441$- or $625$-node) problem sizes used throughout B1/B2.
+small ($441$-node) problem size used throughout B1/B2.
 
 \begin{table}[h]
 \centering
 \caption{Native CPU reference-solver cost breakdown, small 2D operating
-  mesh ($N{=}21$, 441/625 nodes -- not a high-resolution FEM benchmark;
+  mesh ($N{=}21$, 441 nodes -- not a high-resolution FEM benchmark;
   see the large-$N$ GPU-scaling study below for that) (direct sparse LU,
   Newton tolerance $10^{-7}$, 10 load steps, all six cases) and per-sample
   FLOP count (assembly vs.\ linear solve, by material).}
@@ -758,8 +758,8 @@ Elem. & Nodes & DOFs & \makecell{Reg.\ Cauchy\\error} & \makecell{Disp.\\$L^2$ e
 Table~\ref{tab:b3-ladder-time} reports the corresponding wall-clock time
 and peak GPU memory for each resolution on a single A100, confirming both
 grow substantially faster than linearly with element count (the $950{,}400$-
-element row alone uses $43.6$~GB peak reserved, roughly half the card's
-$80$~GB).
+element row alone uses $43.6$~GB peak allocated and $53.5$~GB peak
+reserved of the card's $80$~GB).
 
 \begin{table}[ht]
 \centering
@@ -1411,7 +1411,7 @@ configuration is this study's single strongest measured large-$N$ FEM
 result: at $N{=}1401$, $23.68$~s and $17.14$~GB peak memory --
 $5.65\times$ faster than torch-fem's $133.83$~s at that resolution and
 $2.66\times$ faster than TensorMesh's own direct solve, at roughly
-$4.13\times$ less peak memory than torch-fem's $69.2$~GB. Analysis reuse
+$4.04\times$ less peak memory than torch-fem's $69.2$~GB. Analysis reuse
 alone accounts for most of the speed-up (e.g.\ $58.54\to24.61$~s at
 $N{=}1401$); adding symmetric storage on top gives a further small but
 consistent wall-clock gain ($1.7$--$3.9\%$, growing with $N$) together
@@ -1529,15 +1529,15 @@ combinations at the $k{=}3\sigma$ endpoint, shows the pattern holding
 without exception: shifting the loading magnitude alone produces at most
 mild degradation ($0.81$--$1.35\times$), while shifting the material
 stiffness alone is the dominant driver in every case ($2.27$--$5.90\times$),
-an order of magnitude worse than the corresponding loading shift
-throughout; the two shifts do not compound, with the combined column
-below the material-only column in five of six cases. Material sensitivity
-is itself material-dependent: Mooney-Rivlin is the most fragile of the
-three materials on both geometries ($4.71\times$ on B1, $5.47\times$ on
-B2), and Arruda-Boyce is consistently the most robust ($4.85\times$ on
-B1, only $2.27\times$ on B2 -- the mildest material-shift degradation
-measured anywhere in this study, though still an order of magnitude
-above the loading-only values above). Table~\ref{tab:ood-isolation}
+$2.8$ to $5.5$ times worse than the corresponding loading shift; the two
+shifts do not compound, with the combined column below the material-only
+column in four of six cases. Material sensitivity is itself
+material-dependent, and the ranking differs between the two geometries:
+on B1, Neo-Hookean is the most fragile ($5.90\times$) and Mooney-Rivlin
+the least ($4.71\times$); on B2, Mooney-Rivlin is the most fragile
+($5.47\times$) and Arruda-Boyce the least ($2.27\times$, the mildest
+material-shift degradation measured anywhere in this study, though still
+well above the loading-only values above). Table~\ref{tab:ood-isolation}
 reports the full per-case
 breakdown at $k{=}3\sigma$.
 
@@ -1658,8 +1658,10 @@ error, on every mesh; insensitivity and invariance are indistinguishable
 in that column, and flatness of the error across resolutions is not, on
 its own, evidence of genuine resolution generalization.
 Table~\ref{tab:b2-zeroshot} reports the complete per-material breakdown:
-Mooney-Rivlin is consistently the most accurate of the three materials
-across the sweep and Arruda-Boyce the least, but all three share the same
+Mooney-Rivlin is the most accurate of the three materials on the coarser
+unseen meshes ($N{=}13$--$25$) and Neo-Hookean on the finer ones
+($N{=}29$--$49$), with Arruda-Boyce the least accurate at six of the
+seven resolutions, but all three share the same
 qualitative U-shape (best accuracy in the middle of the resolution range,
 degrading toward both the coarsest and finest unseen meshes), confirming
 the pattern above is not specific to Neo-Hookean.
@@ -1688,7 +1690,9 @@ $N$ & Nodes & NH & MR & AB \\
 
 Placing the operator and the finite-element solver on a single
 accuracy-cost plot (both methods scored against the same common $N{=}101$
-reference, on the same 20 problem instances) settles that the two methods
+reference, on the same 20 problem instances, in the combined norm
+$\|\mathbf{e}\|/\|\mathbf{u}\|$ rather than
+Table~\ref{tab:b1-zeroshot}'s per-component mean) settles that the two methods
 do not compete on accuracy at all: the finite-element solver at its
 coarsest setting ($N{=}13$, 169 nodes, 8.9~s) reaches $0.608\%$, already
 $6.1\times$ more accurate than the operator at its best ($3.69\%$ at
@@ -1839,7 +1843,7 @@ dominates consecutive optimizer steps, and the early-stopping validation
 score is an unweighted mean of the four resolutions' own validation
 errors (each resolution contributes equally regardless of its own sample
 count). A direct-$N{=}1401$-training ablation (no zero-shot
-generalization required) is cheaper to train ($21\%$ less GPU time) but
+generalization required) is cheaper to train ($30\%$ less GPU time) but
 $6.3\times$ \emph{less} accurate ($36.65\%$), confirming that generalizing
 zero-shot from a well-chosen multi-resolution training set outperforms
 direct training at the target resolution for this architecture and
@@ -1892,7 +1896,7 @@ inferences.
 \begin{figure}[htb]
 \centering
 \includegraphics[width=0.85\columnwidth]{figures/image43.png}
-\caption{Neural-operator inference time (\texttt{torch.compile}, TF32)
+\caption{Neural-operator inference time (eager, FP32)
   vs.\ torch-fem solve time (FP64) at $N{=}1401$: $2.29$~s vs.\
   $133.83$~s. Unlike Table~\ref{tab:gpu-fem-matched}'s FEM-vs-FEM
   comparison, which is genuinely matched at FP64, the two sides here use
@@ -2612,8 +2616,8 @@ runs (seeds 2 and 3, identical configuration, only the weight-initialization
 seed differing) were trained to quantify how much of the above depends on
 training-seed luck rather than the method itself. The answer is a
 genuinely wide spread: across all 3 seeds, the converged regional-stress
-error ranges $16.95\%$--$47.33\%$ (mean $31.35\%\pm12.45\%$, standard
-deviation, i.e.\ roughly $40\%$ of the mean) -- the original run's
+error ranges $16.95\%$--$47.33\%$ (mean $31.35\%\pm12.45\%$, population
+standard deviation over the three seeds, i.e.\ roughly $40\%$ of the mean) -- the original run's
 $29.8\%$ turns out to sit almost exactly at the 3-seed mean, but the true
 range is far wider than a single run suggests. $u_y$ shows the same
 pattern (combined displacement $1.82\%\pm0.54\%$, $u_y$ specifically
@@ -2632,7 +2636,7 @@ rather than mixing the two checkpoints' results together.
 \begin{table*}[ht]
 \centering
 \caption{Global QoIs, baseline (single run) vs.\ local-integration-refinement
-  (``LR'') checkpoint, per seed and mean$\pm$std across 3 independent
+  (``LR'') checkpoint, per seed and mean$\pm$population standard deviation across 3 independent
   training runs (same 100-sample validation set, same config, only the
   weight-init seed differs). Energy and reaction are pooled-RMS relative
   error.}
@@ -2811,8 +2815,8 @@ Table~\ref{tab:b3-breakeven} at $6{,}840$ elements ($2.03\times$ slower),
 and $1{,}474.1$~s vs.\ the $76.06$~s already reported in
 Table~\ref{tab:b3-ladder-time} at $480{,}320$ elements ($19.4\times$
 slower). The second comparison is not fully matched on load-step count:
-the reference uses $11$ increments throughout, while this port needed
-$21$ to converge reliably on this resolution's own sampled material
+the reference uses $10$ load increments throughout (an $11$-point load
+ramp that includes the unloaded state), while this port needed $20$ to converge reliably on this resolution's own sampled material
 field, so $19.4\times$ is an overestimate of the gap attributable to the
 solver itself; even generously doubling the reference's own cost to
 account for the extra increments ($\approx152$~s, itself an
@@ -2900,7 +2904,8 @@ solver family.
 \label{sec:discussion}
 
 The screening and early-stopping protocol reached the best validation
-performance within $375$--$1{,}050$ epochs across all six benchmark cases
+performance between epochs $475$ and $850$, with training stopped between
+epochs $675$ and $1{,}050$, across all six benchmark cases
 (Table~\ref{tab:final-results}), substantially reducing the training
 budget compared with a naive fixed-epoch setting. A separate robustness
 check varied the early-stopping patience (4, 8, or 16 consecutive
@@ -2916,8 +2921,8 @@ alarming sensitivity: the production patience of $8$ is within $8\%$ of
 the best value found over this range, for this one case. Training
 budgets are not uniform across this study and should not be compared directly across
 experiments without accounting for this: B1/B2 use this early-stopping
-protocol (a variable number of epochs, 375--1,050, selected by
-validation performance); B3 instead trains for a fixed $50{,}000$
+protocol (a variable number of epochs, $675$--$1{,}050$, with the best
+checkpoint, at epoch $475$--$850$, selected by validation performance); B3 instead trains for a fixed $50{,}000$
 iterations (Table~\ref{tab:hyperparams}), with no early stopping; and
 the physics-informed-vs-data-driven comparison above fixes both losses
 to the same $75{,}000$ optimizer steps specifically so that training

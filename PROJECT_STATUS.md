@@ -27072,3 +27072,14 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   contributions + limitations + Table 19 caveat, R4.2 restructuring (history -> supplementary, summary table), R4.3 figures
   (B1/B2 schematics, Fig. 1 B3 annotations, stress maps), R4.4 discussion paragraph and R3.1 element-wise section (wait
   for the professor: groove/shoulder results), R4.7 Sec. 7.4/Table 30, Part C inconsistencies.
+- 2026-12-08 main_revised.tex Part C applied (each re-verified against its own table/source before editing):
+  C1 "Pade series" -> "series expansion"; C3 441/625 -> 441 nodes (2 places); C4 950,400 row 43.6 GB = peak ALLOCATED,
+  53.5 GB reserved (Table 7); C5 4.13x -> 4.04x (69.2/17.14); C6 combined < material in FOUR of six (B1xMR, B2xAB
+  exceptions, Table 15) + NEW: "an order of magnitude worse" -> "2.8 to 5.5 times worse" (material/loading ratios
+  2.80-5.51); C7 fragility ranking per geometry (B1 NH 5.90 most / MR 4.71 least; B2 MR 5.47 / AB 2.27); C8 B2 zero-shot
+  MR best N=13-25, NH best N=29-49, AB least at 6/7 (Table 17); C9 3.69% stated as combined norm vs Table 16's per-component
+  mean; C10 21% -> 30% less GPU time (1 - 8.19/11.63); C11 Fig. 24 caption "torch.compile, TF32" -> "eager, FP32" (figure
+  bar 2.2867 s = eager 2,292.1 ms of Table A.6); C12 Table 28 and text state POPULATION SD (12.45; sample SD would be
+  15.25); C13 reference 10 load increments (11-point ramp incl. unloaded state, linspace(0,1,11)[1:]), port 20 (was 11/21);
+  C14 best epochs 475-850, stopped 675-1,050 (was 375-1,050; 2 places). C2 done with R4.5. Open: C15 rename groove (with the
+  groove items), C16 CPU baseline (decision). Brace/begin-end/dollar balance identical to the submitted source.
