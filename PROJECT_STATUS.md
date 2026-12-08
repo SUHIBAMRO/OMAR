@@ -27108,3 +27108,15 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   conclusion x2; no "concentrat" left). Fig. 1 panel-3 title "...stress-concentration feature" -> "...local geometric
   feature": only that text line re-rendered in the PNG (DejaVu Sans 56 px, same position) ->
   paper/figures/b3_geometry_revised.png (original b3_geometry.png untouched); main_revised.tex points to the new file.
+- 2026-12-08 main_revised.tex: NEW Sec. 7.4 "Stress level in the evaluation region, shoulder stresses, and element-wise
+  comparison" (sec:b3-local-stress) before the break-even section: bottom sphere 0.9-2.3% / 1.5-2.5% of body vM; max at
+  shoulders 8/10 and 4/10; FEM 6,840 21,700% vs operator 2,890% at the bottom; NEW Table tab:b3-shoulders (vs 950,400:
+  Q20, FEM 43,400, FEM 6,840, operator query, operator on 6,840; bottom global vM; shoulder vM/dev/full/hyd share/global);
+  convergence paragraph (31.5/33.7/36.4/36.7 low, 31.2/32.9/35.4/35.7 high; refs ~8% vM, 6-7% dev, 43-55% full, 97%
+  hydrostatic, mean p 8-9%); element-wise (Crashtral, new bib crashtral2026 = Mistral AI arXiv:2612.04257): body operator
+  6.0-6.3% vs FEM 6,840 7.2-7.4%, shoulders 10.9-13.8% vs 17.4-18.6%, same mesh 3.2-3.5% / 2.3%. NEW Figure
+  fig:b3-groove-maps (paper/revision/make_groove_stress_maps.py, maps.npz sample 7, reference 950,400, PI + LR seed 1
+  query, FEM 6,840 transferred; DD checkpoints left out because the submitted paper has no DD B3 checkpoint; rel L2 10/9/15%).
+  R4.4 discussion paragraph rewritten (mechanism incl. shoulders / C1 not C2, 6 Gauss points, 828% from Table b3-ladder,
+  LR halves the gap, convergence vs model adequacy incl. pressure). All numbers re-checked against the compact outputs.
+  NOTE for the professor: this uses the 950,400 and Q20 references (Part B, not yet formally approved) -- flag in reply.

@@ -2763,6 +2763,111 @@ contrast, has now been directly measured (3 independent seeds,
 Table~\ref{tab:b3-global-before-after}) and is substantial for regional
 stress and $u_y$ specifically, as discussed above.
 
+\subsection{Stress level in the evaluation region, shoulder stresses, and element-wise comparison}
+\label{sec:b3-local-stress}
+The relative errors above are normalized by the stress in the evaluation
+region itself. To judge them, the stress level there was measured against
+two independent fine references on the 10 held-out samples: the
+$950{,}400$-element row of the mesh ladder (Table~\ref{tab:b3-ladder}) and a
+quadratic (20-node hexahedral) mesh of $47{,}040$ elements. The mean von
+Mises stress in the evaluation sphere at the groove bottom is only
+$0.9$--$2.3\%$ ($950{,}400$ elements) and $1.5$--$2.5\%$ (quadratic mesh)
+of the mean von Mises stress of the whole body: the sphere lies in a
+low-stress pocket. The largest von Mises stress near the groove occurs at
+its shoulders, where the raised-cosine profile meets the straight wall
+($z\approx0.35$ and $0.65$), in 8 of the 10 samples with the linear and in
+4 of 10 with the quadratic reference (Figure~\ref{fig:b3-groove-maps}).
+Because the reference stress in the sphere is close to zero, every
+approximation shows a large relative error there: the finite-element
+solution on the $6{,}840$-element production mesh, transferred to the
+reference mesh, reaches a full-tensor relative error of about
+$21{,}700\%$, against about $2{,}890\%$ for the physics-informed operator
+queried at the reference nodes. The large relative regional errors
+therefore reflect mainly the choice of region, and the errors below are
+also given in absolute terms and normalized by a global stress scale.
+
+\begin{figure*}[htb]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/b3_groove_vm_maps.png}
+\caption{Von Mises stress around the groove in the meridian plane, at the
+  Gauss points of the element layer next to the mirror plane $y=0$, for
+  one held-out sample. Top: reference ($950{,}400$-element FEM), the
+  physics-informed operator and the local-integration-refinement operator
+  (seed 1), both queried at the reference nodes, and the finite-element
+  solution on the $6{,}840$-element production mesh transferred to the
+  reference mesh, on one common colour scale. Bottom: absolute error on one
+  common scale, with the relative $L^2$ error over the plotted window. The
+  white circle marks the spherical evaluation region of
+  Section~\ref{sec:b3-stress}.}
+\label{fig:b3-groove-maps}
+\end{figure*}
+
+All solutions were evaluated at the same physical points with the same
+quadrature: a regular grid of equally weighted points (spacing $\rho/5$)
+inside the bottom sphere and inside two spheres of the same radius at the
+shoulders, centred at $(0.50,0,0.35)$ and $(0.50,0,0.65)$, each solution
+being evaluated with its own mesh and shape functions at these points.
+Table~\ref{tab:b3-shoulders} reports, against the $950{,}400$-element
+reference, the relative von Mises, deviatoric and full-tensor errors, the
+share of the squared full-tensor error carried by the hydrostatic part,
+and the root-mean-square von Mises error divided by the mean von Mises
+stress of the whole body.
+
+\begin{table*}[ht]
+\centering
+\caption{Stress errors at common points against the $950{,}400$-element
+  reference, mean over 10 held-out samples; ranges give the lower and the
+  upper shoulder. ``Global'': root-mean-square von Mises error divided by
+  the body-mean von Mises stress of the reference. Operators are queried at
+  the reference nodes unless marked ``on $6{,}840$''.}
+\label{tab:b3-shoulders}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+ & Bottom & \multicolumn{5}{c}{Shoulders} \\
+\cmidrule(lr){2-2}\cmidrule(lr){3-7}
+Solution & Global & von Mises & Deviatoric & Full tensor & Hydrostatic share & Global \\
+\midrule
+FEM, quadratic, $47{,}040$ el. & $0.44\%$ & $7.9$--$8.4\%$ & $6.1$--$6.3\%$ & $43$--$46\%$ & $97\%$ & $10.7$--$11.2\%$ \\
+FEM, $43{,}400$ el. & $1.9\%$ & $15.9$--$16.4\%$ & $12.3$--$12.8\%$ & $94$--$102\%$ & $98\%$ & $21.6$--$21.9\%$ \\
+FEM, $6{,}840$ el. & $17.3\%$ & $19.2$--$19.7\%$ & $16.4$--$16.7\%$ & $108$--$112\%$ & $96$--$97\%$ & $25.8$--$27.0\%$ \\
+Operator & $13.8\%$ & $11.7$--$13.7\%$ & $14.1$--$15.4\%$ & $132$--$138\%$ & $98\%$ & $15.9$--$18.9\%$ \\
+Operator, on $6{,}840$ & $12.3\%$ & $19.9$--$21.1\%$ & $16.7$--$16.9\%$ & $108$--$115\%$ & $96$--$97\%$ & $26.9$--$29.1\%$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+At the shoulders the von Mises stress converges: its mean over the lower
+shoulder sphere is $31.5$, $33.7$ and $36.4$ on the $6{,}840$-,
+$43{,}400$- and $950{,}400$-element meshes and $36.7$ on the quadratic
+mesh (upper shoulder $31.2$, $32.9$, $35.4$ and $35.7$), and the two finest
+references agree point by point within about $8\%$ in von Mises and
+$6$--$7\%$ in the deviatoric stress. The pressure does not converge in the
+same way: point by point the two references differ by $43$--$55\%$ in the
+full tensor, $97\%$ of it hydrostatic, and their mean pressures in the
+shoulder spheres differ by $8$--$9\%$. With Poisson's ratio up to $0.49$ and
+displacement-based elements, the point-wise pressure is not resolved by the
+references, so the full-tensor measure is not a reliable accuracy measure
+at the shoulders, whereas von Mises and the deviatoric stress are. In
+these terms the operator queried at the reference nodes is more accurate
+than the finite-element solution on the production mesh ($12$--$14\%$
+against $19$--$20\%$ in von Mises), while the operator evaluated on the
+production mesh itself is limited by that mesh like the finite-element
+solution. Normalized by the body-mean stress, the operator's
+root-mean-square von Mises error is about $14\%$ at the groove bottom and
+$16$--$19\%$ at the shoulders.
+
+For comparison with recent large-scale operator studies~\cite{crashtral2026},
+an element-wise measure was also computed: the element-averaged von Mises
+stress (volume-weighted mean over the element's Gauss points), with the
+relative $L^2$ error taken over the elements of a region. Over the whole
+body, the operator queried at the reference nodes has $6.0$--$6.3\%$
+against the two references, and the production-mesh finite-element
+solution, transferred, $7.2$--$7.4\%$; at the shoulders the values are
+$10.9$--$13.8\%$ and $17.4$--$18.6\%$. On the production mesh itself the
+operator reproduces the finite-element solution of that mesh within
+$3.2$--$3.5\%$ at the shoulders and $2.3\%$ over the whole body.
+
 \subsection{Accuracy-matched comparison and break-even}
 \label{sec:b3-breakeven}
 A genuinely matched accuracy comparison requires the operator's error to
@@ -3021,12 +3126,32 @@ field it is trained to minimize energy over.
 
 B3's regional Cauchy-stress result extends
 this picture to a genuinely 3D, geometrically localized quantity of
-interest. Local integration refinement -- applied only to the handful of
-elements touching a region that matters, independently of the operator's
-own discretization -- recovers roughly half of the gap, directly confirming
-that the region's background numerical integration, not only the network's
-representational capacity, was a real contributor to the original error.
-The remaining $29.8\%$ gap, still above a $5$--$10\%$ practical target, is
+interest, and two aspects must be distinguished: the mechanical origin of
+the local stress field and the numerical difficulty of approximating it.
+Mechanically, the local field in B3 is generated by the smooth groove of
+finite radius ($\rho\approx0.0228$) in the bonded rigid core, by the rocking
+rotation, and by the nearly incompressible rubber ($\nu$ between $0.40$ and
+$0.49$). The groove is smooth, with a finite radius, and is not a geometric
+singularity; the largest von Mises stresses occur at its shoulders, where
+the raised-cosine profile, continuous in slope but not in curvature, meets
+the straight wall, while the groove bottom lies in a low-stress pocket
+(Section~\ref{sec:b3-local-stress}). Numerically, the $6{,}840$-element
+production mesh has only 6 Gauss points in the evaluation region, and the
+regional stress of the finite-element solution on that mesh differs from
+that on the finest ladder mesh by about $828\%$
+(Table~\ref{tab:b3-ladder}), which states the resolution limit of the
+production mesh plainly. Local integration refinement -- applied only to
+the handful of elements touching a region that matters, independently of
+the operator's own discretization -- recovers roughly half of the
+operator's regional gap, directly confirming that the region's background
+numerical integration, not only the network's representational capacity,
+was a real contributor to the original error. Finally, agreement with a
+converged finite-element solution establishes accuracy relative to the
+chosen continuum model -- here compressible Neo-Hookean hyperelasticity
+discretized with displacement-based elements, whose point-wise pressure is
+not resolved near the groove (Section~\ref{sec:b3-local-stress}) -- and not
+the physical adequacy of that model near a highly localized feature. The
+remaining regional gap, still above a $5$--$10\%$ practical target, is
 reported here as an open limitation rather than a resolved result.
 
 \paragraph{Limitations} The benchmarks are two plane problems on coarse
