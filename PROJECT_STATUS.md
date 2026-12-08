@@ -27095,3 +27095,11 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   rigid_rotation_displacement), end faces free; (c) enlarged groove with the paper's evaluation sphere (0.30,0,0.50),
   radius 2rho = 0.0456. Shoulder spheres to be added only if the professor agrees. All \ref resolve, braces balanced.
   Still TODO for R4.3: the groove stress maps (after the professor's reply).
+- 2026-12-08 Response letter (Claude Doc rev 20) filled with the actual manuscript text for 2.1, 2.3, 2.4, 3.2 (discussion
+  paragraph; abstract/conclusions still placeholders), 4.1 (introduction; conclusions placeholder), 4.3 (Figures 2 = B3 BC,
+  3 = B1/B2; stress maps placeholder), 4.5, 4.6 (now also the near-linear weighting explanation + pointer at Eq. (8)),
+  4.8, 4.9. Table numbers left as [[x]] (new effective-moduli table shifts tables by +1; new Figs 2-3 shift figures by +2;
+  fill after compiling). Figure order in main_revised.tex: Fig. 1 = original B3 geometry (unchanged), Fig. 2 = B3 BC,
+  Fig. 3 = B1/B2; text references added. Checks on the exported PDF (19 pages): reviewer text verbatim (same 5 boundary
+  artefacts as before, fragments verified), every quoted manuscript passage found in main_revised.tex (word level),
+  no "Timon", no Arabic. PDF + DOCX re-exported to paper/revision/.
