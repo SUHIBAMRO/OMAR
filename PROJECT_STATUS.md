@@ -27061,3 +27061,14 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   (exact 45968449/42109375 = 1.0916 and 53686597/126328125 = 0.4250, constitutive_check.py)). R4.6 done (Sec. 6.2: two
   levels of optimisation, per-sample minimiser unchanged, expected-loss weighting changes, near-linear load^2 vs load
   argument, results are those of the weighted objective, effect not isolable; plus one sentence at Eq. dem-objective).
+- 2026-12-08 main_revised.tex (cont.): R2.1 new opening paragraph (the question + why); R2.4 new FE-literature paragraph
+  citing all 12 suggested refs (a)-(l) -> paper/references_revised.bib = c7ee6ac references.bib + 12 entries entered exactly
+  as in the review (surname of first author "and others", no initials invented; "Acta Mech" written as Acta Mechanica;
+  ref (e) has no volume/pages in the review); \bibliography -> references_revised. R2.3 practical-applications paragraph
+  and R4.1 inherited/contributed/insight paragraph at the end of the introduction (conclusions mirror still TODO);
+  R4.3 text: B2 pressure "dead load, not a follower pressure"; R3.2 "Limitations" paragraph at the end of the discussion
+  (abstract and conclusions still TODO). All \cite keys resolve.
+  STILL TODO in main_revised.tex: abstract (R2.2/R4.2/R3.1/R3.2/R4.7 caveat), conclusions as numbered list (R2.5) with
+  contributions + limitations + Table 19 caveat, R4.2 restructuring (history -> supplementary, summary table), R4.3 figures
+  (B1/B2 schematics, Fig. 1 B3 annotations, stress maps), R4.4 discussion paragraph and R3.1 element-wise section (wait
+  for the professor: groove/shoulder results), R4.7 Sec. 7.4/Table 30, Part C inconsistencies.

@@ -68,6 +68,30 @@ physics-informed neural operators \sep deep energy method \sep Transolver \sep h
 \section{Introduction}
 \label{sec:intro}
 
+Many engineering analyses solve the same parametrized boundary-value
+problem many times, for example in design studies or when material
+uncertainty is propagated, so a surrogate that returns a solution in
+milliseconds is attractive. Neural operators offer such a surrogate, but
+the speed-ups reported for them are frequently measured against
+finite-element codes running on a CPU. This study asks whether a trained
+physics-informed neural operator retains a cost advantage over a
+finite-element solution when both run on the same GPU, at matched
+accuracy, and with the cost of training included, and it examines this
+question for nonlinear hyperelasticity.
+
+The finite element method is the standard tool for such analyses across
+structural mechanics, including the nonlinear dynamic analysis of sandwich
+beams with frequency-dependent viscoelastic cores~\cite{youzera2026nonlinear},
+p-version finite elements for porous, functionally graded and nanocomposite
+plates and shells~\cite{bousmaha2026dynamic,lakhdar2024free,bentrar2023effect},
+free, forced and thermally excited vibration of functionally graded and
+porous beams~\cite{youzera2025finite,tounsi2024finite,belabed2024accurate,belabed2024free},
+vibration and elastic stability of nanocomposite and porous beams,
+including beams on Winkler and Pasternak
+foundations~\cite{belabed2024vibrational,belabed2024mechanical,belabed2024elastic},
+and the homogenized nonlinear analysis of in-plane loaded masonry
+walls~\cite{meftah2024simplified}.
+
 Classical finite-element (FEM) solvers for nonlinear
 elasticity~\cite{bathe1996finite,belytschko2014nonlinear,zienkiewicz2013finite}
 re-solve a new nonlinear system from scratch for every new combination of
@@ -161,6 +185,36 @@ into TensorMesh for anything physics-related, only for a data structure
 this study's own code can construct directly -- so the dependency was
 dropped entirely rather than left in by accident. All three solvers are
 released alongside the operator code (Data and Code Availability).
+
+The intended use of such an operator is a many-query setting: the
+parametric design of elastomer components such as bushings and mounts,
+uncertainty quantification over heterogeneous material fields, and
+repeated evaluation inside design loops, where one trained operator
+replaces many finite-element solves of the same problem family. Where only
+a few solutions are needed, or where accurate local stresses are required,
+a finite-element solution remains preferable, as the results below show.
+
+The elements inherited from previous work and those contributed here are
+as follows. Inherited are the energy-based training objective (Deep Energy
+Method~\cite{samaniego2020energy,nguyen2020deep}), PFEM
+pretraining~\cite{wang2026pfem}, the Transolver
+architecture~\cite{wu2024transolver} and variational physics-informed
+operator learning~\cite{eshaghi2025vino}; no new operator architecture or
+training principle is proposed. Contributed here are, as implementation,
+the three GPU-native finite-element solvers described above, including the
+direct solver with analysis reuse and symmetric storage; as methodology of
+the comparison, a protocol that compares the operator and the
+finite-element solution on one GPU at matched accuracy, with the training
+cost and the break-even number of queries; and, as benchmark evidence,
+results on out-of-distribution behaviour with the material and loading
+factors isolated, resolution generalization,
+manufactured solutions for the operator, and physics-informed against
+data-driven training. Beyond the existing PFEM and VINO studies, the
+comparisons give three general insights: the operator error is dominated
+by the optimization error rather than by the discretization error;
+derivative quantities are harder to learn than displacements; and the
+break-even depends strongly on the finite-element baseline against which
+it is measured.
 
 \FloatBarrier
 \section{Governing Equations and Material Models}
@@ -331,7 +385,8 @@ in both cases, so each sample realizes a unique heterogeneous material.
 \subsection{B2: quarter ring, internal pressure}
 The reference domain is a quarter annulus, $R_{\text{in}}=1$, $R_{\text{out}}=2$,
 $\theta\in[0,\pi/2]$. A pressure field, acting normal to the reference
-(undeformed) inner boundary, is sampled as a Gaussian random field (mean
+(undeformed) inner boundary as a dead load (not a follower pressure on the
+deformed boundary), is sampled as a Gaussian random field (mean
 $5.0$, standard deviation $2.0$, correlation length $0.5\theta_{\max}$) along
 the inner arc $r=R_{\text{in}}$; the outer arc is traction-free; symmetry
 boundary conditions are imposed on the two radial edges. $E$ and $\nu$ use
@@ -2936,6 +2991,14 @@ representational capacity, was a real contributor to the original error.
 The remaining $29.8\%$ gap, still above a $5$--$10\%$ practical target, is
 reported here as an open limitation rather than a resolved result.
 
+\paragraph{Limitations} The benchmarks are two plane problems on coarse
+meshes and one three-dimensional problem with a fixed geometry and a single
+load parameter, without instabilities, where a nonlinear finite-element
+solution is comparatively cheap and a neural operator least needed. The
+conclusions are therefore not extrapolated to strongly nonlinear problems,
+instabilities or variable geometry, where training to acceptable accuracy
+would likely cost more than the finite-element solutions themselves.
+
 \FloatBarrier
 \section{Conclusion}
 \label{sec:conclusion}
@@ -4073,6 +4136,6 @@ cost, since the direct run uses far fewer total samples.
 \renewcommand{\arraystretch}{1}
 \twocolumn
 \clearpage
-\bibliography{references}
+\bibliography{references_revised}
 
 \end{document}
