@@ -8,9 +8,11 @@ Thank you for your reply. I have carried out the checks you asked for on all 10 
 
 2. The large full-tensor errors at the shoulders come from the pressure. For the physics-informed operator, 98% of the squared full-tensor error there is hydrostatic, while its von Mises error is 12% to 15% and its deviatoric error 14% to 19%. Since the point-wise pressure is not converged even between the two references (displacement-based elements, Poisson's ratio up to 0.49), I think the full-tensor measure is not a reliable accuracy measure at the shoulders, whereas von Mises and the deviatoric stress are.
 
-3. Errors on a global scale. Divided by the mean von Mises stress of the whole body, the root-mean-square von Mises error of the operator is about 14% at the groove bottom and 16% to 21% at the shoulders. For the finite element solution on the 6,840-element production mesh the values are 17% and 24% to 27%, and between the two references 0.4% and 11%.
+3. Absolute errors and errors on a global scale. In absolute terms (body-mean von Mises stress 26.5 in the same units), the root-mean-square von Mises error of the operator is 3.5 to 3.7 at the groove bottom and 4.2 to 5.6 at the shoulders. For the finite element solution on the 6,840-element production mesh it is 4.3 to 4.4 and 6.3 to 7.1, and between the two references 0.11 and 2.8 to 2.9. Divided by the body-mean von Mises stress, the operator's error is about 14% at the groove bottom and 16% to 21% at the shoulders, against 17% and 24% to 27% for the production-mesh solution.
 
-I would propose to report von Mises and deviatoric errors at common points, together with the errors normalised by the global stress, and to state that the point-wise pressure is not resolved by the references. Do you agree, or would you prefer a mixed displacement-pressure reference solution to resolve the pressure as well?
+4. Crashtral-like comparison. With the element-averaged von Mises stress (relative L2 error over the elements of each sphere), the operator queried at the reference nodes has errors of 11% to 14% at the shoulders and 6.0% to 6.3% over the whole body. The production-mesh finite element solution, transferred to the references, has 17% to 19% and 7.2% to 7.4%. On the production mesh itself, the operator reproduces that finite element solution within 3.2% to 3.5% at the shoulders and 2.3% over the body.
+
+I would propose to report von Mises and deviatoric errors at common points, the absolute and normalised errors, and the element-wise comparison, and to state that the point-wise pressure is not resolved by the references. Do you agree, or would you prefer a mixed displacement-pressure reference solution to resolve the pressure as well?
 
 Best regards,
 Omar

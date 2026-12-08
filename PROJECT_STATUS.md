@@ -27027,3 +27027,9 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   output /scratch/gole3157/pfem_run/revision_2026_12/shoulder_elementwise.json. On return: grep "^AB\|^EW" revision_ew.<job>.out.
 - 2026-12-08 14:34 (cluster time) shoulder element-wise SUBMITTED by Omar as job 3586565 (md5 0187239d... verified, ~/OMAR_ew).
   On return: cd ~/OMAR_ew/Practical_Examples && grep "^AB\|^EW" revision_ew.3586565.out
+- 2026-12-08 SHOULDER ELEMENT-WISE RESULT (job 3586565, ~40 min; verbatim in revision_results/shoulder_elementwise_2026-12-08_compact.txt).
+  Region elements: 950,400 bottom 130 / shoulders 182; Q20 9 / 12; 6,840 2 / 4. Element-avg vM rel L2 at the shoulders:
+  PI query 10.9-13.8% (body 6.03-6.32%); FEM 6,840 transferred 17.4-18.6% (body 7.21-7.38%); PI transferred 18.2-19.9%;
+  PI vs FEM on the same 6,840 mesh 3.2-3.5% (body 2.28%). Absolute RMS vM error (body-mean vM 26.5): PI query bottom
+  3.52-3.68, shoulders 4.23-5.61; FEM 6,840 4.34-4.43 / 6.26-7.14; refs 0.105 / 2.80-2.93.
+  Email draft paper/revision/2026-12-08_email_to_Rabczuk_shoulders_DRAFT.txt updated with points 3 (absolute) and 4 (element-wise).
