@@ -27036,3 +27036,13 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
 - 2026-12-08 Omar SENT the shoulder email (paper/revision/2026-12-08_email_to_Rabczuk_shoulders_DRAFT.txt, points 1-4).
   Waiting for: agreement on reporting vM/deviatoric at common points + absolute/normalised + element-wise; whether he
   wants a mixed displacement-pressure reference. Still open from before: Part B inclusion, AB re-run (Q3), CPU baseline, D.1.
+- 2026-12-08 TABLE 30 CHECK RESOLVED: the submitted Table 30 values (fine-node query vs 43,400: disp 2.03%, energy 2.30%,
+  reaction 2.22%) are reproduced EXACTLY on our 10 cached samples (revision_results/results_pi_baseline.json,
+  r47_fine_node_query.mid): disp mean 2.034%, energy POOLED RMS 2.298%, reaction POOLED RMS 2.223%. Our earlier
+  2.45/1.48 were per-sample MEANS (2.448/1.484). The submitted text says "(pooled RMS)" for energy and reaction.
+  -> For R4.7 the production-mesh numbers (2.06/2.49/1.23 vs 43,400) are MEANS; to compare like with like either quote
+  means for both (fine query 2.03/2.45/1.48) or compute pooled RMS for the production-mesh variant (needs per-sample
+  values: not in results_*.json; would need a small cluster re-run or the per-sample lists in the cluster JSON).
+- 2026-12-08 NOTE before editing the manuscript: paper/main.tex HEAD is the POST-submission version (10 commits after
+  c7ee6ac = the submitted 2026-10-17 version; 421+/358- lines), i.e. it contains the October/November changes (Part B,
+  e.g. Table 30 against 950,400) that the professor has not yet approved. Reviewer-only edits need a decision on the base.
