@@ -27103,3 +27103,8 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   Fig. 3 = B1/B2; text references added. Checks on the exported PDF (19 pages): reviewer text verbatim (same 5 boundary
   artefacts as before, fragments verified), every quoted manuscript passage found in main_revised.tex (word level),
   no "Timon", no Arabic. PDF + DOCX re-exported to paper/revision/.
+- 2026-12-08 C15 done (rename approved by the professor 7 Dec): "stress-concentrating groove" -> "grooved (rigid) core" /
+  "circumferential groove" / "local geometric feature" (abstract, intro, Sec. 3.3 title + text, Fig. 1 caption,
+  conclusion x2; no "concentrat" left). Fig. 1 panel-3 title "...stress-concentration feature" -> "...local geometric
+  feature": only that text line re-rendered in the PNG (DejaVu Sans 56 px, same position) ->
+  paper/figures/b3_geometry_revised.png (original b3_geometry.png untouched); main_revised.tex points to the new file.

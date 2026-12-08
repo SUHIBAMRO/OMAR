@@ -45,8 +45,7 @@ developed -- batched, matrix-free/multigrid, and an assembled, direct
 cuDSS solver with analysis-phase reuse and symmetric storage -- the last
 used to solve a 1,962,801-node 2D problem in $23.68$~s at $17.1$~GB, down
 from $58.54$~s unoptimized. The approach is extended to a more demanding
-3D benchmark: a rocking rubber-mount bushing with a stress-concentrating
-groove. Displacement, strain energy, and reaction moment are reproduced
+3D benchmark: a rocking rubber-mount bushing with a grooved rigid core. Displacement, strain energy, and reaction moment are reproduced
 accurately ($1.9\%$, $0.3\%$, and $3.0\%$ error), and, against the
 cheapest finite-element mesh matching its accuracy, the operator is
 589--739$\times$ faster per sample, with its training cost repaid within
@@ -142,7 +141,7 @@ under top-edge traction (B1) and a quarter ring under internal pressure
 (Neo-Hookean~\cite{rivlin1948large}, Mooney--Rivlin~\cite{mooney1940theory},
 Arruda--Boyce~\cite{arruda1993threedim}), for six total (geometry,
 material) cases, and a third, substantially more demanding 3D benchmark: a
-rocking rubber-mount bushing with a stress-concentrating groove in its
+rocking rubber-mount bushing with a circumferential groove in its
 rigid inner core (B3). Ground-truth samples come from an
 independent, custom Total-Lagrangian finite-element solver built on top
 of torch-fem~\cite{meyer2024torchfem} and
@@ -393,7 +392,7 @@ boundary conditions are imposed on the two radial edges. $E$ and $\nu$ use
 the same sampling distributions as B1. Figure~\ref{fig:b1-b2-schematics}
 shows both 2D benchmarks with their boundary conditions.
 
-\subsection{B3: rubber-mount bushing with a stress-concentrating groove}
+\subsection{B3: rubber-mount bushing with a grooved core}
 \label{sec:b3-geometry}
 The third, 3D benchmark is an elastomeric rubber-mount bushing: a hollow
 rubber annulus ($R_{\text{in}}=0.5$, $R_{\text{out}}=1.0$, height $L_z=1.0$)
@@ -405,7 +404,7 @@ transition anywhere on the inner surface -- an earlier design with a
 fillet-terminated bond was rejected because the bonded-to-free transition
 itself reproduces a free-edge stress singularity independent of the
 surrounding geometry's smoothness. The one explicit, disclosed
-stress-concentrating feature is a smooth ($C^1$-continuous, raised-cosine)
+local geometric feature is a smooth ($C^1$-continuous, raised-cosine)
 circumferential groove in the core's radius profile at mid-height, with
 depth $0.20$ and half-width $0.15$ (giving a closed-form radius of curvature
 $\rho = 2w^2/(d\pi^2) \approx 0.0228$). As for B1/B2, $E(\theta,r,z)$ and
@@ -430,10 +429,10 @@ accuracy band taken as sufficient for the FEM-operator comparison.
 
 \begin{figure*}[htb]
 \centering
-\includegraphics[width=\textwidth]{figures/b3_geometry.png}
+\includegraphics[width=\textwidth]{figures/b3_geometry_revised.png}
 \caption{B3 geometry: undeformed mesh (left), deformed configuration under
   a representative rigid-body core rotation $\phi=0.05$ (center), and the
-  meridian cross-section showing the stress-concentrating groove (right;
+  meridian cross-section showing the groove (right;
   depth $0.20$, half-width $0.15$, $\rho\approx0.0228$, matching the
   production dataset parameters above).}
 \label{fig:b3-geometry}
@@ -3050,7 +3049,7 @@ training cost below one native finite-element solve for five of six cases
 and an inference cost three to four orders of magnitude below a native
 solve thereafter. The same approach extends to a substantially more
 demanding 3D benchmark -- a rocking rubber-mount bushing with a
-stress-concentrating groove -- where it reproduces displacement ($1.9\%$),
+grooved rigid core -- where it reproduces displacement ($1.9\%$),
 total strain energy ($0.3\%$), and reaction moment ($3.0\%$) accurately,
 and, judged against the cheapest finite-element mesh matching its own
 accuracy, remains $589$--$739\times$ faster per sample across all studied
@@ -3084,7 +3083,7 @@ a deployment resolution far outside the training range requires a
 training set whose resolutions already span toward it, not merely a larger
 optimization budget. Third, a quantity of interest that is both
 geometrically localized and derivative-based -- here, regional Cauchy
-stress near a stress concentrator -- can suffer from a confounded,
+stress near a groove -- can suffer from a confounded,
 separable deficiency: this paper shows that refining the DEM background
 integration in the region of interest, independently of the operator's own
 discretization, recovers roughly half of a large initial error, but closing
