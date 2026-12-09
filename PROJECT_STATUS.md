@@ -27136,3 +27136,10 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   limitations; 245 words; Table 19 caveat (R4.7); local stress shoulders 12-14% vs 19-20%; limitations (R3.2)).
   B3 Table-30 numbers are \revisionvalue{x} placeholders (macro in the preamble, prints bold [x]) until job 3610717
   returns. CPU claims kept but qualified ("CPU reference solver ... whose element loop is not vectorized").
+- 2026-12-09 R4.2 done in main_revised.tex: new Appendix "Implementation history and secondary ablations" (app:history):
+  B2 boundary-force history (32.46% -> 94.08%) + AB alternate recipes + Fig. 29; B2 checkpoint-selection correction +
+  "superseded flat model" paragraph; superseded two-resolution N=1401 figure; B3 raw-input instability + A/B test. Main
+  text keeps the final protocol with one-line pointers (Sec. 6.2 retitled "B2 training objective"). New summary Table
+  tab:summary at the start of Sec. 6 (11 principal results: table, checkpoint, training/evaluation mesh, reference,
+  metric, timing). Labels sec:zeroshot, sec:b3-training, sec:results-3d added; also fixed the remaining "21%" in
+  Appendix D (-> 30%). All refs resolve, braces/begin-end balanced, no duplicate labels.

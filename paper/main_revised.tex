@@ -954,6 +954,34 @@ forward pass over the batch.
 \section{Results: B1/B2 (2D Benchmarks)}
 \label{sec:results-2d}
 
+Table~\ref{tab:summary} links each principal result of Sections~\ref{sec:results-2d}
+and~\ref{sec:results-3d} to its model checkpoint, training and evaluation
+meshes, reference solution, error metric and timing configuration.
+
+\begin{table*}[ht]
+\centering
+\caption{Principal results and the configuration each one comes from.}
+\label{tab:summary}
+\scriptsize
+\begin{tabular}{p{2.6cm}p{1.6cm}p{2.3cm}p{1.5cm}p{1.6cm}p{2.3cm}p{2.3cm}p{2.0cm}}
+\toprule
+Result & Table & Checkpoint & Training mesh & Evaluation mesh & Reference & Error metric & Timing \\
+\midrule
+2D displacement accuracy & \ref{tab:final-results} & final, per case (B2: rescaled objective) & $N{=}21$ & $N{=}21$ & FEM $N{=}21$, 50 held-out samples & mean relative $L^2$ ($u$, $v$) & -- \\
+2D training cost and break-even & \ref{tab:cost} & as above & $N{=}21$ & $N{=}21$ & -- & -- & CPU FEM; training per sample; GPU inference, eager FP32 \\
+GPU-native FEM solvers & \ref{tab:assembled-direct} & -- & -- & $N{=}401$--$1401$ & torch-fem, same $N$ & solution agreement & A100 80~GB, FP64 \\
+2D zero-shot resolution & \ref{tab:b1-zeroshot}, \ref{tab:b2-zeroshot} & two-resolution & $N{=}21, 33$ & $N{=}13$--$49$ & FEM $N{=}101$ & mean relative $L^2$ & -- \\
+2D deployment resolution & \ref{tab:multires-n1401} & multi-resolution & $N{=}21,33,101,201$ & $N{=}1401$ & FEM $N{=}1401$ & relative $L^2$ & -- \\
+2D GPU cost at a prescribed target & \ref{tab:accuracy-matched-cost} & multi-resolution & as above & $N{=}1401$ & FEM, coarsest $N$ with $H^1$ error $\le5\%$ & prescribed target, not matched accuracy & GPU FEM; operator compile+TF32 at $N{=}1401$ \\
+2D out-of-distribution & \ref{tab:ood-six-cases} & final, per case & $N{=}21$ & $N{=}21$ & FEM $N{=}21$, 200 OOD samples & error ratio to in-distribution & -- \\
+B3 displacement, energy, reaction & \ref{tab:b3-global-before-after} & PI baseline; local refinement, seeds 1--3 & $6{,}840$ el. & $6{,}840$ el. & FEM $6{,}840$ el., 100 samples & relative $L^2$; pooled RMS & training time on GPU \\
+B3 regional stress & \ref{tab:b3-stress} & as above & $6{,}840$ el. & $6{,}840$ el., refined quadrature & FEM $6{,}840$ el., 100 samples & pooled Frobenius, evaluation sphere & -- \\
+B3 accuracy-matched cost & \ref{tab:b3-breakeven} & PI baseline & $6{,}840$ el. & $6{,}840$ el., transferred & FEM $43{,}400$ el., 10 samples & relative $L^2$; pooled RMS & operator and FEM on one GPU \\
+B3 local stress at common points & \ref{tab:b3-shoulders} & PI baseline & $6{,}840$ el. & reference nodes; $6{,}840$ el. & FEM $950{,}400$ el. and quadratic $47{,}040$ el., 10 samples & von Mises, deviatoric, full tensor; global scale & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
 \subsection{Training protocol and final accuracy}
 Before training all benchmark cases, a systematic screening study was
 performed on representative case B1 with the Neo-Hookean material model
