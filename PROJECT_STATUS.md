@@ -27172,3 +27172,4 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   NOTE on matching: the job script's own T30 line matched disp+energy to 9,464 (it left the 6,840 production mesh out of the
   candidates); the manuscript uses the stated rule "cheapest tested mesh at least as accurate", which includes 6,840
   (cheaper, more conservative: 297.1x instead of 300.5x). Both rounded to ~300x / ~2,600.
+- 2026-12-09 Email draft to Professor Rabczuk with the response letter: paper/revision/2026-12-09_email_to_Rabczuk_response_DRAFT.txt (Omar sends it; attach the response PDF + DOCX). Asks: CPU baseline, AB keep-as-is, mixed u-p.
