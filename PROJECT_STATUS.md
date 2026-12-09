@@ -27164,3 +27164,11 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   operator 6.32 vs 8.97 ms). main_revised.tex: Sec. 7.5 rewritten, NEW Table tab:b3-r47-ladder, Table 33 replaced,
   abstract (2.1/2.3/2.0%, ~300x, ~2,600) and conclusion item 4 filled (no \revisionvalue left), assembled-direct text and
   appendix "6.32 ms" updated. TELL the professor: headline B3 speed-up changes 589-739x -> ~300x (honest, same-GPU).
+- 2026-12-09 Response letter (Claude Doc rev 27) filled with the R4.7 values: abstract quotes (2.2, 4.2), conclusion item 4,
+  4.7 text (values, 589-739x -> 297-300x, < 1,900 -> ~2,600, 47.05 ms, ladder = new Table 33, break-even = Table 34) and the
+  Section 7.5 quote; CPU-baseline paragraph table numbers fixed (13, 21); internal note updated. Exports re-made:
+  paper/revision/CAS-D-26-02380_Response_to_Reviewers_DRAFT.{pdf (23 pp),docx}. Checks: verbatim 111/5 (known artefacts),
+  0 Arabic, 0 "Timon", Sec. 7.5 quote = main_revised.tex. Remaining placeholders: only the optional CPU baseline and AB re-run.
+  NOTE on matching: the job script's own T30 line matched disp+energy to 9,464 (it left the 6,840 production mesh out of the
+  candidates); the manuscript uses the stated rule "cheapest tested mesh at least as accurate", which includes 6,840
+  (cheaper, more conservative: 297.1x instead of 300.5x). Both rounded to ~300x / ~2,600.
