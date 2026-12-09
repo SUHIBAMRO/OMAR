@@ -27154,3 +27154,13 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   the reviewers' Table 11/19/23/30 -> method checked). Checks: reviewer text verbatim (same 5 boundary artefacts), quotes
   match the manuscript (abstract checked in source), no Timon, no Arabic. Only remaining placeholders: R4.7 values
   (job 3610717) and the CPU baseline (decision).
+- 2026-12-09 R4.7 RESULT (job 3610717; verbatim in revision_results/r47_breakeven_2026-12-09_compact.txt). Self-check
+  PASSED: fine-node query 2.034/2.298/2.223 = submitted 2.03/2.30/2.22. Operator on the 6,840 production mesh
+  (transferred) vs 43,400: disp 2.060%, energy pooled 2.348%, moment pooled 1.972%. Same-GPU times: operator 8.97 ms
+  (production), 47.05 ms (reference nodes); FEM 600 1.855 s, 3,240 2.056, 6,840 2.666, 9,464 2.696, 20,808 3.929,
+  38,808 5.964 s. Matching over all tested meshes: disp + energy -> 6,840 (297.1x, break-even 2,627), moment -> 9,464
+  (300.5x, 2,597); resolution-matched 297.1x / 2,627. => replaces the submitted 589-739x / < 1,900 (those mixed the
+  fine-query error, a 243,360-referenced ladder and FEM/operator times from different runs: FEM 6,840 5.06 s vs 2.67 s now,
+  operator 6.32 vs 8.97 ms). main_revised.tex: Sec. 7.5 rewritten, NEW Table tab:b3-r47-ladder, Table 33 replaced,
+  abstract (2.1/2.3/2.0%, ~300x, ~2,600) and conclusion item 4 filled (no \revisionvalue left), assembled-direct text and
+  appendix "6.32 ms" updated. TELL the professor: headline B3 speed-up changes 589-739x -> ~300x (honest, same-GPU).

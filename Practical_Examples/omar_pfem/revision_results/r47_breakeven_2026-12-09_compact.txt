@@ -1,0 +1,23 @@
+# Job 3610717 (revision_r47_breakeven), output of: grep "R47\|T30\|LAD" revision_r47.3610717.out   (pasted by Omar, verbatim)
+R47 operator on 6,840: disp 2.060%  energy pooled 2.348% (mean 2.494%)  moment pooled 1.972% (mean 1.233%)
+R47 operator fine-node query: disp 2.034%  energy pooled 2.298%  moment pooled 2.223%   (submitted: 2.03 / 2.30 / 2.22)
+R47 operator time: production 8.97 ms, reference nodes 47.05 ms
+R47 FEM 600 el.: disp 4.602%  energy pooled 10.220% (mean 11.027%)  moment pooled 10.712% (mean 11.071%)
+R47 FEM 600 el.: solve median 1.855 s
+R47 FEM 3,240 el.: disp 2.434%  energy pooled 4.132% (mean 4.551%)  moment pooled 4.399% (mean 4.568%)
+R47 FEM 3,240 el.: solve median 2.056 s
+R47 FEM 9,464 el.: disp 1.170%  energy pooled 1.760% (mean 1.921%)  moment pooled 1.859% (mean 1.927%)
+R47 FEM 9,464 el.: solve median 2.696 s
+R47 FEM 20,808 el.: disp 0.532%  energy pooled 0.623% (mean 0.682%)  moment pooled 0.656% (mean 0.681%)
+R47 FEM 20,808 el.: solve median 3.929 s
+R47 FEM 38,808 el.: disp 0.396%  energy pooled 0.034% (mean 0.033%)  moment pooled 0.042% (mean 0.038%)
+R47 FEM 38,808 el.: solve median 5.964 s
+R47 FEM 6,840 el.: disp 1.457%  energy pooled 2.064% (mean 2.234%)  moment pooled 2.176% (mean 2.248%)
+R47 FEM 6,840 el.: solve median 2.666 s
+T30 {"resolution_matched": {"n_elements": 6840, "fem_s": 2.666344404220581, "speedup": 297.1364136188714, "break_even": 2626.769152756575}, "displacement": {"operator_error": 0.020595963777075395, "metric": "disp_mean", "matched_n_elements": 9464, "matched_error": 0.01170156140047467, "fem_s": 2.696301579475403, "speedup": 300.474829917711, "break_even": 2597.4870626548413}, "energy": {"operator_error": 0.023476267621272667, "metric": "energy_pooled_rms", "matched_n_elements": 9464, "matched_error": 0.017604252078625607, "fem_s": 2.696301579475403, "speedup": 300.474829917711, "break_even": 2597.4870626548413}, "moment": {"operator_error": 0.019724013691028268, "metric": "moment_pooled_rms", "matched_n_elements": 9464, "matched_error": 0.018591811246549572, "fem_s": 2.696301579475403, "speedup": 300.474829917711, "break_even": 2597.4870626548413}}
+LAD     600 el.  disp 4.602%  energy 10.220%  moment 10.712%  solve 1.855 s
+LAD   3,240 el.  disp 2.434%  energy 4.132%  moment 4.399%  solve 2.056 s
+LAD   6,840 el.  disp 1.457%  energy 2.064%  moment 2.176%  solve 2.666 s
+LAD   9,464 el.  disp 1.170%  energy 1.760%  moment 1.859%  solve 2.696 s
+LAD  20,808 el.  disp 0.532%  energy 0.623%  moment 0.656%  solve 3.929 s
+LAD  38,808 el.  disp 0.396%  energy 0.034%  moment 0.042%  solve 5.964 s
