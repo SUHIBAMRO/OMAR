@@ -27143,3 +27143,14 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   tab:summary at the start of Sec. 6 (11 principal results: table, checkpoint, training/evaluation mesh, reference,
   metric, timing). Labels sec:zeroshot, sec:b3-training, sec:results-3d added; also fixed the remaining "21%" in
   Appendix D (-> 30%). All refs resolve, braces/begin-end balanced, no duplicate labels.
+- 2026-12-09 Response letter (Doc rev 26, PDF 22 pages) updated to the revised manuscript: 2.2 abstract quoted; 2.5
+  conclusions list quoted; 3.1 rewritten (training budget; low-stress evaluation region + new Sec. 7.4 with common-point,
+  absolute/normalised and shoulder errors, Table 32; element-wise Crashtral comparison; claims restricted; Figure 34);
+  3.2 abstract + conclusions sentences quoted; 4.1 conclusions paragraph quoted; 4.2 (Appendix E history, summary
+  Table 11, abstract); 4.3 (Figures 2, 3, 34); 4.4 (shoulders, rename, pressure; Section 8 quote); 4.5 Table 1; 4.6
+  quote updated ("The objective is therefore rescaled"); 4.7 text (production-mesh config, same reference 43,400, same
+  GPU, 243,360-reference inconsistency of the original ladder mentioned; values placeholders; Table 33 / Sec. 7.5);
+  4.8 Table 13; 4.9 Table 25 + Figure 31. Numbers computed from main_revised.tex float order (submitted order reproduces
+  the reviewers' Table 11/19/23/30 -> method checked). Checks: reviewer text verbatim (same 5 boundary artefacts), quotes
+  match the manuscript (abstract checked in source), no Timon, no Arabic. Only remaining placeholders: R4.7 values
+  (job 3610717) and the CPU baseline (decision).
