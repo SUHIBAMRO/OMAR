@@ -1063,33 +1063,18 @@ operator-learning target.
 \label{fig:case-samples}
 \end{figure*}
 
-\subsection{B2 accuracy regression: root cause and resolution}
+\subsection{B2 training objective}
 \label{sec:discussion-b2}
-B1 cases achieved significantly lower validation errors than B2 cases
-under the same architecture, training protocol, and mesh resolution. This
-gap was initially attributed to geometry -- B2's curved mesh and its
-polar-to-Cartesian mapping -- but is instead traced to a specific, fixable
-defect in B2's boundary-force training input, unrelated to the curved
-geometry itself.
+B2 uses the FEM-consistent nodal boundary force on its curved inner arc,
+which is $13$--$16\times$ smaller than a raw pressure times the radial
+direction at the standard mesh resolution. Because $\partial U/\partial
+u_v$ vanishes at the undeformed state to leading order, the external-work
+term is the only signal pulling the network away from the trivial
+zero-displacement solution, and with this small force the unscaled
+objective stalls near that solution ($94.08\%$ error; the history of
+this correction is given in Appendix~\ref{app:history}).
 
-The per-node boundary force originally used for B2's external-work loss
-term ($W$, in $\Pi=U-W$) was a raw pressure value times each inner node's
-own exact radial direction, with no edge-length or quadrature weighting --
-a convention carried over unchanged from B1's flat, straight-edge loaded
-boundary. On B2's curved inner arc this is not the force the ground-truth
-finite-element solve actually equilibrates against; the correct,
-FEM-consistent nodal force is $13$--$16\times$ smaller in magnitude at the
-study's standard mesh resolution. Substituting the correct, consistent
-force alone made results markedly worse, not better: mean relative $L^2$
-error rose from $32.46\%$ (the original, force-inconsistent baseline) to
-$94.08\%$, close to the error of predicting no displacement at all. The
-cause is that $\partial U/\partial u_v$ vanishes at the undeformed state to
-leading order, so the external-work term's gradient is the only signal
-pulling the network away from the trivial zero-displacement solution; the
-smaller, correct force weakens exactly that signal, and training stalls
-near the trivial solution instead of converging to the true equilibrium.
-
-The fix rescales the training objective: each sample's $\Pi_s=U_s-W_s$ is
+The objective is therefore rescaled: each sample's $\Pi_s=U_s-W_s$ is
 divided by that sample's own mean boundary-force magnitude $c_s$, a fixed,
 network-output-independent positive constant, and the network parameters
 $\theta$ minimize the sample mean of $\Pi_s(\theta)/c_s$. Two levels of
@@ -1118,21 +1103,10 @@ $9.11\%$, comparable to and in fact marginally better than
 B1$\times$Neo-Hookean's own $9.59\%$, confirming that B2's high error was
 not primarily geometry related -- though convergence was substantially
 slower (best checkpoint at epoch 850 vs.\ 625 for the uncorrected recipe,
-roughly $10\times$ the wall-clock time). Applying the corrected recipe to
+roughly $10\times$ the wall-clock time). Applying the same recipe to
 the remaining two B2 materials, Mooney-Rivlin reached $7.28\%$ on its
-initial run, clearing the $9.00\%$ target; Arruda-Boyce's initial run
-reached $9.81\%$, narrowly missing the target, and a subsequent search
-over alternate recipes (higher learning rate, then a graded mesh)
-produced markedly worse results, so the $9.81\%$ initial-run result was
-retained as final rather than pursued further against the threshold.
-
-\begin{figure*}[htb]
-\centering
-\includegraphics[width=0.85\textwidth]{figures/image29.png}
-\caption{B2 fix-attempt history (Neo-Hookean) and final adopted B2 results
-  across materials.}
-\label{fig:29}
-\end{figure*}
+initial run, clearing the $9.00\%$ target; Arruda-Boyce reached $9.81\%$
+(alternative recipes tried afterwards were worse; Appendix~\ref{app:history}).
 
 \begin{figure*}[htb]
 \centering
@@ -1627,6 +1601,7 @@ B2 $\times$ AB & $0.81\times$ & $2.27\times$ & $2.68\times$ \\
 \end{figure*}
 
 \subsection{Zero-shot resolution generalization}
+\label{sec:zeroshot}
 \label{sec:resolution-generalization}
 A single network trained jointly on two meshes (B1$\times$Neo-Hookean at
 $N{=}21$ and $N{=}33$) is evaluated, with no retraining or fine-tuning,
@@ -1671,29 +1646,13 @@ the three materials reach their best accuracy near $N{=}21$--$33$ and then
 get worse on the finest meshes (Neo-Hookean bottoms out at $N{=}29$ and
 rises $28.7\%$ by $N{=}49$; Arruda-Boyce bottoms out at $N{=}37$ and rises
 $11.6\%$), while Mooney-Rivlin alone keeps improving all the way to the
-finest mesh tested. The three B2 cases needed a real fix before a valid
-zero-shot result existed for them at all: the per-component validation
-metric used for checkpoint selection divides each displacement component
-by its own magnitude, and on B2's geometry the resulting quantity rises
-over an interval where the field is in fact getting closer to the
-reference, so early stopping fired within the first one or two validation
-events on every B2 run and every subsequent measurement was made on models
-trained for a few dozen epochs. Switching the selection criterion to the
-combined norm $\|\mathbf{e}\|/\|\mathbf{u}\|$ and re-running fixed this:
-B2$\times$Neo-Hookean's validation error fell from $0.9986$ to $0.0330$ on
-the same per-component metric that had condemned it. With this fix, B2
-does work -- $7.1\%$ to $26.9\%$ across seven unseen meshes, comparable to
+finest mesh tested. For the B2 checkpoints of this study, checkpoint
+selection uses the combined norm $\|\mathbf{e}\|/\|\mathbf{u}\|$ (the
+per-component metric stopped B2 training prematurely;
+Appendix~\ref{app:history}). With this criterion the B2 errors are $7.1\%$ to $26.9\%$ across seven unseen meshes, comparable to
 B1 in the middle of the range but markedly worse at both ends, so its
 error varies by a factor of $3.8$ across the sweep where the worst B1 case
 varies by $2.1$: B2 does generalize to unseen resolutions, but less robustly than B1.
-One methodological point is worth stating plainly: the superseded
-(uncorrected) B2 model's error was almost flat across the mesh, which
-could easily be misread as the strongest resolution invariance in the
-study -- it is the opposite. A model whose output barely responds to its
-input produces nearly the same field, and therefore nearly the same
-error, on every mesh; insensitivity and invariance are indistinguishable
-in that column, and flatness of the error across resolutions is not, on
-its own, evidence of genuine resolution generalization.
 Table~\ref{tab:b2-zeroshot} reports the complete per-material breakdown:
 Mooney-Rivlin is the most accurate of the three materials on the coarser
 unseen meshes ($N{=}13$--$25$) and Neo-Hookean on the finer ones
@@ -1921,14 +1880,6 @@ native finite-element solve, and, judged against the cheapest
 finite-element mesh that matches its own $N{=}1401$ accuracy ($N{=}11$),
 repays its $\sim$11.6-hour training cost after a few thousand further
 inferences.
-
-\begin{figure}[htb]
-\centering
-\includegraphics[width=0.85\columnwidth]{figures/image47.png}
-\caption{Original (two-resolution) checkpoint's accuracy degradation,
-  $N{=}49$ to $N{=}1401$, before the multi-resolution retraining fix.}
-\label{fig:ood-n1401-degrade}
-\end{figure}
 
 \begin{figure}[htb]
 \centering
@@ -2513,6 +2464,7 @@ Arruda-Boyce   & Q9 & 2.96 & 1.98 & 2.00 & 1.99 \\
 \label{sec:results-3d}
 
 \subsection{Training and displacement accuracy}
+\label{sec:b3-training}
 A Deep Energy Method Transolver operator was trained for B3 at the fixed
 production resolution (6,840 elements, 7,980 nodes) described earlier.
 One 100-sample set, disjoint from training by seed, is used throughout
@@ -2522,25 +2474,11 @@ training-side integration refinements, and the accuracy-matched
 comparison below); it therefore functions as a validation set in the
 conventional sense, not a
 test set consulted only once, and the accuracy figures reported should be
-read accordingly. An initial training run, with the raw
-$E,\nu,\phi$ values fed directly to the network, was unstable: the best
-checkpoint reached only $26.2\%$ combined displacement error, with
-$u_y$ (the smallest-magnitude displacement component -- the rocking
-rotation couples $u_x$ and $u_z$ about the $y$-axis and leaves the rigid
-core's own $u_y$ exactly zero by construction, so any $u_y$ in the
-surrounding rubber is a secondary elastic response, not a direct
-kinematic consequence of the prescribed rotation) at $93.6\%$ -- worse
-than an all-zero prediction. A major source of the instability was
-isolated: the raw inputs span three orders of
-magnitude ($E\!\sim\!1000$, $\nu\!\sim\!0.45$, $\phi\!\sim\!0.05$), and a
-controlled fixed-8-sample A/B test (identical seed, identical $4{,}000$
-iterations, raw inputs versus standardized-to-mean-0/std-1 inputs) showed
-combined error dropping from $10.7\%$ to $1.1\%$ and $u_y$ specifically
-from $54.1\%$ to $4.0\%$ under normalization alone, with a visibly
-smoother, monotonic loss curve replacing the earlier run's oscillation
-between healthy and near-unit-error states. A full retrain with input
-normalization enabled, on a 100-sample set disjoint from training by
-seed, confirmed this generalizes: combined displacement error $1.88\%$ ($u_x$ $1.94\%$,
+read accordingly. The inputs $E$, $\nu$ and $\phi$, which span three orders of
+magnitude, are standardized to mean 0 and standard deviation 1 before
+entering the network (without this, training was unstable;
+Appendix~\ref{app:history}). On the 100-sample set, disjoint from
+training by seed, the combined displacement error is $1.88\%$ ($u_x$ $1.94\%$,
 $u_y$ $16.16\%$, $u_z$ $1.42\%$), in $6{,}980.3$~s of GPU wall-clock time.
 $u_y$ remains the least accurate component, consistent with its smaller
 magnitude contributing proportionally less to a pure energy-minimization
@@ -4311,10 +4249,109 @@ B2$\times$AB (original, no retrain) & 21,33     & 400 & 2{,}200 & 220{,}000 & 2.
 
 The direct-$N{=}1401$ run's $294.85$~s/sample is an order of magnitude
 above every multi-resolution run's own per-sample cost ($3.95$--$33.31$~s),
-not just the $21\%$ difference the B1$\times$NH-specific comparison
-quotes -- that $21\%$ figure compares total training wall-clock for that
+not just the $30\%$ difference the B1$\times$NH-specific comparison
+quotes -- that $30\%$ figure compares total training wall-clock for that
 one case (direct: $8.19$~h vs.\ multi-res: $11.63$~h), not per-sample
 cost, since the direct run uses far fewer total samples.
+
+\section{Implementation history and secondary ablations}
+\label{app:history}
+This appendix collects the configurations that preceded the final
+protocol of the main text, so that the main text presents the final
+protocol only.
+
+\subsection{B2 boundary force and objective scaling}
+B1 cases achieved significantly lower validation errors than B2 cases
+under the same architecture, training protocol, and mesh resolution. This
+gap was initially attributed to geometry -- B2's curved mesh and its
+polar-to-Cartesian mapping -- but is instead traced to a specific, fixable
+defect in B2's boundary-force training input, unrelated to the curved
+geometry itself.
+
+The per-node boundary force originally used for B2's external-work loss
+term ($W$, in $\Pi=U-W$) was a raw pressure value times each inner node's
+own exact radial direction, with no edge-length or quadrature weighting --
+a convention carried over unchanged from B1's flat, straight-edge loaded
+boundary. On B2's curved inner arc this is not the force the ground-truth
+finite-element solve actually equilibrates against; the correct,
+FEM-consistent nodal force is $13$--$16\times$ smaller in magnitude at the
+study's standard mesh resolution. Substituting the correct, consistent
+force alone made results markedly worse, not better: mean relative $L^2$
+error rose from $32.46\%$ (the original, force-inconsistent baseline) to
+$94.08\%$, close to the error of predicting no displacement at all. The
+cause is that $\partial U/\partial u_v$ vanishes at the undeformed state to
+leading order, so the external-work term's gradient is the only signal
+pulling the network away from the trivial zero-displacement solution; the
+smaller, correct force weakens exactly that signal, and training stalls
+near the trivial solution instead of converging to the true equilibrium.
+
+The rescaling of Section~\ref{sec:discussion-b2} resolved this. For
+B2$\times$Arruda-Boyce, whose first run with that recipe reached $9.81\%$,
+a subsequent search over alternate recipes (higher learning rate, then a
+graded mesh) produced markedly worse results, so the $9.81\%$ result was
+retained.
+
+\begin{figure*}[htb]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/image29.png}
+\caption{B2 fix-attempt history (Neo-Hookean) and final adopted B2 results
+  across materials.}
+\label{fig:29}
+\end{figure*}
+
+\subsection{Checkpoint selection in the B2 resolution study}
+In an earlier configuration, the per-component validation metric used for
+checkpoint selection divided each displacement component by its own
+magnitude; on B2's geometry this quantity rises over an interval where the
+field is in fact getting closer to the reference, so early stopping fired
+within the first one or two validation events on every B2 run and every
+measurement was made on models trained for a few dozen epochs. Switching
+the selection criterion to the combined norm
+$\|\mathbf{e}\|/\|\mathbf{u}\|$ and re-running fixed this:
+B2$\times$Neo-Hookean's validation error fell from $0.9986$ to $0.0330$ on
+the same per-component metric that had condemned it.
+One methodological point is worth stating plainly: the superseded
+(uncorrected) B2 model's error was almost flat across the mesh, which
+could easily be misread as the strongest resolution invariance in the
+study -- it is the opposite. A model whose output barely responds to its
+input produces nearly the same field, and therefore nearly the same
+error, on every mesh; insensitivity and invariance are indistinguishable
+in that column, and flatness of the error across resolutions is not, on
+its own, evidence of genuine resolution generalization.
+
+\subsection{Superseded two-resolution checkpoint at $N{=}1401$}
+Before the multi-resolution retraining of Section~\ref{sec:zeroshot}, the
+operator trained on two resolutions degraded strongly toward the
+$N{=}1401$ deployment resolution (Figure~\ref{fig:ood-n1401-degrade};
+Table~\ref{tab:multires-n1401} gives the errors before and after).
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.85\columnwidth]{figures/image47.png}
+\caption{Original (two-resolution) checkpoint's accuracy degradation,
+  $N{=}49$ to $N{=}1401$, before the multi-resolution retraining fix.}
+\label{fig:ood-n1401-degrade}
+\end{figure}
+
+\subsection{B3 input normalization}
+An initial training run, with the raw
+$E,\nu,\phi$ values fed directly to the network, was unstable: the best
+checkpoint reached only $26.2\%$ combined displacement error, with
+$u_y$ (the smallest-magnitude displacement component -- the rocking
+rotation couples $u_x$ and $u_z$ about the $y$-axis and leaves the rigid
+core's own $u_y$ exactly zero by construction, so any $u_y$ in the
+surrounding rubber is a secondary elastic response, not a direct
+kinematic consequence of the prescribed rotation) at $93.6\%$ -- worse
+than an all-zero prediction. A major source of the instability was
+isolated: the raw inputs span three orders of
+magnitude ($E\!\sim\!1000$, $\nu\!\sim\!0.45$, $\phi\!\sim\!0.05$), and a
+controlled fixed-8-sample A/B test (identical seed, identical $4{,}000$
+iterations, raw inputs versus standardized-to-mean-0/std-1 inputs) showed
+combined error dropping from $10.7\%$ to $1.1\%$ and $u_y$ specifically
+from $54.1\%$ to $4.0\%$ under normalization alone, with a visibly
+smoother, monotonic loss curve replacing the earlier run's oscillation
+between healthy and near-unit-error states. A full retrain with input
+normalization enabled gave the results of Section~\ref{sec:b3-training}.
 
 \renewcommand{\arraystretch}{1}
 \twocolumn
