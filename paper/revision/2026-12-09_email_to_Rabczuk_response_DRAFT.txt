@@ -2,7 +2,7 @@ Subject: CAS-D-26-02380: draft response to the reviewers
 
 Dear Professor Rabczuk,
 
-Please find attached the draft response to the reviewers (PDF and Word). It answers each reviewer point by point, with the reviewers' comments kept verbatim and the revised passages of the manuscript quoted in full. I would be grateful for your comments before I submit it.
+Please find attached the draft response to the reviewers (PDF and Word). It answers each reviewer point by point, with the reviewers' comments kept verbatim and the relevant revised passages of the manuscript quoted. I would be grateful for your comments before I submit it.
 
 1. Local stresses at the groove. Following your reply of 7 December, the new Section 7.4 evaluates every solution at the same points with the same integration. It reports the von Mises and deviatoric errors, the absolute errors and the errors normalised by the body-mean von Mises stress, and the element-wise comparison. It also states that the point-wise pressure is not resolved by the reference solutions. The groove is now called a "grooved core" rather than "stress-concentrating".
 
@@ -13,6 +13,9 @@ The result is that the operator is 297 to 300 times faster per sample than the c
 a) CPU baseline (Reviewer 3, comment 1). The CPU reference solver of the manuscript does not vectorise its element loop. An efficient CPU implementation of the same discretisation gives the same solution to round-off in 0.31 to 0.53 s per sample, against 15.0 to 36.2 s for the original solver on the same processor. Should I add these times to the cost comparison? The GPU comparisons do not depend on this baseline.
 b) Arruda-Boyce model. The revised Section 2.4 now states that the Arruda-Boyce model used is intrinsically two-dimensional and is not the plane-strain reduction of the three-dimensional model. A re-run with the plane-strain reduction reached 11.48% on B1 (10.70% in the manuscript), but did not train on B2 under the manuscript's training protocol. I would therefore propose to keep the present results and the clarified description. Do you agree?
 c) Shoulder pressure. If you would still prefer a mixed displacement-pressure reference solution to resolve the pressure at the shoulders, I can add it; otherwise the revised Section 7.4 states the limitation as described above.
+d) Reference solutions. Section 7.4 compares the solutions with the 950,400-element mesh, the finest mesh of the submitted mesh ladder, and with a quadratic 47,040-element reference solution that I computed in November. The quadratic reference is not part of the submitted manuscript. Is it acceptable to include it?
+
+For Reviewer 3's request for a significantly more complex problem, I followed your guidance of 5 December and state the limitations at the end of Section 8.
 
 Best regards,
 Omar

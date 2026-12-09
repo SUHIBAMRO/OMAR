@@ -27173,3 +27173,4 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   candidates); the manuscript uses the stated rule "cheapest tested mesh at least as accurate", which includes 6,840
   (cheaper, more conservative: 297.1x instead of 300.5x). Both rounded to ~300x / ~2,600.
 - 2026-12-09 Email draft to Professor Rabczuk with the response letter: paper/revision/2026-12-09_email_to_Rabczuk_response_DRAFT.txt (Omar sends it; attach the response PDF + DOCX). Asks: CPU baseline, AB keep-as-is, mixed u-p.
+- 2026-12-09 After Omar's review: R3.1 heading -> 'A longer training effort did not remove the errors' (+ hedge sentence); internal note updated (all evaluations done, open decisions = email of 9 Dec); email: 'relevant passages quoted', new item d) quadratic reference, note on comment 3.2. Exports re-made (doc rev 29).
