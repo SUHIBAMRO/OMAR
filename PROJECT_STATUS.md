@@ -27193,3 +27193,9 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   break-even changes completely: efficient CPU 0.31-0.53 s vs amortized training 3.5-42.7 s/sample). T3 mixed u-p B3
   reference + convergence (mixed3d.py, P2/P1 tets; big). T4 text: AB placeholder removed, Q20 question closed, CPU
   paragraph final, internal note removed, date. T5 highlighted version (latexdiff vs c7ee6ac) + clean version.
+- 2026-12-11 T1 REFCHECK prepared: pre-registration revision_results/refcheck_preregistration.json (frozen 09:12:52Z,
+  P0-P4 + decision rule), script omar_pfem/revision_refcheck.py (local test on small meshes passed; P0 reproduction
+  diff 0.0), job Practical_Examples/revision_refcheck_job.sh, bundle transfer/revision_refcheck.tar.gz
+  (md5 305f897b4318901aa6747a2c72956aea, folder ~/OMAR_rc). Needs on the cluster: caches 43,400 / 950,400 / Q20 in
+  /scratch/gole3157/pfem_run and the job-3610717 folder revision_2026_12/r47_breakeven (fem_*.cache.pt, r47_breakeven.json).
+  On return: grep "RC\|RCT\|device" ~/OMAR_rc/Practical_Examples/revision_refcheck.<JOB>.out, then score P0-P4.
