@@ -27178,3 +27178,18 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
 - 2026-12-10 Figures embedded in the response letter (doc rev 31): Figs. 2, 3, 34 with their manuscript captions under comment 4.3, and Fig. 34 also under comment 3.1. PDF 26 pp., DOCX with 4 images.
 - 2026-12-10 Omar: the professor had asked for the shoulder convergence check, so the mixed u-p reference is not offered as optional any more. Email item c) rewritten: vM/deviatoric converge, point-wise pressure does not (43-55% full tensor, 97% hydrostatic); a mixed u-p B3 reference is being prepared and will be added to Sec. 7.4 and the response. NEXT TASK: mixed u-p B3 reference (pre-register first; mixed3d.py = Taylor-Hood P2/P1 tets, verified on cubes only).
 - 2026-12-10 After Omar's second review: email a) explains the two CPU time sets (same-processor re-timing, medians of 5: efficient 0.31-0.53 s, original 15.0-36.2 s; manuscript 25.4-61.7 s from the original runs); c) back to a question (the professor never asked for mixed u-p; we offered it on 8 Dec; his 7 Dec request was the shoulder convergence check); closing sentence on R3 = limitations (reviewer did not require a new problem). Letter: CPU paragraph filled with the same numbers (still marked conditional). Doc rev 32, PDF 26 pp.
+- 2026-12-11 PROFESSOR'S REPLY to the response draft (paper/revision/correspondence/2026-12-11_reply_from_Rabczuk.txt):
+  keep the letter's length. (a) INCLUDE the efficient CPU baseline; compare the fastest CPU and GPU implementations on
+  identical problems and meshes. (b) keep Arruda-Boyce, intrinsically-2D formulation clearly stated. (c) TRY a mixed
+  displacement-pressure reference and check its convergence; otherwise state the limitation and restrict stress
+  conclusions to deviatoric/von Mises. (d) INCLUDE the quadratic reference. NEW: is the 43,400 reference converged enough?
+  check disp/energy/moment against the finer references so the ~300x stays valid. Remove placeholders and internal notes;
+  submit TWO versions (highlighted + clean).
+  ALREADY KNOWN (common.json, Dec 6 job, MEAN metrics): 43,400 vs 950,400 = disp 1.32%, energy 1.61%, moment 1.63%;
+  FEM 6,840 vs 950,400 = 2.52/3.89/3.92%; operator (production, transferred) vs 950,400 = 2.73/4.15/1.83% (mean).
+  -> 43,400 is NOT negligible against the ~2% operator errors; the matching must be redone against 950,400 (+ Q20).
+  PLAN: T1 refcheck job (ladder caches + operator vs 950,400 and Q20, pooled metrics, times from job 3610717, no new
+  solves; pre-register first). T2 efficient CPU at the GPU tables' meshes (Table 21, A.1-A.4) + Table 13 rework (CPU
+  break-even changes completely: efficient CPU 0.31-0.53 s vs amortized training 3.5-42.7 s/sample). T3 mixed u-p B3
+  reference + convergence (mixed3d.py, P2/P1 tets; big). T4 text: AB placeholder removed, Q20 question closed, CPU
+  paragraph final, internal note removed, date. T5 highlighted version (latexdiff vs c7ee6ac) + clean version.

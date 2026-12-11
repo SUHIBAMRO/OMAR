@@ -1,0 +1,22 @@
+Reply from Professor Rabczuk to Omar's email of 9/10 Dec 2026 ("CAS-D-26-02380: draft response to the reviewers"),
+pasted into the session by Omar on 11 Dec 2026. Verbatim:
+
+Dear Omar,
+
+The response is a bit long but let's keep it as is. Otherwise, I suggest the following:
+
+a) Please include the efficient CPU baseline. We should compare the fastest CPU and GPU implementations on identical problems and meshes.
+
+b) I agree with retaining Arruda–Boyce, provided its intrinsically 2D formulation is clearly stated.
+
+c) Since the full-tensor discrepancy is dominated by unresolved pressure, please try a mixed displacement–pressure reference formulation and check its convergence. Otherwise, let's explicitly state this limitation and restrict the stress conclusions to the converged deviatoric and von Mises quantities.
+
+d) Please include the independent quadratic reference.
+
+One other concern: is the 43,400-element reference sufficiently converged? Please check displacement, energy and reaction moment against the existing finer references to ensure the reported 300× speed-up remains valid.
+
+Otherwise, the revision looks great. Please remove the remaining placeholders and internal notes before resubmission. You need to submit two versions, one highlighted and one normal one.
+
+Best regards,
+
+Timon
