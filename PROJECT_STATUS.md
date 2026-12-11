@@ -27208,3 +27208,4 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   solve_assembled_direct to 4e-16 at N=21/61; local 4-core CPU N=401 6.2 s (paper GPU 2.32 s) -> B2 may fail.
   Job Practical_Examples/revision_cpu_gpu_job.sh (-n 16, mem 120000, 6 h; Part B first, then A), bundle
   transfer/revision_cpu_gpu.tar.gz (md5 afb8d82f670e34570ef3f3bd5e228917, folder ~/OMAR_cg).
+- 2026-12-11 23:49 (cluster time) cpu_gpu SUBMITTED as job 3676274 (~/OMAR_cg), PEND at 23:50. refcheck 3676263 no longer in bjobs (finished) -> waiting for its grep.
