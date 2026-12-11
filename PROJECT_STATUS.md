@@ -27199,3 +27199,4 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   (md5 305f897b4318901aa6747a2c72956aea, folder ~/OMAR_rc). Needs on the cluster: caches 43,400 / 950,400 / Q20 in
   /scratch/gole3157/pfem_run and the job-3610717 folder revision_2026_12/r47_breakeven (fem_*.cache.pt, r47_breakeven.json).
   On return: grep "RC\|RCT\|device" ~/OMAR_rc/Practical_Examples/revision_refcheck.<JOB>.out, then score P0-P4.
+- 2026-12-11 23:35 (cluster time) refcheck SUBMITTED by Omar as job 3676263 (md5 305f897b... verified, ~/OMAR_rc). On return: grep "RC\|device" ~/OMAR_rc/Practical_Examples/revision_refcheck.3676263.out
