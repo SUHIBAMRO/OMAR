@@ -1,0 +1,23 @@
+{
+ "name": "refcheck: is the 43,400-element reference converged enough for the B3 accuracy-matched speed-up?",
+ "requested_by": "Professor Rabczuk, reply of 11 Dec 2026 (correspondence/2026-12-11_reply_from_Rabczuk.txt)",
+ "frozen_utc": "2026-12-11T09:12:52Z",
+ "frozen_before": "the refcheck script was written and before any refcheck output exists",
+ "prior_knowledge_disclosed": "Known before freezing (job of 6 Dec, common.json, MEAN-over-sample metrics, not pooled): 43,400 vs 950,400 disp 1.32%, energy 1.61%, moment 1.63%; FEM 6,840 vs 950,400 2.52/3.89/3.92%; operator (production, transferred) vs 950,400 2.73/4.15/1.83%. The predictions below are informed by these numbers.",
+ "data": "same 10 held-out samples as job 3610717; no new FEM solve and no training (all solutions from existing caches: FEM ladder 600-38,808 and production 6,840 from job 3610717, references 43,400 / 950,400 / Q20 47,040)",
+ "references": {
+  "primary": "950,400 linear (finest mesh of the submitted mesh ladder)",
+  "independent": "Q20 quadratic, 47,040 elements",
+  "reproduction": "43,400 (must reproduce job 3610717)"
+ },
+ "metrics": "displacement: mean over samples of the relative L2 error at the reference nodes after transfer with the coarse mesh's own shape functions; strain energy and reaction moment: computed on each solution's own mesh, pooled RMS relative error sqrt(mean (p-t)^2)/sqrt(mean t^2) against the value computed on the reference mesh",
+ "matching_rule": "unchanged from the manuscript: cheapest tested FEM mesh (600, 3,240, 6,840, 9,464, 20,808, 38,808 elements) whose own error is <= the operator's; FEM solve and operator inference times from job 3610717 (same GPU, same run); training cost 6,980.3 s; if no tested mesh is as accurate, the speed-up is reported as a lower bound against the 38,808-element mesh",
+ "predictions": {
+  "P0": "Reproduction: against 43,400 every number equals job 3610717 (relative difference < 1e-6).",
+  "P1": "43,400 against 950,400 (pooled): each of displacement, energy and reaction moment lies between 1.0% and 2.0% (i.e. not negligible against the operator's errors of about 2%).",
+  "P2": "Against 950,400 the smallest accuracy-matched speed-up over the three quantities is >= 290x.",
+  "P3": "Against Q20 the smallest accuracy-matched speed-up over the three quantities is >= 290x.",
+  "P4": "950,400 against Q20: displacement, energy and reaction-moment differences each < 1.0%."
+ },
+ "decision_rule": "If P2 and P3 are TRUE, the manuscript's matching (Tables 33 and 34) is re-based on the 950,400-element reference with Q20 as an independent check, and the headline keeps 'about 300x' only if the smallest speed-up against 950,400 lies in [290x, 330x]; otherwise the headline states the value found. If P2 or P3 is FALSE, the speed-ups found are reported as they are and the abstract/conclusions are changed accordingly. Any change to this rule after seeing results is labelled post hoc."
+}
