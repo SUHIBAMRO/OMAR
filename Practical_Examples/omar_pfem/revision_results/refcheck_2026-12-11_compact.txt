@@ -1,0 +1,46 @@
+# Job 3676263 (revision_refcheck), output of: grep "RC\|device" revision_refcheck.3676263.out   (pasted by Omar, verbatim)
+device NVIDIA A100-SXM4-40GB
+RC FEM 43,400 vs 950400: disp 1.320%  energy 1.479%  moment 1.580%   (means: energy 1.614%, moment 1.633%)
+RC FEM 43,400 vs q20: disp 1.535%  energy 1.643%  moment 1.771%   (means: energy 1.808%, moment 1.834%)
+RC FEM 950,400 vs q20: disp 0.228%  energy 0.163%  moment 0.190%   (means: energy 0.191%, moment 0.198%)
+RC operator on 6,840 vs 43400: disp 2.060%  energy 2.348%  moment 1.972%   (means: energy 2.494%, moment 1.233%)
+RC operator on 6,840 vs 950400: disp 2.730%  energy 3.860%  moment 2.160%   (means: energy 4.149%, moment 1.831%)
+RC operator on 6,840 vs q20: disp 2.874%  energy 4.027%  moment 2.265%   (means: energy 4.348%, moment 1.961%)
+RC FEM 600 vs 43400: disp 4.602%  energy 10.220%  moment 10.712%   (means: energy 11.027%, moment 11.071%)
+RC FEM 600 vs 950400: disp 5.216%  energy 11.848%  moment 12.458%   (means: energy 12.823%, moment 12.889%)
+RC FEM 600 vs q20: disp 5.367%  energy 12.028%  moment 12.670%   (means: energy 13.039%, moment 13.113%)
+RC FEM 3,240 vs 43400: disp 2.434%  energy 4.132%  moment 4.399%   (means: energy 4.551%, moment 4.568%)
+RC FEM 3,240 vs 950400: disp 3.514%  energy 5.671%  moment 6.047%   (means: energy 6.240%, moment 6.278%)
+RC FEM 3,240 vs q20: disp 3.692%  energy 5.842%  moment 6.248%   (means: energy 6.443%, moment 6.488%)
+RC FEM 9,464 vs 43400: disp 1.170%  energy 1.760%  moment 1.859%   (means: energy 1.921%, moment 1.927%)
+RC FEM 9,464 vs 950400: disp 2.336%  energy 3.265%  moment 3.468%   (means: energy 3.567%, moment 3.592%)
+RC FEM 9,464 vs q20: disp 2.517%  energy 3.432%  moment 3.663%   (means: energy 3.765%, moment 3.797%)
+RC FEM 20,808 vs 43400: disp 0.532%  energy 0.623%  moment 0.656%   (means: energy 0.682%, moment 0.681%)
+RC FEM 20,808 vs 950400: disp 1.655%  energy 2.110%  moment 2.246%   (means: energy 2.308%, moment 2.326%)
+RC FEM 20,808 vs q20: disp 1.847%  energy 2.275%  moment 2.439%   (means: energy 2.503%, moment 2.529%)
+RC FEM 38,808 vs 43400: disp 0.396%  energy 0.034%  moment 0.042%   (means: energy 0.033%, moment 0.038%)
+RC FEM 38,808 vs 950400: disp 1.200%  energy 1.447%  moment 1.543%   (means: energy 1.584%, moment 1.598%)
+RC FEM 38,808 vs q20: disp 1.397%  energy 1.611%  moment 1.734%   (means: energy 1.778%, moment 1.799%)
+RC FEM 6,840 vs 43400: disp 1.457%  energy 2.064%  moment 2.176%   (means: energy 2.234%, moment 2.248%)
+RC FEM 6,840 vs 950400: disp 2.522%  energy 3.573%  moment 3.789%   (means: energy 3.885%, moment 3.918%)
+RC FEM 6,840 vs q20: disp 2.712%  energy 3.740%  moment 3.985%   (means: energy 4.083%, moment 4.124%)
+RC P0 reproduction of job 3610717: max relative difference 0.00e+00
+RCT 43400 displacement: operator 2.060% -> 6,840 el. (1.457%), FEM 2.666 s, speed-up 297.1x, break-even 2627
+RCT 43400 energy: operator 2.348% -> 6,840 el. (2.064%), FEM 2.666 s, speed-up 297.1x, break-even 2627
+RCT 43400 moment: operator 1.972% -> 9,464 el. (1.859%), FEM 2.696 s, speed-up 300.5x, break-even 2597
+RCT 950400 displacement: operator 2.730% -> 6,840 el. (2.522%), FEM 2.666 s, speed-up 297.1x, break-even 2627
+RCT 950400 energy: operator 3.860% -> 6,840 el. (3.573%), FEM 2.666 s, speed-up 297.1x, break-even 2627
+RCT 950400 moment: operator 2.160% -> 38,808 el. (1.543%), FEM 5.964 s, speed-up 664.6x, break-even 1172
+RCT q20 displacement: operator 2.874% -> 6,840 el. (2.712%), FEM 2.666 s, speed-up 297.1x, break-even 2627
+RCT q20 energy: operator 4.027% -> 6,840 el. (3.740%), FEM 2.666 s, speed-up 297.1x, break-even 2627
+RCT q20 moment: operator 2.265% -> 38,808 el. (1.734%), FEM 5.964 s, speed-up 664.6x, break-even 1172
+# RCM lines (full JSON) omitted here; they repeat the RCT numbers at full precision:
+#   950400 moment: operator 0.021599347753733636, matched 38,808 (0.01542571581205015), fem_s 5.964139461517334,
+#   speedup 664.6414495865105, break_even 1172.141970316474; displacement/energy: 6,840, speedup 297.1364136188714,
+#   break_even 2626.769152756575.
+# SCORE against refcheck_preregistration.json (frozen 2026-12-11T09:12:52Z):
+#   P0 TRUE (0.00e+00).  P1 TRUE (43,400 vs 950,400 pooled 1.320/1.479/1.580%, all in [1, 2]%).
+#   P2 TRUE (min speed-up vs 950,400 = 297.1x >= 290x).  P3 TRUE (vs Q20 min 297.1x).
+#   P4 TRUE (950,400 vs Q20 0.228/0.163/0.190% < 1%).
+#   Decision rule: re-base Tables 33/34 on 950,400 with Q20 as independent check; smallest speed-up 297.1x in
+#   [290, 330] -> headline keeps "about 300x". Moment now matched by 38,808 el. (664.6x, break-even 1,172).
