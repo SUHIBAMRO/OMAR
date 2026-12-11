@@ -370,6 +370,9 @@ def main():
     os.makedirs(a.out_dir, exist_ok=True)
     import h5py
     import torch
+    if os.environ.get("LSB_DJOB_NUMPROC"):
+        torch.set_num_threads(int(os.environ["LSB_DJOB_NUMPROC"]))
+    print("MX threads", torch.get_num_threads(), "MKL", os.environ.get("MKL_NUM_THREADS"), flush=True)
     from omar_pfem.revision_shoulder_check import common_points, CENTRES
     from omar_pfem.data.data_generate_B3 import groove_radius_of_curvature
     levels = [tuple(int(x) for x in s.split(",")) for s in a.levels.split(";")]

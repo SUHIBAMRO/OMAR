@@ -27211,3 +27211,11 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
 - 2026-12-11 23:49 (cluster time) cpu_gpu SUBMITTED as job 3676274 (~/OMAR_cg), PEND at 23:50. refcheck 3676263 no longer in bjobs (finished) -> waiting for its grep.
 - 2026-12-11 REFCHECK RESULT (job 3676263, verbatim + score in revision_results/refcheck_2026-12-11_compact.txt): P0-P4 ALL TRUE. 43,400 vs 950,400 pooled 1.32/1.48/1.58% (not converged at the operator's error level); 950,400 vs Q20 0.23/0.16/0.19%. Operator vs 950,400: 2.73/3.86/2.16%; vs Q20 2.87/4.03/2.27%. Matching vs 950,400 (= vs Q20): disp+energy -> 6,840 (297.1x, 2,627), moment -> 38,808 (664.6x, 1,172). Decision rule -> re-base Tables 33/34 on 950,400, Q20 as check, headline 'about 300x' kept. NEXT: edit Sec. 7.5, Tables 33/34, abstract, conclusions, response 4.7.
 - 2026-12-12 T3 MIXED u-p in progress: omar_pfem/revision_mixed_up.py (Taylor-Hood P2/P1 tets from the 6-tet split of the bushing hex grid, element-constant material = hex means, B3 BCs, PARDISO; stress at the shoulder common points). Verified: P2 stress/pressure evaluation exact on a quadratic field (1e-16). Small real-sample solve test running locally (slow: skfem assembly speed to be checked before any cluster job). Pre-registration NOT yet frozen.
+- 2026-12-12 T3 MIXED u-p prepared: revision_mixed_up.py with FastAssembler (torch, = skfem forms to 1e-16; small
+  solve 625 s -> 77 s; 4 increments = 10 increments to 2e-15), shoulder-check points. Pre-registration
+  revision_results/mixed_up_preregistration.json (frozen 23:22:57Z, MX1-MX4 + decision rule). Levels L0 (21,13,26),
+  L1 (31,19,38), L2 (41,25,50), L3 (51,31,62) (~0.15/0.49/1.14/2.2 M dof); samples 2, 7, 9. Local test 197k dof:
+  165 s, 9.2 GB. Job Practical_Examples/revision_mixed_up_job.sh = LSF array mixedup[1-3] (one sample each, -n 16,
+  mem 200000, 24 h), outputs .../revision_2026_12/mixed_up/s<S>/ (mixed_up.json + mixed_s<S>_<level>.npz with sigma
+  and p at the common points). Bundle transfer/revision_mixed_up.tar.gz (folder ~/OMAR_mx). scikit-fem 12.0.2 is in env
+  omar on the cluster (installed 26 Nov). TODO: evaluation script (refs + operator at the same points vs mixed).
