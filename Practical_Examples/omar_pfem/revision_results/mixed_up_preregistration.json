@@ -1,0 +1,16 @@
+{
+ "name": "mixed_up: mixed displacement-pressure B3 reference and its convergence at the groove shoulders",
+ "requested_by": "Professor Rabczuk, reply of 11 Dec 2026, point (c)",
+ "frozen_utc": "2026-12-11T23:22:57Z",
+ "frozen_before": "any cluster run of the mixed solver; only local smoke tests on small meshes (<= 197k dof) were run, used for timing and for verifying the assembly (fast assembler = skfem forms to 1e-16; P2 stress evaluation exact on a quadratic field)",
+ "prior_knowledge_disclosed": "Known before freezing (shoulder check, job 3555668): the two displacement-based references (950,400 linear, Q20) agree within about 8% in von Mises point-wise at the shoulders but differ by 43-55% in the full tensor, 97% of it hydrostatic.",
+ "method": "Taylor-Hood P2/P1 tetrahedra (6 per hexahedron of the bushing grid), W = mu/2 (tr C - 3 - 2 ln J) + p ln J - p^2/(2 lam) (equivalent to the B3 energy), element-constant material = hexahedron means, B3 boundary conditions, phi in 4 increments (doubled on failure), Newton tolerance 1e-10 relative, MKL PARDISO. Levels (hexahedral grid before splitting): L0 (21,13,26), L1 (31,19,38), L2 (41,25,50), L3 (51,31,62). Samples: held-out 2, 7, 9 (the map samples).",
+ "evaluation": "at the common points of the shoulder check (spheres of radius 2 rho at the groove bottom and the two shoulders, grid spacing radius/10, equal weights, restricted to points inside every displacement-based reference mesh): Cauchy stress of the mixed solution with its own pressure field; relative L2 differences over the points per sphere: full tensor (Frobenius), pressure p = -tr(sigma)/3, von Mises, hydrostatic share of the squared full-tensor difference.",
+ "predictions": {
+  "MX1": "Convergence of the mixed reference: at both shoulders and for all three samples, L2 against L3 differs by less than 10% in the full tensor and less than 10% in the pressure.",
+  "MX2": "L3 against the 950,400-element reference: von Mises difference below 10% at both shoulders (all three samples).",
+  "MX3": "L3 against the 950,400-element reference: full-tensor difference above 20% at both shoulders, with more than 80% of the squared difference in the hydrostatic part (all three samples).",
+  "MX4": "The physics-informed operator (queried at the 950,400-element nodes) against L3: full-tensor error above 50% at both shoulders (all three samples)."
+ },
+ "decision_rule": "If MX1 is TRUE, Section 7.4 reports the shoulder full-tensor and pressure errors of the operator and of the displacement-based solutions against the converged mixed reference. If MX1 is FALSE, the mixed reference is reported as not converged at the tested levels, the limitation is stated, and the stress conclusions are restricted to the deviatoric and von Mises quantities (the professor's alternative). Any change after seeing results is labelled post hoc."
+}

@@ -78,7 +78,100 @@ def material_fields(E_c, nu_c, res):
     return np.asarray(E).reshape(-1), np.asarray(nu).reshape(-1)
 
 
-def solve_mixed(res, E_node, nu_node, phi, n_steps=10, tol=1e-10, max_steps=80, intorder=4, log=print):
+class FastAssembler:
+    """Vectorised assembly of the mixed residual and tangent (the same forms as solve_mixed's skfem forms, all
+    elements at once with torch, straight-sided P2/P1 tetrahedra) on the FREE degrees of freedom, with a sparsity
+    pattern and scatter map built once. Verified against the skfem forms (see the tests in the revision log)."""
+
+    def __init__(self, msh, bu, bp, MUe, LAMe, free, Nu, Np, threads=None):
+        import torch
+        self.torch = torch
+        if threads:
+            torch.set_num_threads(threads)
+        dt = torch.float64
+        P = msh.p.T
+        T = msh.t.T
+        p0 = P[T[:, 0]]
+        Jm = np.stack([P[T[:, 1]] - p0, P[T[:, 2]] - p0, P[T[:, 3]] - p0], axis=2)
+        Jinv = np.linalg.inv(Jm)
+        detJ = np.abs(np.linalg.det(Jm))
+        Xq, Wq = bu.X, bu.W
+        sc = bu.elem.elem
+        dN = np.stack([sc.lbasis(Xq, a)[1] for a in range(10)], axis=0)        # (10, 3, nq)
+        Np_ = np.stack([bp.elem.lbasis(Xq, c)[0] for c in range(4)], axis=0)   # (4, nq)
+        self.G = torch.tensor(np.einsum("ajq,ejk->eqak", dN, Jinv), dtype=dt)  # (ne, nq, 10, 3)
+        self.dx = torch.tensor(detJ[:, None] * Wq[None, :], dtype=dt)          # (ne, nq)
+        self.Np = torch.tensor(Np_.T, dtype=dt)                                # (nq, 4)
+        self.mu = torch.tensor(MUe, dtype=dt)[:, None]                         # (ne, 1)
+        self.lam = torch.tensor(LAMe, dtype=dt)[:, None]
+        ed = bu.element_dofs                                                   # (30, ne): row 3a+i
+        self.eu = torch.tensor(ed.T.reshape(-1, 10, 3), dtype=torch.long)      # (ne, 10, 3)
+        self.ep = torch.tensor(bp.element_dofs.T, dtype=torch.long)            # (ne, 4)
+        ne = ed.shape[1]
+        gidx = np.full(Nu + Np, -1, dtype=np.int64)
+        gidx[free] = np.arange(free.size)
+        self.nfree = free.size
+        rows_u = ed.T                                                          # (ne, 30) global u dofs
+        rows_p = bp.element_dofs.T + Nu                                        # (ne, 4) global p dofs
+        allr = np.concatenate([rows_u, rows_p], axis=1)                        # (ne, 34)
+        R = np.repeat(allr[:, :, None], 34, axis=2)
+        C = np.repeat(allr[:, None, :], 34, axis=1)
+        fr, fc = gidx[R].reshape(-1), gidx[C].reshape(-1)
+        keep = (fr >= 0) & (fc >= 0)
+        self.keep = torch.tensor(keep)
+        key = fr[keep] * self.nfree + fc[keep]
+        ukey, inv = np.unique(key, return_inverse=True)
+        ur = ukey // self.nfree
+        indptr = np.zeros(self.nfree + 1, dtype=np.int64)
+        np.add.at(indptr, ur + 1, 1)
+        self.indptr = np.cumsum(indptr)
+        self.indices = (ukey % self.nfree).astype(np.int32)
+        self.inv = torch.tensor(inv, dtype=torch.long)
+        self.nnz = ukey.size
+        rf = gidx[allr].reshape(-1)
+        self.rkeep = torch.tensor(rf >= 0)
+        self.rpos = torch.tensor(rf[rf >= 0], dtype=torch.long)
+        self.ne = ne
+
+    def assemble(self, u, p, need_K=True):
+        torch = self.torch
+        ut = torch.as_tensor(u)
+        pt = torch.as_tensor(p)
+        ue = ut[self.eu]                                                       # (ne, 10, 3)
+        pe = pt[self.ep]                                                       # (ne, 4)
+        H = torch.einsum("eai,eqak->eqik", ue, self.G)
+        F = H + torch.eye(3, dtype=H.dtype)
+        J = torch.linalg.det(F)
+        if not bool((J > 0).all()):
+            return None
+        Fit = torch.linalg.inv(F).transpose(-1, -2)
+        Pq = pe @ self.Np.T                                                    # (ne, nq)
+        PK = self.mu[..., None, None] * (F - Fit) + Pq[..., None, None] * Fit
+        ru = torch.einsum("eq,eqij,eqaj->eai", self.dx, PK, self.G).reshape(self.ne, 30)
+        rp = torch.einsum("eq,eqc->ec", self.dx * (torch.log(J) - Pq / self.lam), self.Np.expand(self.ne, -1, -1))
+        rel = torch.cat([ru, rp], dim=1).reshape(-1)
+        R = torch.zeros(self.nfree, dtype=rel.dtype).index_add_(0, self.rpos, rel[self.rkeep])
+        if not need_K:
+            return R.numpy(), None
+        FG = torch.einsum("eqij,eqaj->eqai", Fit, self.G)                     # (Fit G_a)_i
+        GG = torch.einsum("eqaj,eqbj->eqab", self.G, self.G)
+        w1 = self.dx * self.mu                                                 # (ne, nq)
+        w2 = self.dx * (self.mu - Pq)
+        Kuu = (torch.einsum("eq,eqab->eab", w1, GG)[:, :, None, :, None] * torch.eye(3, dtype=F.dtype)[None, None, :, None, :]
+               + torch.einsum("eq,eqbi,eqam->eaibm", w2, FG, FG)).reshape(self.ne, 30, 30)
+        Kup = torch.einsum("eq,eqai,qc->eaic", self.dx, FG, self.Np).reshape(self.ne, 30, 4)
+        Kpp = -torch.einsum("eq,qc,qd->ecd", self.dx / self.lam, self.Np, self.Np)
+        Ke = torch.zeros(self.ne, 34, 34, dtype=F.dtype)
+        Ke[:, :30, :30] = Kuu
+        Ke[:, :30, 30:] = Kup
+        Ke[:, 30:, :30] = Kup.transpose(1, 2)
+        Ke[:, 30:, 30:] = Kpp
+        data = torch.zeros(self.nnz, dtype=F.dtype).index_add_(0, self.inv, Ke.reshape(-1)[self.keep])
+        K = spr.csr_matrix((data.numpy(), self.indices, self.indptr), shape=(self.nfree, self.nfree))
+        return R.numpy(), K
+
+
+def solve_mixed(res, E_node, nu_node, phi, n_steps=4, tol=1e-10, max_steps=80, intorder=4, log=print):
     """Returns dict with mesh, bases, u (P2 vector dofs), p (P1 dofs), per-tet mu/lam and solver statistics."""
     from pypardiso import PyPardisoSolver
     t0 = time.time()
@@ -139,15 +232,17 @@ def solve_mixed(res, E_node, nu_node, phi, n_steps=10, tol=1e-10, max_steps=80, 
         return -dp * q / w["lam"]
 
     Nu, Np = bu.N, bp.N
-    Kpp = fem.asm(k_pp, bp, lam=LAM)
     free = np.setdiff1d(np.arange(Nu + Np), D)
     stats = {"res": list(res), "n_tets": int(msh.t.shape[1]), "n_dof_u": int(Nu), "n_dof_p": int(Np),
              "n_dirichlet": int(D.size), "phi": float(phi)}
 
+    asm_ = FastAssembler(msh, bu, bp, mu_el, lam_el, free, Nu, Np)
+    stats["nnz"] = int(asm_.nnz)
+
     def attempt(nsteps):
         u, p = np.zeros(Nu), np.zeros(Np)
         solver = PyPardisoSolver(mtype=11)
-        pattern = None
+        analysed = False
         hist, n_fact = [], 0
         try:
             for s in range(1, nsteps + 1):
@@ -155,36 +250,25 @@ def solve_mixed(res, E_node, nu_node, phi, n_steps=10, tol=1e-10, max_steps=80, 
                 dirichlet(u, fr)
                 r0 = None
                 for it in range(31):
-                    U = bu.interpolate(u)
-                    P = np.asarray(bp.interpolate(p).value)
-                    F, J, Fit = _kin(U.grad)
-                    if not np.all(J > 0):
+                    out = asm_.assemble(u, p)
+                    if out is None:
                         return None, None, hist + [[s, it, "J<=0"]], n_fact
-                    kw = {"PK": MU * (F - Fit) + P * Fit, "Fit": Fit, "MP": MU - P, "mu": MU,
-                          "RP": np.log(J) - P / LAM}
-                    Ru = fem.asm(r_u, bu, **kw)
-                    Ru[D] = 0.0
-                    R = np.concatenate([Ru, fem.asm(r_p, bp, **kw)])
-                    nr = float(np.linalg.norm(R[free]))
+                    R, K = out
+                    nr = float(np.linalg.norm(R))
                     r0 = nr if r0 is None else r0
                     if it > 0 and nr <= tol * max(r0, 1e-30):
                         break
                     if it == 30 or not np.isfinite(nr):
                         return None, None, hist + [[s, it, "no convergence"]], n_fact
-                    Kuu = fem.asm(k_uu, bu, **kw)
-                    Kup = fem.asm(k_up, bp, bu, **kw)
-                    K = spr.bmat([[Kuu, Kup], [Kup.T, Kpp]]).tocsr()[free][:, free].tocsr()
-                    K.sort_indices()
-                    if pattern is None or K.nnz != pattern[0] or not np.array_equal(K.indices, pattern[1]):
-                        solver.set_phase(11)
-                        solver._check_A(K)
-                        solver._call_pardiso(K, np.zeros(K.shape[0]))
-                        pattern = (K.nnz, K.indices.copy())
                     solver._check_A(K)
+                    if not analysed:
+                        solver.set_phase(11)
+                        solver._call_pardiso(K, np.zeros(K.shape[0]))
+                        analysed = True
                     solver.set_phase(22)
                     solver._call_pardiso(K, np.zeros(K.shape[0]))
                     solver.set_phase(33)
-                    d = solver._call_pardiso(K, -R[free])
+                    d = solver._call_pardiso(K, -R)
                     n_fact += 1
                     dd = np.zeros(Nu + Np)
                     dd[free] = d
@@ -277,11 +361,11 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--run_dir", required=True)
     ap.add_argument("--out_dir", required=True)
-    ap.add_argument("--levels", type=str, default="31,19,38;41,25,50;51,31,62")
+    ap.add_argument("--levels", type=str, default="21,13,26;31,19,38;41,25,50;51,31,62")
     ap.add_argument("--samples", type=int, nargs="*", default=None, help="held-out sample indices (default: map samples)")
     ap.add_argument("--n_per_radius", type=int, default=10)
     ap.add_argument("--skip_refs", action="store_true", help="local tests: mixed levels only")
-    ap.add_argument("--n_steps", type=int, default=10)
+    ap.add_argument("--n_steps", type=int, default=4)
     a = ap.parse_args()
     os.makedirs(a.out_dir, exist_ok=True)
     import h5py
@@ -299,17 +383,9 @@ def main():
     out = json.load(open(out_json)) if os.path.exists(out_json) else {}
     out.update({"levels": [list(l) for l in levels], "samples": [int(s) for s in a.samples]})
     rho = groove_radius_of_curvature(GROOVE_DEPTH, GROOVE_HALF_WIDTH)
-    radius = 2 * rho
-    offs = common_points(radius, a.n_per_radius)
-    pts = {}
-    for name in ("shoulder_low", "shoulder_high", "bottom"):
-        c = np.array(CENTRES[name])
-        q = c[None] + offs
-        r = np.sqrt(q[:, 0] ** 2 + q[:, 1] ** 2)
-        from omar_pfem.data.data_generate_B3 import groove_R_in
-        keep = (q[:, 1] > 0) & (r > groove_R_in(q[:, 2], LZ, R_IN0, GROOVE_DEPTH, GROOVE_HALF_WIDTH)) & (r < R_OUT)
-        pts[name] = q[keep]
-    out["n_points"] = {k: int(len(v)) for k, v in pts.items()}
+    pts_all, lab_all, wpt = common_points(2.0 * rho, a.n_per_radius)      # the shoulder check's own points
+    out["n_points"] = {k: int((lab_all == k).sum()) for k in CENTRES}
+    out["point_weight"] = float(wpt)
     print("MX points " + json.dumps(out["n_points"]), flush=True)
 
     stress = {}
@@ -332,11 +408,9 @@ def main():
                   f"{st['converged']}, {st['seconds']:.0f} s", flush=True)
             if not st["converged"]:
                 continue
-            rec = {}
-            for name, q in pts.items():
-                s, clamped, pp = mixed_stress_at_points(sol, q)
-                rec[f"{name}_sigma"], rec[f"{name}_p"] = s, pp
-                out["solves"][key][f"{name}_clamped"] = int(clamped)
+            sig, clamped, pp = mixed_stress_at_points(sol, pts_all)
+            rec = {"sigma": sig, "p_field": pp, "points": pts_all, "labels": lab_all}
+            out["solves"][key]["points_clamped"] = int(clamped)
             np.savez_compressed(npz, **rec)
             stress[key] = rec
             json.dump(out, open(out_json, "w"), indent=1)
