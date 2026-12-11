@@ -27200,3 +27200,11 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   /scratch/gole3157/pfem_run and the job-3610717 folder revision_2026_12/r47_breakeven (fem_*.cache.pt, r47_breakeven.json).
   On return: grep "RC\|RCT\|device" ~/OMAR_rc/Practical_Examples/revision_refcheck.<JOB>.out, then score P0-P4.
 - 2026-12-11 23:35 (cluster time) refcheck SUBMITTED by Omar as job 3676263 (md5 305f897b... verified, ~/OMAR_rc). On return: grep "RC\|device" ~/OMAR_rc/Practical_Examples/revision_refcheck.3676263.out
+- 2026-12-11 T2 CPU/GPU prepared (Omar: "both parts"): pre-registration revision_results/cpu_gpu_preregistration.json
+  (frozen 22:41:13Z; A1-A4, B1-B2), script omar_pfem/revision_cpu_gpu.py (Part A: six B1/B2 cases at N=13/17/21,
+  efficient CPU SuperLU+PARDISO one-by-one + P parallel single-thread workers, GPU batched bs=1/128, agreement with the
+  validated batched solver; Part B: Sec. 6.4 B1 NH at N=401-1401, cuDSS reuse+symmetric re-timed vs the SAME algorithm
+  with MKL PARDISO mtype -2 (analysis once) on the CPU). Local tests: Part A ok (diff 5.6e-15); Part B CPU path equals
+  solve_assembled_direct to 4e-16 at N=21/61; local 4-core CPU N=401 6.2 s (paper GPU 2.32 s) -> B2 may fail.
+  Job Practical_Examples/revision_cpu_gpu_job.sh (-n 16, mem 120000, 6 h; Part B first, then A), bundle
+  transfer/revision_cpu_gpu.tar.gz (md5 afb8d82f670e34570ef3f3bd5e228917, folder ~/OMAR_cg).
