@@ -27219,3 +27219,4 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   mem 200000, 24 h), outputs .../revision_2026_12/mixed_up/s<S>/ (mixed_up.json + mixed_s<S>_<level>.npz with sigma
   and p at the common points). Bundle transfer/revision_mixed_up.tar.gz (folder ~/OMAR_mx). scikit-fem 12.0.2 is in env
   omar on the cluster (installed 26 Nov). TODO: evaluation script (refs + operator at the same points vs mixed).
+- 2026-12-12 00:32 (cluster) mixed array SUBMITTED as job 3676293 (mixedup[1-3], PEND); cpu_gpu 3676274 RUNNING on makalu90 (16 cores) since ~00:30.
