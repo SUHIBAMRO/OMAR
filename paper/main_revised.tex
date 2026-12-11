@@ -47,8 +47,8 @@ operator's displacement error is $7.3$--$11.2\%$ against finite-element
 solutions on the same mesh; the 2D GPU cost comparison is made at a
 prescribed accuracy target, not at matched accuracy. On a
 three-dimensional rubber bushing with a grooved core, the operator's
-prediction on the production mesh has $2.1\%$ displacement, $2.3\%$
-energy and $2.0\%$ reaction-moment error against a 43,400-element
+prediction on the production mesh has $2.7\%$ displacement, $3.9\%$
+energy and $2.2\%$ reaction-moment error against a 950,400-element
 reference, and, with accuracy and cost from this same configuration on one
 GPU, is about $300\times$ faster than the cheapest finite-element mesh of
 matching accuracy, repaying its training within about 2,600 solves. Local stresses are not reproduced to engineering
@@ -974,7 +974,7 @@ GPU-native FEM solvers & \ref{tab:assembled-direct} & -- & -- & $N{=}401$--$1401
 2D out-of-distribution & \ref{tab:ood-six-cases} & final, per case & $N{=}21$ & $N{=}21$ & FEM $N{=}21$, 200 OOD samples & error ratio to in-distribution & -- \\
 B3 displacement, energy, reaction & \ref{tab:b3-global-before-after} & PI baseline; local refinement, seeds 1--3 & $6{,}840$ el. & $6{,}840$ el. & FEM $6{,}840$ el., 100 samples & relative $L^2$; pooled RMS & training time on GPU \\
 B3 regional stress & \ref{tab:b3-stress} & as above & $6{,}840$ el. & $6{,}840$ el., refined quadrature & FEM $6{,}840$ el., 100 samples & pooled Frobenius, evaluation sphere & -- \\
-B3 accuracy-matched cost & \ref{tab:b3-breakeven} & PI baseline & $6{,}840$ el. & $6{,}840$ el., transferred & FEM $43{,}400$ el., 10 samples & relative $L^2$; pooled RMS & operator and FEM on one GPU \\
+B3 accuracy-matched cost & \ref{tab:b3-breakeven} & PI baseline & $6{,}840$ el. & $6{,}840$ el., transferred & FEM $950{,}400$ el.\ and Q20, 10 samples & relative $L^2$; pooled RMS & operator and FEM on one GPU \\
 B3 local stress at common points & \ref{tab:b3-shoulders} & PI baseline & $6{,}840$ el. & reference nodes; $6{,}840$ el. & FEM $950{,}400$ el. and quadratic $47{,}040$ el., 10 samples & von Mises, deviatoric, full tensor; global scale & -- \\
 \bottomrule
 \end{tabular}
@@ -2840,83 +2840,105 @@ $3.2$--$3.5\%$ at the shoulders and $2.3\%$ over the whole body.
 \label{sec:b3-breakeven}
 A matched comparison requires the operator's accuracy and its cost to come
 from the same configuration, and every finite-element mesh to be scored
-against the same reference. The operator is therefore evaluated in its
-production configuration: its nodal prediction on the $6{,}840$-element
-mesh is transferred to the $43{,}400$-element reference mesh with the
+against the same, sufficiently converged reference. The operator is
+therefore evaluated in its production configuration: its nodal prediction
+on the $6{,}840$-element mesh is transferred to the reference mesh with the
 trilinear shape functions of the production mesh, the same transfer as for
 the finite-element meshes, and strain energy and reaction moment are
 evaluated on the production mesh itself, as for the finite-element meshes.
 Displacement errors are means over the 10 held-out samples of the relative
-$L^2$ error; energy and reaction-moment errors are pooled root-mean-square
-relative errors. Against the $43{,}400$-element reference the operator's
-errors are $2.06\%$ (displacement), $2.35\%$ (energy) and $1.97\%$
-(reaction moment); queried directly at the reference nodes they are
-$2.03\%$, $2.30\%$ and $2.22\%$, so the two configurations agree closely.
-A ladder of finite-element meshes from $600$ to $38{,}808$ elements was
-solved for the same samples and scored against the same reference
-(Table~\ref{tab:b3-r47-ladder}), and every solve and the operator's
-inference were timed on the same GPU in the same run (batch size 1,
-medians over the samples). The operator's inference takes $8.97$~ms at the
-production mesh ($47.05$~ms when queried at the $47{,}232$ reference
-nodes). Table~\ref{tab:b3-breakeven} reports the resolution-matched
-break-even (both methods at $6{,}840$ elements) and, for each quantity,
-the accuracy-matched break-even against the cheapest tested mesh whose own
-error is at least as small as the operator's; the break-even count is the
-one-off training cost ($6{,}980.3$~s, as measured in the training run)
-divided by the per-sample saving.
+$L^2$ error at the reference nodes; energy and reaction-moment errors are
+pooled root-mean-square relative errors.
 
-\begin{table}[ht]
+The reference must itself be converged at the level of the errors being
+matched. The $43{,}400$-element mesh differs from the $950{,}400$-element
+mesh, the finest mesh of the mesh ladder (Table~\ref{tab:b3-ladder}), by
+$1.32\%$ (displacement), $1.48\%$ (energy) and $1.58\%$ (reaction moment),
+which is comparable to the operator's own errors. All errors below are
+therefore measured against the $950{,}400$-element reference, with the
+independent quadratic reference ($47{,}040$ Q20 elements,
+Section~\ref{sec:b3-local-stress}) as a check; the two fine references agree
+to $0.23\%$, $0.16\%$ and $0.19\%$. Against the $950{,}400$-element
+reference the operator's errors are $2.73\%$ (displacement), $3.86\%$
+(energy) and $2.16\%$ (reaction moment), and against the quadratic
+reference $2.87\%$, $4.03\%$ and $2.265\%$. A ladder of finite-element
+meshes from $600$ to $38{,}808$ elements was solved for the same samples
+and scored against both references (Table~\ref{tab:b3-r47-ladder}), and
+every solve and the operator's inference were timed on the same GPU in the
+same run (batch size 1, medians over the samples). The operator's inference
+takes $8.97$~ms at the production mesh. Queried directly at the $47{,}232$
+nodes of the $43{,}400$-element mesh, the configuration of the original
+manuscript, the operator has errors of $2.03\%$, $2.30\%$ and $2.22\%$
+against that mesh at an inference time of $47.05$~ms.
+Table~\ref{tab:b3-breakeven}
+reports the resolution-matched break-even (both methods at $6{,}840$
+elements) and, for each quantity, the accuracy-matched break-even against
+the cheapest tested mesh whose own error is at least as small as the
+operator's; the break-even count is the one-off training cost
+($6{,}980.3$~s, as measured in the training run) divided by the per-sample
+saving.
+
+\begin{table*}[ht]
 \centering
 \caption{B3 finite-element meshes and the operator (production
-  configuration) against the $43{,}400$-element reference, 10 held-out
-  samples, with solve or inference time on one GPU in one run.
-  Displacement: mean relative $L^2$; energy and reaction moment: pooled
+  configuration) against the $950{,}400$-element and the quadratic Q20
+  ($47{,}040$-element) references, 10 held-out samples, errors in \%, with
+  solve or inference time on one GPU in one run. Displacement: mean
+  relative $L^2$ at the reference nodes; energy and reaction moment: pooled
   RMS relative error.}
 \label{tab:b3-r47-ladder}
 \small
-\begin{tabular}{lcccc}
+\begin{tabular}{lccccccc}
 \toprule
-Elements & Disp. & Energy & Reaction $M_y$ & Time (s) \\
+ & \multicolumn{3}{c}{vs.\ $950{,}400$ el.} & \multicolumn{3}{c}{vs.\ Q20} & \\
+Elements & Disp. & Energy & Reaction $M_y$ & Disp. & Energy & Reaction $M_y$ & Time (s) \\
 \midrule
-600       & $4.60\%$ & $10.22\%$ & $10.71\%$ & $1.855$ \\
-3{,}240   & $2.43\%$ & $4.13\%$  & $4.40\%$  & $2.056$ \\
-6{,}840   & $1.46\%$ & $2.06\%$  & $2.18\%$  & $2.666$ \\
-9{,}464   & $1.17\%$ & $1.76\%$  & $1.86\%$  & $2.696$ \\
-20{,}808  & $0.53\%$ & $0.62\%$  & $0.66\%$  & $3.929$ \\
-38{,}808  & $0.40\%$ & $0.034\%$ & $0.042\%$ & $5.964$ \\
+600       & 5.216 & 11.848 & 12.458 & 5.367 & 12.028 & 12.670 & 1.855 \\
+3{,}240   & 3.514 & 5.671  & 6.047  & 3.692 & 5.842  & 6.248  & 2.056 \\
+6{,}840   & 2.522 & 3.573  & 3.789  & 2.712 & 3.740  & 3.985  & 2.666 \\
+9{,}464   & 2.336 & 3.265  & 3.468  & 2.517 & 3.432  & 3.663  & 2.696 \\
+20{,}808  & 1.655 & 2.110  & 2.246  & 1.847 & 2.275  & 2.439  & 3.929 \\
+38{,}808  & 1.200 & 1.447  & 1.543  & 1.397 & 1.611  & 1.734  & 5.964 \\
+43{,}400  & 1.320 & 1.479  & 1.580  & 1.535 & 1.643  & 1.771  & -- \\
 \midrule
-Operator, $6{,}840$ el. & $2.06\%$ & $2.35\%$ & $1.97\%$ & $0.00897$ \\
+Operator, $6{,}840$ el. & 2.730 & 3.860 & 2.160 & 2.874 & 4.027 & 2.265 & 0.00897 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 \begin{table*}[ht]
 \centering
 \caption{B3 break-even analysis, accuracy and cost from one configuration
   (operator on the $6{,}840$-element production mesh, transferred) and one
-  GPU: resolution-matched (both methods at $6{,}840$ elements) and
-  accuracy-matched (cheapest tested mesh of Table~\ref{tab:b3-r47-ladder}
-  at least as accurate as the operator against the $43{,}400$-element
-  reference).}
+  GPU, against the $950{,}400$-element reference: resolution-matched (both
+  methods at $6{,}840$ elements) and accuracy-matched (cheapest tested mesh
+  of Table~\ref{tab:b3-r47-ladder} at least as accurate as the operator).
+  Against the quadratic reference the matched meshes, and hence the
+  speed-ups and break-even counts, are the same.}
 \label{tab:b3-breakeven}
 \small
 \begin{tabular}{lccccc}
 \toprule
 Comparison & Error & Matched mesh & FEM (ms) & Speed-up & Break-even \\
 \midrule
-Resolution-matched       & --     & 6{,}840 el. & 2{,}666.3 & 297.1$\times$ & 2{,}627 \\
-Accuracy-matched: disp.  & 2.06\% & 6{,}840 el. & 2{,}666.3 & 297.1$\times$ & 2{,}627 \\
-Accuracy-matched: energy & 2.35\% & 6{,}840 el. & 2{,}666.3 & 297.1$\times$ & 2{,}627 \\
-Accuracy-matched: react. & 1.97\% & 9{,}464 el. & 2{,}696.3 & 300.5$\times$ & 2{,}597 \\
+Resolution-matched       & --     & 6{,}840 el.  & 2{,}666.3 & 297.1$\times$ & 2{,}627 \\
+Accuracy-matched: disp.  & 2.73\% & 6{,}840 el.  & 2{,}666.3 & 297.1$\times$ & 2{,}627 \\
+Accuracy-matched: energy & 3.86\% & 6{,}840 el.  & 2{,}666.3 & 297.1$\times$ & 2{,}627 \\
+Accuracy-matched: react. & 2.16\% & 38{,}808 el. & 5{,}964.1 & 664.6$\times$ & 1{,}172 \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-Judged in one configuration, against the cheapest tested mesh that matches
-its accuracy and with both methods timed on the same GPU, the operator is
-$297$--$300\times$ faster per sample and repays its one-off training cost
-within about $2{,}600$ solves for each of the three quantities of
-interest that it reproduces well.
+Judged in one configuration, against a converged reference and the
+cheapest tested mesh that matches its accuracy, with both methods timed on
+the same GPU, the operator is $297\times$ faster per sample for
+displacement and strain energy and $665\times$ for the reaction moment,
+and it repays its one-off training cost within about $2{,}600$ solves
+(about $1{,}200$ for the reaction moment). Scored against the
+$43{,}400$-element mesh instead, the matched meshes would be the
+$6{,}840$-element mesh for displacement and energy and the
+$9{,}464$-element mesh for the reaction moment ($297$--$300\times$), so the
+smallest speed-up does not depend on the choice of reference.
 
 \subsection{Assembled+direct solver at B3: benchmark at relevant resolutions}
 \label{sec:b3-assembled-direct}
@@ -3179,12 +3201,13 @@ The main findings are as follows.
   unoptimized), the strongest finite-element baseline of this study.
 \item \emph{3D accuracy and cost from one configuration.} On the B3 bushing,
   the operator's prediction on the $6{,}840$-element production mesh,
-  evaluated against the $43{,}400$-element reference, has $2.06\%$
-  displacement, $2.35\%$ energy and $1.97\%$ reaction-moment error; with
+  evaluated against the $950{,}400$-element reference, has $2.73\%$
+  displacement, $3.86\%$ energy and $2.16\%$ reaction-moment error; with
   accuracy and cost taken from this same configuration on one GPU, it is
-  $297$--$300\times$ faster per sample than the cheapest finite-element mesh
-  of matching accuracy and repays its training within about $2{,}600$
-  solves (Section~\ref{sec:b3-breakeven}).
+  $297\times$ (displacement, energy) to $665\times$ (reaction moment)
+  faster per sample than the cheapest finite-element mesh of matching
+  accuracy and repays its training within about $2{,}600$ solves
+  (Section~\ref{sec:b3-breakeven}).
 \item \emph{Local stresses.} Local stresses are not reproduced to engineering
   accuracy. The paper's evaluation sphere at the groove bottom lies in a
   low-stress pocket, so its relative errors are large for every
