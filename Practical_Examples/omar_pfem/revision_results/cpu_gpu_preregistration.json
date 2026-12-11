@@ -1,0 +1,26 @@
+{
+ "name": "cpu_gpu: fastest CPU and fastest GPU finite-element implementations on identical problems and meshes",
+ "requested_by": "Professor Rabczuk, reply of 11 Dec 2026, point (a); scope (both parts) confirmed by Omar on 11 Dec",
+ "frozen_utc": "2026-12-11T22:41:13Z",
+ "frozen_before": "the cpu_gpu script was written and before any cpu_gpu output exists",
+ "prior_knowledge_disclosed": "Known before freezing: efficient CPU at N=21 on the cluster's AMD EPYC 74F3 (4 threads, job of 6 Dec): 0.31-0.53 s per sample (SuperLU), original CPU solver 15.0-36.2 s; manuscript Table A.1 (GPU batched Newton solver, N=21): 1,651.6-2,612.1 ms at bs=1 and 354.6-378.5 ms per sample at bs=128; Table 21: FEM 1,700-2,677 ms at N=13/17, operator ~394 ms at N=1401; Section 6.4: cuDSS assembled-direct (analysis reuse + symmetric storage) 2.32/5.35/11.61/23.68 s at N=401/701/1001/1401 on a Colab A100.",
+ "part_A": {
+  "problems": "the six B1/B2 x material cases of Tables 13, 21 and A.1-A.4, meshes N = 13, 17, 21, seeds 1000*r+1 (r = 0..4) as in Table 1, 10 load steps, Newton tolerance 1e-7, at most 30 iterations per step",
+  "solvers": "efficient CPU (vectorised element kernels, sparse assembly, SuperLU and PARDISO; one sample at a time, all allocated cores; and P = allocated cores single-threaded workers in parallel for throughput) and the GPU batched Newton solver of Table A.1 (bs = 1 and bs = 128), all in one job on one node",
+  "predictions": {
+   "A1": "The efficient CPU solver (best of SuperLU/PARDISO, one sample) is faster per sample than the GPU batched solver at bs = 1 for all six cases at N = 13, 17 and 21.",
+   "A2": "The efficient CPU throughput (P parallel single-threaded workers, time per sample) is faster than the GPU batched solver at bs = 128 (time per sample) for all six cases at N = 21.",
+   "A3": "With the efficient CPU solver at N = 21, the amortized training cost per sample (Table 13, 3.48-42.71 s) exceeds one CPU solve for all six cases.",
+   "A4": "At each case's Table-21 mesh (N = 13 or 17), the efficient CPU solve is faster than the operator's ~394 ms at N = 1401 for at least four of the six cases (no break-even there)."
+  }
+ },
+ "part_B": {
+  "problem": "the B1 Neo-Hookean problem of Section 6.4 (high_dof_convergence_study.build_mesh_and_bcs, Q4) at N = 401, 701, 1001, 1401",
+  "solvers": "GPU: assembled-direct cuDSS with analysis reuse and symmetric storage (the 23.68 s configuration), re-timed in this job; CPU: the SAME algorithm (same residual, same sparse Jacobian builder, same single full-load Newton with Armijo line search, tolerance 1e-8 relative / 1e-12 absolute, at most 30 iterations) with MKL PARDISO (symmetric indefinite, analysis once, factorization + solve per iteration), all allocated cores",
+  "predictions": {
+   "B1": "The CPU and GPU solutions agree to a relative difference below 1e-8 at every N.",
+   "B2": "The GPU solver is faster than the CPU solver at every N, by a factor between 1.5 and 10."
+  }
+ },
+ "decision_rule": "All times are reported as measured. Tables 13, 21, A.1-A.4 and the Section 6.4 solver table get the efficient-CPU numbers; every statement in the abstract, results, discussion and conclusions that a measurement contradicts is changed. Any change after seeing results is labelled post hoc."
+}
