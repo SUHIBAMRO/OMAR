@@ -27220,3 +27220,4 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   and p at the common points). Bundle transfer/revision_mixed_up.tar.gz (folder ~/OMAR_mx). scikit-fem 12.0.2 is in env
   omar on the cluster (installed 26 Nov). TODO: evaluation script (refs + operator at the same points vs mixed).
 - 2026-12-12 00:32 (cluster) mixed array SUBMITTED as job 3676293 (mixedup[1-3], PEND); cpu_gpu 3676274 RUNNING on makalu90 (16 cores) since ~00:30.
+- 2026-12-12 mixed COMPARE prepared: omar_pfem/revision_mixed_compare.py (refs 43,400/950,400/Q20, FEM 6,840, PI on 6,840 and queried at 950,400/Q20, at the shoulder-check points vs the finest mixed level; scores MX1-MX4 per sample; end-to-end local test on toy data passed). Job Practical_Examples/revision_mixed_compare_job.sh; small bundle transfer/revision_mixed_compare.tar.gz unpacks INTO ~/OMAR_mx (adds 2 files). Submit only after mixedup[1-3] (job 3676293) finish.
