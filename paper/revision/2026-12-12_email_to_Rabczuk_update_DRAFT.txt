@@ -1,0 +1,43 @@
+DRAFT -- to be sent by Omar himself, after the mixed-formulation runs have finished (point (c) below is
+still open). Nothing has been sent.
+
+Subject: Revision CAS-D-26-02380 -- results for points (a), (d) and the 43,400-element check
+
+Dear Professor Rabczuk,
+
+Thank you for your reply of 11 December. I have carried out the checks you asked for. Points (a), (b) and (d)
+and the reference check are complete; for point (c), the mixed formulation, the last runs are still on the
+cluster, and I will report them as soon as they have finished.
+
+(a) Fastest CPU and fastest GPU implementations on identical problems and meshes.
+All solvers were timed in one job on one node (AMD EPYC 7F52, 16 cores; NVIDIA A100 40 GB).
+- 2D problems (six cases, N = 13, 17, 21): the efficient CPU solver (vectorised element kernels, sparse
+  assembly, SuperLU) gives the same solution to round-off and is faster than our GPU batched solver in every
+  case: 195-533 ms per sample against 1,105-1,911 ms at batch size 1, and 12-34 ms per sample with 16 parallel
+  solves against 125-931 ms at batch size 128. Against this CPU solver the operator's training costs more than
+  one solve in all six cases, and the break-even rises to about 6,800-79,000 instances.
+- Large 2D problem (N = 401-1401, up to 3.9 million unknowns): the assembled direct GPU solver (cuDSS) is
+  faster than the same algorithm with MKL PARDISO on the 16 CPU cores at every size, but only by 1.2-1.5 times.
+I have added both comparisons as new tables and corrected every statement that relied on the slow CPU solver.
+The 3D result is not affected, because it compares the operator with finite elements on the same GPU.
+
+(b) Arruda-Boyce is kept, and Section 2.4 states that the form used is intrinsically two-dimensional and not
+the plane-strain reduction of the three-dimensional law.
+
+Convergence of the 43,400-element reference. It differs from the 950,400-element mesh by 1.3-1.6%, which is
+comparable to the operator's own errors, so it is not converged enough for the matching. I have therefore
+re-based the comparison on the 950,400-element mesh, with the quadratic reference as a check (the two agree
+to 0.2%). Against it the operator has 2.7% displacement, 3.9% energy and 2.2% reaction-moment error. The
+cheapest finite-element mesh of matching accuracy is the same production mesh for displacement and energy, so
+the speed-up stays at about 300 times (and 665 times for the reaction moment); the break-even is about 2,600
+solves.
+
+(d) The quadratic (20-node) reference is included and is used as an independent check in Sections 7.4 and 7.5.
+
+(c) Mixed displacement-pressure reference: [to be completed when the runs have finished].
+
+Both versions of the manuscript (clean and with changes highlighted) and the response letter are ready apart
+from point (c). The placeholders and internal notes will be removed in the versions submitted to the journal.
+
+Kind regards,
+Omar Amro
