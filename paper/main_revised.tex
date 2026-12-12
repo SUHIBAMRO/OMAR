@@ -966,7 +966,8 @@ meshes, reference solution, error metric and timing configuration.
 Result & Table & Checkpoint & Training mesh & Evaluation mesh & Reference & Error metric & Timing \\
 \midrule
 2D displacement accuracy & \ref{tab:final-results} & final, per case (B2: rescaled objective) & $N{=}21$ & $N{=}21$ & FEM $N{=}21$, 50 held-out samples & mean relative $L^2$ ($u$, $v$) & -- \\
-2D training cost and break-even & \ref{tab:cost} & as above & $N{=}21$ & $N{=}21$ & -- & -- & CPU FEM; training per sample; GPU inference, eager FP32 \\
+2D training cost and break-even & \ref{tab:cost} & as above & $N{=}21$ & $N{=}21$ & -- & -- & CPU FEM (reference and efficient); training per sample; GPU inference, eager FP32 \\
+Fastest CPU vs.\ fastest GPU FEM & \ref{tab:cpu-gpu}, \ref{tab:cpu-gpu-large} & -- & -- & $N{=}13$--$21$; $N{=}401$--$1401$ & validated reference solver; CPU--GPU agreement & solution agreement & CPU and GPU on one node, A100 40~GB, FP64 \\
 GPU-native FEM solvers & \ref{tab:assembled-direct} & -- & -- & $N{=}401$--$1401$ & torch-fem, same $N$ & solution agreement & A100 80~GB, FP64 \\
 2D zero-shot resolution & \ref{tab:b1-zeroshot}, \ref{tab:b2-zeroshot} & two-resolution & $N{=}21, 33$ & $N{=}13$--$49$ & FEM $N{=}101$ & mean relative $L^2$ & -- \\
 2D deployment resolution & \ref{tab:multires-n1401} & multi-resolution & $N{=}21,33,101,201$ & $N{=}1401$ & FEM $N{=}1401$ & relative $L^2$ & -- \\
@@ -1181,7 +1182,13 @@ decoupled from training. The native FEM cost used throughout is the
 directly measured, five-repeat median value for each case, corresponding
 to a CPU-based finite-element solver, since the reference implementation
 used to generate training and validation data does not support GPU
-execution.
+execution. This reference solver evaluates the element contributions one
+element at a time, so its cost is almost entirely assembly
+(Table~\ref{tab:fem-cost}). To compare also against the fastest available
+CPU implementation, an efficient CPU solver of the same discretization
+(vectorized element kernels, sparse assembly, SuperLU or MKL PARDISO),
+which gives the same solution to round-off, was timed together with the
+GPU solvers on one node (Table~\ref{tab:cpu-gpu} below).
 
 \begin{table*}[ht]
 \centering
@@ -1191,19 +1198,21 @@ execution.
   ratio of the CPU-FEM cost to the training cost (FEM/Train$_s$),
   trained-operator inference latency,
   and break-even (new instances after which training plus inference
-  undercuts repeated native CPU-FEM solves).}
+  undercuts repeated native CPU-FEM solves). Eff.\ CPU: one solve with the
+  efficient CPU implementation at $N{=}21$ (Table~\ref{tab:cpu-gpu}), and
+  the break-even against it, rounded to three significant figures.}
 \label{tab:cost}
 \small
-\begin{tabular}{lccccc}
+\begin{tabular}{lccccccc}
 \toprule
-Case & Native FEM (s) & Train$_s$ (s) & FEM/Train$_s$ & Infer. (ms) & Break-even \\
+Case & Native FEM (s) & Train$_s$ (s) & FEM/Train$_s$ & Infer. (ms) & Break-even & Eff.\ CPU (s) & Break-even (eff.) \\
 \midrule
-B1 $\times$ NH  & 25.432 & 3.59  & 7.08$\times$  & 4.586 & 113 \\
-B1 $\times$ MR  & 53.735 & 3.48  & 15.44$\times$ & 4.693 & 52 \\
-B1 $\times$ AB  & 52.542 & 3.57  & 14.72$\times$ & 4.745 & 54 \\
-B2 $\times$ NH  & 25.909 & 40.31 & 0.64$\times$  & 4.809 & 1{,}245 \\
-B2 $\times$ MR  & 61.712 & 42.71 & 1.44$\times$  & 4.908 & 554 \\
-B2 $\times$ AB  & 60.285 & 31.06 & 1.94$\times$  & 4.984 & 412 \\
+B1 $\times$ NH  & 25.432 & 3.59  & 7.08$\times$  & 4.586 & 113     & 0.292 & 10{,}000 \\
+B1 $\times$ MR  & 53.735 & 3.48  & 15.44$\times$ & 4.693 & 52      & 0.331 & 8{,}540 \\
+B1 $\times$ AB  & 52.542 & 3.57  & 14.72$\times$ & 4.745 & 54      & 0.428 & 6{,}750 \\
+B2 $\times$ NH  & 25.909 & 40.31 & 0.64$\times$  & 4.809 & 1{,}245 & 0.413 & 79{,}100 \\
+B2 $\times$ MR  & 61.712 & 42.71 & 1.44$\times$  & 4.908 & 554     & 0.445 & 77{,}700 \\
+B2 $\times$ AB  & 60.285 & 31.06 & 1.94$\times$  & 4.984 & 412     & 0.533 & 47{,}100 \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -1231,7 +1240,12 @@ magnitude altogether: at $4.6$--$5.0$~ms per sample, a trained operator
 evaluates a new problem instance roughly $5{,}387$--$12{,}575\times$
 faster than its own case's native CPU finite-element solve at this mesh
 resolution, unaffected by any training-recipe change since inference cost
-is measured independently of training. This CPU-FEM-based comparison is
+is measured independently of training. These CPU figures hold only for the
+reference solver. Against the efficient CPU implementation, one solve at
+$N{=}21$ takes $0.29$--$0.53$~s, so the amortized training cost per sample
+exceeds one solve in all six cases, inference is $64$--$107\times$ faster
+than one solve, and the break-even rises to about $6{,}800$--$79{,}000$
+instances (Table~\ref{tab:cost}). This CPU-FEM-based comparison is
 not the primary computational comparison this study offers, and is
 included mainly because it is the direct counterpart of the training-cost
 figures above: the practically relevant comparison for anyone with GPU
@@ -1247,6 +1261,63 @@ correspondingly larger break-even against this stronger, batched GPU
 baseline ($1{,}133$--$95{,}038$ instances, batch-size-dependent); both
 figures are reported since the practically relevant baseline depends on
 whether a GPU-native solver is actually available to the practitioner.
+
+Table~\ref{tab:cpu-gpu} compares the fastest CPU and the fastest GPU
+finite-element implementations of this study for these problems on
+identical problems and meshes, all timed in one job on one node (AMD EPYC
+7F52, 16 cores; NVIDIA A100-SXM4-40GB). On these small meshes
+($N{=}13$--$21$, $169$--$441$ nodes) the efficient CPU solver is faster
+than the GPU batched Newton solver in every case: one sample takes
+$195$--$533$~ms on the CPU against $1{,}105$--$1{,}911$~ms on the GPU at
+batch size 1, and the CPU with 16 solves in parallel ($12.1$--$33.8$~ms per
+sample) is faster than the GPU at batch size 128 ($125$--$931$~ms per
+sample). The GPU batched solver forms a dense tangent for each sample,
+which suits batched execution but not these sparse problems, so the GPU
+speed-ups of Tables~\ref{tab:a1-fem}--\ref{tab:a1-breakeven}, measured
+against the reference CPU solver, do not hold against an efficient CPU
+implementation. On the first sample the efficient CPU solution agrees with the validated
+batched solver to a relative difference of at most $3.4\times10^{-15}$. On this node the GPU batched
+solver at batch size 128 is slower at $N{=}21$ ($899$--$931$~ms per sample)
+than on the GPU of Table~\ref{tab:a1-fem} ($355$--$379$~ms); both are
+reported as measured.
+
+\begin{table}[h]
+\centering
+\caption{Fastest CPU and fastest GPU finite-element implementations on
+  identical problems and meshes, one node (AMD EPYC 7F52, 16 cores; NVIDIA
+  A100-SXM4-40GB), time per sample in ms. CPU: efficient implementation,
+  one sample with all 16 cores (SuperLU, median over five samples, seeds
+  $1000r{+}1$, $r=0,\dots,4$), and 16 single-threaded solves in
+  parallel (64 samples, wall time per sample). GPU: batched Newton solver of
+  Table~\ref{tab:a1-fem} at batch size 1 and 128 (median of 3 repeats).}
+\label{tab:cpu-gpu}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccc}
+\toprule
+Case & $N$ & CPU, 1 sample & CPU, 16 parallel & GPU, bs$=$1 & GPU, bs$=$128 \\
+\midrule
+B1 $\times$ NH & 13 & 195.3 & 12.1 & 1{,}115.5 & 124.6 \\
+               & 17 & 234.8 & 14.7 & 1{,}154.8 & 375.8 \\
+               & 21 & 291.7 & 18.0 & 1{,}514.5 & 899.0 \\
+B1 $\times$ MR & 13 & 229.0 & 14.9 & 1{,}273.9 & 125.6 \\
+               & 17 & 269.9 & 17.0 & 1{,}239.0 & 377.8 \\
+               & 21 & 330.6 & 20.5 & 1{,}639.6 & 904.3 \\
+B1 $\times$ AB & 13 & 310.0 & 19.9 & 1{,}712.0 & 130.1 \\
+               & 17 & 356.6 & 22.4 & 1{,}734.6 & 389.2 \\
+               & 21 & 427.8 & 26.1 & 1{,}911.4 & 930.5 \\
+B2 $\times$ NH & 13 & 236.2 & 15.0 & 1{,}105.3 & 124.8 \\
+               & 17 & 308.5 & 19.3 & 1{,}112.3 & 375.3 \\
+               & 21 & 412.7 & 25.5 & 1{,}507.1 & 899.0 \\
+B2 $\times$ MR & 13 & 274.0 & 17.5 & 1{,}273.2 & 125.7 \\
+               & 17 & 343.3 & 22.0 & 1{,}314.2 & 378.1 \\
+               & 21 & 444.9 & 28.1 & 1{,}628.2 & 904.5 \\
+B2 $\times$ AB & 13 & 351.6 & 22.5 & 1{,}716.6 & 130.1 \\
+               & 17 & 425.2 & 27.1 & 1{,}728.6 & 389.2 \\
+               & 21 & 532.7 & 33.8 & 1{,}908.0 & 930.6 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{figure*}[htb]
 \centering
@@ -1507,6 +1578,39 @@ and memory figures in this subsection are specific to the single A100
 (80~GB) GPU and the library versions used at the time each benchmark ran;
 relative comparisons between solvers on the same hardware are the
 portable finding, not the absolute numbers themselves.
+
+The CPU counterpart of the assembled, direct solver was timed in the same
+job as Table~\ref{tab:cpu-gpu}: the same residual, sparse Jacobian and
+single full-load Newton iteration with line search and tolerance, with the
+cuDSS solve replaced by MKL PARDISO on the 16 CPU cores (symmetric
+indefinite, analysis once, factorization and solve in every iteration).
+Table~\ref{tab:cpu-gpu-large} reports both on one node. The two solutions
+agree to a relative difference of at most $3.5\times10^{-14}$, and the CPU
+solve converges in 3 Newton iterations at every resolution. The GPU is faster at every resolution, but
+only by $1.20$--$1.49\times$, so at these sizes the advantage of the GPU
+over an equally optimized multicore CPU solver is modest. The GPU times on
+this node differ from those of Table~\ref{tab:assembled-direct}, measured
+on a different A100, by $-15\%$ to $+21\%$.
+
+\begin{table}[h]
+\centering
+\caption{Assembled, direct solver on the GPU (cuDSS, analysis reuse and
+  symmetric storage) and the same algorithm on the CPU (MKL PARDISO, 16
+  cores), B1$\times$Neo-Hookean, one node (AMD EPYC 7F52; NVIDIA
+  A100-SXM4-40GB), wall-clock time (s), one solve each.}
+\label{tab:cpu-gpu-large}
+\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+$N$ & DOF & GPU (s) & CPU (s) & CPU/GPU \\
+\midrule
+401  & 321{,}602     & 1.98  & 2.95  & $1.49\times$ \\
+701  & 982{,}802     & 6.41  & 8.12  & $1.27\times$ \\
+1001 & 2{,}004{,}002 & 14.10 & 17.62 & $1.25\times$ \\
+1401 & 3{,}925{,}602 & 28.44 & 34.16 & $1.20\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Out-of-distribution generalization}
 To check how each network behaves outside its training distribution, a
@@ -1811,19 +1915,22 @@ argues against it for the $H^1$ semi-norm specifically.
   resolution (case-independent, $\approx394$~ms -- not the $N{=}21$
   eager cost of Table~\ref{tab:cost}), and the resulting break-even. This
   is a cost comparison at a prescribed target, not a same-accuracy
-  comparison -- see caveat above.}
+  comparison -- see caveat above. Eff.\ CPU: one solve at the same $N$
+  with the efficient CPU implementation (Table~\ref{tab:cpu-gpu}, a
+  different machine); it is faster than the operator's inference in five
+  of the six cases, so against it there is no break-even for those cases.}
 \label{tab:accuracy-matched-cost}
 \footnotesize
-\begin{tabular}{lcccc}
+\begin{tabular}{lccccc}
 \toprule
-Case & $N$ ($H^1$, $5\%$) & FEM (ms) & Operator (ms) & Break-even \\
+Case & $N$ ($H^1$, $5\%$) & FEM (ms) & Operator (ms) & Break-even & Eff.\ CPU (ms) \\
 \midrule
-B1 $\times$ NH & 17 & 1{,}700.3 & $\approx394$ & 32{,}063 \\
-B1 $\times$ MR & 17 & 1{,}994.5 & $\approx394$ & 33{,}317 \\
-B1 $\times$ AB & 13 & 2{,}677.1 & $\approx394$ & 17{,}078 \\
-B2 $\times$ NH & 17 & 1{,}728.9 & $\approx394$ & 29{,}633 \\
-B2 $\times$ MR & 17 & 2{,}040.4 & $\approx394$ & 3{,}849 \\
-B2 $\times$ AB & 17 & 2{,}666.0 & $\approx394$ & 3{,}551 \\
+B1 $\times$ NH & 17 & 1{,}700.3 & $\approx394$ & 32{,}063 & 234.8 \\
+B1 $\times$ MR & 17 & 1{,}994.5 & $\approx394$ & 33{,}317 & 269.9 \\
+B1 $\times$ AB & 13 & 2{,}677.1 & $\approx394$ & 17{,}078 & 310.0 \\
+B2 $\times$ NH & 17 & 1{,}728.9 & $\approx394$ & 29{,}633 & 308.5 \\
+B2 $\times$ MR & 17 & 2{,}040.4 & $\approx394$ & 3{,}849  & 343.3 \\
+B2 $\times$ AB & 17 & 2{,}666.0 & $\approx394$ & 3{,}551  & 425.2 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -3083,14 +3190,19 @@ together with the
 GPU-native FEM benchmark above and the training-cost
 comparison (Table~\ref{tab:cost}), a consistent efficiency picture
 emerges: a GPU-native but still-iterative FEM solver is $71.7$--$171.5\times$
-faster than the CPU reference once well batched ($\mathrm{bs}{=}128$); the
+faster than the CPU reference solver once well batched ($\mathrm{bs}{=}128$),
+but not faster than an efficient CPU implementation of the same
+discretization on the same node (Table~\ref{tab:cpu-gpu}); the
 trained operator's amortized training cost per sample ranges from about
 $0.64\times$ (i.e.\ more expensive, for the corrected
 B2$\times$Neo-Hookean recipe) to roughly $15\times$ cheaper than a single
 CPU FEM solve, case-dependent; and its post-training inference cost is a
 further two-to-three orders of magnitude cheaper still
 ($\sim$$5{,}387$--$12{,}575\times$ vs.\ CPU), because inference replaces an
-iterative nonlinear solve with a single forward pass.
+iterative nonlinear solve with a single forward pass. Against the efficient
+CPU implementation these advantages shrink: one solve costs $0.29$--$0.53$~s,
+less than the amortized training cost per sample in all six cases, and
+inference is $64$--$107\times$ faster than one such solve.
 
 The out-of-distribution evaluation -- a broadly recognized weakness of
 deep-learning models in general~\cite{liu2021oodsurvey} -- is the clearest
@@ -3189,7 +3301,11 @@ The main findings are as follows.
   finite-element solutions on the same mesh (Table~\ref{tab:final-results}).
 \item \emph{2D cost.} Against the CPU reference solver of this study, whose
   element loop is not vectorized, the amortized training cost per sample is
-  below one solve in five of six cases (Table~\ref{tab:cost}). On the GPU,
+  below one solve in five of six cases (Table~\ref{tab:cost}); against an
+  efficient CPU implementation of the same discretization ($0.29$--$0.53$~s
+  per solve) it exceeds one solve in all six cases, and that implementation
+  is faster than the GPU batched solver on the same node
+  (Table~\ref{tab:cpu-gpu}). On the GPU,
   the cost of reaching a prescribed $5\%$ target with finite elements is
   compared with the operator's inference cost
   (Table~\ref{tab:accuracy-matched-cost}); this is a cost comparison at a
@@ -3393,7 +3509,13 @@ The GPU-break-even figures span $1{,}133$ (B1$\times$AB, bs$=$1) to
 $95{,}038$ (B2$\times$MR, bs$=$128) -- the full range the main text
 quotes only as an aggregate; which end of that range applies depends
 entirely on the batch size assumed practical for the deployment
-scenario.
+scenario. All CPU speed-ups and CPU break-evens in
+Tables~\ref{tab:a1-fem}--\ref{tab:a1-breakeven} are relative to the CPU
+reference solver; against the efficient CPU implementation the break-even
+at batch size 1 is about $6{,}750$--$79{,}100$ instances
+(Table~\ref{tab:cost}), and on one node the efficient CPU solver is faster
+than the GPU batched solver at both batch sizes tested
+(Table~\ref{tab:cpu-gpu}).
 
 \subsection{Throughput and memory-ceiling comparison}
 The main text states the operator's peak throughput exceeds

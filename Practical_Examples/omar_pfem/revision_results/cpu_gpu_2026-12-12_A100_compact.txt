@@ -1,0 +1,37 @@
+# Job 3676762 (revision_cpu_gpu, A100 re-run), output of: grep "CG\|env" revision_cpu_gpu.3676762.out (pasted by Omar, verbatim)
+# Requested -R "a100 ..."; device line confirms NVIDIA A100-SXM4-40GB, AMD EPYC 7F52, 16 cores. .err: only FutureWarnings.
+env {"cpu": "AMD EPYC 7F52 16-Core Processor", "cores_allocated": 16, "logical_cpus": 32, "torch_threads": 16, "torch": "2.15.0+cu132", "MKL_NUM_THREADS": "16", "OMP_NUM_THREADS": "16", "gpu": "NVIDIA A100-SXM4-40GB"}
+CGB N=401 (321,602 dof): GPU 1.98 s, CPU 2.95 s (3 Newton, converged True; jac 1.0 s, analysis 0.3 s, factor 0.3 s, solve 0.3 s), diff 6.7e-15
+CGB N=701 (982,802 dof): GPU 6.41 s, CPU 8.12 s (3 Newton, converged True; jac 2.1 s, analysis 0.9 s, factor 1.2 s, solve 0.9 s), diff 1.1e-14
+CGB N=1001 (2,004,002 dof): GPU 14.10 s, CPU 17.62 s (3 Newton, converged True; jac 4.2 s, analysis 1.8 s, factor 3.8 s, solve 2.0 s), diff 2.0e-14
+CGB N=1401 (3,925,602 dof): GPU 28.44 s, CPU 34.16 s (3 Newton, converged True; jac 7.9 s, analysis 3.3 s, factor 8.7 s, solve 3.6 s), diff 3.5e-14
+CG done
+env {"cpu": "AMD EPYC 7F52 16-Core Processor", "cores_allocated": 16, "logical_cpus": 32, "torch_threads": 16, "torch": "2.15.0+cu132", "MKL_NUM_THREADS": "16", "OMP_NUM_THREADS": "16", "gpu": "NVIDIA A100-SXM4-40GB"}
+CGA B1xneo_hookean@N13: CPU SuperLU 195.3 ms, PARDISO 204.4 ms, CPU x16 12.1 ms/sample; GPU bs=1 1115.5 ms/sample GPU bs=128 124.6 ms/sample; diff 2.5e-15
+CGA B1xneo_hookean@N17: CPU SuperLU 234.8 ms, PARDISO 244.3 ms, CPU x16 14.7 ms/sample; GPU bs=1 1154.8 ms/sample GPU bs=128 375.8 ms/sample; diff 1.7e-15
+CGA B1xneo_hookean@N21: CPU SuperLU 291.7 ms, PARDISO 305.1 ms, CPU x16 18.0 ms/sample; GPU bs=1 1514.5 ms/sample GPU bs=128 899.0 ms/sample; diff 2.5e-15
+CGA B1xmooney_rivlin@N13: CPU SuperLU 229.0 ms, PARDISO 238.8 ms, CPU x16 14.9 ms/sample; GPU bs=1 1273.9 ms/sample GPU bs=128 125.6 ms/sample; diff 3.4e-15
+CGA B1xmooney_rivlin@N17: CPU SuperLU 269.9 ms, PARDISO 281.6 ms, CPU x16 17.0 ms/sample; GPU bs=1 1239.0 ms/sample GPU bs=128 377.8 ms/sample; diff 2.3e-15
+CGA B1xmooney_rivlin@N21: CPU SuperLU 330.6 ms, PARDISO 345.5 ms, CPU x16 20.5 ms/sample; GPU bs=1 1639.6 ms/sample GPU bs=128 904.3 ms/sample; diff 2.2e-15
+CGA B1xarruda_boyce@N13: CPU SuperLU 310.0 ms, PARDISO 319.9 ms, CPU x16 19.9 ms/sample; GPU bs=1 1712.0 ms/sample GPU bs=128 130.1 ms/sample; diff 2.7e-15
+CGA B1xarruda_boyce@N17: CPU SuperLU 356.6 ms, PARDISO 370.7 ms, CPU x16 22.4 ms/sample; GPU bs=1 1734.6 ms/sample GPU bs=128 389.2 ms/sample; diff 1.3e-15
+CGA B1xarruda_boyce@N21: CPU SuperLU 427.8 ms, PARDISO 442.3 ms, CPU x16 26.1 ms/sample; GPU bs=1 1911.4 ms/sample GPU bs=128 930.5 ms/sample; diff 1.3e-15
+CGA B2xneo_hookean@N13: CPU SuperLU 236.2 ms, PARDISO 244.8 ms, CPU x16 15.0 ms/sample; GPU bs=1 1105.3 ms/sample GPU bs=128 124.8 ms/sample; diff 1.2e-15
+CGA B2xneo_hookean@N17: CPU SuperLU 308.5 ms, PARDISO 321.2 ms, CPU x16 19.3 ms/sample; GPU bs=1 1112.3 ms/sample GPU bs=128 375.3 ms/sample; diff 8.0e-16
+CGA B2xneo_hookean@N21: CPU SuperLU 412.7 ms, PARDISO 429.3 ms, CPU x16 25.5 ms/sample; GPU bs=1 1507.1 ms/sample GPU bs=128 899.0 ms/sample; diff 6.1e-16
+CGA B2xmooney_rivlin@N13: CPU SuperLU 274.0 ms, PARDISO 283.8 ms, CPU x16 17.5 ms/sample; GPU bs=1 1273.2 ms/sample GPU bs=128 125.7 ms/sample; diff 1.7e-15
+CGA B2xmooney_rivlin@N17: CPU SuperLU 343.3 ms, PARDISO 355.3 ms, CPU x16 22.0 ms/sample; GPU bs=1 1314.2 ms/sample GPU bs=128 378.1 ms/sample; diff 2.0e-15
+CGA B2xmooney_rivlin@N21: CPU SuperLU 444.9 ms, PARDISO 463.5 ms, CPU x16 28.1 ms/sample; GPU bs=1 1628.2 ms/sample GPU bs=128 904.5 ms/sample; diff 1.5e-15
+CGA B2xarruda_boyce@N13: CPU SuperLU 351.6 ms, PARDISO 360.1 ms, CPU x16 22.5 ms/sample; GPU bs=1 1716.6 ms/sample GPU bs=128 130.1 ms/sample; diff 2.0e-15
+CGA B2xarruda_boyce@N17: CPU SuperLU 425.2 ms, PARDISO 438.3 ms, CPU x16 27.1 ms/sample; GPU bs=1 1728.6 ms/sample GPU bs=128 389.2 ms/sample; diff 5.2e-16
+CGA B2xarruda_boyce@N21: CPU SuperLU 532.7 ms, PARDISO 551.7 ms, CPU x16 33.8 ms/sample; GPU bs=1 1908.0 ms/sample GPU bs=128 930.6 ms/sample; diff 6.8e-16
+CG done
+# SCORE against cpu_gpu_preregistration.json (frozen 2026-12-11T22:41:13Z), criteria unchanged:
+# A1 TRUE: best CPU one sample (195.3-532.7 ms) < GPU bs=1 (1,105.3-1,911.4 ms) in all 18 case/mesh pairs.
+# A2 TRUE: CPU x16 throughput at N=21 (18.0-33.8 ms/sample) < GPU bs=128 at N=21 (899.0-930.6 ms/sample), all six.
+# A3 TRUE: CPU one sample at N=21 (291.7-532.7 ms) < amortized training cost per sample (3.48-42.71 s), all six.
+# A4 TRUE: at the Table-21 mesh (B1 AB N=13, others N=17) CPU < ~394 ms for 5 of 6 (B1 NH 234.8, B1 MR 269.9,
+#          B1 AB 310.0, B2 NH 308.5, B2 MR 343.3); slower: B2 AB 425.2 ms.
+# B1 TRUE: CPU and GPU solutions agree to <= 3.5e-14 at every N.
+# B2 FALSE: GPU faster at every N, but by 1.49x (N=401), 1.27x (701), 1.25x (1001), 1.20x (1401) -- below the
+#           predicted lower bound of 1.5x at every N.
