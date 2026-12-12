@@ -1,0 +1,41 @@
+# Job 3676766 (revision_mixed_compare, EARLY READ while samples 7 and 9 still run L3), output of: grep MC revision_mixed_compare.3676766.out (pasted by Omar, verbatim). .err: only a timm FutureWarning.
+# For samples 7 and 9 the top level is L2 (41_25_50), NOT L3: their rows are provisional. Formal scoring (all three samples at L3) waits for job 3676293 to finish.
+MC points {"bottom": 684, "shoulder_low": 1209, "shoulder_high": 1209}
+MC s2 vs mixed 51_31_62 :: FEM 6,840 :: bottom full 5.84e+03 dev 727 hyd 98% vm 916 | shoulder_low full 157 dev 18.7 hyd 99% vm 21.3 | shoulder_high full 172 dev 18.7 hyd 99% vm 20.3
+MC s2 vs mixed 51_31_62 :: FEM 43,400 :: bottom full 825 dev 114 hyd 98% vm 94 | shoulder_low full 170 dev 16.5 hyd 99% vm 18.4 | shoulder_high full 189 dev 16.7 hyd 99% vm 18.7
+MC s2 vs mixed 51_31_62 :: FEM 950,400 :: bottom full 80.6 dev 25.9 hyd 90% vm 31.5 | shoulder_low full 73.9 dev 7.17 hyd 99% vm 8.04 | shoulder_high full 81.1 dev 8.68 hyd 99% vm 9.94
+MC s2 vs mixed 51_31_62 :: FEM Q20 :: bottom full 47.4 dev 5.8 hyd 99% vm 5.15 | shoulder_low full 31.5 dev 5.32 hyd 97% vm 5.04 | shoulder_high full 35 dev 6.63 hyd 96% vm 6.84
+MC s2 vs mixed 51_31_62 :: PI | on 6,840 :: bottom full 3.24e+03 dev 523 hyd 97% vm 657 | shoulder_low full 160 dev 18.7 hyd 99% vm 22.3 | shoulder_high full 183 dev 18.2 hyd 99% vm 20
+MC s2 vs mixed 51_31_62 :: PI | query 950,400 :: bottom full 6.71e+03 dev 521 hyd 99% vm 642 | shoulder_low full 258 dev 19.7 hyd 99% vm 16.5 | shoulder_high full 276 dev 18.4 hyd 100% vm 14.6
+MC s2 vs mixed 51_31_62 :: PI | query Q20 :: bottom full 6.27e+03 dev 548 hyd 99% vm 678 | shoulder_low full 255 dev 19.2 hyd 99% vm 16.6 | shoulder_high full 268 dev 17.6 hyd 100% vm 14.2
+MC s2 vs mixed 51_31_62 :: mixed 21_13_26 :: bottom full 218 dev 93.3 hyd 82% vm 101 | shoulder_low full 8.7 dev 6.63 hyd 42% vm 7.32 | shoulder_high full 16.3 dev 11.9 hyd 47% vm 10.8
+MC s2 vs mixed 51_31_62 :: mixed 31_19_38 :: bottom full 31.7 dev 23.9 hyd 43% vm 24.5 | shoulder_low full 7.34 dev 5.09 hyd 52% vm 5.77 | shoulder_high full 11 dev 8.72 hyd 38% vm 9.41
+MC s2 vs mixed 51_31_62 :: mixed 41_25_50 :: bottom full 13.1 dev 8.01 hyd 63% vm 7.95 | shoulder_low full 4.99 dev 3.98 hyd 36% vm 4.4 | shoulder_high full 9.36 dev 7.48 hyd 36% vm 7.91
+MC s2 values shoulder_low: FEM 6,840 vM 18.2 p -13.28; FEM 43,400 vM 19.75 p -17.29; FEM 950,400 vM 21.89 p -15.79; FEM Q20 vM 22.16 p -14.11; PI | on 6,840 vM 18 p -17.62; PI | query 950,400 vM 19.63 p -11.9; PI | query Q20 vM 19.52 p -9.111; mixed 21_13_26 vM 21.53 p -13.91; mixed 31_19_38 vM 21.87 p -13.95; mixed 41_25_50 vM 22.15 p -13.97; mixed 51_31_62 vM 22.21 p -13.97
+MC s7 vs mixed 41_25_50 :: FEM 6,840 :: bottom full 1.86e+03 dev 583 hyd 90% vm 605 | shoulder_low full 67.1 dev 17.9 hyd 93% vm 16.6 | shoulder_high full 78.3 dev 18.5 hyd 94% vm 15.3
+MC s7 vs mixed 41_25_50 :: FEM 43,400 :: bottom full 190 dev 70.4 hyd 86% vm 52.9 | shoulder_low full 70.2 dev 15.1 hyd 95% vm 13.5 | shoulder_high full 83.3 dev 16.2 hyd 96% vm 15
+MC s7 vs mixed 41_25_50 :: FEM 950,400 :: bottom full 44.1 dev 15 hyd 88% vm 12.4 | shoulder_low full 30 dev 7.46 hyd 94% vm 6.38 | shoulder_high full 36.4 dev 9 hyd 94% vm 8.87
+MC s7 vs mixed 41_25_50 :: FEM Q20 :: bottom full 23.1 dev 10.2 hyd 80% vm 7.63 | shoulder_low full 16.8 dev 6.67 hyd 84% vm 4.51 | shoulder_high full 18.2 dev 7.88 hyd 81% vm 5.44
+MC s7 vs mixed 41_25_50 :: PI | on 6,840 :: bottom full 1.3e+03 dev 463 hyd 87% vm 478 | shoulder_low full 67.4 dev 17.6 hyd 93% vm 15.9 | shoulder_high full 81.8 dev 19 hyd 95% vm 15
+MC s7 vs mixed 41_25_50 :: PI | query 950,400 :: bottom full 2.32e+03 dev 550 hyd 94% vm 562 | shoulder_low full 118 dev 20.4 hyd 97% vm 12.2 | shoulder_high full 121 dev 20 hyd 97% vm 12
+MC s7 vs mixed 41_25_50 :: PI | query Q20 :: bottom full 2.25e+03 dev 555 hyd 94% vm 568 | shoulder_low full 117 dev 19.8 hyd 97% vm 12.2 | shoulder_high full 119 dev 19.2 hyd 97% vm 11
+MC s7 vs mixed 41_25_50 :: mixed 21_13_26 :: bottom full 185 dev 105 hyd 68% vm 92.4 | shoulder_low full 9.87 dev 8.18 hyd 31% vm 7.97 | shoulder_high full 21.1 dev 16.7 hyd 37% vm 14.4
+MC s7 vs mixed 41_25_50 :: mixed 31_19_38 :: bottom full 37.8 dev 29.7 hyd 38% vm 25.6 | shoulder_low full 7.11 dev 5.69 hyd 36% vm 5.32 | shoulder_high full 14.2 dev 10.7 hyd 43% vm 10.5
+MC s7 values shoulder_low: FEM 6,840 vM 48.75 p -26.65; FEM 43,400 vM 51.88 p -29.64; FEM 950,400 vM 55.25 p -28.73; FEM Q20 vM 55.62 p -27.48; PI | on 6,840 vM 49.69 p -30.6; PI | query 950,400 vM 52.56 p -24.1; PI | query Q20 vM 52.59 p -22.32; mixed 21_13_26 vM 55.08 p -27.68; mixed 31_19_38 vM 55.04 p -27.52; mixed 41_25_50 vM 55.35 p -27.46
+MC s9 vs mixed 41_25_50 :: FEM 6,840 :: bottom full 1.69e+03 dev 494 hyd 91% vm 662 | shoulder_low full 73.5 dev 18.5 hyd 94% vm 18.1 | shoulder_high full 82.7 dev 19.6 hyd 94% vm 17
+MC s9 vs mixed 41_25_50 :: FEM 43,400 :: bottom full 172 dev 59.7 hyd 88% vm 58.6 | shoulder_low full 81.3 dev 15.6 hyd 96% vm 14.4 | shoulder_high full 91.5 dev 16.8 hyd 97% vm 14.9
+MC s9 vs mixed 41_25_50 :: FEM 950,400 :: bottom full 36.5 dev 11.7 hyd 90% vm 12.6 | shoulder_low full 35.3 dev 7.63 hyd 95% vm 6.67 | shoulder_high full 40.6 dev 9.23 hyd 95% vm 8.65
+MC s9 vs mixed 41_25_50 :: FEM Q20 :: bottom full 18.9 dev 8 hyd 82% vm 8.17 | shoulder_low full 18.7 dev 6.69 hyd 87% vm 4.55 | shoulder_high full 19.9 dev 8.15 hyd 83% vm 5.31
+MC s9 vs mixed 41_25_50 :: PI | on 6,840 :: bottom full 1.05e+03 dev 344 hyd 89% vm 458 | shoulder_low full 73.3 dev 19.2 hyd 93% vm 20.1 | shoulder_high full 84.1 dev 19.9 hyd 94% vm 17.9
+MC s9 vs mixed 41_25_50 :: PI | query 950,400 :: bottom full 2.68e+03 dev 458 hyd 97% vm 595 | shoulder_low full 125 dev 20.6 hyd 97% vm 13.3 | shoulder_high full 129 dev 19.4 hyd 98% vm 12
+MC s9 vs mixed 41_25_50 :: PI | query Q20 :: bottom full 2.5e+03 dev 462 hyd 97% vm 603 | shoulder_low full 123 dev 20.1 hyd 97% vm 13.3 | shoulder_high full 124 dev 18.6 hyd 98% vm 11.3
+MC s9 vs mixed 41_25_50 :: mixed 21_13_26 :: bottom full 151 dev 80.6 hyd 71% vm 93.7 | shoulder_low full 9.78 dev 8.12 hyd 31% vm 8.13 | shoulder_high full 20.6 dev 16.7 hyd 34% vm 13.7
+MC s9 vs mixed 41_25_50 :: mixed 31_19_38 :: bottom full 30.2 dev 23.4 hyd 40% vm 27 | shoulder_low full 7.12 dev 5.66 hyd 37% vm 5.33 | shoulder_high full 14.1 dev 10.9 hyd 41% vm 10.3
+MC s9 values shoulder_low: FEM 6,840 vM 29.7 p -16.28; FEM 43,400 vM 32.25 p -19.16; FEM 950,400 vM 34.56 p -18.54; FEM Q20 vM 34.69 p -17.52; PI | on 6,840 vM 28.84 p -18.57; PI | query 950,400 vM 31.54 p -15.61; PI | query Q20 vM 31.41 p -14.01; mixed 21_13_26 vM 33.73 p -17.29; mixed 31_19_38 vM 34.17 p -17.41; mixed 41_25_50 vM 34.55 p -17.44
+MC score {"n_samples_with_all_levels": 1, "MX1": true, "MX2": true, "MX3": true, "MX4": true, "pressure_rel_diff_L2_vs_L3": {"s2_shoulder_low": 0.03771078694118907, "s2_shoulder_high": 0.07021657938430725}, "full_rel_diff_L2_vs_L3": {"s2_shoulder_low": 0.04992508578025565, "s2_shoulder_high": 0.09356556810482017}}
+# PROVISIONAL reading (sample 2 only; the pre-registration requires all three samples, so NOTHING is scored yet):
+# s2: MX1 L2 vs L3 full 4.99/9.36%, p 3.77/7.02% (<10%); MX2 950,400 vs L3 vM 8.04/9.94% (<10%, close);
+#     MX3 full 73.9/81.1%, hydrostatic 99%/99%; MX4 PI query 950,400 full 258/276%.
+# s7, s9 against L2 (not the criterion level): 950,400 vM 6.38/8.87%, 6.67/8.65%; full 30.0/36.4%, 35.3/40.6%,
+#     hydrostatic 94-95%; PI query 950,400 full 118/121%, 125/129%. Watch-point for MX1: in s2 the
+#     shoulder_high L2-vs-L3 full difference is 9.36%, close to the 10% bound; s7/s9 L1-vs-L2 there is 14.2/14.1%.
