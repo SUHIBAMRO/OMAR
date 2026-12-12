@@ -1,0 +1,31 @@
+# Job 3676274 (revision_cpu_gpu), output of: grep "CG\|env" revision_cpu_gpu.3676274.out (pasted by Omar, verbatim)
+# PROTOCOL DEVIATION: the job did not request an A100 (job-script omission) and ran on an NVIDIA A40 (weak FP64);
+# the manuscript's GPU numbers are A100. GPU columns below are NOT comparable with the manuscript. Re-run with
+# -R "a100 ..." requested. CPU columns are valid for this node (AMD EPYC 7272, 16 cores).
+env {"cpu": "AMD EPYC 7272 12-Core Processor", "cores_allocated": 16, "logical_cpus": 24, "torch_threads": 16, "torch": "2.15.0+cu132", "MKL_NUM_THREADS": "16", "OMP_NUM_THREADS": "16", "gpu": "NVIDIA A40"}
+CGB N=401 (321,602 dof): GPU 3.69 s, CPU 3.70 s (3 Newton, converged True; jac 1.3 s, analysis 0.3 s, factor 0.4 s, solve 0.4 s), diff 6.5e-15
+CGB N=701 (982,802 dof): GPU 11.94 s, CPU 10.23 s (3 Newton, converged True; jac 3.1 s, analysis 1.0 s, factor 1.4 s, solve 1.0 s), diff 1.0e-14
+CGB N=1001 (2,004,002 dof): GPU 26.07 s, CPU 21.47 s (3 Newton, converged True; jac 6.3 s, analysis 2.2 s, factor 4.1 s, solve 2.1 s), diff 2.0e-14
+CGB N=1401 (3,925,602 dof): GPU 54.04 s, CPU 41.72 s (3 Newton, converged True; jac 11.3 s, analysis 4.2 s, factor 9.5 s, solve 4.0 s), diff 3.5e-14
+CGA B1xneo_hookean@N13: CPU SuperLU 244.6 ms, PARDISO 257.3 ms, CPU x16 15.7 ms/sample; GPU bs=1 1292.0 ms/sample GPU bs=128 315.1 ms/sample; diff 2.5e-15
+CGA B1xneo_hookean@N17: CPU SuperLU 289.7 ms, PARDISO 297.9 ms, CPU x16 19.3 ms/sample; GPU bs=1 1760.6 ms/sample GPU bs=128 965.3 ms/sample; diff 1.7e-15
+CGA B1xneo_hookean@N21: CPU SuperLU 356.1 ms, PARDISO 368.8 ms, CPU x16 23.4 ms/sample; GPU bs=1 3051.0 ms/sample GPU bs=128 2324.8 ms/sample; diff 2.5e-15
+CGA B1xmooney_rivlin@N13: CPU SuperLU 282.3 ms, PARDISO 293.1 ms, CPU x16 19.2 ms/sample; GPU bs=1 1520.0 ms/sample GPU bs=128 317.0 ms/sample; diff 3.4e-15
+CGA B1xmooney_rivlin@N17: CPU SuperLU 331.7 ms, PARDISO 344.2 ms, CPU x16 22.0 ms/sample; GPU bs=1 1901.1 ms/sample GPU bs=128 970.8 ms/sample; diff 2.3e-15
+CGA B1xmooney_rivlin@N21: CPU SuperLU 402.2 ms, PARDISO 415.1 ms, CPU x16 26.9 ms/sample; GPU bs=1 3079.4 ms/sample GPU bs=128 2338.0 ms/sample; diff 2.2e-15
+CGA B1xarruda_boyce@N13: CPU SuperLU 378.6 ms, PARDISO 390.8 ms, CPU x16 25.1 ms/sample; GPU bs=1 2045.3 ms/sample GPU bs=128 326.5 ms/sample; diff 2.7e-15
+CGA B1xarruda_boyce@N17: CPU SuperLU 430.7 ms, PARDISO 444.9 ms, CPU x16 28.6 ms/sample; GPU bs=1 2243.1 ms/sample GPU bs=128 998.2 ms/sample; diff 1.3e-15
+CGA B1xarruda_boyce@N21: CPU SuperLU 511.2 ms, PARDISO 525.0 ms, CPU x16 33.5 ms/sample; GPU bs=1 3338.6 ms/sample GPU bs=128 2403.0 ms/sample; diff 1.3e-15
+CGA B2xneo_hookean@N13: CPU SuperLU 287.2 ms, PARDISO 298.3 ms, CPU x16 19.0 ms/sample; GPU bs=1 1305.5 ms/sample GPU bs=128 315.2 ms/sample; diff 1.2e-15
+CGA B2xneo_hookean@N17: CPU SuperLU 370.8 ms, PARDISO 383.7 ms, CPU x16 24.7 ms/sample; GPU bs=1 1755.5 ms/sample GPU bs=128 965.4 ms/sample; diff 8.0e-16
+CGA B2xneo_hookean@N21: CPU SuperLU 484.8 ms, PARDISO 505.5 ms, CPU x16 32.3 ms/sample; GPU bs=1 3068.0 ms/sample GPU bs=128 2324.9 ms/sample; diff 6.1e-16
+CGA B2xmooney_rivlin@N13: CPU SuperLU 333.3 ms, PARDISO 344.2 ms, CPU x16 22.1 ms/sample; GPU bs=1 1520.5 ms/sample GPU bs=128 317.2 ms/sample; diff 1.7e-15
+CGA B2xmooney_rivlin@N17: CPU SuperLU 418.8 ms, PARDISO 432.0 ms, CPU x16 27.8 ms/sample; GPU bs=1 1928.8 ms/sample GPU bs=128 971.0 ms/sample; diff 2.0e-15
+CGA B2xmooney_rivlin@N21: CPU SuperLU 535.2 ms, PARDISO 555.2 ms, CPU x16 35.7 ms/sample; GPU bs=1 3105.3 ms/sample GPU bs=128 2338.1 ms/sample; diff 1.5e-15
+CGA B2xarruda_boyce@N13: CPU SuperLU 426.2 ms, PARDISO 436.0 ms, CPU x16 28.3 ms/sample; GPU bs=1 2039.5 ms/sample GPU bs=128 326.5 ms/sample; diff 2.0e-15
+CGA B2xarruda_boyce@N17: CPU SuperLU 517.6 ms, PARDISO 530.3 ms, CPU x16 34.1 ms/sample; GPU bs=1 2279.6 ms/sample GPU bs=128 998.4 ms/sample; diff 5.2e-16
+CGA B2xarruda_boyce@N21: CPU SuperLU 640.9 ms, PARDISO 659.6 ms, CPU x16 42.5 ms/sample; GPU bs=1 3306.7 ms/sample GPU bs=128 2402.9 ms/sample; diff 6.8e-16
+# Provisional score (A40 run; to be re-scored on the A100 re-run): B1 TRUE (diff <= 3.5e-14). A1 TRUE. A2 TRUE.
+# A3 TRUE (CPU 0.36-0.64 s at N=21 < Train_s 3.48-42.71 s). A4 TRUE (4/6 at the Table-21 mesh faster than ~394 ms:
+# B1 NH 290, B1 MR 332, B1 AB(N13) 379, B2 NH 371; slower: B2 MR 419, B2 AB 518). B2 FALSE on the A40 (CPU faster at
+# N >= 701) -- not valid for the A100 configuration of the manuscript.

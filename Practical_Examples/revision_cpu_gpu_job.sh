@@ -4,7 +4,7 @@
 # one-by-one and in parallel, GPU batched solver bs = 1 and 128). Part B: Section 6.4's B1 problem at N = 401-1401
 # (cuDSS assembled-direct on the GPU vs the same algorithm with MKL PARDISO on the CPU). Timing only, no training.
 # Pre-registration: omar_pfem/revision_results/cpu_gpu_preregistration.json. Prepared for MANUAL submission.
-#   bsub -gpu "num=1:mode=exclusive_process" -q BatchGPU -R "span[hosts=1] rusage[mem=120000]" \
+#   bsub -gpu "num=1:mode=exclusive_process" -q BatchGPU -R "a100 span[hosts=1] rusage[mem=120000]" \
 #        -n 16 -W 06:00 -o revision_cpu_gpu.%J.out -e revision_cpu_gpu.%J.err < revision_cpu_gpu_job.sh
 source ~/miniconda3/etc/profile.d/conda.sh
 conda activate omar
