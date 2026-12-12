@@ -27230,3 +27230,4 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   number the manuscript will compare against comes from the SAME node/run, stated in the job header; (6) the first
   printed line names the device, and Omar checks it as soon as the job starts.
 - 2026-12-12 12:11 (cluster) cpu_gpu RE-RUN on A100 submitted as job 3676762 (old A40 JSONs moved to ~/OMAR_cg/Practical_Examples/old_a40/; leftover u_gpu_N*.npy are overwritten by the fresh GPU solves). Check the env line names an A100 when it starts.
+- 2026-12-12 CONFIRMED: job 3610717 (the R4.7 times behind Sec. 7.5 / Tables 33-34) ran on an NVIDIA A100-SXM4-80GB -> the ~300x and its times are A100 numbers, consistent with the manuscript. refcheck 3676263 ran on A100-SXM4-40GB (no timing measured there).
