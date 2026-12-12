@@ -350,6 +350,7 @@ def main():
     ap.add_argument("--per_worker", type=int, default=4)
     ap.add_argument("--N_large", type=int, nargs="*", default=[401, 701, 1001, 1401])
     ap.add_argument("--cpu", action="store_true")
+    ap.add_argument("--require_gpu", default="A100", help="abort unless the GPU name contains this ('' disables)")
     a = ap.parse_args()
     a.workers = a.workers or n_cores()
     torch.set_num_threads(n_cores())
@@ -358,6 +359,8 @@ def main():
     out = json.load(open(a.out_json)) if os.path.exists(a.out_json) else {}
     out["environment"] = environment(device)
     print("env " + json.dumps(out["environment"]), flush=True)
+    if device.type == "cuda" and a.require_gpu and a.require_gpu not in (out["environment"]["gpu"] or ""):
+        raise SystemExit(f"ABORT: GPU is {out['environment']['gpu']}, the manuscript's timings are on {a.require_gpu}")
     (part_a if a.part == "A" else part_b)(a, device, out)
     save(out, a.out_json)
     print("CG done", flush=True)
