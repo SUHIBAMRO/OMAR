@@ -19,16 +19,6 @@ The 3D result is not affected, because it compares the operator with finite elem
 (b) Arruda-Boyce is kept, and Section 2.4 states that the form used is intrinsically two-dimensional and not
 the plane-strain reduction of the three-dimensional law.
 
-Convergence of the 43,400-element reference. It differs from the 950,400-element mesh by 1.3-1.6%, which is
-comparable to the operator's own errors, so it is not converged enough for the matching. I have therefore
-re-based the comparison on the 950,400-element mesh, with the quadratic reference as a check (the two agree
-to 0.2%). Against it the operator has 2.7% displacement, 3.9% energy and 2.2% reaction-moment error. The
-cheapest finite-element mesh of matching accuracy is the same production mesh for displacement and energy, so
-the speed-up stays at about 300 times (and 665 times for the reaction moment); the break-even is about 2,600
-solves.
-
-(d) The quadratic (20-node) reference is included and is used as an independent check in Sections 7.4 and 7.5.
-
 (c) Mixed displacement-pressure reference. I computed a Taylor-Hood (quadratic displacement, linear pressure)
 reference for three held-out samples at four levels of refinement, up to 2.37 million unknowns. Before the runs
 I fixed the convergence criterion: a change below 10% in both the pressure and the full tensor between the two
@@ -37,6 +27,16 @@ shoulder (10.8% for two of the three samples), so I do not regard the mixed refe
 confirm the von Mises values: the 950,400-element reference agrees with it within 6.2-9.9% in von Mises, while
 the full tensors differ by 29-81%, almost entirely in the pressure. Following your alternative, the manuscript
 now states this limitation and restricts the stress conclusions to von Mises and deviatoric quantities.
+
+(d) The quadratic (20-node) reference is included and is used as an independent check in Sections 7.4 and 7.5.
+
+Convergence of the 43,400-element reference. It differs from the 950,400-element mesh by 1.3-1.6%, which is
+comparable to the operator's own errors, so it is not converged enough for the matching. I have therefore
+re-based the comparison on the 950,400-element mesh, with the quadratic reference as a check (the two agree
+to 0.2%). Against it the operator has 2.7% displacement, 3.9% energy and 2.2% reaction-moment error. The
+cheapest finite-element mesh of matching accuracy is the same production mesh for displacement and energy, so
+the speed-up stays at about 300 times (and 665 times for the reaction moment); the break-even is about 2,600
+solves.
 
 Both versions of the manuscript (clean and with changes highlighted) and the response letter are ready, without
 placeholders or internal notes. I attach them for your review before resubmission.
