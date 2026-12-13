@@ -3,7 +3,7 @@
 #   clean:       paper/revision/out/main_revised.pdf  (from paper/main_revised.tex)
 #   highlighted: paper/revision/out/main_revised_changes_highlighted.pdf
 #                (latexdiff of the SUBMITTED source c7ee6ac:paper/main.tex against main_revised.tex;
-#                 added text blue, deleted text small red; changed tables shown as their revised version)
+#                 added and changed text blue, deleted text not printed; changed tables shown as their revised version)
 # Needs pdflatex, bibtex, latexdiff (texlive-publishers for elsarticle). Run from the repository root.
 set -e
 ROOT=$(pwd)
@@ -29,6 +29,12 @@ s = open(p).read()
 fix = (r"\makeatletter" "\n" r"\@ifpackageloaded{hyperref}{\pdfstringdefDisableCommands{\def\DIFadd#1{#1}\def\DIFdel#1{}"
        r"\def\DIFaddbegin{}\def\DIFaddend{}\def\DIFdelbegin{}\def\DIFdelend{}\def\DIFaddFL#1{#1}\def\DIFdelFL#1{}"
        r"\def\DIFaddbeginFL{}\def\DIFaddendFL{}\def\DIFdelbeginFL{}\def\DIFdelendFL{}}}{}" "\n" r"\makeatother" "\n")
+# Readability (Omar, 13 Dec 2026): deleted text is NOT printed inside the revised sentences; added and changed
+# text is shown in blue in the normal font. The deleted wording is documented in the response letter.
+fix += (r"\RenewDocumentCommand{\DIFadd}{m}{{\protect\color{blue}#1}}" "\n"
+        r"\RenewDocumentCommand{\DIFaddFL}{m}{{\protect\color{blue}#1}}" "\n"
+        r"\RenewDocumentCommand{\DIFdel}{m}{}" "\n"
+        r"\RenewDocumentCommand{\DIFdelFL}{m}{}" "\n")
 i = s.index(r"\begin{document}")
 open(p, "w").write(s[:i] + fix + s[i:])
 PY
