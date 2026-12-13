@@ -1,0 +1,31 @@
+# Internal notes removed from the response letter (Claude Doc rev 57) before the journal version, kept here for the record.
+
+Internal note (remove before submission)
+
+Passages marked ⟦…⟧ are placeholders. None remain. Table, figure and section numbers refer to paper/main_revised.tex as now written (new Table 1 shifts later tables by one, new summary Table 11 by one more, new Tables 14 and 17 shift later tables by one each, new Tables 34 and 35 shift Table 30 to 36; new Figures 2 and 3 shift later figures by two; new Section 7.4 shifts the original Sections 7.4 and 7.5 to 7.5 and 7.6). All were checked against the compiled manuscript on 12 December.
+
+Evaluations: all completed. Comment 3.1: errors at common points, absolute and normalised errors, element-wise von Mises errors (Section 7.4, Table 34). Comment 4.3: stress maps at the groove (Figure 34). Comment 4.7: production-mesh errors against the 950,400-element and quadratic references, convergence check of the 43,400-element mesh, and same-run timing (Section 7.5, Tables 35 and 36).
+
+Decisions asked in the email of 9 December:
+
+- The 2D CPU baseline (comment 3.1): included, as requested by Professor Rabczuk on 11 December (Tables 13, 14, 17 and 23).
+- Arruda–Boyce (comment 4.5): kept as an intrinsically two-dimensional model, as decided by Professor Rabczuk on 11 December; the plane-strain re-run reached 11.48% on B1 and did not train on B2.
+- Mixed displacement–pressure reference (point (c)): computed for samples 2, 7 and 9 at four levels; pressure converged (at most 8.8% between the two finest levels), full tensor not (10.8% at the upper shoulder for samples 7 and 9, pre-registered bound 10%). Following the pre-registered rule, the limitation is stated and the stress conclusions are restricted to von Mises and deviatoric quantities.
+- Use in Section 7.4 of the quadratic (47,040-element) reference of November, which is not in the submitted manuscript (the 950,400-element mesh is the finest mesh of the submitted ladder).
+
+Settled: the groove is called a “grooved core” (agreed 7 December); comment 3.2 is answered by the limitations statement at the end of Section 8, as allowed in the guidance of 5 December.
+
+Further inconsistencies found after submission. All are corrected in the revised manuscript. Following the guidance received, the response mentions only those related to a reviewer comment (section, table and figure numbers below are those of the submitted manuscript):
+
+- Mentioned: the Arruda–Boyce shear modulus and the volumetric terms of Eqs. (6) and (7) (comment 4.5); the 2D CPU baseline (comment 3.1).
+- Corrected without mention:
+  - the name of the series in Section 2.4;
+  - the node count of Table 1;
+  - peak reserved and allocated memory;
+  - the memory ratio in Section 6.4;
+  - the statement of the error measure behind the 3.69% figure;
+  - the Figure 24 caption;
+  - the standard deviation in Table 28;
+  - the increment counts in Section 7.5;
+  - the epoch range in Section 8;
+  - the items already corrected after submission (OOD isolation count, fragility ranking, B2 material ranking, GPU-time saving).
