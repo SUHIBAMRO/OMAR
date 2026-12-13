@@ -15,6 +15,9 @@ All solvers were timed in one job on one node (AMD EPYC 7F52, 16 cores; NVIDIA A
   one solve in all six cases, and the break-even rises to about 6,800-79,000 instances.
 - Large 2D problem (N = 401-1401, up to 3.9 million unknowns): the assembled direct GPU solver (cuDSS) is
   faster than the same algorithm with MKL PARDISO on the 16 CPU cores at every size, but only by 1.2-1.5 times.
+On the small 2D meshes the GPU solver compared is our batched solver, which is built for many small problems;
+the assembled direct GPU solver was compared on the large problems, so the tables are described as efficient
+CPU and GPU implementations rather than as the fastest possible ones.
 I have added both comparisons as new tables and corrected every statement that relied on the slow CPU solver.
 The 3D result is not affected, because it compares the operator with finite elements on the same GPU.
 
