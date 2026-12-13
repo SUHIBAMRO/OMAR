@@ -2932,6 +2932,26 @@ solution. Normalized by the body-mean stress, the operator's
 root-mean-square von Mises error is about $14\%$ at the groove bottom and
 $16$--$19\%$ at the shoulders.
 
+To test whether the pressure can be resolved, a mixed displacement--pressure
+reference was computed for three of the held-out samples: Taylor--Hood
+tetrahedra (quadratic displacement, linear pressure), six per hexahedron of
+the bushing grid, with element-wise constant material and the same boundary
+conditions, at four levels of refinement up to $2{,}371{,}431$ unknowns, and
+evaluated at the same points. Before the runs, convergence was defined as a
+change below $10\%$ in both the pressure and the full tensor between the two
+finest levels at both shoulders. The pressure meets this criterion
+($3.8$--$8.8\%$), but the full tensor does not at the upper shoulder
+($9.4$--$10.8\%$, against $5.0$--$5.6\%$ at the lower shoulder), so the
+mixed reference is not regarded as converged at the tested levels. Its finest
+level nevertheless supports the reading above: against it, the
+$950{,}400$-element reference differs by $6.2$--$9.9\%$ in von Mises and the
+quadratic reference by $4.1$--$6.8\%$, whereas the $950{,}400$-element
+reference differs by $29$--$81\%$ in the full tensor, $93$--$99\%$ of it
+hydrostatic; the operator queried at the $950{,}400$-element nodes differs by
+$13.2$--$16.5\%$ in von Mises and by $117$--$276\%$ in the full tensor. The
+stress conclusions of this study are therefore restricted to von Mises and
+deviatoric quantities.
+
 For comparison with recent large-scale operator studies~\cite{crashtral2026},
 an element-wise measure was also computed: the element-averaged von Mises
 stress (volume-weighted mean over the element's Gauss points), with the
@@ -3286,7 +3306,11 @@ load parameter, without instabilities, where a nonlinear finite-element
 solution is comparatively cheap and a neural operator least needed. The
 conclusions are therefore not extrapolated to strongly nonlinear problems,
 instabilities or variable geometry, where training to acceptable accuracy
-would likely cost more than the finite-element solutions themselves.
+would likely cost more than the finite-element solutions themselves. Near the
+groove, the point-wise pressure is not resolved by the displacement-based
+references, and a mixed displacement--pressure reference was not converged in
+the full tensor at the tested levels (Section~\ref{sec:b3-local-stress}), so
+no conclusion is drawn there on the pressure or the full stress tensor.
 
 \FloatBarrier
 \section{Conclusion}
@@ -3332,7 +3356,10 @@ The main findings are as follows.
   against the $950{,}400$-element reference, compared with $19$--$20\%$ for
   the finite-element solution on the production mesh, and its
   element-averaged von Mises error over the whole body is $6.0$--$6.3\%$
-  (Section~\ref{sec:b3-local-stress}). Local refinement of the training
+  (Section~\ref{sec:b3-local-stress}). A mixed displacement--pressure
+  reference confirms the von Mises values but is not converged in the full
+  tensor at the tested levels, so the stress conclusions are restricted to
+  von Mises and deviatoric quantities. Local refinement of the training
   integration halves the operator's regional error on the production mesh
   ($62\%$ to a 3-seed mean of $31\%\pm12\%$).
 \item \emph{Derived quantities and optimization error.} Stress, energy norms

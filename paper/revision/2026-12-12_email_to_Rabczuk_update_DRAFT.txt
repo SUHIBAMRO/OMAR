@@ -1,13 +1,10 @@
-DRAFT -- to be sent by Omar himself, after the mixed-formulation runs have finished (point (c) below is
-still open). Nothing has been sent.
+DRAFT -- to be sent by Omar himself. Nothing has been sent.
 
 Subject: Revision CAS-D-26-02380 -- results for points (a), (d) and the 43,400-element check
 
 Dear Professor Rabczuk,
 
-Thank you for your reply of 11 December. I have carried out the checks you asked for. Points (a), (b) and (d)
-and the reference check are complete; for point (c), the mixed formulation, the last runs are still on the
-cluster, and I will report them as soon as they have finished.
+Thank you for your reply of 11 December. I have carried out all the checks you asked for.
 
 (a) Fastest CPU and fastest GPU implementations on identical problems and meshes.
 All solvers were timed in one job on one node (AMD EPYC 7F52, 16 cores; NVIDIA A100 40 GB).
@@ -34,10 +31,17 @@ solves.
 
 (d) The quadratic (20-node) reference is included and is used as an independent check in Sections 7.4 and 7.5.
 
-(c) Mixed displacement-pressure reference: [to be completed when the runs have finished].
+(c) Mixed displacement-pressure reference. I computed a Taylor-Hood (quadratic displacement, linear pressure)
+reference for three held-out samples at four levels of refinement, up to 2.37 million unknowns. Before the runs
+I fixed the convergence criterion: a change below 10% in both the pressure and the full tensor between the two
+finest levels at both shoulders. The pressure meets it (at most 8.8%), but the full tensor does not at the upper
+shoulder (10.8% for two of the three samples), so I do not regard the mixed reference as converged. It does
+confirm the von Mises values: the 950,400-element reference agrees with it within 6.2-9.9% in von Mises, while
+the full tensors differ by 29-81%, almost entirely in the pressure. Following your alternative, the manuscript
+now states this limitation and restricts the stress conclusions to von Mises and deviatoric quantities.
 
-Both versions of the manuscript (clean and with changes highlighted) and the response letter are ready apart
-from point (c). The placeholders and internal notes will be removed in the versions submitted to the journal.
+Both versions of the manuscript (clean and with changes highlighted) and the response letter are ready, without
+placeholders or internal notes. I attach them for your review before resubmission.
 
 Kind regards,
 Omar Amro
