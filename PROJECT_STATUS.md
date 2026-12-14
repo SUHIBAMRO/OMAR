@@ -27269,3 +27269,6 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   Bundle: the 46 MB version with checkpoints did not reach Omar -> code-only transfer/revision_pidd.tar.gz md5 1ceb0541000083cd3674083aae53e608;
   Omar downloads the 6 PI checkpoints (model_best*.pt) from Drive too -> ~/OMAR_pidd/inputs/pt/, job maps them by md5.
   sent to Omar. Omar must also download the 6 datasets from Drive (>10 MB, connector cannot) into ~/OMAR_pidd/inputs/npz/.
+- 2026-12-14 18:27 pidd: the 46 MB bundle (md5 833f77b0..., WITH the 6 PI checkpoints, job script variant reading
+  ~/OMAR_pidd/inputs/PI_<case>.pt) did reach Omar after all; uploaded with the 6 npz to ~/OMAR_pidd (md5 checked,
+  inputs listed OK). The code-only bundle (transfer/, md5-mapping variant in git) is NOT used. Next: bsub pidd[1-6].
