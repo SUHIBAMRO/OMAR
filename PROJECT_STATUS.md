@@ -27266,5 +27266,6 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   vs 950,400; FEM 2.52/13.11/3.89/3.92, PI 2.73/13.56/4.15/1.83, DD-N200 2.65/14.02/5.41/8.47 (disp/H1/energy/My, means %)).
   Files: omar_pfem/revision_pi_dd_fem_qoi.py, revision_pidd_identify.py (maps the 6 same-named npz to cases by physics),
   revision_pidd_compact.py, Practical_Examples/revision_pidd_job.sh (array 1-6, A100 check, ~2-3 h each).
-  Bundle (not in git, 46 MB incl. 6 PI checkpoints): scratchpad revision_pidd.tar.gz md5 833f77b0fbc2ffe86d2b3cf025abc48f,
+  Bundle: the 46 MB version with checkpoints did not reach Omar -> code-only transfer/revision_pidd.tar.gz md5 1ceb0541000083cd3674083aae53e608;
+  Omar downloads the 6 PI checkpoints (model_best*.pt) from Drive too -> ~/OMAR_pidd/inputs/pt/, job maps them by md5.
   sent to Omar. Omar must also download the 6 datasets from Drive (>10 MB, connector cannot) into ~/OMAR_pidd/inputs/npz/.
