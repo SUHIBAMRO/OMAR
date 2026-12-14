@@ -281,6 +281,10 @@ def main():
                         "or combine the raw, unnormalized terms ('none')")
     p.add_argument("--hybrid_phys_norm_momentum", type=float, default=0.99)
     p.add_argument("--eval_every", type=int, default=2000, help="in optimizer steps")
+    p.add_argument("--select_skip", type=int, default=0,
+                   help="exclude the first K held-out samples (dataset indices ntrain..ntrain+K-1) from "
+                        "checkpoint selection, so that they stay untouched for a later evaluation "
+                        "(revision 14 Dec 2026: K=50, the samples of the paper's QoI tables)")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--cpu", action="store_true")
     # architecture -- identical to the physics-informed runs
@@ -313,6 +317,11 @@ def main():
     load_ds, predict, evaluate, energy = geometry_api(args.geometry)
     train, test = load_ds(args.path, args.ntrain, args.ntest)
     print(f"Loaded {len(train)} train / {len(test)} test from {args.path}")
+    if args.select_skip:
+        assert len(test) - args.select_skip >= 50, "too few selection samples left after --select_skip"
+        test = test[args.select_skip:]
+        print(f"Checkpoint selection on dataset indices {args.ntrain + args.select_skip}.."
+              f"{args.ntrain + args.select_skip + len(test) - 1} only (first {args.select_skip} held out)")
 
     label_cost_s = len(train) * FEM_COST_S.get((args.geometry, args.material), float("nan"))
     print(f"Label cost NOT shown in this run's wall clock: {len(train)} FEM solves "
@@ -449,7 +458,7 @@ def main():
         "geometry": args.geometry, "material": args.material,
         "training_principle": "data-driven (supervised on FEM solutions)",
         "loss": args.loss, "path": args.path,
-        "ntrain": len(train), "ntest": len(test),
+        "ntrain": len(train), "ntest": len(test), "select_skip": args.select_skip,
         "batch_size": args.batch_size, "opt_steps": args.opt_steps,
         "optimizer": ("Adam + x0.9/1000 epochs, matched to the physics-informed run"
                       if args.match_pi_optimizer else "AdamW + OneCycleLR, NOT matched"),

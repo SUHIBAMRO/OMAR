@@ -27254,3 +27254,17 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
 - 2026-12-14 Letter (Claude Doc rev 90) updated for round 14: abstract quotes (2.2, 4.2, 3.2) to the new abstract; conclusions quotes (2D cost item, local stresses item); 3.1 shoulder sentence (reference-node vs production mesh); CPU paragraph rewritten (440-node figures in one paragraph, fastest solvers at large N: Table 14/Fig. 11/Table 16); 4.7 Table 23 caveat -> table removed, no 2D cost advantage claimed; 4.8 FEM/Train_s column now removed (restructured Table 13); renumbering: Table 34->32, 35/36->33/34, 27->25, Fig. 34->30, Fig. 31->27. build_versions.sh: latexdiff --exclude-textcmd=section,subsection,subsubsection (fixes 2 errors from a mangled \subsection).
 - 2026-12-14 11:41 (cluster) query-timing job SUBMITTED as 3681640 (~/OMAR_qt, md5 verified, gmem=70G accepted). Fills [TIMING-PENDING] in Sec. 7.4.
 - 2026-12-14 17:43 TIMING RESULT (job 3681640, A100-SXM4-80GB; verbatim in revision_results/query_timing_2026-12-14_compact.txt): production 9.01 ms, 43,400 mesh 47.36 ms, 950,400 reference nodes (979,700) 950.92 ms. Written into Sec. 7.4 ('about 100x more expensive: 950.9 ms vs 9.01 ms, one run, A100 80 GB'), conclusions (0.95 s vs 9 ms) and letter (rev 92). [TIMING-PENDING] gone. Remaining round-14 item: 7-case PINO/DDNO/FEM table (decision Colab vs cluster pending).
+- 2026-12-14 ROUND-14 7-CASE TABLE (PINO vs DDNO vs FEM, all QoIs) -- CLUSTER JOB PREPARED, NOT YET RUN. Omar: "on the cluster".
+  Design: 2D cases scored against ONE nested N=201 reference per held-out sample (dataset indices 800-849, the point5
+  samples); the problem is rebuilt from the npz (bilinear interpolant of stored grid values = generator's own fields;
+  B2 pressures recovered from consistent forces; locally S1 = 2-6e-8 vs stored solution). FEM(N=21), PI (final point5
+  checkpoints, downloaded from Drive, md5 in bundle) and DD (trained in the job: Adam-matched + AdamW/OneCycle, 75k
+  steps, same npz, selection on samples 850-999 via new train_data_driven --select_skip 50). QoIs: L2, H1, energy,
+  PK1 field, peak PK1 at reference peak point, region Cauchy avg/p99, reaction resultant(s). Pre-registration:
+  omar_pfem/revision_results/pidd_preregistration.md (DD column = recipe with lower selection error; Wilcoxon p<0.05;
+  S1-S4; P1: FEM better than both operators). B3 row = EXISTING results (common.json fem6840_vs_fine + results_*.json,
+  vs 950,400; FEM 2.52/13.11/3.89/3.92, PI 2.73/13.56/4.15/1.83, DD-N200 2.65/14.02/5.41/8.47 (disp/H1/energy/My, means %)).
+  Files: omar_pfem/revision_pi_dd_fem_qoi.py, revision_pidd_identify.py (maps the 6 same-named npz to cases by physics),
+  revision_pidd_compact.py, Practical_Examples/revision_pidd_job.sh (array 1-6, A100 check, ~2-3 h each).
+  Bundle (not in git, 46 MB incl. 6 PI checkpoints): scratchpad revision_pidd.tar.gz md5 833f77b0fbc2ffe86d2b3cf025abc48f,
+  sent to Omar. Omar must also download the 6 datasets from Drive (>10 MB, connector cannot) into ~/OMAR_pidd/inputs/npz/.
