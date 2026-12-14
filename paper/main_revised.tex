@@ -1166,7 +1166,8 @@ initial run, clearing the $9.00\%$ target; Arruda-Boyce reached $9.81\%$
 \label{fig:b2-worst-case}
 \end{figure*}
 
-\subsection{Training cost, native-FEM comparison, and break-even}
+\subsection{Training cost and inference latency}
+\label{sec:training-cost}
 Two complementary training-cost metrics are reported, both derived from
 the total training wall-clock time up to the final epoch determined by
 early stopping: the average cost of processing one training sample during
@@ -1174,189 +1175,62 @@ a single epoch (forward pass, backward pass, and optimizer update
 included), and the total training cost allocated to one sample over the
 entire training process, $\text{train}_s$ -- defined as total training
 wall-clock divided by the number of \emph{unique} training samples (800
-for B1/B2) -- the metric directly comparable to that case's own native
-finite-element cost, since it represents the complete one-time
-computational investment required to train the operator before it can
-perform inference on new samples at negligible additional cost. This
+for B1/B2) -- the complete one-time computational investment required to train the
+operator before it can perform inference on new samples. This
 per-unique-sample framing assumes a fixed, pre-generated training set, as
 B1/B2 use; it is not meaningful for B3, where training samples are
 instead generated on the fly every iteration with no fixed training-set
 size, so B3's own training cost is reported directly as total wall-clock
 time, optimizer steps, and total processed samples instead (training
-cost, native-FEM comparison, and break-even for B3 are reported
-separately, further below). A third metric, inference latency, is measured
+cost and break-even for B3 are reported separately in
+Section~\ref{sec:b3-breakeven}). A third metric, inference latency, is measured
 independently with a dedicated, standalone benchmark: 200 repeated forward
 passes of the trained network (batch size 1, no gradient computation)
 through each case's own best checkpoint, on the same GPU -- what a
 deployed model actually costs to evaluate on a new problem instance,
-decoupled from training. The native FEM cost used throughout is the
-directly measured, five-repeat median value for each case, corresponding
-to a CPU-based finite-element solver, since the reference implementation
-used to generate training and validation data does not support GPU
-execution. This reference solver evaluates the element contributions one
-element at a time, so its cost is almost entirely assembly
-(Table~\ref{tab:fem-cost}). To compare also against an efficient CPU
-implementation, a CPU solver of the same discretization
-(vectorized element kernels, sparse assembly, SuperLU or MKL PARDISO),
-which gives the same solution to round-off, was timed together with the
-GPU solvers on one node (Table~\ref{tab:cpu-gpu} below).
+decoupled from training.
 
-\begin{table*}[ht]
+\begin{table}[ht]
 \centering
-\caption{Per-sample amortized \emph{training} cost (Train$_s$) vs.\ one
-  native CPU-FEM solve -- not an inference comparison, and not the
-  GPU-FEM comparison reported separately below -- with the resulting
-  ratio of the CPU-FEM cost to the training cost (FEM/Train$_s$),
-  trained-operator inference latency,
-  and break-even (new instances after which training plus inference
-  undercuts repeated native CPU-FEM solves). Eff.\ CPU: one solve with the
-  efficient CPU implementation at $N{=}21$ (Table~\ref{tab:cpu-gpu}), and
-  the break-even against it, rounded to three significant figures.}
+\caption{Per-sample amortized training cost (Train$_s$: total training
+  wall-clock divided by the 800 unique training samples) and trained-operator
+  inference latency (batch size 1, eager FP32, median of 200 forward passes),
+  all six 2D cases.}
 \label{tab:cost}
 \small
-\begin{tabular}{lccccccc}
+\begin{tabular}{lcc}
 \toprule
-Case & Native FEM (s) & Train$_s$ (s) & FEM/Train$_s$ & Infer. (ms) & Break-even & Eff.\ CPU (s) & Break-even (eff.) \\
+Case & Train$_s$ (s) & Inference (ms) \\
 \midrule
-B1 $\times$ NH  & 25.432 & 3.59  & 7.08$\times$  & 4.586 & 113     & 0.292 & 10{,}000 \\
-B1 $\times$ MR  & 53.735 & 3.48  & 15.44$\times$ & 4.693 & 52      & 0.331 & 8{,}540 \\
-B1 $\times$ AB  & 52.542 & 3.57  & 14.72$\times$ & 4.745 & 54      & 0.428 & 6{,}750 \\
-B2 $\times$ NH  & 25.909 & 40.31 & 0.64$\times$  & 4.809 & 1{,}245 & 0.413 & 79{,}100 \\
-B2 $\times$ MR  & 61.712 & 42.71 & 1.44$\times$  & 4.908 & 554     & 0.445 & 77{,}700 \\
-B2 $\times$ AB  & 60.285 & 31.06 & 1.94$\times$  & 4.984 & 412     & 0.533 & 47{,}100 \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-To be explicit about what Table~\ref{tab:cost} compares, since
-``speed-up'' figures in this study refer to several genuinely different
-things depending on which two costs are being divided: the
-FEM/Train$_s$ column above is the ratio of one native \emph{CPU}-FEM solve
-to the amortized \emph{training} cost per sample, not inference cost, and not the
-GPU-FEM baseline discussed next. The total training wall-clock time,
-amortized over the 800 training samples used, gives an average of
-$3.48$--$42.71$~s per training instance -- lower than each case's own
-native CPU-FEM cost ($25.4$--$61.7$~s/sample)
-for five of the six cases, but not for B2$\times$Neo-Hookean, whose
-corrected recipe costs $40.3$~s/sample, slightly more than its own
-$25.9$~s native CPU-FEM solve. A more informative
-measure is the break-even point: dividing each case's total training time
-by its marginal saving per subsequent inference gives a break-even of
-roughly $52$--$1{,}245$ new problem instances (case-dependent), highest
-for B2$\times$Neo-Hookean precisely because its corrected recipe both
-costs more per sample and trains far longer; beyond that many queries,
-the cumulative cost of training plus inference is lower than solving each
-one natively with CPU-FEM. Once trained, inference is a different order of
-magnitude altogether: at $4.6$--$5.0$~ms per sample, a trained operator
-evaluates a new problem instance roughly $5{,}387$--$12{,}575\times$
-faster than its own case's native CPU finite-element solve at this mesh
-resolution, unaffected by any training-recipe change since inference cost
-is measured independently of training. These CPU figures hold only for the
-reference solver. Against the efficient CPU implementation, one solve at
-$N{=}21$ takes $0.29$--$0.53$~s, so the amortized training cost per sample
-exceeds one solve in all six cases, inference is $64$--$107\times$ faster
-than one solve, and the break-even rises to about $6{,}800$--$79{,}000$
-instances (Table~\ref{tab:cost}). This CPU-FEM-based comparison is
-not the primary computational comparison this study offers, and is
-included mainly because it is the direct counterpart of the training-cost
-figures above: the practically relevant comparison for anyone with GPU
-access to a finite-element solver is against GPU-FEM instead, reported
-immediately below, which gives smaller but still substantial, and more
-realistic, speed-up and break-even figures. A hardware-matched comparison
-against a GPU-native, batched
-Newton\mbox{--}Raphson solver (written in PyTorch using \texttt{torch.func}
-automatic differentiation and \texttt{vmap}, validated node-by-node against
-the CPU reference before timing) gives a smaller but still substantial
-speed-up of $1{,}215$--$1{,}297\times$ at matched batch size, with a
-correspondingly larger break-even against this stronger, batched GPU
-baseline ($1{,}133$--$95{,}038$ instances, batch-size-dependent); both
-figures are reported since the practically relevant baseline depends on
-whether a GPU-native solver is actually available to the practitioner.
-
-Table~\ref{tab:cpu-gpu} compares the efficient CPU implementation with the
-GPU batched Newton solver, the GPU solver of this study built for many small
-problems, on identical problems and meshes, all timed in one job on one node (AMD EPYC
-7F52, 16 cores; NVIDIA A100-SXM4-40GB). On these small meshes
-($N{=}13$--$21$, $169$--$441$ nodes) the efficient CPU solver is faster
-than the GPU batched Newton solver in every case: one sample takes
-$195$--$533$~ms on the CPU against $1{,}105$--$1{,}911$~ms on the GPU at
-batch size 1, and the CPU with 16 solves in parallel ($12.1$--$33.8$~ms per
-sample) is faster than the GPU at batch size 128 ($125$--$931$~ms per
-sample). The one-sample CPU times use the sequential SuperLU solver; the
-multithreaded MKL PARDISO was slightly slower at these sizes
-($204$--$552$~ms), so they are not limited by the number of cores used. The
-GPU batched solver forms a dense tangent for each sample,
-which suits batched execution but not these sparse problems, so the GPU
-speed-ups of Tables~\ref{tab:a1-fem}--\ref{tab:a1-breakeven}, measured
-against the reference CPU solver, do not hold against an efficient CPU
-implementation. On the first sample the efficient CPU solution agrees with the validated
-batched solver to a relative difference of at most $3.4\times10^{-15}$. On this node the GPU batched
-solver at batch size 128 is slower at $N{=}21$ ($899$--$931$~ms per sample)
-than on the GPU of Table~\ref{tab:a1-fem} ($355$--$379$~ms); both are
-reported as measured.
-
-\begin{table}[h]
-\centering
-\caption{Efficient CPU implementation and GPU batched solver on identical
-  problems and meshes, one node (AMD EPYC 7F52, 16
-  cores; NVIDIA A100-SXM4-40GB), time per sample in ms. CPU: efficient
-  implementation, one sample at a time (element kernels in PyTorch with 16
-  threads, sequential SuperLU; median over five samples, seeds
-  $1000r{+}1$, $r=0,\dots,4$), and 16 single-threaded solves in
-  parallel (64 samples, wall time per sample). GPU: batched Newton solver of
-  Table~\ref{tab:a1-fem} at batch size 1 and 128 (median of 3 repeats).}
-\label{tab:cpu-gpu}
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lccccc}
-\toprule
-Case & $N$ & CPU, 1 sample & CPU, 16 parallel & GPU, bs$=$1 & GPU, bs$=$128 \\
-\midrule
-B1 $\times$ NH & 13 & 195.3 & 12.1 & 1{,}115.5 & 124.6 \\
-               & 17 & 234.8 & 14.7 & 1{,}154.8 & 375.8 \\
-               & 21 & 291.7 & 18.0 & 1{,}514.5 & 899.0 \\
-B1 $\times$ MR & 13 & 229.0 & 14.9 & 1{,}273.9 & 125.6 \\
-               & 17 & 269.9 & 17.0 & 1{,}239.0 & 377.8 \\
-               & 21 & 330.6 & 20.5 & 1{,}639.6 & 904.3 \\
-B1 $\times$ AB & 13 & 310.0 & 19.9 & 1{,}712.0 & 130.1 \\
-               & 17 & 356.6 & 22.4 & 1{,}734.6 & 389.2 \\
-               & 21 & 427.8 & 26.1 & 1{,}911.4 & 930.5 \\
-B2 $\times$ NH & 13 & 236.2 & 15.0 & 1{,}105.3 & 124.8 \\
-               & 17 & 308.5 & 19.3 & 1{,}112.3 & 375.3 \\
-               & 21 & 412.7 & 25.5 & 1{,}507.1 & 899.0 \\
-B2 $\times$ MR & 13 & 274.0 & 17.5 & 1{,}273.2 & 125.7 \\
-               & 17 & 343.3 & 22.0 & 1{,}314.2 & 378.1 \\
-               & 21 & 444.9 & 28.1 & 1{,}628.2 & 904.5 \\
-B2 $\times$ AB & 13 & 351.6 & 22.5 & 1{,}716.6 & 130.1 \\
-               & 17 & 425.2 & 27.1 & 1{,}728.6 & 389.2 \\
-               & 21 & 532.7 & 33.8 & 1{,}908.0 & 930.6 \\
+B1 $\times$ NH  & 3.59  & 4.586 \\
+B1 $\times$ MR  & 3.48  & 4.693 \\
+B1 $\times$ AB  & 3.57  & 4.745 \\
+B2 $\times$ NH  & 40.31 & 4.809 \\
+B2 $\times$ MR  & 42.71 & 4.908 \\
+B2 $\times$ AB  & 31.06 & 4.984 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{figure*}[htb]
-\centering
-\includegraphics[width=0.85\textwidth]{figures/image18.png}
-\caption{Training cost, per-sample inference speed-up, and training memory
-  footprint across all six (geometry, material) cases (Table~\ref{tab:cost}).}
-\label{fig:18}
-\end{figure*}
-
-\begin{figure*}[htb]
-\centering
-\includegraphics[width=0.85\textwidth]{figures/image19.png}
-\caption{GPU-native FEM solver vs.\ trained-operator latency across batch
-  sizes, hardware-matched (same GPU, same batch size).}
-\label{fig:19}
-\end{figure*}
-
-\begin{figure*}[htb]
-\centering
-\includegraphics[width=0.85\textwidth]{figures/image20.png}
-\caption{Break-even, in new problem instances, against the CPU-FEM and
-  GPU-native-FEM baselines.}
-\label{fig:20}
-\end{figure*}
+At the $N{=}21$ training mesh (441 nodes), a finite-element solve is cheap
+with every solver of this study, so speed comparisons at this size are of
+little practical relevance and are not tabulated. For reference: the
+original CPU reference solver, which evaluates the element contributions
+one element at a time (Table~\ref{tab:fem-cost}), needs $25.4$--$61.7$~s per
+sample; an efficient CPU implementation of the same discretization
+(vectorized element kernels, sparse assembly, sequential SuperLU), which
+gives the same solution to round-off, needs $0.29$--$0.53$~s for one sample
+and $18$--$34$~ms per sample with 16 solves in parallel; and the GPU batched
+Newton solver, which forms a dense tangent for each sample, needs
+$1.5$--$1.9$~s per sample at batch size 1 and $0.90$--$0.93$~s per sample
+at batch size 128 (the last three measured together on one node, AMD EPYC
+7F52 with 16 cores and NVIDIA A100-SXM4-40GB; the reference solver on a
+different machine). At this size the efficient CPU solver is therefore the
+fastest finite-element solver, and the amortized training cost per sample
+(Table~\ref{tab:cost}) exceeds one such solve in all six cases. The
+comparisons that matter in practice are those at large problem sizes
+(Section~\ref{sec:gpu-fem}) and at matched accuracy
+(Section~\ref{sec:b3-breakeven}).
 
 \subsection{GPU-native finite-element solver: scaling and comparison to established libraries}
 \label{sec:gpu-fem}
@@ -1403,60 +1277,67 @@ $N{=}1401$ peak memory to within $2.4\%$ out of sample.
 
 \begin{figure*}[htb]
 \centering
-\includegraphics[width=0.85\textwidth]{figures/image22.png}
-\caption{GPU-native solver vs.\ torch-fem: solve time and torch-fem peak
-  memory across resolutions.}
+\includegraphics[width=0.95\textwidth]{figures/fig14_gpu_solvers_matched.png}
+\caption{The GPU-native solvers of this study and torch-fem at matched
+  precision (FP64, tolerance $10^{-8}$), B1$\times$Neo-Hookean, A100 80~GB:
+  wall-clock time of one solve (left, log scale) for the assembled, direct
+  cuDSS solver with analysis reuse and symmetric storage, torch-fem and the
+  multigrid-preconditioned matrix-free solver, and peak GPU memory (right)
+  of the cuDSS solver and torch-fem. Values as in
+  Table~\ref{tab:gpu-fem-matched}.}
 \label{fig:22}
 \end{figure*}
 
 Compared directly against torch-fem~\cite{meyer2024torchfem}, a PyTorch-native
 GPU-accelerated finite-element library, on the identical mesh, material
-field, boundary conditions, and load, torch-fem is dramatically faster at
-every resolution tested, by a margin that does not move monotonically with
-$N$. At matched precision (FP64, Newton/CG tolerance $10^{-8}$ on both
+field, boundary conditions, and load, torch-fem is much faster than our
+matrix-free solver at every resolution tested, and our assembled, direct
+cuDSS solver (described below) is in turn faster than torch-fem
+(Figure~\ref{fig:22}). At matched precision (FP64, Newton/CG tolerance $10^{-8}$ on both
 sides, after diagnosing and fixing a hardcoded-FP32 constraint in torch-fem's
 own near-null-space construction), every quantity of interest -- $L^2$,
 energy norm, peak first Piola--Kirchhoff stress, and reaction-force
 resultant -- agrees between the two solvers to every printed digit at
 $N{=}1001$ and $N{=}1401$: the two solvers converge to the same
-discretized solution. At this matched precision torch-fem is still
-$204$--$306\times$ faster in wall-clock ($N{=}401$--$1401$) -- roughly
-half the unmatched-precision gap, but a genuine advantage that holds at
-equal numerical tolerance, not an artifact of comparing a tight FP64
-tolerance against a loose FP32 one.
-Table~\ref{tab:gpu-fem-matched} reports torch-fem's own peak GPU memory at
-each of the four resolutions tested, together with the one resolution at
-which both solvers' exact wall-clock times are available as printed
-numbers rather than read off a figure: at $N{=}1401$, our own
-matrix-free solver takes $11.0$~hours against torch-fem's $133.83$~s
-($\approx296\times$, within the $204$--$306\times$ range above); the
-per-resolution wall-clock breakdown at $N{=}401,701,1001$ is available
-only as a plotted figure, not as exact tabulated values, and is not
-reconstructed here from a plot.
+discretized solution. At this matched precision torch-fem is
+$204$--$306\times$ faster in wall-clock than the matrix-free solver with
+multigrid-preconditioned CG ($N{=}401$--$1401$), a genuine advantage that
+holds at equal numerical tolerance, while the assembled, direct cuDSS
+solver is $4.2$--$5.7\times$ faster than torch-fem and needs
+$3.9$--$4.1\times$ less GPU memory. Table~\ref{tab:gpu-fem-matched} reports
+all three solvers at the four resolutions. (The $11.0$~hours quoted above
+for $N{=}1401$ refer to the Jacobi-preconditioned scaling run, whose CG
+solves are truncated at $N\geq701$; the multigrid-preconditioned run takes
+$27{,}257$~s.)
 
 \begin{table}[h]
 \centering
-\caption{GPU-native solver vs.\ torch-fem at matched precision
-  (B1$\times$Neo-Hookean): torch-fem's peak GPU memory at each resolution
-  tested, and the one resolution with an exact wall-clock anchor for both
-  solvers.}
+\caption{GPU-native solvers of this study and torch-fem at matched
+  precision (FP64, tolerance $10^{-8}$), B1$\times$Neo-Hookean, one solve on
+  an A100 80~GB: wall-clock time (s) and peak GPU memory (GB, $10^9$~bytes).
+  Matrix-free: multigrid-preconditioned CG (memory not recorded for these
+  runs). cuDSS: assembled, direct solver with analysis reuse and symmetric
+  storage (Table~\ref{tab:assembled-direct}).}
 \label{tab:gpu-fem-matched}
 \footnotesize
-\begin{tabular}{lccc}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccccc}
 \toprule
-$N$ & DOF & torch-fem peak mem. & torch-fem time \\
+ & & Matrix-free & \multicolumn{2}{c}{torch-fem} & \multicolumn{2}{c}{cuDSS} \\
+\cmidrule(lr){3-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+$N$ & DOF & Time & Time & Mem. & Time & Mem. \\
 \midrule
-401  & 321{,}602    & $5.7$~GB  & -- \\
-701  & 982{,}802    & $17.3$~GB & -- \\
-1001 & 2{,}004{,}002 & $35.3$~GB & -- \\
-1401 & 3{,}925{,}602 & $69.2$~GB & $133.83$~s \\
+401  & 321{,}602     & 2{,}616  & 9.82   & 5.85  & 2.32  & 1.51 \\
+701  & 982{,}802     & 7{,}205  & 25.15  & 17.73 & 5.35  & 4.30 \\
+1001 & 2{,}004{,}002 & 17{,}315 & 56.65  & 36.14 & 11.61 & 8.75 \\
+1401 & 3{,}925{,}602 & 27{,}257 & 133.83 & 70.84 & 23.68 & 17.14 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{figure*}[htb]
 \centering
-\includegraphics[width=0.85\textwidth]{figures/image40.png}
+\includegraphics[width=0.85\textwidth]{figures/fig_qoi_large_dof.png}
 \caption{All quantities of interest at large DOF, our own
   GPU-native solver vs.\ torch-fem at matched precision ($N{=}1001$,
   $N{=}1401$): $L^2$, energy-norm, and peak-stress relative errors,
@@ -1476,9 +1357,9 @@ $N$ & DOF & torch-fem peak mem. & torch-fem time \\
 A per-phase timing breakdown of torch-fem itself shows assembly falling
 from $43\%$ of wall-clock at $N{=}401$ to $24\%$ at $N{=}1401$, with the
 iterative linear solve dominating and growing worse than assembly with
-problem size; torch-fem's own peak GPU memory ($5.7$--$69.2$~GB across the
-same four resolutions) is already within $\sim$$13\%$ of an 80~GB A100's
-ceiling at $N{=}1401$. A convergence-tolerance sensitivity check (torch-fem
+problem size; torch-fem's own peak GPU memory (about $5.8$--$70.8$~GB across the
+same four resolutions) approaches the capacity of the 80~GB A100 at
+$N{=}1401$. A convergence-tolerance sensitivity check (torch-fem
 re-run at $\mathrm{tol}=10^{-6},10^{-7},10^{-8}$) shows the $L^2$ error
 identical to four significant digits across all three tolerances, with
 wall-clock differing by only $1.02$--$1.10\times$ between the loosest and
@@ -1486,7 +1367,7 @@ tightest.
 
 \begin{figure*}[htb]
 \centering
-\includegraphics[width=0.85\textwidth]{figures/image41.png}
+\includegraphics[width=0.85\textwidth]{figures/fig_torchfem_breakdown.png}
 \caption{torch-fem timing breakdown by phase: assembly vs.\ CG-solve time,
   and peak GPU memory, $N{=}401$--$1401$.}
 \label{fig:42}
@@ -1534,7 +1415,7 @@ configuration is this study's single strongest measured large-$N$ FEM
 result: at $N{=}1401$, $23.68$~s and $17.14$~GB peak memory --
 $5.65\times$ faster than torch-fem's $133.83$~s at that resolution and
 $2.66\times$ faster than TensorMesh's own direct solve, at roughly
-$4.04\times$ less peak memory than torch-fem's $69.2$~GB. Analysis reuse
+$4.13\times$ less peak memory than torch-fem's $70.84$~GB. Analysis reuse
 alone accounts for most of the speed-up (e.g.\ $58.54\to24.61$~s at
 $N{=}1401$); adding symmetric storage on top gives a further small but
 consistent wall-clock gain ($1.7$--$3.9\%$, growing with $N$) together
@@ -2262,39 +2143,37 @@ Data-driven       & AdamW+OneCycle   & $8.26\%$  & $1{,}463.0$ \\
 One asymmetry survives the reversal and is not an accuracy figure: the
 data-driven model needs a labelled dataset -- 800 finite-element solves --
 before training can even begin, a fixed cost the physics-informed model
-never pays, since its loss is the energy of its own prediction. This
-study's own GPU-native batched solver (used elsewhere for the large-$N$
-scaling study) is the right tool to cost this step with, rather than the
-native CPU reference implementation used in early exploration: it solves
-B1$\times$Neo-Hookean at $N{=}21$ in $354.6$~ms/sample at batch size 128
-(Table~\ref{tab:a1-fem}), putting 800 such solves at approximately
-$284$~s of GPU time total -- $72\times$ less than the $20{,}340$~s
-($5.65$~CPU-hours) the same 800 solves cost on the CPU reference
-implementation used for the solves actually underlying this experiment.
-Scoring the comparison on this GPU-based label-generation cost, the data-
-driven model's total pre-inference cost is $1{,}742.0$~s under Adam
-($1{,}458.3$~s training $+\,284$~s labels) and $1{,}747.0$~s under
-AdamW+OneCycleLR ($1{,}463.0$~s $+\,284$~s) -- now \emph{below}, not
+never pays, since its loss is the energy of its own prediction. The
+fastest finite-element solver of this study at this size, the efficient CPU
+implementation with 16 solves in parallel
+(Section~\ref{sec:training-cost}), needs $18.0$~ms per sample for
+B1$\times$Neo-Hookean at $N{=}21$, putting 800 solves at about $14$~s --
+about $1{,}400\times$ less than the $20{,}340$~s ($5.65$~CPU-hours) the same
+800 solves cost on the CPU reference implementation used for the solves
+actually underlying this experiment. Scoring the comparison on this
+label-generation cost, the data-driven model's total pre-inference cost is
+$1{,}472.7$~s under Adam ($1{,}458.3$~s training $+\,14.4$~s labels) and
+$1{,}477.4$~s under AdamW+OneCycleLR ($1{,}463.0$~s $+\,14.4$~s) -- \emph{below}, not
 above, the corresponding physics-informed wall-clock in both pairings
 ($2{,}873.8$~s and $3{,}108.9$~s respectively; physics-informed's own
 wall-clock already is its total pre-inference cost, since it pays no
 separate label-generation step). Comparing each loss's own best
 configuration, as above: the data-driven model, trained with AdamW and a
 one-cycle schedule, reaches both a lower validation error ($8.26\%$
-vs.\ $9.59\%$) and a lower total pre-inference cost ($1{,}747.0$~s
-vs.\ $2{,}873.8$~s, $1.64\times$ less) than the physics-informed model
+vs.\ $9.59\%$) and a lower total pre-inference cost ($1{,}477.4$~s
+vs.\ $2{,}873.8$~s, $1.95\times$ less) than the physics-informed model
 trained with plain Adam -- the data-driven route wins on accuracy and
-speed simultaneously once its label-generation step is costed on the same
-GPU-native hardware the rest of this study's break-even figures already
-use, not on the slower CPU reference pipeline the labels were actually
-produced on for this experiment. The two checkpoints' inference cost is
+speed simultaneously at the training resolution once its label-generation
+step is costed with the fastest finite-element solver of this study, not
+with the slower CPU reference pipeline the labels were actually produced
+on for this experiment. The two checkpoints' inference cost is
 effectively identical ($4.625$ vs.\ $4.586$~ms/sample, a $0.8\%$
 difference, consistent with sharing the identical architecture), so this
 total-cost advantage is not diluted by any later difference in deployment
 cost. The $20{,}340$~s CPU figure remains the real, measured cost of the
 specific label-generation pipeline this experiment's own labels were
-produced on -- it is not retracted -- but the GPU-based figure is the
-correct one to draw a general conclusion from, since nothing about the
+produced on -- it is not retracted -- but the efficient-solver figure is
+the correct one to draw a general conclusion from, since nothing about the
 data-driven approach requires the slower pipeline. This reversal is specific to problems, like B1, where native
 finite-element label generation is itself cheap relative to training.
 B3 is the opposite case: its own native finite-element solve is far more
@@ -2312,9 +2191,12 @@ be considerably larger and considerably more consequential than for B1.
 
 \begin{figure}[htb]
 \centering
-\includegraphics[width=0.98\columnwidth]{figures/image27.png}
-\caption{Physics-informed vs.\ data-driven training: validation error by
-  loss and total cost before first inference.}
+\includegraphics[width=0.98\columnwidth]{figures/fig_pi_vs_dd_cost.png}
+\caption{Physics-informed vs.\ data-driven training, B1$\times$Neo-Hookean:
+  validation error by loss (left) and total cost before the first
+  inference (right), with the 800 data-driven labels costed with the
+  fastest finite-element solver of this study at $N{=}21$ (efficient CPU,
+  16 solves in parallel, $14.4$~s in total).}
 \label{fig:27}
 \end{figure}
 
