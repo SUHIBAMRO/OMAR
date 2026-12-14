@@ -20,7 +20,7 @@ for src, dst in ((f"{B}/main_submitted.tex", f"{B}/old_pre.tex"), (f"{ROOT}/pape
     s = re.sub(r'\$\\sim\$\$', r'${\\sim}', open(src).read())
     open(dst, "w").write(s)
 PY
-latexdiff --type=CFONT --math-markup=off --graphics-markup=none \
+latexdiff --type=CFONT --math-markup=off --graphics-markup=none --exclude-textcmd="section,subsection,subsubsection" \
   --config="PICTUREENV=(?:picture|DIFnomarkup|tabular)[\w\d*@]*" $B/old_pre.tex $B/new_pre.tex > $B/diff.tex 2> $B/latexdiff.err
 python3 - "$B" <<'PY'
 import sys
