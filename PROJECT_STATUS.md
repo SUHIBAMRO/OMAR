@@ -27273,3 +27273,4 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   ~/OMAR_pidd/inputs/PI_<case>.pt) did reach Omar after all; uploaded with the 6 npz to ~/OMAR_pidd (md5 checked,
   inputs listed OK). The code-only bundle (transfer/, md5-mapping variant in git) is NOT used. Next: bsub pidd[1-6].
 - 2026-12-14 18:27 pidd submitted: job 3682101 (array pidd[1-6], BatchGPU, A100, -W 08:00). Outputs /scratch/gole3157/pfem_run/revision_2026_12/pidd/<case>/; logs ~/OMAR_pidd/Practical_Examples/revision_pidd.3682101.<i>.out. When done: python -m omar_pfem.revision_pidd_compact --root /scratch/gole3157/pfem_run/revision_2026_12/pidd
+- 2026-12-14 22:48 pidd job 3682101 failed in 54 s in all 6 tasks: revision_pidd_identify did not create its out_dir (symlink FileNotFoundError). Fixed (os.makedirs); patched on cluster by sed; resubmit.

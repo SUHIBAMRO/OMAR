@@ -56,6 +56,7 @@ def main():
         print(json.dumps(rec))
         if len(match) == 1:
             found.setdefault((geometry, match[0]), []).append(path)
+    os.makedirs(os.path.expanduser(args.out_dir), exist_ok=True)
     ok = True
     for g in args.geometries:
         for m in args.materials:
