@@ -1,0 +1,8 @@
+# Job 3681640 (revision_query_timing), output of: grep "device\|QT" revision_qt.3681640.out (pasted by Omar, verbatim).
+# .err: only a timm FutureWarning. Requested A100 80 GB (gmem=70G); script aborts on any other GPU.
+device NVIDIA A100-SXM4-80GB
+QT production_6840: 7,980 nodes, median 9.01 ms (mean 9.04, min 8.99, 50 repeats)
+QT mesh_43400: 47,232 nodes, median 47.36 ms (mean 47.39, min 47.33, 50 repeats)
+QT reference_950400: 979,700 nodes, median 950.92 ms (mean 950.96, min 950.65, 20 repeats)
+QT done
+# Consistency with job 3610717 (same GPU type): production 9.01 vs 8.97 ms (+0.4%), 43,400 mesh 47.36 vs 47.05 ms (+0.7%).

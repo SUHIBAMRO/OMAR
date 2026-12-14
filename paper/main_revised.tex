@@ -2743,8 +2743,10 @@ at the shoulders, whereas von Mises and the deviatoric stress are. In
 these terms the operator is more accurate than the finite-element solution
 on the production mesh only when it is queried at the $979{,}700$ nodes of
 the $950{,}400$-element reference mesh ($11.7$--$13.7\%$ against
-$19.2$--$19.7\%$ in von Mises; inference [TIMING-PENDING]~ms, against
-$8.97$~ms on the production mesh). Evaluated on the production mesh itself,
+$19.2$--$19.7\%$ in von Mises), and that evaluation is about $100\times$ more
+expensive: one inference takes $950.9$~ms at the reference nodes against
+$9.01$~ms on the production mesh (median, batch size 1, both measured in one
+run on an A100 80~GB). Evaluated on the production mesh itself,
 its von Mises error at the shoulders is $19.9$--$21.1\%$, no better than
 that of the finite-element solution on that mesh, so the smaller error
 requires evaluation at the fine reference resolution. Normalized by the body-mean stress, the operator's
@@ -3172,7 +3174,8 @@ The main findings are as follows.
   approximation; at the groove shoulders, where the von Mises stress is
   largest and converged, the operator's von Mises error against the
   $950{,}400$-element reference is $12$--$14\%$ when it is evaluated at that
-  mesh's nodes, compared with $19$--$20\%$ for the finite-element solution on
+  mesh's nodes (about $0.95$~s per inference, against $9$~ms on the
+  production mesh), compared with $19$--$20\%$ for the finite-element solution on
   the production mesh; evaluated on the production mesh itself it is
   $20$--$21\%$, no better than the finite-element solution there. Its
   element-averaged von Mises error over the whole body is $6.0$--$6.3\%$
