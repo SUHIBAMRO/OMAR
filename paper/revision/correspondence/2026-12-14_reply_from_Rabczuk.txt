@@ -1,0 +1,28 @@
+Reply from Professor Rabczuk to Omar's email of 13 Dec 2026 (results for points (a)-(d)), pasted into the session by
+Omar on 14 Dec 2026. Two messages, verbatim (mail-client debris removed):
+
+--- message 1 ---
+Dear Omar,
+
+Looks good. Just a few points:
+
+1. Figure 14 is misleading. It shows our extremely slow matrix-free solver, whereas our optimized GPU-native cuDSS solver achieves 23.68 s at nearly 4 million DOFs. Please include the fastest implementation in the comparison; there are also some inconsistencies of the torch-fem timings and memory the  figures compared with Table 15.
+
+2. Tables 13–14 should better distinguish the original CPU reference, efficient CPU FEM, GPU-batched FEM and optimized GPU FEM. It is surprising that efficient CPU FEM is considerably faster than the GPU-batched implementation on small problems, but this should be reported transparently. For high DOFs, GPU beats CPU to my understanding.
+
+3. Table 23 compares FEM on very coarse meshes with NO inference at almost 2 million nodes. More importantly, the NO does not achieve the prescribed 5% H1 accuracy. Thus, the reported break-even numbers are not overly useful. The rightmost column is also cut off.
+
+4. Regarding local stresses, please make clear that the 12–14% PINO shoulder error requires evaluation at the fine reference resolution. On the 6,840-element production mesh, PINO is no more accurate than FEM for this QoI. The inference costs must be associated with the corresponding evaluation resolution.
+
+Otherwise, I think we are close.
+
+Best regards,
+
+Timon
+
+--- message 2 ---
+… can you please include also a table comparing PINO, DDNO and the fastest available FEM solver (CPU or GPU) across all seven cases (B1/B2 with three materials each, plus B3) for all QoIs. I remembered that PINO outperformed DDNO at the end but this seems to have changed again now. I also would remove speed comparisons at 440 nodes as these have zero relevance for practical problems. It might be worth a side sentence but not a table or figure.
+
+Best regards,
+
+Timon
