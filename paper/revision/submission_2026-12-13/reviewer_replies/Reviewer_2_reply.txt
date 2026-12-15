@@ -1,0 +1,53 @@
+We thank the reviewer for the time devoted to our manuscript and for the remarks, which have helped us to improve it. Our responses follow in the order of the remarks; the attached response letter reproduces each remark in full together with the response.
+
+Comment 2.1
+
+Response. We thank the reviewer for this comment, which helped us to state the purpose of the work more clearly. We agree that the motivation was not presented explicitly enough in the original introduction.
+
+We have revised the opening of the introduction to state the question the study answers: does a trained neural operator retain a cost advantage over a finite element solution when both run on the same GPU, at matched accuracy, and with the training cost included? We then explain why this question matters. Many engineering analyses solve the same parametrised problem many times, so a fast surrogate can be attractive. However, the speed-ups reported for neural operators are often measured against finite element codes running on a CPU, and the present study examines whether such advantages persist under a like-for-like comparison.
+
+The revised passage reads (Section 1, first paragraph): “Many engineering analyses solve the same parametrized boundary-value problem many times, for example in design studies or when material uncertainty is propagated, so a surrogate that returns a solution in milliseconds is attractive. Neural operators offer such a surrogate, but the speed-ups reported for them are frequently measured against finite-element codes running on a CPU. This study asks whether a trained physics-informed neural operator retains a cost advantage over a finite-element solution when both run on the same GPU, at matched accuracy, and with the cost of training included, and it examines this question for nonlinear hyperelasticity.”
+
+Comment 2.2
+
+Response. We thank the reviewer for this suggestion and agree that the original abstract was not clearly organised.
+
+We have rewritten the abstract in four parts: the problem addressed, the method, the main results and the limitations. It now retains only the central results, and each result is stated together with the problem, the reference solution and the quantity to which it applies. This revision also addresses a related comment by another reviewer on the content of the abstract.
+
+The revised abstract reads: “Speed-ups reported for neural operators are often measured against finite-element codes on a CPU and without the cost of training. This study asks whether a physics-informed neural operator keeps a cost advantage over finite-element solutions on the same GPU, at matched accuracy, with training included, for hyperelasticity. A Transolver operator is trained without labeled data by minimizing the total potential energy, following PFEM pretraining, and three GPU-native finite-element solvers are developed; the fastest, an assembled direct cuDSS solver, solves a 1,962,801-node plane problem in 23.68 s. On two plane-strain benchmarks with three hyperelastic materials and random fields, the operator's displacement error is 7.3–11.2% against finite-element solutions on the same mesh; in 2D no cost advantage is claimed, as the operator misses a 5% H¹ accuracy target. On a three-dimensional rubber bushing with a grooved core, the operator's prediction on the production mesh has 2.7% displacement, 3.9% energy and 2.2% reaction-moment error against a 950,400-element reference, and, with accuracy and cost from one configuration on one GPU, is about 300× faster than the cheapest finite-element mesh of matching accuracy, repaying its training within about 2,600 solves. Local stresses are not reproduced to engineering accuracy: at the groove shoulders, where stresses are largest, the von Mises error is 12–14% when the operator is evaluated at the fine reference nodes, but 20–21% on the production mesh, no better than finite elements there (19–20%). The benchmarks are simple and free of instabilities, so the conclusions are not extrapolated to strongly nonlinear problems or variable geometry.”
+
+Comment 2.3
+
+Response. We thank the reviewer for this suggestion. We agree that the practical applications of the work should be stated more directly.
+
+We have added a paragraph to the introduction that names the many-query settings in which a trained operator can be useful: the parametric design of elastomer components such as bushings and mounts, uncertainty quantification over heterogeneous material fields, and repeated evaluation inside design loops. The paragraph also states where a finite element solution remains preferable, namely when only a few queries are needed or when accurate local stresses are required.
+
+The new paragraph reads (Section 1, near the end of the introduction): “The intended use of such an operator is a many-query setting: the parametric design of elastomer components such as bushings and mounts, uncertainty quantification over heterogeneous material fields, and repeated evaluation inside design loops, where one trained operator replaces many finite-element solves of the same problem family. Where only a few solutions are needed, or where accurate local stresses are required, a finite-element solution remains preferable, as the results below show.”
+
+Comment 2.4
+
+Response. We thank the reviewer for pointing us to these works. We agree that the discussion of the finite element literature in the original manuscript was too brief for a general reader.
+
+We have added all twelve suggested references, (a) to (l), in a new paragraph of the introduction on the finite element analysis of structures. The paragraph covers the nonlinear dynamic analysis of sandwich beams with viscoelastic cores, p-version finite elements for porous and functionally graded plates and shells, thermal and forced vibration, elastic stability on Winkler–Pasternak foundations, and the homogenisation of masonry walls.
+
+The new paragraph reads (Section 1, second paragraph; the suggested references are marked here by the reviewer's letters): “The finite element method is the standard tool for such analyses across structural mechanics, including the nonlinear dynamic analysis of sandwich beams with frequency-dependent viscoelastic cores (a), p-version finite elements for porous, functionally graded and nanocomposite plates and shells (b, j, l), free, forced and thermally excited vibration of functionally graded and porous beams (c, e, f, i), vibration and elastic stability of nanocomposite and porous beams, including beams on Winkler and Pasternak foundations (g, h, k), and the homogenized nonlinear analysis of in-plane loaded masonry walls (d).”
+
+Comment 2.5
+
+Response. We thank the reviewer for this suggestion, with which we agree.
+
+We have rewritten the conclusions (Section 9) as a numbered list of findings. Each item states one finding briefly, together with its main quantity and the section in which it is established.
+
+The revised conclusions (Section 9) begin with the following numbered findings:
+
+1. 2D accuracy: the operator reproduces the displacement field of the six 2D cases with 7.3–11.2% mean relative error against held-out finite-element solutions on the same mesh (Table 12).
+2. 2D cost: no 2D cost advantage is claimed. On the 441-node training meshes an efficient finite-element solve costs 0.29–0.53 s, less than the amortized training cost per sample in all six cases (Section 6.3), and the operator does not reach a 5% target in the H¹ semi-norm at any tested resolution, whereas finite-element meshes of N = 13–17 do for the smooth field of the resolution sweeps; on the random held-out samples the N = 21 finite-element error is 5.0–5.5%, against 12–25% for the operator.
+3. GPU-native finite-element solvers: the assembled, direct (cuDSS) solver solves a 1,962,801-node 2D problem in 23.68 s at 17.1 GB (from 58.54 s unoptimized).
+4. 3D accuracy and cost from one configuration: the operator's prediction on the 6,840-element production mesh, evaluated against the 950,400-element reference, has 2.73% displacement, 3.86% energy and 2.16% reaction-moment error; with accuracy and cost taken from this same configuration on one GPU, it is 297× (displacement, energy) to 665× (reaction moment) faster per sample than the cheapest finite-element mesh of matching accuracy and repays its training within about 2,600 solves.
+5. Local stresses are not reproduced to engineering accuracy; at the groove shoulders the operator's von Mises error is 12–14% when it is evaluated at the nodes of the 950,400-element reference mesh, against 19–20% for the finite-element solution on the production mesh; evaluated on the production mesh itself it is 20–21%, no better than the finite-element solution there. Its element-averaged von Mises error over the whole body is 6.0–6.3%. A mixed displacement–pressure reference confirms the von Mises values but is not converged in the full tensor at the tested levels, so the stress conclusions are restricted to von Mises and deviatoric quantities.
+6. Derived quantities are harder to reproduce than displacement, and the operator error is dominated by optimization error rather than discretization error.
+7. Physics-informed against data-driven training: against one fine reference in all seven cases (Table 26), a data-driven operator of the same architecture is more accurate in displacement, whereas the physics-informed operator is more accurate in the energy norm in all seven cases and in the stress field in all six plane cases; neither reaches the accuracy of a finite-element solve on the same mesh in displacement, H¹ semi-norm or energy.
+8. A single operator generalizes across nearby unseen resolutions; deployment far outside the training range requires training resolutions that span toward it.
+9. Refining the operator's own integration discretization at a fixed training budget does not uniformly reduce the error.
+
+They are followed by the contributions and general insights and by the limitations of the study.

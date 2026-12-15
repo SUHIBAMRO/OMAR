@@ -27316,3 +27316,9 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   2026-12-15_reply_from_Rabczuk.txt). Final files = paper/revision/submission_2026-12-13/ at commit 9b6173d
   (1_Response_to_Reviewers.pdf/.docx 26 pp, 2_Revised_manuscript_clean.pdf 50 pp, 3_..._highlighted.pdf 50 pp,
   5_LaTeX_source.zip). NEXT: Omar resubmits via the journal system himself.
+- 2026-12-16 journal reply form (one box per reviewer). Checked letter vs manuscript: every comment of R2 (1-5),
+  R3 (2 concerns), R4 (1-9) has a response; numbers verified via aux (Tables 1,7,11,12,13,14,16,25,33,34,35; Figs 2,3,
+  11,27,30; Sec 6.3,7.4,7.5,8,9; App. E). Fixed in letter (Doc rev 99): Comment 4.1 reference numbers now revised
+  [32],[33],[28],[29],[34] (original [20],[21],[16],[17],[22]); Comment 2.5 conclusions list now 9 items (new item 7
+  PI vs DD). Re-exported PDF/DOCX (26 pp). Per-reviewer plain-text replies (quotes omitted, comment titles kept):
+  submission_2026-12-13/reviewer_replies/Reviewer_{2,3,4}_reply.txt.
