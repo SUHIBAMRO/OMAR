@@ -2105,9 +2105,11 @@ this study develops for B3 itself (Section~\ref{sec:b3-assembled-direct})
 -- a first-order factor in the data-driven route's total cost, not a
 detail that training time eventually amortizes away as it does for B1.
 The data-driven B3 operator of Section~\ref{sec:pi-dd-fem-7} was trained
-on 200 finite-element solutions; with the assembled direct solver on the
-production mesh ($2.67$~s per solve, Table~\ref{tab:b3-r47-ladder}) these
-take about $533$~s.
+on 200 finite-element solutions; with torch-fem, the fastest
+finite-element solver of this study on the production mesh ($2.67$~s per
+solve, Table~\ref{tab:b3-r47-ladder}; the assembled direct cuDSS solver
+needs $10.25$~s there, Table~\ref{tab:b3-assembled-direct}), these take
+about $533$~s.
 
 \begin{figure}[htb]
 \centering
@@ -2186,15 +2188,20 @@ bilinear interpolant of the stored nodal values of $E$, $\nu$ and the
 load). Scored against this reference are the finite-element solution on
 the $N{=}21$ training mesh, the physics-informed operator (the checkpoints
 of Table~\ref{tab:engineering-qois}) and a data-driven operator with the
-same architecture, trained on the same 800 samples for the same 75,000
-optimizer steps. Of the two training recipes of
+same architecture, trained on the same 800 samples for 75,000 optimizer
+steps with batch size 8, as the physics-informed operator. The
+physics-informed checkpoints were selected by early stopping at
+$47{,}500$--$85{,}000$ steps (epochs $475$--$850$ at 100 steps per epoch);
+the selected data-driven checkpoints lie at $72{,}000$--$75{,}000$ steps.
+Of the two training recipes of
 Table~\ref{tab:pi-vs-dd}, AdamW with a one-cycle schedule had the lower
 error on 150 separate selection samples (indices 850--999, disjoint from
 the 50 evaluation samples) in all six cases and is the one reported; this
 selection rule was fixed before the evaluation. For B3, the physics-informed
 operator, the data-driven operator trained on 200 finite-element solutions
 with a relative-$L^2$ loss (the baseline of the five data-driven B3
-variants) and the finite-element solution on the $6{,}840$-element
+variants; both B3 checkpoints at $50{,}000$ iterations) and the
+finite-element solution on the $6{,}840$-element
 production mesh are scored against the $950{,}400$-element reference on
 the 10 held-out samples. Three checks precede the comparison: the
 finite-element solution on the rebuilt problem reproduces the stored
@@ -2223,10 +2230,15 @@ small against the errors compared.
   no correction for multiple testing). Time: FEM, the fastest solver of
   this study at that size, in ms for one sample (B1/B2: efficient CPU
   solver, one solve / per sample with 16 in parallel,
-  Section~\ref{sec:training-cost}; B3: assembled direct GPU solver,
+  Section~\ref{sec:training-cost}; B3: torch-fem, iterative, on the GPU,
   Table~\ref{tab:b3-r47-ladder}); operator, one inference (DDNO: same
-  architecture and cost as PINO). B3 stress quantities at the groove are
-  reported separately (Section~\ref{sec:b3-local-stress}).}
+  architecture and cost as PINO). B3: operators on the production mesh;
+  energy and reaction moment are means of the per-sample errors, whereas
+  Table~\ref{tab:b3-r47-ladder} gives pooled RMS errors for the same samples
+  (e.g.\ $3.86\%$ and $2.16\%$ for PINO instead of $4.15\%$ and $1.83\%$);
+  stress: $^{\dagger}$von Mises at the lower/upper groove shoulder
+  (Table~\ref{tab:b3-shoulders}), $^{\ddagger}$element-averaged von Mises
+  over the whole body (Section~\ref{sec:b3-local-stress}).}
 \label{tab:pi-dd-fem-7}
 \scriptsize
 \setlength{\tabcolsep}{4pt}
@@ -2258,9 +2270,9 @@ B2$\times$AB & FEM & 0.65 & 4.99 & 6.31 & 5.93 & 4.97 & 0.44 & 2.38 & 0.17/0.16 
  & PINO & 8.79 & \textbf{14.81} & \textbf{13.52} & \textbf{14.56} & 9.53 & 6.23 & \textbf{7.29} & 6.28/7.28 & 4.98 \\
  & DDNO & \textbf{3.60} & 19.34 & 23.44 & 28.43 & 14.91 & 8.10 & 18.59 & 6.48/6.88 & same \\
 \addlinespace
-B3 & FEM & 2.52 & 13.11 & 3.88 & -- & -- & -- & -- & 3.92 & 2{,}666 \\
- & PINO & 2.73 & 13.56 & 4.15 & -- & -- & -- & -- & 1.83 & 8.97 \\
- & DDNO & 2.65 & 14.02 & 5.41 & -- & -- & -- & -- & 8.47 & same \\
+B3 & FEM & 2.52 & 13.11 & 3.88 & 7.38$^{\ddagger}$ & -- & 19.7/19.2$^{\dagger}$ & -- & 3.92 & 2{,}666 \\
+ & PINO & 2.73 & 13.56 & 4.15 & 7.60$^{\ddagger}$ & -- & 21.1/19.9$^{\dagger}$ & -- & 1.83 & 8.97 \\
+ & DDNO & 2.65 & 14.02 & 5.41 & 8.06$^{\ddagger}$ & -- & 22.5/19.3$^{\dagger}$ & -- & 8.47 & same \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -2289,7 +2301,12 @@ in B3 ($13.56\%$ against $14.02\%$), and in the B3 reaction moment
 ($1.83\%$ against $8.47\%$). The plane-case reactions are mixed: the
 physics-informed operator is better in two B1 cases, the data-driven one
 on both edges of B2$\times$MR and one edge of B2$\times$NH, with no
-significant difference otherwise. The data-driven operator thus fits the
+significant difference otherwise. In the B3 von Mises stress on the
+production mesh the three methods are close, with the finite-element
+solution the most accurate: $19.2$--$19.7\%$ at the groove shoulders and
+$7.38\%$ over the whole body, against $19.9$--$21.1\%$ and $7.60\%$ for
+the physics-informed and $19.3$--$22.5\%$ and $8.06\%$ for the
+data-driven operator. The data-driven operator thus fits the
 quantity it is trained on, the displacement, more closely, while the
 energy-trained operator gives more accurate gradients, energies and
 stresses. The ranking also depends on the training recipe: with the Adam

@@ -57,9 +57,25 @@ def main():
     dd = json.load(open(os.path.join(HERE, "results_item_4_dd_rel_l2_n_200_break_even_baseline.json")))[
         "r47_production_mesh"]["fine"]
     k = ["mean_disp_rel_l2_vs_950400", "mean_H1_seminorm_rel_vs_950400", "mean_energy_rel_vs_950400"]
+    # B3 stress, production-mesh configuration, against the 950,400-element reference, same 10 samples:
+    # von Mises at the lower/upper groove shoulder (shoulder_check, "vm", "<label> on 6,840") and the
+    # element-averaged von Mises over the whole body (shoulder_elementwise, "EW <label> transfer fine", "body avg").
+    sc = open(os.path.join(HERE, "shoulder_check_2026-12-07_compact.txt")).read()
+    ew = open(os.path.join(HERE, "shoulder_elementwise_2026-12-08_compact.txt")).read()
+
+    def b3_stress(sc_label, ew_label):
+        line = [l for l in sc.splitlines() if l.startswith("SC vs FEM 950,400 ::") and f":: {sc_label} ::" in l][0]
+        lo = re.search(r"shoulder_low .*? vm ([\d.]+)", line).group(1)
+        hi = re.search(r"shoulder_high .*? vm ([\d.]+)", line).group(1)
+        body = re.search(rf"EW {re.escape(ew_label)} transfer fine ::.*body avg ([\d.]+)", ew).group(1)
+        return f"{float(body):.2f}$^{{\\ddagger}}$", f"{float(lo):.1f}/{float(hi):.1f}$^{{\\dagger}}$"
+
+    stress = {"FEM": b3_stress("FEM 6,840", "FEM 6,840"), "PINO": b3_stress("PI on 6,840", "PI"),
+              "DDNO": b3_stress("DD200 on 6,840", "DD200")}
     for src, lab, head, t in [(c, "FEM", "B3", "2{,}666"), (pi, "PINO", "", "8.97"), (dd, "DDNO", "", "same")]:
         vals = [f"{src[x] * 100:.2f}" for x in k]
-        lines.append(f"{head} & {lab} & " + " & ".join(vals) + " & -- & -- & -- & -- & "
+        body, sh = stress[lab]
+        lines.append(f"{head} & {lab} & " + " & ".join(vals) + f" & {body} & -- & {sh} & -- & "
                      + f"{src['mean_reaction_moment_y_rel_vs_950400'] * 100:.2f} & {t} \\\\")
     print("\n".join(lines))
     s3 = re.findall(r"S3 H1 N=101 vs 201 / FEM21 vs 201: (.*)", open(os.path.join(HERE, "pidd_2026-12-15_compact.txt")).read())
