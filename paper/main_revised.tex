@@ -1731,7 +1731,9 @@ B1$\times$Neo-Hookean is used above as a worked example; the same
 per-quantity required-resolution analysis was repeated for the remaining
 five cases (Table~\ref{tab:required-n}), reporting, for each quantity of
 interest and each case, the coarsest finite-element mesh reaching $5\%$
-relative error against the common $N{=}101$ reference. In every one of
+relative error against the $N{=}201$ reference of the resolution sweeps of
+\ref{app:b}, which use one smooth parametric realization of the material
+and load fields. In every one of
 the six cases, the $H^1$ semi-norm is the binding (hardest to satisfy)
 quantity, requiring a substantially finer mesh than displacement, energy,
 or the reaction/region-stress quantities -- the same derivative-based-norms-
@@ -1742,7 +1744,8 @@ statistics there.
 \begin{table}[h]
 \centering
 \caption{Coarsest finite-element mesh reaching $5\%$ relative error (vs.\
-  the common $N{=}101$ reference), per quantity of interest, all six
+  the $N{=}201$ reference, one smooth parametric field realization,
+  \ref{app:b}), per quantity of interest, all six
   cases. This sweep does not define a single reaction-resultant metric
   for B2 (unlike B1's single fully-fixed edge, B2's two symmetry edges
   each constrain only one component, so there is no one natural scalar
@@ -1775,8 +1778,12 @@ $N{=}49$), $12.38\%$ (B1$\times$MR, $N{=}49$), $9.74\%$ (B1$\times$AB,
 $N{=}49$), $10.29\%$ (B2$\times$NH, $N{=}33$), about $34\%$
 (B2$\times$MR) and $8.50\%$ (B2$\times$AB, $N{=}21$) -- and its $H^1$ error
 at the $N{=}1401$ deployment resolution has not been measured. Finite-element
-meshes of $N{=}13$--$17$ reach that target (Table~\ref{tab:required-n}) at a
-cost of well under one second per solve (Section~\ref{sec:training-cost}).
+meshes of $N{=}13$--$17$ reach that target for this field realization
+(Table~\ref{tab:required-n}) at a cost of well under one second per solve
+(Section~\ref{sec:training-cost}). On the 50 random held-out samples of
+Table~\ref{tab:pi-dd-fem-7}, whose fields are rougher, the $N{=}21$
+finite-element solution has $4.99$--$5.54\%$ $H^1$ error, against
+$12.31$--$25.07\%$ for the operator.
 No 2D cost advantage at matched accuracy is therefore claimed.
 
 \begin{figure*}[htb]
@@ -2188,11 +2195,12 @@ bilinear interpolant of the stored nodal values of $E$, $\nu$ and the
 load). Scored against this reference are the finite-element solution on
 the $N{=}21$ training mesh, the physics-informed operator (the checkpoints
 of Table~\ref{tab:engineering-qois}) and a data-driven operator with the
-same architecture, trained on the same 800 samples for 75,000 optimizer
-steps with batch size 8, as the physics-informed operator. The
-physics-informed checkpoints were selected by early stopping at
-$47{,}500$--$85{,}000$ steps (epochs $475$--$850$ at 100 steps per epoch);
-the selected data-driven checkpoints lie at $72{,}000$--$75{,}000$ steps.
+same architecture and batch size (8), trained on the same 800 samples.
+The training budgets are not equal: the data-driven operator is trained
+for a fixed 75,000 optimizer steps, and its selected checkpoints lie at
+$72{,}000$--$75{,}000$ steps, whereas the physics-informed checkpoints
+were selected by early stopping at $47{,}500$--$85{,}000$ steps (epochs
+$475$--$850$ at 100 steps per epoch).
 Of the two training recipes of
 Table~\ref{tab:pi-vs-dd}, AdamW with a one-cycle schedule had the lower
 error on 150 separate selection samples (indices 850--999, disjoint from
@@ -2238,7 +2246,10 @@ small against the errors compared.
   (e.g.\ $3.86\%$ and $2.16\%$ for PINO instead of $4.15\%$ and $1.83\%$);
   stress: $^{\dagger}$von Mises at the lower/upper groove shoulder
   (Table~\ref{tab:b3-shoulders}), $^{\ddagger}$element-averaged von Mises
-  over the whole body (Section~\ref{sec:b3-local-stress}).}
+  over the whole body (Section~\ref{sec:b3-local-stress}); the peak of
+  $\mathbf{P}$ and the 99th percentile of $\boldsymbol{\sigma}$ are defined
+  for the plane cases only, and the B3 stress conclusions are restricted to
+  von Mises and deviatoric quantities (Section~\ref{sec:b3-local-stress}).}
 \label{tab:pi-dd-fem-7}
 \scriptsize
 \setlength{\tabcolsep}{4pt}
@@ -2287,7 +2298,11 @@ physics-informed operator), with one exception: the B3 reaction moment,
 where the physics-informed operator is more accurate ($1.83\%$ against
 $3.92\%$). The peak stress of B1 lies at a corner of the clamped edge,
 where the stress is singular; there the finite-element error itself is
-$35$--$42\%$, similar to that of the physics-informed operator. Second, the
+$35$--$42\%$, similar to that of the physics-informed operator. The
+finite-element $H^1$ errors here ($4.99$--$5.54\%$ at $N{=}21$) are higher
+than on the smooth field realization of the resolution sweeps (e.g.\
+$3.19\%$ for B1$\times$NH at $N{=}21$, Table~\ref{tab:b1-b1nh-a}),
+because the random fields of the dataset are rougher. Second, the
 data-driven operator is more accurate in displacement in all seven cases
 (B1/B2: $2.77$--$6.00\%$ against $6.42$--$8.79\%$, all six significant;
 B3: $2.65\%$ against $2.73\%$; the B3 values are means over 10 samples
@@ -3301,7 +3316,10 @@ The main findings are as follows.
   less than the amortized training cost per sample in all six cases
   (Section~\ref{sec:training-cost}), and the operator does not reach a $5\%$
   target in the $H^1$ semi-norm at any tested resolution, whereas
-  finite-element meshes of $N{=}13$--$17$ do.
+  finite-element meshes of $N{=}13$--$17$ do for the smooth field of the
+  resolution sweeps; on the random held-out samples the $N{=}21$
+  finite-element error is $5.0$--$5.5\%$, against $12$--$25\%$ for the
+  operator.
 \item \emph{GPU-native finite-element solvers.} The assembled, direct
   (cuDSS) solver with analysis-phase reuse and symmetric storage solves a
   $1{,}962{,}801$-node 2D problem in $23.68$~s at $17.1$~GB (from $58.54$~s

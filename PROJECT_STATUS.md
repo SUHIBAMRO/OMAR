@@ -27304,3 +27304,11 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   (4) Caption: B3 energy/moment are per-sample means; Table 34 pooled RMS (3.86/2.16 vs 4.15/1.83 for PI).
   Rebuilt: clean/highlighted 50 pp, 0 errors; table numbering unchanged (letter unaffected); submission folder + email
   refreshed.
+- 2026-12-15 second review round (Omar), verified then fixed: (1) Table 21 (tab:required-n) caption and text said
+  "common N=101 reference" -- WRONG since the submitted version: its values match the App. B sweeps vs N=201 on ONE
+  smooth parametric field (checked B1NH H1 17, B1AB 13, B2NH 17). Fixed caption/text; Sec. 6.6, conclusion 2 and
+  Sec. 6.9 now say N=13-17 holds for that smooth field, while on the 50 random samples FEM N=21 H1 = 4.99-5.54%
+  (rougher fields; smooth field 3.19% for B1NH at N=21). (2) Sec. 6.9 now says training budgets are NOT equal
+  (DD fixed 75k, selected 72-75k; PI early stopping 47.5-85k). (3) Table 26 caption: P peak and sigma p99 defined for
+  plane cases only; B3 stress restricted to von Mises/deviatoric. Letter conclusion-2 quote updated (Doc rev 97),
+  PDF (26 pp)/DOCX re-exported; email point 3 qualified. Builds 50 pp, 0 errors. Numbering unchanged.
