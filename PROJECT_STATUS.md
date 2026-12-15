@@ -27323,3 +27323,4 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   PI vs DD). Re-exported PDF/DOCX (26 pp). Per-reviewer plain-text replies (quotes omitted, comment titles kept):
   submission_2026-12-13/reviewer_replies/Reviewer_{2,3,4}_reply.txt.
 - 2026-12-16 letter R3.1 'three parts' -> 'four parts' (4 numbered parts); Doc rev 100, PDF/DOCX re-exported.
+- 2026-12-16 Omar posted the three per-reviewer replies in the journal form (R2, R4, R3; checked complete, R3 with 'four parts'). Remaining: upload files (letter PDF rev 100, clean, highlighted, LaTeX zip) and send the review response.
