@@ -27275,3 +27275,12 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
 - 2026-12-14 18:27 pidd submitted: job 3682101 (array pidd[1-6], BatchGPU, A100, -W 08:00). Outputs /scratch/gole3157/pfem_run/revision_2026_12/pidd/<case>/; logs ~/OMAR_pidd/Practical_Examples/revision_pidd.3682101.<i>.out. When done: python -m omar_pfem.revision_pidd_compact --root /scratch/gole3157/pfem_run/revision_2026_12/pidd
 - 2026-12-14 22:48 pidd job 3682101 failed in 54 s in all 6 tasks: revision_pidd_identify did not create its out_dir (symlink FileNotFoundError). Fixed (os.makedirs); patched on cluster by sed; resubmit.
 - 2026-12-14 22:49 pidd identification OK (each material twice, none null; matches Drive download order B1 NH/MR/AB, B2 NH/MR/AB and file sizes). Cluster copy patched by sed (same fix as git). Resubmitted: job 3682268 (pidd[1-6]). Note: task 3 of the failed run landed on an A100-SXM4-40GB; accuracy job, no timing comparison, so 40/80 GB both acceptable (DD training wall-clock then not comparable across cases).
+- 2026-12-15 pidd job 3682268 DONE, all six cases, all checks S1-S4 pass (S2 reproduces paper point5 PI H1 to <=9e-8).
+  Verbatim: Practical_Examples/omar_pfem/revision_results/pidd_2026-12-15_compact.txt. Pre-registered DD choice = AdamW
+  in all 6 (lower selection error). Findings: P1 holds (FEM N=21 better than both operators in L2/H1/energy/stress
+  field/reaction in every case; FEM vs N=201: L2 0.41-0.65%, H1 4.99-5.54%, energy 5.69-6.39%). PI vs DD(AdamW), paired
+  Wilcoxon p<0.05: DD better in displacement L2 in 6/6; PI better in energy and PK1 field in 6/6, H1 in 4/6 (2 n.s.),
+  peak PK1 5/6 (1 n.s.); region Cauchy avg PI 4/6 (2 n.s.), p99 PI 3/6 (3 n.s.); reactions mixed (PI 2 B1 cases, DD on
+  B2 MR both edges + B2 NH edge0, rest n.s.). B3 (existing) same pattern: DD-N200 2.65 vs PI 2.73 disp, PI better
+  H1/energy/reaction. Peak PK1 in B1 is at the clamped corner (FEM 35-42%), excluded from P1 as pre-registered.
+  NEXT: 7-case table + text in main_revised.tex (Sec. 6.8), letter, summary table, rebuild, email draft.

@@ -1,0 +1,90 @@
+# Job 3682268 (pidd[1-6]), output of `python -m omar_pfem.revision_pidd_compact --root /scratch/gole3157/pfem_run/revision_2026_12/pidd`,
+# pasted verbatim by Omar on 15 Dec 2026 10:25. All six tasks: 0 Traceback in .err; the 2 "ABORT" hits per .out are the
+# echoed job-script lines, not aborts. Verdict lines: S1/S2 pass in all six (S2 rel. diff. <= 8.9e-8).
+## B1_arruda_boyce | NVIDIA A100-PCIE-40GB | n=50 | fine_N=201 | wall 1756 s
+   S1 True (3.8e-08) S2 True (8.9e-08) S3 True S4 True (7.8e-10)
+   DD selection (val relL2, step, train s): adam 0.1386 @75000 1379s; adamw 0.0936 @74000 1321s -> adamw
+   QoI                                      FEM        PI   DD_adam  DD_adamw       PI vs DD*
+   L2_rel                                 0.41%     7.94%     9.67%     6.00%      DD p=2.1e-04
+   H1_semi_rel                            5.31%    23.59%    36.32%    31.74%      PI p=3.4e-11
+   energy_rel                             5.69%    16.51%    40.37%    34.73%      PI p=1.8e-15
+   P_field_rel_L2                         5.04%    16.60%    46.71%    39.34%      PI p=1.8e-15
+   P_peak_rel_err                        34.95%    33.15%    58.22%    54.79%      PI p=1.8e-15
+   cauchy_region_avg_rel_err              0.72%     8.27%    16.77%    13.70%      PI p=1.5e-03
+   cauchy_region_p99_rel_err              4.74%    15.96%    23.67%    22.21%    n.s. p=1.7e-01
+   reaction_resultant_rel_err             0.15%     8.54%    14.84%     9.80%    n.s. p=1.2e-01
+   same-mesh vs stored N=21 (H1 %): PI 23.02  DD_adam 35.68  DD_adamw 31.04
+   S3 H1 N=101 vs 201 / FEM21 vs 201: 1.24/6.15  0.97/4.69  1.09/5.22  1.38/6.74  1.20/5.20
+## B1_mooney_rivlin | NVIDIA A100-SXM4-40GB | n=50 | fine_N=201 | wall 1401 s
+   S1 True (3.7e-08) S2 True (1.8e-08) S3 True S4 True (3.2e-10)
+   DD selection (val relL2, step, train s): adam 0.1479 @66000 1158s; adamw 0.0716 @75000 1133s -> adamw
+   QoI                                      FEM        PI   DD_adam  DD_adamw       PI vs DD*
+   L2_rel                                 0.50%     7.65%    12.85%     5.20%      DD p=7.5e-09
+   H1_semi_rel                            5.54%    25.07%    41.52%    28.46%    n.s. p=2.3e-01
+   energy_rel                             5.84%    18.33%    45.35%    31.51%      PI p=1.8e-15
+   P_field_rel_L2                         5.12%    18.90%    52.25%    35.66%      PI p=1.8e-15
+   P_peak_rel_err                        41.90%    43.12%    63.15%    56.77%      PI p=1.8e-15
+   cauchy_region_avg_rel_err              1.11%     6.01%    12.67%    15.98%      PI p=9.1e-08
+   cauchy_region_p99_rel_err              8.42%    11.56%    17.54%    13.06%    n.s. p=2.0e-01
+   reaction_resultant_rel_err             0.10%     6.10%    16.54%    13.66%      PI p=2.7e-06
+   same-mesh vs stored N=21 (H1 %): PI 24.20  DD_adam 40.88  DD_adamw 27.35
+   S3 H1 N=101 vs 201 / FEM21 vs 201: 1.41/6.58  1.09/4.85  1.18/5.40  1.44/6.77  1.30/5.50
+## B1_neo_hookean | NVIDIA A100-SXM4-40GB | n=50 | fine_N=201 | wall 1361 s
+   S1 True (3.8e-08) S2 True (2.4e-08) S3 True S4 True (9.6e-10)
+   DD selection (val relL2, step, train s): adam 0.2227 @70000 1093s; adamw 0.0705 @75000 1118s -> adamw
+   QoI                                      FEM        PI   DD_adam  DD_adamw       PI vs DD*
+   L2_rel                                 0.48%     6.42%    15.65%     5.35%      DD p=1.6e-04
+   H1_semi_rel                            5.54%    23.32%    50.75%    27.06%    n.s. p=5.2e-02
+   energy_rel                             5.95%    15.50%    53.68%    30.26%      PI p=1.8e-15
+   P_field_rel_L2                         5.35%    16.14%    62.32%    35.27%      PI p=1.8e-15
+   P_peak_rel_err                        40.80%    37.71%    58.68%    52.68%      PI p=2.5e-14
+   cauchy_region_avg_rel_err              1.07%     5.42%    23.77%    15.37%      PI p=6.7e-08
+   cauchy_region_p99_rel_err              7.77%    13.10%    19.76%    13.71%    n.s. p=8.7e-01
+   reaction_resultant_rel_err             0.14%     4.71%    38.65%     9.48%      PI p=9.5e-04
+   same-mesh vs stored N=21 (H1 %): PI 22.71  DD_adam 50.38  DD_adamw 26.01
+   S3 H1 N=101 vs 201 / FEM21 vs 201: 1.37/6.51  1.08/4.92  1.18/5.44  1.44/6.84  1.32/5.58
+## B2_arruda_boyce | NVIDIA A100-SXM4-40GB | n=50 | fine_N=201 | wall 4323 s
+   S1 True (6.2e-08) S2 True (3.2e-08) S3 True S4 True (9.8e-10)
+   DD selection (val relL2, step, train s): adam 0.4167 @72000 1174s; adamw 0.0477 @75000 1167s -> adamw
+   QoI                                      FEM        PI   DD_adam  DD_adamw       PI vs DD*
+   L2_rel                                 0.65%     8.79%    28.08%     3.60%      DD p=4.5e-13
+   H1_semi_rel                            4.99%    14.81%   121.08%    19.34%      PI p=3.5e-10
+   energy_rel                             6.31%    13.52%   166.16%    23.44%      PI p=1.8e-15
+   P_field_rel_L2                         5.93%    14.56%   214.39%    28.43%      PI p=1.8e-15
+   P_peak_rel_err                         4.97%     9.53%   178.72%    14.91%    n.s. p=1.4e-01
+   cauchy_region_avg_rel_err              0.44%     6.23%   110.48%     8.10%    n.s. p=4.4e-01
+   cauchy_region_p99_rel_err              2.38%     7.29%   278.00%    18.59%      PI p=3.0e-05
+   reaction_resultant_rel_err_edge0       0.17%     6.28%    96.25%     6.48%    n.s. p=3.7e-01
+   reaction_resultant_rel_err_edge1       0.16%     7.28%    76.03%     6.88%    n.s. p=2.1e-01
+   same-mesh vs stored N=21 (H1 %): PI 13.30  DD_adam 121.61  DD_adamw 18.42
+   S3 H1 N=101 vs 201 / FEM21 vs 201: 1.12/5.82  0.78/4.11  0.86/4.57  0.97/5.07  0.92/4.88
+## B2_mooney_rivlin | NVIDIA A100-SXM4-80GB | n=50 | fine_N=201 | wall 3618 s
+   S1 True (5.9e-08) S2 True (1.3e-09) S3 True S4 True (7.1e-10)
+   DD selection (val relL2, step, train s): adam 0.8090 @44000 1109s; adamw 0.0377 @75000 1060s -> adamw
+   QoI                                      FEM        PI   DD_adam  DD_adamw       PI vs DD*
+   L2_rel                                 0.65%     7.34%    71.48%     3.10%      DD p=8.9e-15
+   H1_semi_rel                            4.99%    12.31%   102.95%    18.04%      PI p=1.8e-15
+   energy_rel                             6.38%    12.98%   115.82%    21.88%      PI p=1.8e-15
+   P_field_rel_L2                         6.35%    15.30%   133.21%    27.54%      PI p=1.8e-15
+   P_peak_rel_err                         5.58%     7.72%    46.95%    13.43%      PI p=5.9e-03
+   cauchy_region_avg_rel_err              0.48%     6.04%    40.83%     7.36%    n.s. p=4.8e-01
+   cauchy_region_p99_rel_err              3.02%     5.52%    42.81%    17.50%      PI p=3.0e-07
+   reaction_resultant_rel_err_edge0       0.17%    10.93%    44.60%     5.60%      DD p=3.4e-06
+   reaction_resultant_rel_err_edge1       0.16%    12.74%    39.60%     4.38%      DD p=4.9e-12
+   same-mesh vs stored N=21 (H1 %): PI 10.47  DD_adam 102.98  DD_adamw 16.96
+   S3 H1 N=101 vs 201 / FEM21 vs 201: 1.09/5.75  0.79/4.16  0.84/4.50  0.94/4.98  0.91/4.85
+## B2_neo_hookean | NVIDIA A100-SXM4-40GB | n=50 | fine_N=201 | wall 4393 s
+   S1 True (6.3e-08) S2 True (7.4e-08) S3 True S4 True (9.7e-10)
+   DD selection (val relL2, step, train s): adam 0.0800 @48000 1167s; adamw 0.0420 @72000 1151s -> adamw
+   QoI                                      FEM        PI   DD_adam  DD_adamw       PI vs DD*
+   L2_rel                                 0.65%     7.88%     6.30%     2.77%      DD p=3.6e-15
+   H1_semi_rel                            5.00%    13.52%    33.35%    17.97%      PI p=3.1e-12
+   energy_rel                             6.39%    13.16%    47.86%    22.19%      PI p=1.8e-15
+   P_field_rel_L2                         6.34%    15.34%    65.38%    28.65%      PI p=1.8e-15
+   P_peak_rel_err                         5.40%     7.59%    29.16%    13.40%      PI p=3.7e-03
+   cauchy_region_avg_rel_err              0.44%     5.25%    14.95%     9.15%      PI p=3.3e-03
+   cauchy_region_p99_rel_err              2.97%     6.29%    42.47%    19.81%      PI p=6.4e-06
+   reaction_resultant_rel_err_edge0       0.17%     9.52%    10.71%     7.55%      DD p=3.3e-03
+   reaction_resultant_rel_err_edge1       0.16%     7.92%    11.50%     6.53%    n.s. p=3.7e-01
+   same-mesh vs stored N=21 (H1 %): PI 11.81  DD_adam 32.90  DD_adamw 16.91
+   S3 H1 N=101 vs 201 / FEM21 vs 201: 1.10/5.78  0.79/4.16  0.85/4.55  0.95/5.02  0.92/4.88
