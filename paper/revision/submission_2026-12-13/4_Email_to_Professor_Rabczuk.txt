@@ -1,24 +1,29 @@
-Subject: Revision CAS-D-26-02380 -- results for points (a)-(d) and the 43,400-element check
+Subject: Revision CAS-D-26-02380 -- your points of 14 December and the seven-case PINO/DDNO/FEM table
 
 Dear Professor Rabczuk,
 
-Thank you for your reply of 11 December. I have carried out all the checks you asked for.
+Thank you for your comments of 14 December. I have addressed all of them as follows.
 
-(a) Efficient CPU and GPU implementations on identical problems and meshes. All solvers were timed in one job on one node (AMD EPYC 7F52, 16 cores; NVIDIA A100 40 GB).
-- 2D problems (six cases, N = 13, 17, 21): the efficient CPU solver (vectorised element kernels, sparse assembly, SuperLU) gives the same solution to round-off and is faster than our GPU batched solver in every case: 195-533 ms per sample against 1,105-1,911 ms at batch size 1, and 12-34 ms per sample with 16 parallel solves against 125-931 ms at batch size 128. Against this CPU solver the operator's training costs more than one solve in all six cases, and the break-even rises to about 6,800-79,000 instances.
-- Large 2D problem (N = 401-1401, up to 3.9 million unknowns): the assembled direct GPU solver (cuDSS) is faster than the same algorithm with MKL PARDISO on the 16 CPU cores at every size, but only by 1.2-1.5 times.
-On the small 2D meshes the GPU solver compared is our batched solver, which is built for many small problems; the assembled direct GPU solver was compared on the large problems, so the tables are described as efficient CPU and GPU implementations rather than as the fastest possible ones.
-I have added both comparisons as new tables and corrected every statement that relied on the slow CPU solver. The 3D result is not affected, because it compares the operator with finite elements on the same GPU.
+1. Figure 14 (now Figure 11) is redrawn with the three GPU solvers: the assembled direct cuDSS solver, torch-fem and our matrix-free solver. All three are timed at matched FP64 precision, so the figure now uses the same runs as the table (now Table 14), which lists time and memory for all three. The cuDSS solver needs 23.68 s and 17.1 GB at about 3.9 million unknowns. It is 4.2-5.7 times faster than torch-fem and needs 3.9-4.1 times less memory.
 
-(b) Arruda-Boyce is kept, and Section 2.4 states that the form used is intrinsically two-dimensional and not the plane-strain reduction of the three-dimensional law.
+2. The speed comparisons at 441 nodes are removed as tables and figures (former Table 14, three figures and the corresponding appendix tables). Section 6.3 keeps one side paragraph that lists the original CPU reference (25.4-61.7 s per sample), the efficient CPU solver (0.29-0.53 s for one sample, 18-34 ms per sample with 16 in parallel) and the GPU-batched solver (1.5-1.9 s at batch size 1, 0.90-0.93 s at batch size 128). Table 13 now contains only the training cost and the inference time. The CPU-GPU comparison at large sizes is kept (Table 16): there the GPU is faster, by 1.20-1.49 times.
 
-(c) Mixed displacement-pressure reference. I computed a Taylor-Hood (quadratic displacement, linear pressure) reference for three held-out samples at four levels of refinement, up to 2.37 million unknowns. Before the runs I fixed the convergence criterion: a change below 10% in both the pressure and the full tensor between the two finest levels at both shoulders. The pressure meets it (at most 8.8%), but the full tensor does not at the upper shoulder (10.8% for two of the three samples), so I do not regard the mixed reference as converged. It does confirm the von Mises values: the 950,400-element reference agrees with it within 6.2-9.9% in von Mises, while the full tensors differ by 29-81%, almost entirely in the pressure. Following your alternative, the manuscript now states this limitation and restricts the stress conclusions to von Mises and deviatoric quantities.
+3. Table 23 is removed. The text now states that the operator does not reach 5% in the H1 semi-norm at any tested resolution, whereas finite-element meshes of N = 13-17 do, so no 2D cost advantage is claimed. The abstract, discussion and conclusions are changed accordingly.
 
-(d) The quadratic (20-node) reference is included and is used as an independent check in Sections 7.4 and 7.5.
+4. Local stresses: the text now states that the 12-14% shoulder error requires evaluating the operator at the 979,700 nodes of the 950,400-element reference mesh. One such inference takes 950.9 ms, against 9.01 ms on the production mesh (both measured in one run on an A100 80 GB). On the production mesh itself the operator's error is 19.9-21.1%, no better than that of the finite-element solution there (19.2-19.7%).
 
-Convergence of the 43,400-element reference. It differs from the 950,400-element mesh by 1.3-1.6%, which is comparable to the operator's own errors, so it is not converged enough for the matching. I have therefore re-based the comparison on the 950,400-element mesh, with the quadratic reference as a check (the two agree to 0.2%). Against it the operator has 2.7% displacement, 3.9% energy and 2.2% reaction-moment error. The cheapest finite-element mesh of matching accuracy is the same production mesh for displacement and energy, so the speed-up stays at about 300 times (and 665 times for the reaction moment); the break-even is about 2,600 solves.
+Seven-case table (new Table 26, Section 6.9). PINO, DDNO and the finite-element solution on the same mesh are scored against one independent fine reference.
+- For B1/B2, each of the 50 held-out samples is solved again on a nested N = 201 mesh. The DDNO has the same architecture, is trained on the same 800 samples for the same 75,000 steps, and was selected on 150 separate samples. Of the two training recipes, AdamW with a one-cycle schedule was selected in all six cases.
+- For B3, the operators and the 6,840-element finite-element solution are scored against the 950,400-element reference.
+- The quantities are displacement, H1, energy, stress field, peak and regional stress, and reactions. Before the run I fixed the selection rule and a paired significance test.
 
-Both versions of the manuscript (clean and with changes highlighted) and the response letter are ready, without placeholders or internal notes. I attach them for your review before resubmission.
+The results:
+(i) On the same mesh, the finite-element solution is more accurate than both operators in every case, with one exception: the B3 reaction moment, where PINO is more accurate (1.8% against 3.9%). In 2D the finite-element error is 0.4-0.7% in displacement and 5.0-5.5% in H1. In 2D the fastest solver is the efficient CPU solver (0.29-0.53 s per sample); for B3 it is cuDSS (2.67 s).
+(ii) DDNO is more accurate in displacement in all seven cases (2D: 2.8-6.0% against 6.4-8.8%; B3: 2.65% against 2.73%).
+(iii) PINO is more accurate in energy in all seven cases and in the stress field in all six plane cases (energy 13-18% against 22-35%), and in the B3 reaction moment (1.8% against 8.5%).
+So both of your observations hold: DDNO fits the displacement, the quantity it is trained on, more closely, while PINO is more accurate in gradients, energies and stresses. The ranking also depends on the recipe: with the Adam schedule used for PINO, DDNO is less accurate than PINO in every quantity and case except one displacement.
+
+The updated versions of the manuscript (clean and with changes highlighted), the response letter and the LaTeX source are attached.
 
 Kind regards,
 Omar Amro
