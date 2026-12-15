@@ -65,11 +65,9 @@ Response. We thank the reviewer for this careful correction, with which we agree
 
 To explain the implications, we have added a table that gives the small-strain effective moduli of the implemented models:
 
-| Model | Effective shear modulus | Effective Lamé constant | At nominal ν = 0.3 |
-| --- | --- | --- | --- |
-| Neo-Hookean | μ | λ | E, ν = 0.30 |
-| Mooney–Rivlin | 1.5 μ | λ + μ | 1.51 E, ν = 0.31 |
-| Arruda–Boyce (2D) | 1.09 μ | λ − 0.42 μ | 1.05 E, ν = 0.25 |
+- Neo-Hookean: effective shear modulus μ, effective Lamé constant λ; at nominal ν = 0.3: E, ν = 0.30.
+- Mooney–Rivlin: effective shear modulus 1.5 μ, effective Lamé constant λ + μ; at nominal ν = 0.3: 1.51 E, ν = 0.31.
+- Arruda–Boyce (2D): effective shear modulus 1.09 μ, effective Lamé constant λ − 0.42 μ; at nominal ν = 0.3: 1.05 E, ν = 0.25.
 
 The comparison between the operator and the finite element solution is unaffected, because both minimise the same energy. Comparisons across materials are not stiffness-matched, and the revised text now states this with these values.
 
