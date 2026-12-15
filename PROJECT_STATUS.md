@@ -27312,3 +27312,7 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   (DD fixed 75k, selected 72-75k; PI early stopping 47.5-85k). (3) Table 26 caption: P peak and sigma p99 defined for
   plane cases only; B3 stress restricted to von Mises/deviatoric. Letter conclusion-2 quote updated (Doc rev 97),
   PDF (26 pp)/DOCX re-exported; email point 3 qualified. Builds 50 pp, 0 errors. Numbering unchanged.
+- 2026-12-15 21:30 PROFESSOR RABCZUK APPROVED: "Perfect. Let's resubmit." (paper/revision/correspondence/
+  2026-12-15_reply_from_Rabczuk.txt). Final files = paper/revision/submission_2026-12-13/ at commit 9b6173d
+  (1_Response_to_Reviewers.pdf/.docx 26 pp, 2_Revised_manuscript_clean.pdf 50 pp, 3_..._highlighted.pdf 50 pp,
+  5_LaTeX_source.zip). NEXT: Omar resubmits via the journal system himself.
