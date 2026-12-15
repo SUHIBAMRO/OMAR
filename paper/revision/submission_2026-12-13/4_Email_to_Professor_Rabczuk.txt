@@ -21,7 +21,7 @@ The results:
 (i) On the same mesh, the finite-element solution is more accurate than both operators in every case, with one exception: the B3 reaction moment, where PINO is more accurate (1.8% against 3.9%). In 2D the finite-element error is 0.4-0.7% in displacement and 5.0-5.5% in H1. In 2D the fastest solver is the efficient CPU solver (0.29-0.53 s per sample); for B3 it is torch-fem (2.67 s; cuDSS needs 10.25 s on this mesh).
 (ii) DDNO is more accurate in displacement in all seven cases (2D: 2.8-6.0% against 6.4-8.8%; B3: 2.65% against 2.73%).
 (iii) PINO is more accurate in energy in all seven cases and in the stress field in all six plane cases (energy 13-18% against 22-35%), and in the B3 reaction moment (1.8% against 8.5%). In the B3 von Mises stress the three are close (shoulders: FEM 19.2-19.7%, PINO 19.9-21.1%, DDNO 19.3-22.5%).
-So both of your observations hold: DDNO fits the displacement, the quantity it is trained on, more closely, while PINO is more accurate in gradients, energies and stresses. The ranking also depends on the recipe: with the Adam schedule used for PINO, DDNO is less accurate than PINO in every quantity and case except one displacement.
+So both of your observations hold: DDNO fits the displacement, the quantity it is trained on, more closely, while PINO is more accurate in energies and, in the plane cases, in stresses. The ranking also depends on the recipe: with the Adam schedule used for PINO, DDNO is less accurate than PINO in every quantity and case except one displacement.
 
 The updated manuscript (clean and with changes highlighted) and the response letter are attached.
 
