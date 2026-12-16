@@ -244,6 +244,7 @@ def bench(cls, device="cuda", levels=(2, 3, 4, 6, 8), n_samples=25, batch_sizes=
     solutions are compared with scikit-fem's (agreement to 1e-6 required)."""
     import torch
     from omar_pfem.verification_agent import gpu_fem_assessment as GA
+    os.makedirs(OUT, exist_ok=True)          # 16 Dec: missing on the first cluster run (job 3713347)
     path = os.path.join(OUT, f"bench_{cls}.json")
     R = json.load(open(path)) if os.path.exists(path) else {"class": cls, "rows": []}
     done = {(r["impl"], r["n"], r.get("batch", 1)) for r in R["rows"]}
