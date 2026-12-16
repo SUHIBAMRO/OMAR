@@ -140,6 +140,13 @@ CLASSES = {
                        "description": _beam_hole, "main": ("r", "ty"),
                        "text": "cantilever 20 x 4 with a circular hole of radius r at (xc, 2), clamped at x = 0, transverse traction ty at x = 20 (bending), E = 50 (4 Dec)"},
 }
+# 16 Dec: classes drawn by class_generator.py, registered from their saved specifications (also in
+# spawned worker processes)
+try:
+    from omar_pfem.verification_agent import class_generator as _CG
+    CLASSES.update(_CG.registered())
+except Exception:                                   # noqa: BLE001
+    pass
 
 
 def sample(cls, n, seed):

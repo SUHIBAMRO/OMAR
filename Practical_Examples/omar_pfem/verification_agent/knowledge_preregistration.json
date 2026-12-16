@@ -1,0 +1,16 @@
+{
+ "name": "Round M: does the agent's memory improve its decisions on unseen problems? (reply of Professor Rabczuk of 5 Dec 2026, point 4)",
+ "frozen_utc": "2026-12-16T13:30:00",
+ "status": "frozen after drawing the 16 generated classes (class_generator.py draw 16 --seed 0; geometry only, checked to mesh) and before any of their data (pilots, references, coarse FEM) was generated; the leave-one-out test on the eight hand-written classes (knowledge.experiment) was run before freezing and is exploratory, not part of this round",
+ "memory": "knowledge_base.jsonl (knowledge.py build): coarse-FEM records of every class (full-QoI errors per level, CPU seconds), neural-operator records, pre-registered predictions with outcomes, implementation lessons",
+ "decision": "the FEM level (2, 3, 4, 6, 8) for a prescribed accuracy: the coarsest level whose error, predicted as the geometric mean over the three nearest classes (problem features of knowledge.features, standardised Euclidean distance) of the error at that level, is at or below the target; level 8 if none qualifies",
+ "protocol": "the 16 generated classes in the order drawn; quantities rel_L2, rel_H1, energy, stress_L2; targets 1e-2, 3e-3, 1e-3 (192 decisions). Three agents: growing memory (all hand-written classes and every earlier generated class), frozen memory (the eight hand-written classes only), no memory (level 8 always, the most expensive coarse level). A miss is a chosen level whose actual mean test error exceeds the target; regret is the CPU seconds of the chosen level over those of the cheapest level that meets the target (decisions with a miss or with no level meeting the target are left out of the regret).",
+ "hypotheses_and_predictions": {
+  "M1_misses": "The growing-memory agent misses the target in at most 15% of the 192 decisions.",
+  "M2_cost": "Its mean regret is at most 1.5, while the no-memory agent's mean regret is at least 2.",
+  "M3_learning": "Its miss rate on the second half of the sequence (classes 9-16) is no larger than on the first half (classes 1-8).",
+  "M4_growing_vs_frozen": "Its miss rate over all 192 decisions is no larger than the frozen-memory agent's.",
+  "M5_default": "The no-memory agent misses at least 30% of the decisions (level 8 is too coarse for the stricter targets on the derivative quantities)."
+ },
+ "scoring": "each hypothesis TRUE or FALSE as stated; a generated class without a verified reference (pilot criterion not met at levels 16 and 32) is reported and left out; any change after a result is seen is reported as post hoc"
+}
