@@ -13,5 +13,11 @@
   "F5_fastest": "At level 8 (the largest of these problems, about 2-25 thousand unknowns), the fastest implementation per sample is fast_p2_cudss with batch 25 on every class.",
   "F6_breakeven": "With the fastest FEM of this round at each matched level, the break-even number of queries of the most accurate neural operator of 3-5 Dec (against the fastest FEM of those runs) grows by at least a factor of 3 on at least 6 of the 8 classes."
  },
- "scoring": "each hypothesis TRUE or FALSE as stated; any change after a result is seen is reported as post hoc"
+ "scoring": "each hypothesis TRUE or FALSE as stated; any change after a result is seen is reported as post hoc",
+ "post_hoc_after_job_3713708": {
+  "date": "2026-12-16",
+  "what_happened": "first complete run (job 3713708, after job 3713347 failed on a missing output folder): every fast_p2_cudss solve failed on an import (omar_pfem.assembled_direct_solver and its import chain were not in the bundle; the exception was swallowed, so 'solved 0' and meaningless times); fast_p2_cpu agreed with scikit-fem on classes A, B, D-G (<= 4.7e-5) but returned unconverged fields on C (0.8) and H (0.3), because Newton did not check convergence and its Armijo line search on the residual norm stalled on these bending problems (the first full step raises the residual before quadratic convergence).",
+  "changes": "implementation only, hypotheses and measures unchanged: (1) cudss_newton.py, a verbatim copy of the tested Newton-cuDSS loop, inside the verification agent; (2) Newton raises on non-convergence, so the registered fallback to 2, 4, 8 load steps takes effect; (3) full Newton steps, backtracking only on inverted elements; (4) quadrature order 6 (the scikit-fem levels' rule; with order 4 the curved-hole class H differed from scikit-fem by 1.6e-5 at level 2, now 2e-14); (5) exceptions are recorded; (6) output in fem_fast_runs_v2; the whole benchmark is repeated in one job (same-node comparisons).",
+  "status": "these changes were made after seeing the v1 result and are post hoc for the implementation; the hypotheses F1-F6 are scored on the repeated run"
+ }
 }

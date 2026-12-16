@@ -1,0 +1,9 @@
+fem_fast v1, job 3713708 (16 Dec 2026, 21:08-22:07), compact output pasted by Omar; summary (full paste in the chat):
+- skfem_pardiso_cpu (4 load steps), s/sample, levels 2..8: A 0.143..0.603; B 0.154..0.599; C 0.216..0.963; D 0.220..1.109; E 0.208..1.357; F 0.154..0.738; G 0.150..0.612; H 0.172..0.646
+- torchfem_direct: 0.58..0.87 s/sample at all levels (max rel diff to skfem up to 2.0e-3, H level 2)
+- tensormesh_newton_cudss: 0.21..0.39 s/sample (max rel diff up to 3.3e-4, H level 3)
+- fast_p2_cpu (1 load step, Armijo on residual norm, NO convergence check, order 4): 0.011..0.25 s/sample;
+  agrees with skfem on A, B, D, E, F, G (max rel diff 4.7e-5, D level 2); WRONG on C (0.80-0.85) and H (0.27-0.30): unconverged
+- fast_p2_cudss, batches 1/5/25: solved 0 at every level and class (import of omar_pfem.assembled_direct_solver failed: module not in the bundle;
+  exception swallowed); the times (~1.7e-4 / 4.5e-5 / 2e-5 s) are the cost of the failing call only, not solves
+Consequence: implementation fixed (post hoc, see fem_fast_preregistration.json "post_hoc_after_job_3713708"); whole benchmark repeated as fem_fast_v2.
