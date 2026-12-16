@@ -13,7 +13,7 @@ references. Factors:
                 mlp_deep     MLP [2, 64, 64, 64, 2], tanh
                 mlp_shallow  MLP [2, 256, 2], tanh
                 rff_shallow  random Fourier features (64, sigma 1 / L) + MLP [128, 256, 2], tanh
-  integration   the triangular-grid quadrature of kinn.py on a P2 mesh of level n_mesh (24, 48, 96)
+  integration   the triangular-grid quadrature of kinn.py on a P2 mesh of level n_mesh (44, 88, 132)
                 with 3 points per triangle (order 2) or 6 (order 4)
   optimiser     adam_lbfgs   Adam 1e-3 for 2,000 iterations, then L-BFGS (kinn.py, the paper)
                 lbfgs        L-BFGS from the start (strong Wolfe line search, history 50)
@@ -105,7 +105,7 @@ def setup(problem, n_mesh, order, device):
     return S
 
 
-def run(problem, arch, opt, n_mesh=48, order=2, seed=0, device="cuda", budget=TIME_BUDGET, log=print):
+def run(problem, arch, opt, n_mesh=88, order=2, seed=0, device="cuda", budget=TIME_BUDGET, log=print):
     import torch
     from omar_pfem.verification_agent import kinn as K
     tag = f"{problem}_{arch}_{opt}_m{n_mesh}_o{order}_s{seed}"
@@ -250,15 +250,16 @@ def run(problem, arch, opt, n_mesh=48, order=2, seed=0, device="cuda", budget=TI
     return res
 
 
-DESIGN = (   # (arch, opt, n_mesh, order): the paper's setting first, then one factor at a time, then shallow x fine
-    ("kan_paper", "adam_lbfgs", 48, 2),
-    ("kan_paper", "lbfgs", 48, 2), ("kan_paper", "adam_cos", 48, 2),
-    ("kan_paper", "adam_lbfgs", 24, 2), ("kan_paper", "adam_lbfgs", 96, 2), ("kan_paper", "adam_lbfgs", 48, 4),
-    ("kan_shallow", "adam_lbfgs", 48, 2), ("mlp_deep", "adam_lbfgs", 48, 2), ("mlp_shallow", "adam_lbfgs", 48, 2),
-    ("rff_shallow", "adam_lbfgs", 48, 2),
-    ("kan_shallow", "lbfgs", 96, 4), ("mlp_shallow", "lbfgs", 96, 4), ("rff_shallow", "lbfgs", 96, 4),
-    ("kan_shallow", "newton", 96, 4), ("mlp_shallow", "newton", 48, 2),
-    ("kan_shallow", "lbfgs", 24, 2), ("mlp_shallow", "lbfgs", 24, 2),
+DESIGN = (   # (arch, opt, n_mesh, order): the setting of 30 Nov first (level 88, about 80,000 points as in the
+             # paper's ~75,000), then one factor at a time, then shallow networks with fine / coarse integration
+    ("kan_paper", "adam_lbfgs", 88, 2),
+    ("kan_paper", "lbfgs", 88, 2), ("kan_paper", "adam_cos", 88, 2),
+    ("kan_paper", "adam_lbfgs", 44, 2), ("kan_paper", "adam_lbfgs", 132, 2), ("kan_paper", "adam_lbfgs", 88, 4),
+    ("kan_shallow", "adam_lbfgs", 88, 2), ("mlp_deep", "adam_lbfgs", 88, 2), ("mlp_shallow", "adam_lbfgs", 88, 2),
+    ("rff_shallow", "adam_lbfgs", 88, 2),
+    ("kan_shallow", "lbfgs", 132, 4), ("mlp_shallow", "lbfgs", 132, 4), ("rff_shallow", "lbfgs", 132, 4),
+    ("kan_shallow", "newton", 88, 4), ("mlp_shallow", "newton", 88, 4),
+    ("kan_shallow", "lbfgs", 44, 2), ("mlp_shallow", "lbfgs", 44, 2),
 )
 
 
@@ -300,7 +301,7 @@ if __name__ == "__main__":
     ap.add_argument("problem", nargs="?")
     ap.add_argument("arch", nargs="?")
     ap.add_argument("opt", nargs="?")
-    ap.add_argument("--n_mesh", type=int, default=48)
+    ap.add_argument("--n_mesh", type=int, default=88)
     ap.add_argument("--order", type=int, default=2)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--device", default="cuda")

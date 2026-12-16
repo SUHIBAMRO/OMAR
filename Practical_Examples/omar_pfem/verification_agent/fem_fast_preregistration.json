@@ -1,0 +1,17 @@
+{
+ "name": "Round F: an optimised GPU-native P2 solver for the platform problems and the fastest reliable FEM at a prescribed accuracy (reply of Professor Rabczuk of 5 Dec 2026, point 3)",
+ "frozen_utc": "2026-12-16T13:15:00",
+ "status": "frozen before any GPU run of fem_fast.py; CPU checks only (agreement with scikit-fem 2e-11 and 1e-10 on classes G and A, tangent against finite differences 1e-8; CPU smoke benchmark on 3 samples of class G at level 3)",
+ "survey": "fem_fast_survey.md: GPU-native FEM software found by a literature and software search on 16 Dec, with the published performance claims and whether each can run on the TU Ilmenau cluster (no internet; packages only as uploaded wheels)",
+ "implementations": "scikit-fem + PARDISO (CPU, 4 load steps; the reference implementation of the platform), torch-fem direct, TensorMesh + cuDSS (analysis redone every Newton iteration), fast_p2_cpu (this module's discretisation, PARDISO, 1 load step + line search), fast_p2_cudss with batch sizes 1, 5 and 25 (block-diagonal, analysis once per load step)",
+ "measures": "seconds per sample (excluding the first sample or group, which is the warm-up), the largest relative difference to scikit-fem's solution, Newton iterations, load steps, cuDSS phase times",
+ "hypotheses_and_predictions": {
+  "F1_correct": "Every fast_p2 solution agrees with scikit-fem's to a relative difference below 1e-6 on every sample, class and level.",
+  "F2_cpu": "fast_p2_cpu is at least 2 times faster than scikit-fem + PARDISO at every level of every class.",
+  "F3_gpu_single": "fast_p2_cudss with batch 1 is faster than torch-fem direct and than TensorMesh + cuDSS at every level of every class.",
+  "F4_batch": "fast_p2_cudss with batch 25 is at least 5 times faster per sample than with batch 1 at levels 2-4 on every class, because the single small problems do not fill the GPU.",
+  "F5_fastest": "At level 8 (the largest of these problems, about 2-25 thousand unknowns), the fastest implementation per sample is fast_p2_cudss with batch 25 on every class.",
+  "F6_breakeven": "With the fastest FEM of this round at each matched level, the break-even number of queries of the most accurate neural operator of 3-5 Dec (against the fastest FEM of those runs) grows by at least a factor of 3 on at least 6 of the 8 classes."
+ },
+ "scoring": "each hypothesis TRUE or FALSE as stated; any change after a result is seen is reported as post hoc"
+}

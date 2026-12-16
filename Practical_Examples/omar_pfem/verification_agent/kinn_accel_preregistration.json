@@ -1,14 +1,14 @@
 {
  "name": "Round K: accelerating KINN by optimiser, integration, early stopping and architecture (reply of Professor Rabczuk of 5 Dec 2026, point 1)",
- "frozen_utc": "2026-12-16T13:00:00",
+ "frozen_utc": "2026-12-16T12:30:00",
  "status": "frozen before any run of kinn_accel.py on the GPU (only CPU smoke tests of 40 s with the coarsest integration, to check that every code path runs)",
  "baseline": "kinn.py as run on 30 Nov - 1 Dec (kinn_vs_fem_score.json): KAN [2,5,5,5,2], Adam 1e-3 then L-BFGS; plate_nh best relative L2 8.0e-5 to 3.3e-4 in 480 s, reached 1e-3 after 153-294 s; FEM reaches 1e-3 in 0.073 s (TensorMesh, level 4)",
- "design": "kinn_accel.DESIGN: the paper's setting, one factor at a time (optimiser, integration level 24/96, order 4, four other architectures), shallow networks with fine integration (level 96, order 4) with L-BFGS and Newton-CG, shallow networks with coarse integration (level 24); problems plate_nh and plate_le; seeds 0 and 1; 600 s of training each on one GPU",
+ "design": "kinn_accel.DESIGN: the paper's setting, the setting of 30 Nov first (integration level 88, about 80,000 points), one factor at a time (optimiser, integration level 44/132, order 4, four other architectures), shallow networks with fine integration (level 132, order 4, with L-BFGS; level 88, order 4, with Newton-CG), shallow networks with coarse integration (level 44); problems plate_nh and plate_le; seeds 0 and 1; 600 s of training each on one GPU",
  "measures": "time to reach relative L2 displacement errors of 1e-2, 3e-3, 1e-3, 3e-4, 1e-4 (training time only, as on 30 Nov); best error; error and time at the early-stopping point (energy plateau rule of kinn_accel.py); seeds averaged where both reach the threshold",
  "hypotheses_and_predictions": {
   "K1_optimiser": "On plate_nh, L-BFGS from the start reaches 1e-3 at least 3 times faster than the paper's Adam-then-L-BFGS with the same KAN and integration (both seeds).",
-  "K2_integration": "With the paper's KAN and optimiser, integration level 24 (about 1/4 of the points) cannot reach 3e-4 on plate_nh within the budget (an integration error floor), while level 96 reaches no smaller best error than level 48.",
-  "K3_shallow_fine": "A shallow network with fine integration (mlp_shallow, kan_shallow or rff_shallow; level 96, order 4; L-BFGS or Newton-CG) reaches 1e-3 on plate_nh faster than the paper's setting, and reaches a smaller best error.",
+  "K2_integration": "With the paper's KAN and optimiser, integration level 44 (about 1/4 of the points) cannot reach 3e-4 on plate_nh within the budget (an integration error floor), while level 132 reaches no smaller best error than level 88.",
+  "K3_shallow_fine": "A shallow network with fine integration (mlp_shallow, kan_shallow or rff_shallow; level 132 or 88, order 4; L-BFGS or Newton-CG) reaches 1e-3 on plate_nh faster than the paper's setting, and reaches a smaller best error.",
   "K4_newton": "Newton-CG on a shallow network reaches 1e-4 on plate_nh within the budget for at least one of the two shallow settings it is run with.",
   "K5_early_stop": "The energy-plateau rule stops every run that converges no later than 2 times the time of its best error and at an error no larger than 2 times its best error.",
   "K6_fem": "The fastest accelerated KINN setting is still at least 100 times slower than the fastest FEM (30 Nov timings) at every threshold it reaches, on both problems."

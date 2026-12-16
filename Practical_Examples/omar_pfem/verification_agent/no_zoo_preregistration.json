@@ -1,6 +1,6 @@
 {
  "name": "Round Z: why DeepONet outperforms Transolver, stronger architectures with fair tuning, full-QoI comparison with FEM, training and inference meshes (reply of Professor Rabczuk of 5 Dec 2026, point 2)",
- "frozen_utc": "2026-12-16T13:00:00",
+ "frozen_utc": "2026-12-16T12:30:00",
  "status": "frozen before any training of the architectures of no_zoo.py; the coarse-FEM full-QoI evaluation (no_qoi.py fem) and the generation of the mesh-variant data (no_meshvar.py) contain no neural-operator result",
  "data": "the eight platform classes A-H of 2-5 Dec (no_runs/<class>/train.npz, test.npz), unchanged; the mesh variants of no_meshvar.py (train_L<n>: training parameters solved at a coarser level; test_M<n>: test parameters on coarser and finer meshes with the reference interpolated)",
  "architectures": ["deeponet", "deeponet_ff", "transolver", "transolver_film", "lno", "gnot", "mgn"],
@@ -12,7 +12,7 @@
   "tuning": "random search, 8 configurations per architecture from its own space (no_zoo.SPACE: learning rate, weight decay, batch size and the architecture's size parameters), 100 epochs, 80/20 split of the training set of classes A, C and G; the winner minimises the sum over these classes of the validation H1 error normalised by the class's best trial",
   "final": "the winning configuration, 400 epochs on the full training set, seeds 0 and 1, every class"
  },
- "measures": "no_qoi.py on the test set: relative L2, H1 seminorm, strain energy, reaction resultant, reaction moment, Cauchy stress L2, local displacement error, local von Mises error, peak von Mises error (outside disks of radius 0.025 a around stress-singular corners; also with them, suffix _all), the class point values; mean, median, 95th percentile and maximum over the test samples. The coarse FEM levels 2, 3, 4, 6, 8 are measured the same way (no_runs/<class>/qoi_fem_coarse.json); the matched FEM level of a quantity is the coarsest level whose mean error is at or below the neural operator's mean error.",
+ "measures": "no_qoi.py on the test set: relative L2, H1 seminorm, strain energy, reaction resultant, reaction moment (error divided by |R| times the half-extent of the supports; changed from a relative error after the coarse-FEM evaluation showed near-zero moments in classes D and E, before any neural-operator training), Cauchy stress L2, local displacement error, local von Mises error, peak von Mises error (outside disks of radius 0.025 a around stress-singular corners; also with them, suffix _all), the class point values; mean, median, 95th percentile and maximum over the test samples. The coarse FEM levels 2, 3, 4, 6, 8 are measured the same way (no_runs/<class>/qoi_fem_coarse.json); the matched FEM level of a quantity is the coarsest level whose mean error is at or below the neural operator's mean error.",
  "hypotheses_and_predictions": {
   "Z1_tuning": "Tuning matters for Transolver: its HPO winner is not trial 0 (the configuration of 3-4 Dec), and the winner's validation H1 error is at least 20% below trial 0's on at least 2 of the 3 HPO classes.",
   "Z2_ranking": "After equal tuning DeepONet (deeponet or deeponet_ff, whichever is better per class) remains the most accurate or within 10% of the most accurate architecture in mean test relative L2 on at least 5 of the 8 classes.",

@@ -11,8 +11,10 @@ This module measures, for every test sample, against the reference solution on i
                  FEM solution balances the applied dead load exactly, so for FEM it is zero and for a
                  neural operator it measures the violation of global equilibrium
   reaction_moment  moment of the nodal reactions about the centroid of the constrained DOF
-                 locations (reference configuration), relative error; not fixed by equilibrium at
-                 finite strain, an engineering quantity (support moment)
+                 locations (reference configuration); error divided by |R| times the half-extent of
+                 the supports (the moment can be near zero, e.g. classes D and E, so a relative
+                 error would be ill-conditioned; changed on 16 Dec after the coarse-FEM evaluation,
+                 before any neural-operator training); not fixed by equilibrium at finite strain
   stress_L2      Cauchy stress (in-plane components and sigma_zz of plane strain), L2 norm
   local_u        largest pointwise displacement error / largest reference displacement
   local_vm       largest pointwise von Mises error / largest reference von Mises stress
@@ -120,7 +122,8 @@ def reaction(prob, lev, U):
     X = b.doflocs[:, D]
     xc = X.mean(1)                     # moment about the centroid of the constrained DOF locations
     arm = np.where(comp[D] == 1, X[0] - xc[0], -(X[1] - xc[1]))
-    return R, float((arm * f[D]).sum())
+    ell = float(np.hypot(X[0] - xc[0], X[1] - xc[1]).max())     # half-extent of the supports
+    return R, float((arm * f[D]).sum()), ell
 
 
 def corner_mask(prob, X):
@@ -146,7 +149,7 @@ class RefFields:
         self.u, self.G = Uf.value, Uf.grad
         self.sig, self.vm = cauchy(prob, self.G)
         self.W = energy(prob, self.G, self.dx)
-        self.R, self.M = reaction(prob, lev, U)
+        self.R, self.M, self.ell = reaction(prob, lev, U)
         self.pts = prob.point_values(U, b, lev["msh"])
         self.keep = corner_mask(prob, self.X)
 
@@ -160,14 +163,14 @@ def compare(ref, u, G, W, RM, pts):
     own energy W, reaction R and point values pts against the reference."""
     dx, k = ref.dx, ref.keep
     sig, vm = cauchy(ref.prob, G)
-    R, M = RM
+    R, M = RM[0], RM[1]
     du2 = ((u - ref.u) ** 2).sum(0)
     out = {
         "rel_L2": float(np.sqrt((du2 * dx).sum() / ((ref.u ** 2).sum(0) * dx).sum())),
         "rel_H1": float(np.sqrt((((G - ref.G) ** 2).sum((0, 1)) * dx).sum() / (((ref.G ** 2).sum((0, 1))) * dx).sum())),
         "energy": _rel(W, ref.W),
         "reaction": float(np.linalg.norm(R - ref.R) / np.linalg.norm(ref.R)),
-        "reaction_moment": _rel(M, ref.M),
+        "reaction_moment": float(abs(M - ref.M) / (np.linalg.norm(ref.R) * ref.ell)),
         "stress_L2": float(np.sqrt(np.nansum(((sig - ref.sig) ** 2).sum(0) * dx) / (((ref.sig ** 2).sum(0)) * dx).sum())),
     }
     umax = np.sqrt((ref.u ** 2).sum(0))
