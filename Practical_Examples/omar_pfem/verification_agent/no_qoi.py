@@ -96,7 +96,7 @@ def cauchy(prob, G):
 
 def energy(prob, G, dx):
     mu, lam = prob.mu, prob.lame
-    F = G + np.eye(2)[:, :, None, None]
+    F = G + np.eye(2).reshape((2, 2) + (1,) * (G.ndim - 2))
     J = F[0, 0] * F[1, 1] - F[0, 1] * F[1, 0]
     trC = (F ** 2).sum((0, 1))
     W = mu / 2 * (trC + 1 - 3 - 2 * np.log(J)) + lam / 2 * np.log(J) ** 2
@@ -185,6 +185,79 @@ def compare(ref, u, G, W, RM, pts):
     return out
 
 
+class StoredRef:
+    """The reference fields from the STORED mesh and solution only (no re-meshing): the fallback when the
+    rebuilt reference mesh differs from the stored one (another gmsh version, e.g. on the cluster).
+    Same quantities as RefFields; checked against it on the local machine (16 Dec)."""
+
+    def __init__(self, cls, split, i, Z=None):
+        from omar_pfem.verification_agent import dataset_platform as P
+        from omar_pfem.verification_agent import geometry2d as G2
+        from omar_pfem.verification_agent.no_zoo import fe_ops
+        if Z is None:
+            Z = np.load(os.path.join(HERE, "no_runs", cls, f"{split}.npz"))
+        self.prob = G2.make(P.CLASSES[KEY.get(cls, cls)]["description"](Z["params"][i]))
+        self.nodes, self.elems = Z[f"nodes_{i}"], Z[f"elements_{i}"]
+        self.ops = fe_ops(self.nodes, self.elems)
+        self.dx = self.ops["w"]
+        self.X = np.stack([self.ops["N"] @ self.nodes[:, 0], self.ops["N"] @ self.nodes[:, 1]])
+        a = self.prob.a
+        tol = 1e-6 * a
+        fixed = np.zeros((len(self.nodes), 2), bool)
+        for bc in self.prob.desc["bcs"]:
+            if bc["type"] not in ("clamped", "symmetry"):
+                continue
+            A, B = (np.asarray(q, float) for q in bc["segment"])
+            d = B - A
+            tt = np.clip(((self.nodes - A) @ d) / (d @ d), 0, 1)
+            on = np.hypot(*(self.nodes - A - tt[:, None] * d).T) < tol
+            if bc["type"] == "clamped":
+                fixed[on] = True
+            else:                                        # symmetry: the normal component is fixed
+                fixed[on, 0 if abs(d[0]) < abs(d[1]) else 1] = True
+        self.fixed = fixed
+        self.keep = corner_mask(self.prob, self.X)
+        u = Z[f"u_{i}"]
+        self.u, self.G = self.fields(u)
+        self.sig, self.vm = cauchy(self.prob, self.G)
+        self.W = energy(self.prob, self.G, self.dx)
+        (self.R, self.M, self.ell) = self.reaction(u)
+        self.pts = self.points(u)
+
+    def fields(self, u):
+        o = self.ops
+        val = np.stack([o["N"] @ u[:, 0], o["N"] @ u[:, 1]])
+        G = np.array([[o["Gx"] @ u[:, c], o["Gy"] @ u[:, c]] for c in (0, 1)])
+        return val, G
+
+    def reaction(self, u):
+        mu, lam = self.prob.mu, self.prob.lame
+        _, G = self.fields(u)
+        F = G + np.eye(2)[:, :, None]
+        J = F[0, 0] * F[1, 1] - F[0, 1] * F[1, 0]
+        Fit = np.array([[F[1, 1], -F[1, 0]], [-F[0, 1], F[0, 0]]]) / J
+        P = mu * (F - Fit) + lam * np.log(J) * Fit
+        o, w = self.ops, self.dx
+        f = np.stack([o["Gx"].T @ (w * P[c, 0]) + o["Gy"].T @ (w * P[c, 1]) for c in (0, 1)], 1)   # (Nn, 2)
+        D = np.argwhere(self.fixed)
+        xs = self.nodes[D[:, 0]]
+        xc = xs.mean(0)
+        R = np.array([f[D[D[:, 1] == c, 0], c].sum() for c in (0, 1)])
+        arm = np.where(D[:, 1] == 1, xs[:, 0] - xc[0], -(xs[:, 1] - xc[1]))
+        return R, float((arm * f[D[:, 0], D[:, 1]]).sum()), float(np.hypot(*(xs - xc).T).max())
+
+    def points(self, u):
+        out = {}
+        for name, (px, py, comp) in self.prob.desc.get("points", {}).items():
+            j = int(np.argmin(np.hypot(self.nodes[:, 0] - px, self.nodes[:, 1] - py)))
+            out[name] = float(u[j, 0 if comp == "x" else 1])
+        return out
+
+    def evaluate(self, u_nodal):
+        val, G = self.fields(u_nodal)
+        return compare(self, val, G, energy(self.prob, G, self.dx), self.reaction(u_nodal), self.points(u_nodal))
+
+
 def evaluate_nodal(ref, u_nodal):
     """A neural-operator prediction: nodal values on the reference mesh, P2 interpolant there."""
     lev, prob = ref.lev, ref.prob
@@ -253,13 +326,17 @@ def predictions(cls, npz, log=print):
     Pz = np.load(npz)
     rows = []
     for i in range(len(Z["params"])):
-        prob, lev, U, p = reference(cls, "test", i, Z)
-        rows.append({"i": i} | evaluate_nodal(RefFields(prob, lev, U), Pz[f"pred_{i}"]))
+        try:
+            prob, lev, U, p = reference(cls, "test", i, Z)
+            rows.append({"i": i} | evaluate_nodal(RefFields(prob, lev, U), Pz[f"pred_{i}"]))
+        except RuntimeError:                          # rebuilt mesh differs: stored-mesh path
+            rows.append({"i": i, "stored_mesh_path": True} | StoredRef(cls, "test", i, Z).evaluate(Pz[f"pred_{i}"]))
     return rows
 
 
 def summary(rows, keys=None):
-    keys = keys or [k for k in rows[0] if k not in ("i", "n", "n_dof", "failed", "nonfinite_stress_fraction")]
+    keys = keys or [k for k in rows[0] if k not in ("i", "n", "n_dof", "failed", "nonfinite_stress_fraction",
+                                                    "stored_mesh_path")]
     out = {}
     for k in keys:
         v = np.array([r[k] for r in rows if k in r], float)
