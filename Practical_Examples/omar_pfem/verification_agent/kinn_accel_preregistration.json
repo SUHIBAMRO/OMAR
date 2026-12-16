@@ -11,7 +11,7 @@
   "K3_shallow_fine": "A shallow network with fine integration (mlp_shallow, kan_shallow or rff_shallow; level 132 or 88, order 4; L-BFGS or Newton-CG) reaches 1e-3 on plate_nh faster than the paper's setting, and reaches a smaller best error.",
   "K4_newton": "Newton-CG on a shallow network reaches 1e-4 on plate_nh within the budget for at least one of the two shallow settings it is run with.",
   "K5_early_stop": "The energy-plateau rule stops every run that converges no later than 2 times the time of its best error and at an error no larger than 2 times its best error.",
-  "K6_fem": "The fastest accelerated KINN setting is still at least 100 times slower than the fastest FEM (30 Nov timings) at every threshold it reaches, on both problems."
+  "K6_fem": "The fastest accelerated KINN setting is still at least 100 times slower than the fastest FEM at every threshold it reaches, on both problems (FEM timed in the same job on the same node, kinn_vs_fem fem; the 30 Nov timings only if that step fails)."
  },
  "scoring": "each hypothesis TRUE or FALSE as stated; any change after a result is seen is reported as post hoc"
 }

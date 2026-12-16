@@ -9,4 +9,6 @@ conda activate omar
 cd ~/OMAR_z/Practical_Examples
 python -c "import torch; print('torch', torch.__version__, 'cuda', torch.cuda.is_available(), torch.cuda.get_device_name(0))"
 python -u -m omar_pfem.verification_agent.kinn_accel job --device cuda
+# FEM on the same node, for the comparison K6 (same-node rule)
+python -u -m omar_pfem.verification_agent.kinn_vs_fem fem --device cuda --levels 2 4 8 16 32
 echo "JOB kinn_accel DONE"

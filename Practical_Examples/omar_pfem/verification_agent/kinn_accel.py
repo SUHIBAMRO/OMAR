@@ -283,6 +283,15 @@ def time_to(hist, thr):
 
 
 def compact():
+    from omar_pfem.verification_agent import kinn as K
+    fs = os.path.join(K.OUT, "fem_side_cuda.json")
+    if os.path.exists(fs):
+        d = json.load(open(fs))
+        print("FEM-node", d.get("gpu"))
+        for r in d["rows"]:
+            print("KF", r["problem"], r["impl"], r["n"], r.get("n_dof", ""),
+                  f"{r['seconds']:.4g}" if "seconds" in r else r.get("failed", "")[:60],
+                  f"{r['rel_L2_displacement']:.3e}" if "rel_L2_displacement" in r else "")
     for f in sorted(glob.glob(os.path.join(OUT, "*.json"))):
         r = json.load(open(f))
         h = r["history"]

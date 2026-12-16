@@ -16,7 +16,7 @@ Files to download (code bundle + data parts): see the md5 list at the end. The s
 ## md5 of the bundles (16 Dec, 13:35)
 
 ```
-5a20122b96fd42a97a48ec4fa3a4802f  round_ZK_code.tar.gz
+4f77a736f48ffda1a957435324c8e5b8  round_ZK_code.tar.gz
 be51f7d692b8cdc26baa9a84568d4b8a  round_ZK_data_1.tar.gz
 c6f34a39eaff3e4355373c923971fceb  round_ZK_data_2.tar.gz
 8c17abbd9615e8b1b7a09adec272e2db  round_ZK_data_3.tar.gz
