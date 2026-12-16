@@ -27345,3 +27345,4 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
 - 2026-12-16 15:12 CLUSTER: bundles verified (md5 all 7 OK; duplicate "round_ZK_data_5 (1)" removed), unpacked in ~/OMAR_z. Submitted: no_zoo_don 3713342, no_zoo_tra 3713343, no_zoo_lg 3713344, no_zoo_mgn 3713345, kinn_accel 3713346; fem_fast 3713347. All 6 PEND at 15:13.
 - 2026-12-16 21:07 no_zoo_don 3713342 DONE (0 FAILED; HPO, finals, l2h1, curve, coarse-data runs). fem_fast 3713347 FAILED on all 8 classes at the first json.dump: fem_runs dir not created (os.makedirs missing; fixed in fem_fast.py). Fix on cluster: mkdir fem_fast_runs, resubmit. tra/lg/mgn/kinn RUN.
 - 2026-12-16 21:08 fem_fast resubmitted as 3713708 (fem_fast_runs created by hand on the cluster).
+- 2026-12-16 22:07 fem_fast 3713708 DONE (0 FAILED, under 1 h).
