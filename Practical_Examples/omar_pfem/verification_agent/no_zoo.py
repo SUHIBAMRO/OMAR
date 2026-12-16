@@ -1,0 +1,622 @@
+"""Neural-operator architectures, fair tuning and full-QoI evaluation on the dataset platform
+(16 Dec 2026; reply of Professor Rabczuk of 5 Dec, point 2: why DeepONet outperforms Transolver,
+stronger architectures, fair optimisation, comparison beyond the mean displacement L2 error).
+
+Same inputs for every architecture: the node coordinates (normalised by the class box), the class
+parameters (normalised to [0, 1]) and three boundary flags per node (on a Dirichlet support, on a
+loaded edge, on another boundary). The loss is the relative error in the finite-element L2 norm of
+each sample's reference mesh (quadrature of order 6 on the isoparametric P2 triangles), optionally
+plus the relative H1-seminorm error ("l2h1"), so that graded meshes do not over-weight the refined
+corner regions as a nodal loss does.
+
+Architectures (all written here, in plain PyTorch, so that the cluster needs no new package):
+  deeponet     branch MLP on the parameters, trunk MLP on coordinates and flags (the baseline of
+               3-4 Dec, now with the common inputs and the FE-norm loss)
+  deeponet_ff  DeepONet with a random-Fourier-feature trunk (local features, Wang et al. 2021)
+  transolver   Transolver (Wu et al. 2024), physics attention with masks so that samples of
+               different meshes can be batched
+  transolver_film  Transolver whose blocks are modulated by the parameters (FiLM), i.e. global
+               conditioning as in DeepONet's branch, instead of parameters as node features only
+  lno          Latent Neural Operator (Wang & Wang 2024): points -> M latent tokens, a standard
+               transformer on the latents, latents -> points by cross-attention
+  gnot         GNOT-style transformer (Hao et al. 2023): linear cross-attention from the points
+               to the inputs (parameters and boundary nodes), linear self-attention, mixture of
+               expert MLPs gated by the coordinates
+  mgn          MeshGraphNet (Pfaff et al. 2021): message passing on the P2 mesh graph
+
+    python -m omar_pfem.verification_agent.no_zoo hpo   <arch> [--device cuda]
+    python -m omar_pfem.verification_agent.no_zoo final <arch> <class> --seed S [--loss l2|l2h1]
+    python -m omar_pfem.verification_agent.no_zoo curve <arch> --n N --seed S      (class A, N train)
+    python -m omar_pfem.verification_agent.no_zoo compact                           (summary to paste)
+"""
+import argparse
+import glob
+import json
+import math
+import os
+import time
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "no_zoo_runs")
+CLASSES = ("class_A", "B_nh_cook", "C_nh_l_bracket", "D_nh_two_holes", "E_nh_square_hole",
+           "F_nh_notched_bar", "G_nh_stepped_plate", "H_nh_beam_hole")
+HPO_CLASSES = ("class_A", "C_nh_l_bracket", "G_nh_stepped_plate")
+ARCHS = ("deeponet", "deeponet_ff", "transolver", "transolver_film", "lno", "gnot", "mgn")
+HPO_TRIALS, HPO_EPOCHS, FINAL_EPOCHS = 8, 100, 400
+KEY = {"class_A": "A_nh_plate_hole"}
+
+
+# ================================================================== data ============================
+def fe_ops(nodes, elems, order=6):
+    """Isoparametric P2 operators at the quadrature points of each element: value matrix Nm and
+    gradient matrices Gx, Gy (scipy CSR, rows = quadrature points, columns = nodes) and weights.
+    Node order of the elements: 3 vertices, then the edges (0,1), (1,2), (0,2) (scikit-fem P2)."""
+    import scipy.sparse as sp
+    from skfem.quadrature import get_quadrature
+    from skfem.refdom import RefTri
+    Xq, Wq = get_quadrature(RefTri, order)
+    s, t = Xq
+    l = 1 - s - t
+    N = np.array([l * (2 * l - 1), s * (2 * s - 1), t * (2 * t - 1), 4 * s * l, 4 * s * t, 4 * t * l])
+    dS = np.array([-(4 * l - 1), 4 * s - 1, 0 * s, 4 * (l - s), 4 * t, -4 * t])
+    dT = np.array([-(4 * l - 1), 0 * s, 4 * t - 1, -4 * s, 4 * s, 4 * (l - t)])
+    Xe = nodes[elems]                                   # (ne, 6, 2)
+    J = np.stack([np.einsum("eac,aq->ecq", Xe, dS), np.einsum("eac,aq->ecq", Xe, dT)], -1)   # (ne,2,q,2)
+    det = J[:, 0, :, 0] * J[:, 1, :, 1] - J[:, 0, :, 1] * J[:, 1, :, 0]                     # (ne, q)
+    # grad N = J^-T [dS, dT]
+    gx = (J[:, 1, :, 1][:, None] * dS[None] - J[:, 1, :, 0][:, None] * dT[None]) / det[:, None]
+    gy = (-J[:, 0, :, 1][:, None] * dS[None] + J[:, 0, :, 0][:, None] * dT[None]) / det[:, None]
+    ne, nq = det.shape
+    rows = np.repeat(np.arange(ne * nq).reshape(ne, 1, nq), 6, 1)          # (ne, 6, q)
+    cols = np.repeat(elems[:, :, None], nq, 2)
+    shape = (ne * nq, len(nodes))
+
+    def mat(v):
+        return sp.csr_matrix((v.ravel(), (rows.ravel(), cols.ravel())), shape=shape)
+    return {"N": mat(np.broadcast_to(N[None], (ne, 6, nq))), "Gx": mat(gx), "Gy": mat(gy),
+            "w": (np.abs(det) * Wq[None]).ravel()}
+
+
+def boundary_flags(desc, nodes, a):
+    """(Nn, 3): on a Dirichlet support, on a loaded edge, on another boundary."""
+    tol = 1e-6 * a
+
+    def on_seg(P, A, B):
+        A, B = np.asarray(A, float), np.asarray(B, float)
+        d = B - A
+        tt = np.clip(((P - A) @ d) / (d @ d), 0, 1)
+        return np.hypot(*(P - A - tt[:, None] * d).T) < tol
+
+    def on_poly(P, poly):
+        poly = np.asarray(poly, float)
+        m = np.zeros(len(P), bool)
+        for k in range(len(poly)):
+            m |= on_seg(P, poly[k], poly[(k + 1) % len(poly)])
+        return m
+    f = np.zeros((len(nodes), 3), np.float32)
+    bnd = on_poly(nodes, desc["domain"]["outer"])
+    for h in desc["domain"].get("holes", []):
+        if "circle" in h:
+            cx, cy, r = h["circle"]
+            bnd |= np.abs(np.hypot(nodes[:, 0] - cx, nodes[:, 1] - cy) - r) < 1e-4 * a
+        else:
+            bnd |= on_poly(nodes, h["polygon"])
+    for bc in desc["bcs"]:
+        m = on_seg(nodes, *bc["segment"])
+        f[m, 0 if bc["type"] in ("clamped", "symmetry") else 1] = 1
+    f[bnd & (f[:, 0] == 0) & (f[:, 1] == 0), 2] = 1
+    return f
+
+
+class ClassData:
+    """Train/test samples of one class with inputs, targets, FE operators and graphs."""
+
+    def __init__(self, cls, n_train=None):
+        from omar_pfem.verification_agent import dataset_platform as P
+        from omar_pfem.verification_agent import no_platform_models as NPM
+        self.cls = cls
+        self.ctx = NPM.Context(KEY.get(cls, cls)) if cls != "class_A" else _ContextA()
+        tr, te = NPM.load(cls, "train"), NPM.load(cls, "test")
+        if n_train is not None:
+            tr = {k: (v[:n_train] if isinstance(v, (list, np.ndarray)) and k != "level" else v) for k, v in tr.items()}
+        self.scale = float(np.sqrt(np.mean(np.concatenate([u.ravel() ** 2 for u in tr["u"]]))))
+        desc = P.CLASSES[KEY.get(cls, cls)]["description"]
+        self.samples = {}
+        for split, S in (("train", tr), ("test", te)):
+            out = []
+            for i in range(len(S["u"])):
+                d = desc(S["params"][i])
+                x, e, u = S["nodes"][i], S["elements"][i], S["u"][i]
+                out.append({"x": x, "e": e, "u": u, "p": S["params"][i],
+                            "xn": ((x - self.ctx.x0) / self.ctx.scale_x).astype(np.float32),
+                            "pn": self.ctx.norm(S["params"][i]).astype(np.float32),
+                            "flags": boundary_flags(d, x, self.ctx.scale_x), "ops": fe_ops(x, e)})
+            self.samples[split] = out
+        self.n_par = len(self.samples["train"][0]["pn"])
+
+
+class _ContextA:
+    """Class A (plate with a hole) predates the platform; same normalisation as no_models."""
+
+    def __init__(self):
+        from omar_pfem.verification_agent.no_data import BOX, NAMES
+        self.lo = np.array([BOX[k][0] for k in NAMES])
+        self.hi = np.array([BOX[k][1] for k in NAMES])
+        self.x0, self.scale_x = np.zeros(2), 10.0
+
+    def norm(self, P):
+        return (np.asarray(P) - self.lo) / (self.hi - self.lo)
+
+
+def graph_edges(elems):
+    pairs = np.array([(i, j) for i in range(6) for j in range(6) if i != j])
+    E = elems[:, pairs].reshape(-1, 2)
+    return np.unique(E, axis=0)
+
+
+# ================================================================== models ==========================
+def build(arch, n_par, cfg):
+    import torch
+    import torch.nn as nn
+    F = nn.functional
+    w = cfg.get("width", 128)
+    n_in = 2 + n_par + 3
+
+    def mlp(i, o, h=w, d=2, act=nn.GELU):
+        layers, k = [], i
+        for _ in range(d):
+            layers += [nn.Linear(k, h), act()]
+            k = h
+        return nn.Sequential(*layers, nn.Linear(k, o))
+
+    class DeepONet(nn.Module):
+        def __init__(self, ff=False):
+            super().__init__()
+            self.ff = ff
+            nt = 2 + 3
+            if ff:
+                self.register_buffer("B", torch.randn(2, cfg.get("ff_features", 64)) * cfg.get("ff_sigma", 4.0))
+                nt = 2 * cfg.get("ff_features", 64) + 2 + 3
+            d = cfg.get("depth", 4)
+            self.branch, self.trunk = mlp(n_par, 2 * w, d=d), mlp(nt, w, d=d)
+            self.bias = nn.Parameter(torch.zeros(2))
+
+        def forward(self, b):
+            x = b["x"]
+            t = torch.cat([x, b["flags"]], -1)
+            if self.ff:
+                z = 2 * math.pi * x @ self.B
+                t = torch.cat([torch.sin(z), torch.cos(z), t], -1)
+            br = self.branch(b["p"]).view(-1, 2, w)
+            return torch.einsum("bcp,bnp->bnc", br, self.trunk(t)) + self.bias
+
+    class PhysicsAttention(nn.Module):
+        """Transolver physics attention with a point mask (Wu et al. 2024, Eq. 2-4)."""
+
+        def __init__(self, heads, slices):
+            super().__init__()
+            self.h, self.dh = heads, w // heads
+            self.fx, self.x = nn.Linear(w, w), nn.Linear(w, w)
+            self.slice = nn.Linear(self.dh, slices)
+            self.temp = nn.Parameter(torch.ones(1, heads, 1, 1) * 0.5)
+            self.q, self.k, self.v = (nn.Linear(self.dh, self.dh, bias=False) for _ in range(3))
+            self.out = nn.Linear(w, w)
+
+        def forward(self, h, m):
+            B, N, _ = h.shape
+            fx = self.fx(h).view(B, N, self.h, self.dh).transpose(1, 2)        # B H N d
+            xx = self.x(h).view(B, N, self.h, self.dh).transpose(1, 2)
+            wts = torch.softmax(self.slice(xx) / self.temp.clamp(min=0.1), -1) * m[:, None, :, None]   # B H N S
+            tok = torch.einsum("bhns,bhnd->bhsd", wts, fx) / (wts.sum(2)[..., None] + 1e-5)
+            q, k, v = self.q(tok), self.k(tok), self.v(tok)
+            tok = F.scaled_dot_product_attention(q, k, v)
+            o = torch.einsum("bhsd,bhns->bhnd", tok, wts).transpose(1, 2).reshape(B, N, w)
+            return self.out(o)
+
+    class Transolver(nn.Module):
+        def __init__(self, film=False):
+            super().__init__()
+            L, H, S = cfg.get("layers", 5), cfg.get("heads", 8), cfg.get("slices", 32)
+            self.film = film
+            self.pre = mlp(n_in, w, h=2 * w, d=1)
+            self.att = nn.ModuleList([PhysicsAttention(H, S) for _ in range(L)])
+            self.ln1 = nn.ModuleList([nn.LayerNorm(w) for _ in range(L)])
+            self.ln2 = nn.ModuleList([nn.LayerNorm(w) for _ in range(L)])
+            self.ff = nn.ModuleList([mlp(w, w, h=w * cfg.get("mlp_ratio", 1), d=1) for _ in range(L)])
+            if film:
+                self.mod = nn.ModuleList([mlp(n_par, 2 * w, d=2) for _ in range(L)])
+            self.head = nn.Sequential(nn.LayerNorm(w), nn.Linear(w, 2))
+
+        def forward(self, b):
+            m = b["mask"]
+            h = self.pre(torch.cat([b["x"], b["pn_nodes"], b["flags"]], -1))
+            for i in range(len(self.att)):
+                h = h + self.att[i](self.ln1[i](h), m)
+                h = h + self.ff[i](self.ln2[i](h))
+                if self.film:
+                    g, s = self.mod[i](b["p"]).chunk(2, -1)
+                    h = h * (1 + g[:, None]) + s[:, None]
+            return self.head(h)
+
+    class LNO(nn.Module):
+        def __init__(self):
+            super().__init__()
+            M, L, H = cfg.get("latents", 64), cfg.get("layers", 4), cfg.get("heads", 8)
+            self.pre = mlp(n_in, w, h=2 * w, d=1)
+            self.enc = nn.Linear(w, M)
+            self.lat = nn.TransformerEncoder(nn.TransformerEncoderLayer(w, H, 2 * w, 0.0, batch_first=True,
+                                                                        norm_first=True), L)
+            self.q, self.k, self.v = nn.Linear(w, w), nn.Linear(w, w), nn.Linear(w, w)
+            self.H = H
+            self.head = mlp(2 * w, 2, d=2)
+
+        def forward(self, b):
+            m = b["mask"]
+            h = self.pre(torch.cat([b["x"], b["pn_nodes"], b["flags"]], -1))
+            a = torch.softmax(self.enc(h), -1) * m[..., None]                          # B N M
+            z = torch.einsum("bnm,bnd->bmd", a, h) / (a.sum(1)[..., None] + 1e-5)
+            z = self.lat(z)
+            B, N, _ = h.shape
+            q = self.q(h).view(B, N, self.H, -1).transpose(1, 2)
+            k = self.k(z).view(B, -1, self.H, w // self.H).transpose(1, 2)
+            v = self.v(z).view(B, -1, self.H, w // self.H).transpose(1, 2)
+            o = F.scaled_dot_product_attention(q, k, v).transpose(1, 2).reshape(B, N, w)
+            return self.head(torch.cat([h, o], -1))
+
+    class LinearAttention(nn.Module):
+        """Normalised linear attention of GNOT (softmax on queries and keys separately)."""
+
+        def __init__(self, H):
+            super().__init__()
+            self.H = H
+            self.q, self.k, self.v, self.o = (nn.Linear(w, w) for _ in range(4))
+
+        def forward(self, xq, xkv, mkv):
+            B, N, _ = xq.shape
+            q = torch.softmax(self.q(xq).view(B, N, self.H, -1), -1)
+            k = self.k(xkv).view(B, xkv.shape[1], self.H, -1)
+            k = torch.softmax(k.masked_fill(mkv[..., None, None] == 0, -1e9), 1) * mkv[..., None, None]
+            v = self.v(xkv).view(B, xkv.shape[1], self.H, -1)
+            kv = torch.einsum("bmhd,bmhe->bhde", k, v)
+            return self.o(torch.einsum("bnhd,bhde->bnhe", q, kv).reshape(B, N, w))
+
+    class GNOT(nn.Module):
+        def __init__(self):
+            super().__init__()
+            L, H, E = cfg.get("layers", 4), cfg.get("heads", 8), cfg.get("experts", 4)
+            self.qe = mlp(2 + 3, w, d=2)
+            self.pe = mlp(n_par, w, d=2)                                          # parameter token
+            self.be = mlp(2 + 3 + n_par, w, d=2)                                  # boundary-node tokens
+            self.cross = nn.ModuleList([LinearAttention(H) for _ in range(L)])
+            self.self_ = nn.ModuleList([LinearAttention(H) for _ in range(L)])
+            self.ln = nn.ModuleList([nn.LayerNorm(w) for _ in range(3 * L)])
+            self.experts = nn.ModuleList([nn.ModuleList([mlp(w, w, d=1) for _ in range(E)]) for _ in range(L)])
+            self.gate = nn.ModuleList([mlp(2, E, h=64, d=2) for _ in range(L)])
+            self.head = mlp(w, 2, d=2)
+
+        def forward(self, b):
+            m, x = b["mask"], b["x"]
+            h = self.qe(torch.cat([x, b["flags"]], -1))
+            bm = m * (b["flags"].sum(-1) > 0).float()                             # boundary nodes as inputs
+            kv = torch.cat([self.pe(b["p"])[:, None], self.be(torch.cat([x, b["flags"], b["pn_nodes"]], -1))], 1)
+            mkv = torch.cat([torch.ones_like(bm[:, :1]), bm], 1)
+            for i in range(len(self.cross)):
+                h = h + self.cross[i](self.ln[3 * i](h), kv, mkv)
+                h = h + self.self_[i](self.ln[3 * i + 1](h), h, m)
+                g = torch.softmax(self.gate[i](x), -1)                            # B N E
+                hn = self.ln[3 * i + 2](h)
+                h = h + sum(g[..., e:e + 1] * ex(hn) for e, ex in enumerate(self.experts[i]))
+            return self.head(h)
+
+    class MGN(nn.Module):
+        def __init__(self):
+            super().__init__()
+            K = cfg.get("steps", 12)
+            self.ne = mlp(n_in, w, d=2)
+            self.ee = mlp(3, w, d=2)
+            self.em = nn.ModuleList([mlp(3 * w, w, d=2) for _ in range(K)])
+            self.nm = nn.ModuleList([mlp(2 * w, w, d=2) for _ in range(K)])
+            self.lne = nn.ModuleList([nn.LayerNorm(w) for _ in range(K)])
+            self.lnn = nn.ModuleList([nn.LayerNorm(w) for _ in range(K)])
+            self.head = mlp(w, 2, d=2)
+
+        def forward(self, b):
+            x = b["gx"]
+            h = self.ne(torch.cat([x, b["gpn"], b["gflags"]], -1))
+            s, r = b["edges"]
+            d = x[r] - x[s]
+            e = self.ee(torch.cat([d, d.norm(dim=-1, keepdim=True)], -1))
+            for i in range(len(self.em)):
+                e = e + self.lne[i](self.em[i](torch.cat([e, h[s], h[r]], -1)))
+                agg = torch.zeros_like(h).index_add_(0, r, e)
+                h = h + self.lnn[i](self.nm[i](torch.cat([h, agg], -1)))
+            return self.head(h)
+
+    return {"deeponet": lambda: DeepONet(False), "deeponet_ff": lambda: DeepONet(True),
+            "transolver": lambda: Transolver(False), "transolver_film": lambda: Transolver(True),
+            "lno": LNO, "gnot": GNOT, "mgn": MGN}[arch]()
+
+
+SPACE = {   # random-search spaces, same number of trials for every architecture
+    "common": {"lr": [3e-4, 1e-3, 3e-3], "wd": [0.0, 1e-5, 1e-4], "batch": [1, 4, 8]},
+    "deeponet": {"width": [64, 128, 256], "depth": [3, 4, 6]},
+    "deeponet_ff": {"width": [128, 256], "depth": [3, 4], "ff_features": [32, 64, 128], "ff_sigma": [1.0, 2.0, 4.0, 8.0]},
+    "transolver": {"width": [64, 128, 192], "layers": [3, 5, 8], "slices": [16, 32, 64], "mlp_ratio": [1, 2]},
+    "transolver_film": {"width": [64, 128, 192], "layers": [3, 5, 8], "slices": [16, 32, 64], "mlp_ratio": [1, 2]},
+    "lno": {"width": [64, 128, 192], "layers": [2, 4, 6], "latents": [32, 64, 128]},
+    "gnot": {"width": [64, 128, 192], "layers": [2, 3, 4], "experts": [2, 4]},
+    "mgn": {"width": [64, 128], "steps": [6, 10, 15]},
+}
+DEFAULT = {"deeponet": {"width": 128, "depth": 4}, "transolver": {"width": 128, "layers": 5, "slices": 32, "mlp_ratio": 1}}
+
+
+def configs(arch, n, seed=0):
+    rng = np.random.default_rng(1000 + ARCHS.index(arch) + seed)
+    sp = SPACE["common"] | SPACE[arch]
+    out = []
+    if arch in DEFAULT:                                   # the configuration of 3-4 Dec is always trial 0
+        out.append({"lr": 1e-3, "wd": 0.0, "batch": 1} | DEFAULT[arch])
+    while len(out) < n:
+        c = {k: v[rng.integers(len(v))] for k, v in sp.items()}
+        if c not in out:
+            out.append({k: (float(v) if isinstance(v, (float, np.floating)) else int(v)) for k, v in c.items()})
+    return out
+
+
+# ================================================================== training ========================
+def _to_torch(s, device):
+    import torch
+
+    def sp(M):
+        M = M.tocoo()
+        return torch.sparse_coo_tensor(np.vstack([M.row, M.col]), M.data.astype(np.float32), M.shape).coalesce().to(device)
+    if "_t" not in s or s["_t"]["device"] != device:
+        o = s["ops"]
+        s["_t"] = {"device": device, "N": sp(o["N"]), "Gx": sp(o["Gx"]), "Gy": sp(o["Gy"]),
+                   "w": torch.tensor(o["w"], dtype=torch.float32, device=device)}
+    return s["_t"]
+
+
+def fe_errors(pred, s, scale, device):
+    """Relative L2 and H1-seminorm errors of a nodal prediction (torch, scaled units)."""
+    import torch
+    T = _to_torch(s, device)
+    y = torch.tensor(s["u"] / scale, dtype=torch.float32, device=device)
+    d = pred - y
+    def nrm(f, M):
+        return (torch.sparse.mm(M, f) ** 2).sum(1) @ T["w"]
+    l2 = (nrm(d, T["N"]) / nrm(y, T["N"])).sqrt()
+    h1 = ((nrm(d, T["Gx"]) + nrm(d, T["Gy"])) / (nrm(y, T["Gx"]) + nrm(y, T["Gy"]))).sqrt()
+    return l2, h1
+
+
+def make_batch(samples, arch, device):
+    import torch
+    B = len(samples)
+    if arch == "mgn":
+        xs, ps, fs, es, off = [], [], [], [], 0
+        for s in samples:
+            xs.append(s["xn"])
+            ps.append(np.broadcast_to(s["pn"], (len(s["xn"]), len(s["pn"]))))
+            fs.append(s["flags"])
+            if "edges" not in s:
+                s["edges"] = graph_edges(s["e"])
+            es.append(s["edges"] + off)
+            off += len(s["xn"])
+        t = lambda a: torch.tensor(np.concatenate(a), dtype=torch.float32, device=device)
+        E = torch.tensor(np.concatenate(es).T, dtype=torch.long, device=device)
+        return {"gx": t(xs), "gpn": t(ps), "gflags": t(fs), "edges": E, "sizes": [len(s["xn"]) for s in samples]}
+    N = max(len(s["xn"]) for s in samples)
+    P = len(samples[0]["pn"])
+    x = np.zeros((B, N, 2), np.float32)
+    fl = np.zeros((B, N, 3), np.float32)
+    m = np.zeros((B, N), np.float32)
+    for k, s in enumerate(samples):
+        n = len(s["xn"])
+        x[k, :n], fl[k, :n], m[k, :n] = s["xn"], s["flags"], 1
+    p = np.array([s["pn"] for s in samples], np.float32)
+    t = lambda a: torch.tensor(a, device=device)
+    return {"x": t(x), "flags": t(fl), "mask": t(m), "p": t(p),
+            "pn_nodes": t(np.broadcast_to(p[:, None], (B, N, P)).copy()), "sizes": [len(s["xn"]) for s in samples]}
+
+
+def split_out(out, b, arch):
+    if arch == "mgn":
+        return list(out.split(b["sizes"]))
+    return [out[k, :n] for k, n in enumerate(b["sizes"])]
+
+
+def train_eval(D, arch, cfg, train_idx, eval_split, eval_idx, epochs, seed, device, loss="l2", log=print,
+               save_pred=None):
+    import torch
+    torch.manual_seed(seed)
+    rng = np.random.default_rng(seed)
+    model = build(arch, D.n_par, cfg).to(device)
+    n_param = sum(p.numel() for p in model.parameters())
+    opt = torch.optim.AdamW(model.parameters(), lr=cfg["lr"], weight_decay=cfg["wd"])
+    bs = cfg["batch"]
+    spe = math.ceil(len(train_idx) / bs)
+    sched = torch.optim.lr_scheduler.OneCycleLR(opt, cfg["lr"], total_steps=epochs * spe, pct_start=0.05)
+    sync = (lambda: torch.cuda.synchronize()) if device.startswith("cuda") else (lambda: None)
+    tr = D.samples["train"]
+    hist = []
+    sync()
+    t0 = time.perf_counter()
+    for ep in range(epochs):
+        model.train()
+        tot = 0.0
+        perm = rng.permutation(train_idx)
+        for k in range(0, len(perm), bs):
+            ss = [tr[i] for i in perm[k:k + bs]]
+            b = make_batch(ss, arch, device)
+            preds = split_out(model(b), b, arch)
+            ls = []
+            for pr, s in zip(preds, ss):
+                l2, h1 = fe_errors(pr, s, D.scale, device)
+                ls.append(l2 + h1 if loss == "l2h1" else l2)
+            lv = torch.stack(ls).mean()
+            opt.zero_grad()
+            lv.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            opt.step()
+            sched.step()
+            tot += float(lv) * len(ss)
+            if not math.isfinite(tot):
+                return {"diverged": True, "epoch": ep, "n_param": n_param}
+        if ep % 25 == 0 or ep == epochs - 1:
+            sync()
+            hist.append([ep, tot / len(perm), round(time.perf_counter() - t0, 1)])
+            log(f"{D.cls} {arch} ep {ep}: train {hist[-1][1]:.3e} ({hist[-1][2]:.0f} s)")
+    sync()
+    train_s = time.perf_counter() - t0
+    model.eval()
+    ev = D.samples[eval_split]
+    rows, tms, preds_out = [], [], {}
+    with torch.no_grad():
+        for rep in range(2):
+            for i in eval_idx:
+                b = make_batch([ev[i]], arch, device)
+                sync()
+                t1 = time.perf_counter()
+                pr = split_out(model(b), b, arch)[0]
+                sync()
+                if rep == 0:
+                    continue
+                tms.append(time.perf_counter() - t1)
+                l2, h1 = fe_errors(pr, ev[i], D.scale, device)
+                rows.append({"i": int(i), "rel_L2": float(l2), "rel_H1": float(h1)})
+                preds_out[f"pred_{i}"] = pr.cpu().numpy().astype(np.float64) * D.scale
+    if save_pred:
+        np.savez_compressed(save_pred, **preds_out)
+    return {"n_param": n_param, "train_seconds": train_s, "history": hist, "rows": rows,
+            "mean_rel_L2": float(np.mean([r["rel_L2"] for r in rows])),
+            "mean_rel_H1": float(np.mean([r["rel_H1"] for r in rows])),
+            "inference_seconds_mean": float(np.mean(tms))}
+
+
+# ================================================================== drivers =========================
+def _path(*a):
+    p = os.path.join(OUT, *a)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    return p
+
+
+def hpo(arch, device="cuda", log=print):
+    """Random search, HPO_TRIALS configurations, HPO_EPOCHS epochs, 80/20 split of the training set of
+    each HPO class; the configuration with the smallest mean normalised validation H1 error wins
+    (normalised by the class's best trial, so that no class dominates)."""
+    res_path = _path("hpo", f"{arch}.json")
+    R = json.load(open(res_path)) if os.path.exists(res_path) else {"arch": arch, "trials": {}}
+    cfgs = configs(arch, HPO_TRIALS)
+    for cls in HPO_CLASSES:
+        D = ClassData(cls)
+        n = len(D.samples["train"])
+        perm = np.random.default_rng(7).permutation(n)
+        tr, va = perm[: int(0.8 * n)], perm[int(0.8 * n):]
+        for k, c in enumerate(cfgs):
+            key = f"{cls}|{k}"
+            if key in R["trials"]:
+                continue
+            log(f"HPO {arch} {cls} trial {k}: {c}")
+            r = train_eval(D, arch, c, tr, "train", va, HPO_EPOCHS, 0, device, log=lambda *_: None)
+            R["trials"][key] = {"cfg": c} | {k2: r.get(k2) for k2 in ("n_param", "train_seconds", "mean_rel_L2",
+                                                                       "mean_rel_H1", "diverged")}
+            json.dump(R, open(res_path, "w"), indent=1)
+            log(f"  -> val L2 {r.get('mean_rel_L2', float('nan')):.3e} H1 {r.get('mean_rel_H1', float('nan')):.3e}")
+    score = np.zeros(len(cfgs))
+    for cls in HPO_CLASSES:
+        v = np.array([R["trials"][f"{cls}|{k}"].get("mean_rel_H1") or np.inf for k in range(len(cfgs))])
+        score += v / v.min()
+    R["best"] = int(np.argmin(score))
+    R["best_cfg"] = cfgs[R["best"]]
+    R["score"] = score.tolist()
+    json.dump(R, open(res_path, "w"), indent=1)
+    log(f"HPO {arch}: best trial {R['best']} {R['best_cfg']}")
+    return R["best_cfg"]
+
+
+def best_cfg(arch):
+    return json.load(open(_path("hpo", f"{arch}.json")))["best_cfg"]
+
+
+def final(arch, cls, seed, device="cuda", loss="l2", log=print):
+    from omar_pfem.verification_agent import no_qoi as Q
+    tag = f"{arch}_{loss}_seed{seed}"
+    path = _path("final", cls, f"{tag}.json")
+    if os.path.exists(path):
+        return json.load(open(path))
+    D = ClassData(cls)
+    cfg = best_cfg(arch)
+    pred = _path("final", cls, f"{tag}_pred.npz")
+    r = train_eval(D, arch, cfg, np.arange(len(D.samples["train"])), "test", range(len(D.samples["test"])),
+                   FINAL_EPOCHS, seed, device, loss=loss, log=log, save_pred=pred)
+    if not r.get("diverged"):
+        rows = Q.predictions(cls, pred)
+        r["qoi_rows"] = rows
+        r["qoi_summary"] = Q.summary(rows)
+    r |= {"arch": arch, "class": cls, "seed": seed, "loss": loss, "cfg": cfg}
+    json.dump(r, open(path, "w"), indent=0, default=float)
+    log(f"FINAL {cls} {tag}: L2 {r.get('mean_rel_L2', float('nan')):.3e} H1 {r.get('mean_rel_H1', float('nan')):.3e}")
+    return r
+
+
+def curve(arch, n, seed, device="cuda", log=print):
+    """Learning curve on class A (400 training samples): the same configuration, n training samples."""
+    path = _path("curve", f"{arch}_n{n}_seed{seed}.json")
+    if os.path.exists(path):
+        return json.load(open(path))
+    D = ClassData("class_A", n_train=n)
+    r = train_eval(D, arch, best_cfg(arch), np.arange(n), "test", range(len(D.samples["test"])),
+                   FINAL_EPOCHS, seed, device, log=log)
+    r |= {"arch": arch, "n_train": n, "seed": seed}
+    json.dump(r, open(path, "w"), indent=0, default=float)
+    return r
+
+
+def compact():
+    """One line per run, to paste back."""
+    for f in sorted(glob.glob(_path("hpo", "*.json"))):
+        R = json.load(open(f))
+        print("HPO", R["arch"], "best", R.get("best"), json.dumps(R.get("best_cfg"), separators=(",", ":")),
+              "score", [round(s, 2) for s in R.get("score", [])])
+        for k, t in R["trials"].items():
+            print(" T", R["arch"], k, f"{t.get('mean_rel_L2') or 0:.3e} {t.get('mean_rel_H1') or 0:.3e}",
+                  t.get("n_param"), round(t.get("train_seconds") or 0), "DIV" if t.get("diverged") else "")
+    keys = ("rel_L2", "rel_H1", "energy", "reaction", "reaction_moment", "stress_L2", "local_u", "local_vm", "peak_vm")
+    for f in sorted(glob.glob(_path("final", "*", "*.json"))):
+        r = json.load(open(f))
+        if r.get("diverged"):
+            print("F", r["class"], r["arch"], r["loss"], r["seed"], "DIVERGED")
+            continue
+        q = r["qoi_summary"]
+        pts = [k for k in q if k not in keys and not k.endswith("_all")]
+        print("F", r["class"], r["arch"], r["loss"], r["seed"], r["n_param"], round(r["train_seconds"]),
+              f"{r['inference_seconds_mean'] * 1e3:.2f}ms",
+              " ".join(f"{q[k]['mean']:.3e}/{q[k]['max']:.3e}" for k in keys + tuple(pts)))
+    for f in sorted(glob.glob(_path("curve", "*.json"))):
+        r = json.load(open(f))
+        print("C", r["arch"], r["n_train"], r["seed"], f"{r['mean_rel_L2']:.3e} {r['mean_rel_H1']:.3e}", round(r["train_seconds"]))
+
+
+if __name__ == "__main__":
+    import warnings
+    warnings.filterwarnings("ignore")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cmd")
+    ap.add_argument("arch", nargs="?")
+    ap.add_argument("cls", nargs="?")
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--n", type=int, default=100)
+    ap.add_argument("--loss", default="l2")
+    ap.add_argument("--device", default="cuda")
+    a = ap.parse_args()
+    if a.cmd == "hpo":
+        hpo(a.arch, a.device)
+    elif a.cmd == "final":
+        final(a.arch, a.cls, a.seed, a.device, a.loss)
+    elif a.cmd == "curve":
+        curve(a.arch, a.n, a.seed, a.device)
+    else:
+        compact()
