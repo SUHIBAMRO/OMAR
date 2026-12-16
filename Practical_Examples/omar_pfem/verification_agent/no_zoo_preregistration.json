@@ -1,0 +1,28 @@
+{
+ "name": "Round Z: why DeepONet outperforms Transolver, stronger architectures with fair tuning, full-QoI comparison with FEM, training and inference meshes (reply of Professor Rabczuk of 5 Dec 2026, point 2)",
+ "frozen_utc": "2026-12-16T13:00:00",
+ "status": "frozen before any training of the architectures of no_zoo.py; the coarse-FEM full-QoI evaluation (no_qoi.py fem) and the generation of the mesh-variant data (no_meshvar.py) contain no neural-operator result",
+ "data": "the eight platform classes A-H of 2-5 Dec (no_runs/<class>/train.npz, test.npz), unchanged; the mesh variants of no_meshvar.py (train_L<n>: training parameters solved at a coarser level; test_M<n>: test parameters on coarser and finer meshes with the reference interpolated)",
+ "architectures": ["deeponet", "deeponet_ff", "transolver", "transolver_film", "lno", "gnot", "mgn"],
+ "baselines_kept": "the runs of 3-4 Dec (deeponet, fno_masked, transolver; nodal loss, coordinates and parameters as inputs) stay as they are; the 'deeponet' and 'transolver' of no_zoo.py use the common inputs (with boundary flags) and the FE-norm loss, and their HPO trial 0 is the configuration of 3-4 Dec",
+ "fairness": {
+  "inputs": "identical for all: normalised coordinates, normalised parameters, three boundary flags",
+  "loss": "relative error in the FE L2 norm of each sample's reference mesh (option l2h1: plus the relative H1-seminorm error)",
+  "optimiser": "AdamW, one-cycle schedule (5% warm-up, cosine), gradient clipping at 1",
+  "tuning": "random search, 8 configurations per architecture from its own space (no_zoo.SPACE: learning rate, weight decay, batch size and the architecture's size parameters), 100 epochs, 80/20 split of the training set of classes A, C and G; the winner minimises the sum over these classes of the validation H1 error normalised by the class's best trial",
+  "final": "the winning configuration, 400 epochs on the full training set, seeds 0 and 1, every class"
+ },
+ "measures": "no_qoi.py on the test set: relative L2, H1 seminorm, strain energy, reaction resultant, reaction moment, Cauchy stress L2, local displacement error, local von Mises error, peak von Mises error (outside disks of radius 0.025 a around stress-singular corners; also with them, suffix _all), the class point values; mean, median, 95th percentile and maximum over the test samples. The coarse FEM levels 2, 3, 4, 6, 8 are measured the same way (no_runs/<class>/qoi_fem_coarse.json); the matched FEM level of a quantity is the coarsest level whose mean error is at or below the neural operator's mean error.",
+ "hypotheses_and_predictions": {
+  "Z1_tuning": "Tuning matters for Transolver: its HPO winner is not trial 0 (the configuration of 3-4 Dec), and the winner's validation H1 error is at least 20% below trial 0's on at least 2 of the 3 HPO classes.",
+  "Z2_ranking": "After equal tuning DeepONet (deeponet or deeponet_ff, whichever is better per class) remains the most accurate or within 10% of the most accurate architecture in mean test relative L2 on at least 5 of the 8 classes.",
+  "Z3_global_conditioning": "Part of DeepONet's advantage is how the parameters enter: transolver_film (parameters modulate every block) has a lower mean test relative L2 than transolver on at least 6 of the 8 classes (seed-averaged).",
+  "Z4_measures": "The comparison changes with the measure: for at least 6 of the 8 classes, the ratio (best attention-based architecture) / (best DeepONet variant) is smaller for the H1 error and for the local von Mises error than for the L2 error.",
+  "Z5_data_size": "On class A (learning curve 50, 100, 200, 400 training samples, deeponet and transolver with their tuned configurations, seed 0), the log-log slope of the test relative L2 error versus the number of samples is steeper (more negative) for transolver than for deeponet by at least 0.1.",
+  "Z6_h1_loss": "Training with the l2h1 loss reduces the mean Cauchy-stress L2 error by at least 20% on at least 6 of the 8 classes, for deeponet and for the best attention-based architecture, while the mean relative L2 error grows by at most 10%.",
+  "Z7_matched_fem": "For the most accurate neural operator of each class, the FEM level matched on the stress L2 error and on the local von Mises error is the same as or finer than the level matched on the displacement L2 error in at least 7 of the 8 classes; FEM remains at least as accurate as the neural operator in every measure at level 8.",
+  "Z8_inference_mesh": "Zero-shot to other inference meshes (coarser and finer than the reference mesh, the reference interpolated): the pointwise DeepONet changes its mean relative L2 error by less than 5%; mgn changes it by more than 20% on the finer meshes for at least 5 of the 8 classes.",
+  "Z9_training_mesh": "Training on the training parameters solved at half the reference level (train_L<r/2>, 4 to 8 times cheaper to generate) changes the mean test relative L2 of deeponet by less than 10% on at least 6 of the 8 classes, because the FEM error of that data (about 1e-4 to 1e-3) is below the operator's error (about 3e-3 to 1e-2)."
+ },
+ "scoring": "each hypothesis TRUE or FALSE exactly as stated; seed-averaged means; ties count for the prediction; any change of a measure, a threshold or the protocol after a result is seen is reported as post hoc"
+}
