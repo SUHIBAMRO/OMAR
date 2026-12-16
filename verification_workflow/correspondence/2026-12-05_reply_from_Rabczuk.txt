@@ -1,0 +1,17 @@
+(Reply of Professor Rabczuk, Sat 5 Dec 2026, 4:02 AM, to the verification-workflow update; pasted by Omar on 16 Dec. Verbatim.)
+
+Dear Omar,
+
+Excellent progress! I am particularly happy about the autonomous refinement and solver selection and the new 3D hyperelastic capabilities. The KINN comparison is a good starting point. The agent should now learn more about underlying methods. I doubt KINN will be competitive to FEM for the benchmarks but the agent should know how to accelerate KINN by choosing better optimisers, integration strategies, early stopping criteria or architectures. It should also recognize that the number of network parameters is independent of the spatial integration resolution, although sufficient resolution is still needed to capture the physics. In other words, it should ideally independently test shallow networks and fine resolutions.
+
+I am surprised that DeepONet consistently outperforms Transolver, given the performance reported for transformer-based neural operators in the literature. This deserves further investigation. The agent should independently identify and test stronger architectures, optimize them fairly and understand why one method performs better than another. Importantly, the comparison should not be based only on mean displacement L2 errors. Please include H1 errors, energy, stresses, reaction forces and relevant engineering QoIs, local and worst-case errors, similar to our first paper and what has been done in CRASHTRAL. Your finding of 15% local displacement error for DeepONet versus 3% for FEM illustrates why this matters. We should also investigate zero-shot resolution transfer and independence from the particular training and inference meshes, using the coarsest resolution that still captures the relevant physics. In summary, the agent should learn to go through our minimum NO requirement document and know when e.g. to neglect MMS as they get to cumbersome and complicated.
+
+So, what's next :)? We should improve the agent's ability to independently discover, assess and optimize numerical methods. Please let it systematically search the literature and available software for the most efficient GPU-native FEM implementations, including our own codes. It should investigate element formulations, refinement strategies, assembly, solvers and preconditioners, reproduce performance claims and ideally improve implementations itself. The goal is to identify the fastest reliable solution at a prescribed accuracy, not merely select from a predefined set of implementations. Then, all comparisons must account for complete computational costs, including reference-data generation, training, inference and break-even points, against genuinely optimized GPU FEM at matched QoI accuracy.
+
+Finally, the agent should systematically learn from these investigations. It should retain the mathematical and numerical evidence, performance measurements, unsuccessful predictions and implementation experience, and use this knowledge to make better decisions on previously unseen problems. We should also think how to  demonstrate and quantify the improvement experimentally; you can ask an agent for help here as well :).
+
+Last but not least: You can also use an agent to generate an illustrative short movie that summarises your research. It can look really nice. I will attach a simple example of a student working on contact in the next email. Please keep it confidential as it is not published yet anywhere.
+
+Best regards,
+
+Timon

@@ -1,0 +1,18 @@
+Subject: Re: Autonomous verification workflow: progress report
+
+Dear Professor Rabczuk,
+
+Thank you very much for your detailed reply and for the new programme. I am sorry for the late answer; over the last days I worked on the revision of our paper, which has now been resubmitted.
+
+Since my last update, the agent has completed two further problem classes, a stepped plate and a cantilever with a hole under bending. On these two classes DeepONet is no longer the most accurate: Transolver is best on the stepped plate and the FNO on the cantilever, although by small margins. Before any training, the agent also predicted the number of queries above which a neural operator becomes cheaper than FEM; the predictions (2,330 and 4,001) were within 6% of the measured values (2,389 and 4,257). In addition, the element study was repeated on the GPU. The attached update (14 pages) contains these results.
+
+As next steps, following your email, I plan to:
+1. let the agent accelerate KINN (optimisers, integration strategies, early stopping, architectures), including shallow networks with fine integration;
+2. investigate why DeepONet mostly outperforms Transolver, test stronger architectures with fair tuning, and evaluate all methods with H1 errors, energy, stresses, reaction forces, local and worst-case errors and zero-shot resolution transfer, following the minimum NO requirement document;
+3. let the agent search the literature and available software, including our own codes, for the fastest reliable GPU-native FEM at a prescribed accuracy, and compare it with the neural operators at matched QoI accuracy, including all costs;
+4. let the agent retain its evidence, measurements and unsuccessful predictions, and design an experiment that quantifies the improvement on unseen problems.
+
+Thank you also for the idea of the short movie; I will keep the example confidential.
+
+Best regards,
+Omar
