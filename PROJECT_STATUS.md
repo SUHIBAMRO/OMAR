@@ -27348,3 +27348,4 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
 - 2026-12-16 22:07 fem_fast 3713708 DONE (0 FAILED, under 1 h).
 - 2026-12-16 22:10 fem_fast v1 (3713708) result: GPU fast path failed for every solve (missing module in bundle, swallowed exception); CPU fast path wrong on C/H (no convergence check, residual-norm line search stalls). Fixed post hoc (cudss_newton.py copy, convergence check -> load-step fallback, full Newton steps, order-6 quadrature = skfem: now identical to skfem to 1e-14 on C/H/D). Summary: cluster_jobs/fem_fast_v1_job3713708_summary.txt. Rerun bundle transfer/round_F2.tar.gz (md5 b792708b99fd48f85039e038c1f0bbd6), job fem_fast_v2_job.sh (output fem_fast_runs_v2). Not yet submitted.
 - 2026-12-16 22:16 round_F2 md5 OK, unpacked over ~/OMAR_z; fem_fast_v2 submitted as 3713757.
+- 2026-12-17 11:39 tra, lg, kinn_accel, fem_fast_v2 DONE (0 FAILED each); mgn 3713345 still RUN (~20.5 h of 24 h).
