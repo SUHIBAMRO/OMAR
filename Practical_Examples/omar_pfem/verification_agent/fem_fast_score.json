@@ -1,0 +1,190 @@
+{
+ "source": "fem_fast_v2_job3713757_compact.txt",
+ "gpu_node": "cluster node of job 3713757 (L40S/A100 not printed by fem_fast)",
+ "F1_correct": {
+  "max_rel_diff": 1.3e-10,
+  "outcome": "TRUE"
+ },
+ "F2_cpu": {
+  "min_speedup": 10.10059880239521,
+  "max_speedup": 15.879524171095923,
+  "outcome": "TRUE"
+ },
+ "F3_gpu_single": {
+  "cells_true": 40,
+  "cells": 40,
+  "outcome": "TRUE"
+ },
+ "F4_batch": {
+  "speedup_batch25_vs_1": {
+   "B_nh_cook/2": 2.44,
+   "B_nh_cook/3": 2.07,
+   "B_nh_cook/4": 2.03,
+   "C_nh_l_bracket/2": 0.96,
+   "C_nh_l_bracket/3": 0.82,
+   "C_nh_l_bracket/4": 0.38,
+   "D_nh_two_holes/2": 2.4,
+   "D_nh_two_holes/3": 2.35,
+   "D_nh_two_holes/4": 2.32,
+   "E_nh_square_hole/2": 2.26,
+   "E_nh_square_hole/3": 2.27,
+   "E_nh_square_hole/4": 2.26,
+   "F_nh_notched_bar/2": 1.94,
+   "F_nh_notched_bar/3": 1.96,
+   "F_nh_notched_bar/4": 1.97,
+   "G_nh_stepped_plate/2": 3.99,
+   "G_nh_stepped_plate/3": 2.1,
+   "G_nh_stepped_plate/4": 2.09,
+   "H_nh_beam_hole/2": 2.15,
+   "H_nh_beam_hole/3": 2.14,
+   "H_nh_beam_hole/4": 2.14,
+   "class_A/2": 2.37,
+   "class_A/3": 2.35,
+   "class_A/4": 2.33
+  },
+  "min": 0.38462376129805076,
+  "max": 3.9939341421143846,
+  "outcome": "FALSE"
+ },
+ "F5_fastest": {
+  "fastest_at_level_8": {
+   "B_nh_cook": "fast_p2_cudss/b25",
+   "C_nh_l_bracket": "fast_p2_cudss/b1",
+   "D_nh_two_holes": "fast_p2_cudss/b25",
+   "E_nh_square_hole": "fast_p2_cudss/b25",
+   "F_nh_notched_bar": "fast_p2_cudss/b25",
+   "G_nh_stepped_plate": "fast_p2_cudss/b25",
+   "H_nh_beam_hole": "fast_p2_cudss/b25",
+   "class_A": "fast_p2_cudss/b25"
+  },
+  "outcome": "FALSE"
+ },
+ "F6_breakeven": {
+  "rows": {
+   "A_nh_plate_hole": {
+    "arch": "deeponet",
+    "matched_level": 3,
+    "old_fastest": [
+     0.061399,
+     "fem_matched_tensormesh_supplementary"
+    ],
+    "new_fastest": [
+     "fast_p2_cudss/b25",
+     0.01042
+    ],
+    "break_even_old": 26086.41401245517,
+    "break_even_new": 161576.19516219763,
+    "growth": 6.193882957046214
+   },
+   "B_nh_cook": {
+    "arch": "deeponet",
+    "matched_level": 3,
+    "old_fastest": [
+     0.077763,
+     "tensormesh_newton_scipy_lu"
+    ],
+    "new_fastest": [
+     "fast_p2_cudss/b25",
+     0.01205
+    ],
+    "break_even_old": 10985.523722027858,
+    "break_even_new": 74286.5926661459,
+    "growth": 6.7622258661358625
+   },
+   "C_nh_l_bracket": {
+    "arch": "deeponet",
+    "matched_level": 4,
+    "old_fastest": [
+     0.093743,
+     "tensormesh_newton_scipy_lu"
+    ],
+    "new_fastest": [
+     "fast_p2_cudss/b1",
+     0.03532
+    ],
+    "break_even_old": 20732.483428974716,
+    "break_even_new": 55755.91556602585,
+    "growth": 2.689302309442779
+   },
+   "D_nh_two_holes": {
+    "arch": "deeponet",
+    "matched_level": 6,
+    "old_fastest": [
+     0.1109,
+     "tensormesh_newton_scipy_lu"
+    ],
+    "new_fastest": [
+     "fast_p2_cudss/b25",
+     0.01355
+    ],
+    "break_even_old": 5085.044744280036,
+    "break_even_new": 43472.487426719126,
+    "growth": 8.549086510127486
+   },
+   "E_nh_square_hole": {
+    "arch": "deeponet",
+    "matched_level": 4,
+    "old_fastest": [
+     0.07894,
+     "tensormesh_newton_scipy_lu"
+    ],
+    "new_fastest": [
+     "fast_p2_cudss/b25",
+     0.01194
+    ],
+    "break_even_old": 44651.609539240526,
+    "break_even_new": 320940.66006834246,
+    "growth": 7.187661618027338
+   },
+   "F_nh_notched_bar": {
+    "arch": "deeponet",
+    "matched_level": 8,
+    "old_fastest": [
+     0.1173,
+     "tensormesh_newton_scipy_lu"
+    ],
+    "new_fastest": [
+     "fast_p2_cudss/b25",
+     0.01634
+    ],
+    "break_even_old": 29660.656561181506,
+    "break_even_new": 221039.2985173708,
+    "growth": 7.452272611074187
+   },
+   "G_nh_stepped_plate": {
+    "arch": "transolver",
+    "matched_level": 3,
+    "old_fastest": [
+     0.08119,
+     "tensormesh_newton_scipy_lu"
+    ],
+    "new_fastest": [
+     "fast_p2_cudss/b25",
+     0.01196
+    ],
+    "break_even_old": 16297.800197779923,
+    "break_even_new": 184374.17554297642,
+    "growth": 11.312825860271115
+   },
+   "H_nh_beam_hole": {
+    "arch": "fno_masked",
+    "matched_level": 6,
+    "old_fastest": [
+     0.1151,
+     "tensormesh_newton_scipy_lu"
+    ],
+    "new_fastest": [
+     "fast_p2_cudss/b25",
+     0.01322
+    ],
+    "break_even_old": 17779.39902413473,
+    "break_even_new": 206090.57197130658,
+    "growth": 11.591537581869215
+   }
+  },
+  "classes_growth_ge_3": 7,
+  "n_classes": 8,
+  "outcome": "TRUE"
+ },
+ "note": "fast_p2_cudss converged with 1 load step everywhere except class C at levels 4-8 (2 load steps after the registered fallback); the phase times show cuDSS analysis about half of the batch-1 time"
+}

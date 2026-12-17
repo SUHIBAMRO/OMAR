@@ -1,0 +1,178 @@
+{
+ "source": "kinn_accel_job3713346_compact.txt",
+ "fem_node": "NVIDIA L40S (same job)",
+ "K1_optimiser": {
+  "baseline_t1e-3": [
+   219.4,
+   335.1
+  ],
+  "lbfgs_t1e-3": [
+   null,
+   145.0
+  ],
+  "outcome": "FALSE"
+ },
+ "K2_integration": {
+  "level44_t3e-4": [
+   66.6,
+   112.2
+  ],
+  "best88": [
+   6.199e-05,
+   0.0001354
+  ],
+  "best132": [
+   0.0008629,
+   0.02755
+  ],
+  "floor_at_44": false,
+  "132_not_better": true,
+  "outcome": "FALSE"
+ },
+ "K3_shallow_fine": {
+  "baseline_t1e-3": 277.25,
+  "baseline_best": 6.199e-05,
+  "settings": {
+   "kan_shallow/lbfgs/132/o4": {
+    "t1e-3": null,
+    "best": 0.007631,
+    "ok": false
+   },
+   "mlp_shallow/lbfgs/132/o4": {
+    "t1e-3": null,
+    "best": 0.01119,
+    "ok": false
+   },
+   "rff_shallow/lbfgs/132/o4": {
+    "t1e-3": null,
+    "best": 0.0006711,
+    "ok": false
+   },
+   "kan_shallow/newton/88/o4": {
+    "t1e-3": null,
+    "best": 0.0286,
+    "ok": false
+   },
+   "mlp_shallow/newton/88/o4": {
+    "t1e-3": null,
+    "best": 0.01548,
+    "ok": false
+   }
+  },
+  "outcome": "FALSE"
+ },
+ "K4_newton": {
+  "best": {
+   "kan_shallow": [
+    0.03284,
+    0.0286
+   ],
+   "mlp_shallow": [
+    0.01692,
+    0.01548
+   ]
+  },
+  "outcome": "FALSE"
+ },
+ "K5_early_stop": {
+  "converging_runs": 35,
+  "rule_fired": 5,
+  "within_2x_error": 4,
+  "outcome": "FALSE"
+ },
+ "K6_fem": {
+  "fastest": {
+   "plate_nh/0.01": {
+    "kinn": [
+     25.299999999999997,
+     "kan_shallow/lbfgs/44/o2"
+    ],
+    "fem_seconds": 0.06819,
+    "ratio": 371.0221440093855,
+    "baseline_seconds": 192.7
+   },
+   "plate_nh/0.003": {
+    "kinn": [
+     55.75,
+     "kan_shallow/lbfgs/44/o2"
+    ],
+    "fem_seconds": 0.06819,
+    "ratio": 817.5685584396539,
+    "baseline_seconds": 236.7
+   },
+   "plate_nh/0.001": {
+    "kinn": [
+     68.85,
+     "kan_paper/adam_lbfgs/44/o2"
+    ],
+    "fem_seconds": 0.06819,
+    "ratio": 1009.6788385393752,
+    "baseline_seconds": 277.25
+   },
+   "plate_nh/0.0003": {
+    "kinn": [
+     89.4,
+     "kan_paper/adam_lbfgs/44/o2"
+    ],
+    "fem_seconds": 0.09123,
+    "ratio": 979.9408089444262,
+    "baseline_seconds": 351.04999999999995
+   },
+   "plate_nh/0.0001": {
+    "kinn": [
+     487.15,
+     "rff_shallow/adam_lbfgs/88/o2"
+    ],
+    "fem_seconds": 0.09123,
+    "ratio": 5339.800504220102,
+    "baseline_seconds": null
+   },
+   "plate_le/0.01": {
+    "kinn": [
+     38.8,
+     "kan_paper/adam_cos/88/o2"
+    ],
+    "fem_seconds": 0.003703,
+    "ratio": 10477.990818255468,
+    "baseline_seconds": 195.9
+   },
+   "plate_le/0.003": {
+    "kinn": [
+     52.2,
+     "kan_paper/adam_lbfgs/44/o2"
+    ],
+    "fem_seconds": 0.004377,
+    "ratio": 11925.976696367376,
+    "baseline_seconds": 260.0
+   },
+   "plate_le/0.001": {
+    "kinn": [
+     72.35,
+     "kan_paper/adam_lbfgs/44/o2"
+    ],
+    "fem_seconds": 0.004377,
+    "ratio": 16529.586474754396,
+    "baseline_seconds": 346.65
+   },
+   "plate_le/0.0003": {
+    "kinn": [
+     120.69999999999999,
+     "kan_paper/adam_lbfgs/44/o2"
+    ],
+    "fem_seconds": 0.006659,
+    "ratio": 18125.844721429643,
+    "baseline_seconds": 570.5999999999999
+   },
+   "plate_le/0.0001": {
+    "kinn": [
+     279.15,
+     "rff_shallow/adam_lbfgs/88/o2"
+    ],
+    "fem_seconds": 0.006659,
+    "ratio": 41920.708815137405,
+    "baseline_seconds": null
+   }
+  },
+  "outcome": "TRUE"
+ }
+}
