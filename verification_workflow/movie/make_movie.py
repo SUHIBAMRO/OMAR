@@ -35,7 +35,7 @@ def title_frame(f, title, sub, a):
 
 
 def caption(f, head, text):
-    f.text(0.05, 0.93, head, fontsize=27, weight="bold", va="top")
+    f.text(0.05, 0.93, head, fontsize=23, weight="bold", va="top")
     f.text(0.05, 0.855, text, fontsize=16, color=MUTED, va="top")
 
 
@@ -67,7 +67,7 @@ def scenes():
     fem = [fa[f"plate_nh/{x}"]["fem_seconds"] for x in thr]
 
     def kinn(f, t):
-        caption(f, "1  KINN: four times faster, still ~1,000x slower than FEM",
+        caption(f, "1  KINN: 4x faster, still ~1,000x slower than FEM",
                 "Neo-Hookean plate with a hole, time to reach a relative L2 error (log scale)")
         ax = ax_of(f)
         x = np.arange(len(thr))
@@ -76,7 +76,7 @@ def scenes():
         ax.bar(x, np.array(best) ** g, 0.26, color=ACC, label="KINN, fastest setting found")
         ax.bar(x + 0.27, np.array(fem) ** g, 0.26, color=ACC2, label="FEM, same GPU node")
         ax.set_yscale("log")
-        ax.set_ylim(0.03, 1000)
+        ax.set_ylim(0.03, 1e4)
         ax.set_xticks(x, ["1e-2", "3e-3", "1e-3", "3e-4"])
         ax.set_xlabel("target error")
         ax.set_ylabel("seconds")
@@ -90,7 +90,7 @@ def scenes():
     gm = [float(np.exp(np.mean([np.log(tab[c][a]["rel_L2"]) for c in tab]))) for a in archs]
 
     def no(f, t):
-        caption(f, "2  Why DeepONet led: how the parameters enter the network",
+        caption(f, "2  Why DeepONet led: how the parameters enter",
                 "Equal tuning for every architecture; geometric mean of the L2 error over 8 problem classes")
         ax = ax_of(f)
         g = min(1, t / 2.5)
@@ -108,7 +108,7 @@ def scenes():
     short = ["A", "B", "C", "D", "E", "F", "G", "H"]
 
     def stress(f, t):
-        caption(f, "3  Stresses: train on the H1 error, not only on displacements",
+        caption(f, "3  Stresses need H1 training, not only displacements",
                 "DeepONet, mean relative Cauchy-stress error (log scale); FEM level 2 shown for reference")
         ax = ax_of(f)
         x = np.arange(len(cls))
@@ -129,7 +129,7 @@ def scenes():
 
     # FEM: seconds per sample
     def femf(f, t):
-        caption(f, "4  An optimised GPU-native FEM solver built by the agent",
+        caption(f, "4  An optimised GPU-native FEM solver",
                 "Seconds per sample on the platform problems (levels 2-8, 8 classes), identical solutions to 1e-10")
         ax = ax_of(f)
         lab = ["scikit-fem\n(CPU reference)", "torch-fem\n(GPU)", "TensorMesh\n(GPU)", "optimised\n(CPU)", "optimised\n(GPU)"]
@@ -151,7 +151,7 @@ def scenes():
     rc = list(rows)
 
     def be(f, t):
-        caption(f, "5  Against optimised FEM, neural operators pay off much later",
+        caption(f, "5  Against optimised FEM, operators pay off later",
                 "Break-even number of queries of the most accurate operator, old vs optimised FEM (batched queries)")
         ax = ax_of(f)
         x = np.arange(len(rc))
