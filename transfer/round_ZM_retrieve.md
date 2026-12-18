@@ -20,13 +20,13 @@ If it shows `TERM_RUNLIMIT`, resubmit. It resumes: pilot.json, test.npz and qoi 
 
 Run this as one line:
 
-    cd ~/OMAR_z/Practical_Examples && conda activate omar && python -m omar_pfem.verification_agent.no_zoo compact > ~/res_Z.txt 2>&1; tar czf ~/round_ZM_results.tar.gz omar_pfem/verification_agent/no_runs/X0*_generated omar_pfem/verification_agent/no_zoo_runs/final; ls -la ~/res_Z.txt ~/round_ZM_results.tar.gz; md5sum ~/round_ZM_results.tar.gz
+    cd ~/OMAR_z/Practical_Examples && conda activate omar && python -m omar_pfem.verification_agent.no_zoo compact > ~/res_Z.txt 2>&1; tar czf ~/round_ZM_results.tar.gz omar_pfem/verification_agent/no_runs/X0*_generated omar_pfem/verification_agent/no_zoo_runs/final --exclude='*_pred.npz'; ls -la ~/res_Z.txt ~/round_ZM_results.tar.gz; md5sum ~/round_ZM_results.tar.gz
 
 The archive contains:
 
 - For every generated class: pilot.json, test.npz, manifest.json and qoi_fem_coarse.json.
   test.npz is needed locally for the CPU timing of round M.
-- All operator final results. These go into the memory as operator records.
+- All operator final results (without the prediction arrays). They include the per-test-sample QoIs, which the CRASHTRAL-style statistics need: bootstrap intervals, paired win rates, worst third.
 
 ## 4. Download (PowerShell on the laptop)
 
