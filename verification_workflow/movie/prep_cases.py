@@ -20,7 +20,7 @@ from omar_pfem.data import data_generate_B1 as B1   # noqa: E402
 from omar_pfem.data import data_generate_B2 as B2   # noqa: E402
 
 OUT = os.path.join(HERE, "data")
-FRACS = (0.25, 0.5, 0.75, 1.0)
+FRACS = tuple(k / 10 for k in range(1, 11))          # the 10 load steps of the original solver
 
 
 def scaled(f, a):
@@ -50,7 +50,7 @@ def b1(seed=7):
     E, nu, ty, Ef, nuf, tyf = B1.generate_random_sample_spatial(1.0, 1.0, 21, 21, seed=seed)
     us, vms = [], []
     for a in FRACS:
-        u = B1.solve_hyperelastic_TL_spatial(nodes, el, E, nu, scaled(ty, a), 1.0, nsteps=max(2, int(10 * a)),
+        u = B1.solve_hyperelastic_TL_spatial(nodes, el, E, nu, scaled(ty, a), 1.0, nsteps=max(1, int(round(10 * a))),
                                              newton_max=30, tol=1e-7)
         us.append(u)
         vms.append(element_vm(nodes, el, u, E, nu))
@@ -69,7 +69,7 @@ def b2(seed=7):
         return lambda X: f(np.c_[np.arctan2(X[:, 1], X[:, 0]), np.linalg.norm(X, axis=1)])
     us, vms = [], []
     for a in FRACS:
-        u = B2.solve_hyperelastic_TL_ring(nodes, el, E, nu, scaled(p, a), 1.0, nsteps=max(2, int(10 * a)),
+        u = B2.solve_hyperelastic_TL_ring(nodes, el, E, nu, scaled(p, a), 1.0, nsteps=max(1, int(round(10 * a))),
                                           newton_max=30, tol=1e-7)
         us.append(u)
         vms.append(element_vm(nodes, el, u, polar(E), polar(nu)))

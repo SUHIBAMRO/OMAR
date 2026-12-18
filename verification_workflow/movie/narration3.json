@@ -1,7 +1,7 @@
 [
  [
   "intro",
-  "Rubber parts, seals and soft tissue deform strongly under load. Predicting their stresses means solving nonlinear elasticity, usually with the finite element method."
+  "Rubber parts, seals and soft tissue are hyperelastic materials. Predicting their stresses means solving nonlinear elasticity, usually with the finite element method."
  ],
  [
   "b1",
@@ -29,7 +29,7 @@
  ],
  [
   "compare",
-  "At the groove, the physics informed operator reaches about ten percent error, nine percent with locally refined integration. A finite element mesh of six thousand eight hundred elements gives fifteen percent."
+  "Near the groove, for this test case, the physics informed operator reaches about ten percent error, and nine percent with locally refined integration. A finite element mesh of six thousand eight hundred elements gives fifteen percent."
  ],
  [
   "workflow",
@@ -37,7 +37,7 @@
  ],
  [
   "platform",
-  "The workflow builds a platform of verified problem classes: eight designed by hand, and sixteen generated automatically."
+  "The workflow builds a platform of problem classes with verified reference solutions: eight designed by hand, and sixteen new ones generated automatically, whose reference data are now being computed."
  ],
  [
   "operators",
@@ -45,7 +45,7 @@
  ],
  [
   "stress",
-  "Trained on displacements only, the operators give noisy stresses. Adding the displacement gradient to the training loss cuts the stress error by a factor of seven to four hundred, on seven of eight classes."
+  "Trained on displacements only, a DeepONet gives poor stresses. Adding the displacement gradient to the training loss cuts its stress error by a factor of seven to four hundred, on seven of eight classes."
  ],
  [
   "fem",
@@ -57,11 +57,11 @@
  ],
  [
   "kinn",
-  "A physics informed network, KINN, was made four times faster. The finite element method still remained hundreds to thousands of times faster."
+  "A physics informed network, KINN, was made four times faster. The finite element method still remained hundreds to tens of thousands of times faster."
  ],
  [
   "score",
-  "Of twenty predictions registered in advance, ten were confirmed and ten were refuted. Both kinds of result are kept, and they guide the next decision."
+  "Of twenty predictions registered in advance, ten were confirmed and ten were refuted. Both kinds of result are kept in the workflow's memory."
  ],
  [
   "end",

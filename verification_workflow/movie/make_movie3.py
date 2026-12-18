@@ -280,7 +280,7 @@ def s_b1(f, t, d):
     b1_arrows(ax, xy, 0.0, seg(t, 3.8, 5.4))
     panel(ax, [(0.2, "B1  square block", "h"), (0.8, "2D, plane strain, neo-Hookean", ""),
                (1.4, "E and Poisson ratio: random fields", ""), (2.6, "bottom edge fixed", "a"),
-               (3.8, "top edge: random traction, mean -5", "a"), (5.6, "21 x 21 elements", "")], t)
+               (3.8, "top edge: random traction, mean -5", "a"), (5.6, "20 x 20 elements (21 x 21 nodes)", "")], t)
 
 
 def s_b1solve(f, t, d):
@@ -389,7 +389,7 @@ def s_b3(f, t, d):
     ax3.set_zlim(0, 1)
     ax3.view_init(elev=22, azim=-62 + 20 * t / d)
     rock = seg(t, 4.2, 5.0)
-    phi = rock * 0.2 * np.sin(2 * np.pi * (t - 4.2) / 3.0)
+    phi = 0.2 * seg(t, 4.2, 6.2)                                    # 0.05 rad, drawn x 4
     b3_surfaces(ax3, t, phi)
     panel(ax, [(0.2, "B3  rubber bushing (3D)", "h"), (0.6, "outer housing: fixed", ""),
                (1.8, "inner core: rigid, rocking rotation", "a"), (3.0, "rubber in between, neo-Hookean", ""),
@@ -512,8 +512,8 @@ def s_compare(f, t, d):
             q = seg(t, ts + 1.2, ts + 2.8)
             val = 100 * B3ERR[k] * q
             f.text(x0 + 0.11, 0.155, f"{val:4.0f} %", ha="center", fontsize=28, weight="bold", color=col, alpha=p)
-            f.text(x0 + 0.11, 0.125, "rel. L2 error of the stress", ha="center", fontsize=11, color=MUTED, alpha=p)
-    cbar(f, [0.4, 0.925, 0.2, 0.02], CMAP, 0, B3N.vmax, "von Mises stress near the groove", seg(t, 0.3, 1))
+            f.text(x0 + 0.11, 0.125, "rel. L2 error, von Mises", ha="center", fontsize=11, color=MUTED, alpha=p)
+    cbar(f, [0.4, 0.925, 0.2, 0.02], CMAP, 0, B3N.vmax, "von Mises stress near the groove (one test case)", seg(t, 0.3, 1))
 
 
 WF = ["problem class", "register\npredictions", "verified FE\nreference", "train and run", "score", "memory"]
@@ -610,7 +610,8 @@ def s_platform(f, t, d):
         if p >= 1:
             nh, ng = nh + (i < 8), ng + (i >= 8)
     ax.text(15.6, 8.35, f"designed by hand: {nh}", ha="right", fontsize=16, color=ACC)
-    ax.text(15.6, 7.85, f"generated automatically: {ng}", ha="right", fontsize=16, color=GRN)
+    ax.text(15.6, 7.85, f"generated automatically: {ng}  (reference data being computed)", ha="right",
+            fontsize=16, color=GRN)
     ax.text(15.6, 7.4, "red: support    orange: load", ha="right", fontsize=12, color=MUTED, alpha=seg(t, 1, 2))
 
 
@@ -705,7 +706,7 @@ def s_stress(f, t, d):
         ax.set_yscale("log")
         ax.set_ylim(lo, 1e5)
         ax.set_xticks(xs, list("ABCDEFGH"), fontsize=12)
-        ax.set_ylabel("stress error", fontsize=12)
+        ax.set_ylabel("stress error\n(DeepONet)", fontsize=12)
         ax.text(0.30, 0.99, "trained on displacements", color=ACC2, transform=ax.transAxes, fontsize=12, va="top")
         ax.text(0.56, 0.99, "+ gradient", color=ACC, transform=ax.transAxes, fontsize=12, va="top",
                 alpha=seg(t, 8.2, 8.8))
@@ -734,8 +735,10 @@ def s_fem(f, t, d):
         ax.text(5.6, y + 0.36, f"{lo:g} to {hi:g} s per sample", fontsize=10, color=MUTED, alpha=a)
     ax.text(15.6, 7.75, f"computing time {clock:4.2f} s", fontsize=15, color=MUTED, ha="right", alpha=seg(t, 1.2, 1.6))
     q = seg(t, 9.6, 10.4)
-    ax.text(0.8, 7.1, "identical solutions (difference ~1e-14);  optimised CPU path 10 to 16 x faster than "
-                      "scikit-fem", fontsize=14, color=ACC, alpha=q)
+    ax.text(0.8, 7.1, "same solutions as scikit-fem (max. relative difference 1.3e-10);  optimised CPU path 10 to 16 x "
+                      "faster than scikit-fem", fontsize=14, color=ACC, alpha=q)
+    ax.text(0.8, 1.65, "bars use the typical time per sample (geometric mean of the range); all solvers in the same "
+                       "cluster job", fontsize=10, color=MUTED, alpha=seg(t, 1.2, 1.6))
 
 
 def s_breakeven(f, t, d):
@@ -830,8 +833,10 @@ def s_score(f, t, d):
                 yes, no = yes + ok, no + (1 - ok)
     ax.text(15.6, 7.0, f"confirmed  {yes}", ha="right", fontsize=20, color=GRN, weight="bold")
     ax.text(15.6, 6.35, f"refuted  {no}", ha="right", fontsize=20, color=ACC2, weight="bold")
-    ax.text(0.8, 1.45, "every outcome, positive or negative, is stored and used for the next decision", fontsize=14,
-            color=MUTED, alpha=seg(t, 6.5, 7.3))
+    ax.text(0.8, 1.75, "every outcome, positive or negative, is stored in the workflow's memory", fontsize=14,
+            color=MUTED, alpha=seg(t, 5.5, 6.3))
+    ax.text(0.8, 1.3, "Z6 still running; round F: one solver correction after its first run, labelled post hoc",
+            fontsize=11, color=MUTED, alpha=seg(t, 5.5, 6.3))
 
 
 def s_end(f, t, d):
