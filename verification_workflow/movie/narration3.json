@@ -1,0 +1,70 @@
+[
+ [
+  "intro",
+  "Rubber parts, seals and soft tissue deform strongly under load. Predicting their stresses means solving nonlinear elasticity, usually with the finite element method."
+ ],
+ [
+  "b1",
+  "The first benchmark is a square block. Its bottom is fixed, a random traction presses on its top, and its stiffness varies randomly in space."
+ ],
+ [
+  "b1solve",
+  "The solver applies the load step by step and finds equilibrium with Newton's method. The colour shows the von Mises stress."
+ ],
+ [
+  "b2",
+  "The second benchmark is a quarter ring under a random internal pressure, with symmetry conditions on its straight edges."
+ ],
+ [
+  "b3",
+  "The third benchmark is three dimensional: a rubber bushing. The outer housing is fixed, and the inner core is tilted by a small rocking rotation."
+ ],
+ [
+  "b3groove",
+  "A narrow groove in the core is its one sharp local feature. A reference solution with nine hundred and fifty thousand elements resolves the stress around it."
+ ],
+ [
+  "operator",
+  "A neural operator learns the map from the inputs to the whole solution field. After training, a new case costs one forward pass instead of a full solve."
+ ],
+ [
+  "compare",
+  "At the groove, the physics informed operator reaches about ten percent error, nine percent with locally refined integration. A finite element mesh of six thousand eight hundred elements gives fifteen percent."
+ ],
+ [
+  "workflow",
+  "To decide fairly when an operator is worth it, an automated verification workflow repeats every comparison under fixed rules. Predictions are registered before each run, reference solutions are verified by mesh refinement, and every result is scored."
+ ],
+ [
+  "platform",
+  "The workflow builds a platform of verified problem classes: eight designed by hand, and sixteen generated automatically."
+ ],
+ [
+  "operators",
+  "Seven operator architectures received the same tuning budget. A Transolver whose blocks are modulated by the problem parameters was the most accurate on six of eight classes."
+ ],
+ [
+  "stress",
+  "Trained on displacements only, the operators give noisy stresses. Adding the displacement gradient to the training loss cuts the stress error by a factor of seven to four hundred, on seven of eight classes."
+ ],
+ [
+  "fem",
+  "On the other side, an optimised finite element solver is ten to sixteen times faster than the reference code, and solves a sample in a few hundredths of a second on the GPU, with identical solutions."
+ ],
+ [
+  "breakeven",
+  "So an operator must now answer three to twelve times more queries before its training pays off."
+ ],
+ [
+  "kinn",
+  "A physics informed network, KINN, was made four times faster. The finite element method still remained hundreds to thousands of times faster."
+ ],
+ [
+  "score",
+  "Of twenty predictions registered in advance, ten were confirmed and ten were refuted. Both kinds of result are kept, and they guide the next decision."
+ ],
+ [
+  "end",
+  "Verified simulations, fair comparisons, and an honest record of what works."
+ ]
+]
