@@ -1,0 +1,20 @@
+(Draft prepared on 18 December 2026 for Omar. Reply to Professor Rabczuk's email of 5 December. To be sent with the update document once the three running cluster jobs have returned and the open numbers are filled in. NOT SENT.)
+
+Subject: Re: Autonomous verification workflow: progress report
+
+Dear Professor Rabczuk,
+
+Thank you very much for your detailed reply and for the new programme. I am sorry for the late answer: I first finished the revision of our paper, which has now been resubmitted, and then worked through the four points of your email. The attached update summarises the results; every study was pre-registered, and refuted predictions are reported as such.
+
+KINN: a coarser integration grid made the paper's KINN about four times faster at the same accuracy (relative L2 error 1e-3 on the neo-Hookean plate in 69 s instead of 277 s), and a shallow network with random Fourier features reached the smallest errors. FEM on the same GPU node remained about 1,000 times faster at every accuracy KINN reached, as you expected.
+
+Neural operators: once the architectures were tuned equally and fed the same inputs, DeepONet's lead disappeared. A Transolver whose blocks are modulated by the problem parameters (global conditioning, as in DeepONet's branch) was the most accurate architecture on 6 of 8 classes, and Transolver's error decreased faster with more training data. Beyond the displacement error, operators trained on displacements alone give stresses that are worse than those of the coarsest FEM level on every class; adding the H1 error to the training loss reduced the stress error by one to two orders of magnitude. DeepONet was insensitive to the inference mesh, and training data solved at half the reference resolution (4 to 8 times cheaper) changed its error by less than 10%.
+
+GPU-native FEM: after a survey of available implementations and our own codes, the agent assembled an optimised P2 solver (geometry once per mesh, closed-form tangent, reused cuDSS analysis, batching). It agrees with the reference solver to 1e-10 and is 10 to 16 times faster on the CPU and 5 to 11 times faster than TensorMesh on the GPU. Against it, the break-even number of queries of the best neural operators grows by a factor of 2.7 to 11.6.
+
+Learning from the investigations: the agent now keeps one memory of all evidence, including refuted predictions and implementation lessons, and uses it for decisions on unseen problems. An experiment on 16 newly generated problem classes, which measures whether the memory improves the choice of discretisation for a prescribed accuracy, is pre-registered; its data are being generated.
+
+Thank you also for the idea of the short movie; a first version is attached, and I will keep the example of your student confidential.
+
+Best regards,
+Omar
