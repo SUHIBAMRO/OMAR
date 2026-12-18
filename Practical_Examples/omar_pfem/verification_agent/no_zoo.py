@@ -604,6 +604,10 @@ GROUPS = {   # cluster jobs of round Z (they can run at the same time; every res
     "tra": {"archs": ("transolver", "transolver_film"), "l2h1": (), "curve": ("transolver",), "coarse": ("transolver",)},
     "lg": {"archs": ("lno", "gnot"), "l2h1": (), "curve": (), "coarse": ()},
     "mgn": {"archs": ("mgn",), "l2h1": (), "curve": (), "coarse": ("mgn",)},
+    # 18 Dec, second round: the best attention-based architecture of the first round (transolver_film, best
+    # mean L2 on 6 of 8 classes) with the l2h1 loss (the second part of Z6), its coarse-data runs and its
+    # learning curve on class A (exploratory, not pre-registered)
+    "film2": {"archs": (), "l2h1": ("transolver_film",), "curve": ("transolver_film",), "coarse": ("transolver_film",)},
 }
 
 

@@ -1,0 +1,1546 @@
+{
+ "source": "no_zoo_compact_2026-12-18.txt",
+ "archs_with_finals": [
+  "deeponet",
+  "deeponet_ff",
+  "gnot",
+  "lno",
+  "mgn",
+  "transolver",
+  "transolver_film"
+ ],
+ "hpo_best": {
+  "deeponet": {
+   "lr": 0.003,
+   "wd": 0.0,
+   "batch": 4,
+   "width": 64,
+   "depth": 6
+  },
+  "deeponet_ff": {
+   "lr": 0.003,
+   "wd": 0.0,
+   "batch": 4,
+   "width": 128,
+   "depth": 3,
+   "ff_features": 64,
+   "ff_sigma": 1.0
+  },
+  "gnot": {
+   "lr": 0.001,
+   "wd": 1e-05,
+   "batch": 1,
+   "width": 192,
+   "layers": 2,
+   "experts": 2
+  },
+  "lno": {
+   "lr": 0.003,
+   "wd": 1e-05,
+   "batch": 4,
+   "width": 128,
+   "layers": 6,
+   "latents": 128
+  },
+  "mgn": {
+   "lr": 0.0003,
+   "wd": 1e-05,
+   "batch": 1,
+   "width": 128,
+   "steps": 15
+  },
+  "transolver": {
+   "lr": 0.003,
+   "wd": 0.0001,
+   "batch": 1,
+   "width": 128,
+   "layers": 3,
+   "slices": 32,
+   "mlp_ratio": 1
+  },
+  "transolver_film": {
+   "lr": 0.003,
+   "wd": 1e-05,
+   "batch": 1,
+   "width": 64,
+   "layers": 5,
+   "slices": 32,
+   "mlp_ratio": 2
+  }
+ },
+ "Z1_tuning": {
+  "winner_trial": 6,
+  "per_class": {
+   "class_A": {
+    "trial0_H1": 0.2558,
+    "winner_H1": 0.2027,
+    "reduction": 0.2075840500390932
+   },
+   "C_nh_l_bracket": {
+    "trial0_H1": 0.4037,
+    "winner_H1": 0.2699,
+    "reduction": 0.3314342333415904
+   },
+   "G_nh_stepped_plate": {
+    "trial0_H1": 0.2717,
+    "winner_H1": 0.2822,
+    "reduction": -0.038645564961354406
+   }
+  },
+  "outcome": "TRUE"
+ },
+ "table_mean_l2": {
+  "class_A": {
+   "deeponet": {
+    "rel_L2": 0.003887,
+    "rel_H1": 0.1139,
+    "energy": 0.015745,
+    "reaction": 0.10811,
+    "reaction_moment": 0.022035,
+    "stress_L2": 0.12925,
+    "local_u": 0.020810000000000002,
+    "local_vm": 1.4125,
+    "peak_vm": 1.1585
+   },
+   "deeponet_ff": {
+    "rel_L2": 0.003042,
+    "rel_H1": 0.0852,
+    "energy": 0.0101165,
+    "reaction": 0.037195000000000006,
+    "reaction_moment": 0.005984,
+    "stress_L2": 0.1,
+    "local_u": 0.012095,
+    "local_vm": 0.98695,
+    "peak_vm": 0.80915
+   },
+   "gnot": {
+    "rel_L2": 0.0036645,
+    "rel_H1": 0.063815,
+    "energy": 0.006252,
+    "reaction": 0.09444,
+    "reaction_moment": 0.026205,
+    "stress_L2": 0.06564,
+    "local_u": 0.011005000000000001,
+    "local_vm": 0.5966,
+    "peak_vm": 0.4521
+   },
+   "lno": {
+    "rel_L2": 0.3909405,
+    "rel_H1": 0.5542,
+    "energy": 0.506575,
+    "reaction": 0.5793,
+    "reaction_moment": 0.10886000000000001,
+    "stress_L2": 0.55655,
+    "local_u": 0.425175,
+    "local_vm": 1.022,
+    "peak_vm": 0.8494999999999999
+   },
+   "mgn": {
+    "rel_L2": 0.0061565000000000005,
+    "rel_H1": 0.15889999999999999,
+    "energy": 0.032795000000000005,
+    "reaction": 0.137,
+    "reaction_moment": 0.037275,
+    "stress_L2": 0.1709,
+    "local_u": 0.01855,
+    "local_vm": 1.1785,
+    "peak_vm": 0.9314
+   },
+   "transolver": {
+    "rel_L2": 0.0035434999999999998,
+    "rel_H1": 0.08567,
+    "energy": 0.010349500000000001,
+    "reaction": 0.10944999999999999,
+    "reaction_moment": 0.03294,
+    "stress_L2": 0.093635,
+    "local_u": 0.015435,
+    "local_vm": 1.0612,
+    "peak_vm": 0.7991
+   },
+   "transolver_film": {
+    "rel_L2": 0.0032775,
+    "rel_H1": 0.052835,
+    "energy": 0.0061525,
+    "reaction": 0.084605,
+    "reaction_moment": 0.01779,
+    "stress_L2": 0.056575,
+    "local_u": 0.010277000000000001,
+    "local_vm": 0.5123500000000001,
+    "peak_vm": 0.2817
+   }
+  },
+  "B_nh_cook": {
+   "deeponet": {
+    "rel_L2": 0.008355000000000001,
+    "rel_H1": 0.1797,
+    "energy": NaN,
+    "reaction": NaN,
+    "reaction_moment": NaN,
+    "stress_L2": 1759.42,
+    "local_u": 0.014875,
+    "local_vm": 42590.0,
+    "peak_vm": 42590.0
+   },
+   "deeponet_ff": {
+    "rel_L2": 0.004687,
+    "rel_H1": 0.10105,
+    "energy": NaN,
+    "reaction": NaN,
+    "reaction_moment": NaN,
+    "stress_L2": 896.19,
+    "local_u": 0.012750000000000001,
+    "local_vm": 22890.0,
+    "peak_vm": 22885.0
+   },
+   "gnot": {
+    "rel_L2": 0.0048885000000000005,
+    "rel_H1": 0.081675,
+    "energy": NaN,
+    "reaction": NaN,
+    "reaction_moment": NaN,
+    "stress_L2": 59.065000000000005,
+    "local_u": 0.007337999999999999,
+    "local_vm": 42145.0,
+    "peak_vm": 42145.0
+   },
+   "lno": {
+    "rel_L2": 0.004796,
+    "rel_H1": 0.13935,
+    "energy": NaN,
+    "reaction": NaN,
+    "reaction_moment": NaN,
+    "stress_L2": 124.21000000000001,
+    "local_u": 0.010387,
+    "local_vm": 572650.0,
+    "peak_vm": 572650.0
+   },
+   "mgn": {
+    "rel_L2": 0.0072765,
+    "rel_H1": 0.19840000000000002,
+    "energy": NaN,
+    "reaction": NaN,
+    "reaction_moment": NaN,
+    "stress_L2": 127.87,
+    "local_u": 0.020159999999999997,
+    "local_vm": 95095.0,
+    "peak_vm": 95095.0
+   },
+   "transolver": {
+    "rel_L2": 0.006897500000000001,
+    "rel_H1": 0.13419999999999999,
+    "energy": NaN,
+    "reaction": NaN,
+    "reaction_moment": NaN,
+    "stress_L2": 41.745,
+    "local_u": 0.011015,
+    "local_vm": 387950.0,
+    "peak_vm": 387950.0
+   },
+   "transolver_film": {
+    "rel_L2": 0.0045155,
+    "rel_H1": 0.06734,
+    "energy": NaN,
+    "reaction": NaN,
+    "reaction_moment": NaN,
+    "stress_L2": 10.873999999999999,
+    "local_u": 0.0070125,
+    "local_vm": 6274.5,
+    "peak_vm": 6273.5
+   }
+  },
+  "C_nh_l_bracket": {
+   "deeponet": {
+    "rel_L2": 0.009614999999999999,
+    "rel_H1": 0.10794999999999999,
+    "energy": NaN,
+    "reaction": NaN,
+    "reaction_moment": NaN,
+    "stress_L2": 23.395,
+    "local_u": 0.019715,
+    "local_vm": 5.8305,
+    "peak_vm": 5.2780000000000005
+   },
+   "deeponet_ff": {
+    "rel_L2": 0.0089865,
+    "rel_H1": 0.09788,
+    "energy": NaN,
+    "reaction": NaN,
+    "reaction_moment": NaN,
+    "stress_L2": 38.92,
+    "local_u": 0.01702,
+    "local_vm": 13.0635,
+    "peak_vm": 12.657
+   },
+   "gnot": {
+    "rel_L2": 0.0092765,
+    "rel_H1": 0.06711,
+    "energy": NaN,
+    "reaction": NaN,
+    "reaction_moment": NaN,
+    "stress_L2": 68.41499999999999,
+    "local_u": 0.013085,
+    "local_vm": 4.0575,
+    "peak_vm": 3.7430000000000003
+   },
+   "lno": {
+    "rel_L2": 0.008679,
+    "rel_H1": 0.096975,
+    "energy": NaN,
+    "reaction": NaN,
+    "reaction_moment": NaN,
+    "stress_L2": 43.45,
+    "local_u": 0.016120000000000002,
+    "local_vm": 5.798,
+    "peak_vm": 5.4025
+   },
+   "mgn": {
+    "rel_L2": 0.011775,
+    "rel_H1": 0.21625,
+    "energy": NaN,
+    "reaction": NaN,
+    "reaction_moment": NaN,
+    "stress_L2": 254.20000000000002,
+    "local_u": 0.022715,
+    "local_vm": 15.645,
+    "peak_vm": 15.265
+   },
+   "transolver": {
+    "rel_L2": 0.010263999999999999,
+    "rel_H1": 0.16344999999999998,
+    "energy": NaN,
+    "reaction": NaN,
+    "reaction_moment": NaN,
+    "stress_L2": 202.065,
+    "local_u": 0.017515,
+    "local_vm": 117.19999999999999,
+    "peak_vm": 116.5
+   },
+   "transolver_film": {
+    "rel_L2": 0.0057505,
+    "rel_H1": 0.059225,
+    "energy": NaN,
+    "reaction": NaN,
+    "reaction_moment": NaN,
+    "stress_L2": 16.78,
+    "local_u": 0.010725,
+    "local_vm": 3.237,
+    "peak_vm": 2.6855
+   }
+  },
+  "D_nh_two_holes": {
+   "deeponet": {
+    "rel_L2": 0.012225,
+    "rel_H1": 0.38655,
+    "energy": NaN,
+    "reaction": NaN,
+    "reaction_moment": NaN,
+    "stress_L2": 2.483,
+    "local_u": 0.031815,
+    "local_vm": 2.36,
+    "peak_vm": 1.5510000000000002
+   },
+   "deeponet_ff": {
+    "rel_L2": 0.008352,
+    "rel_H1": 0.2397,
+    "energy": NaN,
+    "reaction": NaN,
+    "reaction_moment": NaN,
+    "stress_L2": 2.261,
+    "local_u": 0.020585,
+    "local_vm": 1.3250000000000002,
+    "peak_vm": 0.67625
+   },
+   "gnot": {
+    "rel_L2": 0.0081135,
+    "rel_H1": 0.1494,
+    "energy": NaN,
+    "reaction": NaN,
+    "reaction_moment": NaN,
+    "stress_L2": 8.05215,
+    "local_u": 0.016595,
+    "local_vm": 0.63165,
+    "peak_vm": 0.18605
+   },
+   "lno": {
+    "rel_L2": 0.01098,
+    "rel_H1": 0.27859999999999996,
+    "energy": NaN,
+    "reaction": NaN,
+    "reaction_moment": NaN,
+    "stress_L2": 6.569,
+    "local_u": 0.025355,
+    "local_vm": 1.2890000000000001,
+    "peak_vm": 0.47845
+   },
+   "mgn": {
+    "rel_L2": 0.015635,
+    "rel_H1": 0.3339,
+    "energy": 0.12465000000000001,
+    "reaction": 0.1971,
+    "reaction_moment": 0.09108,
+    "stress_L2": 0.47814999999999996,
+    "local_u": 0.032810000000000006,
+    "local_vm": 1.12205,
+    "peak_vm": 0.42955
+   },
+   "transolver": {
+    "rel_L2": 0.009299499999999999,
+    "rel_H1": 0.2213,
+    "energy": NaN,
+    "reaction": NaN,
+    "reaction_moment": NaN,
+    "stress_L2": 66.9405,
+    "local_u": 0.01916,
+    "local_vm": 0.9993000000000001,
+    "peak_vm": 0.3034
+   },
+   "transolver_film": {
+    "rel_L2": 0.006531500000000001,
+    "rel_H1": 0.155,
+    "energy": NaN,
+    "reaction": NaN,
+    "reaction_moment": NaN,
+    "stress_L2": 25.5045,
+    "local_u": 0.014445,
+    "local_vm": 0.6532,
+    "peak_vm": 0.153
+   }
+  },
+  "E_nh_square_hole": {
+   "deeponet": {
+    "rel_L2": 0.00843,
+    "rel_H1": 0.39470000000000005,
+    "energy": NaN,
+    "reaction": NaN,
+    "reaction_moment": NaN,
+    "stress_L2": 49.02,
+    "local_u": 0.050685,
+    "local_vm": 3.7849999999999997,
+    "peak_vm": 3.1734999999999998
+   },
+   "deeponet_ff": {
+    "rel_L2": 0.004004499999999999,
+    "rel_H1": 0.25105,
+    "energy": NaN,
+    "reaction": NaN,
+    "reaction_moment": NaN,
+    "stress_L2": 11.811,
+    "local_u": 0.030325,
+    "local_vm": 2.129,
+    "peak_vm": 1.685
+   },
+   "gnot": {
+    "rel_L2": 0.004271,
+    "rel_H1": 0.21755,
+    "energy": NaN,
+    "reaction": NaN,
+    "reaction_moment": NaN,
+    "stress_L2": 66.2,
+    "local_u": 0.01597,
+    "local_vm": 1.847,
+    "peak_vm": 1.2915
+   },
+   "lno": {
+    "rel_L2": 0.0072155,
+    "rel_H1": 0.38455,
+    "energy": NaN,
+    "reaction": NaN,
+    "reaction_moment": NaN,
+    "stress_L2": 522.285,
+    "local_u": 0.028625,
+    "local_vm": 2.775,
+    "peak_vm": 2.2215
+   },
+   "mgn": {
+    "rel_L2": 0.01473,
+    "rel_H1": 0.40805,
+    "energy": NaN,
+    "reaction": 0.58235,
+    "reaction_moment": 0.07802,
+    "stress_L2": 64.14,
+    "local_u": 0.05158,
+    "local_vm": 3.0815,
+    "peak_vm": 2.6814999999999998
+   },
+   "transolver": {
+    "rel_L2": 0.004465,
+    "rel_H1": 0.269,
+    "energy": NaN,
+    "reaction": NaN,
+    "reaction_moment": NaN,
+    "stress_L2": 14.43,
+    "local_u": 0.023945,
+    "local_vm": 2.308,
+    "peak_vm": 1.6945000000000001
+   },
+   "transolver_film": {
+    "rel_L2": 0.003951,
+    "rel_H1": 0.2031,
+    "energy": NaN,
+    "reaction": NaN,
+    "reaction_moment": NaN,
+    "stress_L2": 17.825,
+    "local_u": 0.014555,
+    "local_vm": 1.0651,
+    "peak_vm": 0.65785
+   }
+  },
+  "F_nh_notched_bar": {
+   "deeponet": {
+    "rel_L2": 0.0053305,
+    "rel_H1": 0.30920000000000003,
+    "energy": NaN,
+    "reaction": NaN,
+    "reaction_moment": NaN,
+    "stress_L2": 14.968,
+    "local_u": 0.034555,
+    "local_vm": 1478.8,
+    "peak_vm": 1478.4
+   },
+   "deeponet_ff": {
+    "rel_L2": 0.0027425,
+    "rel_H1": 0.1753,
+    "energy": NaN,
+    "reaction": NaN,
+    "reaction_moment": NaN,
+    "stress_L2": 4.159,
+    "local_u": 0.01423,
+    "local_vm": 4975.5,
+    "peak_vm": 4974.5
+   },
+   "gnot": {
+    "rel_L2": 0.0035525,
+    "rel_H1": 0.16925,
+    "energy": NaN,
+    "reaction": NaN,
+    "reaction_moment": NaN,
+    "stress_L2": 60.525000000000006,
+    "local_u": 0.0072035,
+    "local_vm": 1373.65,
+    "peak_vm": 1373.25
+   },
+   "lno": {
+    "rel_L2": 0.004768,
+    "rel_H1": 0.28085,
+    "energy": NaN,
+    "reaction": NaN,
+    "reaction_moment": NaN,
+    "stress_L2": 49.1995,
+    "local_u": 0.028085,
+    "local_vm": 328.4,
+    "peak_vm": 327.6
+   },
+   "mgn": {
+    "rel_L2": 0.004677000000000001,
+    "rel_H1": 0.29425,
+    "energy": NaN,
+    "reaction": 0.6760999999999999,
+    "reaction_moment": 0.108,
+    "stress_L2": 166.365,
+    "local_u": 0.01143,
+    "local_vm": 58875.0,
+    "peak_vm": 58875.0
+   },
+   "transolver": {
+    "rel_L2": 0.0044145,
+    "rel_H1": 0.21925,
+    "energy": NaN,
+    "reaction": NaN,
+    "reaction_moment": NaN,
+    "stress_L2": 8.603,
+    "local_u": 0.01334,
+    "local_vm": 545.2,
+    "peak_vm": 544.35
+   },
+   "transolver_film": {
+    "rel_L2": 0.0031145,
+    "rel_H1": 0.14045000000000002,
+    "energy": NaN,
+    "reaction": NaN,
+    "reaction_moment": NaN,
+    "stress_L2": 6.0125,
+    "local_u": 0.0065925,
+    "local_vm": 142.41,
+    "peak_vm": 141.615
+   }
+  },
+  "G_nh_stepped_plate": {
+   "deeponet": {
+    "rel_L2": 0.008676,
+    "rel_H1": 0.2675,
+    "energy": 0.064125,
+    "reaction": 0.4038,
+    "reaction_moment": 0.30755,
+    "stress_L2": 11.575,
+    "local_u": 0.03648,
+    "local_vm": 3.428,
+    "peak_vm": 3.0525
+   },
+   "deeponet_ff": {
+    "rel_L2": 0.006532,
+    "rel_H1": 0.2205,
+    "energy": 0.09483,
+    "reaction": 0.25455,
+    "reaction_moment": 0.094495,
+    "stress_L2": 11.7525,
+    "local_u": 0.03134,
+    "local_vm": 3.1595,
+    "peak_vm": 2.7885
+   },
+   "gnot": {
+    "rel_L2": 0.004638,
+    "rel_H1": 0.11745,
+    "energy": 0.01627,
+    "reaction": 0.47650000000000003,
+    "reaction_moment": 0.18364999999999998,
+    "stress_L2": 4.6975,
+    "local_u": 0.009139,
+    "local_vm": 1.1204999999999998,
+    "peak_vm": 0.64145
+   },
+   "lno": {
+    "rel_L2": 0.0074575,
+    "rel_H1": 0.2228,
+    "energy": 0.094475,
+    "reaction": 1.1879499999999998,
+    "reaction_moment": 0.84185,
+    "stress_L2": 9.464500000000001,
+    "local_u": 0.015054999999999999,
+    "local_vm": 2.7314999999999996,
+    "peak_vm": 2.3890000000000002
+   },
+   "mgn": {
+    "rel_L2": 0.007339,
+    "rel_H1": 0.2005,
+    "energy": NaN,
+    "reaction": 0.2286,
+    "reaction_moment": 0.34009999999999996,
+    "stress_L2": 40.61,
+    "local_u": 0.016665,
+    "local_vm": 1.9545,
+    "peak_vm": 1.3050000000000002
+   },
+   "transolver": {
+    "rel_L2": 0.0052645,
+    "rel_H1": 0.1352,
+    "energy": 0.03382,
+    "reaction": 0.4772,
+    "reaction_moment": 0.32375,
+    "stress_L2": 15.6305,
+    "local_u": 0.01242,
+    "local_vm": 1.6869999999999998,
+    "peak_vm": 1.3795000000000002
+   },
+   "transolver_film": {
+    "rel_L2": 0.004568,
+    "rel_H1": 0.11801,
+    "energy": 0.017345,
+    "reaction": 0.5390999999999999,
+    "reaction_moment": 0.2361,
+    "stress_L2": 7.767,
+    "local_u": 0.009653499999999999,
+    "local_vm": 1.50575,
+    "peak_vm": 1.1608
+   }
+  },
+  "H_nh_beam_hole": {
+   "deeponet": {
+    "rel_L2": 0.0094035,
+    "rel_H1": 0.09554499999999999,
+    "energy": NaN,
+    "reaction": NaN,
+    "reaction_moment": NaN,
+    "stress_L2": 111.775,
+    "local_u": 0.01113,
+    "local_vm": 4.5905000000000005,
+    "peak_vm": 4.1625
+   },
+   "deeponet_ff": {
+    "rel_L2": 0.0067925,
+    "rel_H1": 0.04476,
+    "energy": NaN,
+    "reaction": NaN,
+    "reaction_moment": NaN,
+    "stress_L2": 3.069,
+    "local_u": 0.0085415,
+    "local_vm": 2.2695,
+    "peak_vm": 1.4805
+   },
+   "gnot": {
+    "rel_L2": 0.004293,
+    "rel_H1": 0.05599,
+    "energy": NaN,
+    "reaction": NaN,
+    "reaction_moment": NaN,
+    "stress_L2": 9.1565,
+    "local_u": 0.0063295,
+    "local_vm": 3.8739999999999997,
+    "peak_vm": 3.231
+   },
+   "lno": {
+    "rel_L2": 0.005768,
+    "rel_H1": 0.071645,
+    "energy": NaN,
+    "reaction": NaN,
+    "reaction_moment": NaN,
+    "stress_L2": 65.33500000000001,
+    "local_u": 0.0077605,
+    "local_vm": 3.5265,
+    "peak_vm": 2.995
+   },
+   "mgn": {
+    "rel_L2": 0.008541,
+    "rel_H1": 0.16394999999999998,
+    "energy": NaN,
+    "reaction": NaN,
+    "reaction_moment": NaN,
+    "stress_L2": 22.064999999999998,
+    "local_u": 0.01228,
+    "local_vm": 7.154999999999999,
+    "peak_vm": 6.5395
+   },
+   "transolver": {
+    "rel_L2": 0.0060205,
+    "rel_H1": 0.075055,
+    "energy": NaN,
+    "reaction": NaN,
+    "reaction_moment": NaN,
+    "stress_L2": 26.625,
+    "local_u": 0.007908499999999999,
+    "local_vm": 4.2865,
+    "peak_vm": 3.6814999999999998
+   },
+   "transolver_film": {
+    "rel_L2": 0.003809,
+    "rel_H1": 0.0676,
+    "energy": NaN,
+    "reaction": NaN,
+    "reaction_moment": NaN,
+    "stress_L2": 25.724999999999998,
+    "local_u": 0.005652000000000001,
+    "local_vm": 3.6845,
+    "peak_vm": 3.125
+   }
+  }
+ },
+ "Z2_ranking": {
+  "per_class": {
+   "class_A": {
+    "best_arch": "deeponet_ff",
+    "best_L2": 0.003042,
+    "best_deeponet_L2": 0.003042,
+    "within_10pct": true
+   },
+   "B_nh_cook": {
+    "best_arch": "transolver_film",
+    "best_L2": 0.0045155,
+    "best_deeponet_L2": 0.004687,
+    "within_10pct": true
+   },
+   "C_nh_l_bracket": {
+    "best_arch": "transolver_film",
+    "best_L2": 0.0057505,
+    "best_deeponet_L2": 0.0089865,
+    "within_10pct": false
+   },
+   "D_nh_two_holes": {
+    "best_arch": "transolver_film",
+    "best_L2": 0.006531500000000001,
+    "best_deeponet_L2": 0.008352,
+    "within_10pct": false
+   },
+   "E_nh_square_hole": {
+    "best_arch": "transolver_film",
+    "best_L2": 0.003951,
+    "best_deeponet_L2": 0.004004499999999999,
+    "within_10pct": true
+   },
+   "F_nh_notched_bar": {
+    "best_arch": "deeponet_ff",
+    "best_L2": 0.0027425,
+    "best_deeponet_L2": 0.0027425,
+    "within_10pct": true
+   },
+   "G_nh_stepped_plate": {
+    "best_arch": "transolver_film",
+    "best_L2": 0.004568,
+    "best_deeponet_L2": 0.006532,
+    "within_10pct": false
+   },
+   "H_nh_beam_hole": {
+    "best_arch": "transolver_film",
+    "best_L2": 0.003809,
+    "best_deeponet_L2": 0.0067925,
+    "within_10pct": false
+   }
+  },
+  "classes_ok": 4,
+  "outcome": "FALSE"
+ },
+ "Z3_global_conditioning": {
+  "film_better": {
+   "class_A": true,
+   "B_nh_cook": true,
+   "C_nh_l_bracket": true,
+   "D_nh_two_holes": true,
+   "E_nh_square_hole": true,
+   "F_nh_notched_bar": true,
+   "G_nh_stepped_plate": true,
+   "H_nh_beam_hole": true
+  },
+  "count": 8,
+  "outcome": "TRUE"
+ },
+ "Z4_measures": {
+  "per_class": {
+   "class_A": {
+    "ratio": {
+     "rel_L2": 1.0774161735700198,
+     "rel_H1": 0.6201291079812207,
+     "local_vm": 0.5191245757130555
+    },
+    "ok": true
+   },
+   "B_nh_cook": {
+    "ratio": {
+     "rel_L2": 0.9634094303392362,
+     "rel_H1": 0.6664027709054923,
+     "local_vm": 0.27411533420707734
+    },
+    "ok": true
+   },
+   "C_nh_l_bracket": {
+    "ratio": {
+     "rel_L2": 0.6399043008957882,
+     "rel_H1": 0.605077646097262,
+     "local_vm": 0.5551839464882944
+    },
+    "ok": true
+   },
+   "D_nh_two_holes": {
+    "ratio": {
+     "rel_L2": 0.782028256704981,
+     "rel_H1": 0.623279098873592,
+     "local_vm": 0.47671698113207545
+    },
+    "ok": true
+   },
+   "E_nh_square_hole": {
+    "ratio": {
+     "rel_L2": 0.986640029966288,
+     "rel_H1": 0.8090021907986457,
+     "local_vm": 0.5002818224518553
+    },
+    "ok": true
+   },
+   "F_nh_notched_bar": {
+    "ratio": {
+     "rel_L2": 1.1356426618049225,
+     "rel_H1": 0.8011979463776384,
+     "local_vm": 0.096301054909386
+    },
+    "ok": true
+   },
+   "G_nh_stepped_plate": {
+    "ratio": {
+     "rel_L2": 0.6993263931414575,
+     "rel_H1": 0.5326530612244897,
+     "local_vm": 0.3546447222661813
+    },
+    "ok": true
+   },
+   "H_nh_beam_hole": {
+    "ratio": {
+     "rel_L2": 0.5607655502392345,
+     "rel_H1": 1.250893655049151,
+     "local_vm": 1.5538664904163915
+    },
+    "ok": false
+   }
+  },
+  "count": 7,
+  "outcome": "TRUE"
+ },
+ "Z5_data_size": {
+  "slope_deeponet": -0.8561418258907335,
+  "slope_transolver": -1.0730962660924717,
+  "curve": {
+   "deeponet/50": {
+    "L2": 0.02314,
+    "H1": 0.2536
+   },
+   "deeponet/100": {
+    "L2": 0.01159,
+    "H1": 0.2093
+   },
+   "deeponet/200": {
+    "L2": 0.006215,
+    "H1": 0.1533
+   },
+   "deeponet/400": {
+    "L2": 0.00394,
+    "H1": 0.1078
+   },
+   "transolver/50": {
+    "L2": 0.03416,
+    "H1": 0.2773
+   },
+   "transolver/100": {
+    "L2": 0.01323,
+    "H1": 0.1834
+   },
+   "transolver/200": {
+    "L2": 0.006514,
+    "H1": 0.1344
+   },
+   "transolver/400": {
+    "L2": 0.003625,
+    "H1": 0.09499
+   }
+  },
+  "outcome": "TRUE"
+ },
+ "Z6_h1_loss": {
+  "deeponet": {
+   "class_A": {
+    "stress_l2": 0.12925,
+    "stress_l2h1": 0.0097845,
+    "L2_l2": 0.003887,
+    "L2_l2h1": 0.0029585,
+    "H1_l2": 0.1139,
+    "H1_l2h1": 0.0095985,
+    "ok": true
+   },
+   "B_nh_cook": {
+    "stress_l2": 1759.42,
+    "stress_l2h1": 7.47245,
+    "L2_l2": 0.008355000000000001,
+    "L2_l2h1": 0.006521,
+    "H1_l2": 0.1797,
+    "H1_l2h1": 0.030665,
+    "ok": true
+   },
+   "C_nh_l_bracket": {
+    "stress_l2": 23.395,
+    "stress_l2h1": 38.120000000000005,
+    "L2_l2": 0.009614999999999999,
+    "L2_l2h1": 0.008428000000000001,
+    "H1_l2": 0.10794999999999999,
+    "H1_l2h1": 0.041765,
+    "ok": false
+   },
+   "D_nh_two_holes": {
+    "stress_l2": 2.483,
+    "stress_l2h1": 0.09526000000000001,
+    "L2_l2": 0.012225,
+    "L2_l2h1": 0.007601500000000001,
+    "H1_l2": 0.38655,
+    "H1_l2h1": 0.09894,
+    "ok": true
+   },
+   "E_nh_square_hole": {
+    "stress_l2": 49.02,
+    "stress_l2h1": 0.20975,
+    "L2_l2": 0.00843,
+    "L2_l2h1": 0.005294,
+    "H1_l2": 0.39470000000000005,
+    "H1_l2h1": 0.12905,
+    "ok": true
+   },
+   "F_nh_notched_bar": {
+    "stress_l2": 14.968,
+    "stress_l2h1": 1.9846,
+    "L2_l2": 0.0053305,
+    "L2_l2h1": 0.0038859999999999997,
+    "H1_l2": 0.30920000000000003,
+    "H1_l2h1": 0.08396,
+    "ok": true
+   },
+   "G_nh_stepped_plate": {
+    "stress_l2": 11.575,
+    "stress_l2h1": 0.12185,
+    "L2_l2": 0.008676,
+    "L2_l2h1": 0.0067145,
+    "H1_l2": 0.2675,
+    "H1_l2h1": 0.08195,
+    "ok": true
+   },
+   "H_nh_beam_hole": {
+    "stress_l2": 111.775,
+    "stress_l2h1": 0.2829,
+    "L2_l2": 0.0094035,
+    "L2_l2h1": 0.008871500000000001,
+    "H1_l2": 0.09554499999999999,
+    "H1_l2h1": 0.03101,
+    "ok": true
+   }
+  },
+  "deeponet_classes_ok": 7,
+  "best_attention_part": "not yet run (needs a second job)",
+  "outcome": "PENDING (deeponet part TRUE)"
+ },
+ "Z7_matched_fem": {
+  "per_class": {
+   "class_A": {
+    "best_arch": "deeponet_ff",
+    "matched_L2": 3,
+    "matched_stress_L2": 2,
+    "matched_local_vm": 2,
+    "stress_not_coarser": true,
+    "fem8_at_least_as_accurate": true,
+    "no_errors": {
+     "rel_L2": 0.003042,
+     "rel_H1": 0.0852,
+     "energy": 0.0101165,
+     "reaction": 0.037195000000000006,
+     "reaction_moment": 0.005984,
+     "stress_L2": 0.1,
+     "local_u": 0.012095,
+     "local_vm": 0.98695,
+     "peak_vm": 0.80915
+    },
+    "fem2": {
+     "rel_L2": 0.0036035413894116254,
+     "rel_H1": 0.04280047197438086,
+     "energy": 0.0008212519398736081,
+     "reaction": 1.6365586943543917e-14,
+     "reaction_moment": 0.008948198907360873,
+     "stress_L2": 0.022905313658015028,
+     "local_u": 0.008730923871143232,
+     "local_vm": 0.15416939615071412,
+     "peak_vm": 0.02534574611424949
+    },
+    "fem8": {
+     "rel_L2": 8.502430486437878e-05,
+     "rel_H1": 0.005030633428821851,
+     "energy": 1.2879933595686788e-05,
+     "reaction": 1.855969244817128e-15,
+     "reaction_moment": 0.0009107360467563083,
+     "stress_L2": 0.0035711826298812253,
+     "local_u": 0.0003352983202963239,
+     "local_vm": 0.023039488407835335,
+     "peak_vm": 0.00425661789748205
+    }
+   },
+   "B_nh_cook": {
+    "best_arch": "transolver_film",
+    "matched_L2": 3,
+    "matched_stress_L2": 2,
+    "matched_local_vm": 2,
+    "stress_not_coarser": true,
+    "fem8_at_least_as_accurate": false,
+    "no_errors": {
+     "rel_L2": 0.0045155,
+     "rel_H1": 0.06734,
+     "energy": NaN,
+     "reaction": NaN,
+     "reaction_moment": NaN,
+     "stress_L2": 10.873999999999999,
+     "local_u": 0.0070125,
+     "local_vm": 6274.5,
+     "peak_vm": 6273.5
+    },
+    "fem2": {
+     "rel_L2": 0.008721417534268574,
+     "rel_H1": 0.03762468563109381,
+     "energy": 0.008926939360938715,
+     "reaction": 9.440002392334073e-14,
+     "reaction_moment": 0.0002985757915288973,
+     "stress_L2": 0.10088224306463156,
+     "local_u": 0.02374385832126729,
+     "local_vm": 0.43474739389777156,
+     "peak_vm": 0.05156405888299751
+    },
+    "fem8": {
+     "rel_L2": 0.0006277291147783788,
+     "rel_H1": 0.01373238848054988,
+     "energy": 0.0008919832627734646,
+     "reaction": 8.425283194955442e-14,
+     "reaction_moment": 2.559829095202364e-05,
+     "stress_L2": 0.036278976884630915,
+     "local_u": 0.00739790618644062,
+     "local_vm": 0.28235358354450973,
+     "peak_vm": 0.016898483774626247
+    }
+   },
+   "C_nh_l_bracket": {
+    "best_arch": "transolver_film",
+    "matched_L2": 6,
+    "matched_stress_L2": 2,
+    "matched_local_vm": 2,
+    "stress_not_coarser": true,
+    "fem8_at_least_as_accurate": true,
+    "no_errors": {
+     "rel_L2": 0.0057505,
+     "rel_H1": 0.059225,
+     "energy": NaN,
+     "reaction": NaN,
+     "reaction_moment": NaN,
+     "stress_L2": 16.78,
+     "local_u": 0.010725,
+     "local_vm": 3.237,
+     "peak_vm": 2.6855
+    },
+    "fem2": {
+     "rel_L2": 0.03166266457509088,
+     "rel_H1": 0.044865906796296456,
+     "energy": 0.03723854888425047,
+     "reaction": 2.866910128230189e-14,
+     "reaction_moment": 0.04764327053202314,
+     "stress_L2": 0.1859500555811711,
+     "local_u": 0.03484363656841281,
+     "local_vm": 0.4326591909340063,
+     "peak_vm": 0.08030712398643479
+    },
+    "fem8": {
+     "rel_L2": 0.0008724226696186747,
+     "rel_H1": 0.0041852350783747475,
+     "energy": 0.0010785084005046875,
+     "reaction": 1.501484557495267e-14,
+     "reaction_moment": 0.016434802959134073,
+     "stress_L2": 0.035233933534368995,
+     "local_u": 0.0014019219658201066,
+     "local_vm": 0.10578739550765719,
+     "peak_vm": 0.02705420201597268
+    }
+   },
+   "D_nh_two_holes": {
+    "best_arch": "transolver_film",
+    "matched_L2": 4,
+    "matched_stress_L2": 2,
+    "matched_local_vm": 2,
+    "stress_not_coarser": true,
+    "fem8_at_least_as_accurate": true,
+    "no_errors": {
+     "rel_L2": 0.006531500000000001,
+     "rel_H1": 0.155,
+     "energy": NaN,
+     "reaction": NaN,
+     "reaction_moment": NaN,
+     "stress_L2": 25.5045,
+     "local_u": 0.014445,
+     "local_vm": 0.6532,
+     "peak_vm": 0.153
+    },
+    "fem2": {
+     "rel_L2": 0.017291947219048597,
+     "rel_H1": 0.15435942856794463,
+     "energy": 0.012797723928743563,
+     "reaction": 4.244746713094515e-15,
+     "reaction_moment": 0.0006747139428764994,
+     "stress_L2": 0.09944968688747641,
+     "local_u": 0.02935567140898568,
+     "local_vm": 0.3599824874039168,
+     "peak_vm": 0.10042318424091333
+    },
+    "fem8": {
+     "rel_L2": 0.0005307128219086535,
+     "rel_H1": 0.024562077324733443,
+     "energy": 0.00037025079389305224,
+     "reaction": 1.7077364630009861e-15,
+     "reaction_moment": 0.0005014728830605296,
+     "stress_L2": 0.02010552689883628,
+     "local_u": 0.0012566003307536416,
+     "local_vm": 0.10660887864154336,
+     "peak_vm": 0.008453424764098254
+    }
+   },
+   "E_nh_square_hole": {
+    "best_arch": "transolver_film",
+    "matched_L2": 6,
+    "matched_stress_L2": 2,
+    "matched_local_vm": 2,
+    "stress_not_coarser": true,
+    "fem8_at_least_as_accurate": true,
+    "no_errors": {
+     "rel_L2": 0.003951,
+     "rel_H1": 0.2031,
+     "energy": NaN,
+     "reaction": NaN,
+     "reaction_moment": NaN,
+     "stress_L2": 17.825,
+     "local_u": 0.014555,
+     "local_vm": 1.0651,
+     "peak_vm": 0.65785
+    },
+    "fem2": {
+     "rel_L2": 0.022932304614452694,
+     "rel_H1": 0.16855480023880795,
+     "energy": 0.014385930552426969,
+     "reaction": 1.9775410217024084e-15,
+     "reaction_moment": 0.0005773097601754899,
+     "stress_L2": 0.1110864158897295,
+     "local_u": 0.04382979186432306,
+     "local_vm": 0.4852499936354122,
+     "peak_vm": 0.17267616701115265
+    },
+    "fem8": {
+     "rel_L2": 0.0006350297460353761,
+     "rel_H1": 0.024641155022444378,
+     "energy": 0.00035281688036953215,
+     "reaction": 4.497280699257866e-15,
+     "reaction_moment": 1.654415545604942e-05,
+     "stress_L2": 0.024140956886083198,
+     "local_u": 0.001182930202432515,
+     "local_vm": 0.10852538955683155,
+     "peak_vm": 0.03713145506996487
+    }
+   },
+   "F_nh_notched_bar": {
+    "best_arch": "deeponet_ff",
+    "matched_L2": 8,
+    "matched_stress_L2": 2,
+    "matched_local_vm": 2,
+    "stress_not_coarser": true,
+    "fem8_at_least_as_accurate": true,
+    "no_errors": {
+     "rel_L2": 0.0027425,
+     "rel_H1": 0.1753,
+     "energy": NaN,
+     "reaction": NaN,
+     "reaction_moment": NaN,
+     "stress_L2": 4.159,
+     "local_u": 0.01423,
+     "local_vm": 4975.5,
+     "peak_vm": 4974.5
+    },
+    "fem2": {
+     "rel_L2": 0.05860739086423049,
+     "rel_H1": 0.1888312569955133,
+     "energy": 0.020515292187390996,
+     "reaction": 8.046346815123952e-15,
+     "reaction_moment": 0.008966405600904996,
+     "stress_L2": 0.14068652747199656,
+     "local_u": 0.06967622821398706,
+     "local_vm": 0.5262153872872232,
+     "peak_vm": 0.211696123204292
+    },
+    "fem8": {
+     "rel_L2": 0.002535878854451866,
+     "rel_H1": 0.02989993624057801,
+     "energy": 0.0007783190085652185,
+     "reaction": 3.3103389548835234e-15,
+     "reaction_moment": 0.0003681962691332024,
+     "stress_L2": 0.031026283293435188,
+     "local_u": 0.0029059510022448574,
+     "local_vm": 0.1270462237904257,
+     "peak_vm": 0.05214084481936375
+    }
+   },
+   "G_nh_stepped_plate": {
+    "best_arch": "transolver_film",
+    "matched_L2": 4,
+    "matched_stress_L2": 2,
+    "matched_local_vm": 2,
+    "stress_not_coarser": true,
+    "fem8_at_least_as_accurate": true,
+    "no_errors": {
+     "rel_L2": 0.004568,
+     "rel_H1": 0.11801,
+     "energy": 0.017345,
+     "reaction": 0.5390999999999999,
+     "reaction_moment": 0.2361,
+     "stress_L2": 7.767,
+     "local_u": 0.009653499999999999,
+     "local_vm": 1.50575,
+     "peak_vm": 1.1608
+    },
+    "fem2": {
+     "rel_L2": 0.012486856283385344,
+     "rel_H1": 0.06546972333011607,
+     "energy": 0.00423763091330154,
+     "reaction": 1.1326832323086385e-14,
+     "reaction_moment": 0.001055246580083426,
+     "stress_L2": 0.05580770935474136,
+     "local_u": 0.016130911506743034,
+     "local_vm": 0.3011650181312984,
+     "peak_vm": 0.026082619685380896
+    },
+    "fem8": {
+     "rel_L2": 0.00044452505198618297,
+     "rel_H1": 0.010602384181531168,
+     "energy": 0.0001227169174199058,
+     "reaction": 8.359361053548688e-15,
+     "reaction_moment": 3.602047839519786e-05,
+     "stress_L2": 0.011691942401776982,
+     "local_u": 0.0006023646577222449,
+     "local_vm": 0.06642312193667194,
+     "peak_vm": 0.011291841559212153
+    }
+   },
+   "H_nh_beam_hole": {
+    "best_arch": "transolver_film",
+    "matched_L2": 6,
+    "matched_stress_L2": 2,
+    "matched_local_vm": 2,
+    "stress_not_coarser": true,
+    "fem8_at_least_as_accurate": true,
+    "no_errors": {
+     "rel_L2": 0.003809,
+     "rel_H1": 0.0676,
+     "energy": NaN,
+     "reaction": NaN,
+     "reaction_moment": NaN,
+     "stress_L2": 25.724999999999998,
+     "local_u": 0.005652000000000001,
+     "local_vm": 3.6845,
+     "peak_vm": 3.125
+    },
+    "fem2": {
+     "rel_L2": 0.017802527515113218,
+     "rel_H1": 0.021585121385875913,
+     "energy": 0.016280396243927183,
+     "reaction": 7.010296958052338e-14,
+     "reaction_moment": 0.0006657472721376943,
+     "stress_L2": 0.11508523219689834,
+     "local_u": 0.016380629461935397,
+     "local_vm": 0.33519582055633584,
+     "peak_vm": 0.04038779596423811
+    },
+    "fem8": {
+     "rel_L2": 0.0008590829420187076,
+     "rel_H1": 0.0031490965115284954,
+     "energy": 0.0008488490052277115,
+     "reaction": 3.730859162914161e-14,
+     "reaction_moment": 3.705177122177072e-05,
+     "stress_L2": 0.02808762091720236,
+     "local_u": 0.001017980956111249,
+     "local_vm": 0.17135765576452056,
+     "peak_vm": 0.007248486323515069
+    }
+   }
+  },
+  "stress_matched_coarser_or_equal": 8,
+  "fem8_all": false,
+  "outcome": "FALSE"
+ },
+ "Z8_inference_mesh": {
+  "per_class": {
+   "class_A": {
+    "zero_shot": {
+     "deeponet/test_M32": {
+      "L2": 0.0039215,
+      "change": 0.008875739644970349
+     },
+     "deeponet/test_M8": {
+      "L2": 0.003835,
+      "change": -0.013377926421404673
+     },
+     "mgn/test_M32": {
+      "L2": 0.0066560000000000005,
+      "change": 0.08113376106554049
+     },
+     "mgn/test_M8": {
+      "L2": 0.0070290000000000005,
+      "change": 0.1417201331925606
+     }
+    },
+    "deeponet_ok": true,
+    "mgn_fine_gt20": false
+   },
+   "B_nh_cook": {
+    "zero_shot": {
+     "deeponet/test_M16": {
+      "L2": 0.008151499999999999,
+      "change": -0.024356672651107414
+     },
+     "deeponet/test_M64": {
+      "L2": 0.0084905,
+      "change": 0.016217833632555134
+     },
+     "mgn/test_M16": {
+      "L2": 0.0091215,
+      "change": 0.2535559678416821
+     },
+     "mgn/test_M64": {
+      "L2": 0.0077350000000000006,
+      "change": 0.06301106301106318
+     }
+    },
+    "deeponet_ok": true,
+    "mgn_fine_gt20": false
+   },
+   "C_nh_l_bracket": {
+    "zero_shot": {
+     "deeponet/test_M16": {
+      "L2": 0.009545499999999998,
+      "change": -0.0072282891315652575
+     },
+     "deeponet/test_M64": {
+      "L2": 0.0096545,
+      "change": 0.004108164326573238
+     },
+     "mgn/test_M16": {
+      "L2": 0.01235,
+      "change": 0.04883227176220806
+     },
+     "mgn/test_M64": {
+      "L2": 0.011755,
+      "change": -0.001698513800424739
+     }
+    },
+    "deeponet_ok": true,
+    "mgn_fine_gt20": false
+   },
+   "D_nh_two_holes": {
+    "zero_shot": {
+     "deeponet/test_M32": {
+      "L2": 0.012334999999999999,
+      "change": 0.008997955010224823
+     },
+     "deeponet/test_M8": {
+      "L2": 0.012045,
+      "change": -0.014723926380368013
+     },
+     "mgn/test_M32": {
+      "L2": 0.016460000000000002,
+      "change": 0.05276622961304778
+     },
+     "mgn/test_M8": {
+      "L2": 0.016945,
+      "change": 0.08378637671889999
+     }
+    },
+    "deeponet_ok": true,
+    "mgn_fine_gt20": false
+   },
+   "E_nh_square_hole": {
+    "zero_shot": {
+     "deeponet/test_M16": {
+      "L2": 0.008407,
+      "change": -0.0027283511269277083
+     },
+     "deeponet/test_M64": {
+      "L2": 0.0084465,
+      "change": 0.001957295373665291
+     },
+     "mgn/test_M16": {
+      "L2": 0.015165,
+      "change": 0.029531568228105876
+     },
+     "mgn/test_M64": {
+      "L2": 0.0148,
+      "change": 0.004752206381534396
+     }
+    },
+    "deeponet_ok": true,
+    "mgn_fine_gt20": false
+   },
+   "F_nh_notched_bar": {
+    "zero_shot": {
+     "deeponet/test_M16": {
+      "L2": 0.005287,
+      "change": -0.008160585310946433
+     },
+     "deeponet/test_M64": {
+      "L2": 0.005367,
+      "change": 0.006847387674702166
+     },
+     "mgn/test_M16": {
+      "L2": 0.0055845,
+      "change": 0.1940346375881974
+     },
+     "mgn/test_M64": {
+      "L2": 0.004777,
+      "change": 0.021381227282445847
+     }
+    },
+    "deeponet_ok": true,
+    "mgn_fine_gt20": false
+   },
+   "G_nh_stepped_plate": {
+    "zero_shot": {
+     "deeponet/test_M32": {
+      "L2": 0.008882,
+      "change": 0.02374366067312117
+     },
+     "deeponet/test_M8": {
+      "L2": 0.008553499999999999,
+      "change": -0.014119409866298005
+     },
+     "mgn/test_M32": {
+      "L2": 0.009964500000000001,
+      "change": 0.3577462869600765
+     },
+     "mgn/test_M8": {
+      "L2": 0.011220500000000001,
+      "change": 0.5288867693146206
+     }
+    },
+    "deeponet_ok": true,
+    "mgn_fine_gt20": true
+   },
+   "H_nh_beam_hole": {
+    "zero_shot": {
+     "deeponet/test_M16": {
+      "L2": 0.0094045,
+      "change": 0.00010634338278303623
+     },
+     "deeponet/test_M64": {
+      "L2": 0.009404,
+      "change": 5.3171691391407094e-05
+     },
+     "mgn/test_M16": {
+      "L2": 0.009212000000000001,
+      "change": 0.07856222924716083
+     },
+     "mgn/test_M64": {
+      "L2": 0.0088775,
+      "change": 0.03939819693244351
+     }
+    },
+    "deeponet_ok": true,
+    "mgn_fine_gt20": false
+   }
+  },
+  "deeponet_all_lt5pct": true,
+  "mgn_classes_gt20pct": 1,
+  "outcome": "FALSE"
+ },
+ "Z9_training_mesh": {
+  "per_class": {
+   "class_A": {
+    "L2_ref_data": 0.003934,
+    "L2_half_level_data": 0.003987,
+    "change": 0.013472292831723465
+   },
+   "B_nh_cook": {
+    "L2_ref_data": 0.008304,
+    "L2_half_level_data": 0.008307,
+    "change": 0.00036127167630062296
+   },
+   "C_nh_l_bracket": {
+    "L2_ref_data": 0.00994,
+    "L2_half_level_data": 0.009619,
+    "change": -0.03229376257545258
+   },
+   "D_nh_two_holes": {
+    "L2_ref_data": 0.0117,
+    "L2_half_level_data": 0.01277,
+    "change": 0.09145299145299135
+   },
+   "E_nh_square_hole": {
+    "L2_ref_data": 0.008552,
+    "L2_half_level_data": 0.008037,
+    "change": -0.060219831618334885
+   },
+   "F_nh_notched_bar": {
+    "L2_ref_data": 0.005234,
+    "L2_half_level_data": 0.00538,
+    "change": 0.027894535727932768
+   },
+   "G_nh_stepped_plate": {
+    "L2_ref_data": 0.009104,
+    "L2_half_level_data": 0.008373,
+    "change": -0.08029437609841816
+   },
+   "H_nh_beam_hole": {
+    "L2_ref_data": 0.009605,
+    "L2_half_level_data": 0.009812,
+    "change": 0.02155127537740742
+   }
+  },
+  "classes_lt10pct": 8,
+  "outcome": "TRUE"
+ }
+}
