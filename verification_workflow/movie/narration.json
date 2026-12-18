@@ -1,0 +1,13 @@
+[
+ ["title", "When is a neural operator really faster than a finite element solver? An autonomous agent set out to answer this question for nonlinear elasticity."],
+ ["load", "Here is a typical problem: a rubber-like plate with a hole, stretched by a load. The finite element method solves it accurately, step by step, from the undeformed shape to the final state."],
+ ["mesh", "Accuracy depends on the mesh. Near re-entrant corners the stresses become singular, so the agent grades the mesh toward them, and verifies every reference solution by refinement."],
+ ["platform", "From such verified solutions, the agent built a platform of problem classes: plates, panels, brackets, notched bars and cantilevers, plus sixteen newly generated shapes."],
+ ["operators", "Seven neural operator architectures were trained on these data, each with the same tuning budget. Once the problem parameters were fed to every block, a Transolver variant became the most accurate."],
+ ["stress", "But displacements are not enough. An operator trained on displacements alone gives noisy stresses. Training on their derivatives as well removes most of this noise."],
+ ["fem", "On the other side, the agent surveyed GPU finite element codes, and assembled its own optimised solver. It reproduces the reference to ten digits, and is ten to sixteen times faster."],
+ ["breakeven", "Against this optimised solver, a neural operator must answer far more queries before it pays off. In several classes, more than two hundred thousand."],
+ ["kinn", "A physics-informed network, KINN, was accelerated four times. Yet the finite element method remained about a thousand times faster."],
+ ["memory", "Every measurement, every refuted prediction and every lesson goes into the agent's memory, to make better choices on problems it has never seen."],
+ ["end", "Fast, verified, and honest about what failed."]
+]
