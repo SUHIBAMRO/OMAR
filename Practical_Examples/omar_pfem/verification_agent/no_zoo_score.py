@@ -116,18 +116,29 @@ def score(path):
     out["Z5_data_size"] = {"slope_deeponet": s_d, "slope_transolver": s_t,
                            "curve": {f"{a}/{n}": C[(a, n, 0)] for a in ("deeponet", "transolver") for n in (50, 100, 200, 400)},
                            "outcome": "TRUE" if s_t <= s_d - 0.1 else "FALSE"}
-    # Z6 (deeponet part; the best attention architecture with l2h1 is a later run)
-    z6 = {}
-    for c in CLASSES:
-        s1, s0 = sm(F, c, "deeponet", "stress_L2", "l2h1"), tab[c]["deeponet"]["stress_L2"]
-        l1, l0 = sm(F, c, "deeponet", "rel_L2", "l2h1"), tab[c]["deeponet"]["rel_L2"]
-        z6[c] = {"stress_l2": s0, "stress_l2h1": s1, "L2_l2": l0, "L2_l2h1": l1,
-                 "H1_l2": tab[c]["deeponet"]["rel_H1"], "H1_l2h1": sm(F, c, "deeponet", "rel_H1", "l2h1"),
-                 "ok": (s1 is not None and s0 is not None and not math.isnan(s0) and s1 <= 0.8 * s0 and l1 <= 1.1 * l0)
-                 or (s0 is not None and math.isnan(s0) and s1 is not None and not math.isnan(s1) and l1 <= 1.1 * l0)}
-    out["Z6_h1_loss"] = {"deeponet": z6, "deeponet_classes_ok": sum(v["ok"] for v in z6.values()),
-                         "best_attention_part": "not yet run (needs a second job)",
-                         "outcome": "PENDING (deeponet part " + ("TRUE" if sum(v["ok"] for v in z6.values()) >= 6 else "FALSE") + ")"}
+    # Z6: deeponet and the best attention-based architecture (lowest geometric-mean L2 of the l2 finals over the
+    # 8 classes, fixed before its l2h1 runs: transolver_film); criterion per class as registered
+    def z6_arch(a):
+        z = {}
+        for c in CLASSES:
+            s1, s0 = sm(F, c, a, "stress_L2", "l2h1"), tab[c][a]["stress_L2"]
+            l1, l0 = sm(F, c, a, "rel_L2", "l2h1"), tab[c][a]["rel_L2"]
+            z[c] = {"stress_l2": s0, "stress_l2h1": s1, "L2_l2": l0, "L2_l2h1": l1,
+                    "H1_l2": tab[c][a]["rel_H1"], "H1_l2h1": sm(F, c, a, "rel_H1", "l2h1"),
+                    "ok": (s1 is not None and s0 is not None and not math.isnan(s0) and s1 <= 0.8 * s0 and l1 <= 1.1 * l0)
+                    or (s0 is not None and math.isnan(s0) and s1 is not None and not math.isnan(s1) and l1 <= 1.1 * l0)}
+        return z
+    att_gm = {a: float(np.exp(np.mean([np.log(tab[c][a]["rel_L2"]) for c in CLASSES])))
+              for a in ATTN if a in archs and all(tab[c][a]["rel_L2"] for c in CLASSES)}
+    best_att = min(att_gm, key=att_gm.get)
+    z6d, z6a = z6_arch("deeponet"), z6_arch(best_att)
+    nd, na = sum(v["ok"] for v in z6d.values()), sum(v["ok"] for v in z6a.values())
+    att_done = all(v["stress_l2h1"] is not None for v in z6a.values())
+    out["Z6_h1_loss"] = {"deeponet": z6d, "deeponet_classes_ok": nd, "best_attention_arch": best_att,
+                         "attention_geomean_L2": att_gm, "best_attention": z6a if att_done else None,
+                         "best_attention_classes_ok": na if att_done else None,
+                         "outcome": ("TRUE" if nd >= 6 and na >= 6 else "FALSE") if att_done else
+                         "PENDING (deeponet part " + ("TRUE" if nd >= 6 else "FALSE") + ")"}
     # Z7
     z7 = {}
     for c in CLASSES:
@@ -173,6 +184,24 @@ def score(path):
                      "change": F[k]["rel_L2"]["mean"] / b["rel_L2"]["mean"] - 1}
     n9 = sum(abs(v["change"]) < 0.1 for v in z9.values())
     out["Z9_training_mesh"] = {"per_class": z9, "classes_lt10pct": n9, "outcome": "TRUE" if n9 >= 6 else "FALSE"}
+    # exploratory, NOT pre-registered: coarse training data for the other architectures (seed 0, change of the
+    # mean test L2 against the reference-level data) and the learning-curve slope of every architecture run on A
+    ex = {"note": "exploratory, not pre-registered", "coarse_data": {}, "curve_slope_class_A": {}}
+    for a in sorted({k[1] for k in F if k[4] != "train"}):
+        r = {}
+        for c in CLASSES:
+            b = F.get((c, a, "l2", 0, "train"))
+            for lv, lab in ((REF[c] // 2, "half"), (REF[c] // 4, "quarter")):
+                k = (c, a, "l2", 0, f"train_L{lv}")
+                if b and k in F:
+                    r[f"{c}/{lab}"] = F[k]["rel_L2"]["mean"] / b["rel_L2"]["mean"] - 1
+        h = [v for k, v in r.items() if k.endswith("half")]
+        ex["coarse_data"][a] = {"change": r, "half_level_classes_lt10pct": sum(abs(v) < 0.1 for v in h),
+                                "half_level_classes": len(h)}
+    for a in sorted({k[0] for k in C}):
+        if all((a, n, 0) in C for n in (50, 100, 200, 400)):
+            ex["curve_slope_class_A"][a] = slope(a)
+    out["exploratory"] = ex
     json.dump(out, open(os.path.join(HERE, "no_zoo_score.json"), "w"), indent=1, default=str)
     for k, v in out.items():
         if k.startswith("Z"):

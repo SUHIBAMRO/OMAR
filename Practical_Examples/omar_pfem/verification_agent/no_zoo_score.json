@@ -976,7 +976,15 @@
    }
   },
   "deeponet_classes_ok": 7,
-  "best_attention_part": "not yet run (needs a second job)",
+  "best_attention_arch": "transolver_film",
+  "attention_geomean_L2": {
+   "transolver": 0.0058945293291275645,
+   "transolver_film": 0.004309728778577818,
+   "lno": 0.011292377351517769,
+   "gnot": 0.005026228787334053
+  },
+  "best_attention": null,
+  "best_attention_classes_ok": null,
   "outcome": "PENDING (deeponet part TRUE)"
  },
  "Z7_matched_fem": {
@@ -1542,5 +1550,69 @@
   },
   "classes_lt10pct": 8,
   "outcome": "TRUE"
+ },
+ "exploratory": {
+  "note": "exploratory, not pre-registered",
+  "coarse_data": {
+   "deeponet": {
+    "change": {
+     "class_A/half": 0.013472292831723465,
+     "class_A/quarter": 0.41814946619217075,
+     "B_nh_cook/half": 0.00036127167630062296,
+     "B_nh_cook/quarter": 0.07839595375722519,
+     "C_nh_l_bracket/half": -0.03229376257545258,
+     "C_nh_l_bracket/quarter": -0.0034205231388328983,
+     "D_nh_two_holes/half": 0.09145299145299135,
+     "D_nh_two_holes/quarter": 0.24700854700854702,
+     "E_nh_square_hole/half": -0.060219831618334885,
+     "E_nh_square_hole/quarter": -0.060336763330215204,
+     "F_nh_notched_bar/half": 0.027894535727932768,
+     "F_nh_notched_bar/quarter": 0.23729461215131842,
+     "G_nh_stepped_plate/half": -0.08029437609841816,
+     "G_nh_stepped_plate/quarter": 0.15333919156414777,
+     "H_nh_beam_hole/half": 0.02155127537740742,
+     "H_nh_beam_hole/quarter": 0.0
+    },
+    "half_level_classes_lt10pct": 8,
+    "half_level_classes": 8
+   },
+   "mgn": {
+    "change": {
+     "class_A/half": 0.28228571428571425,
+     "class_A/quarter": 1.48,
+     "B_nh_cook/half": 0.26624655376132345,
+     "B_nh_cook/quarter": 1.0729946173034004,
+     "C_nh_l_bracket/half": 0.11695906432748537
+    },
+    "half_level_classes_lt10pct": 0,
+    "half_level_classes": 3
+   },
+   "transolver": {
+    "change": {
+     "class_A/half": 0.18330160456894196,
+     "class_A/quarter": 1.2330704378569486,
+     "B_nh_cook/half": 1.1255673222390317,
+     "B_nh_cook/quarter": 1.5295007564296519,
+     "C_nh_l_bracket/half": 1.5808893093661305,
+     "C_nh_l_bracket/quarter": 5.800378429517503,
+     "D_nh_two_holes/half": 2.4614971539039847,
+     "D_nh_two_holes/quarter": 0.6378477070132103,
+     "E_nh_square_hole/half": 1.7257130602616346,
+     "E_nh_square_hole/quarter": 3.670812781471157,
+     "F_nh_notched_bar/half": 1.241008018327606,
+     "F_nh_notched_bar/quarter": 1.6804123711340209,
+     "G_nh_stepped_plate/half": 1.2052845528455287,
+     "G_nh_stepped_plate/quarter": 1.6219512195121952,
+     "H_nh_beam_hole/half": 3.5691989170250045,
+     "H_nh_beam_hole/quarter": 5.717630195891066
+    },
+    "half_level_classes_lt10pct": 0,
+    "half_level_classes": 8
+   }
+  },
+  "curve_slope_class_A": {
+   "deeponet": -0.8561418258907335,
+   "transolver": -1.0730962660924717
+  }
  }
 }

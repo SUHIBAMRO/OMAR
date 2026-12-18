@@ -212,6 +212,13 @@ def experiment_sequential(targets=(1e-2, 3e-3, 1e-3), qois=("rel_L2", "rel_H1", 
     fem = [r for r in recs if r["kind"] == "fem"]
     order = all_classes()
     gen = [c for c in order if c not in CLASSES]
+    drawn = [c["name"] for c in json.load(open(os.path.join(HERE, "generated_classes.json")))]
+    excluded = {}                                             # reported and left out, as registered
+    for c in drawn:
+        if c not in gen:
+            pf = os.path.join(HERE, "no_runs", c, "pilot.json")
+            excluded[c] = ("no verified reference" if os.path.exists(pf) and json.load(open(pf)).get("reference") is None
+                           else "no data")
     rows = []
     for k, cls in enumerate(gen):
         mine = {r["level"]: r for r in fem if r["class"] == cls}
@@ -219,11 +226,14 @@ def experiment_sequential(targets=(1e-2, 3e-3, 1e-3), qois=("rel_L2", "rel_H1", 
         later = set(gen[k:])                                  # this class and the ones after it
         frozen_ex = set(gen)                                  # every generated class
         sec = lambda n: mine[n]["seconds_cpu"] or mine[n]["n_dof"]
+        if any(mine[n]["seconds_cpu"] is None for n in mine):
+            print(f"WARNING {cls}: no CPU seconds (fem_coarse_cpu.json), regret falls back to the DOF ratio")
+        pos = drawn.index(cls) + 1                            # position in the order drawn (halves: 1-8, 9-16)
         for q in qois:
             for t in targets:
                 ok = [n for n in sorted(mine) if mine[n]["errors_mean"][q] <= t]
                 oracle = ok[0] if ok else None
-                row = {"class": cls, "position": k + 1, "qoi": q, "target": t, "oracle": oracle}
+                row = {"class": cls, "position": pos, "qoi": q, "target": t, "oracle": oracle}
                 for name, ex in (("growing", later), ("frozen", frozen_ex), ("default", None)):
                     pick = 8 if ex is None else (choose_level(recs, f, q, t, exclude=ex) or 8)
                     row[name] = pick
@@ -236,8 +246,8 @@ def experiment_sequential(targets=(1e-2, 3e-3, 1e-3), qois=("rel_L2", "rel_H1", 
         reg = [r[name + "_regret"] for r in rr if r[name + "_regret"] is not None]
         return {"miss_rate": float(np.mean([r[name + "_miss"] for r in rr])) if rr else None,
                 "mean_regret": float(np.mean(reg)) if reg else None, "n": len(rr)}
-    half = len(gen) // 2
-    out = {"n_classes": len(gen), "n_decisions": len(rows)}
+    half = len(drawn) // 2
+    out = {"n_classes": len(gen), "n_decisions": len(rows), "excluded": excluded}
     for name in ("growing", "frozen", "default"):
         out[name] = {"all": agg(lambda r: True, name), "first_half": agg(lambda r: r["position"] <= half, name),
                      "second_half": agg(lambda r: r["position"] > half, name)}
