@@ -1,0 +1,22 @@
+{
+ "name": "Round Z2: the baselines of CRASHTRAL (arXiv 2612.04257, Appendix H) and a model-size study, on the eight verified 2D problem classes (follow-up of point 2 of the reply of Professor Rabczuk of 5 Dec 2026: 'identify and test stronger architectures, optimize them fairly', 'what has been done in CRASHTRAL')",
+ "frozen_utc": "2026-12-18T22:45:00",
+ "status": "frozen before any round-Z2 training run; the code was only smoke-tested on CPU (6 training samples of class G, 2 and 40 epochs) to check that every model trains",
+ "architectures": {
+  "transolver_pp": "Transolver++ (Luo et al. 2025): eidetic physics attention, per-point temperature clamped at 0.01, Gumbel-softmax slice weights (fixed-seed noise at evaluation), slice tokens from the input features",
+  "transolver3": "Transolver-3 (Zhou et al. 2026): feature projection in the slice domain; its geometry tiling is a memory device for 1e5-1e7 nodes and not needed here, so it is a deep, narrow Transolver (trial 0: 24 layers, 64 slices, width 64)",
+  "geotransolver": "GeoTransolver (Adams et al. 2025): multi-scale ball queries (radii 0.05 and 0.25 of the extent, first 8 / 32 points inside) build local features that shift the slice logits and gate the physics attention",
+  "mgn_t": "MeshGraphNet-Transformer (Iparraguirre et al. 2026): 2 message-passing blocks, 2 Transolver++ attention blocks at half width with an 8-octave sinusoidal position encoding, 2 message-passing blocks",
+  "smart": "SMART (Hagnberger and Niepert 2026): geometry pooled into latent tokens (farthest-point seeds), queries decoded by cross-attention, encoder and decoder cross-attention tied, FiLM conditioning",
+  "not_included": "CrashSolver: needs vehicle parts, components and contact tokens, which the 2D problem classes do not have",
+  "caveat": "re-implemented from the descriptions in CRASHTRAL Appendix H and the cited papers, adapted to static, parameter-conditioned 2D problems; not the reference code. As in CRASHTRAL H.1, the attention models are conditioned in every block by adaptive layer norm (rank 64) on the problem parameters (there: time)"
+ },
+ "protocol": "identical to round Z for every new architecture: random search of 8 trials x 100 epochs on classes A, C, G (trial 0 = the published configuration of CRASHTRAL Appendix H at width 128, 64 for Transolver-3), selection by the mean validation H1 error, finals of 400 epochs with 2 seeds on all 8 classes (loss l2), full QoIs on the reference mesh, zero-shot on the other inference meshes, learning curve on class A (50, 100, 200, 400 samples, seed 0). Model sizes: transolver_film with its tuned configuration and the width doubled (M) and quadrupled (L), seed 0, 8 classes, compared with its seed-0 final (S). Comparisons with transolver_film use its round-Z finals.",
+ "hypotheses_and_predictions": {
+  "Z10_no_stronger_baseline": "No CRASHTRAL baseline has a seed-averaged mean test relative L2 more than 10% below that of transolver_film on 5 or more of the 8 classes (their advantages target meshes of 1e5-1e7 nodes; at 1e3-1e4 nodes and at most 400 training samples, how the parameters enter matters more).",
+  "Z11_local_stress": "MGN-T, which adds message passing on the mesh, has a lower seed-averaged mean local von Mises error than transolver_film on at least 5 of the 8 classes.",
+  "Z12_data_constrained_size": "Scaling transolver_film does not pay at this data size: width x2 lowers the seed-0 mean test relative L2 below that of the tuned width on at most 4 of the 8 classes, and width x4 on at most 3 of the 8.",
+  "Z13_shape_fidelity": "At least one of the models with local geometric information (geotransolver, mgn_t) has a lower mean share of quadrature points with a non-positive Jacobian (inverted elements) than transolver_film on at least 5 of the 8 classes."
+ },
+ "scoring": "no_zoo2_score.py from the compact output (no_zoo compact) and the per-sample results (no_zoo_runs/final). A class where a model diverged or a seed is missing counts as not meeting the hypothesis for that model. Anything changed after a result is seen is reported as post hoc. The CRASHTRAL-style statistics (bootstrap intervals, paired comparisons, Elo, severe third, learning-curve fits, cost) are reported alongside and are exploratory."
+}

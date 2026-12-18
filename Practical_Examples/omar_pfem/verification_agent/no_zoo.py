@@ -44,7 +44,10 @@ OUT = os.path.join(HERE, "no_zoo_runs")
 CLASSES = ("class_A", "B_nh_cook", "C_nh_l_bracket", "D_nh_two_holes", "E_nh_square_hole",
            "F_nh_notched_bar", "G_nh_stepped_plate", "H_nh_beam_hole")
 HPO_CLASSES = ("class_A", "C_nh_l_bracket", "G_nh_stepped_plate")
-ARCHS = ("deeponet", "deeponet_ff", "transolver", "transolver_film", "lno", "gnot", "mgn")
+ARCHS = ("deeponet", "deeponet_ff", "transolver", "transolver_film", "lno", "gnot", "mgn",
+         # round Z2 (18 Dec): the CRASHTRAL baselines (appended, so the random-search seeds of the others stay)
+         "transolver_pp", "transolver3", "geotransolver", "mgn_t", "smart")
+GRAPH_ARCHS = ("mgn", "mgn_t")
 HPO_TRIALS, HPO_EPOCHS, FINAL_EPOCHS = 8, 100, 400
 KEY = {"class_A": "A_nh_plate_hole"}
 
@@ -341,9 +344,231 @@ def build(arch, n_par, cfg):
                 h = h + self.lnn[i](self.nm[i](torch.cat([h, agg], -1)))
             return self.head(h)
 
+    # ---------------------------------------------------------------- round Z2 (18 Dec): the baselines of
+    # CRASHTRAL (arXiv 2612.04257, Appendix H), re-implemented from those descriptions and the cited papers for
+    # static, parameter-conditioned 2D problems; not the reference code. As in CRASHTRAL H.1, the attention
+    # models are conditioned in every block by adaptive layer norm (AdaLN, rank 64) on the problem parameters.
+    class AdaLN(nn.Module):
+        def __init__(self, d, rank=64):
+            super().__init__()
+            self.ln = nn.LayerNorm(d, elementwise_affine=False)
+            self.mod = nn.Sequential(nn.Linear(w, rank), nn.SiLU(), nn.Linear(rank, 2 * d))
+            nn.init.zeros_(self.mod[-1].weight)
+            nn.init.zeros_(self.mod[-1].bias)
+
+        def forward(self, h, c):
+            g, s = self.mod(c).chunk(2, -1)
+            return self.ln(h) * (1 + g[:, None]) + s[:, None]
+
+    def gumbel(shape, ref, training):
+        """Gumbel noise; at evaluation from a fixed seed so that scores are reproducible (CRASHTRAL H.3)."""
+        if training:
+            u = torch.rand(shape, device=ref.device, dtype=ref.dtype)
+        else:
+            gen = torch.Generator(device=ref.device).manual_seed(0)
+            u = torch.rand(shape, device=ref.device, dtype=ref.dtype, generator=gen)
+        return -torch.log(-torch.log(u + 1e-8) + 1e-8)
+
+    class EideticAttention(nn.Module):
+        """Transolver++ physics attention (Luo et al. 2025): per-point adaptive temperature (clamped at 0.01),
+        Gumbel-softmax slice weights, slice tokens from the input features."""
+
+        def __init__(self, d, heads, slices):
+            super().__init__()
+            self.d, self.h, self.dh = d, heads, d // heads
+            self.x = nn.Linear(d, d)
+            self.slice = nn.Linear(self.dh, slices)
+            self.temp0 = nn.Parameter(torch.ones(1, heads, 1, 1) * 0.5)
+            self.ada_temp = nn.Linear(self.dh, 1)
+            self.q, self.k, self.v = (nn.Linear(self.dh, self.dh, bias=False) for _ in range(3))
+            self.out = nn.Linear(d, d)
+
+        def forward(self, h, m):
+            B, N, _ = h.shape
+            xx = self.x(h).view(B, N, self.h, self.dh).transpose(1, 2)            # B H N d
+            tau = (self.temp0 + self.ada_temp(xx)).clamp(min=0.01)
+            lg = self.slice(xx)
+            wts = torch.softmax((lg + gumbel(lg.shape, lg, self.training)) / tau, -1) * m[:, None, :, None]
+            tok = torch.einsum("bhns,bhnd->bhsd", wts, xx) / (wts.sum(2)[..., None] + 1e-5)
+            tok = F.scaled_dot_product_attention(self.q(tok), self.k(tok), self.v(tok))
+            return self.out(torch.einsum("bhsd,bhns->bhnd", tok, wts).transpose(1, 2).reshape(B, N, self.d))
+
+    class SliceDomainAttention(nn.Module):
+        """Transolver-3 physics attention (Zhou et al. 2026): the feature projection is applied in the slice
+        domain (after slicing) instead of on every node; mathematically the same map as Transolver's, cheaper
+        per node. Its geometry tiling is a memory device for 1e5-1e7 nodes and is not needed here."""
+
+        def __init__(self, heads, slices):
+            super().__init__()
+            self.h, self.dh = heads, w // heads
+            self.x = nn.Linear(w, w)
+            self.slice = nn.Linear(self.dh, slices)
+            self.temp = nn.Parameter(torch.ones(1, heads, 1, 1) * 0.5)
+            self.fx = nn.Linear(self.dh, self.dh)
+            self.q, self.k, self.v = (nn.Linear(self.dh, self.dh, bias=False) for _ in range(3))
+            self.out = nn.Linear(w, w)
+
+        def forward(self, h, m):
+            B, N, _ = h.shape
+            hh = h.view(B, N, self.h, self.dh).transpose(1, 2)
+            xx = self.x(h).view(B, N, self.h, self.dh).transpose(1, 2)
+            wts = torch.softmax(self.slice(xx) / self.temp.clamp(min=0.01), -1) * m[:, None, :, None]
+            tok = self.fx(torch.einsum("bhns,bhnd->bhsd", wts, hh) / (wts.sum(2)[..., None] + 1e-5))
+            tok = F.scaled_dot_product_attention(self.q(tok), self.k(tok), self.v(tok))
+            return self.out(torch.einsum("bhsd,bhns->bhnd", tok, wts).transpose(1, 2).reshape(B, N, w))
+
+    class GatedGeoAttention(nn.Module):
+        """GeoTransolver (Adams et al. 2025) as described in CRASHTRAL H.5: multi-scale ball-query features
+        condition a gated physics attention. Our reading: the local context shifts the slice logits and gates
+        the attention output."""
+
+        def __init__(self, heads, slices, dc):
+            super().__init__()
+            self.pa = PhysicsAttention(heads, slices)
+            self.cs = nn.Linear(dc, w)
+            self.gate = nn.Linear(dc, w)
+
+        def forward(self, h, m, c):
+            return self.pa(h + self.cs(c), m) * torch.sigmoid(self.gate(c))
+
+    class TransolverFamily(nn.Module):
+        """Pre-norm blocks with AdaLN conditioning; kind = pp (Transolver++), t3 (Transolver-3), geo."""
+
+        def __init__(self, kind):
+            super().__init__()
+            L, H, S = cfg.get("layers", 8), cfg.get("heads", 8), cfg.get("slices", 32)
+            self.kind = kind
+            self.pre = mlp(n_in, w, h=2 * w, d=1)
+            self.cond = mlp(n_par, w, d=2)
+            if kind == "geo":
+                self.dl = cfg.get("local", 32)
+                self.local = nn.ModuleList([mlp(3, self.dl, h=self.dl, d=2) for _ in range(2)])
+                att = lambda: GatedGeoAttention(H, S, 2 * self.dl)
+            elif kind == "pp":
+                att = lambda: EideticAttention(w, H, S)
+            else:
+                att = lambda: SliceDomainAttention(H, S)
+            self.att = nn.ModuleList([att() for _ in range(L)])
+            self.n1 = nn.ModuleList([AdaLN(w) for _ in range(L)])
+            self.n2 = nn.ModuleList([AdaLN(w) for _ in range(L)])
+            self.ff = nn.ModuleList([mlp(w, w, h=w * cfg.get("mlp_ratio", 2), d=1) for _ in range(L)])
+            self.head = nn.Sequential(nn.LayerNorm(w), nn.Linear(w, 2))
+
+        def local_context(self, b):
+            x = b["x"]
+            feats = []
+            for net, idx in zip(self.local, (b["nb0"], b["nb1"])):          # B N K, -1 = no neighbour
+                valid = idx >= 0
+                j = idx.clamp(min=0)
+                B_, N_, K_ = j.shape
+                xj = torch.gather(x, 1, j.reshape(B_, N_ * K_, 1).expand(-1, -1, 2)).view(B_, N_, K_, 2)
+                d = (xj - x[:, :, None]) / b["ext"][:, None, None, None]
+                f = net(torch.cat([d, d.norm(dim=-1, keepdim=True)], -1)).masked_fill(~valid[..., None], -1e4)
+                feats.append(f.max(2).values.clamp(min=-1e3) * valid.any(-1, keepdim=True))
+            return torch.cat(feats, -1)
+
+        def forward(self, b):
+            m = b["mask"]
+            h = self.pre(torch.cat([b["x"], b["pn_nodes"], b["flags"]], -1))
+            c = self.cond(b["p"])
+            ctx = self.local_context(b) if self.kind == "geo" else None
+            for i in range(len(self.att)):
+                a = self.n1[i](h, c)
+                h = h + (self.att[i](a, m, ctx) if self.kind == "geo" else self.att[i](a, m))
+                h = h + self.ff[i](self.n2[i](h, c))
+            return self.head(h)
+
+    class MGNT(nn.Module):
+        """MeshGraphNet-Transformer (Iparraguirre et al. 2026) as in CRASHTRAL H.8: 2 message-passing blocks,
+        2 Transolver++ attention blocks at half width with a sinusoidal encoding of the rest position over 8
+        octaves, 2 further message-passing blocks. Parameters enter through the node features, as in MGN."""
+
+        def __init__(self):
+            super().__init__()
+            hw, H, S = w // 2, cfg.get("heads", 4), cfg.get("slices", 128)
+            self.ne, self.ee = mlp(n_in, w, d=2), mlp(3, w, d=2)
+            self.em = nn.ModuleList([mlp(3 * w, w, d=2) for _ in range(4)])
+            self.nm = nn.ModuleList([mlp(2 * w, w, d=2) for _ in range(4)])
+            self.lne = nn.ModuleList([nn.LayerNorm(w) for _ in range(4)])
+            self.lnn = nn.ModuleList([nn.LayerNorm(w) for _ in range(4)])
+            self.down = nn.Linear(w + 32, hw)
+            self.att = nn.ModuleList([EideticAttention(hw, H, S) for _ in range(2)])
+            self.la = nn.ModuleList([nn.LayerNorm(hw) for _ in range(4)])
+            self.aff = nn.ModuleList([mlp(hw, hw, h=2 * hw, d=1) for _ in range(2)])
+            self.up = nn.Linear(hw, w)
+            self.head = mlp(w, 2, d=2)
+
+        def mp(self, i, h, e, s, r):
+            e = e + self.lne[i](self.em[i](torch.cat([e, h[s], h[r]], -1)))
+            agg = torch.zeros_like(h).index_add_(0, r, e)
+            return h + self.lnn[i](self.nm[i](torch.cat([h, agg], -1))), e
+
+        def forward(self, b):
+            x = b["gx"]
+            h = self.ne(torch.cat([x, b["gpn"], b["gflags"]], -1))
+            s, r = b["edges"]
+            d = x[r] - x[s]
+            e = self.ee(torch.cat([d, d.norm(dim=-1, keepdim=True)], -1))
+            for i in range(2):
+                h, e = self.mp(i, h, e, s, r)
+            fr = 2.0 ** torch.arange(8, device=x.device) * math.pi
+            z = (x[..., None] * fr).flatten(1)
+            a = self.down(torch.cat([h, torch.sin(z), torch.cos(z)], -1))
+            outs = []
+            for g in a.split(b["sizes"]):
+                g = g[None]
+                mm = torch.ones(g.shape[:2], device=g.device)
+                for k in range(2):
+                    g = g + self.att[k](self.la[2 * k](g), mm)
+                    g = g + self.aff[k](self.la[2 * k + 1](g))
+                outs.append(g[0])
+            h = h + self.up(torch.cat(outs))
+            for i in range(2, 4):
+                h, e = self.mp(i, h, e, s, r)
+            return self.head(h)
+
+    class SMART(nn.Module):
+        """SMART (Hagnberger and Niepert 2026) as described in CRASHTRAL H.7: the geometry is pooled into a
+        fixed set of latent tokens; queries are decoded by cross-attention to them; encoder and decoder blocks
+        are tied (the same cross-attention weights encode and decode); FiLM conditioning. Our reading: latent
+        seeds by farthest-point sampling, nodes pooled to their nearest seed."""
+
+        def __init__(self):
+            super().__init__()
+            L, H = cfg.get("blocks", 6), cfg.get("heads", 4)
+            self.H = H
+            self.pre = mlp(n_in, w, h=2 * w, d=1)
+            self.ca = nn.ModuleList([nn.MultiheadAttention(w, H, batch_first=True) for _ in range(L)])
+            self.sa = nn.ModuleList([nn.TransformerEncoderLayer(w, H, 2 * w, 0.0, batch_first=True, norm_first=True)
+                                     for _ in range(L)])
+            self.lq = nn.ModuleList([nn.LayerNorm(w) for _ in range(L)])
+            self.lk = nn.ModuleList([nn.LayerNorm(w) for _ in range(L)])
+            self.film = nn.ModuleList([mlp(n_par, 2 * w, d=2) for _ in range(L)])
+            self.head = nn.Sequential(nn.LayerNorm(w), nn.Linear(w, 2))
+
+        def forward(self, b):
+            m = b["mask"]
+            g = self.pre(torch.cat([b["x"], b["pn_nodes"], b["flags"]], -1))
+            cell, lm = b["cell"], b["lmask"]                                   # B N (latent index), B M
+            M = lm.shape[1]
+            oh = F.one_hot(cell.clamp(min=0), M).float() * (cell >= 0).float()[..., None] * m[..., None]
+            z = torch.einsum("bnm,bnd->bmd", oh, g) / (oh.sum(1)[..., None] + 1e-5)
+            q = g
+            for i in range(len(self.ca)):
+                gm, sh = self.film[i](b["p"]).chunk(2, -1)
+                z = z + self.ca[i](self.lq[i](z), self.lk[i](g), self.lk[i](g), key_padding_mask=m == 0,
+                                   need_weights=False)[0]
+                z = self.sa[i](z, src_key_padding_mask=lm == 0)
+                z = z * (1 + gm[:, None]) + sh[:, None]
+                q = q + self.ca[i](self.lq[i](q), self.lk[i](z), self.lk[i](z), key_padding_mask=lm == 0,
+                                   need_weights=False)[0]
+            return self.head(q)
+
     return {"deeponet": lambda: DeepONet(False), "deeponet_ff": lambda: DeepONet(True),
             "transolver": lambda: Transolver(False), "transolver_film": lambda: Transolver(True),
-            "lno": LNO, "gnot": GNOT, "mgn": MGN}[arch]()
+            "lno": LNO, "gnot": GNOT, "mgn": MGN,
+            "transolver_pp": lambda: TransolverFamily("pp"), "transolver3": lambda: TransolverFamily("t3"),
+            "geotransolver": lambda: TransolverFamily("geo"), "mgn_t": MGNT, "smart": SMART}[arch]()
 
 
 SPACE = {   # random-search spaces, same number of trials for every architecture
@@ -355,8 +580,20 @@ SPACE = {   # random-search spaces, same number of trials for every architecture
     "lno": {"width": [64, 128, 192], "layers": [2, 4, 6], "latents": [32, 64, 128]},
     "gnot": {"width": [64, 128, 192], "layers": [2, 3, 4], "experts": [2, 4]},
     "mgn": {"width": [64, 128], "steps": [6, 10, 15]},
+    "transolver_pp": {"width": [64, 128, 192], "layers": [4, 8], "slices": [16, 32, 64], "mlp_ratio": [1, 2]},
+    "transolver3": {"width": [64, 96, 128], "layers": [8, 16, 24], "slices": [32, 64], "mlp_ratio": [2]},
+    "geotransolver": {"width": [64, 128, 192], "layers": [3, 5, 8], "slices": [32, 64, 128], "mlp_ratio": [2, 4]},
+    "mgn_t": {"width": [64, 128, 192], "slices": [32, 64, 128]},
+    "smart": {"width": [64, 128, 192], "blocks": [4, 6, 10], "latents": [64, 128, 256]},
 }
-DEFAULT = {"deeponet": {"width": 128, "depth": 4}, "transolver": {"width": 128, "layers": 5, "slices": 32, "mlp_ratio": 1}}
+DEFAULT = {"deeponet": {"width": 128, "depth": 4}, "transolver": {"width": 128, "layers": 5, "slices": 32, "mlp_ratio": 1},
+           # round Z2: trial 0 = the published configuration of CRASHTRAL Appendix H at a width of 128 (64 for
+           # the 24-layer Transolver-3), so that the published setting is always among the 8 trials
+           "transolver_pp": {"width": 128, "layers": 8, "slices": 32, "mlp_ratio": 2},
+           "transolver3": {"width": 64, "layers": 24, "slices": 64, "mlp_ratio": 2},
+           "geotransolver": {"width": 128, "layers": 5, "slices": 128, "mlp_ratio": 4},
+           "mgn_t": {"width": 128, "slices": 128},
+           "smart": {"width": 128, "blocks": 10, "latents": 256}}
 
 
 def configs(arch, n, seed=0):
@@ -402,7 +639,7 @@ def fe_errors(pred, s, scale, device):
 def make_batch(samples, arch, device):
     import torch
     B = len(samples)
-    if arch == "mgn":
+    if arch in GRAPH_ARCHS:
         xs, ps, fs, es, off = [], [], [], [], 0
         for s in samples:
             xs.append(s["xn"])
@@ -425,12 +662,54 @@ def make_batch(samples, arch, device):
         x[k, :n], fl[k, :n], m[k, :n] = s["xn"], s["flags"], 1
     p = np.array([s["pn"] for s in samples], np.float32)
     t = lambda a: torch.tensor(a, device=device)
-    return {"x": t(x), "flags": t(fl), "mask": t(m), "p": t(p),
-            "pn_nodes": t(np.broadcast_to(p[:, None], (B, N, P)).copy()), "sizes": [len(s["xn"]) for s in samples]}
+    out = {"x": t(x), "flags": t(fl), "mask": t(m), "p": t(p),
+           "pn_nodes": t(np.broadcast_to(p[:, None], (B, N, P)).copy()), "sizes": [len(s["xn"]) for s in samples]}
+    if arch == "geotransolver":                     # multi-scale ball query (CRASHTRAL H.5: radii 0.05, 0.25 of the
+        nb = [np.full((B, N, k), -1, np.int64) for k in (8, 32)]          # extent; first 8 / 32 points inside)
+        ext = np.zeros(B, np.float32)
+        for k, s in enumerate(samples):
+            if "_ball" not in s:
+                from scipy.spatial import cKDTree
+                xx = s["xn"]
+                L = float(np.max(xx.max(0) - xx.min(0)))
+                tree = cKDTree(xx)
+                s["_ball"] = (L, [])
+                for r, K in ((0.05, 8), (0.25, 32)):
+                    a_ = np.full((len(xx), K), -1, np.int64)
+                    for i, lst in enumerate(tree.query_ball_point(xx, r * L)):
+                        lst = sorted(j for j in lst if j != i)[:K]
+                        a_[i, :len(lst)] = lst
+                    s["_ball"][1].append(a_)
+            n = len(s["xn"])
+            ext[k] = s["_ball"][0]
+            for q in range(2):
+                nb[q][k, :n] = s["_ball"][1][q]
+        out |= {"nb0": t(nb[0]), "nb1": t(nb[1]), "ext": t(ext)}
+    if arch == "smart":                             # latent seeds: farthest-point sampling, nodes to nearest seed
+        cells = np.full((B, N), -1, np.int64)
+        Ms = []
+        for k, s in enumerate(samples):
+            if "_cells" not in s or s["_cells"][0] != s.get("_latents"):
+                xx = s["xn"]
+                M = min(int(s.get("_latents", 128)), len(xx))
+                sel = [0]
+                d = np.linalg.norm(xx - xx[0], axis=1)
+                for _ in range(M - 1):
+                    sel.append(int(np.argmax(d)))
+                    d = np.minimum(d, np.linalg.norm(xx - xx[sel[-1]], axis=1))
+                from scipy.spatial import cKDTree
+                s["_cells"] = (s.get("_latents"), cKDTree(xx[sel]).query(xx)[1].astype(np.int64), M)
+            cells[k, :len(s["xn"])] = s["_cells"][1]
+            Ms.append(s["_cells"][2])
+        lm = np.zeros((B, max(Ms)), np.float32)
+        for k, M in enumerate(Ms):
+            lm[k, :M] = 1
+        out |= {"cell": t(cells), "lmask": t(lm)}
+    return out
 
 
 def split_out(out, b, arch):
-    if arch == "mgn":
+    if arch in GRAPH_ARCHS:
         return list(out.split(b["sizes"]))
     return [out[k, :n] for k, n in enumerate(b["sizes"])]
 
@@ -440,6 +719,10 @@ def train_eval(D, arch, cfg, train_idx, eval_split, eval_idx, epochs, seed, devi
     import torch
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
+    if arch == "smart":                                   # number of latent tokens, read by make_batch
+        for sp_ in D.samples.values():
+            for s_ in sp_:
+                s_["_latents"] = cfg.get("latents", 128)
     model = build(arch, D.n_par, cfg).to(device)
     n_param = sum(p.numel() for p in model.parameters())
     opt = torch.optim.AdamW(model.parameters(), lr=cfg["lr"], weight_decay=cfg["wd"])
@@ -561,16 +844,23 @@ def best_cfg(arch):
     return json.load(open(_path("hpo", f"{arch}.json")))["best_cfg"]
 
 
-def final(arch, cls, seed, device="cuda", loss="l2", log=print, train_split="train"):
+SIZES = {"S": 1, "M": 2, "L": 4}          # round Z2 model-size study: width x1 (tuned), x2, x4 (about 4x, 16x params)
+
+
+def final(arch, cls, seed, device="cuda", loss="l2", log=print, train_split="train", size="S"):
     """Best configuration, full training set (of train_split), evaluation on the test set (full QoIs
-    on the reference mesh) and on the other inference meshes."""
+    on the reference mesh) and on the other inference meshes. size M / L: the tuned configuration with the
+    width doubled / quadrupled (everything else unchanged)."""
     from omar_pfem.verification_agent import no_qoi as Q
-    tag = f"{arch}_{loss}_seed{seed}" + ("" if train_split == "train" else f"_{train_split}")
+    tag = f"{arch}_{loss}_seed{seed}" + ("" if train_split == "train" else f"_{train_split}") + \
+        ("" if size == "S" else f"_{size}")
     path = _path("final", cls, f"{tag}.json")
     if os.path.exists(path):
         return json.load(open(path))
     D = ClassData(cls, train_split=train_split)
     cfg = best_cfg(arch)
+    if size != "S":
+        cfg = cfg | {"width": int(cfg["width"] * SIZES[size])}
     pred = _path("final", cls, f"{tag}_pred.npz")
     r = train_eval(D, arch, cfg, np.arange(len(D.samples["train"])), "test", range(len(D.samples["test"])),
                    FINAL_EPOCHS, seed, device, loss=loss, log=log, save_pred=pred)
@@ -578,7 +868,7 @@ def final(arch, cls, seed, device="cuda", loss="l2", log=print, train_split="tra
         rows = Q.predictions(cls, pred)
         r["qoi_rows"] = rows
         r["qoi_summary"] = Q.summary(rows)
-    r |= {"arch": arch, "class": cls, "seed": seed, "loss": loss, "cfg": cfg, "train_split": train_split}
+    r |= {"arch": arch, "class": cls, "seed": seed, "loss": loss, "cfg": cfg, "train_split": train_split, "size": size}
     json.dump(r, open(path, "w"), indent=0, default=float)
     log(f"FINAL {cls} {tag}: L2 {r.get('mean_rel_L2', float('nan')):.3e} H1 {r.get('mean_rel_H1', float('nan')):.3e}")
     return r
@@ -608,6 +898,15 @@ GROUPS = {   # cluster jobs of round Z (they can run at the same time; every res
     # mean L2 on 6 of 8 classes) with the l2h1 loss (the second part of Z6), its coarse-data runs and its
     # learning curve on class A (exploratory, not pre-registered)
     "film2": {"archs": (), "l2h1": ("transolver_film",), "curve": ("transolver_film",), "coarse": ("transolver_film",)},
+    # 18 Dec, round Z2 (no_zoo2_preregistration.json): the CRASHTRAL baselines, each with the same tuning budget
+    # (8 trials x 100 epochs on A, C, G), finals (2 seeds x 8 classes) and the learning curve on class A; and the
+    # model-size study of transolver_film (widths x2, x4; seed 0; 8 classes)
+    "z2_pp": {"archs": ("transolver_pp",), "l2h1": (), "curve": ("transolver_pp",), "coarse": ()},
+    "z2_t3": {"archs": ("transolver3",), "l2h1": (), "curve": ("transolver3",), "coarse": ()},
+    "z2_geo": {"archs": ("geotransolver",), "l2h1": (), "curve": ("geotransolver",), "coarse": ()},
+    "z2_mgnt": {"archs": ("mgn_t",), "l2h1": (), "curve": ("mgn_t",), "coarse": ()},
+    "z2_smart": {"archs": ("smart",), "l2h1": (), "curve": ("smart",), "coarse": ()},
+    "z2_size": {"archs": (), "l2h1": (), "curve": (), "coarse": (), "sizes": ("transolver_film",)},
 }
 
 
@@ -636,6 +935,10 @@ def job(group, device="cuda"):
     for a in G["curve"]:
         for n in (50, 100, 200, 400):
             safe(curve, a, n, 0, device)
+    for size in ("M", "L"):
+        for c in CLASSES:
+            for a in G.get("sizes", ()):
+                safe(final, a, c, 0, device, size=size)
     for c in CLASSES:
         for a in G["coarse"]:
             for n in (REF_LEVEL[c] // 2, REF_LEVEL[c] // 4):
@@ -656,15 +959,17 @@ def compact():
     for f in sorted(glob.glob(_path("final", "*", "*.json"))):
         r = json.load(open(f))
         if r.get("diverged"):
-            print("F", r["class"], r["arch"], r["loss"], r["seed"], "DIVERGED")
+            print("F", r["class"], r["arch"] + ("" if r.get("size", "S") == "S" else "@" + r["size"]), r["loss"],
+                  r["seed"], r.get("train_split", "train"), "DIVERGED")
             continue
         q = r["qoi_summary"]
         pts = [k for k in q if k not in keys and not k.endswith("_all")]
-        print("F", r["class"], r["arch"], r["loss"], r["seed"], r.get("train_split", "train"), r["n_param"],
+        an = r["arch"] + ("" if r.get("size", "S") == "S" else "@" + r["size"])
+        print("F", r["class"], an, r["loss"], r["seed"], r.get("train_split", "train"), r["n_param"],
               round(r["train_seconds"]), f"{r['inference_seconds_mean'] * 1e3:.2f}ms",
               " ".join(f"{q[k]['mean']:.3e}/{q[k]['max']:.3e}" for k in keys + tuple(pts)))
         for sp_, o in sorted(r.get("other_meshes", {}).items()):
-            print(" M", r["class"], r["arch"], r["loss"], r["seed"], r.get("train_split", "train"), sp_,
+            print(" M", r["class"], an, r["loss"], r["seed"], r.get("train_split", "train"), sp_,
                   round(o["nodes_mean"]), f"{o['mean_rel_L2']:.3e}/{o['max_rel_L2']:.3e} {o['mean_rel_H1']:.3e}/{o['max_rel_H1']:.3e}")
     for f in sorted(glob.glob(_path("curve", "*.json"))):
         r = json.load(open(f))

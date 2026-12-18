@@ -11,6 +11,7 @@ KEYS = ("rel_L2", "rel_H1", "energy", "reaction", "reaction_moment", "stress_L2"
 CLASSES = ("class_A", "B_nh_cook", "C_nh_l_bracket", "D_nh_two_holes", "E_nh_square_hole", "F_nh_notched_bar",
            "G_nh_stepped_plate", "H_nh_beam_hole")
 ATTN = ("transolver", "transolver_film", "lno", "gnot")
+ROUND_Z_ARCHS = ("deeponet", "deeponet_ff", "transolver", "transolver_film", "lno", "gnot", "mgn")
 REF = {"class_A": 16, "B_nh_cook": 32, "C_nh_l_bracket": 32, "D_nh_two_holes": 16, "E_nh_square_hole": 32,
        "F_nh_notched_bar": 32, "G_nh_stepped_plate": 16, "H_nh_beam_hole": 32}
 
@@ -30,7 +31,7 @@ def parse(path):
         elif p[0] == "T":
             cls, k = p[2].split("|")
             T[(p[1], cls, int(k))] = {"L2": num(p[3]), "H1": num(p[4]), "n_param": int(p[5])}
-        elif p[0] == "F" and p[6] != "DIVERGED":
+        elif p[0] == "F" and "DIVERGED" not in p:
             cls, arch, loss, seed, split = p[1], p[2], p[3], int(p[4]), p[5]
             vals = [tuple(num(x) for x in v.split("/")) for v in p[9:]]
             d = {k: {"mean": v[0], "max": v[1]} for k, v in zip(KEYS, vals)}
@@ -70,7 +71,9 @@ def matched(fem, key, err):
 
 def score(path):
     F, M, T, C, H = parse(path)
-    archs = sorted({k[1] for k in F})
+    # round Z is scored on its seven pre-registered architectures only; the round-Z2 runs (CRASHTRAL baselines,
+    # model sizes "arch@M") are scored by no_zoo2_score.py
+    archs = sorted({k[1] for k in F} & set(ROUND_Z_ARCHS))
     out = {"source": os.path.basename(path), "archs_with_finals": archs,
            "hpo_best": {a: v["cfg"] for a, v in H.items()}}
     # Z1
