@@ -1,0 +1,339 @@
+[
+ {
+  "class": "class_A",
+  "formulation": [
+   "2d",
+   "displacement",
+   "neo_hookean"
+  ],
+  "mms_per_class": false,
+  "reasons": [
+   "the formulation is already code-verified by MMS; repeating it per class adds nothing",
+   "smooth problem: refinement against the reference criterion is sufficient"
+  ],
+  "code_verification": "done: B1 MMS family, 6-9 Sep 2026",
+  "solution_verification": "mesh refinement (uniform)"
+ },
+ {
+  "class": "B_nh_cook",
+  "formulation": [
+   "2d",
+   "displacement",
+   "neo_hookean"
+  ],
+  "mms_per_class": false,
+  "reasons": [
+   "the formulation is already code-verified by MMS; repeating it per class adds nothing",
+   "1 stress-singular corner(s) (lambda_min 0.63): a smooth manufactured solution would not test them"
+  ],
+  "code_verification": "done: B1 MMS family, 6-9 Sep 2026",
+  "solution_verification": "mesh refinement with grading at the rate-limiting corners"
+ },
+ {
+  "class": "C_nh_l_bracket",
+  "formulation": [
+   "2d",
+   "displacement",
+   "neo_hookean"
+  ],
+  "mms_per_class": false,
+  "reasons": [
+   "the formulation is already code-verified by MMS; repeating it per class adds nothing",
+   "3 stress-singular corner(s) (lambda_min 0.54): a smooth manufactured solution would not test them"
+  ],
+  "code_verification": "done: B1 MMS family, 6-9 Sep 2026",
+  "solution_verification": "mesh refinement with grading at the rate-limiting corners"
+ },
+ {
+  "class": "D_nh_two_holes",
+  "formulation": [
+   "2d",
+   "displacement",
+   "neo_hookean"
+  ],
+  "mms_per_class": false,
+  "reasons": [
+   "the formulation is already code-verified by MMS; repeating it per class adds nothing",
+   "2 stress-singular corner(s) (lambda_min 0.71): a smooth manufactured solution would not test them"
+  ],
+  "code_verification": "done: B1 MMS family, 6-9 Sep 2026",
+  "solution_verification": "mesh refinement with grading at the rate-limiting corners"
+ },
+ {
+  "class": "E_nh_square_hole",
+  "formulation": [
+   "2d",
+   "displacement",
+   "neo_hookean"
+  ],
+  "mms_per_class": false,
+  "reasons": [
+   "the formulation is already code-verified by MMS; repeating it per class adds nothing",
+   "6 stress-singular corner(s) (lambda_min 0.54): a smooth manufactured solution would not test them"
+  ],
+  "code_verification": "done: B1 MMS family, 6-9 Sep 2026",
+  "solution_verification": "mesh refinement with grading at the rate-limiting corners"
+ },
+ {
+  "class": "F_nh_notched_bar",
+  "formulation": [
+   "2d",
+   "displacement",
+   "neo_hookean"
+  ],
+  "mms_per_class": false,
+  "reasons": [
+   "the formulation is already code-verified by MMS; repeating it per class adds nothing",
+   "3 stress-singular corner(s) (lambda_min 0.52): a smooth manufactured solution would not test them"
+  ],
+  "code_verification": "done: B1 MMS family, 6-9 Sep 2026",
+  "solution_verification": "mesh refinement with grading at the rate-limiting corners"
+ },
+ {
+  "class": "G_nh_stepped_plate",
+  "formulation": [
+   "2d",
+   "displacement",
+   "neo_hookean"
+  ],
+  "mms_per_class": false,
+  "reasons": [
+   "the formulation is already code-verified by MMS; repeating it per class adds nothing",
+   "3 stress-singular corner(s) (lambda_min 0.54): a smooth manufactured solution would not test them"
+  ],
+  "code_verification": "done: B1 MMS family, 6-9 Sep 2026",
+  "solution_verification": "mesh refinement with grading at the rate-limiting corners"
+ },
+ {
+  "class": "H_nh_beam_hole",
+  "formulation": [
+   "2d",
+   "displacement",
+   "neo_hookean"
+  ],
+  "mms_per_class": false,
+  "reasons": [
+   "the formulation is already code-verified by MMS; repeating it per class adds nothing",
+   "2 stress-singular corner(s) (lambda_min 0.70): a smooth manufactured solution would not test them"
+  ],
+  "code_verification": "done: B1 MMS family, 6-9 Sep 2026",
+  "solution_verification": "mesh refinement with grading at the rate-limiting corners"
+ },
+ {
+  "class": "X001_generated",
+  "formulation": [
+   "2d",
+   "displacement",
+   "neo_hookean"
+  ],
+  "mms_per_class": false,
+  "reasons": [
+   "the formulation is already code-verified by MMS; repeating it per class adds nothing",
+   "3 stress-singular corner(s) (lambda_min 0.64): a smooth manufactured solution would not test them"
+  ],
+  "code_verification": "done: B1 MMS family, 6-9 Sep 2026",
+  "solution_verification": "mesh refinement with grading at the rate-limiting corners"
+ },
+ {
+  "class": "X002_generated",
+  "formulation": [
+   "2d",
+   "displacement",
+   "neo_hookean"
+  ],
+  "mms_per_class": false,
+  "reasons": [
+   "the formulation is already code-verified by MMS; repeating it per class adds nothing",
+   "4 stress-singular corner(s) (lambda_min 0.54): a smooth manufactured solution would not test them"
+  ],
+  "code_verification": "done: B1 MMS family, 6-9 Sep 2026",
+  "solution_verification": "mesh refinement with grading at the rate-limiting corners"
+ },
+ {
+  "class": "X003_generated",
+  "formulation": [
+   "2d",
+   "displacement",
+   "neo_hookean"
+  ],
+  "mms_per_class": false,
+  "reasons": [
+   "the formulation is already code-verified by MMS; repeating it per class adds nothing",
+   "3 stress-singular corner(s) (lambda_min 0.58): a smooth manufactured solution would not test them"
+  ],
+  "code_verification": "done: B1 MMS family, 6-9 Sep 2026",
+  "solution_verification": "mesh refinement with grading at the rate-limiting corners"
+ },
+ {
+  "class": "X004_generated",
+  "formulation": [
+   "2d",
+   "displacement",
+   "neo_hookean"
+  ],
+  "mms_per_class": false,
+  "reasons": [
+   "the formulation is already code-verified by MMS; repeating it per class adds nothing",
+   "4 stress-singular corner(s) (lambda_min 0.54): a smooth manufactured solution would not test them"
+  ],
+  "code_verification": "done: B1 MMS family, 6-9 Sep 2026",
+  "solution_verification": "mesh refinement with grading at the rate-limiting corners"
+ },
+ {
+  "class": "X005_generated",
+  "formulation": [
+   "2d",
+   "displacement",
+   "neo_hookean"
+  ],
+  "mms_per_class": false,
+  "reasons": [
+   "the formulation is already code-verified by MMS; repeating it per class adds nothing",
+   "2 stress-singular corner(s) (lambda_min 0.70): a smooth manufactured solution would not test them"
+  ],
+  "code_verification": "done: B1 MMS family, 6-9 Sep 2026",
+  "solution_verification": "mesh refinement with grading at the rate-limiting corners"
+ },
+ {
+  "class": "X008_generated",
+  "formulation": [
+   "2d",
+   "displacement",
+   "neo_hookean"
+  ],
+  "mms_per_class": false,
+  "reasons": [
+   "the formulation is already code-verified by MMS; repeating it per class adds nothing",
+   "3 stress-singular corner(s) (lambda_min 0.52): a smooth manufactured solution would not test them"
+  ],
+  "code_verification": "done: B1 MMS family, 6-9 Sep 2026",
+  "solution_verification": "mesh refinement with grading at the rate-limiting corners"
+ },
+ {
+  "class": "X010_generated",
+  "formulation": [
+   "2d",
+   "displacement",
+   "neo_hookean"
+  ],
+  "mms_per_class": false,
+  "reasons": [
+   "the formulation is already code-verified by MMS; repeating it per class adds nothing",
+   "2 stress-singular corner(s) (lambda_min 0.70): a smooth manufactured solution would not test them"
+  ],
+  "code_verification": "done: B1 MMS family, 6-9 Sep 2026",
+  "solution_verification": "mesh refinement with grading at the rate-limiting corners"
+ },
+ {
+  "class": "X011_generated",
+  "formulation": [
+   "2d",
+   "displacement",
+   "neo_hookean"
+  ],
+  "mms_per_class": false,
+  "reasons": [
+   "the formulation is already code-verified by MMS; repeating it per class adds nothing",
+   "2 stress-singular corner(s) (lambda_min 0.70): a smooth manufactured solution would not test them"
+  ],
+  "code_verification": "done: B1 MMS family, 6-9 Sep 2026",
+  "solution_verification": "mesh refinement with grading at the rate-limiting corners"
+ },
+ {
+  "class": "X012_generated",
+  "formulation": [
+   "2d",
+   "displacement",
+   "neo_hookean"
+  ],
+  "mms_per_class": false,
+  "reasons": [
+   "the formulation is already code-verified by MMS; repeating it per class adds nothing",
+   "3 stress-singular corner(s) (lambda_min 0.52): a smooth manufactured solution would not test them"
+  ],
+  "code_verification": "done: B1 MMS family, 6-9 Sep 2026",
+  "solution_verification": "mesh refinement with grading at the rate-limiting corners"
+ },
+ {
+  "class": "X013_generated",
+  "formulation": [
+   "2d",
+   "displacement",
+   "neo_hookean"
+  ],
+  "mms_per_class": false,
+  "reasons": [
+   "the formulation is already code-verified by MMS; repeating it per class adds nothing",
+   "3 stress-singular corner(s) (lambda_min 0.50): a smooth manufactured solution would not test them"
+  ],
+  "code_verification": "done: B1 MMS family, 6-9 Sep 2026",
+  "solution_verification": "mesh refinement with grading at the rate-limiting corners"
+ },
+ {
+  "class": "X014_generated",
+  "formulation": [
+   "2d",
+   "displacement",
+   "neo_hookean"
+  ],
+  "mms_per_class": false,
+  "reasons": [
+   "the formulation is already code-verified by MMS; repeating it per class adds nothing",
+   "3 stress-singular corner(s) (lambda_min 0.54): a smooth manufactured solution would not test them"
+  ],
+  "code_verification": "done: B1 MMS family, 6-9 Sep 2026",
+  "solution_verification": "mesh refinement with grading at the rate-limiting corners"
+ },
+ {
+  "class": "X016_generated",
+  "formulation": [
+   "2d",
+   "displacement",
+   "neo_hookean"
+  ],
+  "mms_per_class": false,
+  "reasons": [
+   "the formulation is already code-verified by MMS; repeating it per class adds nothing",
+   "2 stress-singular corner(s) (lambda_min 0.70): a smooth manufactured solution would not test them"
+  ],
+  "code_verification": "done: B1 MMS family, 6-9 Sep 2026",
+  "solution_verification": "mesh refinement with grading at the rate-limiting corners"
+ },
+ {
+  "class": null,
+  "formulation": [
+   "2d",
+   "mixed",
+   "neo_hookean"
+  ],
+  "mms_per_class": false,
+  "reasons": [
+   "the formulation is already code-verified by MMS; repeating it per class adds nothing"
+  ],
+  "code_verification": "done: mixed2d MMS with an independent bounded pressure (mixed2d_mms.json), 3 Dec 2026"
+ },
+ {
+  "class": null,
+  "formulation": [
+   "3d",
+   "mixed",
+   "neo_hookean"
+  ],
+  "mms_per_class": false,
+  "reasons": [
+   "the formulation is already code-verified by MMS; repeating it per class adds nothing"
+  ],
+  "code_verification": "done: MixedMMSBody (bounded pressure), 3 Dec 2026"
+ },
+ {
+  "class": null,
+  "formulation": [
+   "2d",
+   "displacement",
+   "ogden"
+  ],
+  "mms_per_class": false,
+  "reasons": [],
+  "code_verification": "MMS required once for this new formulation"
+ }
+]

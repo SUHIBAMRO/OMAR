@@ -51,7 +51,54 @@ LESSONS = [   # implementation experience, each with its evidence (file or date 
      "no_qoi.py reaction moment, 16 Dec (classes D, E)"),
     ("a nodal L2 loss over-weights refined corner regions of graded meshes; use the FE-norm loss",
      "no_zoo.py, 16 Dec"),
+    # 19 Dec: when to use and when to neglect MMS (reply of 5 Dec: "know when e.g. to neglect MMS")
+    ("MMS verifies the code once per formulation (element, material model, mixed or not); it found real bugs "
+     "(energy norm, device mismatch, a hard-coded generalisation) and is worth that once",
+     "B1 manufactured-solution family for neo-Hookean, Mooney-Rivlin, Arruda-Boyce, 6-9 Sep "
+     "(point9_results/mms_richer_*); PROJECT_STATUS 2026-09-07/09"),
+    ("MMS does not verify the solution of a new problem class: a smooth manufactured solution with its body force "
+     "does not exercise the corner singularities that limit the accuracy; verify each class by mesh refinement "
+     "against the reference criterion instead", "dataset_platform pilots, 3-5 Dec (graded meshes needed at "
+     "corners with lambda < p); all 20 platform classes verified this way"),
+    ("for near-incompressible mixed formulations a manufactured displacement whose pressure is lam ln J is "
+     "unbounded (Newton fails at 64 load steps); build the MMS with an independent bounded pressure, or skip it",
+     "G6b of 3 Dec (refuted) and its post hoc MixedMMSBody"),
 ]
+
+# formulations whose implementation was verified by a manufactured solution, with the evidence
+CODE_VERIFIED = {
+    ("2d", "displacement", "neo_hookean"): "B1 MMS family, 6-9 Sep 2026",
+    ("2d", "displacement", "mooney_rivlin"): "B1 MMS family, 7 Sep 2026",
+    ("2d", "displacement", "arruda_boyce"): "B1 MMS family, 7 Sep 2026",
+    ("2d", "mixed", "neo_hookean"): "mixed2d MMS with an independent bounded pressure (mixed2d_mms.json), 3 Dec 2026",
+    ("3d", "displacement", "neo_hookean"): "general3d.verify, MMS on the reference body, 3 Dec 2026",
+    ("3d", "mixed", "neo_hookean"): "MixedMMSBody (bounded pressure), 3 Dec 2026",
+}
+
+
+def verification_plan(cls=None, dim="2d", formulation="displacement", material="neo_hookean", nu=0.3):
+    """The agent's rule for when to use and when to neglect MMS (19 Dec 2026, from the evidence in LESSONS).
+    Code verification by MMS once per formulation; solution verification of every class by refinement."""
+    key = (dim, formulation, material)
+    plan = {"class": cls, "formulation": list(key), "mms_per_class": False, "reasons": []}
+    if key in CODE_VERIFIED:
+        plan["code_verification"] = f"done: {CODE_VERIFIED[key]}"
+        plan["reasons"].append("the formulation is already code-verified by MMS; repeating it per class adds nothing")
+    else:
+        plan["code_verification"] = "MMS required once for this new formulation"
+        if formulation == "mixed" or nu > 0.49:
+            plan["code_verification"] += ", with an independent bounded manufactured pressure"
+            plan["reasons"].append("a manufactured pressure lam ln J is unbounded near incompressibility")
+    if cls is not None:
+        f = features(cls)
+        if f["n_stress_singular"] > 0 or f["lambda_min"] < 2:
+            plan["solution_verification"] = "mesh refinement with grading at the rate-limiting corners"
+            plan["reasons"].append(f"{f['n_stress_singular']} stress-singular corner(s) (lambda_min "
+                                   f"{f['lambda_min']:.2f}): a smooth manufactured solution would not test them")
+        else:
+            plan["solution_verification"] = "mesh refinement (uniform)"
+            plan["reasons"].append("smooth problem: refinement against the reference criterion is sufficient")
+    return plan
 
 
 # ------------------------------------------------------------------ features ----------------------
