@@ -34,13 +34,15 @@ GAME_KEYS = ("rel_L2", "rel_H1", "stress_L2", "local_vm")
 RNG_SEED, N_BOOT, DRAW = 20261218, 2000, 0.01
 
 
-def load_runs(runs):
+def load_runs(runs, archs=None):
     """{cls: {arch: {"rows": {i: {key: seed-averaged value}}, "train_s", "n_param", "inf_ms"}}} for loss l2,
     reference-level training data, both seeds (a class/arch with a missing or diverged seed is left out)."""
     out = {}
     for cls in CLASSES:
         for f0 in sorted(glob.glob(os.path.join(runs, "final", cls, "*_l2_seed0.json"))):
             arch = os.path.basename(f0)[:-len("_l2_seed0.json")]
+            if archs is not None and arch not in archs:
+                continue
             R = [json.load(open(f)) for f in (f0, f0.replace("_seed0", "_seed1")) if os.path.exists(f)]
             if len(R) < 2 or any(r.get("diverged") or "qoi_rows" not in r for r in R):
                 continue
@@ -101,8 +103,14 @@ def bradley_terry(archs, games, iters=500):
     return {a: float(1000 + elo[A[a]] - elo.mean()) for a in archs}
 
 
-def learning_curves(runs):
+def learning_curves(runs, compact=None):
+    """From no_zoo_runs/curve/*.json, or from the 'C' lines of a compact output when those files are absent."""
     curves = {}
+    if compact and not glob.glob(os.path.join(runs, "curve", "*.json")):
+        from omar_pfem.verification_agent.no_zoo_score import parse
+        for (a, n, seed), v in parse(compact)[3].items():
+            if seed == 0 and np.isfinite(v["L2"]):
+                curves.setdefault(a, {})[int(n)] = float(v["L2"])
     for f in glob.glob(os.path.join(runs, "curve", "*.json")):
         r = json.load(open(f))
         if r.get("diverged"):
@@ -152,11 +160,15 @@ def pareto(points):
                   if not any((c2 <= c and e2 < e) or (c2 < c and e2 <= e) for b, (c2, e2) in points.items() if b != a))
 
 
-def analyse(runs=os.path.join(HERE, "no_zoo_runs")):
+ROUND_Z = ("deeponet", "deeponet_ff", "transolver", "transolver_film", "lno", "gnot", "mgn")
+
+
+def analyse(runs=os.path.join(HERE, "no_zoo_runs"), archs=None, out_name="no_zoo_crashtral.json", compact=None):
+    """archs: restrict to these architectures (default: all with both seeds on a class)."""
     rng = np.random.default_rng(RNG_SEED)
-    D = load_runs(runs)
+    D = load_runs(runs, archs)
     out = {"note": "exploratory, not pre-registered (CRASHTRAL-style statistics)", "classes": {}, "elo": {},
-           "learning_curves": learning_curves(runs)}
+           "learning_curves": learning_curves(runs, compact)}
     all_games = {k: [] for k in GAME_KEYS}
     for cls, A in D.items():
         archs = sorted(A)
@@ -204,7 +216,7 @@ def analyse(runs=os.path.join(HERE, "no_zoo_runs")):
     for k, g in all_games.items():
         if g:
             out["elo"][k] = bradley_terry(archs_all, g)
-    json.dump(out, open(os.path.join(HERE, "no_zoo_crashtral.json"), "w"), indent=1, default=float)
+    json.dump(out, open(os.path.join(HERE, out_name), "w"), indent=1, default=float)
     for k, e in out["elo"].items():
         print(k, "Elo:", ", ".join(f"{a} {v:.0f}" for a, v in sorted(e.items(), key=lambda kv: -kv[1])))
     for cls, C in out["classes"].items():
@@ -217,4 +229,8 @@ def analyse(runs=os.path.join(HERE, "no_zoo_runs")):
 if __name__ == "__main__":
     import warnings
     warnings.filterwarnings("ignore")
-    analyse(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "no_zoo_runs"))
+    if sys.argv[1:] == ["roundZ"]:
+        analyse(archs=ROUND_Z, out_name="no_zoo_crashtral_roundZ.json",
+                compact=os.path.join(HERE, "cluster_jobs", "no_zoo_compact_2026-12-19.txt"))
+    else:
+        analyse(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "no_zoo_runs"))

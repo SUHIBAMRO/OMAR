@@ -27,19 +27,23 @@ def score(compact, runs=os.path.join(HERE, "no_zoo_runs")):
            "table": {c: {a: {k: sm(F, c, a, k) for k in ("rel_L2", "rel_H1", "stress_L2", "local_vm")}
                          for a in NEW + (REF_ARCH,)} for c in CLASSES}}
     tab = out["table"]
+    # a hypothesis is scored only when every run it needs is present; otherwise PENDING
+    done = {a: all((c, a, "l2", 0, "train") in F and (c, a, "l2", 1, "train") in F for c in CLASSES) for a in NEW}
+    out["complete"] = done
+    pend = lambda archs: not all(done[a] for a in archs)
     # Z10
     z10 = {}
     for a in NEW:
         better = [c for c in CLASSES if ok_num(tab[c][a]["rel_L2"]) and ok_num(tab[c][REF_ARCH]["rel_L2"])
                   and tab[c][a]["rel_L2"] < 0.9 * tab[c][REF_ARCH]["rel_L2"]]
         z10[a] = {"classes_more_than_10pct_better": better, "count": len(better)}
-    out["Z10_no_stronger_baseline"] = {"per_arch": z10,
-                                       "outcome": "TRUE" if all(v["count"] < 5 for v in z10.values()) else "FALSE"}
+    out["Z10_no_stronger_baseline"] = {"per_arch": z10, "outcome": "PENDING" if pend(NEW) else
+                                       ("TRUE" if all(v["count"] < 5 for v in z10.values()) else "FALSE")}
     # Z11
     b11 = [c for c in CLASSES if ok_num(tab[c]["mgn_t"]["local_vm"]) and ok_num(tab[c][REF_ARCH]["local_vm"])
            and tab[c]["mgn_t"]["local_vm"] < tab[c][REF_ARCH]["local_vm"]]
     out["Z11_local_stress"] = {"classes_mgn_t_better": b11, "count": len(b11),
-                               "outcome": "TRUE" if len(b11) >= 5 else "FALSE"}
+                               "outcome": "PENDING" if pend(("mgn_t",)) else ("TRUE" if len(b11) >= 5 else "FALSE")}
     # Z12
     z12 = {}
     for size in ("M", "L"):
@@ -63,7 +67,8 @@ def score(compact, runs=os.path.join(HERE, "no_zoo_runs")):
         better = [c for c in CLASSES if a in inv[c] and REF_ARCH in inv[c] and inv[c][a] < inv[c][REF_ARCH]]
         z13[a] = {"classes_fewer_inverted": better, "count": len(better)}
     out["Z13_shape_fidelity"] = {"inverted_share": inv, "per_arch": z13,
-                                 "outcome": "TRUE" if max(v["count"] for v in z13.values()) >= 5 else "FALSE"}
+                                 "outcome": "PENDING" if pend(("geotransolver", "mgn_t")) else
+                                 ("TRUE" if max(v["count"] for v in z13.values()) >= 5 else "FALSE")}
     json.dump(out, open(os.path.join(HERE, "no_zoo2_score.json"), "w"), indent=1, default=str)
     for k, v in out.items():
         if k.startswith("Z"):

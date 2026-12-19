@@ -1,5 +1,5 @@
 {
- "source": "no_zoo_compact_2026-12-18.txt",
+ "source": "no_zoo_compact_2026-12-19.txt",
  "archs_with_finals": [
   "deeponet",
   "deeponet_ff",
@@ -26,6 +26,15 @@
    "ff_features": 64,
    "ff_sigma": 1.0
   },
+  "geotransolver": {
+   "lr": 0.0003,
+   "wd": 1e-05,
+   "batch": 1,
+   "width": 64,
+   "layers": 8,
+   "slices": 32,
+   "mlp_ratio": 4
+  },
   "gnot": {
    "lr": 0.001,
    "wd": 1e-05,
@@ -49,6 +58,21 @@
    "width": 128,
    "steps": 15
   },
+  "mgn_t": {
+   "lr": 0.001,
+   "wd": 0.0001,
+   "batch": 1,
+   "width": 192,
+   "slices": 64
+  },
+  "smart": {
+   "lr": 0.001,
+   "wd": 0.0,
+   "batch": 1,
+   "width": 128,
+   "blocks": 10,
+   "latents": 256
+  },
   "transolver": {
    "lr": 0.003,
    "wd": 0.0001,
@@ -58,12 +82,30 @@
    "slices": 32,
    "mlp_ratio": 1
   },
+  "transolver3": {
+   "lr": 0.0003,
+   "wd": 0.0001,
+   "batch": 1,
+   "width": 128,
+   "layers": 8,
+   "slices": 64,
+   "mlp_ratio": 2
+  },
   "transolver_film": {
    "lr": 0.003,
    "wd": 1e-05,
    "batch": 1,
    "width": 64,
    "layers": 5,
+   "slices": 32,
+   "mlp_ratio": 2
+  },
+  "transolver_pp": {
+   "lr": 0.0003,
+   "wd": 0.0001,
+   "batch": 1,
+   "width": 192,
+   "layers": 8,
    "slices": 32,
    "mlp_ratio": 2
   }
@@ -983,9 +1025,82 @@
    "lno": 0.011292377351517769,
    "gnot": 0.005026228787334053
   },
-  "best_attention": null,
-  "best_attention_classes_ok": null,
-  "outcome": "PENDING (deeponet part TRUE)"
+  "best_attention": {
+   "class_A": {
+    "stress_l2": 0.056575,
+    "stress_l2h1": 0.003729,
+    "L2_l2": 0.0032775,
+    "L2_l2h1": 0.0020645,
+    "H1_l2": 0.052835,
+    "H1_l2h1": 0.003353,
+    "ok": true
+   },
+   "B_nh_cook": {
+    "stress_l2": 10.873999999999999,
+    "stress_l2h1": 0.027635,
+    "L2_l2": 0.0045155,
+    "L2_l2h1": 0.0022995000000000003,
+    "H1_l2": 0.06734,
+    "H1_l2h1": 0.003941999999999999,
+    "ok": true
+   },
+   "C_nh_l_bracket": {
+    "stress_l2": 16.78,
+    "stress_l2h1": 0.28275,
+    "L2_l2": 0.0057505,
+    "L2_l2h1": 0.004769,
+    "H1_l2": 0.059225,
+    "H1_l2h1": 0.009638,
+    "ok": true
+   },
+   "D_nh_two_holes": {
+    "stress_l2": 25.5045,
+    "stress_l2h1": 0.01622,
+    "L2_l2": 0.006531500000000001,
+    "L2_l2h1": 0.0035245,
+    "H1_l2": 0.155,
+    "H1_l2h1": 0.016875,
+    "ok": true
+   },
+   "E_nh_square_hole": {
+    "stress_l2": 17.825,
+    "stress_l2h1": 0.02427,
+    "L2_l2": 0.003951,
+    "L2_l2h1": 0.0028195,
+    "H1_l2": 0.2031,
+    "H1_l2h1": 0.01765,
+    "ok": true
+   },
+   "F_nh_notched_bar": {
+    "stress_l2": 6.0125,
+    "stress_l2h1": 0.04562,
+    "L2_l2": 0.0031145,
+    "L2_l2h1": 0.0026405,
+    "H1_l2": 0.14045000000000002,
+    "H1_l2h1": 0.0112,
+    "ok": true
+   },
+   "G_nh_stepped_plate": {
+    "stress_l2": 7.767,
+    "stress_l2h1": 0.01279,
+    "L2_l2": 0.004568,
+    "L2_l2h1": 0.003162,
+    "H1_l2": 0.11801,
+    "H1_l2h1": 0.0078155,
+    "ok": true
+   },
+   "H_nh_beam_hole": {
+    "stress_l2": 25.724999999999998,
+    "stress_l2h1": 0.08627,
+    "L2_l2": 0.003809,
+    "L2_l2h1": 0.002298,
+    "H1_l2": 0.0676,
+    "H1_l2h1": 0.006193499999999999,
+    "ok": true
+   }
+  },
+  "best_attention_classes_ok": 8,
+  "outcome": "TRUE"
  },
  "Z7_matched_fem": {
   "per_class": {
@@ -1582,10 +1697,21 @@
      "class_A/quarter": 1.48,
      "B_nh_cook/half": 0.26624655376132345,
      "B_nh_cook/quarter": 1.0729946173034004,
-     "C_nh_l_bracket/half": 0.11695906432748537
+     "C_nh_l_bracket/half": 0.11695906432748537,
+     "C_nh_l_bracket/quarter": 0.4895572263993315,
+     "D_nh_two_holes/half": 0.12076677316293916,
+     "D_nh_two_holes/quarter": 1.1124600638977635,
+     "E_nh_square_hole/half": 0.010053619302949013,
+     "E_nh_square_hole/quarter": 0.11528150134048243,
+     "F_nh_notched_bar/half": 0.24167225575676277,
+     "F_nh_notched_bar/quarter": 0.7712944332662639,
+     "G_nh_stepped_plate/half": 0.453732556564151,
+     "G_nh_stepped_plate/quarter": 1.198889039425552,
+     "H_nh_beam_hole/half": 0.13636363636363624,
+     "H_nh_beam_hole/quarter": 0.2965909090909089
     },
-    "half_level_classes_lt10pct": 0,
-    "half_level_classes": 3
+    "half_level_classes_lt10pct": 1,
+    "half_level_classes": 8
    },
    "transolver": {
     "change": {
@@ -1608,11 +1734,34 @@
     },
     "half_level_classes_lt10pct": 0,
     "half_level_classes": 8
+   },
+   "transolver_film": {
+    "change": {
+     "class_A/half": 0.5433962264150942,
+     "class_A/quarter": 1.925979680696662,
+     "B_nh_cook/half": 1.769485903814262,
+     "B_nh_cook/quarter": 2.075100687040986,
+     "C_nh_l_bracket/half": 2.5359116022099446,
+     "C_nh_l_bracket/quarter": 6.87007048961707,
+     "D_nh_two_holes/half": 3.611458676325321,
+     "D_nh_two_holes/quarter": 2.8393151135989463,
+     "E_nh_square_hole/half": 1.6498562264985623,
+     "E_nh_square_hole/quarter": 2.6916611369166117,
+     "F_nh_notched_bar/half": 2.357921744708146,
+     "F_nh_notched_bar/quarter": 6.562540089801154,
+     "G_nh_stepped_plate/half": 2.147273507943323,
+     "G_nh_stepped_plate/quarter": 0.7866036925719193,
+     "H_nh_beam_hole/half": 2.977481015972768,
+     "H_nh_beam_hole/quarter": 4.802566116784498
+    },
+    "half_level_classes_lt10pct": 0,
+    "half_level_classes": 8
    }
   },
   "curve_slope_class_A": {
    "deeponet": -0.8561418258907335,
-   "transolver": -1.0730962660924717
+   "transolver": -1.0730962660924717,
+   "transolver_film": -0.8381106798754385
   }
  }
 }

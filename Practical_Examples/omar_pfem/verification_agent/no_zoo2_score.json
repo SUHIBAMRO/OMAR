@@ -1,0 +1,531 @@
+{
+ "source": "no_zoo_compact_2026-12-19.txt",
+ "hpo_best": {
+  "transolver_pp": {
+   "lr": 0.0003,
+   "wd": 0.0001,
+   "batch": 1,
+   "width": 192,
+   "layers": 8,
+   "slices": 32,
+   "mlp_ratio": 2
+  },
+  "transolver3": {
+   "lr": 0.0003,
+   "wd": 0.0001,
+   "batch": 1,
+   "width": 128,
+   "layers": 8,
+   "slices": 64,
+   "mlp_ratio": 2
+  },
+  "geotransolver": {
+   "lr": 0.0003,
+   "wd": 1e-05,
+   "batch": 1,
+   "width": 64,
+   "layers": 8,
+   "slices": 32,
+   "mlp_ratio": 4
+  },
+  "mgn_t": {
+   "lr": 0.001,
+   "wd": 0.0001,
+   "batch": 1,
+   "width": 192,
+   "slices": 64
+  },
+  "smart": {
+   "lr": 0.001,
+   "wd": 0.0,
+   "batch": 1,
+   "width": 128,
+   "blocks": 10,
+   "latents": 256
+  }
+ },
+ "table": {
+  "class_A": {
+   "transolver_pp": {
+    "rel_L2": 0.004391,
+    "rel_H1": 0.06531500000000001,
+    "stress_L2": 0.06958,
+    "local_vm": 0.58385
+   },
+   "transolver3": {
+    "rel_L2": 0.004125500000000001,
+    "rel_H1": 0.058065,
+    "stress_L2": 0.061619999999999994,
+    "local_vm": 0.5403
+   },
+   "geotransolver": {
+    "rel_L2": 0.0033855,
+    "rel_H1": 0.06632,
+    "stress_L2": 0.069545,
+    "local_vm": 0.6591
+   },
+   "mgn_t": {
+    "rel_L2": 0.0030875,
+    "rel_H1": 0.07696,
+    "stress_L2": 0.0911,
+    "local_vm": 0.63825
+   },
+   "smart": {
+    "rel_L2": 0.0045295000000000005,
+    "rel_H1": 0.11735,
+    "stress_L2": 0.13235,
+    "local_vm": 1.0947
+   },
+   "transolver_film": {
+    "rel_L2": 0.0032775,
+    "rel_H1": 0.052835,
+    "stress_L2": 0.056575,
+    "local_vm": 0.5123500000000001
+   }
+  },
+  "B_nh_cook": {
+   "transolver_pp": {
+    "rel_L2": 0.0081255,
+    "rel_H1": 0.12279999999999999,
+    "stress_L2": 20.615000000000002,
+    "local_vm": 291000.0
+   },
+   "transolver3": {
+    "rel_L2": 0.006992,
+    "rel_H1": 0.1199,
+    "stress_L2": 28.985,
+    "local_vm": 58930.0
+   },
+   "geotransolver": {
+    "rel_L2": 0.0075105,
+    "rel_H1": 0.14435,
+    "stress_L2": 43.400000000000006,
+    "local_vm": 152250.0
+   },
+   "mgn_t": {
+    "rel_L2": 0.005822,
+    "rel_H1": 0.09704,
+    "stress_L2": 25.674999999999997,
+    "local_vm": 216650.0
+   },
+   "smart": {
+    "rel_L2": 0.007953,
+    "rel_H1": 0.1604,
+    "stress_L2": 128.35000000000002,
+    "local_vm": 1487705.0
+   },
+   "transolver_film": {
+    "rel_L2": 0.0045155,
+    "rel_H1": 0.06734,
+    "stress_L2": 10.873999999999999,
+    "local_vm": 6274.5
+   }
+  },
+  "C_nh_l_bracket": {
+   "transolver_pp": {
+    "rel_L2": 0.008774500000000001,
+    "rel_H1": 0.14150000000000001,
+    "stress_L2": 414.075,
+    "local_vm": 8.8825
+   },
+   "transolver3": {
+    "rel_L2": null,
+    "rel_H1": null,
+    "stress_L2": null,
+    "local_vm": null
+   },
+   "geotransolver": {
+    "rel_L2": 0.008255499999999999,
+    "rel_H1": 0.1432,
+    "stress_L2": 130.25,
+    "local_vm": 8.304
+   },
+   "mgn_t": {
+    "rel_L2": 0.009357500000000001,
+    "rel_H1": 0.17825000000000002,
+    "stress_L2": 69.53,
+    "local_vm": 49.785
+   },
+   "smart": {
+    "rel_L2": 0.01369,
+    "rel_H1": 0.22005000000000002,
+    "stress_L2": 106.2,
+    "local_vm": 16.615
+   },
+   "transolver_film": {
+    "rel_L2": 0.0057505,
+    "rel_H1": 0.059225,
+    "stress_L2": 16.78,
+    "local_vm": 3.237
+   }
+  },
+  "D_nh_two_holes": {
+   "transolver_pp": {
+    "rel_L2": 0.007895,
+    "rel_H1": 0.21065,
+    "stress_L2": 7.756,
+    "local_vm": 0.9491499999999999
+   },
+   "transolver3": {
+    "rel_L2": null,
+    "rel_H1": null,
+    "stress_L2": null,
+    "local_vm": null
+   },
+   "geotransolver": {
+    "rel_L2": 0.008344,
+    "rel_H1": 0.2635,
+    "stress_L2": 0.6635,
+    "local_vm": 1.2494999999999998
+   },
+   "mgn_t": {
+    "rel_L2": 0.0086175,
+    "rel_H1": 0.2002,
+    "stress_L2": 20.94055,
+    "local_vm": 0.65745
+   },
+   "smart": {
+    "rel_L2": 0.01114,
+    "rel_H1": 0.3254,
+    "stress_L2": 4.837000000000001,
+    "local_vm": 1.826
+   },
+   "transolver_film": {
+    "rel_L2": 0.006531500000000001,
+    "rel_H1": 0.155,
+    "stress_L2": 25.5045,
+    "local_vm": 0.6532
+   }
+  },
+  "E_nh_square_hole": {
+   "transolver_pp": {
+    "rel_L2": 0.004346,
+    "rel_H1": 0.2712,
+    "stress_L2": 32.03,
+    "local_vm": 2.157
+   },
+   "transolver3": {
+    "rel_L2": null,
+    "rel_H1": null,
+    "stress_L2": null,
+    "local_vm": null
+   },
+   "geotransolver": {
+    "rel_L2": null,
+    "rel_H1": null,
+    "stress_L2": null,
+    "local_vm": null
+   },
+   "mgn_t": {
+    "rel_L2": 0.0038535,
+    "rel_H1": 0.2168,
+    "stress_L2": 23.073,
+    "local_vm": 1.5685
+   },
+   "smart": {
+    "rel_L2": null,
+    "rel_H1": null,
+    "stress_L2": null,
+    "local_vm": null
+   },
+   "transolver_film": {
+    "rel_L2": 0.003951,
+    "rel_H1": 0.2031,
+    "stress_L2": 17.825,
+    "local_vm": 1.0651
+   }
+  },
+  "F_nh_notched_bar": {
+   "transolver_pp": {
+    "rel_L2": 0.004768,
+    "rel_H1": 0.1641,
+    "stress_L2": 9.7025,
+    "local_vm": 3450.35
+   },
+   "transolver3": {
+    "rel_L2": null,
+    "rel_H1": null,
+    "stress_L2": null,
+    "local_vm": null
+   },
+   "geotransolver": {
+    "rel_L2": null,
+    "rel_H1": null,
+    "stress_L2": null,
+    "local_vm": null
+   },
+   "mgn_t": {
+    "rel_L2": 0.002987,
+    "rel_H1": 0.13574999999999998,
+    "stress_L2": 19.7745,
+    "local_vm": 18048.0
+   },
+   "smart": {
+    "rel_L2": null,
+    "rel_H1": null,
+    "stress_L2": null,
+    "local_vm": null
+   },
+   "transolver_film": {
+    "rel_L2": 0.0031145,
+    "rel_H1": 0.14045000000000002,
+    "stress_L2": 6.0125,
+    "local_vm": 142.41
+   }
+  },
+  "G_nh_stepped_plate": {
+   "transolver_pp": {
+    "rel_L2": null,
+    "rel_H1": null,
+    "stress_L2": null,
+    "local_vm": null
+   },
+   "transolver3": {
+    "rel_L2": null,
+    "rel_H1": null,
+    "stress_L2": null,
+    "local_vm": null
+   },
+   "geotransolver": {
+    "rel_L2": null,
+    "rel_H1": null,
+    "stress_L2": null,
+    "local_vm": null
+   },
+   "mgn_t": {
+    "rel_L2": 0.0050785,
+    "rel_H1": 0.1266,
+    "stress_L2": 3.11375,
+    "local_vm": 1.0995
+   },
+   "smart": {
+    "rel_L2": null,
+    "rel_H1": null,
+    "stress_L2": null,
+    "local_vm": null
+   },
+   "transolver_film": {
+    "rel_L2": 0.004568,
+    "rel_H1": 0.11801,
+    "stress_L2": 7.767,
+    "local_vm": 1.50575
+   }
+  },
+  "H_nh_beam_hole": {
+   "transolver_pp": {
+    "rel_L2": null,
+    "rel_H1": null,
+    "stress_L2": null,
+    "local_vm": null
+   },
+   "transolver3": {
+    "rel_L2": null,
+    "rel_H1": null,
+    "stress_L2": null,
+    "local_vm": null
+   },
+   "geotransolver": {
+    "rel_L2": null,
+    "rel_H1": null,
+    "stress_L2": null,
+    "local_vm": null
+   },
+   "mgn_t": {
+    "rel_L2": null,
+    "rel_H1": null,
+    "stress_L2": null,
+    "local_vm": null
+   },
+   "smart": {
+    "rel_L2": null,
+    "rel_H1": null,
+    "stress_L2": null,
+    "local_vm": null
+   },
+   "transolver_film": {
+    "rel_L2": 0.003809,
+    "rel_H1": 0.0676,
+    "stress_L2": 25.724999999999998,
+    "local_vm": 3.6845
+   }
+  }
+ },
+ "complete": {
+  "transolver_pp": false,
+  "transolver3": false,
+  "geotransolver": false,
+  "mgn_t": false,
+  "smart": false
+ },
+ "Z10_no_stronger_baseline": {
+  "per_arch": {
+   "transolver_pp": {
+    "classes_more_than_10pct_better": [],
+    "count": 0
+   },
+   "transolver3": {
+    "classes_more_than_10pct_better": [],
+    "count": 0
+   },
+   "geotransolver": {
+    "classes_more_than_10pct_better": [],
+    "count": 0
+   },
+   "mgn_t": {
+    "classes_more_than_10pct_better": [],
+    "count": 0
+   },
+   "smart": {
+    "classes_more_than_10pct_better": [],
+    "count": 0
+   }
+  },
+  "outcome": "PENDING"
+ },
+ "Z11_local_stress": {
+  "classes_mgn_t_better": [
+   "G_nh_stepped_plate"
+  ],
+  "count": 1,
+  "outcome": "PENDING"
+ },
+ "Z12_data_constrained_size": {
+  "per_size": {
+   "M": {
+    "classes_better_than_S": [
+     "E_nh_square_hole",
+     "G_nh_stepped_plate",
+     "H_nh_beam_hole"
+    ],
+    "count": 3,
+    "n_classes_run": 8
+   },
+   "L": {
+    "classes_better_than_S": [
+     "E_nh_square_hole"
+    ],
+    "count": 1,
+    "n_classes_run": 8
+   }
+  },
+  "outcome": "TRUE"
+ },
+ "Z13_shape_fidelity": {
+  "inverted_share": {
+   "class_A": {
+    "deeponet_ff": 0.0,
+    "deeponet": 0.0,
+    "geotransolver": 0.0,
+    "gnot": 0.0,
+    "lno": 0.0,
+    "mgn": 0.0,
+    "mgn_t": 0.0,
+    "smart": 0.0,
+    "transolver3": 0.0,
+    "transolver_film": 0.0,
+    "transolver": 0.0,
+    "transolver_pp": 0.0
+   },
+   "B_nh_cook": {
+    "deeponet_ff": 0.007463582293638278,
+    "deeponet": 0.013114903632081011,
+    "geotransolver": 0.011868209390500617,
+    "gnot": 0.009129198453514772,
+    "lno": 0.0103017003712245,
+    "mgn": 0.013705720932553747,
+    "mgn_t": 0.007078998813809303,
+    "smart": 0.015065456554973948,
+    "transolver3": 0.010138528891393156,
+    "transolver_film": 0.007558493913316482,
+    "transolver": 0.008186090880440575,
+    "transolver_pp": 0.009010310295149912
+   },
+   "C_nh_l_bracket": {
+    "deeponet_ff": 0.010247466593515869,
+    "deeponet": 0.005787356521865406,
+    "geotransolver": 0.010685359510484178,
+    "gnot": 0.008666165882999097,
+    "lno": 0.010213507542729022,
+    "mgn": 0.02226462631100458,
+    "mgn_t": 0.015748740562880958,
+    "smart": 0.012245083862017081,
+    "transolver_film": 0.008184002618482584,
+    "transolver": 0.014156443701453114,
+    "transolver_pp": 0.01966306686614988
+   },
+   "D_nh_two_holes": {
+    "deeponet_ff": 0.0006591513565185268,
+    "deeponet": 0.0009538332077122096,
+    "geotransolver": 0.0005201520523704186,
+    "gnot": 0.0006371550159765829,
+    "lno": 0.0008033057758435161,
+    "mgn": 8.95782266944772e-05,
+    "mgn_t": 0.00039450399307339233,
+    "smart": 0.0012655887419198242,
+    "transolver_film": 0.001243133305372681,
+    "transolver": 0.0017749911011691985,
+    "transolver_pp": 0.0014961470290081932
+   },
+   "E_nh_square_hole": {
+    "deeponet_ff": 0.004682669994522592,
+    "deeponet": 0.009353974502111452,
+    "gnot": 0.004260354286190132,
+    "lno": 0.010156928816381557,
+    "mgn": 0.012081684730095127,
+    "mgn_t": 0.005145249900747371,
+    "transolver_film": 0.0052347926982323325,
+    "transolver": 0.006426287753749867,
+    "transolver_pp": 0.008058604586268397
+   },
+   "F_nh_notched_bar": {
+    "deeponet_ff": 0.0052665943021106285,
+    "deeponet": 0.006932396973787819,
+    "gnot": 0.008135197452176267,
+    "lno": 0.0055579247785046085,
+    "mgn": 0.013308998540286134,
+    "mgn_t": 0.005452935890601546,
+    "transolver_film": 0.005673952501910266,
+    "transolver": 0.0067972746035052725,
+    "transolver_pp": 0.0071110221566166145
+   },
+   "G_nh_stepped_plate": {
+    "deeponet_ff": 0.003523017594507252,
+    "deeponet": 0.0041701840361992515,
+    "gnot": 0.0018632008466697952,
+    "lno": 0.002555889336656777,
+    "mgn": 0.004045453636297649,
+    "mgn_t": 0.0008935782898868273,
+    "transolver_film": 0.0020419252383373854,
+    "transolver": 0.0016891945185579832
+   },
+   "H_nh_beam_hole": {
+    "deeponet_ff": 0.00073524532087565,
+    "deeponet": 0.003347384618767455,
+    "gnot": 0.001190155779567022,
+    "lno": 0.003039747362548737,
+    "mgn": 0.0029155568150141297,
+    "transolver_film": 0.002508204413688539,
+    "transolver": 0.002901732536617262
+   }
+  },
+  "per_arch": {
+   "geotransolver": {
+    "classes_fewer_inverted": [
+     "D_nh_two_holes"
+    ],
+    "count": 1
+   },
+   "mgn_t": {
+    "classes_fewer_inverted": [
+     "B_nh_cook",
+     "D_nh_two_holes",
+     "E_nh_square_hole",
+     "F_nh_notched_bar",
+     "G_nh_stepped_plate"
+    ],
+    "count": 5
+   }
+  },
+  "outcome": "PENDING"
+ }
+}
