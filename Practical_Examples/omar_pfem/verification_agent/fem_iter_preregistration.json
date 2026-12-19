@@ -1,0 +1,14 @@
+{
+ "name": "Round S: iterative linear solvers and preconditioners inside the optimised P2 Newton solver against the direct solvers, levels 4 to 128 (about 4e2 to 4e5 unknowns), on the eight verified 2D classes (reply of Professor Rabczuk of 5 Dec 2026, point 3: 'solvers and preconditioners')",
+ "frozen_utc": "2026-12-19T22:31:00",
+ "status": "frozen before any GPU run; the solvers were checked on the CPU on one sample of class C at levels 8 and 32 (all agree with PARDISO to 1e-12; CPU timings are not the measured quantity)",
+ "solvers": "direct_gpu_cudss, direct_cpu_pardiso, cg_jacobi_gpu, cg_amg_gpu (smoothed aggregation, set up every Newton iteration), cg_amg_gpu_frozen (set up once per load step), cg_amg_cpu, gmres_ilu_cpu; see fem_iter.py",
+ "protocol": "fem_iter.bench on every class, levels 4, 8, 16, 32, 64, 128, 3 test samples per level (sample 0 warm-up), same GPU node for all solvers of a class; inexact Newton for the iterative solvers with the same nonlinear tolerance; a solve over 600 s counts as failed",
+ "hypotheses_and_predictions": {
+  "S1_small_direct": "At levels 4 and 8 (at most 2,800 unknowns) a direct solver (cuDSS or PARDISO) is the fastest on all 8 classes.",
+  "S2_large_direct": "Even at level 128 (about 3e5 to 4e5 unknowns) cuDSS is faster than every iterative solver on at least 6 of the 8 classes.",
+  "S3_frozen_amg": "At levels 32, 64 and 128 the frozen AMG preconditioner is faster than the AMG rebuilt at every Newton iteration on at least 6 of the 8 classes at each of these levels.",
+  "S4_reliability": "Every converged iterative solve agrees with cuDSS to 1e-8, and the frozen AMG-CG fails (time cap or no convergence) in at most 5% of its solves."
+ },
+ "scoring": "fem_iter_score.py from the compact output; anything changed after a result is seen is reported as post hoc"
+}

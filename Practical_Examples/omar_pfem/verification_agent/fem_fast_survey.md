@@ -11,7 +11,7 @@ The survey combines a web search of 16 Dec 2026 with the project's own implement
 | NVIDIA Warp (`warp.fem`) | Python kernels JIT-compiled to CUDA | 2D Neo-Hookean mixed-elasticity example with Newton + CG ([example](https://github.com/NVIDIA/warp/blob/main/warp/examples/fem/example_mixed_elasticity.py)); no published timing | possible: one pip wheel (`warp-lang`) to upload | candidate for the next round |
 | JAX-FEM | JAX, automatic differentiation | 7.7 M DOF linear elasticity in 523 s on a Quadro RTX 8000 against 4,769 s for Abaqus (MPI, other machine); hyperelasticity validated against FEniCSx, not timed ([arXiv 2212.00964](https://arxiv.org/html/2212.00964)) | difficult: jax CUDA wheels (about 0.5-1 GB) | assessed, not run |
 | MFEM (partial assembly) | matrix-free / partial assembly, CUDA/HIP | linear elasticity PA kernels 7-83 times, end-to-end 3.6-16.8 times, on CPU ([ACM](https://dl.acm.org/doi/10.1145/3844725)); no GPU hyperelasticity timing | needs a CUDA build | assessed, not run |
-| libCEED / Ratel + PETSc | matrix-free high order, p-multigrid + AMG | order-of-magnitude efficiency gains for large hyperelastic models on NVIDIA and AMD GPUs ([arXiv 2204.01722](https://arxiv.org/html/2204.01722v3)) | needs a CUDA build of PETSc | assessed, not run; designed for millions of DOF, the platform problems have 2-25 thousand |
+| libCEED / Ratel + PETSc | matrix-free high order, p-multigrid + AMG | order-of-magnitude efficiency gains for large hyperelastic models on NVIDIA and AMD GPUs ([arXiv 2204.01722](https://arxiv.org/html/2204.01722v3)) | needs a CUDA build of PETSc | assessed, not run; designed for millions of DOF, the platform problems have 140 to 2,800 unknowns at levels 2 to 8 |
 | cuda-dolfinx (FEniCSx) | CUDA assembly + CUDA PETSc | demonstrations, no consistent benchmark ([GitHub](https://github.com/bpachev/cuda-dolfinx/)) | needs DOLFINx 0.10 + CUDA PETSc builds | assessed, not run |
 | deal.II matrix-free (Kokkos) | matrix-free | 53 M DOF Stokes in 9-10 s (RTX 6000, H100) ([preprint](https://dealii.org/deal98-preprint.pdf)); not elasticity | needs a build | assessed, not run |
 | cuDSS (solver) | GPU sparse direct | engineering matrices: factorisation 5.9 times and solve 151 times faster than MKL, geometric means on a B200 ([NVIDIA](https://developer.nvidia.com/blog/accelerating-direct-sparse-solvers-for-computational-engineering-with-nvidia-cudss-1-0/)) | yes (through torch-sla / nvmath) | used |
@@ -19,7 +19,7 @@ The survey combines a web search of 16 Dec 2026 with the project's own implement
 
 ## What follows for the platform problems
 
-The platform problems are small: 2 to 25 thousand unknowns at the coarse levels where FEM matches a neural operator. At this size the cost is dominated by per-call overhead (Python, kernel launches, the analysis phase of the direct solver), not by floating-point work. The large-scale matrix-free libraries (MFEM, libCEED/Ratel, deal.II) target millions of unknowns and need builds the cluster cannot provide.
+The platform problems are small: 140 to 2,800 unknowns at levels 2 to 8, where FEM matches most neural operators (corrected 19 Dec; an earlier version said 2 to 25 thousand). At this size the cost is dominated by per-call overhead (Python, kernel launches, the analysis phase of the direct solver), not by floating-point work. The large-scale matrix-free libraries (MFEM, libCEED/Ratel, deal.II) target millions of unknowns and need builds the cluster cannot provide.
 
 The improvements that matter at this size are therefore those of `fem_fast.py`:
 

@@ -114,10 +114,16 @@ def generate(cls, n_test=10, log=print):
     os.makedirs(out, exist_ok=True)
     t0 = time.time()
     pf = os.path.join(out, "pilot.json")
-    pil = json.load(open(pf)) if os.path.exists(pf) else P.pilot(cls, log)
+    if os.path.exists(pf):
+        pil = json.load(open(pf))
+    else:
+        try:
+            pil = P.pilot(cls, log)
+        except RuntimeError as e:   # 19 Dec: a pilot point that does not converge -> no verified reference, recorded
+            pil = {"reference": None, "error": f"pilot failed: {str(e)[:300]}"}
     json.dump(pil, open(pf, "w"), indent=1)
     if pil["reference"] is None:
-        log(f"{cls}: no verified reference")
+        log(f"{cls}: no verified reference ({pil.get('error', 'refinement criterion not met')})")
         return
     if not os.path.exists(os.path.join(out, "test.npz")):
         Ps = P.sample(cls, n_test, 1)
@@ -144,6 +150,21 @@ def generate(cls, n_test=10, log=print):
     log(f"{cls}: done in {time.time() - t0:.0f} s")
 
 
+def generate_range(first, last, n_test=10, log=print):
+    """Round M2 cluster jobs: generate classes X<first>..X<last> and time their coarse FEM on the CPU
+    (fem_coarse_cpu.json, scikit-fem + PARDISO, as for every other class); resumable."""
+    from omar_pfem.verification_agent import no_platform_models as NM
+    for k in range(first, last + 1):
+        cls = f"X{k:03d}_generated"
+        try:
+            generate(cls, n_test, log)
+            d = os.path.join(HERE, "no_runs", cls)
+            if os.path.exists(os.path.join(d, "test.npz")) and not os.path.exists(os.path.join(d, "fem_coarse_cpu.json")):
+                NM.fem_cpu(cls, log=log)
+        except Exception as e:                           # noqa: BLE001
+            log(f"FAILED {cls}: {type(e).__name__}: {str(e)[:200]}")
+
+
 if __name__ == "__main__":
     import warnings
     warnings.filterwarnings("ignore")
@@ -155,5 +176,8 @@ if __name__ == "__main__":
     a = ap.parse_args()
     if a.cmd == "draw":
         draw(int(a.arg), a.seed)
+    elif a.cmd == "range":                               # e.g. range 17-21
+        f_, l_ = (int(x) for x in a.arg.split("-"))
+        generate_range(f_, l_, a.n_test)
     else:
         generate(a.arg, a.n_test)

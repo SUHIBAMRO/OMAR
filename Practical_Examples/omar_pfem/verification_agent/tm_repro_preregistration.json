@@ -1,0 +1,13 @@
+{
+ "name": "Round R: reproduction of TensorMesh's published batched Poisson-solve claim (reply of 5 Dec, point 3: 'reproduce performance claims')",
+ "frozen_utc": "2026-12-19T22:31:00",
+ "status": "frozen before the GPU run; tm_repro.py was run once on the local CPU (3,017-node mesh, about 4,000 solves per second on the CPU, residual 1.5e-14)",
+ "claim": "docs.tensor-mesh.com/user_guide/batched_workflows.html as of 19 Dec 2026: 1,024 Poisson solutions in roughly 34 ms on one RTX PRO 6000 (about 30 us each); 225x speedup of the 2D-RHS solve over a loop at n_batch = 256 (GPU, 3014-node mesh); CPU about 5e3 problems per second. The survey of 16 Dec had recorded '1,000 solves in 0.51 s', which the page no longer states.",
+ "protocol": "tm_repro.py with the page's recipe (gen_rectangle(chara_length=0.02), Laplace + mass, condensation, 1,024 multi-frequency sources), medians of 5 repetitions, on the cluster GPU and its CPU; the cluster GPU (A100 / L40S) is not the RTX PRO 6000 of the claim",
+ "hypotheses_and_predictions": {
+  "R1_gpu_throughput": "On the cluster GPU the 1,024 batched solves take at most 0.1 s (within a factor of 3 of the published 34 ms).",
+  "R2_gpu_speedup": "The batched solve of 256 right-hand sides is at least 50 times faster than a loop of 256 single solves on the GPU (published 225).",
+  "R3_cpu_throughput": "The CPU path reaches at least 1,000 solves per second (published about 5,000)."
+ },
+ "scoring": "from tm_repro_result.json; reported with the hardware difference"
+}

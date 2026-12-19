@@ -345,3 +345,113 @@ if __name__ == "__main__":
     import warnings
     warnings.filterwarnings("ignore")
     {"build": build, "experiment": experiment, "sequential": experiment_sequential}[sys.argv[1]]()
+
+
+# ------------------------------------------------------------------ round M2 (19 Dec) -------------
+# Lessons of round M: (1) in more than half of the decisions no coarse level meets the target, and the agents
+# could only answer with level 8; (2) the memory's prediction was biased low for the generated classes. The
+# improved agent therefore (a) may answer '>8' (refine beyond the coarse levels) and (b) corrects its prediction
+# by the error ratios (actual / predicted) it has observed on classes it already holds, with a safety factor
+# from their spread. Pre-registration: knowledge_m2_preregistration.json.
+def _predict(fem, f, qoi, exclude):
+    near = _nearest([r for r in fem if r["class"] not in exclude], f, None)
+    out = {}
+    for n in (2, 3, 4, 6, 8):
+        v = [r["errors_mean"][qoi] for r in fem if r["class"] in near and r["level"] == n]
+        if v:
+            out[n] = math.exp(np.mean(np.log(np.maximum(v, 1e-30))))
+    return out
+
+
+def calibration(fem, qoi, calib, exclude):
+    """log(actual / predicted) over the levels of every calibration class, each predicted from the others."""
+    lr = []
+    for c in calib:
+        mine = {r["level"]: r for r in fem if r["class"] == c}
+        if not mine:
+            continue
+        p = _predict(fem, mine[min(mine)]["features"], qoi, set(exclude) | {c})
+        lr += [math.log(max(mine[n]["errors_mean"][qoi], 1e-30) / p[n]) for n in p if n in mine]
+    return (float(np.median(lr)), float(np.std(lr))) if lr else (0.0, 0.0)
+
+
+def choose_level_v2(fem, f, qoi, target, exclude, calib, cal_cache=None):
+    """Coarsest level whose bias-corrected predicted error, times a safety factor, meets the target; '>8' if none."""
+    key = (qoi, tuple(sorted(calib)), tuple(sorted(exclude)))
+    if cal_cache is not None and key in cal_cache:
+        bias, spread = cal_cache[key]
+    else:
+        bias, spread = calibration(fem, qoi, calib, exclude)
+        if cal_cache is not None:
+            cal_cache[key] = (bias, spread)
+    safety = math.exp(min(max(spread, 0.0), math.log(3.0)))
+    p = _predict(fem, f, qoi, exclude)
+    for n in sorted(p):
+        if p[n] * math.exp(bias) * safety <= target:
+            return n
+    return ">8"
+
+
+def experiment_m2(targets=(1e-2, 3e-3, 1e-3), qois=("rel_L2", "rel_H1", "energy", "stress_L2"), first_new=17,
+                  out_name="knowledge_experiment_m2.json"):
+    """Round M2 on the classes drawn from X<first_new> on, in the order drawn. Agents: original growing
+    (round M's rule, level 8 as fallback), improved growing (memory and calibration of every class held
+    before: hand-made, the generated classes of round M and the earlier new classes), improved frozen
+    (calibration and memory without the new classes), default (level 8). Scoring with '>8' allowed: a
+    decision misses if the chosen coarse level's mean error exceeds the target, if '>8' is answered while a
+    coarse level would have met it, or if a coarse level is chosen while none meets the target."""
+    recs = load()
+    fem = [r for r in recs if r["kind"] == "fem"]
+    drawn = [c["name"] for c in json.load(open(os.path.join(HERE, "generated_classes.json")))]
+    have = {r["class"] for r in fem}
+    old = [c for c in drawn[:first_new - 1] if c in have]
+    new_all = drawn[first_new - 1:]
+    new = [c for c in new_all if c in have]
+    excluded = {}
+    for c in new_all:
+        if c not in new:
+            pf = os.path.join(HERE, "no_runs", c, "pilot.json")
+            excluded[c] = (json.load(open(pf)).get("error", "no verified reference") if os.path.exists(pf) else "no data")
+    cache, rows = {}, []
+    for k, cls in enumerate(new):
+        mine = {r["level"]: r for r in fem if r["class"] == cls}
+        f = mine[min(mine)]["features"]
+        later, all_new = set(new[k:]), set(new)
+        sec = lambda n: mine[n]["seconds_cpu"] or mine[n]["n_dof"]
+        for q in qois:
+            for t in targets:
+                ok = [n for n in sorted(mine) if mine[n]["errors_mean"][q] <= t]
+                oracle = ok[0] if ok else None
+                row = {"class": cls, "position": drawn.index(cls) + 1, "qoi": q, "target": t, "oracle": oracle}
+                picks = {"original_growing": choose_level(recs, f, q, t, exclude=later) or 8,
+                         "improved_growing": choose_level_v2(fem, f, q, t, later, old + new[:k], cache),
+                         "improved_frozen": choose_level_v2(fem, f, q, t, all_new, old, cache),
+                         "default": 8}
+                for name, pick in picks.items():
+                    row[name] = pick
+                    if pick == ">8":
+                        miss = oracle is not None
+                    else:
+                        miss = bool(mine[pick]["errors_mean"][q] > t)
+                    row[name + "_miss"] = miss
+                    row[name + "_regret"] = (sec(pick) / sec(oracle)) if (oracle and pick != ">8" and not miss) else None
+                rows.append(row)
+
+    def agg(sel, name):
+        rr = [r for r in rows if sel(r)]
+        reg = [r[name + "_regret"] for r in rr if r[name + "_regret"] is not None]
+        return {"miss_rate": float(np.mean([r[name + "_miss"] for r in rr])) if rr else None,
+                "mean_regret": float(np.mean(reg)) if reg else None, "n": len(rr)}
+    pos = sorted({r["position"] for r in rows})
+    mid = pos[len(pos) // 2] if pos else 0
+    out = {"n_classes": len(new), "n_decisions": len(rows), "excluded": excluded,
+           "feasible": int(sum(r["oracle"] is not None for r in rows))}
+    for name in ("original_growing", "improved_growing", "improved_frozen", "default"):
+        out[name] = {"all": agg(lambda r: True, name), "feasible": agg(lambda r: r["oracle"] is not None, name),
+                     "infeasible": agg(lambda r: r["oracle"] is None, name),
+                     "first_half": agg(lambda r: r["position"] < mid, name),
+                     "second_half": agg(lambda r: r["position"] >= mid, name)}
+    out["rows"] = rows
+    json.dump(out, open(os.path.join(HERE, out_name), "w"), indent=0)
+    print(json.dumps({k: v for k, v in out.items() if k != "rows"}, indent=1)[:3000])
+    return out

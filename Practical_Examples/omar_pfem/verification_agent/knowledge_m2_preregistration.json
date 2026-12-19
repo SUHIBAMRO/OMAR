@@ -1,0 +1,16 @@
+{
+ "name": "Round M2: the improved memory agent on 100 new generated classes (X017-X116), follow-up of round M (reply of 5 Dec, point 4)",
+ "frozen_utc": "2026-12-19T22:31:00",
+ "status": "frozen after drawing the 100 classes (class_generator draw 100 --seed 1; geometry checked) and before any of their data exists. The improved agent was designed from the lessons of round M and checked on its 12 classes (knowledge_m2_designcheck_roundM.json: miss rate 15% against 70% for the original rule); those classes are not part of this test.",
+ "agents": "original_growing (round M's rule, level 8 as fallback); improved_growing (may answer '>8'; prediction corrected by the median log error ratio observed on every class it holds, safety factor exp(spread) capped at 3; memory and calibration grow with every new class); improved_frozen (the same without the new classes); default (level 8)",
+ "protocol": "knowledge.experiment_m2(first_new=17): the new classes with a verified reference in the order drawn; quantities rel_L2, rel_H1, energy, stress_L2; targets 1e-2, 3e-3, 1e-3. A miss: the chosen coarse level's mean error exceeds the target, or '>8' while a coarse level meets it, or a coarse level while none does. Regret: CPU seconds of the chosen level over the cheapest level that meets the target (successful coarse choices only). Classes without a verified reference (including pilot non-convergence, now recorded) are reported and left out.",
+ "hypotheses_and_predictions": {
+  "M6_improved_misses": "The improved growing agent misses at most 25% of all decisions.",
+  "M7_improvement": "Its miss rate is at least 30 percentage points below that of the original growing agent on the same decisions.",
+  "M8_growing_vs_frozen": "Its miss rate is no larger than that of the improved frozen agent.",
+  "M9_cost": "Its mean regret is at most 1.6.",
+  "M10_replication": "The original growing agent misses at least 50% of the decisions (replication of round M).",
+  "M11_learning": "The improved growing agent misses no more often in the second half of the sequence than in the first."
+ },
+ "scoring": "knowledge_m2_score.py; anything changed after a result is seen is reported as post hoc"
+}
