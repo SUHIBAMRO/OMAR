@@ -20,7 +20,7 @@ If it shows `TERM_RUNLIMIT`, resubmit. It resumes: pilot.json, test.npz and qoi 
 
 Run this as one line:
 
-    cd ~/OMAR_z/Practical_Examples && conda activate omar && python -m omar_pfem.verification_agent.no_zoo compact > ~/res_Z.txt 2>&1; tar czf ~/round_ZM_results.tar.gz omar_pfem/verification_agent/no_runs/X0*_generated omar_pfem/verification_agent/no_zoo_runs/final --exclude='*_pred.npz'; ls -la ~/res_Z.txt ~/round_ZM_results.tar.gz; md5sum ~/round_ZM_results.tar.gz
+    cd ~/OMAR_z/Practical_Examples && conda activate omar && python -m omar_pfem.verification_agent.no_zoo compact > ~/res_Z.txt 2>&1; tar czf ~/round_ZM_results.tar.gz --exclude='*_pred.npz' omar_pfem/verification_agent/no_runs/X0*_generated omar_pfem/verification_agent/no_zoo_runs/final; ls -la ~/res_Z.txt ~/round_ZM_results.tar.gz; md5sum ~/round_ZM_results.tar.gz
 
 The archive contains:
 
