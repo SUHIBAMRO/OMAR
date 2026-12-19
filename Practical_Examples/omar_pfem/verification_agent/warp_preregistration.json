@@ -1,0 +1,27 @@
+{
+  "round": "W",
+  "title": "NVIDIA Warp (warp.fem 1.6.2) as GPU-native FEM implementation for the platform problems, against the optimised solver",
+  "frozen_utc": "2026-12-19T23:15",
+  "motivation": "Reply of 5 Dec, point 3: systematic search of available software for the most efficient GPU-native FEM implementations. The survey of 16 Dec named Warp as the remaining candidate; rounds S and R cover iterative solvers and TensorMesh.",
+  "code": "Practical_Examples/omar_pfem/verification_agent/warp_fem.py",
+  "setup": {
+    "problem": "the 8 platform classes (class_A, B_nh_cook, C_nh_l_bracket, D_nh_two_holes, E_nh_square_hole, F_nh_notched_bar, G_nh_stepped_plate, H_nh_beam_hole); compressible neo-Hookean, plane strain; P2 triangles on the platform meshes of each level (isoparametric through a P2 position field); order-6 quadrature; same loads and constraints as fem_fast",
+    "levels": [2, 4, 8, 16, 32, 64],
+    "samples": "3 test samples per level; sample 0 excluded from timing (kernel compilation and warm-up)",
+    "warp_path": "Warp integrands for residual and exact tangent (single precision, float64 accumulation), Warp CG with diagonal preconditioner after Dirichlet projection, inexact Newton eta = clip(0.1 |R|/|R0|, 1e-7, 1e-2), load-step fallback 1, 2, 4, 8; Newton stops at |R| <= 1e-6 |R0| or at a relative Newton step <= 1e-6 with |R| <= 1e-2 |R0| (the float32 floor of the residual)",
+    "reference": "fem_fast with cuDSS on the same GPU (fem_iter.solve 'direct_gpu_cudss', Newton tolerance 1e-10)",
+    "timing": "end-to-end per sample, setup included, for both; tangent assembly per Newton iteration of Warp against fem_fast.Discretisation.tangent_values on the same mesh and device",
+    "time_cap": "300 s per sample; higher levels of a class are then skipped and reported as skipped",
+    "hardware": "one GPU of the BatchGPU queue, exclusive; the device line of the job log is reported with the results",
+    "known_bias": "the Warp path stops at float32 resolution (about 1e-6 relative) while cuDSS iterates to 1e-10: this favours Warp in time"
+  },
+  "local_check_before_freezing": "CPU, level 8, all 8 classes: relative difference to PARDISO 6e-8 to 4.3e-7, 4 to 12 Newton iterations, 1 load step; Warp CPU tangent assembly 34-105 ms against fem_fast 2-4 ms (the CPU backend of Warp is not the target)",
+  "hypotheses": {
+    "W1": {"statement": "Correctness: on every class and level where both converge, the relative l2 difference of the Warp displacement to cuDSS is <= 1e-5, and Warp converges on >= 90% of the timed samples over all classes and levels below the time cap.", "prediction": true},
+    "W2": {"statement": "Speed, small systems: at level 8 Warp end-to-end time per sample is lower than cuDSS on >= 5 of 8 classes.", "prediction": false},
+    "W3": {"statement": "Speed, large systems: at level 32 Warp end-to-end time per sample is lower than cuDSS on >= 5 of 8 classes.", "prediction": false},
+    "W4": {"statement": "Assembly: at level 32 Warp's tangent assembly per Newton iteration on the GPU is faster than fem_fast's tangent_values on >= 5 of 8 classes.", "prediction": false}
+  },
+  "scoring": "warp_score.py from the compact file (W lines); a hypothesis whose data are missing on more than 2 classes is reported as INCONCLUSIVE; any analysis not listed here is reported as exploratory",
+  "interpretation_fixed_in_advance": "If W2 and W3 are false, the Warp-native path (assembly plus Jacobi-CG) is not a faster replacement for the optimised direct solver on these problem sizes; a W4 true would still make Warp's assembly a candidate component combined with a direct solver."
+}
