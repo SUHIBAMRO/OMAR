@@ -221,6 +221,7 @@ class Extruded3DNH(G3.Extruded3D):
             row["failed"] = True
             row["wall_clock_s"] = time.time() - t0
             return row
+        self.last_solution = {"msh": msh, "b": b, "u": u}      # 20 Dec: kept for the 3D operator data (no_zoo3d)
         Uf = b.interpolate(u)
         F, J, Fit = _kin3(Uf.grad)
         row["min_detF"] = float(J.min())

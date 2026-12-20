@@ -1,0 +1,22 @@
+{
+  "name": "Round Z3: neural operators in three dimensions (Professor Rabczuk: 3D for the neural-operator comparisons)",
+  "frozen_utc": "2026-12-20T14:55:00",
+  "status": "frozen after the code was tested end to end on 6 training and 2 test samples of T3 at level 4 (3 epochs, all 5 architectures) and after a level sweep; before any of the 3D data at the chosen levels or any operator run",
+  "classes": {
+    "T1_plate_hole_tension": "plate 12 x 4 with a central hole (radius 0.8 s), thickness T, clamped end, end traction [load, 0, 0]",
+    "T2_notched_bending": "plate 12 x 3 with a V-notch of depth 0.8 s on one edge, thickness T, clamped end, out-of-plane end traction scaled so that the linear tip deflection is load x 12",
+    "T3_two_holes_shear_twist": "plate 16 x 5 with two holes, thickness T, clamped end, end traction [0, 0.12 load, 0.004 load T^2] (in-plane shear and out-of-plane bending, twist through the asymmetry)",
+    "parameters": "s, nu (0.2-0.45), load, T; compressible neo-Hookean, E = 50; P2 tetrahedra; levels T1 8, T2 12, T3 8 (about 4900, 3000 and 7100 nodes)"
+  },
+  "data": "100 training and 20 test samples per class (Latin hypercube, seeds 1 and 2), no_zoo3d data on the CPU queue",
+  "fe_accuracy": "the operators are compared with the FE solution at the data level. Level sweep at the largest load: relative change of energy / tip displacement to the next coarser level T1 1.3e-3 / 1.5e-3, T2 4.4e-3 / 4.4e-3 (to level 16), T3 1.2e-2 / 4.6e-3; reported with the results. A verified reference at 1e-4 as in 2D is not affordable in 3D.",
+  "architectures": "deeponet, deeponet_ff, transolver_film, lno, mgn_t (no_zoo with DIM = 3; in 2D the models are unchanged: identical losses on a fixed-seed regression run for four architectures; mgn_t differs between runs of the same code at 1e-8 by non-deterministic scatter sums, before and after the change)",
+  "protocol": "each architecture with its 2D-tuned configuration (no_zoo3d.CFG2D, no 3D tuning, so no architecture gets an extra budget), l2h1 loss, 400 epochs, seeds 0 and 1, all 100 training samples; evaluation on the 20 test samples: relative L2 and H1 errors, strain energy, Cauchy stress (L2), share of non-positive Jacobians, tip displacements",
+  "hypotheses_and_predictions": {
+    "Z14_film_best": {"statement": "Transolver-FiLM has the smallest mean relative L2 error (two seeds) on at least 2 of the 3 classes.", "prediction": true},
+    "Z15_film_vs_deeponet_stress": {"statement": "Transolver-FiLM's mean stress L2 error is at most half of DeepONet's on at least 2 of the 3 classes.", "prediction": true},
+    "Z16_all_accurate": {"statement": "Every architecture reaches a mean relative L2 error of at most 2e-2 on every class.", "prediction": false},
+    "Z17_mgnt_top2": {"statement": "MeshGraphNet-Transformer is among the two architectures with the smallest mean relative L2 error on at least 2 of the 3 classes.", "prediction": true}
+  },
+  "scoring": "no_zoo3d_score.py from the compact files; a diverged run counts as an error of infinity for its seed; a hypothesis with a class missing for any architecture is INCONCLUSIVE; anything else is exploratory"
+}

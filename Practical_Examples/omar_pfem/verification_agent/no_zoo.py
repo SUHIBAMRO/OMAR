@@ -48,6 +48,8 @@ ARCHS = ("deeponet", "deeponet_ff", "transolver", "transolver_film", "lno", "gno
          # round Z2 (18 Dec): the CRASHTRAL baselines (appended, so the random-search seeds of the others stay)
          "transolver_pp", "transolver3", "geotransolver", "mgn_t", "smart")
 GRAPH_ARCHS = ("mgn", "mgn_t")
+DIM = 2                   # 20 Dec: spatial dimension (no_zoo3d sets 3); in 2D every model is exactly as before
+ARCHS_3D = ("deeponet", "deeponet_ff", "transolver_film", "lno", "mgn_t")
 HPO_TRIALS, HPO_EPOCHS, FINAL_EPOCHS = 8, 100, 400
 KEY = {"class_A": "A_nh_plate_hole"}
 
@@ -161,7 +163,8 @@ class _ContextA:
 
 
 def graph_edges(elems):
-    pairs = np.array([(i, j) for i in range(6) for j in range(6) if i != j])
+    k = elems.shape[1]                                     # 6 (P2 triangle) or 10 (P2 tetrahedron)
+    pairs = np.array([(i, j) for i in range(k) for j in range(k) if i != j])
     E = elems[:, pairs].reshape(-1, 2)
     return np.unique(E, axis=0)
 
@@ -172,7 +175,9 @@ def build(arch, n_par, cfg):
     import torch.nn as nn
     F = nn.functional
     w = cfg.get("width", 128)
-    n_in = 2 + n_par + 3
+    if DIM != 2 and arch not in ARCHS_3D:
+        raise ValueError(f"{arch} is implemented in 2D only (3D: {ARCHS_3D})")
+    n_in = DIM + n_par + 3
 
     def mlp(i, o, h=w, d=2, act=nn.GELU):
         layers, k = [], i
@@ -185,13 +190,13 @@ def build(arch, n_par, cfg):
         def __init__(self, ff=False):
             super().__init__()
             self.ff = ff
-            nt = 2 + 3
+            nt = DIM + 3
             if ff:
-                self.register_buffer("B", torch.randn(2, cfg.get("ff_features", 64)) * cfg.get("ff_sigma", 4.0))
-                nt = 2 * cfg.get("ff_features", 64) + 2 + 3
+                self.register_buffer("B", torch.randn(DIM, cfg.get("ff_features", 64)) * cfg.get("ff_sigma", 4.0))
+                nt = 2 * cfg.get("ff_features", 64) + DIM + 3
             d = cfg.get("depth", 4)
-            self.branch, self.trunk = mlp(n_par, 2 * w, d=d), mlp(nt, w, d=d)
-            self.bias = nn.Parameter(torch.zeros(2))
+            self.branch, self.trunk = mlp(n_par, DIM * w, d=d), mlp(nt, w, d=d)
+            self.bias = nn.Parameter(torch.zeros(DIM))
 
         def forward(self, b):
             x = b["x"]
@@ -199,7 +204,7 @@ def build(arch, n_par, cfg):
             if self.ff:
                 z = 2 * math.pi * x @ self.B
                 t = torch.cat([torch.sin(z), torch.cos(z), t], -1)
-            br = self.branch(b["p"]).view(-1, 2, w)
+            br = self.branch(b["p"]).view(-1, DIM, w)
             return torch.einsum("bcp,bnp->bnc", br, self.trunk(t)) + self.bias
 
     class PhysicsAttention(nn.Module):
@@ -237,7 +242,7 @@ def build(arch, n_par, cfg):
             self.ff = nn.ModuleList([mlp(w, w, h=w * cfg.get("mlp_ratio", 1), d=1) for _ in range(L)])
             if film:
                 self.mod = nn.ModuleList([mlp(n_par, 2 * w, d=2) for _ in range(L)])
-            self.head = nn.Sequential(nn.LayerNorm(w), nn.Linear(w, 2))
+            self.head = nn.Sequential(nn.LayerNorm(w), nn.Linear(w, DIM))
 
         def forward(self, b):
             m = b["mask"]
@@ -260,7 +265,7 @@ def build(arch, n_par, cfg):
                                                                         norm_first=True), L)
             self.q, self.k, self.v = nn.Linear(w, w), nn.Linear(w, w), nn.Linear(w, w)
             self.H = H
-            self.head = mlp(2 * w, 2, d=2)
+            self.head = mlp(2 * w, DIM, d=2)
 
         def forward(self, b):
             m = b["mask"]
@@ -486,17 +491,17 @@ def build(arch, n_par, cfg):
         def __init__(self):
             super().__init__()
             hw, H, S = w // 2, cfg.get("heads", 4), cfg.get("slices", 128)
-            self.ne, self.ee = mlp(n_in, w, d=2), mlp(3, w, d=2)
+            self.ne, self.ee = mlp(n_in, w, d=2), mlp(DIM + 1, w, d=2)
             self.em = nn.ModuleList([mlp(3 * w, w, d=2) for _ in range(4)])
             self.nm = nn.ModuleList([mlp(2 * w, w, d=2) for _ in range(4)])
             self.lne = nn.ModuleList([nn.LayerNorm(w) for _ in range(4)])
             self.lnn = nn.ModuleList([nn.LayerNorm(w) for _ in range(4)])
-            self.down = nn.Linear(w + 32, hw)
+            self.down = nn.Linear(w + 16 * DIM, hw)
             self.att = nn.ModuleList([EideticAttention(hw, H, S) for _ in range(2)])
             self.la = nn.ModuleList([nn.LayerNorm(hw) for _ in range(4)])
             self.aff = nn.ModuleList([mlp(hw, hw, h=2 * hw, d=1) for _ in range(2)])
             self.up = nn.Linear(hw, w)
-            self.head = mlp(w, 2, d=2)
+            self.head = mlp(w, DIM, d=2)
 
         def mp(self, i, h, e, s, r):
             e = e + self.lne[i](self.em[i](torch.cat([e, h[s], h[r]], -1)))
@@ -620,6 +625,8 @@ def _to_torch(s, device):
         o = s["ops"]
         s["_t"] = {"device": device, "N": sp(o["N"]), "Gx": sp(o["Gx"]), "Gy": sp(o["Gy"]),
                    "w": torch.tensor(o["w"], dtype=torch.float32, device=device)}
+        if "Gz" in o:                                       # 3D (no_zoo3d)
+            s["_t"]["Gz"] = sp(o["Gz"])
     return s["_t"]
 
 
@@ -633,6 +640,9 @@ def fe_errors(pred, s, scale, device):
         return (torch.sparse.mm(M, f) ** 2).sum(1) @ T["w"]
     l2 = (nrm(d, T["N"]) / nrm(y, T["N"])).sqrt()
     h1 = ((nrm(d, T["Gx"]) + nrm(d, T["Gy"])) / (nrm(y, T["Gx"]) + nrm(y, T["Gy"]))).sqrt()
+    if "Gz" in T:                                           # 3D: the same seminorm with the z-derivatives
+        h1 = ((nrm(d, T["Gx"]) + nrm(d, T["Gy"]) + nrm(d, T["Gz"]))
+              / (nrm(y, T["Gx"]) + nrm(y, T["Gy"]) + nrm(y, T["Gz"]))).sqrt()
     return l2, h1
 
 
@@ -654,7 +664,7 @@ def make_batch(samples, arch, device):
         return {"gx": t(xs), "gpn": t(ps), "gflags": t(fs), "edges": E, "sizes": [len(s["xn"]) for s in samples]}
     N = max(len(s["xn"]) for s in samples)
     P = len(samples[0]["pn"])
-    x = np.zeros((B, N, 2), np.float32)
+    x = np.zeros((B, N, samples[0]["xn"].shape[1]), np.float32)
     fl = np.zeros((B, N, 3), np.float32)
     m = np.zeros((B, N), np.float32)
     for k, s in enumerate(samples):
