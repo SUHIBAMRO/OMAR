@@ -162,19 +162,20 @@ def solve_skfem_pardiso(prob, L, nsteps=4):
         return (mu * np.einsum("ij...,ij...->...", dF, gv)
                 + (mu - lam * lnJ) * np.einsum("il...,kj...,kl...,ij...->...", Fit, Fit, dF, gv)
                 + lam * np.einsum("ij...,ij...->...", Fit, gv) * np.einsum("kl...,kl...->...", Fit, dF))
+    mat = None
     if getattr(prob, "material", "neo_hookean") != "neo_hookean":            # 20 Dec: MR/AB (materials2d)
         from omar_pfem.verification_agent.materials2d import material_of
         mat = material_of(prob)
 
+        # P and A evaluated once per Newton iteration and passed as fields (scikit-fem calls a form once per
+        # pair of local basis functions; recomputing A there made Arruda-Boyce 30x slower)
         @fem.LinearForm
-        def internal(v, w):                                                     # noqa: F811
-            F, _, _ = _kin(w["U"].grad)
-            return np.einsum("ij...,ij...->...", mat.P(F), v.grad)
+        def internal_q(v, w):
+            return np.einsum("ij...,ij...->...", w["Pq"], v.grad)
 
         @fem.BilinearForm
-        def tangent(du, v, w):                                                  # noqa: F811
-            F, _, _ = _kin(w["U"].grad)
-            return np.einsum("ij...,ij...->...", mat.tangent(F, du.grad), v.grad)
+        def tangent_q(du, v, w):
+            return np.einsum("ijkl...,kl...,ij...->...", w["Aq"], du.grad, v.grad)
     t0 = time.perf_counter()
     u = np.zeros(b.N)
     its = 0
@@ -183,13 +184,17 @@ def solve_skfem_pardiso(prob, L, nsteps=4):
         r0 = None
         for it in range(30):
             Uf = b.interpolate(u)
-            R = fem.asm(internal, b, U=Uf) - fext
+            if mat is None:
+                R = fem.asm(internal, b, U=Uf) - fext
+            else:
+                Fq = _kin(Uf.grad)[0]
+                R = fem.asm(internal_q, b, Pq=mat.P(Fq)) - fext
             R[D] = 0.0
             nr = float(np.linalg.norm(R))
             r0 = nr if r0 is None else r0
             if it > 0 and nr <= 1e-10 * r0:
                 break
-            K = fem.asm(tangent, b, U=Uf)
+            K = fem.asm(tangent, b, U=Uf) if mat is None else fem.asm(tangent_q, b, Aq=mat.A(Fq))
             u += fem.solve(*fem.condense(K, -R, D=D), solver=lambda A, rhs: pypardiso.spsolve(A.tocsr(), rhs))
             its += 1
     return u, {"seconds": time.perf_counter() - t0, "newton_iterations": its, "peak_mem_mb": None}

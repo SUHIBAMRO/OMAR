@@ -2618,12 +2618,12 @@
   "rule": "R1 (post hoc, round Q)",
   "rates": {
    "L2": {
-    "observed": 3.137329161195878,
+    "observed": 3.137329161191139,
     "expected": 3.0,
     "pass": true
    },
    "H1": {
-    "observed": 1.9122299393841407,
+    "observed": 1.9122299393841145,
     "expected": 2.0,
     "pass": true
    }
@@ -2637,16 +2637,16 @@
   "levels_added": [],
   "errors": {
    "L2": [
-    0.8383231256984987,
-    0.06783673459459155,
-    0.014363819148966867,
-    0.0014312576479661458
+    0.8383231256984643,
+    0.0678367345945703,
+    0.014363819148965819,
+    0.001431257647973916
    ],
    "H1": [
-    0.3197105779871178,
-    0.08689983645205616,
-    0.03018410716894805,
-    0.008234412004699276
+    0.3197105779871148,
+    0.08689983645205517,
+    0.030184107168948045,
+    0.008234412004699439
    ]
   },
   "field": {
@@ -2656,7 +2656,7 @@
    "peak_strain": 0.1
   },
   "problem": "class_G",
-  "reason": "no passing check on record for a6a564607c4f902f|P2|plane_strain|clamped+free+traction+general_domain|mooney_rivlin"
+  "reason": "passing check on record for a6a564607c4f902f|P2|plane_strain|clamped+free+traction+general_domain|mooney_rivlin (class_G)"
  },
  "a6a564607c4f902f|P2|plane_strain|clamped+free+traction+general_domain|arruda_boyce": {
   "verdict": "PASS",
@@ -2664,12 +2664,12 @@
   "rule": "R1 (post hoc, round Q)",
   "rates": {
    "L2": {
-    "observed": 3.16058159812045,
+    "observed": 3.1605815981187133,
     "expected": 3.0,
     "pass": true
    },
    "H1": {
-    "observed": 1.911982448780294,
+    "observed": 1.9119824487802917,
     "expected": 2.0,
     "pass": true
    }
@@ -2683,16 +2683,16 @@
   "levels_added": [],
   "errors": {
    "L2": [
-    0.7613234214541791,
-    0.06947157340234814,
-    0.01397589344410109,
-    0.0014220843293058193
+    0.7613234214541895,
+    0.06947157340236013,
+    0.013975893444081046,
+    0.0014220843293089565
    ],
    "H1": [
-    0.3130701525984367,
-    0.08686968157414021,
-    0.0301537432121054,
-    0.008233793555015004
+    0.3130701525984379,
+    0.08686968157414089,
+    0.030153743212104976,
+    0.008233793555015079
    ]
   },
   "field": {
@@ -2702,7 +2702,7 @@
    "peak_strain": 0.1
   },
   "problem": "class_G",
-  "reason": "no passing check on record for a6a564607c4f902f|P2|plane_strain|clamped+free+traction+general_domain|arruda_boyce"
+  "reason": "passing check on record for a6a564607c4f902f|P2|plane_strain|clamped+free+traction+general_domain|arruda_boyce (class_G)"
  },
  "f55cdab7b065885d|P2|plane_strain|clamped+free+traction+general_domain|neo_hookean|reference_domain": {
   "verdict": "PASS",
@@ -2749,5 +2749,97 @@
   },
   "problem": "class_G_reference_domain",
   "reason": "no passing check on record for f55cdab7b065885d|P2|plane_strain|clamped+free+traction+general_domain|neo_hookean|reference_domain"
+ },
+ "f0c4daf07bb1fcbe|P2|plane_strain|clamped+free+traction+general_domain|neo_hookean": {
+  "verdict": "INCONCLUSIVE",
+  "gate_verdict": "FAIL",
+  "rule": "R1 (post hoc, round Q)",
+  "rates": {
+   "L2": {
+    "observed": 3.2186535278920743,
+    "expected": 3.0,
+    "pass": false
+   },
+   "H1": {
+    "observed": 1.9300141575971899,
+    "expected": 2.0,
+    "pass": true
+   }
+  },
+  "levels": [
+   2,
+   4,
+   8,
+   16
+  ],
+  "levels_added": [],
+  "errors": {
+   "L2": [
+    1.4105268409066367,
+    0.09104352065990198,
+    0.024152632635413177,
+    0.0017573139309474278
+   ],
+   "H1": [
+    0.39250954215643874,
+    0.08892986516483013,
+    0.030640202221223104,
+    0.008244699991125003
+   ]
+  },
+  "field": {
+   "ux": "a*sin(0.065*pi*x + 3/10)*cos(0.13*pi*y + 1/5)",
+   "uy": "a*sin(0.13*pi*y + 2/5)*cos(0.065*pi*x + 1/10)",
+   "amplitude": 0.2335351127576047,
+   "peak_strain": 0.1
+  },
+  "problem": "class_G",
+  "reason": "no passing check on record for f0c4daf07bb1fcbe|P2|plane_strain|clamped+free+traction+general_domain|neo_hookean"
+ },
+ "f0c4daf07bb1fcbe|P2|plane_strain|clamped+free+traction+general_domain|neo_hookean|reference_domain": {
+  "verdict": "PASS",
+  "gate_verdict": "PASS",
+  "rule": "R1 (post hoc, round Q)",
+  "rates": {
+   "L2": {
+    "observed": 3.1420363026581355,
+    "expected": 3.0,
+    "pass": true
+   },
+   "H1": {
+    "observed": 1.9987737835236108,
+    "expected": 2.0,
+    "pass": true
+   }
+  },
+  "levels": [
+   2,
+   4,
+   8,
+   16
+  ],
+  "levels_added": [],
+  "errors": {
+   "L2": [
+    0.6117653774500149,
+    0.10789439437027293,
+    0.010877066562137749,
+    0.001711031115909181
+   ],
+   "H1": [
+    0.3929256595996058,
+    0.13657523117735837,
+    0.03403422319382944,
+    0.009776251114557455
+   ]
+  },
+  "field": {
+   "ux": "a*sin(0.065*pi*x + 3/10)*cos(0.13*pi*y + 1/5)",
+   "uy": "a*sin(0.13*pi*y + 2/5)*cos(0.065*pi*x + 1/10)",
+   "amplitude": 0.2335351127576047,
+   "peak_strain": 0.1
+  },
+  "problem": "class_G_reference_domain",
+  "reason": "no passing check on record for f0c4daf07bb1fcbe|P2|plane_strain|clamped+free+traction+general_domain|neo_hookean|reference_domain"
  }
 }

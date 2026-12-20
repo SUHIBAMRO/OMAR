@@ -142,13 +142,14 @@ class Problem2DNH(P2.Problem2D):
             from omar_pfem.verification_agent.materials2d import material_of
             mat = material_of(self)
 
+            # P and A once per Newton iteration, passed as fields (a form is called per basis-function pair)
             @fem.LinearForm
-            def internal(v, w):                                             # noqa: F811
-                return np.einsum("ij...,ij...->...", mat.P(_kin(w["U"].grad)[0]), v.grad)
+            def internal_q(v, w):
+                return np.einsum("ij...,ij...->...", w["Pq"], v.grad)
 
             @fem.BilinearForm
-            def tangent(du, v, w):                                          # noqa: F811
-                return np.einsum("ij...,ij...->...", mat.tangent(_kin(w["U"].grad)[0], du.grad), v.grad)
+            def tangent_q(du, v, w):
+                return np.einsum("ijkl...,kl...,ij...->...", w["Aq"], du.grad, v.grad)
 
         def external(fr):
             f = np.zeros(b.N)
@@ -174,7 +175,8 @@ class Problem2DNH(P2.Problem2D):
                     _, J, _ = _kin(Uf.grad)
                     if not np.all(J > 0):
                         return None, hist + [[s, it, "J<=0"]]
-                    R = fem.asm(internal, b, U=Uf) - fext
+                    R = (fem.asm(internal, b, U=Uf) if mat is None
+                         else fem.asm(internal_q, b, Pq=mat.P(_kin(Uf.grad)[0]))) - fext
                     R[D] = 0.0
                     nr = float(np.linalg.norm(R))
                     r0 = nr if r0 is None else r0
@@ -186,7 +188,7 @@ class Problem2DNH(P2.Problem2D):
                         break
                     if it == 25:
                         return None, hist + [[s, it, "no convergence"]]
-                    K = fem.asm(tangent, b, U=Uf)
+                    K = fem.asm(tangent, b, U=Uf) if mat is None else fem.asm(tangent_q, b, Aq=mat.A(_kin(Uf.grad)[0]))
                     du = fem.solve(*fem.condense(K, -R, D=D),
                                    solver=lambda A, rhs: pypardiso.spsolve(A.tocsr(), rhs))
                     u += du

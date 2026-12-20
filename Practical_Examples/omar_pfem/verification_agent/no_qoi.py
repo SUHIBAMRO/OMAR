@@ -128,10 +128,11 @@ def reaction(prob, lev, U):
         mat = material_of(prob)
 
         @fem.LinearForm
-        def internal(v, w):                                                     # noqa: F811
-            return np.einsum("ij...,ij...->...", mat.P(_kin(w["U"].grad)[0]), v.grad)
-
-    f = internal.assemble(b, U=b.interpolate(U))
+        def internal_q(v, w):
+            return np.einsum("ij...,ij...->...", w["Pq"], v.grad)
+        f = internal_q.assemble(b, Pq=mat.P(_kin(b.interpolate(U).grad)[0]))
+    else:
+        f = internal.assemble(b, U=b.interpolate(U))
     comp = np.zeros(b.N, int)
     comp[lev["vmap"][:, 1]] = 1
     D = np.asarray(lev["D"]).ravel()
