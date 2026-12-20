@@ -191,21 +191,38 @@ def solve_skfem_pardiso(prob, L, nsteps=4):
     for s in range(1, nsteps + 1):
         fext = L["fext"] * s / nsteps
         r0 = None
-        for it in range(30):
+        # 21 Dec: a load step must converge (relative residual 1e-10, or a Newton update at round-off level, as in
+        # pipeline2d_nh) with J > 0 at every iterate; otherwise RuntimeError, and the caller retries with more load
+        # steps. Before, a load step that did not converge in 30 iterations was accepted silently: a diverged but
+        # finite field passed the caller's finiteness check (found in round MA: Mooney-Rivlin pilots compared such a
+        # field with a converged one and failed the refinement criterion). Every stored FE sample (4239: all train,
+        # test and coarse-training splits) has J > 0; the only J <= 0 fields are interpolations of converged
+        # references onto other meshes (test_M16/test_M64 of B, E, F), not solves.
+        converged, last_du = False, np.inf
+        for it in range(31):
             Uf = b.interpolate(u)
+            Fq, Jq, _ = _kin(Uf.grad)
+            if not np.all(Jq > 0):
+                raise RuntimeError(f"J <= 0 in load step {s}/{nsteps}, Newton iteration {it}")
             if mat is None:
                 R = fem.asm(internal, b, U=Uf) - fext
             else:
-                Fq = _kin(Uf.grad)[0]
                 R = fem.asm(internal_q, b, Pq=mat.P(Fq)) - fext
             R[D] = 0.0
             nr = float(np.linalg.norm(R))
             r0 = nr if r0 is None else r0
-            if it > 0 and nr <= 1e-10 * r0:
+            if it > 0 and (nr <= 1e-10 * r0 or last_du <= 1e-12 * max(float(np.linalg.norm(u)), 1e-30)):
+                converged = True
+                break
+            if it == 30 or not np.isfinite(nr):
                 break
             K = fem.asm(tangent, b, U=Uf) if mat is None else fem.asm(tangent_q, b, Aq=mat.A(Fq))
-            u += fem.solve(*fem.condense(K, -R, D=D), solver=lambda A, rhs: pypardiso.spsolve(A.tocsr(), rhs))
+            du = fem.solve(*fem.condense(K, -R, D=D), solver=lambda A, rhs: pypardiso.spsolve(A.tocsr(), rhs))
+            u += du
+            last_du = float(np.linalg.norm(du))
             its += 1
+        if not converged:
+            raise RuntimeError(f"Newton not converged in load step {s}/{nsteps}: |R|/|R0| = {nr / max(r0, 1e-300):.1e}")
     return u, {"seconds": time.perf_counter() - t0, "newton_iterations": its, "peak_mem_mb": None}
 
 
