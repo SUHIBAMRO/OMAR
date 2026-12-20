@@ -9,7 +9,9 @@ import sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CLASSES = ("T1_plate_hole_tension", "T2_notched_bending", "T3_two_holes_shear_twist")
+CLASSES = ("T1_plate_hole_tension", "C2_cube_spherical_cavity", "C3_twisted_cuboid", "C4_hollow_sphere_pressure",
+           "C5_grooved_shaft", "C6_L_bracket_bolt")
+NEED = 4                    # of 6 classes (no_zoo3d_preregistration.json)
 ARCHS = ("deeponet", "deeponet_ff", "transolver_film", "lno", "mgn_t")
 
 
@@ -49,10 +51,10 @@ def score(paths):
     n15 = sum(mean[(c, "transolver_film")]["stress"] <= 0.5 * mean[(c, "deeponet")]["stress"] for c in best)
     ok16 = all(mean[(c, a)]["L2"] <= 2e-2 for c in best for a in ARCHS)
     n17 = sum("mgn_t" in top2[c] for c in best)
-    out["hypotheses"] = {"Z14_film_best": {"classes": n14, "best": best, "verdict": v(n14 >= 2)},
-                         "Z15_film_vs_deeponet_stress": {"classes": n15, "verdict": v(n15 >= 2)},
+    out["hypotheses"] = {"Z14_film_best": {"classes": n14, "best": best, "verdict": v(n14 >= NEED)},
+                         "Z15_film_vs_deeponet_stress": {"classes": n15, "verdict": v(n15 >= NEED)},
                          "Z16_all_accurate": {"verdict": v(ok16)},
-                         "Z17_mgnt_top2": {"classes": n17, "top2": top2, "verdict": v(n17 >= 2)}}
+                         "Z17_mgnt_top2": {"classes": n17, "top2": top2, "verdict": v(n17 >= NEED)}}
     for h, x in out["hypotheses"].items():
         p = pre[h]["prediction"]
         x["prediction"] = p

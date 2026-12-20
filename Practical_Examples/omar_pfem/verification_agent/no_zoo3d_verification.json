@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-20",
+  "new_conditions_in_general3d": {
+    "rotation": "prescribed finite rotation of a face (Rodrigues), angle x load fraction; all three components Dirichlet",
+    "pressure": "dead pressure on the reference surface, nominal traction -p N"
+  },
+  "rigid_rotation_test": "box 1.25 x 1 x 1, the same 60-degree rotation prescribed on all six faces, level 4: max |u - rigid rotation| 1.1e-11 (max |u| 0.68), strain energy 3.6e-16, min J 0.999999999812; 16 load steps",
+  "hollow_sphere_test": {
+    "setup": "one eighth of a hollow sphere, Rb = 1, Ra = 2.5, internal dead pressure p = 3, E = 50, nu = 0.3; reference: the radial boundary-value problem of the same neo-Hookean energy (scipy solve_bvp, tol 1e-10)",
+    "exact": {"ur_inner": 0.043168, "ur_outer": 0.011015, "energy": 0.812784},
+    "fe_relative_errors": {"n4 (7589 nodes)": [6.7e-4, 4.2e-4, 6.1e-4], "n8 (41593)": [7.8e-5, 4.6e-5, 6.8e-5], "n12 (122299)": [1.8e-5, 1.0e-5, 1.5e-5], "columns": ["ur_inner", "ur_outer", "energy"]}
+  },
+  "mms_regression_general3d": "box with a cylindrical hole, clamped/traction, manufactured neo-Hookean field, levels 4, 8, 12: L2 1.57e-3, 1.51e-4, 5.61e-5 (rates 4.06, 2.73 -> 3), H1 rates 1.62, 1.88 (-> 2): the existing code paths are unchanged",
+  "operators_2d_regression": "no_zoo with DIM: fixed-seed 3-epoch runs identical before and after for deeponet, deeponet_ff, transolver_film, lno; mgn_t differs between two runs of the same code at 1e-8 (non-deterministic scatter sums), the second run equal to the original",
+  "tet10_operators": "fe_ops3d against scikit-fem on a T1 sample: L2 and H1 norms equal to 1e-15, volume to 2e-5 (curved hole)",
+  "level_sweep": "see no_zoo3d.LEVELS (relative change of energy to the next coarser level and nodes per class)",
+  "end_to_end": "all 6 classes: data (4 + 2 samples), boundary flags from the solver's own boundary sets, all 5 architectures trained 2 epochs and evaluated with every quantity; no failure, no divergence"
+}

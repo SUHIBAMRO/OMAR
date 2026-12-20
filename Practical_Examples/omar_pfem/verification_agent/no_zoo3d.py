@@ -1,5 +1,5 @@
 """Round Z3 (20 Dec 2026): neural operators in three dimensions (Professor Rabczuk: 3D for the neural-operator
-comparisons). Three parametrized 3D classes (extruded sections, compressible neo-Hookean, P2 tetrahedra), their
+comparisons). Six parametrized 3D classes (compressible neo-Hookean, P2 tetrahedra; see CLASSES3D), their
 data, the FE operators of the 10-node tetrahedron, and the operator comparison with the architectures of no_zoo
 that were extended to 3D (no_zoo.ARCHS_3D; DIM = 3; in 2D every model is unchanged).
 
@@ -22,6 +22,11 @@ E_MOD = 50.0
 
 
 # ================================================================== classes =========================
+# 20 Dec (Omar: genuinely different 3D problems; the first draft had three extruded plates): one extruded plate as
+# the link to the 2D classes, three problems from the 3D examples of Samaniego, ..., Rabczuk (CMAME 2020, the energy
+# approach: cube with a spherical hole in tension, twisted hyperelastic cuboid, hollow sphere under internal
+# pressure), the grooved shaft of the paper's 3D case and an L-bracket held at a bolt hole. Built with geometry3d
+# (extruded) and general3d (constructive solid geometry), compressible neo-Hookean, E = 50, P2 tetrahedra.
 def _t1(p):
     s, nu, load, T = (float(v) for v in p)
     return {"name": "T1_plate_hole_tension", "dim": 3, "material": "neo_hookean", "E": E_MOD, "nu": nu, "thickness": T,
@@ -31,52 +36,115 @@ def _t1(p):
             "points": {"u_tip": [12, 0, 0.0, "x"]}}
 
 
-def _t2(p):
-    s, nu, load, T = (float(v) for v in p)
-    L = 12.0
-    tz = load * E_MOD * T ** 2 / (4 * L ** 2)          # load = tip deflection / L of the linear cantilever
-    d = 0.8 * s
-    return {"name": "T2_notched_bending", "dim": 3, "material": "neo_hookean", "E": E_MOD, "nu": nu, "thickness": T,
-            "domain": {"outer": [[0, 0], [L, 0], [L, 3], [6.5, 3], [6.0, 3 - d], [5.5, 3], [0, 3]], "holes": []},
-            "bcs": [{"segment": [[0, 0], [0, 3]], "type": "clamped"},
-                    {"segment": [[L, 0], [L, 3]], "type": "traction", "t": [0.0, 0.0, tz]}],
-            "points": {"w_tip": [L, 0, 0.0, "z"]}}
+def _cube_cavity(p):
+    """One eighth of a cube (side 4) with a central spherical cavity, uniaxial tension (Samaniego et al. 2020)."""
+    s, nu, load, hz = (float(v) for v in p)
+    return {"name": "C2_cube_spherical_cavity", "dim": 3, "material": "neo_hookean", "E": E_MOD, "nu": nu,
+            "geometry": [{"op": "add", "shape": {"box": [0, 0, 0, 2.0, 2.0, hz]}},
+                         {"op": "cut", "shape": {"sphere": [0, 0, 0, 0.8 * s]}}],
+            "bcs": [{"select": {"plane": ["x", 0]}, "type": "symmetry"}, {"select": {"plane": ["y", 0]}, "type": "symmetry"},
+                    {"select": {"plane": ["z", 0]}, "type": "symmetry"},
+                    {"select": {"plane": ["x", 2.0]}, "type": "traction", "t": [load, 0.0, 0.0]}],
+            "probes": {"u_end": [2.0, 0.0, 0.0, "x"]}}
 
 
-def _t3(p):
-    s, nu, load, T = (float(v) for v in p)
-    L = 16.0
-    ty = 0.12 * load                                     # in-plane shear: tip deflection about 0.1 L at load 1
-    tz = 0.004 * load * T ** 2 * E_MOD / 50.0           # out-of-plane: tip deflection about 0.08 L at load 1
-    return {"name": "T3_two_holes_shear_twist", "dim": 3, "material": "neo_hookean", "E": E_MOD, "nu": nu, "thickness": T,
-            "domain": {"outer": [[0, 0], [L, 0], [L, 5], [0, 5]],
-                       "holes": [{"circle": [5.0, 2.5, 0.9 * s]}, {"circle": [11.0, 2.5, 0.7 * s]}]},
-            "bcs": [{"segment": [[0, 0], [0, 5]], "type": "clamped"},
-                    {"segment": [[L, 0], [L, 5]], "type": "traction", "t": [0.0, ty, tz]}],
-            "points": {"v_tip": [L, 0, 0.0, "y"], "w_tip": [L, 0, 0.0, "z"]}}
+def _twisted_cuboid(p):
+    """Hyperelastic cuboid clamped at x = 0 and twisted at x = L by a prescribed rotation about its axis
+    (Samaniego et al. 2020, after the FEniCS hyperelasticity demo; without their body force and side tractions)."""
+    theta, nu, L, W = (float(v) for v in p)
+    return {"name": "C3_twisted_cuboid", "dim": 3, "material": "neo_hookean", "E": E_MOD, "nu": nu,
+            "geometry": [{"op": "add", "shape": {"box": [0, 0, 0, L, W, 1.0]}}],
+            "bcs": [{"select": {"plane": ["x", 0]}, "type": "clamped"},
+                    {"select": {"plane": ["x", L]}, "type": "rotation", "axis": [1, 0, 0], "center": [L, W / 2, 0.5],
+                     "angle": theta}],
+            "probes": {"v_mid": [L / 2, 0.0, 0.0, "y"], "w_mid": [L / 2, 0.0, 0.0, "z"]}}
 
 
-NAMES = ("s", "nu", "load", "T")
+def _hollow_sphere(p):
+    """One eighth of a hollow sphere (inner radius 1) under internal dead pressure (Samaniego et al. 2020)."""
+    Ra, nu, pr = (float(v) for v in p)
+    return {"name": "C4_hollow_sphere_pressure", "dim": 3, "material": "neo_hookean", "E": E_MOD, "nu": nu,
+            "geometry": [{"op": "add", "shape": {"sphere": [0, 0, 0, Ra]}}, {"op": "cut", "shape": {"sphere": [0, 0, 0, 1.0]}},
+                         {"op": "intersect", "shape": {"box": [0, 0, 0, Ra, Ra, Ra]}}],
+            "bcs": [{"select": {"plane": ["x", 0]}, "type": "symmetry"}, {"select": {"plane": ["y", 0]}, "type": "symmetry"},
+                    {"select": {"plane": ["z", 0]}, "type": "symmetry"},
+                    {"select": {"sphere": [0, 0, 0, 1.0]}, "type": "pressure", "p": pr}],
+            "probes": {"ur_inner": [1.0, 0.0, 0.0, "x"], "ur_outer": [Ra, 0.0, 0.0, "x"]}}
+
+
+def _grooved_shaft(p):
+    """Round shaft (radius 1, length 6) with a rectangular circumferential groove at mid-length, clamped at z = 0,
+    end traction = axial tension plus a lateral (bending) component (the type of the paper's 3D case)."""
+    d, nu, ta, tb = (float(v) for v in p)
+    w = 0.5
+    return {"name": "C5_grooved_shaft", "dim": 3, "material": "neo_hookean", "E": E_MOD, "nu": nu,
+            "geometry": [{"op": "add", "shape": {"cylinder": [0, 0, 0, 0, 0, 6.0, 1.0]}},
+                         {"op": "cut", "shape": {"cylinder": [0, 0, 3.0 - w / 2, 0, 0, w, 1.5]}},
+                         {"op": "add", "shape": {"cylinder": [0, 0, 3.0 - w / 2, 0, 0, w, 1.0 - d]}}],
+            "bcs": [{"select": {"plane": ["z", 0]}, "type": "clamped"},
+                    {"select": {"plane": ["z", 6.0]}, "type": "traction", "t": [tb, 0.0, ta]}],
+            "probes": {"w_end": [1.0, 0.0, 6.0, "z"], "u_end": [1.0, 0.0, 6.0, "x"]}}
+
+
+def _l_bracket(p):
+    """L-bracket: base plate 4 x 3 x 0.5 held at a bolt hole (hole surface clamped), upright 0.5 x 3 x 4 loaded at
+    its top by a traction with an out-of-plane and an in-plane component (bending and twist about the bolt)."""
+    r, nu, tx, ratio = (float(v) for v in p)
+    return {"name": "C6_L_bracket_bolt", "dim": 3, "material": "neo_hookean", "E": E_MOD, "nu": nu,
+            "geometry": [{"op": "add", "shape": {"box": [0, 0, 0, 4.0, 3.0, 0.5]}},
+                         {"op": "add", "shape": {"box": [3.5, 0, 0, 0.5, 3.0, 4.0]}},
+                         {"op": "cut", "shape": {"cylinder": [1.0, 1.5, -0.1, 0, 0, 0.7, r]}}],
+            "bcs": [{"select": {"cylinder": [1.0, 1.5, 0.0, 0, 0, 1, r]}, "type": "clamped"},
+                    {"select": {"plane": ["z", 4.0]}, "type": "traction", "t": [-tx, ratio * tx, 0.0]}],
+            "probes": {"u_top": [3.5, 0.0, 4.0, "x"], "v_top": [3.5, 0.0, 4.0, "y"]}}
+
+
 CLASSES3D = {
-    "T1_plate_hole_tension": {"description": _t1, "box": {"s": (0.7, 1.3), "nu": (0.2, 0.45), "load": (0.3, 1.2), "T": (0.5, 1.5)}},
-    "T2_notched_bending": {"description": _t2, "box": {"s": (0.6, 1.4), "nu": (0.2, 0.45), "load": (0.02, 0.1), "T": (0.6, 1.4)}},
-    "T3_two_holes_shear_twist": {"description": _t3, "box": {"s": (0.7, 1.3), "nu": (0.2, 0.45), "load": (0.25, 1.0), "T": (0.6, 1.4)}},
+    "T1_plate_hole_tension": {"description": _t1, "names": ("s", "nu", "load", "T"),
+                              "box": {"s": (0.7, 1.3), "nu": (0.2, 0.45), "load": (0.3, 1.2), "T": (0.5, 1.5)}},
+    "C2_cube_spherical_cavity": {"description": _cube_cavity, "names": ("s", "nu", "load", "hz"),
+                                 "box": {"s": (0.6, 1.2), "nu": (0.2, 0.45), "load": (1.0, 4.0), "hz": (1.5, 3.0)}},
+    "C3_twisted_cuboid": {"description": _twisted_cuboid, "names": ("theta", "nu", "L", "W"),
+                          "box": {"theta": (20.0, 60.0), "nu": (0.2, 0.45), "L": (1.0, 1.5), "W": (0.8, 1.2)}},
+    "C4_hollow_sphere_pressure": {"description": _hollow_sphere, "names": ("Ra", "nu", "p"),
+                                  "box": {"Ra": (2.0, 4.0), "nu": (0.2, 0.45), "p": (1.0, 5.0)}},
+    "C5_grooved_shaft": {"description": _grooved_shaft, "names": ("d", "nu", "ta", "tb"),
+                         "box": {"d": (0.15, 0.4), "nu": (0.2, 0.45), "ta": (0.5, 2.0), "tb": (0.02, 0.1)}},
+    "C6_L_bracket_bolt": {"description": _l_bracket, "names": ("r", "nu", "tx", "ratio"),
+                          "box": {"r": (0.3, 0.6), "nu": (0.2, 0.45), "tx": (0.005, 0.03), "ratio": (0.0, 2.0)}},
 }
-# mesh level of the 3D data (P2 tetrahedra), chosen from a level sweep at the largest load before any data existed:
-# T1 n 6->8: energy 1.3e-3, tip 1.5e-3 (4851 nodes, 10 s); T2 n 12->16: 4.4e-3 (3029 nodes, 7 s); T3 n 6->8: energy
-# 1.2e-2, tip 4.6e-3 (7137 nodes, up to 190 s and 16 load steps). The operators are compared with the FE solution at
-# this level; its discretisation error is reported with the results (a 1e-4 reference as in 2D is not affordable in 3D)
-LEVELS = {"T1_plate_hole_tension": 8, "T2_notched_bending": 12, "T3_two_holes_shear_twist": 8}
+# mesh level of each class (P2 tetrahedra), chosen from a level sweep at the largest load before any data existed;
+# relative change of the strain energy to the next coarser level (nodes, seconds per sample): T1 8: 1.3e-3 (4851,
+# 10 s); C2 6: 6.3e-5 (5052, 9 s); C3 10: 1.1e-3 (5515, 52 s, 16 load steps at 60 degrees); C4 4: 1.5e-3 (7283, 12 s;
+# against the exact radial solution 6e-4 at level 4, 8e-5 at 8); C5 6: 9.3e-3 (10097, 27 s; sharp groove corners);
+# C6 8: 1.1e-2 (5875, 19 s; singular edges at the clamped bolt hole). The operators are compared with the FE
+# solution at this level; its discretisation error is reported with the results (a 1e-4 reference as in 2D is not
+# affordable in 3D).
+LEVELS = {"T1_plate_hole_tension": 8, "C2_cube_spherical_cavity": 6, "C3_twisted_cuboid": 10,
+          "C4_hollow_sphere_pressure": 4, "C5_grooved_shaft": 6, "C6_L_bracket_bolt": 8}
 ELEMENT = "P2"
+
+
+def names(cls):
+    return CLASSES3D[cls]["names"]
+
+
+def make(desc):
+    """The 3D problem of a description: general3d for constructive solid geometry, geometry3d for extrusions."""
+    if "geometry" in desc:
+        from omar_pfem.verification_agent import general3d as G
+        return G.General3D({k: v for k, v in desc.items() if k != "probes"})
+    from omar_pfem.verification_agent import geometry3d as G3
+    return G3.make(desc)
 
 
 def sample_params(cls, n, seed):
     """Latin-hypercube samples of the class box."""
-    box = CLASSES3D[cls]["box"]
+    box, nm = CLASSES3D[cls]["box"], names(cls)
     rng = np.random.default_rng(seed)
-    u = (np.argsort(rng.random((len(NAMES), n)), axis=1).T + rng.random((n, len(NAMES)))) / n
-    lo = np.array([box[k][0] for k in NAMES])
-    hi = np.array([box[k][1] for k in NAMES])
+    u = (np.argsort(rng.random((len(nm), n)), axis=1).T + rng.random((n, len(nm)))) / n
+    lo = np.array([box[k][0] for k in nm])
+    hi = np.array([box[k][1] for k in nm])
     return lo + u * (hi - lo)
 
 
@@ -126,13 +194,37 @@ def boundary_flags3d(desc, nodes):
 
 
 # ================================================================== data ============================
+def _solve_level(prob, n):
+    return prob.solve(n) if "geometry" in prob.desc else prob.solve(n, None, ELEMENT)
+
+
+def node_flags(prob, desc, msh, bs, nodes):
+    """(Nn, 3) boundary flags from the solver's own boundary sets: on a Dirichlet support (clamped, symmetry,
+    rotation), on a loaded face (traction, pressure), on another boundary face."""
+    if "geometry" not in desc:
+        return boundary_flags3d(desc, nodes)
+    f = np.zeros((len(nodes), 3), np.float32)
+    bf = msh.boundary_facets()
+    sets, free = prob.facet_sets(msh, bf)
+    for bc, idx in zip(prob.desc["bcs"], sets):
+        if len(idx):
+            k = 0 if bc["type"] in ("clamped", "symmetry", "rotation") else 1
+            f[bs.get_dofs(facets=bf[idx]).all(), k] = 1
+    if free.any():
+        other = np.zeros(len(nodes), bool)
+        other[bs.get_dofs(facets=bf[free]).all()] = True
+        f[other & (f[:, 0] == 0) & (f[:, 1] == 0), 2] = 1
+    return f
+
+
 def solve(cls, p):
-    """One 3D sample: nodes (Nn, 3), P2 tetrahedra (ne, 10), nodal displacement (Nn, 3), seconds, load steps."""
+    """One 3D sample: nodes (Nn, 3), P2 tetrahedra (ne, 10), nodal displacement (Nn, 3), seconds, load steps,
+    float quantities of the solver row, boundary flags (Nn, 3)."""
     import skfem as fem
-    from omar_pfem.verification_agent import geometry3d as G3
-    prob = G3.make(CLASSES3D[cls]["description"](p))
+    desc = CLASSES3D[cls]["description"](p)
+    prob = make(desc)
     t0 = time.perf_counter()
-    row = prob.solve(LEVELS[cls], None, ELEMENT)
+    row = _solve_level(prob, LEVELS[cls])
     sec = time.perf_counter() - t0
     if row.get("failed"):
         raise RuntimeError(f"3D solve failed: {row.get('reason', row.get('newton', ''))}"[:200])
@@ -145,7 +237,8 @@ def solve(cls, p):
     for i in range(10):
         for c in range(3):
             vmap[bs.element_dofs[i], c] = b.element_dofs[3 * i + c]
-    return nodes, elems, u[vmap], sec, row["load_steps"], {k: row[k] for k in row if isinstance(row[k], float)}
+    return (nodes, elems, u[vmap], sec, row["load_steps"], {k: row[k] for k in row if isinstance(row[k], float)},
+            node_flags(prob, desc, msh, bs, nodes))
 
 
 def _one(args):
@@ -178,6 +271,7 @@ def data(cls, n_train=100, n_test=20, workers=4, log=print):
                 continue
             k = len(kept)
             arr[f"nodes_{k}"], arr[f"elements_{k}"], arr[f"u_{k}"] = r[0], r[1].astype(np.int32), r[2]
+            arr[f"flags_{k}"] = r[6]
             kept.append(i)
             secs.append(r[3])
             steps.append(r[4])
@@ -195,12 +289,12 @@ def check_ops(cls="T1_plate_hole_tension"):
     import skfem as fem
     from omar_pfem.verification_agent import geometry3d as G3
     box = CLASSES3D[cls]["box"]
-    p = [np.mean(box[k]) for k in NAMES]
-    prob = G3.make(CLASSES3D[cls]["description"](p))
-    row = prob.solve(LEVELS[cls], None, ELEMENT)
+    p = [np.mean(box[k]) for k in names(cls)]
+    prob = make(CLASSES3D[cls]["description"](p))
+    row = _solve_level(prob, LEVELS[cls])
     sol = prob.last_solution
     b, u = sol["b"], sol["u"]
-    nodes, elems, un, _, _, _ = solve(cls, p)
+    nodes, elems, un = solve(cls, p)[:3]
     o = fe_ops3d(nodes, elems)
     Uf = b.interpolate(u)
     l2_sk = float(np.sqrt((sum(Uf.value[i] ** 2 for i in range(3)) * b.dx).sum()))
@@ -234,8 +328,8 @@ class ClassData3D:
     def __init__(self, cls, n_train=None):
         self.cls = cls
         box = CLASSES3D[cls]["box"]
-        lo = np.array([box[k][0] for k in NAMES])
-        hi = np.array([box[k][1] for k in NAMES])
+        lo = np.array([box[k][0] for k in names(cls)])
+        hi = np.array([box[k][1] for k in names(cls)])
         desc = CLASSES3D[cls]["description"]
         self.samples = {}
         for split in ("train", "test"):
@@ -245,13 +339,14 @@ class ClassData3D:
             for i in range(n):
                 x, e, u, p = Z[f"nodes_{i}"], Z[f"elements_{i}"], Z[f"u_{i}"], Z["params"][i]
                 d = desc(p)
-                ext = np.ptp(np.asarray(d["domain"]["outer"], float), axis=0).max()
+                ext = float(np.ptp(x, axis=0).max())                           # largest extent of the body
                 out.append({"x": x, "e": e, "u": u, "p": p, "desc": d,
                             "xn": (x / ext).astype(np.float32), "pn": ((p - lo) / (hi - lo)).astype(np.float32),
-                            "flags": boundary_flags3d(d, x), "ops": fe_ops3d(x, e)})
+                            "flags": Z[f"flags_{i}"] if f"flags_{i}" in Z else boundary_flags3d(d, x),
+                            "ops": fe_ops3d(x, e)})
             self.samples[split] = out
         self.scale = float(np.sqrt(np.mean(np.concatenate([s["u"].ravel() ** 2 for s in self.samples["train"]]))))
-        self.n_par = len(NAMES)
+        self.n_par = len(names(cls))
 
 
 def qoi3d(s, u_pred):
@@ -281,7 +376,7 @@ def qoi3d(s, u_pred):
            "energy": float(abs(np.nansum(Wp * w) - (Wr * w).sum()) / abs((Wr * w).sum())),
            "stress_L2": float(np.sqrt(np.nansum(((sp_ - sr) ** 2).sum((0, 1)) * w) / ((((sr ** 2).sum((0, 1))) * w).sum()))),
            "nonfinite_stress_fraction": float(np.mean(~(Jp > 0)))}
-    for name, (px, py, pz, comp) in d.get("points", {}).items():
+    for name, (px, py, pz, comp) in {**d.get("points", {}), **d.get("probes", {})}.items():
         j = int(np.argmin(np.linalg.norm(s["x"] - np.array([px, py, pz]), axis=1)))
         c = "xyz".index(comp)
         out[name] = float(abs(u_pred[j, c] - s["u"][j, c]) / abs(s["u"][j, c]))

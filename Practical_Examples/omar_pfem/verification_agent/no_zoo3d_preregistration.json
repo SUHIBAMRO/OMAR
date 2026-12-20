@@ -1,22 +1,66 @@
 {
   "name": "Round Z3: neural operators in three dimensions (Professor Rabczuk: 3D for the neural-operator comparisons)",
-  "frozen_utc": "2026-12-20T14:55:00",
-  "status": "frozen after the code was tested end to end on 6 training and 2 test samples of T3 at level 4 (3 epochs, all 5 architectures) and after a level sweep; before any of the 3D data at the chosen levels or any operator run",
+  "frozen_utc": "2026-12-20T22:40:00",
+  "amendment_before_data": "The first version (frozen 14:55 UTC, kept below as first_version) had three extruded plates. Before any data or operator run, at Omar's request for genuinely different 3D problems, two of them were replaced by five classes (three from the 3D examples of Samaniego, ..., Rabczuk, CMAME 2020), two boundary conditions were added to the solver and verified, and the class-count thresholds of the hypotheses were rescaled from 2 of 3 to 4 of 6. No 3D data at the data levels and no operator result existed at either freezing.",
+  "status": "frozen after the solver additions were verified (no_zoo3d_verification.json), the level sweep and an end-to-end test of all six classes (4 + 2 samples, 2 epochs, all architectures); before the data and the operator runs",
   "classes": {
-    "T1_plate_hole_tension": "plate 12 x 4 with a central hole (radius 0.8 s), thickness T, clamped end, end traction [load, 0, 0]",
-    "T2_notched_bending": "plate 12 x 3 with a V-notch of depth 0.8 s on one edge, thickness T, clamped end, out-of-plane end traction scaled so that the linear tip deflection is load x 12",
-    "T3_two_holes_shear_twist": "plate 16 x 5 with two holes, thickness T, clamped end, end traction [0, 0.12 load, 0.004 load T^2] (in-plane shear and out-of-plane bending, twist through the asymmetry)",
-    "parameters": "s, nu (0.2-0.45), load, T; compressible neo-Hookean, E = 50; P2 tetrahedra; levels T1 8, T2 12, T3 8 (about 4900, 3000 and 7100 nodes)"
+    "T1_plate_hole_tension": "extruded plate 12 x 4 with a central hole (radius 0.8 s), thickness T, clamped end, end traction [load, 0, 0] (link to the 2D classes); s, nu, load, T",
+    "C2_cube_spherical_cavity": "one eighth of a cube of side 4 (height 2 hz) with a central spherical cavity (radius 0.8 s), symmetry planes, uniaxial traction (Samaniego et al. 2020); s, nu, load, hz",
+    "C3_twisted_cuboid": "cuboid L x W x 1 clamped at x = 0, the face x = L rotated by theta about the axis (Samaniego et al. 2020, after the FEniCS demo; without their body force and side tractions); theta 20-60 degrees, nu, L, W",
+    "C4_hollow_sphere_pressure": "one eighth of a hollow sphere, inner radius 1, outer Ra, internal dead pressure p (Samaniego et al. 2020); Ra, nu, p",
+    "C5_grooved_shaft": "round shaft radius 1, length 6, rectangular groove (width 0.5, depth d) at mid-length, clamped base, end traction [tb, 0, ta] (the type of the paper's 3D case); d, nu, ta, tb",
+    "C6_L_bracket_bolt": "L-bracket (base 4 x 3 x 0.5, upright 0.5 x 3 x 4), held by its bolt hole (radius r, surface clamped), top traction [-tx, ratio tx, 0] (bending and twist); r, nu, tx, ratio",
+    "common": "compressible neo-Hookean, E = 50, nu 0.2-0.45; P2 tetrahedra at the levels of no_zoo3d.LEVELS (about 4900 to 10100 nodes)"
   },
   "data": "100 training and 20 test samples per class (Latin hypercube, seeds 1 and 2), no_zoo3d data on the CPU queue",
-  "fe_accuracy": "the operators are compared with the FE solution at the data level. Level sweep at the largest load: relative change of energy / tip displacement to the next coarser level T1 1.3e-3 / 1.5e-3, T2 4.4e-3 / 4.4e-3 (to level 16), T3 1.2e-2 / 4.6e-3; reported with the results. A verified reference at 1e-4 as in 2D is not affordable in 3D.",
-  "architectures": "deeponet, deeponet_ff, transolver_film, lno, mgn_t (no_zoo with DIM = 3; in 2D the models are unchanged: identical losses on a fixed-seed regression run for four architectures; mgn_t differs between runs of the same code at 1e-8 by non-deterministic scatter sums, before and after the change)",
-  "protocol": "each architecture with its 2D-tuned configuration (no_zoo3d.CFG2D, no 3D tuning, so no architecture gets an extra budget), l2h1 loss, 400 epochs, seeds 0 and 1, all 100 training samples; evaluation on the 20 test samples: relative L2 and H1 errors, strain energy, Cauchy stress (L2), share of non-positive Jacobians, tip displacements",
+  "fe_accuracy": "the operators are compared with the FE solution at the data level; relative change of the strain energy to the next coarser level: T1 1.3e-3, C2 6.3e-5, C3 1.1e-3, C4 1.5e-3 (exact radial solution: 6e-4), C5 9.3e-3, C6 1.1e-2; reported with the results. A verified 1e-4 reference as in 2D is not affordable in 3D.",
+  "architectures": "deeponet, deeponet_ff, transolver_film, lno, mgn_t (no_zoo with DIM = 3; 2D unchanged, see no_zoo3d_verification.json)",
+  "protocol": "each architecture with its 2D-tuned configuration (no_zoo3d.CFG2D; no 3D tuning, so no architecture gets an extra budget), l2h1 loss, 400 epochs, seeds 0 and 1, all 100 training samples; all architectures of a class in the same job on the same GPU; evaluation on the 20 test samples: relative L2 and H1 errors, strain energy, Cauchy stress (L2), share of non-positive Jacobians, probe displacements",
   "hypotheses_and_predictions": {
-    "Z14_film_best": {"statement": "Transolver-FiLM has the smallest mean relative L2 error (two seeds) on at least 2 of the 3 classes.", "prediction": true},
-    "Z15_film_vs_deeponet_stress": {"statement": "Transolver-FiLM's mean stress L2 error is at most half of DeepONet's on at least 2 of the 3 classes.", "prediction": true},
-    "Z16_all_accurate": {"statement": "Every architecture reaches a mean relative L2 error of at most 2e-2 on every class.", "prediction": false},
-    "Z17_mgnt_top2": {"statement": "MeshGraphNet-Transformer is among the two architectures with the smallest mean relative L2 error on at least 2 of the 3 classes.", "prediction": true}
+    "Z14_film_best": {
+      "statement": "Transolver-FiLM has the smallest mean relative L2 error (two seeds) on at least 4 of the 6 classes.",
+      "prediction": true
+    },
+    "Z15_film_vs_deeponet_stress": {
+      "statement": "Transolver-FiLM's mean stress L2 error is at most half of DeepONet's on at least 4 of the 6 classes.",
+      "prediction": true
+    },
+    "Z16_all_accurate": {
+      "statement": "Every architecture reaches a mean relative L2 error of at most 2e-2 on every class.",
+      "prediction": false
+    },
+    "Z17_mgnt_top2": {
+      "statement": "MeshGraphNet-Transformer is among the two architectures with the smallest mean relative L2 error on at least 4 of the 6 classes.",
+      "prediction": true
+    }
   },
-  "scoring": "no_zoo3d_score.py from the compact files; a diverged run counts as an error of infinity for its seed; a hypothesis with a class missing for any architecture is INCONCLUSIVE; anything else is exploratory"
+  "scoring": "no_zoo3d_score.py from the compact files; a diverged run counts as an error of infinity for its seed; a hypothesis with a class missing for any architecture is INCONCLUSIVE; anything else (per-class rankings, probes, inverted elements, cost) is exploratory",
+  "first_version": {
+    "frozen_utc": "2026-12-20T14:55:00",
+    "classes": {
+      "T1_plate_hole_tension": "plate 12 x 4 with a central hole (radius 0.8 s), thickness T, clamped end, end traction [load, 0, 0]",
+      "T2_notched_bending": "plate 12 x 3 with a V-notch of depth 0.8 s on one edge, thickness T, clamped end, out-of-plane end traction scaled so that the linear tip deflection is load x 12",
+      "T3_two_holes_shear_twist": "plate 16 x 5 with two holes, thickness T, clamped end, end traction [0, 0.12 load, 0.004 load T^2] (in-plane shear and out-of-plane bending, twist through the asymmetry)",
+      "parameters": "s, nu (0.2-0.45), load, T; compressible neo-Hookean, E = 50; P2 tetrahedra; levels T1 8, T2 12, T3 8 (about 4900, 3000 and 7100 nodes)"
+    },
+    "fe_accuracy": "the operators are compared with the FE solution at the data level. Level sweep at the largest load: relative change of energy / tip displacement to the next coarser level T1 1.3e-3 / 1.5e-3, T2 4.4e-3 / 4.4e-3 (to level 16), T3 1.2e-2 / 4.6e-3; reported with the results. A verified reference at 1e-4 as in 2D is not affordable in 3D.",
+    "hypotheses_and_predictions": {
+      "Z14_film_best": {
+        "statement": "Transolver-FiLM has the smallest mean relative L2 error (two seeds) on at least 2 of the 3 classes.",
+        "prediction": true
+      },
+      "Z15_film_vs_deeponet_stress": {
+        "statement": "Transolver-FiLM's mean stress L2 error is at most half of DeepONet's on at least 2 of the 3 classes.",
+        "prediction": true
+      },
+      "Z16_all_accurate": {
+        "statement": "Every architecture reaches a mean relative L2 error of at most 2e-2 on every class.",
+        "prediction": false
+      },
+      "Z17_mgnt_top2": {
+        "statement": "MeshGraphNet-Transformer is among the two architectures with the smallest mean relative L2 error on at least 2 of the 3 classes.",
+        "prediction": true
+      }
+    }
+  }
 }

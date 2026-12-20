@@ -50,8 +50,12 @@ def validate(desc):
         if len(g.get("shape", {})) != 1 or next(iter(g["shape"])) not in ("box", "cylinder", "sphere"):
             err.append(f"unknown shape {g.get('shape')}")
     for b in desc.get("bcs", []):
-        if b.get("type") not in ("clamped", "symmetry", "traction"):
+        if b.get("type") not in ("clamped", "symmetry", "traction", "rotation", "pressure"):
             err.append(f"unsupported condition {b.get('type')}")
+        if b.get("type") == "rotation" and not all(k in b for k in ("axis", "center", "angle")):
+            err.append("rotation needs axis, center and angle (degrees)")
+        if b.get("type") == "pressure" and "p" not in b:
+            err.append("pressure needs p")
         if b.get("type") == "symmetry" and "plane" not in b.get("select", {}):
             err.append("symmetry is supported on planes only")
     if desc.get("material", "linear_elastic") not in ("neo_hookean", "linear_elastic"):
@@ -303,6 +307,27 @@ class General3D:
                     c = cs[0]
                     neu.append((fb_of(sel), lambda fr, w, c=c: tuple(
                         0 * w.x[0] if i == c else mms.traction(*w.x, *w.n, fr)[i] for i in range(3))))
+            elif t == "rotation" and mms is None:
+                # 20 Dec (round Z3): prescribed finite rotation of the selected face by angle x load fraction about
+                # an axis through a point, u = R (X - c) + c - X (all three components; e.g. the twisted cuboid)
+                ax = np.asarray(bc["axis"], float)
+                ax = ax / np.linalg.norm(ax)
+                cen = np.asarray(bc["center"], float)
+                for c in range(3):
+                    d = b.get_dofs(facets=sel).all(comps[c])
+                    D.append(d)
+
+                    def rot(fr, d=d, c=c, ax=ax, cen=cen, th=np.deg2rad(float(bc["angle"]))):
+                        Xd = dl[:, d] - cen[:, None]
+                        a = fr * th
+                        K = np.array([[0, -ax[2], ax[1]], [ax[2], 0, -ax[0]], [-ax[1], ax[0], 0]])
+                        Rm = np.eye(3) + np.sin(a) * K + (1 - np.cos(a)) * K @ K       # Rodrigues
+                        return (Rm @ Xd - Xd)[c]
+                    dir_val.append((d, rot))
+            elif t == "pressure" and mms is None:
+                # 20 Dec (round Z3): dead pressure p on the reference surface: nominal traction -p N (N outward)
+                pv = float(bc["p"])
+                neu.append((fb_of(sel), lambda fr, w, pv=pv: tuple(-fr * pv * w.n[i] for i in range(3))))
             elif mms is not None:
                 neu.append((fb_of(sel), lambda fr, w: mms.traction(*w.x, *w.n, fr)))
             else:
@@ -435,6 +460,7 @@ class General3D:
             return row
         if mixed:
             p_nodal, u = u[b.N:], u[:b.N]
+        self.last_solution = {"msh": msh, "b": b, "u": u}      # 20 Dec: kept for the 3D operator data (no_zoo3d)
         Uf = b.interpolate(u)
         if mms is not None:
             ue, ge = mms.u(X[0], X[1], X[2], 1.0), mms.grad(X[0], X[1], X[2])
