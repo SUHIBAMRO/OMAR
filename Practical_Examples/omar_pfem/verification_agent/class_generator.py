@@ -44,12 +44,19 @@ def describe(spec):
                 outer = [[0, 0]] + cut + [[W, 0], [W, H], [0, H]]
         holes = [{"circle": [h["cx"], h["cy"], h["r0"] * s]} for h in spec["holes"]]
         t = [load, 0.0] if spec["load"] == "tension" else [0.0, load]
-        return {"name": spec["name"], "material": "neo_hookean", "E": 50.0, "nu": nu, "plane": "strain",
+        return {"name": spec["name"], "material": spec.get("material", "neo_hookean"), "E": 50.0, "nu": nu,
+                "plane": "strain",
                 "domain": {"outer": outer, "holes": holes},
                 "bcs": [{"segment": [[0, 0], [0, H]], "type": "clamped"},
                         {"segment": [[W, 0], [W, H]], "type": "traction", "t": t}],
                 "points": {"u_tip": [W, 0, "x" if spec["load"] == "tension" else "y"]}}
     return description
+
+
+# chosen from a load sweep before any MR/AB class data existed (materials2d_verification.json): at the neo-Hookean
+# load box the materials agree to 0.1-0.7%; tension x8 gives 2-8% displacement difference (AB stiffer, MR softer),
+# shear (cantilever bending) stays below 1% up to x15 (geometric, not material, nonlinearity), x3 keeps deflections moderate
+MATERIAL_LOAD_FACTOR = {"tension": 8.0, "shear": 3.0}
 
 
 def registered():
@@ -61,6 +68,8 @@ def registered():
         # 4 t W^3 / (E H^2) up to about 0.1 W at E = 50, i.e. t <= 1.25 H^2 / W^2 (class H: 0.05)
         tmax = 1.25 * spec["H"] ** 2 / spec["W"] ** 2
         load_box = (0.3, 1.2) if spec["load"] == "tension" else (0.25 * tmax, tmax)
+        f = spec.get("load_factor", 1.0)        # 20 Dec: Mooney-Rivlin / Arruda-Boyce classes at larger strain
+        load_box = (load_box[0] * f, load_box[1] * f)
         out[spec["name"]] = {"names": ("s", "d", "nu", "load"),
                              "box": {"s": (0.7, 1.3), "d": (0.6, 1.4), "nu": (0.2, 0.45), "load": load_box},
                              "description": describe(spec), "main": ("s", "load"), "generated": True,
@@ -68,10 +77,14 @@ def registered():
     return out
 
 
-def draw(n, seed):
+def draw(n, seed, materials=None):
     """Append n classes drawn from the grammar (geometry checked: holes inside, apart, clear of the
-    notch and of the edges at the largest size factor)."""
+    notch and of the edges at the largest size factor). materials (20 Dec): a list of material names drawn
+    uniformly per class; Mooney-Rivlin and Arruda-Boyce classes get MATERIAL_LOAD_FACTOR (larger strains, where
+    the materials differ: at the neo-Hookean load box the three agree to about 0.3%). Without materials the
+    draw is exactly the earlier one (neo-Hookean, same random stream)."""
     rng = np.random.default_rng(seed)
+    mrng = np.random.default_rng(seed + 10_000) if materials else None
     specs = json.load(open(SPEC)) if os.path.exists(SPEC) else []
     k0 = len(specs)
     while len(specs) < k0 + n:
@@ -99,6 +112,11 @@ def draw(n, seed):
             if nt and abs(h["cx"] - nt["x0"]) < nt["w"] + r + 0.15 * H:
                 ok = False
         if ok:
+            if materials:
+                mat = str(mrng.choice(materials))
+                if mat != "neo_hookean":
+                    spec["material"] = mat
+                    spec["load_factor"] = MATERIAL_LOAD_FACTOR[spec["load"]]
             specs.append(spec)
     json.dump(specs, open(SPEC, "w"), indent=1)
     print("classes:", [s["name"] for s in specs[k0:]])
@@ -173,9 +191,10 @@ if __name__ == "__main__":
     ap.add_argument("arg")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--n_test", type=int, default=10)
+    ap.add_argument("--materials", default=None, help="e.g. mooney_rivlin,arruda_boyce (20 Dec)")
     a = ap.parse_args()
     if a.cmd == "draw":
-        draw(int(a.arg), a.seed)
+        draw(int(a.arg), a.seed, a.materials.split(",") if a.materials else None)
     elif a.cmd == "range":                               # e.g. range 17-21
         f_, l_ = (int(x) for x in a.arg.split("-"))
         generate_range(f_, l_, a.n_test)

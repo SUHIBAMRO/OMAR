@@ -393,7 +393,7 @@ def choose_level_v2(fem, f, qoi, target, exclude, calib, cal_cache=None):
 
 
 def experiment_m2(targets=(1e-2, 3e-3, 1e-3), qois=("rel_L2", "rel_H1", "energy", "stress_L2"), first_new=17,
-                  out_name="knowledge_experiment_m2.json"):
+                  out_name="knowledge_experiment_m2.json", last=None):
     """Round M2 on the classes drawn from X<first_new> on, in the order drawn. Agents: original growing
     (round M's rule, level 8 as fallback), improved growing (memory and calibration of every class held
     before: hand-made, the generated classes of round M and the earlier new classes), improved frozen
@@ -405,7 +405,7 @@ def experiment_m2(targets=(1e-2, 3e-3, 1e-3), qois=("rel_L2", "rel_H1", "energy"
     drawn = [c["name"] for c in json.load(open(os.path.join(HERE, "generated_classes.json")))]
     have = {r["class"] for r in fem}
     old = [c for c in drawn[:first_new - 1] if c in have]
-    new_all = drawn[first_new - 1:]
+    new_all = drawn[first_new - 1:last]        # 20 Dec: last bounds the range (round M2 = X017-X116 as registered)
     new = [c for c in new_all if c in have]
     excluded = {}
     for c in new_all:

@@ -61,6 +61,7 @@ class Problem2DNH(P2.Problem2D):
         if errs:
             raise ValueError("; ".join(errs))
         super().__init__(desc)
+        self.material = desc.get("material", "neo_hookean")          # 20 Dec: MR/AB (materials2d)
         for c in self.corners:
             c["exponent_basis"] = "linearized (small-strain) theory"
 
@@ -136,6 +137,18 @@ class Problem2DNH(P2.Problem2D):
             return (mu * np.einsum("ij...,ij...->...", dF, gv)
                     + (mu - lam * lnJ) * np.einsum("il...,kj...,kl...,ij...->...", Fit, Fit, dF, gv)
                     + lam * np.einsum("ij...,ij...->...", Fit, gv) * np.einsum("kl...,kl...->...", Fit, dF))
+        mat = None
+        if getattr(self, "material", "neo_hookean") != "neo_hookean":   # 20 Dec: MR/AB (materials2d)
+            from omar_pfem.verification_agent.materials2d import material_of
+            mat = material_of(self)
+
+            @fem.LinearForm
+            def internal(v, w):                                             # noqa: F811
+                return np.einsum("ij...,ij...->...", mat.P(_kin(w["U"].grad)[0]), v.grad)
+
+            @fem.BilinearForm
+            def tangent(du, v, w):                                          # noqa: F811
+                return np.einsum("ij...,ij...->...", mat.tangent(_kin(w["U"].grad)[0], du.grad), v.grad)
 
         def external(fr):
             f = np.zeros(b.N)
@@ -190,7 +203,7 @@ class Problem2DNH(P2.Problem2D):
             nsteps *= 2
         row = {"n": n, "h": self.a / n, "element": element, "plan": plan,
                "n_elem": int(msh.t.shape[1]), "n_dof": int(b.N), "load_steps": nsteps,
-               "load_steps_tried": tried, "newton": hist, "material": "neo_hookean"}
+               "load_steps_tried": tried, "newton": hist, "material": getattr(self, "material", "neo_hookean")}
         if u is None:
             row["failed"] = True
             row["wall_clock_s"] = time.time() - t0
@@ -210,10 +223,13 @@ class Problem2DNH(P2.Problem2D):
         C11 = F[0, 0] ** 2 + F[1, 0] ** 2
         C22 = F[0, 1] ** 2 + F[1, 1] ** 2
         W = mu / 2 * (C11 + C22 + 1 - 3 - 2 * np.log(J)) + lam / 2 * np.log(J) ** 2
-        row["strain_energy"] = float((W * b.dx).sum())
         Pk = mu * (F - Fit) + lam * np.log(J) * Fit
         sig = np.einsum("ik...,jk...->ij...", Pk, F) / J
         s33 = lam * np.log(J) / J
+        if mat is not None:
+            W = mat.W(F)
+            sig, s33 = mat.cauchy(F)
+        row["strain_energy"] = float((W * b.dx).sum())
         vm = np.sqrt(0.5 * ((sig[0, 0] - sig[1, 1]) ** 2 + (sig[1, 1] - s33) ** 2
                             + (s33 - sig[0, 0]) ** 2) + 3 * sig[0, 1] ** 2)
         row.update(self.point_values(u, b, msh))
@@ -246,6 +262,9 @@ class ManufacturedNH:
         J = F.det()
         Fit = F.inv().T
         Pm = mu * (F - Fit) + lam * sp.log(J) * Fit
+        if getattr(prob, "material", "neo_hookean") != "neo_hookean":   # 20 Dec: MR/AB (materials2d)
+            from omar_pfem.verification_agent.materials2d import sympy_P
+            Pm = sympy_P(prob.material, F, mu, lam)
         bx = -(sp.diff(Pm[0, 0], x) + sp.diff(Pm[0, 1], y))
         by = -(sp.diff(Pm[1, 0], x) + sp.diff(Pm[1, 1], y))
         Egl = (F.T * F - sp.eye(2)) / 2

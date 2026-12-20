@@ -96,7 +96,7 @@ def dirichlet_and_load(prob, msh, b):
 
 
 def is_linear(prob):
-    return getattr(prob, "material", "linear_elastic") != "neo_hookean"
+    return getattr(prob, "material", "linear_elastic") == "linear_elastic"      # 20 Dec: MR/AB are hyperelastic
 
 
 def lame(prob):
@@ -122,9 +122,13 @@ def qois(prob, L, u):
         return out
     mu, lam = prob.mu, prob.lame
     F, J, _ = _kin(Uf.grad)
-    C11 = F[0, 0] ** 2 + F[1, 0] ** 2
-    C22 = F[0, 1] ** 2 + F[1, 1] ** 2
-    W = mu / 2 * (C11 + C22 + 1 - 3 - 2 * np.log(J)) + lam / 2 * np.log(J) ** 2
+    if getattr(prob, "material", "neo_hookean") != "neo_hookean":            # 20 Dec: MR/AB (materials2d)
+        from omar_pfem.verification_agent.materials2d import material_of
+        W = material_of(prob).W(F)
+    else:
+        C11 = F[0, 0] ** 2 + F[1, 0] ** 2
+        C22 = F[0, 1] ** 2 + F[1, 1] ** 2
+        W = mu / 2 * (C11 + C22 + 1 - 3 - 2 * np.log(J)) + lam / 2 * np.log(J) ** 2
     out = {"strain_energy": float((W * b.dx).sum()), "min_detF": float(J.min())}
     out.update(prob.point_values(u, b, L["msh"]))
     return out
@@ -158,6 +162,19 @@ def solve_skfem_pardiso(prob, L, nsteps=4):
         return (mu * np.einsum("ij...,ij...->...", dF, gv)
                 + (mu - lam * lnJ) * np.einsum("il...,kj...,kl...,ij...->...", Fit, Fit, dF, gv)
                 + lam * np.einsum("ij...,ij...->...", Fit, gv) * np.einsum("kl...,kl...->...", Fit, dF))
+    if getattr(prob, "material", "neo_hookean") != "neo_hookean":            # 20 Dec: MR/AB (materials2d)
+        from omar_pfem.verification_agent.materials2d import material_of
+        mat = material_of(prob)
+
+        @fem.LinearForm
+        def internal(v, w):                                                     # noqa: F811
+            F, _, _ = _kin(w["U"].grad)
+            return np.einsum("ij...,ij...->...", mat.P(F), v.grad)
+
+        @fem.BilinearForm
+        def tangent(du, v, w):                                                  # noqa: F811
+            F, _, _ = _kin(w["U"].grad)
+            return np.einsum("ij...,ij...->...", mat.tangent(F, du.grad), v.grad)
     t0 = time.perf_counter()
     u = np.zeros(b.N)
     its = 0

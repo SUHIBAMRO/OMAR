@@ -1,0 +1,176 @@
+{
+ "date": "2026-12-20",
+ "materials": "neo_hookean, mooney_rivlin, arruda_boyce (materials2d.py): 3D energies under plane strain, equal small-strain moduli",
+ "self_check": {
+  "nh_closed_form": 1.4775678499067413e-16,
+  "neo_hookean": {
+   "P_at_I": 0.0,
+   "A_at_I_vs_linear": 0.0,
+   "P_vs_fd_W": 7.470169330130511e-11,
+   "A_vs_fd_P": 5.2948171180284234e-11,
+   "frame_indifference": 6.195236469068269e-16
+  },
+  "mooney_rivlin": {
+   "P_at_I": 0.0,
+   "A_at_I_vs_linear": 5.683432536874901e-17,
+   "P_vs_fd_W": 1.2416876864717674e-10,
+   "A_vs_fd_P": 7.446522636563716e-11,
+   "frame_indifference": 9.303438261217655e-16
+  },
+  "arruda_boyce": {
+   "P_at_I": 0.0,
+   "A_at_I_vs_linear": 1.9323670625374666e-15,
+   "P_vs_fd_W": 9.080980926152717e-11,
+   "A_vs_fd_P": 5.8119461912490296e-11,
+   "frame_indifference": 4.879139830868112e-16
+  }
+ },
+ "mms_class_G_geometry_P2": {
+  "neo_hookean": {
+   "verdict": "INCONCLUSIVE",
+   "levels": [
+    2,
+    4,
+    8,
+    16
+   ],
+   "rates": {
+    "L2": 3.2186535278920743,
+    "H1": 1.9300141575971899
+   },
+   "L2": [
+    1.4105268409066367,
+    0.09104352065990198,
+    0.024152632635413177,
+    0.0017573139309474278
+   ],
+   "H1": [
+    0.39250954215643874,
+    0.08892986516483013,
+    0.030640202221223104,
+    0.008244699991125003
+   ]
+  },
+  "mooney_rivlin": {
+   "verdict": "PASS",
+   "levels": [
+    2,
+    4,
+    8,
+    16
+   ],
+   "rates": {
+    "L2": 3.137329161195878,
+    "H1": 1.9122299393841407
+   },
+   "L2": [
+    0.8383231256984987,
+    0.06783673459459155,
+    0.014363819148966867,
+    0.0014312576479661458
+   ],
+   "H1": [
+    0.3197105779871178,
+    0.08689983645205616,
+    0.03018410716894805,
+    0.008234412004699276
+   ]
+  },
+  "arruda_boyce": {
+   "verdict": "PASS",
+   "levels": [
+    2,
+    4,
+    8,
+    16
+   ],
+   "rates": {
+    "L2": 3.16058159812045,
+    "H1": 1.911982448780294
+   },
+   "L2": [
+    0.7613234214541791,
+    0.06947157340234814,
+    0.01397589344410109,
+    0.0014220843293058193
+   ],
+   "H1": [
+    0.3130701525984367,
+    0.08686968157414021,
+    0.0301537432121054,
+    0.008233793555015004
+   ]
+  }
+ },
+ "mms_note": "platform driver mms_auto (levels 2-16, expected L2 3, H1 2, tolerance 0.2): MR and AB PASS on the production domain; NH INCONCLUSIVE there (L2 3.22) and PASS on the reference domain [0,20]x[0,10] (L2 3.14, H1 2.00) by the existing rule R2, as before the change (pipeline2d_nh.py changed, so NH was re-verified)",
+ "data_path_class_G_level8": {
+  "small_load_x1e-3_rel_diff_to_NH": {
+   "mooney_rivlin": 2.59e-06,
+   "arruda_boyce": 3.91e-06
+  },
+  "full_load_rel_diff_to_NH": {
+   "mooney_rivlin": 0.00218,
+   "arruda_boyce": 0.00341
+  },
+  "seconds_per_solve": {
+   "neo_hookean": 0.2,
+   "mooney_rivlin": 0.3,
+   "arruda_boyce": 0.9
+  }
+ },
+ "load_sweep_level8_rel_displacement_diff_to_NH": {
+  "X001_shear": {
+   "x1": [
+    0.00024,
+    0.0003
+   ],
+   "x3": [
+    0.00066,
+    0.0016
+   ],
+   "x6": [
+    0.0015,
+    0.0041
+   ],
+   "x10": [
+    0.0024,
+    0.0062
+   ],
+   "x15": [
+    0.0031,
+    0.0076
+   ],
+   "columns": [
+    "mooney_rivlin",
+    "arruda_boyce"
+   ]
+  },
+  "X004_tension": {
+   "x1": [
+    0.0039,
+    0.0053
+   ],
+   "x3": [
+    0.011,
+    0.017
+   ],
+   "x6": [
+    0.02,
+    0.04
+   ],
+   "x10": [
+    0.03,
+    0.077
+   ],
+   "x15": [
+    0.038,
+    0.13
+   ],
+   "columns": [
+    "mooney_rivlin",
+    "arruda_boyce"
+   ]
+  },
+  "decision": "MATERIAL_LOAD_FACTOR tension 8, shear 3 (fixed before any MR/AB class data)"
+ }
+}

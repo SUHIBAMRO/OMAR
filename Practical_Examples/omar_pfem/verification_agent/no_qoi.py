@@ -84,6 +84,13 @@ def cauchy(prob, G):
     mu, lam = prob.mu, prob.lame
     F = G + np.eye(2).reshape((2, 2) + (1,) * (G.ndim - 2))
     J = F[0, 0] * F[1, 1] - F[0, 1] * F[1, 0]
+    if getattr(prob, "material", "neo_hookean") != "neo_hookean":            # 20 Dec: MR/AB (materials2d)
+        from omar_pfem.verification_agent.materials2d import material_of
+        with np.errstate(all="ignore"):
+            Fs = np.where(J > 0, F, np.nan)
+            s, s33 = material_of(prob).cauchy(Fs)
+        vm = np.sqrt(0.5 * ((s[0, 0] - s[1, 1]) ** 2 + (s[1, 1] - s33) ** 2 + (s33 - s[0, 0]) ** 2) + 3 * s[0, 1] ** 2)
+        return np.array([s[0, 0], s[1, 1], s[0, 1], s33]), vm
     B = np.einsum("ik...,jk...->ij...", F, F)
     lnJ = np.log(np.where(J > 0, J, np.nan))
     s11 = (mu * (B[0, 0] - 1) + lam * lnJ) / J
@@ -98,6 +105,9 @@ def energy(prob, G, dx):
     mu, lam = prob.mu, prob.lame
     F = G + np.eye(2).reshape((2, 2) + (1,) * (G.ndim - 2))
     J = F[0, 0] * F[1, 1] - F[0, 1] * F[1, 0]
+    if getattr(prob, "material", "neo_hookean") != "neo_hookean":            # 20 Dec: MR/AB (materials2d)
+        from omar_pfem.verification_agent.materials2d import material_of
+        return float((material_of(prob).W(F) * dx).sum())
     trC = (F ** 2).sum((0, 1))
     W = mu / 2 * (trC + 1 - 3 - 2 * np.log(J)) + lam / 2 * np.log(J) ** 2
     return float((W * dx).sum())
@@ -113,6 +123,13 @@ def reaction(prob, lev, U):
     def internal(v, w):
         F, J, Fit = _kin(w["U"].grad)
         return np.einsum("ij...,ij...->...", mu * (F - Fit) + lam * np.log(J) * Fit, v.grad)
+    if getattr(prob, "material", "neo_hookean") != "neo_hookean":            # 20 Dec: MR/AB (materials2d)
+        from omar_pfem.verification_agent.materials2d import material_of
+        mat = material_of(prob)
+
+        @fem.LinearForm
+        def internal(v, w):                                                     # noqa: F811
+            return np.einsum("ij...,ij...->...", mat.P(_kin(w["U"].grad)[0]), v.grad)
 
     f = internal.assemble(b, U=b.interpolate(U))
     comp = np.zeros(b.N, int)
@@ -237,6 +254,9 @@ class StoredRef:
         J = F[0, 0] * F[1, 1] - F[0, 1] * F[1, 0]
         Fit = np.array([[F[1, 1], -F[1, 0]], [-F[0, 1], F[0, 0]]]) / J
         P = mu * (F - Fit) + lam * np.log(J) * Fit
+        if getattr(self.prob, "material", "neo_hookean") != "neo_hookean":   # 20 Dec: MR/AB (materials2d)
+            from omar_pfem.verification_agent.materials2d import material_of
+            P = material_of(self.prob).P(F)
         o, w = self.ops, self.dx
         f = np.stack([o["Gx"].T @ (w * P[c, 0]) + o["Gy"].T @ (w * P[c, 1]) for c in (0, 1)], 1)   # (Nn, 2)
         D = np.argwhere(self.fixed)

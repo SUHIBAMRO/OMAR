@@ -439,11 +439,11 @@ def make(desc):
         from omar_pfem.verification_agent import geometry3d
         return geometry3d.make(desc)
     if "domain" not in desc:
-        if desc.get("material") == "neo_hookean":
+        if desc.get("material") in ("neo_hookean", "mooney_rivlin", "arruda_boyce"):
             from omar_pfem.verification_agent.pipeline2d_nh import Problem2DNH
             return Problem2DNH(desc)
         return P2.Problem2D(desc)
-    if desc.get("material") == "neo_hookean":
+    if desc.get("material") in ("neo_hookean", "mooney_rivlin", "arruda_boyce"):        # 20 Dec: Mooney-Rivlin, Arruda-Boyce (materials2d)
         from omar_pfem.verification_agent import pipeline2d_nh as NH
 
         class GeneralNH(GeneralGeometry, NH.Problem2DNH):
@@ -458,6 +458,7 @@ def make(desc):
                     errs.append("neo-Hookean: pressure (follower load) not implemented")
                 if errs:
                     raise ValueError("; ".join(sorted(set(errs))))
+                self.material = d.get("material", "neo_hookean")
                 self._init_general(d)
 
             def manufactured(self):

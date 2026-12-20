@@ -202,7 +202,7 @@ STEPS = (4, 8, 16, 32, 64)
 def fingerprint():
     h = hashlib.sha256()
     for f in ("dataset_platform.py", "remedy.py", "geometry2d.py", "gpu_fem_assessment.py", "pipeline2d.py",
-              "pipeline2d_nh.py", "no_data.py", "kinn.py"):
+              "pipeline2d_nh.py", "no_data.py", "kinn.py", "materials2d.py"):
         p = os.path.join(HERE, f)
         if os.path.exists(p):
             h.update(open(p, "rb").read())

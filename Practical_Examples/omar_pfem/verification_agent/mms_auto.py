@@ -34,6 +34,8 @@ EXPECTED = {"L2": 3.0, "H1": 2.0}
 
 def solver_sha(material="linear_elastic"):
     files = ["pipeline2d.py"] + (["pipeline2d_nh.py"] if material == "neo_hookean" else [])
+    if material in ("mooney_rivlin", "arruda_boyce"):          # 20 Dec: constitutive law from materials2d
+        files += ["pipeline2d_nh.py", "materials2d.py"]
     h = hashlib.sha256()
     for f in files:
         h.update(open(os.path.join(HERE, f), "rb").read())
