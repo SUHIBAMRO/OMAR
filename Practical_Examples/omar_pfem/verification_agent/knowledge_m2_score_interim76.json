@@ -1,0 +1,66 @@
+{
+ "n_classes": 76,
+ "n_decisions": 912,
+ "excluded": {
+  "X020_generated": "pilot failed: no convergence with 64 load steps: non-finite solution",
+  "X021_generated": "pilot failed: no convergence with 64 load steps: non-finite solution",
+  "X027_generated": "pilot failed: no convergence with 64 load steps: non-finite solution",
+  "X028_generated": "pilot failed: no convergence with 64 load steps: non-finite solution",
+  "X030_generated": "no verified reference",
+  "X033_generated": "pilot failed: no convergence with 64 load steps: non-finite solution",
+  "X036_generated": "pilot failed: no convergence with 64 load steps: non-finite solution",
+  "X047_generated": "pilot failed: no convergence with 64 load steps: non-finite solution",
+  "X050_generated": "no verified reference",
+  "X051_generated": "pilot failed: no convergence with 64 load steps: non-finite solution",
+  "X053_generated": "pilot failed: no convergence with 64 load steps: non-finite solution",
+  "X056_generated": "pilot failed: no convergence with 64 load steps: non-finite solution",
+  "X061_generated": "no verified reference",
+  "X066_generated": "pilot failed: no convergence with 64 load steps: non-finite solution",
+  "X070_generated": "pilot failed: no convergence with 64 load steps: non-finite solution",
+  "X078_generated": "no verified reference",
+  "X082_generated": "no verified reference",
+  "X083_generated": "pilot failed: no convergence with 64 load steps: non-finite solution",
+  "X084_generated": "no verified reference",
+  "X090_generated": "no verified reference",
+  "X097_generated": "pilot failed: no convergence with 64 load steps: non-finite solution",
+  "X102_generated": "pilot failed: no convergence with 64 load steps: non-finite solution",
+  "X106_generated": "pilot failed: no convergence with 64 load steps: non-finite solution",
+  "X116_generated": "pilot failed: no convergence with 64 load steps: non-finite solution"
+ },
+ "M6_improved_misses": {
+  "value": 0.07236842105263158,
+  "outcome": "TRUE"
+ },
+ "M7_improvement": {
+  "original": 0.6030701754385965,
+  "improved": 0.07236842105263158,
+  "outcome": "TRUE"
+ },
+ "M8_growing_vs_frozen": {
+  "growing": 0.07236842105263158,
+  "frozen": 0.08223684210526316,
+  "outcome": "TRUE"
+ },
+ "M9_cost": {
+  "value": 1.2453493066401902,
+  "outcome": "TRUE"
+ },
+ "M10_replication": {
+  "value": 0.6030701754385965,
+  "outcome": "TRUE"
+ },
+ "M11_learning": {
+  "first": 0.08333333333333333,
+  "second": 0.06140350877192982,
+  "outcome": "TRUE"
+ },
+ "status": "INTERIM (2026-12-20): 76 of 100 classes. 18 excluded by the registered rule (17 pilot non-convergence with 64 load steps, 1 refinement criterion not met: X090). 6 classes with a verified reference were not finished by the 24 h job limit (X030, X050, X061, X078, X082, X084) and are being completed; the final score includes them.",
+ "unfinished": [
+  "X030_generated",
+  "X050_generated",
+  "X061_generated",
+  "X078_generated",
+  "X082_generated",
+  "X084_generated"
+ ]
+}
