@@ -1,0 +1,101 @@
+{
+ "fastest": {
+  "B_nh_cook/4": "gmres_ilu_cpu",
+  "B_nh_cook/8": "direct_gpu_cudss",
+  "B_nh_cook/16": "direct_gpu_cudss",
+  "B_nh_cook/32": "direct_gpu_cudss",
+  "B_nh_cook/64": "direct_gpu_cudss",
+  "B_nh_cook/128": "direct_gpu_cudss",
+  "C_nh_l_bracket/4": "direct_gpu_cudss",
+  "C_nh_l_bracket/8": "direct_gpu_cudss",
+  "C_nh_l_bracket/16": "direct_gpu_cudss",
+  "C_nh_l_bracket/32": "direct_gpu_cudss",
+  "C_nh_l_bracket/64": "direct_gpu_cudss",
+  "C_nh_l_bracket/128": "cg_amg_gpu_frozen",
+  "D_nh_two_holes/4": "direct_gpu_cudss",
+  "D_nh_two_holes/8": "direct_gpu_cudss",
+  "D_nh_two_holes/16": "direct_gpu_cudss",
+  "D_nh_two_holes/32": "direct_gpu_cudss",
+  "D_nh_two_holes/64": "direct_gpu_cudss",
+  "D_nh_two_holes/128": "direct_gpu_cudss",
+  "E_nh_square_hole/4": "direct_gpu_cudss",
+  "E_nh_square_hole/8": "direct_gpu_cudss",
+  "E_nh_square_hole/16": "direct_gpu_cudss",
+  "E_nh_square_hole/32": "direct_gpu_cudss",
+  "E_nh_square_hole/64": "cg_amg_gpu_frozen",
+  "E_nh_square_hole/128": "cg_amg_gpu_frozen",
+  "F_nh_notched_bar/4": "gmres_ilu_cpu",
+  "F_nh_notched_bar/8": "direct_gpu_cudss",
+  "F_nh_notched_bar/16": "direct_gpu_cudss",
+  "F_nh_notched_bar/32": "cg_amg_gpu_frozen",
+  "F_nh_notched_bar/64": "cg_amg_gpu_frozen",
+  "F_nh_notched_bar/128": "cg_amg_gpu_frozen",
+  "G_nh_stepped_plate/4": "gmres_ilu_cpu",
+  "G_nh_stepped_plate/8": "direct_gpu_cudss",
+  "G_nh_stepped_plate/16": "direct_gpu_cudss",
+  "G_nh_stepped_plate/32": "direct_gpu_cudss",
+  "G_nh_stepped_plate/64": "direct_gpu_cudss",
+  "G_nh_stepped_plate/128": "direct_gpu_cudss",
+  "H_nh_beam_hole/4": "cg_amg_gpu",
+  "H_nh_beam_hole/8": "direct_gpu_cudss",
+  "H_nh_beam_hole/16": "direct_gpu_cudss",
+  "H_nh_beam_hole/32": "direct_gpu_cudss",
+  "H_nh_beam_hole/64": "direct_gpu_cudss",
+  "H_nh_beam_hole/128": "direct_gpu_cudss",
+  "class_A/4": "gmres_ilu_cpu",
+  "class_A/8": "direct_gpu_cudss",
+  "class_A/16": "direct_gpu_cudss",
+  "class_A/32": "direct_gpu_cudss",
+  "class_A/64": "direct_gpu_cudss",
+  "class_A/128": "direct_gpu_cudss"
+ },
+ "S1_small_direct": {
+  "cells": {
+   "B_nh_cook/4": "gmres_ilu_cpu",
+   "B_nh_cook/8": "direct_gpu_cudss",
+   "C_nh_l_bracket/4": "direct_gpu_cudss",
+   "C_nh_l_bracket/8": "direct_gpu_cudss",
+   "D_nh_two_holes/4": "direct_gpu_cudss",
+   "D_nh_two_holes/8": "direct_gpu_cudss",
+   "E_nh_square_hole/4": "direct_gpu_cudss",
+   "E_nh_square_hole/8": "direct_gpu_cudss",
+   "F_nh_notched_bar/4": "gmres_ilu_cpu",
+   "F_nh_notched_bar/8": "direct_gpu_cudss",
+   "G_nh_stepped_plate/4": "gmres_ilu_cpu",
+   "G_nh_stepped_plate/8": "direct_gpu_cudss",
+   "H_nh_beam_hole/4": "cg_amg_gpu",
+   "H_nh_beam_hole/8": "direct_gpu_cudss",
+   "class_A/4": "gmres_ilu_cpu",
+   "class_A/8": "direct_gpu_cudss"
+  },
+  "outcome": "FALSE"
+ },
+ "S2_large_direct": {
+  "per_class": {
+   "B_nh_cook": true,
+   "C_nh_l_bracket": false,
+   "D_nh_two_holes": true,
+   "E_nh_square_hole": false,
+   "F_nh_notched_bar": false,
+   "G_nh_stepped_plate": true,
+   "H_nh_beam_hole": true,
+   "class_A": true
+  },
+  "count": 5,
+  "outcome": "FALSE"
+ },
+ "S3_frozen_amg": {
+  "classes_per_level": {
+   "32": 8,
+   "64": 8,
+   "128": 8
+  },
+  "outcome": "TRUE"
+ },
+ "S4_reliability": {
+  "max_diff": 5.4e-12,
+  "frozen_failed_solves": 3,
+  "frozen_solves": 144,
+  "outcome": "TRUE"
+ }
+}
