@@ -1,0 +1,14 @@
+{
+  "name": "Round K: one thousand generated neo-Hookean classes (reply of Professor Rabczuk: hundreds or thousands of parametrized problem classes); the memory agent at scale",
+  "frozen_utc": "2026-12-20T13:20:00",
+  "status": "frozen after drawing the 1000 classes (class_generator draw 1000 --seed 3: X157-X1156; 566 tension, 434 shear; 355 without, 532 with one, 113 with two holes; 606 with a notch; X001-X156 unchanged) and before any of their data exist. Round M2 (final, 82 classes) is known: improved growing agent 7.5% misses, original 60.7%, verified references 82/100.",
+  "protocol": "the same pipeline as round M2 (class_generator range: pilot, 10 test samples, coarse FEM levels 2-8 with all QoIs, CPU timing) on the CPU queue Batch24, 200 array tasks of 5 classes, at most 60 at a time. Then knowledge build and knowledge.experiment_m2(first_new=157, last=1156, out_name='knowledge_experiment_k.json'): the same agents, quantities and targets as round M2. Growing agents hold all earlier classes with data (hand-made, X001-X156 including the Mooney-Rivlin/Arruda-Boyce classes of round MA, and the K classes earlier in the drawn order); the frozen agent holds the classes before X157. Classes without a verified reference are reported and left out; tasks stopped by the time limit are resumed before the final score. The experiment code may be made faster (caching) without changing its decisions; a check on round M2 that the decisions are identical is reported with the result.",
+  "hypotheses_and_predictions": {
+    "K1_reliability": {"statement": "At least 75% of the 1000 classes get a verified reference.", "prediction": true},
+    "K2_misses": {"statement": "The improved growing agent misses at most 10% of all decisions on the 1000 classes.", "prediction": true},
+    "K3_learning": {"statement": "Its miss rate on the decisions of the last quarter of the classes (in drawn order, among classes with data) is no larger than on the first quarter.", "prediction": true},
+    "K4_growing_vs_frozen": {"statement": "Its miss rate over all decisions is no larger than that of the improved frozen agent.", "prediction": true},
+    "K5_original": {"statement": "The original growing agent misses at least 50% of the decisions (replication of rounds M and M2).", "prediction": true}
+  },
+  "scoring": "knowledge_k_score.py; INCONCLUSIVE if fewer than 500 classes have data; anything changed after a result is seen is reported as post hoc"
+}
