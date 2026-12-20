@@ -1,3 +1,28 @@
+# Round W, second submission (20 Dec): use `round_W2.tar.gz`
+
+The first submission (job 3729212) stopped at import: Warp 1.6.2 needs GLIBC 2.29, which the cluster nodes do not
+have. No data were produced. Warp 1.4.2 is the newest version that runs there; it gives the same accuracy locally
+(3.3e-7 and 4.7e-7 to PARDISO). The pre-registration records the change as an amendment before any data;
+hypotheses unchanged.
+
+Bundle: `transfer/round_W2.tar.gz`, md5 `3007406ba11eb9f45994381c28d22023`, 65 MB, Warp 1.4.2 wheel inside
+(no separate wheel download needed).
+
+1. Download `transfer/round_W2.tar.gz` from GitHub (branch `claude/claude-code-question-d307wp`) to Downloads.
+2. PowerShell: `scp -O $HOME\Downloads\round_W2.tar.gz gole3157@cslogin.tu-ilmenau.de:~/`
+3. Cluster: `md5sum ~/round_W2.tar.gz` must print `3007406ba11eb9f45994381c28d22023`.
+4. Unpack and submit (one line); the job replaces Warp 1.6.2 with 1.4.2 itself:
+
+       cd ~/OMAR_z && tar xzf ~/round_W2.tar.gz && cd Practical_Examples && bsub -gpu "num=1:mode=exclusive_process" -q BatchGPU -R "span[hosts=1] rusage[mem=32000]" -n 4 -W 24:00 -o warp.%J.out -e warp.%J.err < warp_job.sh
+
+5. After about 10 minutes check that it runs: `bjobs; ls ~/OMAR_z/Practical_Examples/omar_pfem/verification_agent/warp_runs/`
+
+Results: `~/warp_compact.txt` as below.
+
+---
+
+## First submission (superseded)
+
 # Round W (19 Dec): NVIDIA Warp against the optimised solver, step by step
 
 Bundle: `transfer/round_W.tar.gz`, md5 `0db0f48fcb7eb41c6a6ca8ce802d4e67`, 8 KB (code, job script, pre-registration).

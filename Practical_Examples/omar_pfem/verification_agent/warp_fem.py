@@ -1,4 +1,4 @@
-"""Round W (19-20 Dec 2026): NVIDIA Warp (warp.fem) as a GPU-native FEM implementation for the platform problems,
+"""Round W (19-20 Dec 2026): NVIDIA Warp (warp.fem, version 1.4.2: the newest that runs on the cluster's glibc) as a GPU-native FEM implementation for the platform problems,
 against the optimised solver (reply of 5 Dec, point 3: "systematically search ... available software for the most
 efficient GPU-native FEM implementations"; the survey of 16 Dec listed Warp as the candidate for the next round).
 
