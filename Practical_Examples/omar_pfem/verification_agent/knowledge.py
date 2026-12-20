@@ -208,11 +208,20 @@ def load():
 
 
 # ------------------------------------------------------------------ decisions ---------------------
+_FV = {}          # 20 Dec: feature vector per class (the features of every record of a class are identical)
+
+
+def _fv(c, recs):
+    if c not in _FV:
+        _FV[c] = fvec(next(r["features"] for r in recs if r.get("class") == c))
+    return _FV[c]
+
+
 def _nearest(recs, f, exclude, k=3):
     cls = sorted({r["class"] for r in recs if r.get("class") and r["class"] != exclude})
     if not cls:
         return []
-    fv = {c: fvec(next(r["features"] for r in recs if r.get("class") == c)) for c in cls}
+    fv = {c: _fv(c, recs) for c in cls}
     sd = np.std(np.array(list(fv.values())), 0) + 1e-9
     d = {c: float(np.linalg.norm((fv[c] - fvec(f)) / sd)) for c in cls}
     return sorted(cls, key=d.get)[:k]
@@ -363,7 +372,61 @@ def _predict(fem, f, qoi, exclude):
     return out
 
 
+_IDX = {}
+
+
+def _index(fem, qoi):
+    """Arrays for the vectorised calibration (20 Dec, round K: 1000 classes): classes in sorted order, their
+    feature vectors, and per class and level the error values in record order."""
+    key = (id(fem), len(fem), qoi)
+    if key not in _IDX:
+        cls = sorted({r["class"] for r in fem if r.get("class")})
+        pos = {c: i for i, c in enumerate(cls)}
+        vals = [{} for _ in cls]
+        last = [{} for _ in cls]
+        for k, r in enumerate(fem):
+            i = pos[r["class"]]
+            vals[i].setdefault(r["level"], []).append((k, r["errors_mean"][qoi]))
+            last[i][r["level"]] = r["errors_mean"][qoi]
+        F = np.array([_fv(c, fem) for c in cls])
+        _IDX.clear()
+        _IDX[key] = (cls, pos, F, vals, last)
+    return _IDX[key]
+
+
 def calibration(fem, qoi, calib, exclude):
+    """log(actual / predicted) over the levels of every calibration class, each predicted from the others.
+    Vectorised form of calibration_reference (same nearest classes, same order of the terms); round M2's
+    decisions were checked to be identical."""
+    cls, pos, F, vals, last = _index(fem, qoi)
+    excl = np.zeros(len(cls), bool)
+    for c in exclude:
+        if c in pos:
+            excl[pos[c]] = True
+    lr = []
+    for c in calib:
+        if c not in pos:
+            continue
+        i = pos[c]
+        m = ~excl
+        m[i] = False
+        idx = np.nonzero(m)[0]
+        if not len(idx):
+            continue
+        FS = F[idx]
+        sd = np.std(FS, 0) + 1e-9
+        D = (FS - F[i]) / sd
+        d = np.linalg.norm(D, axis=1)
+        near = idx[np.argsort(d, kind="stable")[:3]]
+        for n in (2, 3, 4, 6, 8):
+            v = [x for _, x in sorted(kx for j in near for kx in vals[j].get(n, []))]     # record order
+            if v and n in last[i]:
+                p = math.exp(np.mean(np.log(np.maximum(v, 1e-30))))
+                lr.append(math.log(max(last[i][n], 1e-30) / p))
+    return (float(np.median(lr)), float(np.std(lr))) if lr else (0.0, 0.0)
+
+
+def calibration_reference(fem, qoi, calib, exclude):
     """log(actual / predicted) over the levels of every calibration class, each predicted from the others."""
     lr = []
     for c in calib:
