@@ -54,7 +54,16 @@ def level(prob, n, plan=None, straight=False):
     vert = nodes[elems[:, :3]]
     exp = 0.5 * (vert[:, [0, 1, 2]] + vert[:, [1, 2, 0]])
     straight = np.abs(mid - exp).max(axis=2) < 1e-9 * prob.a
-    if straight.mean() < 0.9:
+    # 20 Dec: a midside node off the straight midpoint must be a boundary node (on a curved hole edge) with a
+    # bulge below half the edge length; interior nodes must be exact. The earlier test (>= 90% of the elements
+    # straight) rejected correctly ordered coarse meshes of two-hole classes (89% at level 2: X030, X078, X082,
+    # X084 of round M2), which therefore had no coarse-FEM QoIs.
+    bnd = np.zeros(bs.N, bool)
+    bnd[bs.get_dofs(msh.boundary_facets()).all()] = True
+    elen = np.linalg.norm(vert[:, [1, 2, 0]] - vert[:, [0, 1, 2]], axis=2)
+    dev = np.linalg.norm(mid - exp, axis=2) / elen
+    bad = ~straight & (~bnd[elems[:, 3:]] | (dev >= 0.5))
+    if bad.any():
         raise RuntimeError("P2 node order does not match torch-fem Tria2")
     # vector DOF of (scalar node, component)
     vmap = np.zeros((bs.N, 2), int)

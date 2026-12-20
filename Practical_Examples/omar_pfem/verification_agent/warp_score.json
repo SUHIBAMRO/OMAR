@@ -1,0 +1,276 @@
+{
+ "source": "warp_compact_2026-12-20.txt",
+ "hypotheses": {
+  "W1": {
+   "verdict": "TRUE",
+   "max_rel_diff": 8.5e-07,
+   "converged_fraction": 0.90625,
+   "classes_with_data": 8,
+   "prediction": true,
+   "prediction_confirmed": true
+  },
+  "W2": {
+   "verdict": "FALSE",
+   "wins": 0,
+   "classes": 8,
+   "prediction": false,
+   "prediction_confirmed": true
+  },
+  "W3": {
+   "verdict": "FALSE",
+   "wins": 1,
+   "classes": 7,
+   "prediction": false,
+   "prediction_confirmed": true
+  },
+  "W4": {
+   "verdict": "FALSE",
+   "wins": 3,
+   "classes": 7,
+   "prediction": false,
+   "prediction_confirmed": true
+  }
+ },
+ "exploratory_ratio_table": {
+  "B_nh_cook n=2": {
+   "warp_over_cudss": 1.213103448275862,
+   "asm_warp_over_ff": 0.8790123456790123,
+   "n_dof": 150
+  },
+  "B_nh_cook n=4": {
+   "warp_over_cudss": 1.5502392344497609,
+   "asm_warp_over_ff": 0.9876948318293682,
+   "n_dof": 452
+  },
+  "B_nh_cook n=8": {
+   "warp_over_cudss": 2.1063988095238098,
+   "asm_warp_over_ff": 0.9152119700748129,
+   "n_dof": 1054
+  },
+  "B_nh_cook n=16": {
+   "warp_over_cudss": 1.9744153507895266,
+   "asm_warp_over_ff": 0.8187758478081059,
+   "n_dof": 2734
+  },
+  "B_nh_cook n=32": {
+   "warp_over_cudss": 2.0167525773195876,
+   "asm_warp_over_ff": 1.0,
+   "n_dof": 8786
+  },
+  "B_nh_cook n=64": {
+   "warp_over_cudss": 2.9624307123793883,
+   "asm_warp_over_ff": 1.1851657022619675,
+   "n_dof": 31898
+  },
+  "C_nh_l_bracket n=2": {
+   "warp_over_cudss": 2.0981266726137378,
+   "asm_warp_over_ff": 0.7846343467543138,
+   "n_dof": 162
+  },
+  "C_nh_l_bracket n=4": {
+   "warp_over_cudss": 2.2086997860708344,
+   "asm_warp_over_ff": 0.8264779350541216,
+   "n_dof": 438
+  },
+  "C_nh_l_bracket n=8": {
+   "warp_over_cudss": 2.66369710467706,
+   "asm_warp_over_ff": 0.8835672997522709,
+   "n_dof": 1296
+  },
+  "C_nh_l_bracket n=16": {
+   "warp_over_cudss": 2.920951156812339,
+   "asm_warp_over_ff": 0.8192968111201961,
+   "n_dof": 3432
+  },
+  "C_nh_l_bracket n=32": {
+   "warp_over_cudss": null,
+   "asm_warp_over_ff": null,
+   "n_dof": 11198
+  },
+  "C_nh_l_bracket n=64": {
+   "warp_over_cudss": null,
+   "asm_warp_over_ff": null,
+   "n_dof": 41084
+  },
+  "D_nh_two_holes n=2": {
+   "warp_over_cudss": 1.5076923076923077,
+   "asm_warp_over_ff": 1.0282861896838602,
+   "n_dof": 338
+  },
+  "D_nh_two_holes n=4": {
+   "warp_over_cudss": 1.6521632852603274,
+   "asm_warp_over_ff": 0.9423999999999999,
+   "n_dof": 764
+  },
+  "D_nh_two_holes n=8": {
+   "warp_over_cudss": 1.6658441291383919,
+   "asm_warp_over_ff": 0.8638911128903122,
+   "n_dof": 2290
+  },
+  "D_nh_two_holes n=16": {
+   "warp_over_cudss": 1.776676232715888,
+   "asm_warp_over_ff": 0.993574297188755,
+   "n_dof": 7384
+  },
+  "D_nh_two_holes n=32": {
+   "warp_over_cudss": 1.2269467213114753,
+   "asm_warp_over_ff": 1.1063723030607124,
+   "n_dof": 27212
+  },
+  "D_nh_two_holes n=64": {
+   "warp_over_cudss": 1.1182128451753026,
+   "asm_warp_over_ff": 1.4067247316183917,
+   "n_dof": 105622
+  },
+  "E_nh_square_hole n=2": {
+   "warp_over_cudss": 1.427412814274128,
+   "asm_warp_over_ff": 0.8897180762852405,
+   "n_dof": 216
+  },
+  "E_nh_square_hole n=4": {
+   "warp_over_cudss": 1.664710025827659,
+   "asm_warp_over_ff": 0.9161966156325543,
+   "n_dof": 774
+  },
+  "E_nh_square_hole n=8": {
+   "warp_over_cudss": 1.9686888454011742,
+   "asm_warp_over_ff": 0.9829683698296836,
+   "n_dof": 2556
+  },
+  "E_nh_square_hole n=16": {
+   "warp_over_cudss": 2.0083154844399647,
+   "asm_warp_over_ff": 0.9541864139020537,
+   "n_dof": 7916
+  },
+  "E_nh_square_hole n=32": {
+   "warp_over_cudss": 1.4257662835249043,
+   "asm_warp_over_ff": 1.1651667548967708,
+   "n_dof": 26712
+  },
+  "E_nh_square_hole n=64": {
+   "warp_over_cudss": 1.7234144015259896,
+   "asm_warp_over_ff": 1.432980789984891,
+   "n_dof": 100242
+  },
+  "F_nh_notched_bar n=2": {
+   "warp_over_cudss": 1.4660574412532636,
+   "asm_warp_over_ff": 0.886606409202958,
+   "n_dof": 124
+  },
+  "F_nh_notched_bar n=4": {
+   "warp_over_cudss": 1.7824601366742596,
+   "asm_warp_over_ff": 0.9650872817955112,
+   "n_dof": 398
+  },
+  "F_nh_notched_bar n=8": {
+   "warp_over_cudss": 2.684379294548786,
+   "asm_warp_over_ff": 0.9069020866773675,
+   "n_dof": 1178
+  },
+  "F_nh_notched_bar n=16": {
+   "warp_over_cudss": 0.9993328885923948,
+   "asm_warp_over_ff": 0.8327868852459017,
+   "n_dof": 3210
+  },
+  "F_nh_notched_bar n=32": {
+   "warp_over_cudss": 0.25177469135802466,
+   "asm_warp_over_ff": 0.9833962264150943,
+   "n_dof": 10538
+  },
+  "F_nh_notched_bar n=64": {
+   "warp_over_cudss": null,
+   "asm_warp_over_ff": null,
+   "n_dof": 38840
+  },
+  "G_nh_stepped_plate n=2": {
+   "warp_over_cudss": 1.2324758083549683,
+   "asm_warp_over_ff": 0.9308380797396255,
+   "n_dof": 124
+  },
+  "G_nh_stepped_plate n=4": {
+   "warp_over_cudss": 1.829241974642568,
+   "asm_warp_over_ff": 0.9225753871230642,
+   "n_dof": 430
+  },
+  "G_nh_stepped_plate n=8": {
+   "warp_over_cudss": 1.9134284308903096,
+   "asm_warp_over_ff": 0.9099917423616846,
+   "n_dof": 1222
+  },
+  "G_nh_stepped_plate n=16": {
+   "warp_over_cudss": 1.7714776632302405,
+   "asm_warp_over_ff": 0.8692493946731233,
+   "n_dof": 3330
+  },
+  "G_nh_stepped_plate n=32": {
+   "warp_over_cudss": 2.0811594202898553,
+   "asm_warp_over_ff": 0.9727540500736376,
+   "n_dof": 10942
+  },
+  "G_nh_stepped_plate n=64": {
+   "warp_over_cudss": 16.065171115113802,
+   "asm_warp_over_ff": 1.2516763522574876,
+   "n_dof": 40456
+  },
+  "H_nh_beam_hole n=2": {
+   "warp_over_cudss": 1.4170710189677989,
+   "asm_warp_over_ff": 0.8333333333333333,
+   "n_dof": 174
+  },
+  "H_nh_beam_hole n=4": {
+   "warp_over_cudss": 1.7486215538847119,
+   "asm_warp_over_ff": 0.9357495881383855,
+   "n_dof": 380
+  },
+  "H_nh_beam_hole n=8": {
+   "warp_over_cudss": 2.123308270676692,
+   "asm_warp_over_ff": 0.8899917287014061,
+   "n_dof": 936
+  },
+  "H_nh_beam_hole n=16": {
+   "warp_over_cudss": 2.2957279137287436,
+   "asm_warp_over_ff": 0.899917965545529,
+   "n_dof": 2936
+  },
+  "H_nh_beam_hole n=32": {
+   "warp_over_cudss": 1.982180178198218,
+   "asm_warp_over_ff": 0.9885670731707316,
+   "n_dof": 10024
+  },
+  "H_nh_beam_hole n=64": {
+   "warp_over_cudss": null,
+   "asm_warp_over_ff": null,
+   "n_dof": 37494
+  },
+  "class_A n=2": {
+   "warp_over_cudss": 1.3918988648090813,
+   "asm_warp_over_ff": 0.9861224489795918,
+   "n_dof": 166
+  },
+  "class_A n=4": {
+   "warp_over_cudss": 1.529507309149973,
+   "asm_warp_over_ff": 0.9462809917355373,
+   "n_dof": 468
+  },
+  "class_A n=8": {
+   "warp_over_cudss": 1.6782805429864252,
+   "asm_warp_over_ff": 0.9005751848808545,
+   "n_dof": 1386
+  },
+  "class_A n=16": {
+   "warp_over_cudss": 1.7438647814074435,
+   "asm_warp_over_ff": 0.9666395443449958,
+   "n_dof": 4876
+  },
+  "class_A n=32": {
+   "warp_over_cudss": 1.3012863913337849,
+   "asm_warp_over_ff": 1.054885404101327,
+   "n_dof": 18658
+  },
+  "class_A n=64": {
+   "warp_over_cudss": 0.9787375415282392,
+   "asm_warp_over_ff": 1.4068655036578503,
+   "n_dof": 73710
+  }
+ }
+}
