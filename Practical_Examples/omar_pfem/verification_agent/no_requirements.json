@@ -1,0 +1,569 @@
+{
+ "note": "Reconstruction of the minimum NO requirements (emails of 30 Nov and 5 Dec, first paper, CRASHTRAL); to be aligned with the group's own document when it is received.",
+ "requirements": [
+  {
+   "id": "NR1",
+   "text": "Reference data numerically verified (mesh refinement to a stated criterion), evidence kept",
+   "sources": [
+    "email 30 Nov",
+    "CRASHTRAL protocol"
+   ]
+  },
+  {
+   "id": "NR2",
+   "text": "Code verification by MMS once per formulation; per-class MMS only where it can test something new (otherwise neglected, with the reason)",
+   "sources": [
+    "email 5 Dec"
+   ]
+  },
+  {
+   "id": "NR3",
+   "text": "Coarsest resolution that still captures the physics: the reference is the first adequate candidate, and training on coarser data is tested",
+   "sources": [
+    "email 5 Dec"
+   ]
+  },
+  {
+   "id": "NR4",
+   "text": "Full set of QoIs, not only mean displacement L2: H1, energy, stresses, reaction forces",
+   "sources": [
+    "email 5 Dec",
+    "first paper",
+    "CRASHTRAL protocol"
+   ]
+  },
+  {
+   "id": "NR5",
+   "text": "Local and worst-case errors (local displacement and von Mises away from singular corners; maximum over test samples)",
+   "sources": [
+    "email 5 Dec",
+    "first paper",
+    "CRASHTRAL protocol"
+   ]
+  },
+  {
+   "id": "NR6",
+   "text": "Physically admissible predictions: no inverted elements (energy and reaction finite)",
+   "sources": [
+    "first paper"
+   ]
+  },
+  {
+   "id": "NR7",
+   "text": "Comparison at matched physical accuracy: the FEM level matched per QoI on the same reference",
+   "sources": [
+    "email 30 Nov",
+    "email 5 Dec"
+   ]
+  },
+  {
+   "id": "NR8",
+   "text": "Baseline is a genuinely optimised GPU FEM, timed and checked against an independent solver",
+   "sources": [
+    "email 30 Nov",
+    "email 5 Dec"
+   ]
+  },
+  {
+   "id": "NR9",
+   "text": "Complete costs: data generation, training, inference and break-even",
+   "sources": [
+    "email 30 Nov",
+    "email 5 Dec",
+    "first paper"
+   ]
+  },
+  {
+   "id": "NR10",
+   "text": "Zero-shot resolution transfer / independence of the training and inference meshes",
+   "sources": [
+    "email 5 Dec",
+    "CRASHTRAL protocol"
+   ]
+  },
+  {
+   "id": "NR11",
+   "text": "Fair comparison: several architectures, same data, equal tuning budget, at least 2 seeds",
+   "sources": [
+    "email 5 Dec",
+    "CRASHTRAL protocol"
+   ]
+  },
+  {
+   "id": "NR12",
+   "text": "Statistical uncertainty of the comparison (bootstrap intervals over test samples)",
+   "sources": [
+    "CRASHTRAL protocol"
+   ]
+  },
+  {
+   "id": "NR13",
+   "text": "Predictions pre-registered before the data; post-hoc changes labelled",
+   "sources": [
+    "project rule"
+   ]
+  },
+  {
+   "id": "NR14",
+   "text": "Data efficiency (learning curve over the number of training samples)",
+   "sources": [
+    "CRASHTRAL protocol"
+   ]
+  }
+ ],
+ "programme": {
+  "NR2": {
+   "status": "MET",
+   "evidence": "code-verified formulations: 2d/displacement/neo_hookean: B1 MMS family, 6-9 Sep 2026; 2d/displacement/mooney_rivlin: B1 MMS family, 7 Sep 2026; 2d/displacement/arruda_boyce: B1 MMS family, 7 Sep 2026; 2d/mixed/neo_hookean: mixed2d MMS with an independent bounded pressure (mixed2d_mms.json), 3 Dec 2026; 3d/displacement/neo_hookean: general3d.verify, MMS on the reference body, 3 Dec 2026; 3d/mixed/neo_hookean: MixedMMSBody (bounded pressure), 3 Dec 2026"
+  },
+  "NR13": {
+   "status": "MET",
+   "evidence": "55 pre-registrations carry a freeze time or frozen-code hashes; 7 older ones were committed before their score files (git history)"
+  },
+  "NR14": {
+   "status": "MET",
+   "evidence": "32 learning-curve runs (class A, 50-400 samples)"
+  }
+ },
+ "classes": {
+  "class_A": {
+   "NR1": {
+    "status": "MET",
+    "evidence": "level 16 vs 32: worst rel. L2 1.3e-05 (criterion 1e-4)"
+   },
+   "NR2": {
+    "status": "MET",
+    "evidence": "done: B1 MMS family, 6-9 Sep 2026; per class: mesh refinement (uniform) (the formulation is already code-verified by MMS; repeating it per class adds nothing; smooth problem: refinement against the reference criterion is sufficient)"
+   },
+   "NR3": {
+    "status": "MET",
+    "evidence": "coarse-data trainings: 8"
+   },
+   "NR4": {
+    "status": "MET",
+    "evidence": "14 operator(s); QoIs missing: none"
+   },
+   "NR5": {
+    "status": "MET",
+    "evidence": "transolver_film_l2h1: local u mean 0.24% / worst 1.64%, local vM mean 0.8% / worst 3.6%; deeponet_l2h1: local u mean 0.48% / worst 2.39%, local vM mean 4.5% / worst 21.6%"
+   },
+   "NR6": {
+    "status": "MET",
+    "evidence": "no inverted elements"
+   },
+   "NR7": {
+    "status": "MET",
+    "evidence": "FEM levels [2, 3, 4, 6, 8]"
+   },
+   "NR8": {
+    "status": "MET",
+    "evidence": "fem_fast v2 (job 3713757), agreement with scikit-fem to 1e-6"
+   },
+   "NR9": {
+    "status": "MET",
+    "evidence": "break-even (rel. L2 matched, batch 1): deeponet_ff_l2: 95,693 queries; deeponet_l2h1: 106,877 queries; transolver_film_l2h1: 418,481 queries"
+   },
+   "NR10": {
+    "status": "MET",
+    "evidence": "zero-shot evaluated for 14 of 14 operators"
+   },
+   "NR11": {
+    "status": "MET",
+    "evidence": "12 architectures, seeds per operator [2]"
+   },
+   "NR12": {
+    "status": "MET",
+    "evidence": "95% bootstrap of mean rel. L2: transolver_film_l2h1 2.06e-03 [1.83e-03, 2.33e-03]; deeponet_l2h1 2.96e-03 [2.63e-03, 3.31e-03] (best two separated)"
+   }
+  },
+  "B_nh_cook": {
+   "NR1": {
+    "status": "MET",
+    "evidence": "reference {'mesh': 'graded', 'level': 32}, criterion 0.0001"
+   },
+   "NR2": {
+    "status": "MET",
+    "evidence": "done: B1 MMS family, 6-9 Sep 2026; per class: mesh refinement with grading at the rate-limiting corners (the formulation is already code-verified by MMS; repeating it per class adds nothing; 1 stress-singular corner(s) (lambda_min 0.63): a smooth manufactured solution would not test them)"
+   },
+   "NR3": {
+    "status": "MET",
+    "evidence": "candidates tried [('uniform', 16, False), ('graded', 16, False), ('uniform', 32, False), ('graded', 32, True)]; coarse-data trainings: 8"
+   },
+   "NR4": {
+    "status": "MET",
+    "evidence": "14 operator(s); QoIs missing: none"
+   },
+   "NR5": {
+    "status": "MET",
+    "evidence": "transolver_film_l2h1: local u mean 0.22% / worst 0.67%, local vM mean 598.4% / worst 2427.4%; transolver_film_l2: local u mean 0.70% / worst 1.60%, local vM mean 627440.4% / worst 4294094.5%"
+   },
+   "NR6": {
+    "status": "NOT MET",
+    "evidence": "inverted elements (share of test samples): deeponet_ff_l2 100%, deeponet_l2 100%, deeponet_l2h1 64%, geotransolver_l2 100%, gnot_l2 100%, lno_l2 100%, mgn_l2 100%, mgn_t_l2 98%, smart_l2 100%, transolver3_l2 100%, transolver_film_l2 100%, transolver_film_l2h1 10%, transolver_l2 100%, transolver_pp_l2 100%"
+   },
+   "NR7": {
+    "status": "MET",
+    "evidence": "FEM levels [2, 3, 4, 6, 8]"
+   },
+   "NR8": {
+    "status": "MET",
+    "evidence": "fem_fast v2 (job 3713757), agreement with scikit-fem to 1e-6"
+   },
+   "NR9": {
+    "status": "MET",
+    "evidence": "break-even (rel. L2 matched, batch 1): deeponet_l2h1: 56,271 queries; transolver_film_l2: 160,451 queries; transolver_film_l2h1: 113,006 queries"
+   },
+   "NR10": {
+    "status": "MET",
+    "evidence": "zero-shot evaluated for 14 of 14 operators"
+   },
+   "NR11": {
+    "status": "MET",
+    "evidence": "12 architectures, seeds per operator [2]"
+   },
+   "NR12": {
+    "status": "MET",
+    "evidence": "95% bootstrap of mean rel. L2: transolver_film_l2h1 2.30e-03 [1.91e-03, 2.72e-03]; transolver_film_l2 4.52e-03 [3.89e-03, 5.24e-03] (best two separated)"
+   }
+  },
+  "C_nh_l_bracket": {
+   "NR1": {
+    "status": "MET",
+    "evidence": "reference {'mesh': 'graded', 'level': 32}, criterion 0.0001"
+   },
+   "NR2": {
+    "status": "MET",
+    "evidence": "done: B1 MMS family, 6-9 Sep 2026; per class: mesh refinement with grading at the rate-limiting corners (the formulation is already code-verified by MMS; repeating it per class adds nothing; 3 stress-singular corner(s) (lambda_min 0.54): a smooth manufactured solution would not test them)"
+   },
+   "NR3": {
+    "status": "MET",
+    "evidence": "candidates tried [('uniform', 16, False), ('graded', 16, False), ('uniform', 32, False), ('graded', 32, True)]; coarse-data trainings: 8"
+   },
+   "NR4": {
+    "status": "MET",
+    "evidence": "14 operator(s); QoIs missing: none"
+   },
+   "NR5": {
+    "status": "MET",
+    "evidence": "transolver_film_l2h1: local u mean 0.50% / worst 1.98%, local vM mean 13.1% / worst 22.2%; transolver_film_l2: local u mean 1.07% / worst 2.49%, local vM mean 323.7% / worst 879.3%"
+   },
+   "NR6": {
+    "status": "NOT MET",
+    "evidence": "inverted elements (share of test samples): deeponet_ff_l2 100%, deeponet_l2 100%, deeponet_l2h1 100%, geotransolver_l2 100%, gnot_l2 100%, lno_l2 100%, mgn_l2 100%, mgn_t_l2 100%, smart_l2 100%, transolver3_l2 100%, transolver_film_l2 100%, transolver_film_l2h1 100%, transolver_l2 100%, transolver_pp_l2 100%"
+   },
+   "NR7": {
+    "status": "MET",
+    "evidence": "FEM levels [2, 3, 4, 6, 8]"
+   },
+   "NR8": {
+    "status": "MET",
+    "evidence": "fem_fast v2 (job 3713757), agreement with scikit-fem to 1e-6"
+   },
+   "NR9": {
+    "status": "MET",
+    "evidence": "break-even (rel. L2 matched, batch 1): deeponet_l2h1: 57,222 queries; transolver_film_l2: 94,482 queries; transolver_film_l2h1: 96,689 queries"
+   },
+   "NR10": {
+    "status": "MET",
+    "evidence": "zero-shot evaluated for 14 of 14 operators"
+   },
+   "NR11": {
+    "status": "MET",
+    "evidence": "12 architectures, seeds per operator [2]"
+   },
+   "NR12": {
+    "status": "MET",
+    "evidence": "95% bootstrap of mean rel. L2: transolver_film_l2h1 4.77e-03 [3.79e-03, 5.88e-03]; transolver_film_l2 5.75e-03 [4.88e-03, 6.76e-03] (best two overlap)"
+   }
+  },
+  "D_nh_two_holes": {
+   "NR1": {
+    "status": "MET",
+    "evidence": "reference {'mesh': 'graded', 'level': 16}, criterion 0.0001"
+   },
+   "NR2": {
+    "status": "MET",
+    "evidence": "done: B1 MMS family, 6-9 Sep 2026; per class: mesh refinement with grading at the rate-limiting corners (the formulation is already code-verified by MMS; repeating it per class adds nothing; 2 stress-singular corner(s) (lambda_min 0.71): a smooth manufactured solution would not test them)"
+   },
+   "NR3": {
+    "status": "MET",
+    "evidence": "candidates tried [('uniform', 16, False), ('graded', 16, True)]; coarse-data trainings: 8"
+   },
+   "NR4": {
+    "status": "MET",
+    "evidence": "14 operator(s); QoIs missing: none"
+   },
+   "NR5": {
+    "status": "MET",
+    "evidence": "transolver_film_l2h1: local u mean 0.51% / worst 1.81%, local vM mean 4.0% / worst 8.5%; transolver_film_l2: local u mean 1.44% / worst 5.38%, local vM mean 65.3% / worst 133.4%"
+   },
+   "NR6": {
+    "status": "NOT MET",
+    "evidence": "inverted elements (share of test samples): deeponet_ff_l2 98%, deeponet_l2 100%, geotransolver_l2 96%, gnot_l2 98%, lno_l2 100%, mgn_l2 36%, mgn_t_l2 80%, smart_l2 100%, transolver3_l2 100%, transolver_film_l2 98%, transolver_l2 100%, transolver_pp_l2 100%"
+   },
+   "NR7": {
+    "status": "MET",
+    "evidence": "FEM levels [2, 3, 4, 6, 8]"
+   },
+   "NR8": {
+    "status": "MET",
+    "evidence": "fem_fast v2 (job 3713757), agreement with scikit-fem to 1e-6"
+   },
+   "NR9": {
+    "status": "MET",
+    "evidence": "break-even (rel. L2 matched, batch 1): deeponet_l2h1: 22,182 queries; transolver_film_l2: 64,362 queries; transolver_film_l2h1: 56,728 queries"
+   },
+   "NR10": {
+    "status": "MET",
+    "evidence": "zero-shot evaluated for 14 of 14 operators"
+   },
+   "NR11": {
+    "status": "MET",
+    "evidence": "12 architectures, seeds per operator [2]"
+   },
+   "NR12": {
+    "status": "MET",
+    "evidence": "95% bootstrap of mean rel. L2: transolver_film_l2h1 3.52e-03 [2.83e-03, 4.31e-03]; transolver_film_l2 6.53e-03 [5.23e-03, 8.05e-03] (best two separated)"
+   }
+  },
+  "E_nh_square_hole": {
+   "NR1": {
+    "status": "MET",
+    "evidence": "reference {'mesh': 'graded', 'level': 32}, criterion 0.0001"
+   },
+   "NR2": {
+    "status": "MET",
+    "evidence": "done: B1 MMS family, 6-9 Sep 2026; per class: mesh refinement with grading at the rate-limiting corners (the formulation is already code-verified by MMS; repeating it per class adds nothing; 6 stress-singular corner(s) (lambda_min 0.54): a smooth manufactured solution would not test them)"
+   },
+   "NR3": {
+    "status": "MET",
+    "evidence": "candidates tried [('uniform', 16, False), ('graded', 16, False), ('uniform', 32, False), ('graded', 32, True)]; coarse-data trainings: 8"
+   },
+   "NR4": {
+    "status": "MET",
+    "evidence": "14 operator(s); QoIs missing: none"
+   },
+   "NR5": {
+    "status": "MET",
+    "evidence": "transolver_film_l2h1: local u mean 0.34% / worst 1.50%, local vM mean 4.1% / worst 9.7%; mgn_t_l2: local u mean 1.51% / worst 6.40%, local vM mean 156.9% / worst 975.6%"
+   },
+   "NR6": {
+    "status": "NOT MET",
+    "evidence": "inverted elements (share of test samples): deeponet_ff_l2 100%, deeponet_l2 100%, deeponet_l2h1 66%, geotransolver_l2 100%, gnot_l2 100%, lno_l2 100%, mgn_l2 100%, mgn_t_l2 100%, smart_l2 100%, transolver3_l2 100%, transolver_film_l2 100%, transolver_film_l2h1 24%, transolver_l2 100%, transolver_pp_l2 100%"
+   },
+   "NR7": {
+    "status": "MET",
+    "evidence": "FEM levels [2, 3, 4, 6, 8]"
+   },
+   "NR8": {
+    "status": "MET",
+    "evidence": "fem_fast v2 (job 3713757), agreement with scikit-fem to 1e-6"
+   },
+   "NR9": {
+    "status": "MET",
+    "evidence": "break-even (rel. L2 matched, batch 1): deeponet_l2h1: 136,429 queries; mgn_t_l2: inf queries; transolver_film_l2h1: 369,008 queries"
+   },
+   "NR10": {
+    "status": "MET",
+    "evidence": "zero-shot evaluated for 14 of 14 operators"
+   },
+   "NR11": {
+    "status": "MET",
+    "evidence": "12 architectures, seeds per operator [2]"
+   },
+   "NR12": {
+    "status": "MET",
+    "evidence": "95% bootstrap of mean rel. L2: transolver_film_l2h1 2.82e-03 [2.14e-03, 3.59e-03]; mgn_t_l2 3.85e-03 [3.08e-03, 4.77e-03] (best two overlap)"
+   }
+  },
+  "F_nh_notched_bar": {
+   "NR1": {
+    "status": "MET",
+    "evidence": "reference {'mesh': 'graded', 'level': 32}, criterion 0.0001"
+   },
+   "NR2": {
+    "status": "MET",
+    "evidence": "done: B1 MMS family, 6-9 Sep 2026; per class: mesh refinement with grading at the rate-limiting corners (the formulation is already code-verified by MMS; repeating it per class adds nothing; 3 stress-singular corner(s) (lambda_min 0.52): a smooth manufactured solution would not test them)"
+   },
+   "NR3": {
+    "status": "MET",
+    "evidence": "candidates tried [('uniform', 16, False), ('graded', 16, False), ('uniform', 32, False), ('graded', 32, True)]; coarse-data trainings: 8"
+   },
+   "NR4": {
+    "status": "MET",
+    "evidence": "14 operator(s); QoIs missing: none"
+   },
+   "NR5": {
+    "status": "MET",
+    "evidence": "transolver_film_l2h1: local u mean 0.29% / worst 0.90%, local vM mean 46.3% / worst 223.9%; deeponet_ff_l2: local u mean 1.42% / worst 5.18%, local vM mean 497535.6% / worst 18854931.9%"
+   },
+   "NR6": {
+    "status": "NOT MET",
+    "evidence": "inverted elements (share of test samples): deeponet_ff_l2 98%, deeponet_l2 100%, deeponet_l2h1 46%, geotransolver_l2 100%, gnot_l2 100%, lno_l2 100%, mgn_l2 100%, mgn_t_l2 100%, smart_l2 100%, transolver3_l2 100%, transolver_film_l2 100%, transolver_film_l2h1 30%, transolver_l2 100%, transolver_pp_l2 100%"
+   },
+   "NR7": {
+    "status": "MET",
+    "evidence": "FEM levels [2, 3, 4, 6, 8]"
+   },
+   "NR8": {
+    "status": "MET",
+    "evidence": "fem_fast v2 (job 3713757), agreement with scikit-fem to 1e-6"
+   },
+   "NR9": {
+    "status": "MET",
+    "evidence": "break-even (rel. L2 matched, batch 1): deeponet_ff_l2: 108,745 queries; deeponet_l2h1: 110,498 queries; transolver_film_l2h1: 178,616 queries"
+   },
+   "NR10": {
+    "status": "MET",
+    "evidence": "zero-shot evaluated for 14 of 14 operators"
+   },
+   "NR11": {
+    "status": "MET",
+    "evidence": "12 architectures, seeds per operator [2]"
+   },
+   "NR12": {
+    "status": "MET",
+    "evidence": "95% bootstrap of mean rel. L2: transolver_film_l2h1 2.64e-03 [2.13e-03, 3.21e-03]; deeponet_ff_l2 2.74e-03 [2.36e-03, 3.14e-03] (best two overlap)"
+   }
+  },
+  "G_nh_stepped_plate": {
+   "NR1": {
+    "status": "MET",
+    "evidence": "reference {'mesh': 'graded', 'level': 16}, criterion 0.0001"
+   },
+   "NR2": {
+    "status": "MET",
+    "evidence": "done: B1 MMS family, 6-9 Sep 2026; per class: mesh refinement with grading at the rate-limiting corners (the formulation is already code-verified by MMS; repeating it per class adds nothing; 3 stress-singular corner(s) (lambda_min 0.54): a smooth manufactured solution would not test them)"
+   },
+   "NR3": {
+    "status": "MET",
+    "evidence": "candidates tried [('uniform', 16, False), ('graded', 16, True)]; coarse-data trainings: 8"
+   },
+   "NR4": {
+    "status": "MET",
+    "evidence": "14 operator(s); QoIs missing: none"
+   },
+   "NR5": {
+    "status": "MET",
+    "evidence": "transolver_film_l2h1: local u mean 0.30% / worst 0.86%, local vM mean 2.4% / worst 5.3%; transolver_film_l2: local u mean 0.97% / worst 1.79%, local vM mean 150.6% / worst 482.6%"
+   },
+   "NR6": {
+    "status": "NOT MET",
+    "evidence": "inverted elements (share of test samples): deeponet_ff_l2 92%, deeponet_l2 96%, geotransolver_l2 80%, gnot_l2 84%, lno_l2 78%, mgn_l2 96%, mgn_t_l2 60%, smart_l2 82%, transolver3_l2 70%, transolver_film_l2 60%, transolver_l2 88%, transolver_pp_l2 68%"
+   },
+   "NR7": {
+    "status": "MET",
+    "evidence": "FEM levels [2, 3, 4, 6, 8]"
+   },
+   "NR8": {
+    "status": "MET",
+    "evidence": "fem_fast v2 (job 3713757), agreement with scikit-fem to 1e-6"
+   },
+   "NR9": {
+    "status": "MET",
+    "evidence": "break-even (rel. L2 matched, batch 1): deeponet_l2h1: 33,461 queries; transolver_film_l2: 72,284 queries; transolver_film_l2h1: 73,535 queries"
+   },
+   "NR10": {
+    "status": "MET",
+    "evidence": "zero-shot evaluated for 14 of 14 operators"
+   },
+   "NR11": {
+    "status": "MET",
+    "evidence": "12 architectures, seeds per operator [2]"
+   },
+   "NR12": {
+    "status": "MET",
+    "evidence": "95% bootstrap of mean rel. L2: transolver_film_l2h1 3.16e-03 [2.69e-03, 3.64e-03]; transolver_film_l2 4.57e-03 [4.04e-03, 5.11e-03] (best two separated)"
+   }
+  },
+  "H_nh_beam_hole": {
+   "NR1": {
+    "status": "MET",
+    "evidence": "reference {'mesh': 'graded', 'level': 32}, criterion 0.0001"
+   },
+   "NR2": {
+    "status": "MET",
+    "evidence": "done: B1 MMS family, 6-9 Sep 2026; per class: mesh refinement with grading at the rate-limiting corners (the formulation is already code-verified by MMS; repeating it per class adds nothing; 2 stress-singular corner(s) (lambda_min 0.70): a smooth manufactured solution would not test them)"
+   },
+   "NR3": {
+    "status": "MET",
+    "evidence": "candidates tried [('uniform', 16, False), ('graded', 16, False), ('uniform', 32, False), ('graded', 32, True)]; coarse-data trainings: 8"
+   },
+   "NR4": {
+    "status": "MET",
+    "evidence": "14 operator(s); QoIs missing: none"
+   },
+   "NR5": {
+    "status": "MET",
+    "evidence": "transolver_film_l2h1: local u mean 0.25% / worst 0.94%, local vM mean 21.2% / worst 31.8%; transolver_film_l2: local u mean 0.57% / worst 0.99%, local vM mean 368.5% / worst 917.3%"
+   },
+   "NR6": {
+    "status": "NOT MET",
+    "evidence": "inverted elements (share of test samples): deeponet_ff_l2 88%, deeponet_l2 96%, deeponet_l2h1 12%, geotransolver_l2 100%, gnot_l2 100%, lno_l2 98%, mgn_l2 100%, mgn_t_l2 100%, smart_l2 100%, transolver3_l2 100%, transolver_film_l2 100%, transolver_film_l2h1 2%, transolver_l2 100%, transolver_pp_l2 100%"
+   },
+   "NR7": {
+    "status": "MET",
+    "evidence": "FEM levels [2, 3, 4, 6, 8]"
+   },
+   "NR8": {
+    "status": "MET",
+    "evidence": "fem_fast v2 (job 3713757), agreement with scikit-fem to 1e-6"
+   },
+   "NR9": {
+    "status": "MET",
+    "evidence": "break-even (rel. L2 matched, batch 1): deeponet_l2h1: 125,948 queries; transolver_film_l2: 143,919 queries; transolver_film_l2h1: 146,003 queries"
+   },
+   "NR10": {
+    "status": "MET",
+    "evidence": "zero-shot evaluated for 14 of 14 operators"
+   },
+   "NR11": {
+    "status": "MET",
+    "evidence": "12 architectures, seeds per operator [2]"
+   },
+   "NR12": {
+    "status": "MET",
+    "evidence": "95% bootstrap of mean rel. L2: transolver_film_l2h1 2.30e-03 [1.77e-03, 2.93e-03]; transolver_film_l2 3.81e-03 [3.30e-03, 4.34e-03] (best two separated)"
+   }
+  }
+ },
+ "summary": {
+  "NR1": {
+   "MET": 8
+  },
+  "NR2": {
+   "MET": 8
+  },
+  "NR3": {
+   "MET": 8
+  },
+  "NR4": {
+   "MET": 8
+  },
+  "NR5": {
+   "MET": 8
+  },
+  "NR6": {
+   "MET": 1,
+   "NOT MET": 7
+  },
+  "NR7": {
+   "MET": 8
+  },
+  "NR8": {
+   "MET": 8
+  },
+  "NR9": {
+   "MET": 8
+  },
+  "NR10": {
+   "MET": 8
+  },
+  "NR11": {
+   "MET": 8
+  },
+  "NR12": {
+   "MET": 8
+  }
+ }
+}

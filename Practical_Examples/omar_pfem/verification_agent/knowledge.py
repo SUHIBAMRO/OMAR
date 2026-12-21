@@ -60,6 +60,12 @@ LESSONS = [   # implementation experience, each with its evidence (file or date 
      "does not exercise the corner singularities that limit the accuracy; verify each class by mesh refinement "
      "against the reference criterion instead", "dataset_platform pilots, 3-5 Dec (graded meshes needed at "
      "corners with lambda < p); all 20 platform classes verified this way"),
+    # 21 Dec: the minimum NO requirements (reconstruction until the group's document arrives), checked per class
+    ("before an operator comparison is reported, go through the minimum NO requirements (no_requirements.py, "
+     "NR1-NR14: verified reference, MMS once per formulation, coarsest adequate resolution, full and local QoIs, "
+     "admissibility, matched accuracy, optimised GPU FEM, complete costs, zero-shot transfer, fairness, "
+     "uncertainty, pre-registration, learning curve) and report every MISSING or NOT MET item",
+     "no_requirements.md / no_requirements.json, 21 Dec (round Z: NR6 not met on 7/8 classes, inverted elements)"),
     ("for near-incompressible mixed formulations a manufactured displacement whose pressure is lam ln J is "
      "unbounded (Newton fails at 64 load steps); build the MMS with an independent bounded pressure, or skip it",
      "G6b of 3 Dec (refuted) and its post hoc MixedMMSBody"),

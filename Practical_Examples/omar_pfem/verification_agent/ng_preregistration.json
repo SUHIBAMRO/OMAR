@@ -1,0 +1,84 @@
+{
+ "name": "Round NG: neural operators on a random sample of the generated platform classes, complete costs and break-even",
+ "frozen": "2026-12-21T10:57:00",
+ "status": "frozen before any data of this round (only a local smoke test with 4 training samples and 2 epochs on X319, in a scratch copy, to check the code)",
+ "motivation": "Emails of 30 Nov and 5 Dec: compare optimised GPU FEM with neural operators at matched physical accuracy on the platform, with data generation, training, inference and break-even. Until now operators were costed on the 8 hand-made classes only.",
+ "classes_rule": "random.Random(20261221).sample(eligible, 24), eligible = verified neo-Hookean generated classes X017-X1156 with pilot reference, manifest, coarse-FEM QoIs and CPU timing in the repository at freeze time",
+ "n_eligible": 832,
+ "classes": [
+  "X077_generated",
+  "X085_generated",
+  "X100_generated",
+  "X105_generated",
+  "X1076_generated",
+  "X1102_generated",
+  "X198_generated",
+  "X229_generated",
+  "X254_generated",
+  "X319_generated",
+  "X355_generated",
+  "X375_generated",
+  "X378_generated",
+  "X420_generated",
+  "X651_generated",
+  "X730_generated",
+  "X748_generated",
+  "X762_generated",
+  "X812_generated",
+  "X908_generated",
+  "X950_generated",
+  "X965_generated",
+  "X987_generated",
+  "X992_generated"
+ ],
+ "design": {
+  "data": "100 training samples per class (seed 0) at the verified reference mesh, platform solver with the 21 Dec Newton check; the 10 stored test samples reused",
+  "fem": "optimised P2 solver (fem_fast.Discretisation): CPU PARDISO batch 1, GPU cuDSS batch 1/5/10, levels 2,3,4,6,8, the 10 test samples, agreement with scikit-fem <= 1e-6 required; on the same GPU node as the training of that class",
+  "operators": "deeponet and transolver_film, loss l2h1, round-Z configurations unchanged (no tuning), 400 epochs, seeds 0 and 1",
+  "qois": [
+   "rel_L2",
+   "rel_H1",
+   "energy",
+   "reaction",
+   "stress_L2",
+   "local_u",
+   "local_vm"
+  ],
+  "break_even": "as no_zoo_breakeven.py: fixed = generation CPU s + mean training s; FEM level = coarsest of 2..8 whose mean QoI error <= the operator's (else 8, upper bound); N*_1 = fixed / (t_FEM batch 1 - t_inference batch 1)"
+ },
+ "usable_class": "training data generated (any exclusions listed) and both operators finished both seeds without divergence",
+ "min_usable_classes": 18,
+ "hypotheses_and_predictions": {
+  "NG1": {
+   "statement": "transolver_film has a lower mean rel. H1 error than deeponet on >= 2/3 of the usable classes",
+   "prediction": true,
+   "basis": "round Z: 8/8"
+  },
+  "NG2": {
+   "statement": "transolver_film mean rel. L2 error <= 1% on >= 2/3 of the usable classes",
+   "prediction": true,
+   "basis": "round Z: 0.21-0.48% on 8/8"
+  },
+  "NG3": {
+   "statement": "transolver_film break-even N*_1 (rel. L2 matched) between 1e4 and 1e6 queries on >= 2/3 of the usable classes",
+   "prediction": true,
+   "basis": "round Z: 5.7e4-4.2e5 on 8/8"
+  },
+  "NG4": {
+   "statement": "transolver_film has a non-finite energy or reaction (inverted elements) in some test sample on >= 1/3 of the usable classes",
+   "prediction": true,
+   "basis": "round Z: 5/8"
+  },
+  "NG5": {
+   "statement": "transolver_film's stress L2 error is matched by FEM only at level >= 6 (or not by level 8) on >= 1/2 of the usable classes",
+   "prediction": true,
+   "basis": "round Z: 6/8"
+  }
+ },
+ "scoring": "round_ng.score(); fewer than 18 usable classes -> every hypothesis INCONCLUSIVE",
+ "exploratory_not_preregistered": [
+  "break-even per QoI for both operators",
+  "comparison of the platform distribution with the 8 classes of round Z",
+  "no_requirements.py check of the 24 classes"
+ ]
+}
