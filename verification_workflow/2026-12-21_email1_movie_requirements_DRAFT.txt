@@ -11,7 +11,7 @@ Please find two attachments.
 
 1. A short movie (about three minutes) that summarises the work up to 18 December. It covers the verified FEM references, the generated problem classes, the neural-operator comparison, the optimised GPU FEM, the break-even, KINN and the scored predictions. It contains no names.
 
-2. A working version of the minimum requirements for neural-operator comparisons. I reconstructed it from your emails, our first paper and CRASHTRAL. It has 15 requirements, each with its source, including the rule for when MMS is used and when it is neglected. The agent now checks every problem class against this list before it reports a comparison. On the eight benchmark classes every requirement is met except one: the operators invert elements near stress-singular corners on 7 of 8 classes.
+2. A working version of the minimum requirements for neural-operator comparisons. I reconstructed it from your emails, our first paper and CRASHTRAL. It has 15 requirements, each with its source, including the rule for when MMS is used and when it is neglected. The agent now checks every problem class against this list before it reports a comparison. On the eight benchmark classes every requirement is met except two: the operators invert elements near stress-singular corners on 7 of 8 classes, and the comparison against exact (manufactured) solutions is prepared but not yet run.
 
 Could you please send me your group's requirement document? I will replace the working version with it. The example movie of your student has not reached me yet; I would be glad to receive it as well.
 
