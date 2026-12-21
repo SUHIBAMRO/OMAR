@@ -1,0 +1,84 @@
+{
+ "criterion": 0.0001,
+ "rows": [
+  {
+   "params": {
+    "s": 0.7,
+    "d": 1.0,
+    "nu": 0.325,
+    "load": 2.4
+   },
+   "mesh": "uniform",
+   "level": 16,
+   "rel_L2_vs_2n": 0.009516922058013034,
+   "seconds": 12.805246145930141
+  },
+  {
+   "params": {
+    "s": 0.7,
+    "d": 1.0,
+    "nu": 0.325,
+    "load": 2.4
+   },
+   "mesh": "graded",
+   "level": 16,
+   "rel_L2_vs_2n": 1.711467067440324,
+   "seconds": 5.922843592241406
+  },
+  {
+   "params": {
+    "s": 0.7,
+    "d": 1.0,
+    "nu": 0.325,
+    "load": 2.4
+   },
+   "mesh": "uniform",
+   "level": 32,
+   "rel_L2_vs_2n": 0.004570138556231526,
+   "seconds": 0.891355961561203
+  },
+  {
+   "params": {
+    "s": 0.7,
+    "d": 1.0,
+    "nu": 0.325,
+    "load": 2.4
+   },
+   "mesh": "graded",
+   "level": 32,
+   "rel_L2_vs_2n": 1.4991652277026808,
+   "seconds": 18.246712133754045
+  }
+ ],
+ "tried": [
+  {
+   "mesh": "uniform",
+   "level": 16,
+   "worst": 0.009516922058013034,
+   "adequate": false,
+   "samples": 1
+  },
+  {
+   "mesh": "graded",
+   "level": 16,
+   "worst": 1.711467067440324,
+   "adequate": false,
+   "samples": 1
+  },
+  {
+   "mesh": "uniform",
+   "level": 32,
+   "worst": 0.004570138556231526,
+   "adequate": false,
+   "samples": 1
+  },
+  {
+   "mesh": "graded",
+   "level": 32,
+   "worst": 1.4991652277026808,
+   "adequate": false,
+   "samples": 1
+  }
+ ],
+ "reference": null
+}

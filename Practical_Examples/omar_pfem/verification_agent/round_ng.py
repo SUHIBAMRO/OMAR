@@ -306,10 +306,11 @@ def score():
         k = sum(1 for c in use if test(B[c]))
         return k, n
 
-    def H(name, k, need_num, need_den, pred):
+    def H(name, k, n_, need_num, need_den, pred):
+        # 21 Dec (before any score was computed): signature fixed; frac() returns (count, usable classes)
         ok = n >= pre["min_usable_classes"]
-        res = (k * need_den >= need_num * n) if ok else None
-        out["hypotheses"][name] = {"count": f"{k}/{n}", "threshold": f">= {need_num}/{need_den}",
+        res = (k * need_den >= need_num * n_) if ok else None
+        out["hypotheses"][name] = {"count": f"{k}/{n_}", "threshold": f">= {need_num}/{need_den}",
                                    "result": None if res is None else bool(res), "predicted": pred,
                                    "verdict": "INCONCLUSIVE" if res is None else ("TRUE" if res else "FALSE")}
     f_, d_ = "transolver_film", "deeponet"

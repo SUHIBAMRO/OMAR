@@ -1,0 +1,3442 @@
+{
+ "preregistration_frozen": "2026-12-21T10:57:00",
+ "classes_usable": 24,
+ "classes_selected": 24,
+ "usable": [
+  "X077_generated",
+  "X085_generated",
+  "X100_generated",
+  "X105_generated",
+  "X1076_generated",
+  "X1102_generated",
+  "X198_generated",
+  "X229_generated",
+  "X254_generated",
+  "X319_generated",
+  "X355_generated",
+  "X375_generated",
+  "X378_generated",
+  "X420_generated",
+  "X651_generated",
+  "X730_generated",
+  "X748_generated",
+  "X762_generated",
+  "X812_generated",
+  "X908_generated",
+  "X950_generated",
+  "X965_generated",
+  "X987_generated",
+  "X992_generated"
+ ],
+ "hypotheses": {
+  "NG1": {
+   "count": "24/24",
+   "threshold": ">= 2/3",
+   "result": true,
+   "predicted": true,
+   "verdict": "TRUE"
+  },
+  "NG2": {
+   "count": "24/24",
+   "threshold": ">= 2/3",
+   "result": true,
+   "predicted": true,
+   "verdict": "TRUE"
+  },
+  "NG3": {
+   "count": "24/24",
+   "threshold": ">= 2/3",
+   "result": true,
+   "predicted": true,
+   "verdict": "TRUE"
+  },
+  "NG4": {
+   "count": "3/24",
+   "threshold": ">= 1/3",
+   "result": false,
+   "predicted": true,
+   "verdict": "FALSE"
+  },
+  "NG5": {
+   "count": "23/24",
+   "threshold": ">= 1/2",
+   "result": true,
+   "predicted": true,
+   "verdict": "TRUE"
+  }
+ },
+ "per_class": {
+  "X077_generated": {
+   "generation_s": 946.6977985091507,
+   "fem_t": {
+    "2": 0.012462007999420165,
+    "3": 0.013365695811808109,
+    "4": 0.014156942302361131,
+    "6": 0.015714276162907482,
+    "8": 0.017480620974674822
+   },
+   "fem_t_batch1": {
+    "2": 0.01469128615119391,
+    "3": 0.02149892184469435,
+    "4": 0.028558950043386884,
+    "6": 0.03219108134508133,
+    "8": 0.03502250048331916
+   },
+   "operators": {
+    "deeponet": {
+     "train_s": 170.4439595725853,
+     "inf_s": 0.0009416524553671479,
+     "fixed_s": 1117.141758081736,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.0052910753252729875,
+       "level": 6,
+       "fem_error": 0.0026107595920328444,
+       "break_even": 75622.43378009538,
+       "break_even_batch1": 35749.18959397193,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.06315062796291714,
+       "level": 6,
+       "fem_error": 0.05206914946563812,
+       "break_even": 75622.43378009538,
+       "break_even_batch1": 35749.18959397193,
+       "upper_bound": false
+      },
+      "energy": {
+       "op_error": 0.01128137464136091,
+       "level": 3,
+       "fem_error": 0.006044955413111807,
+       "break_even": 89917.72855513898,
+       "break_even_batch1": 54342.906001987154,
+       "upper_bound": false
+      },
+      "reaction": {
+       "op_error": 0.03387465511920858,
+       "level": 2,
+       "fem_error": 2.7243731456910603e-15,
+       "break_even": 96971.11810567527,
+       "break_even_batch1": 81248.83780873427,
+       "upper_bound": false
+      },
+      "stress_L2": {
+       "op_error": 0.07948680893453897,
+       "level": 3,
+       "fem_error": 0.07412086149780164,
+       "break_even": 89917.72855513898,
+       "break_even_batch1": 54342.906001987154,
+       "upper_bound": false
+      },
+      "local_u": {
+       "op_error": 0.006675039409696858,
+       "level": 6,
+       "fem_error": 0.005352410170631705,
+       "break_even": 75622.43378009538,
+       "break_even_batch1": 35749.18959397193,
+       "upper_bound": false
+      },
+      "local_vm": {
+       "op_error": 1.7080929707176977,
+       "level": 2,
+       "fem_error": 0.6846641152474273,
+       "break_even": 96971.11810567527,
+       "break_even_batch1": 81248.83780873427,
+       "upper_bound": false
+      }
+     }
+    },
+    "transolver_film": {
+     "train_s": 1107.4643151024356,
+     "inf_s": 0.009650853602215648,
+     "fixed_s": 2054.1621136115864,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.0022231931466361217,
+       "level": 8,
+       "fem_error": 0.0013611988445420562,
+       "break_even": 262352.891969307,
+       "break_even_batch1": 80962.90017111583,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.012082883027211253,
+       "level": ">8",
+       "fem_error": 0.03845897854477152,
+       "break_even": 262352.891969307,
+       "break_even_batch1": 80962.90017111583,
+       "upper_bound": true
+      },
+      "energy": {
+       "op_error": 0.0039192777485920005,
+       "level": 4,
+       "fem_error": 0.003523273203143219,
+       "break_even": 455863.6658761879,
+       "break_even_batch1": 108639.28687917904,
+       "upper_bound": false
+      },
+      "reaction": {
+       "op_error": 0.013857105064500047,
+       "level": 2,
+       "fem_error": 2.7243731456910603e-15,
+       "break_even": 730718.3538742294,
+       "break_even_batch1": 407536.8718162854,
+       "upper_bound": false
+      },
+      "stress_L2": {
+       "op_error": 0.01770327330495578,
+       "level": ">8",
+       "fem_error": 0.029273927215858864,
+       "break_even": 262352.891969307,
+       "break_even_batch1": 80962.90017111583,
+       "upper_bound": true
+      },
+      "local_u": {
+       "op_error": 0.002585813478502212,
+       "level": ">8",
+       "fem_error": 0.003241154560531046,
+       "break_even": 262352.891969307,
+       "break_even_batch1": 80962.90017111583,
+       "upper_bound": true
+      },
+      "local_vm": {
+       "op_error": 0.26382972986743347,
+       "level": ">8",
+       "fem_error": 0.290236880022449,
+       "break_even": 262352.891969307,
+       "break_even_batch1": 80962.90017111583,
+       "upper_bound": true
+      }
+     }
+    }
+   }
+  },
+  "X085_generated": {
+   "generation_s": 1335.6172525817528,
+   "fem_t": {
+    "2": 0.009100783593021333,
+    "3": 0.009780327999033034,
+    "4": 0.01049107878934592,
+    "6": 0.012115930393338203,
+    "8": 0.014216873189434409
+   },
+   "fem_t_batch1": {
+    "2": 0.015076908334675763,
+    "3": 0.019895278124345675,
+    "4": 0.024252899736166,
+    "6": 0.02659188520628959,
+    "8": 0.03018772348295897
+   },
+   "operators": {
+    "deeponet": {
+     "train_s": 118.00298593507614,
+     "inf_s": 0.0007485841517336667,
+     "fixed_s": 1453.620238516829,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.0030096373746304186,
+       "level": 8,
+       "fem_error": 0.0013541938986960168,
+       "break_even": 107929.09436735595,
+       "break_even_batch1": 49377.130973900894,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.033817899673717525,
+       "level": ">8",
+       "fem_error": 0.03733757283597998,
+       "break_even": 107929.09436735595,
+       "break_even_batch1": 49377.130973900894,
+       "upper_bound": true
+      },
+      "energy": {
+       "op_error": 0.005585560690952223,
+       "level": 6,
+       "fem_error": 0.0023552459084282594,
+       "break_even": 127876.83313424313,
+       "break_even_batch1": 56247.4675912414,
+       "upper_bound": false
+      },
+      "reaction": {
+       "op_error": 0.026467895446896022,
+       "level": 2,
+       "fem_error": 4.34130451890386e-15,
+       "break_even": 174040.4127960722,
+       "break_even_batch1": 101450.82006501273,
+       "upper_bound": false
+      },
+      "stress_L2": {
+       "op_error": 0.05232375562611896,
+       "level": 6,
+       "fem_error": 0.04898181494078289,
+       "break_even": 127876.83313424313,
+       "break_even_batch1": 56247.4675912414,
+       "upper_bound": false
+      },
+      "local_u": {
+       "op_error": 0.0041407930264536555,
+       "level": 8,
+       "fem_error": 0.00272005938600313,
+       "break_even": 107929.09436735595,
+       "break_even_batch1": 49377.130973900894,
+       "upper_bound": false
+      },
+      "local_vm": {
+       "op_error": 0.10699345888840553,
+       "level": ">8",
+       "fem_error": 0.18728716056073796,
+       "break_even": 107929.09436735595,
+       "break_even_batch1": 49377.130973900894,
+       "upper_bound": true
+      }
+     }
+    },
+    "transolver_film": {
+     "train_s": 669.0445715518435,
+     "inf_s": 0.0040845867828465995,
+     "fixed_s": 2004.6618241335964,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.0011716800249027275,
+       "level": ">8",
+       "fem_error": 0.0013541938986960168,
+       "break_even": 197848.9102746055,
+       "break_even_batch1": 76797.73688366605,
+       "upper_bound": true
+      },
+      "rel_H1": {
+       "op_error": 0.007664657522544351,
+       "level": ">8",
+       "fem_error": 0.03733757283597998,
+       "break_even": 197848.9102746055,
+       "break_even_batch1": 76797.73688366605,
+       "upper_bound": true
+      },
+      "energy": {
+       "op_error": 0.0015782620849508788,
+       "level": 8,
+       "fem_error": 0.000984273731376341,
+       "break_even": 197848.9102746055,
+       "break_even_batch1": 76797.73688366605,
+       "upper_bound": false
+      },
+      "reaction": {
+       "op_error": 0.0054392419562006526,
+       "level": 2,
+       "fem_error": 4.34130451890386e-15,
+       "break_even": 399637.7933312721,
+       "break_even_batch1": 182369.28520345307,
+       "upper_bound": false
+      },
+      "stress_L2": {
+       "op_error": 0.011604621676228572,
+       "level": ">8",
+       "fem_error": 0.032746551705106416,
+       "break_even": 197848.9102746055,
+       "break_even_batch1": 76797.73688366605,
+       "upper_bound": true
+      },
+      "local_u": {
+       "op_error": 0.0017034038858612043,
+       "level": ">8",
+       "fem_error": 0.00272005938600313,
+       "break_even": 197848.9102746055,
+       "break_even_batch1": 76797.73688366605,
+       "upper_bound": true
+      },
+      "local_vm": {
+       "op_error": 0.024888050446432768,
+       "level": ">8",
+       "fem_error": 0.18728716056073796,
+       "break_even": 197848.9102746055,
+       "break_even_batch1": 76797.73688366605,
+       "upper_bound": true
+      }
+     }
+    }
+   }
+  },
+  "X100_generated": {
+   "generation_s": 1317.1441634260118,
+   "fem_t": {
+    "2": 0.008768276311457157,
+    "3": 0.010869106696918606,
+    "4": 0.011649205908179283,
+    "6": 0.013248267699964345,
+    "8": 0.015127330319955945
+   },
+   "fem_t_batch1": {
+    "2": 0.012173448818632297,
+    "3": 0.017639645375311375,
+    "4": 0.024273239402100445,
+    "6": 0.026632002159021794,
+    "8": 0.029858292336575686
+   },
+   "operators": {
+    "deeponet": {
+     "train_s": 117.98990962060634,
+     "inf_s": 0.0007271828013472258,
+     "fixed_s": 1435.1340730466181,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.008459177619208447,
+       "level": 4,
+       "fem_error": 0.007267867115603959,
+       "break_even": 131398.19051919953,
+       "break_even_batch1": 60950.0816795246,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.09435680917271241,
+       "level": 3,
+       "fem_error": 0.08511828030937806,
+       "break_even": 141505.11163599743,
+       "break_even_batch1": 84856.60008235181,
+       "upper_bound": false
+      },
+      "energy": {
+       "status": "operator not finite",
+       "nonfinite_share": 0.8
+      },
+      "reaction": {
+       "status": "operator not finite",
+       "nonfinite_share": 0.3
+      },
+      "stress_L2": {
+       "op_error": 0.7348298767684394,
+       "level": 2,
+       "fem_error": 0.12073338497695645,
+       "break_even": 178474.98866195852,
+       "break_even_batch1": 125380.10831474772,
+       "upper_bound": false
+      },
+      "local_u": {
+       "op_error": 0.02215023317501085,
+       "level": 3,
+       "fem_error": 0.021313209629658547,
+       "break_even": 141505.11163599743,
+       "break_even_batch1": 84856.60008235181,
+       "upper_bound": false
+      },
+      "local_vm": {
+       "op_error": 0.6327594773770332,
+       "level": 2,
+       "fem_error": 0.43839193256911013,
+       "break_even": 178474.98866195852,
+       "break_even_batch1": 125380.10831474772,
+       "upper_bound": false
+      }
+     }
+    },
+    "transolver_film": {
+     "train_s": 673.2907505349722,
+     "inf_s": 0.004022867220919579,
+     "fixed_s": 1990.434913960984,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.0025074591884482666,
+       "level": 6,
+       "fem_error": 0.002276035962548193,
+       "break_even": 215755.93585147877,
+       "break_even_batch1": 88036.75679809351,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.009798040177101206,
+       "level": ">8",
+       "fem_error": 0.019306916168289244,
+       "break_even": 179246.38915083717,
+       "break_even_batch1": 77042.85511271858,
+       "upper_bound": true
+      },
+      "energy": {
+       "op_error": 0.002195355270150536,
+       "level": 6,
+       "fem_error": 0.0009603451499874554,
+       "break_even": 215755.93585147877,
+       "break_even_batch1": 88036.75679809351,
+       "upper_bound": false
+      },
+      "reaction": {
+       "op_error": 0.010931917654293806,
+       "level": 2,
+       "fem_error": 3.5415309500101444e-15,
+       "break_even": 419444.32523845905,
+       "break_even_batch1": 244207.7157438134,
+       "upper_bound": false
+      },
+      "stress_L2": {
+       "op_error": 0.017000646462903467,
+       "level": ">8",
+       "fem_error": 0.020178457931362005,
+       "break_even": 179246.38915083717,
+       "break_even_batch1": 77042.85511271858,
+       "upper_bound": true
+      },
+      "local_u": {
+       "op_error": 0.0036453452073319506,
+       "level": 8,
+       "fem_error": 0.0015481144258937588,
+       "break_even": 179246.38915083717,
+       "break_even_batch1": 77042.85511271858,
+       "upper_bound": false
+      },
+      "local_vm": {
+       "op_error": 0.024243951664331406,
+       "level": ">8",
+       "fem_error": 0.07903112094274804,
+       "break_even": 179246.38915083717,
+       "break_even_batch1": 77042.85511271858,
+       "upper_bound": true
+      }
+     }
+    }
+   }
+  },
+  "X105_generated": {
+   "generation_s": 1387.0268316073343,
+   "fem_t": {
+    "2": 0.012776237679645419,
+    "3": 0.015491665992885827,
+    "4": 0.016389400511980057,
+    "6": 0.018510007904842495,
+    "8": 0.02082274970598519
+   },
+   "fem_t_batch1": {
+    "2": 0.017130890395492315,
+    "3": 0.026054245471540425,
+    "4": 0.03229024447500706,
+    "6": 0.03438888881355524,
+    "8": 0.03824133779853582
+   },
+   "operators": {
+    "deeponet": {
+     "train_s": 182.6089874585159,
+     "inf_s": 0.0009386839345097541,
+     "fixed_s": 1569.6358190658502,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.005871606726493197,
+       "level": 6,
+       "fem_error": 0.003285335235887351,
+       "break_even": 89329.39952140252,
+       "break_even_batch1": 46924.55023045708,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.07472483474369887,
+       "level": 4,
+       "fem_error": 0.06694767774663508,
+       "break_even": 101589.83961654169,
+       "break_even_batch1": 50065.63603232213,
+       "upper_bound": false
+      },
+      "energy": {
+       "status": "operator not finite",
+       "nonfinite_share": 0.45
+      },
+      "reaction": {
+       "status": "operator not finite",
+       "nonfinite_share": 0.05
+      },
+      "stress_L2": {
+       "op_error": 0.1234089159785633,
+       "level": 3,
+       "fem_error": 0.07929508479644821,
+       "break_even": 107856.64496593225,
+       "break_even_batch1": 62496.544891164835,
+       "upper_bound": false
+      },
+      "local_u": {
+       "op_error": 0.008577548816599466,
+       "level": 6,
+       "fem_error": 0.004815712836828114,
+       "break_even": 89329.39952140252,
+       "break_even_batch1": 46924.55023045708,
+       "upper_bound": false
+      },
+      "local_vm": {
+       "op_error": 0.2767120602180395,
+       "level": 8,
+       "fem_error": 0.27452704597512895,
+       "break_even": 78939.37975791459,
+       "break_even_batch1": 42078.3954082038,
+       "upper_bound": false
+      }
+     }
+    },
+    "transolver_film": {
+     "train_s": 1307.4185418512207,
+     "inf_s": 0.012937227939255535,
+     "fixed_s": 2694.445373458555,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.002126447841414326,
+       "level": 8,
+       "fem_error": 0.0014908097072398232,
+       "break_even": 341695.2553256367,
+       "break_even_batch1": 106482.51957657254,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.010819321354282985,
+       "level": ">8",
+       "fem_error": 0.029768188541253876,
+       "break_even": 341695.2553256367,
+       "break_even_batch1": 106482.51957657254,
+       "upper_bound": true
+      },
+      "energy": {
+       "op_error": 0.0025496627158508693,
+       "level": 6,
+       "fem_error": 0.001853450890335142,
+       "break_even": 483501.1233347268,
+       "break_even_batch1": 125605.44329164982,
+       "upper_bound": false
+      },
+      "reaction": {
+       "op_error": 0.01817756563075149,
+       "level": 2,
+       "fem_error": 6.632099406128971e-15,
+       "break_even": Infinity,
+       "break_even_batch1": 642504.1122352129,
+       "upper_bound": false
+      },
+      "stress_L2": {
+       "op_error": 0.019466989727306545,
+       "level": ">8",
+       "fem_error": 0.0318950490294643,
+       "break_even": 341695.2553256367,
+       "break_even_batch1": 106482.51957657254,
+       "upper_bound": true
+      },
+      "local_u": {
+       "op_error": 0.002368686320732692,
+       "level": ">8",
+       "fem_error": 0.002888905505704733,
+       "break_even": 341695.2553256367,
+       "break_even_batch1": 106482.51957657254,
+       "upper_bound": true
+      },
+      "local_vm": {
+       "op_error": 0.04715136050740523,
+       "level": ">8",
+       "fem_error": 0.27452704597512895,
+       "break_even": 341695.2553256367,
+       "break_even_batch1": 106482.51957657254,
+       "upper_bound": true
+      }
+     }
+    }
+   }
+  },
+  "X1076_generated": {
+   "generation_s": 836.3244502553716,
+   "fem_t": {
+    "2": 0.012513941701035947,
+    "3": 0.013135356805287301,
+    "4": 0.016172012500464916,
+    "6": 0.018188344198279083,
+    "8": 0.02016442830208689
+   },
+   "fem_t_batch1": {
+    "2": 0.014839953975751996,
+    "3": 0.03328915361780673,
+    "4": 0.03100121477877514,
+    "6": 0.03874008022248745,
+    "8": 0.04113230970688164
+   },
+   "operators": {
+    "deeponet": {
+     "train_s": 188.25624149403302,
+     "inf_s": 0.0010587027354631573,
+     "fixed_s": 1024.5806917494047,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.005410235267594564,
+       "level": 4,
+       "fem_error": 0.00503852367551816,
+       "break_even": 67793.27014933883,
+       "break_even_batch1": 34218.260988501694,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.06452832224341717,
+       "level": 4,
+       "fem_error": 0.06384477846366408,
+       "break_even": 67793.27014933883,
+       "break_even_batch1": 34218.260988501694,
+       "upper_bound": false
+      },
+      "energy": {
+       "status": "operator not finite",
+       "nonfinite_share": 0.1
+      },
+      "reaction": {
+       "status": "operator not finite",
+       "nonfinite_share": 0.1
+      },
+      "stress_L2": {
+       "op_error": 0.08088795392288922,
+       "level": 3,
+       "fem_error": 0.06572160141434752,
+       "break_even": 84839.78143495206,
+       "break_even_batch1": 31789.213731126812,
+       "upper_bound": false
+      },
+      "local_u": {
+       "op_error": 0.00733672466923861,
+       "level": 6,
+       "fem_error": 0.0028675538341911603,
+       "break_even": 59813.31798295414,
+       "break_even_batch1": 27190.637924588147,
+       "upper_bound": false
+      },
+      "local_vm": {
+       "op_error": 4.100987685001771,
+       "level": 2,
+       "fem_error": 0.5364896533274262,
+       "break_even": 89442.10547057523,
+       "break_even_batch1": 74345.98454704108,
+       "upper_bound": false
+      }
+     }
+    },
+    "transolver_film": {
+     "train_s": 1206.0786333305296,
+     "inf_s": 0.008458459156099708,
+     "fixed_s": 2042.4030835859012,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.0016883002729452274,
+       "level": 8,
+       "fem_error": 0.0007624716571651197,
+       "break_even": 174475.35168722353,
+       "break_even_batch1": 62508.796764298815,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.009448386909594729,
+       "level": ">8",
+       "fem_error": 0.0223353477190699,
+       "break_even": 174475.35168722353,
+       "break_even_batch1": 62508.796764298815,
+       "upper_bound": true
+      },
+      "energy": {
+       "op_error": 0.0026333851380491947,
+       "level": 4,
+       "fem_error": 0.002337874646159235,
+       "break_even": 264781.0927603019,
+       "break_even_batch1": 90601.30526063447,
+       "upper_bound": false
+      },
+      "reaction": {
+       "op_error": 0.012641372622641093,
+       "level": 2,
+       "fem_error": 1.6696997534414498e-15,
+       "break_even": 503615.306182513,
+       "break_even_batch1": 320050.88796690217,
+       "upper_bound": false
+      },
+      "stress_L2": {
+       "op_error": 0.013898535218457589,
+       "level": ">8",
+       "fem_error": 0.018737415483534615,
+       "break_even": 174475.35168722353,
+       "break_even_batch1": 62508.796764298815,
+       "upper_bound": true
+      },
+      "local_u": {
+       "op_error": 0.0020879667901178003,
+       "level": 8,
+       "fem_error": 0.0012830885005023593,
+       "break_even": 174475.35168722353,
+       "break_even_batch1": 62508.796764298815,
+       "upper_bound": false
+      },
+      "local_vm": {
+       "op_error": 0.5484838683952193,
+       "level": 2,
+       "fem_error": 0.5364896533274262,
+       "break_even": 503615.306182513,
+       "break_even_batch1": 320050.88796690217,
+       "upper_bound": false
+      }
+     }
+    }
+   }
+  },
+  "X1102_generated": {
+   "generation_s": 1479.6043961183168,
+   "fem_t": {
+    "2": 0.015141763398423791,
+    "3": 0.01634839369216934,
+    "4": 0.017357960506342352,
+    "6": 0.020253130909986795,
+    "8": 0.022276093193795532
+   },
+   "fem_t_batch1": {
+    "2": 0.019960136903035972,
+    "3": 0.02826206675834126,
+    "4": 0.03818192188628018,
+    "6": 0.043040783505421135,
+    "8": 0.04760216820286587
+   },
+   "operators": {
+    "deeponet": {
+     "train_s": 206.2309108885238,
+     "inf_s": 0.001056994398823008,
+     "fixed_s": 1685.8353070068406,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.0052620093359632,
+       "level": 6,
+       "fem_error": 0.003158701029963999,
+       "break_even": 87821.59399764735,
+       "break_even_batch1": 40154.43443483515,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.08873105479762668,
+       "level": 4,
+       "fem_error": 0.06897147087146187,
+       "break_even": 103419.34925128118,
+       "break_even_batch1": 45409.793933642235,
+       "upper_bound": false
+      },
+      "energy": {
+       "status": "operator not finite",
+       "nonfinite_share": 0.65
+      },
+      "reaction": {
+       "status": "operator not finite",
+       "nonfinite_share": 0.05
+      },
+      "stress_L2": {
+       "op_error": 0.21374723774110369,
+       "level": 2,
+       "fem_error": 0.12226321462010177,
+       "break_even": 119692.08064787032,
+       "break_even_batch1": 89182.80686034699,
+       "upper_bound": false
+      },
+      "local_u": {
+       "op_error": 0.012145552921538603,
+       "level": 6,
+       "fem_error": 0.005493543446755644,
+       "break_even": 87821.59399764735,
+       "break_even_batch1": 40154.43443483515,
+       "upper_bound": false
+      },
+      "local_vm": {
+       "op_error": 0.498885315562178,
+       "level": 2,
+       "fem_error": 0.4661817330379491,
+       "break_even": 119692.08064787032,
+       "break_even_batch1": 89182.80686034699,
+       "upper_bound": false
+      }
+     }
+    },
+    "transolver_film": {
+     "train_s": 1405.9970751034562,
+     "inf_s": 0.01378997013089247,
+     "fixed_s": 2885.601471221773,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.0021684992211550265,
+       "level": 8,
+       "fem_error": 0.0015810694105733776,
+       "break_even": 340037.66500112746,
+       "break_even_batch1": 85342.02553408143,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.010715130887333548,
+       "level": ">8",
+       "fem_error": 0.029008285160271534,
+       "break_even": 340037.66500112746,
+       "break_even_batch1": 85342.02553408143,
+       "upper_bound": true
+      },
+      "energy": {
+       "status": "operator not finite",
+       "nonfinite_share": 0.05
+      },
+      "reaction": {
+       "op_error": 0.014940469599933639,
+       "level": 2,
+       "fem_error": 7.010773715745448e-15,
+       "break_even": 2134647.0207619336,
+       "break_even_batch1": 467669.9314270434,
+       "upper_bound": false
+      },
+      "stress_L2": {
+       "op_error": 0.019751138370756573,
+       "level": ">8",
+       "fem_error": 0.032155733362833845,
+       "break_even": 340037.66500112746,
+       "break_even_batch1": 85342.02553408143,
+       "upper_bound": true
+      },
+      "local_u": {
+       "op_error": 0.0026039984210701806,
+       "level": ">8",
+       "fem_error": 0.0031943253580253477,
+       "break_even": 340037.66500112746,
+       "break_even_batch1": 85342.02553408143,
+       "upper_bound": true
+      },
+      "local_vm": {
+       "op_error": 0.0425093097177128,
+       "level": ">8",
+       "fem_error": 0.2587777109111239,
+       "break_even": 340037.66500112746,
+       "break_even_batch1": 85342.02553408143,
+       "upper_bound": true
+      }
+     }
+    }
+   }
+  },
+  "X198_generated": {
+   "generation_s": 346.7578262654133,
+   "fem_t": {
+    "2": 0.011097514675930143,
+    "3": 0.011772451223805547,
+    "4": 0.012505300482735038,
+    "6": 0.014313464285805821,
+    "8": 0.016216789605095983
+   },
+   "fem_t_batch1": {
+    "2": 0.014788860662115945,
+    "3": 0.019191053695976734,
+    "4": 0.027059787936094735,
+    "6": 0.032603147393092516,
+    "8": 0.03602559790015221
+   },
+   "operators": {
+    "deeponet": {
+     "train_s": 148.84827380580828,
+     "inf_s": 0.0008625178365036846,
+     "fixed_s": 495.6061000712216,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.003275862307468099,
+       "level": 4,
+       "fem_error": 0.002417127471510844,
+       "break_even": 42567.66746664674,
+       "break_even_batch1": 18918.23454074164,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.02218769764670426,
+       "level": 3,
+       "fem_error": 0.020973023855555394,
+       "break_even": 45427.0509706375,
+       "break_even_batch1": 27040.13587725116,
+       "upper_bound": false
+      },
+      "energy": {
+       "op_error": 0.009796014919642913,
+       "level": 3,
+       "fem_error": 0.005526121093124252,
+       "break_even": 45427.0509706375,
+       "break_even_batch1": 27040.13587725116,
+       "upper_bound": false
+      },
+      "reaction": {
+       "op_error": 0.12857441334449218,
+       "level": 2,
+       "fem_error": 2.4506867006259364e-13,
+       "break_even": 48422.69204833423,
+       "break_even_batch1": 35587.67052321453,
+       "upper_bound": false
+      },
+      "stress_L2": {
+       "op_error": 0.11985357519509013,
+       "level": 2,
+       "fem_error": 0.11041310772425277,
+       "break_even": 48422.69204833423,
+       "break_even_batch1": 35587.67052321453,
+       "upper_bound": false
+      },
+      "local_u": {
+       "op_error": 0.005068201286277453,
+       "level": 4,
+       "fem_error": 0.004182823574108204,
+       "break_even": 42567.66746664674,
+       "break_even_batch1": 18918.23454074164,
+       "upper_bound": false
+      },
+      "local_vm": {
+       "op_error": 0.3444091645276043,
+       "level": 2,
+       "fem_error": 0.31814689274255176,
+       "break_even": 48422.69204833423,
+       "break_even_batch1": 35587.67052321453,
+       "upper_bound": false
+      }
+     }
+    },
+    "transolver_film": {
+     "train_s": 927.5408398595173,
+     "inf_s": 0.0049653442343696955,
+     "fixed_s": 1274.2986661249306,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.0024478325148790583,
+       "level": 4,
+       "fem_error": 0.002417127471510844,
+       "break_even": 169006.10880881408,
+       "break_even_batch1": 57675.07357632358,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.004043238450488945,
+       "level": ">8",
+       "fem_error": 0.005149657951873323,
+       "break_even": 113256.44165152036,
+       "break_even_batch1": 41026.666421876645,
+       "upper_bound": true
+      },
+      "energy": {
+       "op_error": 0.0038986638555820853,
+       "level": 4,
+       "fem_error": 0.002669720881661965,
+       "break_even": 169006.10880881408,
+       "break_even_batch1": 57675.07357632358,
+       "upper_bound": false
+      },
+      "reaction": {
+       "op_error": 0.0428255287686279,
+       "level": 2,
+       "fem_error": 2.4506867006259364e-13,
+       "break_even": 207805.48718744697,
+       "break_even_batch1": 129719.19734624859,
+       "upper_bound": false
+      },
+      "stress_L2": {
+       "op_error": 0.027792569261405775,
+       "level": 8,
+       "fem_error": 0.023848967099693887,
+       "break_even": 113256.44165152036,
+       "break_even_batch1": 41026.666421876645,
+       "upper_bound": false
+      },
+      "local_u": {
+       "op_error": 0.002589147164072033,
+       "level": 6,
+       "fem_error": 0.0018168018845346038,
+       "break_even": 136316.03564282035,
+       "break_even_batch1": 46107.0895833031,
+       "upper_bound": false
+      },
+      "local_vm": {
+       "op_error": 0.0372892028461931,
+       "level": ">8",
+       "fem_error": 0.10500985673529142,
+       "break_even": 113256.44165152036,
+       "break_even_batch1": 41026.666421876645,
+       "upper_bound": true
+      }
+     }
+    }
+   }
+  },
+  "X229_generated": {
+   "generation_s": 752.9990071007051,
+   "fem_t": {
+    "2": 0.007510985899716616,
+    "3": 0.00796945379115641,
+    "4": 0.008442035992629826,
+    "6": 0.009609628305770456,
+    "8": 0.01284359539858997
+   },
+   "fem_t_batch1": {
+    "2": 0.009477921683962146,
+    "3": 0.012475934655716022,
+    "4": 0.014951757207098935,
+    "6": 0.023154426055649917,
+    "8": 0.025125627359375357
+   },
+   "operators": {
+    "deeponet": {
+     "train_s": 108.57118025247473,
+     "inf_s": 0.0006772020831704139,
+     "fixed_s": 861.5701873531798,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.0038482371196597288,
+       "level": 6,
+       "fem_error": 0.00193874347105644,
+       "break_even": 96454.2181354166,
+       "break_even_batch1": 38330.80937432766,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.029698306656466434,
+       "level": ">8",
+       "fem_error": 0.03251782659029849,
+       "break_even": 70815.57903123475,
+       "break_even_batch1": 35240.31415600926,
+       "upper_bound": true
+      },
+      "energy": {
+       "op_error": 0.007773957807038487,
+       "level": 2,
+       "fem_error": 0.006755778043403592,
+       "break_even": 126075.13062779586,
+       "break_even_batch1": 97897.69773777033,
+       "upper_bound": false
+      },
+      "reaction": {
+       "op_error": 0.01704161098181933,
+       "level": 2,
+       "fem_error": 4.390911024269778e-15,
+       "break_even": 126075.13062779586,
+       "break_even_batch1": 97897.69773777033,
+       "upper_bound": false
+      },
+      "stress_L2": {
+       "op_error": 0.04010327374108387,
+       "level": 6,
+       "fem_error": 0.032711043943104826,
+       "break_even": 96454.2181354166,
+       "break_even_batch1": 38330.80937432766,
+       "upper_bound": false
+      },
+      "local_u": {
+       "op_error": 0.00534786631389034,
+       "level": 6,
+       "fem_error": 0.0052568424415497935,
+       "break_even": 96454.2181354166,
+       "break_even_batch1": 38330.80937432766,
+       "upper_bound": false
+      },
+      "local_vm": {
+       "op_error": 0.17463238461289182,
+       "level": ">8",
+       "fem_error": 0.2730774412651097,
+       "break_even": 70815.57903123475,
+       "break_even_batch1": 35240.31415600926,
+       "upper_bound": true
+      }
+     }
+    },
+    "transolver_film": {
+     "train_s": 687.5961507175816,
+     "inf_s": 0.0038191103143617507,
+     "fixed_s": 1440.5951578182867,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.0024366587744072974,
+       "level": 6,
+       "fem_error": 0.00193874347105644,
+       "break_even": 248785.19675712494,
+       "break_even_batch1": 74505.90293398077,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.004812578128222168,
+       "level": ">8",
+       "fem_error": 0.03251782659029849,
+       "break_even": 159631.83986374637,
+       "break_even_batch1": 67612.88833715931,
+       "upper_bound": true
+      },
+      "energy": {
+       "op_error": 0.004766614654073472,
+       "level": 3,
+       "fem_error": 0.003290770649714222,
+       "break_even": 347102.63520909083,
+       "break_even_batch1": 166411.50392026093,
+       "upper_bound": false
+      },
+      "reaction": {
+       "op_error": 0.0049046324251830805,
+       "level": 2,
+       "fem_error": 4.390911024269778e-15,
+       "break_even": 390206.8540805976,
+       "break_even_batch1": 254575.5749267918,
+       "upper_bound": false
+      },
+      "stress_L2": {
+       "op_error": 0.005740565170067391,
+       "level": ">8",
+       "fem_error": 0.0247842963674139,
+       "break_even": 159631.83986374637,
+       "break_even_batch1": 67612.88833715931,
+       "upper_bound": true
+      },
+      "local_u": {
+       "op_error": 0.002477584498600361,
+       "level": ">8",
+       "fem_error": 0.0031192707546246314,
+       "break_even": 159631.83986374637,
+       "break_even_batch1": 67612.88833715931,
+       "upper_bound": true
+      },
+      "local_vm": {
+       "op_error": 0.019605854599182765,
+       "level": ">8",
+       "fem_error": 0.2730774412651097,
+       "break_even": 159631.83986374637,
+       "break_even_batch1": 67612.88833715931,
+       "upper_bound": true
+      }
+     }
+    }
+   }
+  },
+  "X254_generated": {
+   "generation_s": 479.00332748610526,
+   "fem_t": {
+    "2": 0.008738586003892124,
+    "3": 0.009224550612270833,
+    "4": 0.009625461208634079,
+    "6": 0.01041026897728443,
+    "8": 0.01138922160025686
+   },
+   "fem_t_batch1": {
+    "2": 0.012302034767344594,
+    "3": 0.01518476203394433,
+    "4": 0.018720418887419835,
+    "6": 0.02429321310482919,
+    "8": 0.02559558809734881
+   },
+   "operators": {
+    "deeponet": {
+     "train_s": 110.99974098254461,
+     "inf_s": 0.000764980644453317,
+     "fixed_s": 590.0030684686499,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.004493478979221198,
+       "level": 6,
+       "fem_error": 0.0035997995178129612,
+       "break_even": 61170.080987664,
+       "break_even_batch1": 25076.387249330342,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.03318830799682458,
+       "level": ">8",
+       "fem_error": 0.05239614254599271,
+       "break_even": 55533.6678566536,
+       "break_even_batch1": 23761.12101115149,
+       "upper_bound": true
+      },
+      "energy": {
+       "op_error": 0.00919703212845698,
+       "level": 3,
+       "fem_error": 0.00691013109947695,
+       "break_even": 69743.86058785264,
+       "break_even_batch1": 40916.22837629411,
+       "upper_bound": false
+      },
+      "reaction": {
+       "op_error": 0.035781906577917785,
+       "level": 2,
+       "fem_error": 1.9055672938144647e-15,
+       "break_even": 73994.51588988285,
+       "break_even_batch1": 51139.837100876015,
+       "upper_bound": false
+      },
+      "stress_L2": {
+       "op_error": 0.04503204556228996,
+       "level": 6,
+       "fem_error": 0.04409913613707902,
+       "break_even": 61170.080987664,
+       "break_even_batch1": 25076.387249330342,
+       "upper_bound": false
+      },
+      "local_u": {
+       "op_error": 0.0053796017155588105,
+       "level": 8,
+       "fem_error": 0.004766980826316375,
+       "break_even": 55533.6678566536,
+       "break_even_batch1": 23761.12101115149,
+       "upper_bound": false
+      },
+      "local_vm": {
+       "op_error": 0.12220796845265902,
+       "level": ">8",
+       "fem_error": 0.2789440261238168,
+       "break_even": 55533.6678566536,
+       "break_even_batch1": 23761.12101115149,
+       "upper_bound": true
+      }
+     }
+    },
+    "transolver_film": {
+     "train_s": 692.9814026935492,
+     "inf_s": 0.0037983162677846845,
+     "fixed_s": 1171.9847301796544,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.0022484388745126825,
+       "level": ">8",
+       "fem_error": 0.002433004703802223,
+       "break_even": 154393.2744314659,
+       "break_even_batch1": 53767.49619601777,
+       "upper_bound": true
+      },
+      "rel_H1": {
+       "op_error": 0.0062497814328835236,
+       "level": ">8",
+       "fem_error": 0.05239614254599271,
+       "break_even": 154393.2744314659,
+       "break_even_batch1": 53767.49619601777,
+       "upper_bound": true
+      },
+      "energy": {
+       "op_error": 0.003748831385781587,
+       "level": 6,
+       "fem_error": 0.002144197958470273,
+       "break_even": 177252.43686268374,
+       "break_even_batch1": 57184.22197965364,
+       "upper_bound": false
+      },
+      "reaction": {
+       "op_error": 0.008951882540508448,
+       "level": 2,
+       "fem_error": 1.9055672938144647e-15,
+       "break_even": 237230.91911639023,
+       "break_even_batch1": 137820.26418681518,
+       "upper_bound": false
+      },
+      "stress_L2": {
+       "op_error": 0.009736087064693446,
+       "level": ">8",
+       "fem_error": 0.03785727989221207,
+       "break_even": 154393.2744314659,
+       "break_even_batch1": 53767.49619601777,
+       "upper_bound": true
+      },
+      "local_u": {
+       "op_error": 0.0020964349499004884,
+       "level": ">8",
+       "fem_error": 0.004766980826316375,
+       "break_even": 154393.2744314659,
+       "break_even_batch1": 53767.49619601777,
+       "upper_bound": true
+      },
+      "local_vm": {
+       "op_error": 0.027719583877075443,
+       "level": ">8",
+       "fem_error": 0.2789440261238168,
+       "break_even": 154393.2744314659,
+       "break_even_batch1": 53767.49619601777,
+       "upper_bound": true
+      }
+     }
+    }
+   }
+  },
+  "X319_generated": {
+   "generation_s": 263.6960452175699,
+   "fem_t": {
+    "2": 0.012580150924623012,
+    "3": 0.013191341003403068,
+    "4": 0.013818145031109452,
+    "6": 0.015149766486138106,
+    "8": 0.01676888419315219
+   },
+   "fem_t_batch1": {
+    "2": 0.01449666896628009,
+    "3": 0.018912284014125664,
+    "4": 0.024533342570066452,
+    "6": 0.030589388217777014,
+    "8": 0.03351507559418678
+   },
+   "operators": {
+    "deeponet": {
+     "train_s": 145.32358427462168,
+     "inf_s": 0.0008515410590916872,
+     "fixed_s": 409.0196294921916,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.0037455188359581974,
+       "level": 4,
+       "fem_error": 0.0021135358593161106,
+       "break_even": 31544.082812652065,
+       "break_even_batch1": 17271.474440094484,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.02221719040471059,
+       "level": 3,
+       "fem_error": 0.014669321928037613,
+       "break_even": 33146.37444189269,
+       "break_even_batch1": 22646.888365031944,
+       "upper_bound": false
+      },
+      "energy": {
+       "op_error": 0.00972741799517226,
+       "level": 3,
+       "fem_error": 0.0051494349253110635,
+       "break_even": 33146.37444189269,
+       "break_even_batch1": 22646.888365031944,
+       "upper_bound": false
+      },
+      "reaction": {
+       "op_error": 0.2155044369505441,
+       "level": 2,
+       "fem_error": 2.4961036216471856e-14,
+       "break_even": 34873.66654544804,
+       "break_even_batch1": 29975.507175474373,
+       "upper_bound": false
+      },
+      "stress_L2": {
+       "op_error": 0.13850272843249994,
+       "level": 2,
+       "fem_error": 0.10225917662625575,
+       "break_even": 34873.66654544804,
+       "break_even_batch1": 29975.507175474373,
+       "upper_bound": false
+      },
+      "local_u": {
+       "op_error": 0.00707793202638871,
+       "level": 3,
+       "fem_error": 0.006607394173860119,
+       "break_even": 33146.37444189269,
+       "break_even_batch1": 22646.888365031944,
+       "upper_bound": false
+      },
+      "local_vm": {
+       "op_error": 0.3714240303489413,
+       "level": 2,
+       "fem_error": 0.30311120873568675,
+       "break_even": 34873.66654544804,
+       "break_even_batch1": 29975.507175474373,
+       "upper_bound": false
+      }
+     }
+    },
+    "transolver_film": {
+     "train_s": 916.5505642150529,
+     "inf_s": 0.0048453687923029065,
+     "fixed_s": 1180.2466094326228,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.0019724042995070924,
+       "level": 6,
+       "fem_error": 0.0009025786281736869,
+       "break_even": 114538.14618769301,
+       "break_even_batch1": 45845.4676376118,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.0037501092079304027,
+       "level": ">8",
+       "fem_error": 0.0038972381100697145,
+       "break_even": 98984.78508683409,
+       "break_even_batch1": 41167.02753845635,
+       "upper_bound": true
+      },
+      "energy": {
+       "op_error": 0.003384307311752325,
+       "level": 4,
+       "fem_error": 0.0020897567048891006,
+       "break_even": 131536.39163853767,
+       "break_even_batch1": 59947.591496979985,
+       "upper_bound": false
+      },
+      "reaction": {
+       "op_error": 0.14022500133307364,
+       "level": 2,
+       "fem_error": 2.4961036216471856e-14,
+       "break_even": 152589.50921201953,
+       "break_even_batch1": 122288.87177449145,
+       "upper_bound": false
+      },
+      "stress_L2": {
+       "op_error": 0.0374675349304953,
+       "level": 6,
+       "fem_error": 0.033843053056349645,
+       "break_even": 114538.14618769301,
+       "break_even_batch1": 45845.4676376118,
+       "upper_bound": false
+      },
+      "local_u": {
+       "op_error": 0.0019763407375925903,
+       "level": 6,
+       "fem_error": 0.0016470137803890836,
+       "break_even": 114538.14618769301,
+       "break_even_batch1": 45845.4676376118,
+       "upper_bound": false
+      },
+      "local_vm": {
+       "op_error": 0.07262370896324696,
+       "level": ">8",
+       "fem_error": 0.1459061760080667,
+       "break_even": 98984.78508683409,
+       "break_even_batch1": 41167.02753845635,
+       "upper_bound": true
+      }
+     }
+    }
+   }
+  },
+  "X355_generated": {
+   "generation_s": 595.471758522559,
+   "fem_t": {
+    "2": 0.014780430495738984,
+    "3": 0.015371811401564628,
+    "4": 0.015886197600048037,
+    "6": 0.016953115898650138,
+    "8": 0.018238374404609202
+   },
+   "fem_t_batch1": {
+    "2": 0.016246831354995567,
+    "3": 0.020464222322011158,
+    "4": 0.025400099034110706,
+    "6": 0.03496911198211213,
+    "8": 0.039059375901706515
+   },
+   "operators": {
+    "deeponet": {
+     "train_s": 178.0419609810342,
+     "inf_s": 0.001003047253470868,
+     "fixed_s": 773.5137195035932,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.003073923191256891,
+       "level": 6,
+       "fem_error": 0.0013517812780340455,
+       "break_even": 48495.94924705099,
+       "break_even_batch1": 22773.13329298763,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.014142223675854762,
+       "level": 3,
+       "fem_error": 0.009867484568119915,
+       "break_even": 53833.00272252097,
+       "break_even_batch1": 39746.50640464186,
+       "upper_bound": false
+      },
+      "energy": {
+       "status": "operator not finite",
+       "nonfinite_share": 0.05
+      },
+      "reaction": {
+       "status": "operator not finite",
+       "nonfinite_share": 0.05
+      },
+      "stress_L2": {
+       "op_error": 0.2149877034920203,
+       "level": 2,
+       "fem_error": 0.11758070664103029,
+       "break_even": 56143.73251449545,
+       "break_even_batch1": 50742.89391347556,
+       "upper_bound": false
+      },
+      "local_u": {
+       "op_error": 0.004031896342258927,
+       "level": 6,
+       "fem_error": 0.001477627555520933,
+       "break_even": 48495.94924705099,
+       "break_even_batch1": 22773.13329298763,
+       "upper_bound": false
+      },
+      "local_vm": {
+       "op_error": 0.49263394921611114,
+       "level": 2,
+       "fem_error": 0.3699323626713078,
+       "break_even": 56143.73251449545,
+       "break_even_batch1": 50742.89391347556,
+       "upper_bound": false
+      }
+     }
+    },
+    "transolver_film": {
+     "train_s": 1058.5868497714982,
+     "inf_s": 0.006712580670136959,
+     "fixed_s": 1654.0586082940572,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.0015711768397958484,
+       "level": 6,
+       "fem_error": 0.0013517812780340455,
+       "break_even": 161520.718535159,
+       "break_even_batch1": 58537.21357486876,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.003990875556852017,
+       "level": 8,
+       "fem_error": 0.0031904430511164885,
+       "break_even": 143509.3015196836,
+       "break_even_batch1": 51135.16181286927,
+       "upper_bound": false
+      },
+      "energy": {
+       "op_error": 0.0064723358715123355,
+       "level": 3,
+       "fem_error": 0.0058859591830218855,
+       "break_even": 191016.80733495692,
+       "break_even_batch1": 120280.81084185516,
+       "upper_bound": false
+      },
+      "reaction": {
+       "op_error": 0.4174041699406336,
+       "level": 2,
+       "fem_error": 8.062555212589851e-14,
+       "break_even": 205018.51720704668,
+       "break_even_batch1": 173485.9574146583,
+       "upper_bound": false
+      },
+      "stress_L2": {
+       "op_error": 0.05929016614574162,
+       "level": 6,
+       "fem_error": 0.033214686383032335,
+       "break_even": 161520.718535159,
+       "break_even_batch1": 58537.21357486876,
+       "upper_bound": false
+      },
+      "local_u": {
+       "op_error": 0.0016713728632777186,
+       "level": 6,
+       "fem_error": 0.001477627555520933,
+       "break_even": 161520.718535159,
+       "break_even_batch1": 58537.21357486876,
+       "upper_bound": false
+      },
+      "local_vm": {
+       "op_error": 0.27023761423301323,
+       "level": 4,
+       "fem_error": 0.25657363279141104,
+       "break_even": 180306.0473237016,
+       "break_even_batch1": 88511.41045473388,
+       "upper_bound": false
+      }
+     }
+    }
+   }
+  },
+  "X375_generated": {
+   "generation_s": 889.7293541301042,
+   "fem_t": {
+    "2": 0.012931583891622722,
+    "3": 0.01368948989547789,
+    "4": 0.014423976396210491,
+    "6": 0.016158478707075118,
+    "8": 0.018099561205599458
+   },
+   "fem_t_batch1": {
+    "2": 0.017284476444021694,
+    "3": 0.021609061876208417,
+    "4": 0.028537173677856725,
+    "6": 0.03856786829419434,
+    "8": 0.04196928166784346
+   },
+   "operators": {
+    "deeponet": {
+     "train_s": 192.2282536974526,
+     "inf_s": 0.0010142437648028135,
+     "fixed_s": 1081.9576078275568,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.00318022850124572,
+       "level": 6,
+       "fem_error": 0.002282357829115521,
+       "break_even": 71443.53029068996,
+       "break_even_batch1": 28811.003501959112,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.026559237205746676,
+       "level": ">8",
+       "fem_error": 0.02993876014188296,
+       "break_even": 63326.74892209131,
+       "break_even_batch1": 26418.181088955324,
+       "upper_bound": true
+      },
+      "energy": {
+       "op_error": 0.005984346249102402,
+       "level": 3,
+       "fem_error": 0.005738357481517476,
+       "break_even": 85359.88939963348,
+       "break_even_batch1": 52535.42915381993,
+       "upper_bound": false
+      },
+      "reaction": {
+       "op_error": 0.0177646296158535,
+       "level": 2,
+       "fem_error": 2.6238072993854715e-15,
+       "break_even": 90788.51457739442,
+       "break_even_batch1": 66499.20927126535,
+       "upper_bound": false
+      },
+      "stress_L2": {
+       "op_error": 0.036929792526355865,
+       "level": 8,
+       "fem_error": 0.025208267582220473,
+       "break_even": 63326.74892209131,
+       "break_even_batch1": 26418.181088955324,
+       "upper_bound": false
+      },
+      "local_u": {
+       "op_error": 0.004133701060757994,
+       "level": 8,
+       "fem_error": 0.002465358310485573,
+       "break_even": 63326.74892209131,
+       "break_even_batch1": 26418.181088955324,
+       "upper_bound": false
+      },
+      "local_vm": {
+       "op_error": 0.08375214878818862,
+       "level": ">8",
+       "fem_error": 0.19190119027074412,
+       "break_even": 63326.74892209131,
+       "break_even_batch1": 26418.181088955324,
+       "upper_bound": true
+      }
+     }
+    },
+    "transolver_film": {
+     "train_s": 1219.5068078284967,
+     "inf_s": 0.010776915634050966,
+     "fixed_s": 2109.236161958601,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.002035679006354661,
+       "level": 8,
+       "fem_error": 0.0009557312086016081,
+       "break_even": 288042.9130905715,
+       "break_even_batch1": 67620.26835904476,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.004507772875013442,
+       "level": ">8",
+       "fem_error": 0.02993876014188296,
+       "break_even": 288042.9130905715,
+       "break_even_batch1": 67620.26835904476,
+       "upper_bound": true
+      },
+      "energy": {
+       "op_error": 0.002867865501157138,
+       "level": 6,
+       "fem_error": 0.0014121085359292801,
+       "break_even": 391937.4600534641,
+       "break_even_batch1": 75896.50443986325,
+       "upper_bound": false
+      },
+      "reaction": {
+       "op_error": 0.0033667679722294286,
+       "level": 2,
+       "fem_error": 2.6238072993854715e-15,
+       "break_even": 978914.5751539704,
+       "break_even_batch1": 324120.85319692746,
+       "upper_bound": false
+      },
+      "stress_L2": {
+       "op_error": 0.006911443773839924,
+       "level": ">8",
+       "fem_error": 0.025208267582220473,
+       "break_even": 288042.9130905715,
+       "break_even_batch1": 67620.26835904476,
+       "upper_bound": true
+      },
+      "local_u": {
+       "op_error": 0.0017732214932000517,
+       "level": ">8",
+       "fem_error": 0.002465358310485573,
+       "break_even": 288042.9130905715,
+       "break_even_batch1": 67620.26835904476,
+       "upper_bound": true
+      },
+      "local_vm": {
+       "op_error": 0.013274052607094943,
+       "level": ">8",
+       "fem_error": 0.19190119027074412,
+       "break_even": 288042.9130905715,
+       "break_even_batch1": 67620.26835904476,
+       "upper_bound": true
+      }
+     }
+    }
+   }
+  },
+  "X378_generated": {
+   "generation_s": 997.1141109475866,
+   "fem_t": {
+    "2": 0.012397177889943123,
+    "3": 0.013125045597553254,
+    "4": 0.013867860892787576,
+    "6": 0.015406726999208331,
+    "8": 0.01714558433741331
+   },
+   "fem_t_batch1": {
+    "2": 0.014023673824138112,
+    "3": 0.020941789779398177,
+    "4": 0.028416472538891766,
+    "6": 0.03218570468015969,
+    "8": 0.03602198576554656
+   },
+   "operators": {
+    "deeponet": {
+     "train_s": 168.1032866409514,
+     "inf_s": 0.0008679457940161228,
+     "fixed_s": 1165.217397588538,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.004454289403245518,
+       "level": 6,
+       "fem_error": 0.0016507510203852102,
+       "break_even": 80145.4661944019,
+       "break_even_batch1": 37206.282921607286,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.028970174182505925,
+       "level": 3,
+       "fem_error": 0.022729227996097938,
+       "break_even": 95064.69036437818,
+       "break_even_batch1": 58046.550448287795,
+       "upper_bound": false
+      },
+      "energy": {
+       "status": "operator not finite",
+       "nonfinite_share": 0.85
+      },
+      "reaction": {
+       "status": "operator not finite",
+       "nonfinite_share": 0.6
+      },
+      "stress_L2": {
+       "op_error": 0.2915154008264851,
+       "level": 2,
+       "fem_error": 0.15511803325671186,
+       "break_even": 101066.34924976323,
+       "break_even_batch1": 88571.10719532966,
+       "upper_bound": false
+      },
+      "local_u": {
+       "op_error": 0.009586812240973405,
+       "level": 4,
+       "fem_error": 0.007696903057676438,
+       "break_even": 89632.692885714,
+       "break_even_batch1": 42296.90423664062,
+       "upper_bound": false
+      },
+      "local_vm": {
+       "op_error": 0.8287833888630995,
+       "level": 2,
+       "fem_error": 0.5110430091342759,
+       "break_even": 101066.34924976323,
+       "break_even_batch1": 88571.10719532966,
+       "upper_bound": false
+      }
+     }
+    },
+    "transolver_film": {
+     "train_s": 1096.3413040793967,
+     "inf_s": 0.009578103898093104,
+     "fixed_s": 2093.4554150269832,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.0018312218464523217,
+       "level": 6,
+       "fem_error": 0.0016507510203852102,
+       "break_even": 359168.0880217541,
+       "break_even_batch1": 92599.62767422941,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.0051253286946391615,
+       "level": ">8",
+       "fem_error": 0.00569909510913587,
+       "break_even": 276638.3648842362,
+       "break_even_batch1": 79165.96457056336,
+       "upper_bound": true
+      },
+      "energy": {
+       "status": "operator not finite",
+       "nonfinite_share": 0.1
+      },
+      "reaction": {
+       "op_error": 0.1855787271771745,
+       "level": 2,
+       "fem_error": 1.3526029684137049e-14,
+       "break_even": 742603.9263528348,
+       "break_even_batch1": 470908.21871053585,
+       "upper_bound": false
+      },
+      "stress_L2": {
+       "op_error": 0.046005819089906794,
+       "level": 8,
+       "fem_error": 0.03032310594804486,
+       "break_even": 276638.3648842362,
+       "break_even_batch1": 79165.96457056336,
+       "upper_bound": false
+      },
+      "local_u": {
+       "op_error": 0.0020306115429374514,
+       "level": 8,
+       "fem_error": 0.001567570390692474,
+       "break_even": 276638.3648842362,
+       "break_even_batch1": 79165.96457056336,
+       "upper_bound": false
+      },
+      "local_vm": {
+       "op_error": 0.05075562925688991,
+       "level": ">8",
+       "fem_error": 0.08504553998221634,
+       "break_even": 276638.3648842362,
+       "break_even_batch1": 79165.96457056336,
+       "upper_bound": true
+      }
+     }
+    }
+   }
+  },
+  "X420_generated": {
+   "generation_s": 797.467024161946,
+   "fem_t": {
+    "2": 0.008691190392710268,
+    "3": 0.00923713988158852,
+    "4": 0.009806740703061223,
+    "6": 0.01095494048204273,
+    "8": 0.012431442807428538
+   },
+   "fem_t_batch1": {
+    "2": 0.011566569744091895,
+    "3": 0.015799568267539144,
+    "4": 0.020572677875558536,
+    "6": 0.02817946041468531,
+    "8": 0.02720479788258672
+   },
+   "operators": {
+    "deeponet": {
+     "train_s": 109.15399476699531,
+     "inf_s": 0.0006332937162369489,
+     "fixed_s": 906.6210189289413,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.003476562697456756,
+       "level": 6,
+       "fem_error": 0.0028540930022899562,
+       "break_even": 87836.8577708408,
+       "break_even_batch1": 32912.78343204138,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.02303823991834606,
+       "level": ">8",
+       "fem_error": 0.03290568736128052,
+       "break_even": 76844.34328820424,
+       "break_even_batch1": 34120.04880314938,
+       "upper_bound": true
+      },
+      "energy": {
+       "op_error": 0.006596488664412992,
+       "level": 3,
+       "fem_error": 0.0063682164799298115,
+       "break_even": 105373.9224882916,
+       "break_even_batch1": 59778.75554488744,
+       "upper_bound": false
+      },
+      "reaction": {
+       "op_error": 0.027870374795390996,
+       "level": 2,
+       "fem_error": 2.825408385515477e-15,
+       "break_even": 112513.3586753485,
+       "break_even_batch1": 82923.08879965375,
+       "upper_bound": false
+      },
+      "stress_L2": {
+       "op_error": 0.03128751027228928,
+       "level": 8,
+       "fem_error": 0.027616790615880744,
+       "break_even": 76844.34328820424,
+       "break_even_batch1": 34120.04880314938,
+       "upper_bound": false
+      },
+      "local_u": {
+       "op_error": 0.004012578948432286,
+       "level": 8,
+       "fem_error": 0.002659951027612348,
+       "break_even": 76844.34328820424,
+       "break_even_batch1": 34120.04880314938,
+       "upper_bound": false
+      },
+      "local_vm": {
+       "op_error": 0.0596717223376302,
+       "level": ">8",
+       "fem_error": 0.18432419559363517,
+       "break_even": 76844.34328820424,
+       "break_even_batch1": 34120.04880314938,
+       "upper_bound": true
+      }
+     }
+    },
+    "transolver_film": {
+     "train_s": 651.5754573260201,
+     "inf_s": 0.003774554328992963,
+     "fixed_s": 1449.0424814879661,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.0019358333910399587,
+       "level": 8,
+       "fem_error": 0.0012823467523371713,
+       "break_even": 167386.0631446911,
+       "break_even_batch1": 61844.960261444256,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.004767828227672969,
+       "level": ">8",
+       "fem_error": 0.03290568736128052,
+       "break_even": 167386.0631446911,
+       "break_even_batch1": 61844.960261444256,
+       "upper_bound": true
+      },
+      "energy": {
+       "op_error": 0.0030910209303583224,
+       "level": 6,
+       "fem_error": 0.0016001056984980178,
+       "break_even": 201805.64813669608,
+       "break_even_batch1": 59375.04845951789,
+       "upper_bound": false
+      },
+      "reaction": {
+       "op_error": 0.0063077310732446434,
+       "level": 2,
+       "fem_error": 2.825408385515477e-15,
+       "break_even": 294722.33915812615,
+       "break_even_batch1": 185965.04296951115,
+       "upper_bound": false
+      },
+      "stress_L2": {
+       "op_error": 0.007323769200907453,
+       "level": ">8",
+       "fem_error": 0.027616790615880744,
+       "break_even": 167386.0631446911,
+       "break_even_batch1": 61844.960261444256,
+       "upper_bound": true
+      },
+      "local_u": {
+       "op_error": 0.0019700765696232356,
+       "level": ">8",
+       "fem_error": 0.002659951027612348,
+       "break_even": 167386.0631446911,
+       "break_even_batch1": 61844.960261444256,
+       "upper_bound": true
+      },
+      "local_vm": {
+       "op_error": 0.013638697509189588,
+       "level": ">8",
+       "fem_error": 0.18432419559363517,
+       "break_even": 167386.0631446911,
+       "break_even_batch1": 61844.960261444256,
+       "upper_bound": true
+      }
+     }
+    }
+   }
+  },
+  "X651_generated": {
+   "generation_s": 796.1117609627545,
+   "fem_t": {
+    "2": 0.009936051908880472,
+    "3": 0.010424878587946296,
+    "4": 0.011030279099941254,
+    "6": 0.013705045101232827,
+    "8": 0.014998236112296582
+   },
+   "fem_t_batch1": {
+    "2": 0.012762952751169601,
+    "3": 0.017840420879009698,
+    "4": 0.024063205139504537,
+    "6": 0.02650580678600818,
+    "8": 0.028423718409612775
+   },
+   "operators": {
+    "deeponet": {
+     "train_s": 113.45479432761203,
+     "inf_s": 0.0006515355897136032,
+     "fixed_s": 909.5665552903665,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.005018405803645243,
+       "level": 6,
+       "fem_error": 0.0024893423629184057,
+       "break_even": 69679.84774421842,
+       "break_even_batch1": 35180.514213091614,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.06977999187027792,
+       "level": 4,
+       "fem_error": 0.06499514248862479,
+       "break_even": 87637.44420449751,
+       "break_even_batch1": 38850.99067180747,
+       "upper_bound": false
+      },
+      "energy": {
+       "status": "operator not finite",
+       "nonfinite_share": 0.15
+      },
+      "reaction": {
+       "status": "operator not finite",
+       "nonfinite_share": 0.1
+      },
+      "stress_L2": {
+       "op_error": 0.09908349039545321,
+       "level": 2,
+       "fem_error": 0.09468851432254394,
+       "break_even": 97965.96010205353,
+       "break_even_batch1": 75099.92787508122,
+       "upper_bound": false
+      },
+      "local_u": {
+       "op_error": 0.006632713707961489,
+       "level": 6,
+       "fem_error": 0.004266916447009963,
+       "break_even": 69679.84774421842,
+       "break_even_batch1": 35180.514213091614,
+       "upper_bound": false
+      },
+      "local_vm": {
+       "op_error": 0.3130728994423117,
+       "level": 2,
+       "fem_error": 0.3050726256133883,
+       "break_even": 97965.96010205353,
+       "break_even_batch1": 75099.92787508122,
+       "upper_bound": false
+      }
+     }
+    },
+    "transolver_film": {
+     "train_s": 672.1199683455052,
+     "inf_s": 0.003820688393898308,
+     "fixed_s": 1468.2317293082597,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.002388830520884238,
+       "level": 8,
+       "fem_error": 0.001118935544928671,
+       "break_even": 131355.4427409463,
+       "break_even_batch1": 59676.86615715502,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.00888672081761175,
+       "level": ">8",
+       "fem_error": 0.023117240994049413,
+       "break_even": 131355.4427409463,
+       "break_even_batch1": 59676.86615715502,
+       "upper_bound": true
+      },
+      "energy": {
+       "op_error": 0.004354684364400932,
+       "level": 4,
+       "fem_error": 0.0026753561995421235,
+       "break_even": 203649.8033206816,
+       "break_even_batch1": 72532.07433443023,
+       "upper_bound": false
+      },
+      "reaction": {
+       "op_error": 0.015224869437923467,
+       "level": 2,
+       "fem_error": 5.138137097842584e-15,
+       "break_even": 240089.03570674194,
+       "break_even_batch1": 164190.15035206208,
+       "upper_bound": false
+      },
+      "stress_L2": {
+       "op_error": 0.013801439572493709,
+       "level": ">8",
+       "fem_error": 0.021353007126887202,
+       "break_even": 131355.4427409463,
+       "break_even_batch1": 59676.86615715502,
+       "upper_bound": true
+      },
+      "local_u": {
+       "op_error": 0.0027515764476655725,
+       "level": 8,
+       "fem_error": 0.0019597997824393485,
+       "break_even": 131355.4427409463,
+       "break_even_batch1": 59676.86615715502,
+       "upper_bound": false
+      },
+      "local_vm": {
+       "op_error": 0.02517889310802702,
+       "level": ">8",
+       "fem_error": 0.08402380808878997,
+       "break_even": 131355.4427409463,
+       "break_even_batch1": 59676.86615715502,
+       "upper_bound": true
+      }
+     }
+    }
+   }
+  },
+  "X730_generated": {
+   "generation_s": 812.5889940341003,
+   "fem_t": {
+    "2": 0.012711634766310454,
+    "3": 0.013360992586240173,
+    "4": 0.014117792202159762,
+    "6": 0.01570163299329579,
+    "8": 0.017329794401302934
+   },
+   "fem_t_batch1": {
+    "2": 0.015570805666761266,
+    "3": 0.02129162268506156,
+    "4": 0.03072628989401791,
+    "6": 0.03204720998182893,
+    "8": 0.03471539453603327
+   },
+   "operators": {
+    "deeponet": {
+     "train_s": 167.77664645016193,
+     "inf_s": 0.0009065998718142509,
+     "fixed_s": 980.3656404842623,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.005276045381167181,
+       "level": 6,
+       "fem_error": 0.003455078715303755,
+       "break_even": 66263.15956405853,
+       "break_even_batch1": 31481.902153515646,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.06328784978409853,
+       "level": 6,
+       "fem_error": 0.05788021376910842,
+       "break_even": 66263.15956405853,
+       "break_even_batch1": 31481.902153515646,
+       "upper_bound": false
+      },
+      "energy": {
+       "op_error": 0.012499761346974945,
+       "level": 3,
+       "fem_error": 0.007835174468536151,
+       "break_even": 78716.4547452165,
+       "break_even_batch1": 48092.447551599835,
+       "upper_bound": false
+      },
+      "reaction": {
+       "op_error": 0.05343069606048408,
+       "level": 2,
+       "fem_error": 3.519087415305566e-15,
+       "break_even": 83046.39920559089,
+       "break_even_batch1": 66854.32911900869,
+       "upper_bound": false
+      },
+      "stress_L2": {
+       "op_error": 0.08888116907193719,
+       "level": 3,
+       "fem_error": 0.0834647600011443,
+       "break_even": 78716.4547452165,
+       "break_even_batch1": 48092.447551599835,
+       "upper_bound": false
+      },
+      "local_u": {
+       "op_error": 0.006898907626843251,
+       "level": 6,
+       "fem_error": 0.005856654378877791,
+       "break_even": 66263.15956405853,
+       "break_even_batch1": 31481.902153515646,
+       "upper_bound": false
+      },
+      "local_vm": {
+       "op_error": 1.788037224211184,
+       "level": 2,
+       "fem_error": 0.5836370526795631,
+       "break_even": 83046.39920559089,
+       "break_even_batch1": 66854.32911900869,
+       "upper_bound": false
+      }
+     }
+    },
+    "transolver_film": {
+     "train_s": 1083.4486882518977,
+     "inf_s": 0.009332888713106512,
+     "fixed_s": 1896.037682285998,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.0016827983599519373,
+       "level": ">8",
+       "fem_error": 0.002006580439364924,
+       "break_even": 237096.41656579546,
+       "break_even_batch1": 74698.60129307648,
+       "upper_bound": true
+      },
+      "rel_H1": {
+       "op_error": 0.009920009700741953,
+       "level": ">8",
+       "fem_error": 0.043413890720832515,
+       "break_even": 237096.41656579546,
+       "break_even_batch1": 74698.60129307648,
+       "upper_bound": true
+      },
+      "energy": {
+       "op_error": 0.0026349878247582804,
+       "level": 6,
+       "fem_error": 0.0024130926502470298,
+       "break_even": 297709.81513323507,
+       "break_even_batch1": 83473.22642199477,
+       "upper_bound": false
+      },
+      "reaction": {
+       "op_error": 0.01923011480593228,
+       "level": 2,
+       "fem_error": 3.519087415305566e-15,
+       "break_even": 561166.0812709066,
+       "break_even_batch1": 303953.6589494226,
+       "upper_bound": false
+      },
+      "stress_L2": {
+       "op_error": 0.014913905414644702,
+       "level": ">8",
+       "fem_error": 0.038180595844751676,
+       "break_even": 237096.41656579546,
+       "break_even_batch1": 74698.60129307648,
+       "upper_bound": true
+      },
+      "local_u": {
+       "op_error": 0.0019445353747135122,
+       "level": ">8",
+       "fem_error": 0.004007788686675617,
+       "break_even": 237096.41656579546,
+       "break_even_batch1": 74698.60129307648,
+       "upper_bound": true
+      },
+      "local_vm": {
+       "op_error": 0.25015594978744427,
+       "level": ">8",
+       "fem_error": 0.3096033007827989,
+       "break_even": 237096.41656579546,
+       "break_even_batch1": 74698.60129307648,
+       "upper_bound": true
+      }
+     }
+    }
+   }
+  },
+  "X748_generated": {
+   "generation_s": 644.6702498807572,
+   "fem_t": {
+    "2": 0.01450908420374617,
+    "3": 0.015456686099059879,
+    "4": 0.01582280150614679,
+    "6": 0.016975500399712472,
+    "8": 0.018382045498583466
+   },
+   "fem_t_batch1": {
+    "2": 0.017284466794485018,
+    "3": 0.022481375904236402,
+    "4": 0.027550277119088504,
+    "6": 0.03633129628142342,
+    "8": 0.0404941244982183
+   },
+   "operators": {
+    "deeponet": {
+     "train_s": 172.2173768344801,
+     "inf_s": 0.0010122352861799298,
+     "fixed_s": 816.8876267152373,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.0038202678688285504,
+       "level": 3,
+       "fem_error": 0.0036770044319757596,
+       "break_even": 56553.73383852213,
+       "break_even_batch1": 38049.386384297075,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.012320850482777538,
+       "level": 3,
+       "fem_error": 0.0074002919637033635,
+       "break_even": 56553.73383852213,
+       "break_even_batch1": 38049.386384297075,
+       "upper_bound": false
+      },
+      "energy": {
+       "status": "operator not finite",
+       "nonfinite_share": 0.15
+      },
+      "reaction": {
+       "status": "operator not finite",
+       "nonfinite_share": 0.15
+      },
+      "stress_L2": {
+       "op_error": 0.153943203734876,
+       "level": 2,
+       "fem_error": 0.09381745704882066,
+       "break_even": 60524.32176610146,
+       "break_even_batch1": 50201.32772191146,
+       "upper_bound": false
+      },
+      "local_u": {
+       "op_error": 0.004449060661249836,
+       "level": 3,
+       "fem_error": 0.003981978289941996,
+       "break_even": 56553.73383852213,
+       "break_even_batch1": 38049.386384297075,
+       "upper_bound": false
+      },
+      "local_vm": {
+       "op_error": 0.2929390494075189,
+       "level": 3,
+       "fem_error": 0.24889013093306595,
+       "break_even": 56553.73383852213,
+       "break_even_batch1": 38049.386384297075,
+       "upper_bound": false
+      }
+     }
+    },
+    "transolver_film": {
+     "train_s": 1066.8338052229956,
+     "inf_s": 0.007318505184957758,
+     "fixed_s": 1711.5040551037528,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.002348338971271407,
+       "level": 4,
+       "fem_error": 0.0018021025788853094,
+       "break_even": 201251.69566815588,
+       "break_even_batch1": 84594.86695856169,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.004783296621724775,
+       "level": 6,
+       "fem_error": 0.002941475499961358,
+       "break_even": 177229.4608253282,
+       "break_even_batch1": 58991.361755341364,
+       "upper_bound": false
+      },
+      "energy": {
+       "op_error": 0.003904657992063837,
+       "level": 3,
+       "fem_error": 0.003691055535788713,
+       "break_even": 210305.48142988555,
+       "break_even_batch1": 112874.67174192035,
+       "upper_bound": false
+      },
+      "reaction": {
+       "op_error": 0.5129698353308603,
+       "level": 2,
+       "fem_error": 6.441187504665213e-14,
+       "break_even": 238020.33892287794,
+       "break_even_batch1": 171734.96368555032,
+       "upper_bound": false
+      },
+      "stress_L2": {
+       "op_error": 0.05635413751711982,
+       "level": 4,
+       "fem_error": 0.042531992781602905,
+       "break_even": 201251.69566815588,
+       "break_even_batch1": 84594.86695856169,
+       "upper_bound": false
+      },
+      "local_u": {
+       "op_error": 0.0023848356071844955,
+       "level": 4,
+       "fem_error": 0.0023041026797556447,
+       "break_even": 201251.69566815588,
+       "break_even_batch1": 84594.86695856169,
+       "upper_bound": false
+      },
+      "local_vm": {
+       "op_error": 0.26085990565707534,
+       "level": 3,
+       "fem_error": 0.24889013093306595,
+       "break_even": 210305.48142988555,
+       "break_even_batch1": 112874.67174192035,
+       "upper_bound": false
+      }
+     }
+    }
+   }
+  },
+  "X762_generated": {
+   "generation_s": 1011.8811927763745,
+   "fem_t": {
+    "2": 0.014767989295069128,
+    "3": 0.015904359903652222,
+    "4": 0.016380278405267745,
+    "6": 0.01869519850006327,
+    "8": 0.020564905798528342
+   },
+   "fem_t_batch1": {
+    "2": 0.015538502989026407,
+    "3": 0.023306266443493467,
+    "4": 0.03117418113268084,
+    "6": 0.03775942451320589,
+    "8": 0.04034452401101589
+   },
+   "operators": {
+    "deeponet": {
+     "train_s": 192.41005883546313,
+     "inf_s": 0.0010024695948231965,
+     "fixed_s": 1204.2912516118377,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.006378780769518875,
+       "level": 6,
+       "fem_error": 0.002488330392321156,
+       "break_even": 68067.01544243757,
+       "break_even_batch1": 32763.62947599759,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.07886512861614983,
+       "level": 4,
+       "fem_error": 0.057392149589088025,
+       "break_even": 78313.57942191919,
+       "break_even_batch1": 39914.581912291105,
+       "upper_bound": false
+      },
+      "energy": {
+       "status": "operator not finite",
+       "nonfinite_share": 0.5
+      },
+      "reaction": {
+       "status": "operator not finite",
+       "nonfinite_share": 0.15
+      },
+      "stress_L2": {
+       "op_error": 0.1664316387099419,
+       "level": 2,
+       "fem_error": 0.11121127216942135,
+       "break_even": 87486.07229048695,
+       "break_even_batch1": 82848.684985279,
+       "upper_bound": false
+      },
+      "local_u": {
+       "op_error": 0.012943712429969454,
+       "level": 4,
+       "fem_error": 0.010637154195007771,
+       "break_even": 78313.57942191919,
+       "break_even_batch1": 39914.581912291105,
+       "upper_bound": false
+      },
+      "local_vm": {
+       "op_error": 0.4638470011761715,
+       "level": 2,
+       "fem_error": 0.4177333226643317,
+       "break_even": 87486.07229048695,
+       "break_even_batch1": 82848.684985279,
+       "upper_bound": false
+      }
+     }
+    },
+    "transolver_film": {
+     "train_s": 1219.8249637999688,
+     "inf_s": 0.010180368053261191,
+     "fixed_s": 2231.7061565763433,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.0018407066495708078,
+       "level": 8,
+       "fem_error": 0.0010628240085624355,
+       "break_even": 214906.64402404084,
+       "break_even_batch1": 73985.36725847318,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.008491274916803055,
+       "level": ">8",
+       "fem_error": 0.0205997073780393,
+       "break_even": 214906.64402404084,
+       "break_even_batch1": 73985.36725847318,
+       "upper_bound": true
+      },
+      "energy": {
+       "op_error": 0.002549505711627513,
+       "level": 6,
+       "fem_error": 0.000936881906195992,
+       "break_even": 262096.37062291786,
+       "break_even_batch1": 80920.32299283448,
+       "upper_bound": false
+      },
+      "reaction": {
+       "op_error": 0.016187583978447644,
+       "level": 2,
+       "fem_error": 6.190824296481437e-15,
+       "break_even": 486462.5998847389,
+       "break_even_batch1": 416508.01693698385,
+       "upper_bound": false
+      },
+      "stress_L2": {
+       "op_error": 0.015334201549438481,
+       "level": ">8",
+       "fem_error": 0.021906181638113347,
+       "break_even": 214906.64402404084,
+       "break_even_batch1": 73985.36725847318,
+       "upper_bound": true
+      },
+      "local_u": {
+       "op_error": 0.0025174673732468534,
+       "level": 8,
+       "fem_error": 0.0015842759462611523,
+       "break_even": 214906.64402404084,
+       "break_even_batch1": 73985.36725847318,
+       "upper_bound": false
+      },
+      "local_vm": {
+       "op_error": 0.021991079460312677,
+       "level": ">8",
+       "fem_error": 0.07711049005120485,
+       "break_even": 214906.64402404084,
+       "break_even_batch1": 73985.36725847318,
+       "upper_bound": true
+      }
+     }
+    }
+   }
+  },
+  "X812_generated": {
+   "generation_s": 867.6444632364437,
+   "fem_t": {
+    "2": 0.011000495916232467,
+    "3": 0.01153501053340733,
+    "4": 0.012134332489222289,
+    "6": 0.013575028488412499,
+    "8": 0.015229203971102834
+   },
+   "fem_t_batch1": {
+    "2": 0.014357999950233433,
+    "3": 0.018519913363787863,
+    "4": 0.02313152141869068,
+    "6": 0.03020521770231426,
+    "8": 0.03447876675054431
+   },
+   "operators": {
+    "deeponet": {
+     "train_s": 171.9917593365535,
+     "inf_s": 0.0008688398636877536,
+     "fixed_s": 1039.6362225729972,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.0032016440089936036,
+       "level": 8,
+       "fem_error": 0.001304457326002492,
+       "break_even": 72396.22998390225,
+       "break_even_batch1": 30932.415475725295,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.023135316897081024,
+       "level": ">8",
+       "fem_error": 0.027860284289058783,
+       "break_even": 72396.22998390225,
+       "break_even_batch1": 30932.415475725295,
+       "upper_bound": true
+      },
+      "energy": {
+       "op_error": 0.00577039996171045,
+       "level": 4,
+       "fem_error": 0.0034804866139934955,
+       "break_even": 92285.02091568921,
+       "break_even_batch1": 46698.60726365946,
+       "upper_bound": false
+      },
+      "reaction": {
+       "op_error": 0.018199696592447672,
+       "level": 2,
+       "fem_error": 4.233984980640212e-15,
+       "break_even": 102612.6644233918,
+       "break_even_batch1": 77071.97600908809,
+       "upper_bound": false
+      },
+      "stress_L2": {
+       "op_error": 0.03300061656311239,
+       "level": 8,
+       "fem_error": 0.02480269206726298,
+       "break_even": 72396.22998390225,
+       "break_even_batch1": 30932.415475725295,
+       "upper_bound": false
+      },
+      "local_u": {
+       "op_error": 0.0038276976135861764,
+       "level": 8,
+       "fem_error": 0.002175806407004883,
+       "break_even": 72396.22998390225,
+       "break_even_batch1": 30932.415475725295,
+       "upper_bound": false
+      },
+      "local_vm": {
+       "op_error": 0.06676972414808383,
+       "level": ">8",
+       "fem_error": 0.1703387590065744,
+       "break_even": 72396.22998390225,
+       "break_even_batch1": 30932.415475725295,
+       "upper_bound": true
+      }
+     }
+    },
+    "transolver_film": {
+     "train_s": 1135.368085014401,
+     "inf_s": 0.01041173457633704,
+     "fixed_s": 2003.0125482508447,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.0015553891421291278,
+       "level": 8,
+       "fem_error": 0.001304457326002492,
+       "break_even": 415781.06348265096,
+       "break_even_batch1": 83226.4042260051,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.005321701612672945,
+       "level": ">8",
+       "fem_error": 0.027860284289058783,
+       "break_even": 415781.06348265096,
+       "break_even_batch1": 83226.4042260051,
+       "upper_bound": true
+      },
+      "energy": {
+       "op_error": 0.0028040383390013626,
+       "level": 6,
+       "fem_error": 0.001419325345296853,
+       "break_even": 633204.6923002023,
+       "break_even_batch1": 101195.55691651186,
+       "upper_bound": false
+      },
+      "reaction": {
+       "op_error": 0.004974487354673304,
+       "level": 2,
+       "fem_error": 4.233984980640212e-15,
+       "break_even": 3402078.9282913976,
+       "break_even_batch1": 507571.680683285,
+       "upper_bound": false
+      },
+      "stress_L2": {
+       "op_error": 0.00821670584667934,
+       "level": ">8",
+       "fem_error": 0.02480269206726298,
+       "break_even": 415781.06348265096,
+       "break_even_batch1": 83226.4042260051,
+       "upper_bound": true
+      },
+      "local_u": {
+       "op_error": 0.0016982549702342527,
+       "level": ">8",
+       "fem_error": 0.002175806407004883,
+       "break_even": 415781.06348265096,
+       "break_even_batch1": 83226.4042260051,
+       "upper_bound": true
+      },
+      "local_vm": {
+       "op_error": 0.014743754432245746,
+       "level": ">8",
+       "fem_error": 0.1703387590065744,
+       "break_even": 415781.06348265096,
+       "break_even_batch1": 83226.4042260051,
+       "upper_bound": true
+      }
+     }
+    }
+   }
+  },
+  "X908_generated": {
+   "generation_s": 262.487619868014,
+   "fem_t": {
+    "2": 0.010085171996615827,
+    "3": 0.010594299202784896,
+    "4": 0.011088799987919628,
+    "6": 0.012272288394160568,
+    "8": 0.01371560748666525
+   },
+   "fem_t_batch1": {
+    "2": 0.012771638317240609,
+    "3": 0.017022588548974857,
+    "4": 0.020574588095769286,
+    "6": 0.025100065465085208,
+    "8": 0.02709962227381766
+   },
+   "operators": {
+    "deeponet": {
+     "train_s": 97.17562437942252,
+     "inf_s": 0.0004959808080457151,
+     "fixed_s": 359.6632442474365,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.004051419491163371,
+       "level": 4,
+       "fem_error": 0.002012342395311115,
+       "break_even": 33953.496056157324,
+       "break_even_batch1": 17912.758544131753,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.02097563339646156,
+       "level": 2,
+       "fem_error": 0.01919516363807801,
+       "break_even": 37507.151247139496,
+       "break_even_batch1": 29298.898570446127,
+       "upper_bound": false
+      },
+      "energy": {
+       "op_error": 0.009961183269068707,
+       "level": 3,
+       "fem_error": 0.004576181239047408,
+       "break_even": 35616.15213428076,
+       "break_even_batch1": 21762.67809374508,
+       "upper_bound": false
+      },
+      "reaction": {
+       "op_error": 0.2779031532068847,
+       "level": 2,
+       "fem_error": 3.042842842899851e-14,
+       "break_even": 37507.151247139496,
+       "break_even_batch1": 29298.898570446127,
+       "upper_bound": false
+      },
+      "stress_L2": {
+       "op_error": 0.13742444461877282,
+       "level": 2,
+       "fem_error": 0.09269976114013743,
+       "break_even": 37507.151247139496,
+       "break_even_batch1": 29298.898570446127,
+       "upper_bound": false
+      },
+      "local_u": {
+       "op_error": 0.0059261537757476,
+       "level": 3,
+       "fem_error": 0.0054713292563448816,
+       "break_even": 35616.15213428076,
+       "break_even_batch1": 21762.67809374508,
+       "upper_bound": false
+      },
+      "local_vm": {
+       "op_error": 0.24484222206818035,
+       "level": 3,
+       "fem_error": 0.2042607179998573,
+       "break_even": 35616.15213428076,
+       "break_even_batch1": 21762.67809374508,
+       "upper_bound": false
+      }
+     }
+    },
+    "transolver_film": {
+     "train_s": 632.6992448578821,
+     "inf_s": 0.003458693448919803,
+     "fixed_s": 895.1868647258962,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.0018559794525800169,
+       "level": 6,
+       "fem_error": 0.0008070764404153524,
+       "break_even": 101568.8683548234,
+       "break_even_batch1": 41364.60775486973,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.0037756394288386433,
+       "level": 8,
+       "fem_error": 0.0033424179842952797,
+       "break_even": 87276.43240760411,
+       "break_even_batch1": 37865.976897790686,
+       "upper_bound": false
+      },
+      "energy": {
+       "op_error": 0.0034053499777800256,
+       "level": 4,
+       "fem_error": 0.001917350906952712,
+       "break_even": 117322.98365040125,
+       "break_even_batch1": 52301.49420735497,
+       "upper_bound": false
+      },
+      "reaction": {
+       "op_error": 0.3257133980912347,
+       "level": 2,
+       "fem_error": 3.042842842899851e-14,
+       "break_even": 135092.3961018701,
+       "break_even_batch1": 96122.85666706681,
+       "upper_bound": false
+      },
+      "stress_L2": {
+       "op_error": 0.04062508031236882,
+       "level": 6,
+       "fem_error": 0.031135607963642294,
+       "break_even": 101568.8683548234,
+       "break_even_batch1": 41364.60775486973,
+       "upper_bound": false
+      },
+      "local_u": {
+       "op_error": 0.0019552583147036916,
+       "level": 6,
+       "fem_error": 0.0012733350681075329,
+       "break_even": 101568.8683548234,
+       "break_even_batch1": 41364.60775486973,
+       "upper_bound": false
+      },
+      "local_vm": {
+       "op_error": 0.07903400568749207,
+       "level": ">8",
+       "fem_error": 0.11360744519607194,
+       "break_even": 87276.43240760411,
+       "break_even_batch1": 37865.976897790686,
+       "upper_bound": true
+      }
+     }
+    }
+   }
+  },
+  "X950_generated": {
+   "generation_s": 974.9045692509972,
+   "fem_t": {
+    "2": 0.011143554700538516,
+    "3": 0.011911081103608012,
+    "4": 0.012406450300477444,
+    "6": 0.014027884183451533,
+    "8": 0.01534412580076605
+   },
+   "fem_t_batch1": {
+    "2": 0.011143554700538516,
+    "3": 0.0197484801368167,
+    "4": 0.024553204770199955,
+    "6": 0.026834220602177085,
+    "8": 0.029262462491169573
+   },
+   "operators": {
+    "deeponet": {
+     "train_s": 110.12767743691802,
+     "inf_s": 0.0006449373555369674,
+     "fixed_s": 1085.0322466879152,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.006973815889889582,
+       "level": 6,
+       "fem_error": 0.0038202348765607685,
+       "break_even": 81075.73471223253,
+       "break_even_batch1": 41430.39106757977,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.08682793186758606,
+       "level": 4,
+       "fem_error": 0.0726140394089058,
+       "break_even": 92252.77834299968,
+       "break_even_batch1": 45383.13997702998,
+       "upper_bound": false
+      },
+      "energy": {
+       "status": "operator not finite",
+       "nonfinite_share": 0.75
+      },
+      "reaction": {
+       "status": "operator not finite",
+       "nonfinite_share": 0.25
+      },
+      "stress_L2": {
+       "op_error": 0.27760092812118947,
+       "level": 2,
+       "fem_error": 0.171861775108397,
+       "break_even": 103350.01372390291,
+       "break_even_batch1": 103350.01372390291,
+       "upper_bound": false
+      },
+      "local_u": {
+       "op_error": 0.014032108881031038,
+       "level": 6,
+       "fem_error": 0.005398202013191901,
+       "break_even": 81075.73471223253,
+       "break_even_batch1": 41430.39106757977,
+       "upper_bound": false
+      },
+      "local_vm": {
+       "op_error": 0.49656577953556696,
+       "level": 2,
+       "fem_error": 0.4677197799760176,
+       "break_even": 103350.01372390291,
+       "break_even_batch1": 103350.01372390291,
+       "upper_bound": false
+      }
+     }
+    },
+    "transolver_film": {
+     "train_s": 636.0553579269908,
+     "inf_s": 0.0037779558566398918,
+     "fixed_s": 1610.959927177988,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.0025839503105660067,
+       "level": 8,
+       "fem_error": 0.0015391190778188007,
+       "break_even": 139282.05576783078,
+       "break_even_batch1": 63213.30643282898,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.009339422685653244,
+       "level": ">8",
+       "fem_error": 0.02294202772647603,
+       "break_even": 139282.05576783078,
+       "break_even_batch1": 63213.30643282898,
+       "upper_bound": true
+      },
+      "energy": {
+       "op_error": 0.0028012981071029526,
+       "level": 6,
+       "fem_error": 0.0017472934083309708,
+       "break_even": 157167.9211613664,
+       "break_even_batch1": 69870.81146740423,
+       "upper_bound": false
+      },
+      "reaction": {
+       "op_error": 0.021457425672502844,
+       "level": 2,
+       "fem_error": 6.1030431174029225e-15,
+       "break_even": 218714.04638231752,
+       "break_even_batch1": 218714.04638231752,
+       "upper_bound": false
+      },
+      "stress_L2": {
+       "op_error": 0.01999343845706823,
+       "level": ">8",
+       "fem_error": 0.02838483751401453,
+       "break_even": 139282.05576783078,
+       "break_even_batch1": 63213.30643282898,
+       "upper_bound": true
+      },
+      "local_u": {
+       "op_error": 0.0031580816144886462,
+       "level": 8,
+       "fem_error": 0.002230101607533755,
+       "break_even": 139282.05576783078,
+       "break_even_batch1": 63213.30643282898,
+       "upper_bound": false
+      },
+      "local_vm": {
+       "op_error": 0.022208526113532502,
+       "level": ">8",
+       "fem_error": 0.07729620773515887,
+       "break_even": 139282.05576783078,
+       "break_even_batch1": 63213.30643282898,
+       "upper_bound": true
+      }
+     }
+    }
+   }
+  },
+  "X965_generated": {
+   "generation_s": 261.57822574535385,
+   "fem_t": {
+    "2": 0.010972184129059315,
+    "3": 0.011627778597176074,
+    "4": 0.012272313190624117,
+    "6": 0.013942218013107776,
+    "8": 0.015900745801627637
+   },
+   "fem_t_batch1": {
+    "2": 0.013736154159737958,
+    "3": 0.018661259673535824,
+    "4": 0.02586037681127588,
+    "6": 0.029737145733088256,
+    "8": 0.03371404362842441
+   },
+   "operators": {
+    "deeponet": {
+     "train_s": 147.09189436445013,
+     "inf_s": 0.0008635991951450705,
+     "fixed_s": 408.670120109804,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.0029801425419495784,
+       "level": 6,
+       "fem_error": 0.001225760111267912,
+       "break_even": 31247.192520705612,
+       "break_even_batch1": 14153.790202833728,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.021959929121861,
+       "level": 8,
+       "fem_error": 0.019638670822673128,
+       "break_even": 27177.371532284247,
+       "break_even_batch1": 12440.322411461755,
+       "upper_bound": false
+      },
+      "energy": {
+       "op_error": 0.005609245357110404,
+       "level": 3,
+       "fem_error": 0.004211342529964875,
+       "break_even": 37965.74776825955,
+       "break_even_batch1": 22962.013496436557,
+       "upper_bound": false
+      },
+      "reaction": {
+       "op_error": 0.016521345016422065,
+       "level": 2,
+       "fem_error": 2.68843260693217e-15,
+       "break_even": 40428.024573322626,
+       "break_even_batch1": 31747.397562790575,
+       "upper_bound": false
+      },
+      "stress_L2": {
+       "op_error": 0.02768899057418451,
+       "level": 8,
+       "fem_error": 0.01849667675676346,
+       "break_even": 27177.371532284247,
+       "break_even_batch1": 12440.322411461755,
+       "upper_bound": false
+      },
+      "local_u": {
+       "op_error": 0.003789537460534363,
+       "level": 6,
+       "fem_error": 0.002588025694811505,
+       "break_even": 31247.192520705612,
+       "break_even_batch1": 14153.790202833728,
+       "upper_bound": false
+      },
+      "local_vm": {
+       "op_error": 0.05163657436516754,
+       "level": ">8",
+       "fem_error": 0.09161169161962146,
+       "break_even": 27177.371532284247,
+       "break_even_batch1": 12440.322411461755,
+       "upper_bound": true
+      }
+     }
+    },
+    "transolver_film": {
+     "train_s": 920.4652171342168,
+     "inf_s": 0.004928523465059698,
+     "fixed_s": 1182.0434428795706,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.0015621270982613723,
+       "level": 6,
+       "fem_error": 0.001225760111267912,
+       "break_even": 131138.61764214575,
+       "break_even_batch1": 47646.47670108215,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.005434870579310983,
+       "level": ">8",
+       "fem_error": 0.019638670822673128,
+       "break_even": 107730.5405068294,
+       "break_even_batch1": 41063.82084364609,
+       "upper_bound": true
+      },
+      "energy": {
+       "op_error": 0.003090430381036918,
+       "level": 4,
+       "fem_error": 0.0018599551604067486,
+       "break_even": 160958.23642182548,
+       "break_even_batch1": 56471.03595311816,
+       "upper_bound": false
+      },
+      "reaction": {
+       "op_error": 0.004099587668871642,
+       "level": 2,
+       "fem_error": 2.68843260693217e-15,
+       "break_even": 195584.01912282573,
+       "break_even_batch1": 134206.74456682024,
+       "upper_bound": false
+      },
+      "stress_L2": {
+       "op_error": 0.007658013387283629,
+       "level": ">8",
+       "fem_error": 0.01849667675676346,
+       "break_even": 107730.5405068294,
+       "break_even_batch1": 41063.82084364609,
+       "upper_bound": true
+      },
+      "local_u": {
+       "op_error": 0.0016794693687015208,
+       "level": 8,
+       "fem_error": 0.0011533108652643002,
+       "break_even": 107730.5405068294,
+       "break_even_batch1": 41063.82084364609,
+       "upper_bound": false
+      },
+      "local_vm": {
+       "op_error": 0.0165738829305207,
+       "level": ">8",
+       "fem_error": 0.09161169161962146,
+       "break_even": 107730.5405068294,
+       "break_even_batch1": 41063.82084364609,
+       "upper_bound": true
+      }
+     }
+    }
+   }
+  },
+  "X987_generated": {
+   "generation_s": 1388.2151982090436,
+   "fem_t": {
+    "2": 0.016969245194923134,
+    "3": 0.01807719689095393,
+    "4": 0.019103350292425603,
+    "6": 0.02103319619782269,
+    "8": 0.023530079005286097
+   },
+   "fem_t_batch1": {
+    "2": 0.022556139764169023,
+    "3": 0.03175459266640246,
+    "4": 0.03785071360180155,
+    "6": 0.04103733982192352,
+    "8": 0.047093809698708355
+   },
+   "operators": {
+    "deeponet": {
+     "train_s": 195.1941573205404,
+     "inf_s": 0.001017243240494281,
+     "fixed_s": 1583.409355529584,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.006710419379209631,
+       "level": 6,
+       "fem_error": 0.0038241575607127548,
+       "break_even": 79107.3679532132,
+       "break_even_batch1": 39565.355678435386,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.08573090707180356,
+       "level": 4,
+       "fem_error": 0.07430013501898412,
+       "break_even": 87548.37903939643,
+       "break_even_batch1": 42988.329364504294,
+       "upper_bound": false
+      },
+      "energy": {
+       "status": "operator not finite",
+       "nonfinite_share": 0.65
+      },
+      "reaction": {
+       "status": "operator not finite",
+       "nonfinite_share": 0.3
+      },
+      "stress_L2": {
+       "op_error": 0.1888919342318368,
+       "level": 2,
+       "fem_error": 0.1467069648183384,
+       "break_even": 99260.85516119012,
+       "break_even_batch1": 73513.94969510904,
+       "upper_bound": false
+      },
+      "local_u": {
+       "op_error": 0.011610247413246639,
+       "level": 6,
+       "fem_error": 0.005126063359142884,
+       "break_even": 79107.3679532132,
+       "break_even_batch1": 39565.355678435386,
+       "upper_bound": false
+      },
+      "local_vm": {
+       "op_error": 0.4911963147003847,
+       "level": 2,
+       "fem_error": 0.4702643353136565,
+       "break_even": 99260.85516119012,
+       "break_even_batch1": 73513.94969510904,
+       "upper_bound": false
+      }
+     }
+    },
+    "transolver_film": {
+     "train_s": 1322.644310779986,
+     "inf_s": 0.012979422754142433,
+     "fixed_s": 2710.8595089890296,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.0024445957787210546,
+       "level": 8,
+       "fem_error": 0.002025813659601571,
+       "break_even": 256937.52544493898,
+       "break_even_batch1": 79463.820158751,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.011266030564618532,
+       "level": ">8",
+       "fem_error": 0.030422021264066623,
+       "break_even": 256937.52544493898,
+       "break_even_batch1": 79463.820158751,
+       "upper_bound": true
+      },
+      "energy": {
+       "op_error": 0.004198659850772261,
+       "level": 6,
+       "fem_error": 0.0022486461714964117,
+       "break_even": 336594.9548923832,
+       "break_even_batch1": 96616.56289168772,
+       "upper_bound": false
+      },
+      "reaction": {
+       "op_error": 0.013682413314622313,
+       "level": 2,
+       "fem_error": 7.649235337363686e-15,
+       "break_even": 679443.6467349628,
+       "break_even_batch1": 283067.72625220375,
+       "upper_bound": false
+      },
+      "stress_L2": {
+       "op_error": 0.022469877193323752,
+       "level": ">8",
+       "fem_error": 0.04188762170810457,
+       "break_even": 256937.52544493898,
+       "break_even_batch1": 79463.820158751,
+       "upper_bound": true
+      },
+      "local_u": {
+       "op_error": 0.00338809995006217,
+       "level": 8,
+       "fem_error": 0.0028942949050421796,
+       "break_even": 256937.52544493898,
+       "break_even_batch1": 79463.820158751,
+       "upper_bound": false
+      },
+      "local_vm": {
+       "op_error": 0.045116746141513404,
+       "level": ">8",
+       "fem_error": 0.26309554437824934,
+       "break_even": 256937.52544493898,
+       "break_even_batch1": 79463.820158751,
+       "upper_bound": true
+      }
+     }
+    }
+   }
+  },
+  "X992_generated": {
+   "generation_s": 1431.3132812893018,
+   "fem_t": {
+    "2": 0.014857655100058764,
+    "3": 0.01592483010608703,
+    "4": 0.016895488696172835,
+    "6": 0.019264608505181968,
+    "8": 0.021480824204627425
+   },
+   "fem_t_batch1": {
+    "2": 0.018372653880053096,
+    "3": 0.026671843331617612,
+    "4": 0.03691196038853377,
+    "6": 0.040241278416942805,
+    "8": 0.04459827441023663
+   },
+   "operators": {
+    "deeponet": {
+     "train_s": 199.47175002557924,
+     "inf_s": 0.0009749685821589082,
+     "fixed_s": 1630.785031314881,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.007799685540086801,
+       "level": 6,
+       "fem_error": 0.0025957253027933456,
+       "break_even": 89164.41429019296,
+       "break_even_batch1": 41531.405374646565,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.08588651977658752,
+       "level": 4,
+       "fem_error": 0.05943079091608612,
+       "break_even": 102432.89915380301,
+       "break_even_batch1": 45379.007795126476,
+       "upper_bound": false
+      },
+      "energy": {
+       "status": "operator not finite",
+       "nonfinite_share": 0.65
+      },
+      "reaction": {
+       "status": "operator not finite",
+       "nonfinite_share": 0.1
+      },
+      "stress_L2": {
+       "op_error": 0.22444323097647775,
+       "level": 2,
+       "fem_error": 0.13931574561509041,
+       "break_even": 117468.98046082098,
+       "break_even_batch1": 93735.74722105537,
+       "upper_bound": false
+      },
+      "local_u": {
+       "op_error": 0.01945165328539938,
+       "level": 4,
+       "fem_error": 0.014036862988285862,
+       "break_even": 102432.89915380301,
+       "break_even_batch1": 45379.007795126476,
+       "upper_bound": false
+      },
+      "local_vm": {
+       "op_error": 0.4993533389840371,
+       "level": 2,
+       "fem_error": 0.40691028369524596,
+       "break_even": 117468.98046082098,
+       "break_even_batch1": 93735.74722105537,
+       "upper_bound": false
+      }
+     }
+    },
+    "transolver_film": {
+     "train_s": 1302.173954002501,
+     "inf_s": 0.012077646987745539,
+     "fixed_s": 2733.487235291803,
+     "qoi": {
+      "rel_L2": {
+       "op_error": 0.0033678786813697717,
+       "level": 6,
+       "fem_error": 0.0025957253027933456,
+       "break_even": 380339.76231263176,
+       "break_even_batch1": 97057.34298376003,
+       "upper_bound": false
+      },
+      "rel_H1": {
+       "op_error": 0.011153057400350523,
+       "level": ">8",
+       "fem_error": 0.020053892374212547,
+       "break_even": 290698.2578595103,
+       "break_even_batch1": 84053.95135154549,
+       "upper_bound": true
+      },
+      "energy": {
+       "status": "operator not finite",
+       "nonfinite_share": 0.05
+      },
+      "reaction": {
+       "op_error": 0.012994402806417657,
+       "level": 2,
+       "fem_error": 5.104800583908952e-15,
+       "break_even": 983265.9204067169,
+       "break_even_batch1": 434231.0154786487,
+       "upper_bound": false
+      },
+      "stress_L2": {
+       "op_error": 0.021469776914634076,
+       "level": ">8",
+       "fem_error": 0.02420935599885444,
+       "break_even": 290698.2578595103,
+       "break_even_batch1": 84053.95135154549,
+       "upper_bound": true
+      },
+      "local_u": {
+       "op_error": 0.00448104237277124,
+       "level": 6,
+       "fem_error": 0.004419471369602297,
+       "break_even": 380339.76231263176,
+       "break_even_batch1": 97057.34298376003,
+       "upper_bound": false
+      },
+      "local_vm": {
+       "op_error": 0.030629179788872973,
+       "level": ">8",
+       "fem_error": 0.08356296706524405,
+       "break_even": 290698.2578595103,
+       "break_even_batch1": 84053.95135154549,
+       "upper_bound": true
+      }
+     }
+    }
+   }
+  }
+ }
+}
