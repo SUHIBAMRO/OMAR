@@ -1,0 +1,65 @@
+{
+ "counts": {
+  "complete": 799,
+  "no verified reference": 201,
+  "unfinished": 0,
+  "no data": 0
+ },
+ "hypotheses": {
+  "K1_reliability": {
+   "fraction": 0.799,
+   "decided": 1000,
+   "verdict": "TRUE",
+   "prediction": true,
+   "prediction_confirmed": true
+  },
+  "K2_misses": {
+   "value": 0.05235711305798915,
+   "verdict": "TRUE",
+   "prediction": true,
+   "prediction_confirmed": true
+  },
+  "K3_learning": {
+   "first_quarter": 0.05988274706867672,
+   "last_quarter": 0.04773869346733668,
+   "verdict": "TRUE",
+   "prediction": true,
+   "prediction_confirmed": true
+  },
+  "K4_growing_vs_frozen": {
+   "growing": 0.05235711305798915,
+   "frozen": 0.055173133083020444,
+   "verdict": "TRUE",
+   "prediction": true,
+   "prediction_confirmed": true
+  },
+  "K5_original": {
+   "value": 0.5961618690029203,
+   "verdict": "TRUE",
+   "prediction": true,
+   "prediction_confirmed": true
+  }
+ },
+ "agents": {
+  "improved_growing": {
+   "miss_rate": 0.05235711305798915,
+   "mean_regret": 1.219844630594442,
+   "n": 9588
+  },
+  "original_growing": {
+   "miss_rate": 0.5961618690029203,
+   "mean_regret": 1.0839171036179436,
+   "n": 9588
+  },
+  "improved_frozen": {
+   "miss_rate": 0.055173133083020444,
+   "mean_regret": 1.2619952968697614,
+   "n": 9588
+  },
+  "default": {
+   "miss_rate": 0.5332707551105549,
+   "mean_regret": 2.0630078235735847,
+   "n": 9588
+  }
+ }
+}
