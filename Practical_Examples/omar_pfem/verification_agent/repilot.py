@@ -2,7 +2,11 @@
 (gpu_fem_assessment.solve_skfem_pardiso accepted a load step that had not converged; a diverged but finite field
 could then fail the pilot's refinement criterion, or make a pilot point look non-convergent).
 
-For every class of the range whose pilot.json has no reference: the old pilot.json is kept as
+Which classes: those whose pilot ended with "refinement criterion not met" (no error recorded). A pilot that
+ended with a convergence failure is left as it is: re-solving the failing corner points with the fixed solver
+(X020 neo-Hookean, X117 Arruda-Boyce, graded level 32 at the largest load) still fails with J <= 0 even with 64
+load steps, i.e. a genuine non-convergence at the singular corner, not the bug. For every selected class: the old
+pilot.json is kept as
 pilot_before_fix.json, and the class is generated again with the fixed solver (pilot, test samples, coarse-FEM
 QoIs, CPU timing; for Mooney-Rivlin / Arruda-Boyce classes also materials_effect). Classes with a verified
 reference are not touched (their pilots compared two converged fields; all their stored samples have J > 0).
@@ -26,15 +30,17 @@ def repilot(first, last, log=print):
     for k in range(first, last + 1):
         cls = f"X{k:03d}_generated"
         d = os.path.join(HERE, "no_runs", cls)
-        pf = os.path.join(d, "pilot.json")
-        if not os.path.exists(pf):
-            continue
-        old = json.load(open(pf))
-        if old.get("reference") is not None:
-            continue
-        if not os.path.exists(os.path.join(d, "pilot_before_fix.json")):
-            shutil.copy(pf, os.path.join(d, "pilot_before_fix.json"))
-        os.remove(pf)
+        pf, before = os.path.join(d, "pilot.json"), os.path.join(d, "pilot_before_fix.json")
+        if os.path.exists(pf):
+            old = json.load(open(pf))
+            if old.get("reference") is not None or old.get("error") or os.path.exists(before):
+                continue                                 # verified, genuine failure, or already re-run
+            shutil.copy(pf, before)
+            os.remove(pf)
+        elif os.path.exists(before):                     # a re-run that was interrupted: run it again
+            old = json.load(open(before))
+        else:                                            # no data at all (a task that stopped): generate it
+            old = {"error": "no data before the fix"}
         try:
             CG.generate(cls, 10, log)
             if os.path.exists(os.path.join(d, "test.npz")) and not os.path.exists(os.path.join(d, "fem_coarse_cpu.json")):
