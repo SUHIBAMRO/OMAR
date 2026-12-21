@@ -1,6 +1,6 @@
 {
  "name": "Round MS: manufactured solutions as exact references for FEM versus neural operators",
- "frozen": "2026-12-21T15:58:00",
+ "frozen": "2026-12-21T16:45:00",
  "status": "frozen before any data of this round. Before freezing: solver verification (ms_verification.json: identical to pipeline2d_nh's MMS solve on the same mesh, rel. difference 0.0 at levels 4 and 8; smooth field on class A geometry: L2 rates 3.50/3.19/3.11, H1 2.29/2.11/2.07) and a smoke test in a scratch copy (MS_C_steep: 3 train, 2 test samples, levels 2 and 4, 2 epochs on the CPU) to check the code; neither is a result of this round.",
  "motivation": "Professor Rabczuk, 21 Dec: 'what about all the others which were added? Ideally, we should have a decent number of adequate MMS solutions for FEM versus NO.'",
  "bases": [
@@ -99,7 +99,15 @@
   "MS_X100_smooth",
   "MS_X100_steep",
   "MS_X105_smooth",
-  "MS_X105_steep"
+  "MS_X105_steep",
+  "MS_Cmr_smooth",
+  "MS_Cmr_steep",
+  "MS_Cab_smooth",
+  "MS_Cab_steep",
+  "MS_Gmr_smooth",
+  "MS_Gmr_steep",
+  "MS_Gab_smooth",
+  "MS_Gab_steep"
  ],
  "design": {
   "field": "see round_ms docstring: smooth = two trigonometric modes + quadratic term scaled to peak Green-Lagrange strain s; steep = weaker smooth part + regularised corner layer (rho^2 + delta^2)^(lam_c/2) - delta^lam_c at the class's rate-limiting corner (class A: top of the hole, exponent 2/3), peak strain 3-10%; amplitudes fixed by bisection on the reference mesh's quadrature points; a sample whose exact field has J <= 0 is excluded and listed",
@@ -110,7 +118,7 @@
   "errors": "relative L2, relative H1 seminorm, relative L2 of the first Piola-Kirchhoff stress against the exact field (isoparametric quadrature), mean over the test samples and the two seeds; operators also against the reference FEM field"
  },
  "usable_class": "both splits generated and both operators finished both seeds",
- "min_usable_classes": 18,
+ "min_usable_classes": 24,
  "hypotheses_and_predictions": {
   "MS1": {
    "statement": "The reference-level FEM (the platform's ground truth) is within rel. L2 1e-3 and rel. H1 1e-2 of the exact field on every usable smooth class",
@@ -139,5 +147,12 @@
   "coarse FEM failures on the steep family",
   "per-sample worst cases",
   "the minimum-requirements check of the MMS classes"
- ]
+ ],
+ "amendment_before_data": {
+  "date": "2026-12-21T16:45:00",
+  "reason": "gap audit of 21 Dec: the professor asked for MMS on 'all the others which were added'; the Mooney-Rivlin and Arruda-Boyce classes of round MA were not covered. Added before any data of this round existed (nothing was submitted).",
+  "change": "8 more MMS classes: Mooney-Rivlin and Arruda-Boyce on the geometries of C (L-bracket) and G (stepped plate), both families (MS_Cmr_*, MS_Cab_*, MS_Gmr_*, MS_Gab_*); body force from materials2d.sympy_P; solver with P and A of materials2d as the reference solver. Hypotheses, thresholds and predictions unchanged; min_usable_classes scaled from 18/24 to 24/32.",
+  "verification": "MS_Cmr_smooth and MS_Gab_smooth: this solver vs pipeline2d_nh's MMS solve on the same mesh, rel. difference 4.5e-13 and 1.0e-10; uniform levels 4-8-16: L2 rates 2.89/3.43 and 4.29/3.41, H1 rates 1.98/2.15 and 1.90/2.15",
+  "first_version": "ms_preregistration_first_freeze.json"
+ }
 }

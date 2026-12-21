@@ -1,0 +1,26 @@
+{
+ "name": "p- and hp-refinement at the re-entrant corner (exact L-shape)",
+ "frozen": "2026-12-21T16:44:00",
+ "status": "frozen before the first solve of pq_refine.py",
+ "request": "Professor Rabczuk, 27 Nov: uniform and graded h-refinement and, if feasible, p- or hp-refinement at a re-entrant corner",
+ "theory": "energy-norm error vs number of unknowns N for a corner singularity r^lam, lam_1 = 0.5445: uniform h any p: N^(-lam/2); h graded with g >= p/lam: N^(-p/2); p-version on a fixed mesh with the corner at a vertex: N^(-lam) (twice the h rate); hp on geometric meshes: exp(-b N^(1/3)) (Babuska-Guo). The second singular term (lam_2 = 0.9085) makes the sequences pre-asymptotic.",
+ "hypotheses_and_predictions": {
+  "Q1": {
+   "statement": "h-uniform: the slope over the last three meshes is -lam_1/2 = -0.27 within 0.1, for every p = 1..4",
+   "prediction": true
+  },
+  "Q2": {
+   "statement": "h-graded with g = p/lam_1: the slope is -p/2 within 15% + 0.05, for every p = 1..4",
+   "prediction": true
+  },
+  "Q3": {
+   "statement": "p-uniform (n = 2): the slope over p = 2..4 is -lam_1 within 0.15",
+   "prediction": true
+  },
+  "Q4": {
+   "statement": "hp-geometric at p = 4 has a smaller energy error than every other strategy run with at most as many unknowns",
+   "prediction": true
+  }
+ },
+ "scoring": "pq_refine.score()"
+}

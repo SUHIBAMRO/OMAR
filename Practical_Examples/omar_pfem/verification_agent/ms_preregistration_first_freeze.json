@@ -1,0 +1,143 @@
+{
+ "name": "Round MS: manufactured solutions as exact references for FEM versus neural operators",
+ "frozen": "2026-12-21T15:58:00",
+ "status": "frozen before any data of this round. Before freezing: solver verification (ms_verification.json: identical to pipeline2d_nh's MMS solve on the same mesh, rel. difference 0.0 at levels 4 and 8; smooth field on class A geometry: L2 rates 3.50/3.19/3.11, H1 2.29/2.11/2.07) and a smoke test in a scratch copy (MS_C_steep: 3 train, 2 test samples, levels 2 and 4, 2 epochs on the CPU) to check the code; neither is a result of this round.",
+ "motivation": "Professor Rabczuk, 21 Dec: 'what about all the others which were added? Ideally, we should have a decent number of adequate MMS solutions for FEM versus NO.'",
+ "bases": [
+  "A_nh_plate_hole",
+  "B_nh_cook",
+  "C_nh_l_bracket",
+  "D_nh_two_holes",
+  "E_nh_square_hole",
+  "F_nh_notched_bar",
+  "G_nh_stepped_plate",
+  "H_nh_beam_hole",
+  "X077_generated",
+  "X085_generated",
+  "X100_generated",
+  "X105_generated"
+ ],
+ "families": {
+  "smooth": {
+   "k1": [
+    0.5,
+    2.0
+   ],
+   "k2": [
+    0.5,
+    2.0
+   ],
+   "phase": [
+    0.0,
+    3.1416
+   ],
+   "beta": [
+    -1.0,
+    1.0
+   ],
+   "strain": [
+    0.02,
+    0.1
+   ]
+  },
+  "steep": {
+   "k1": [
+    0.5,
+    2.0
+   ],
+   "k2": [
+    0.5,
+    2.0
+   ],
+   "phase": [
+    0.0,
+    3.1416
+   ],
+   "beta": [
+    -1.0,
+    1.0
+   ],
+   "strain": [
+    0.02,
+    0.06
+   ],
+   "delta": [
+    0.005,
+    0.03
+   ],
+   "theta": [
+    0.0,
+    6.2832
+   ],
+   "layer_strain": [
+    0.03,
+    0.1
+   ]
+  }
+ },
+ "classes": [
+  "MS_A_smooth",
+  "MS_A_steep",
+  "MS_B_smooth",
+  "MS_B_steep",
+  "MS_C_smooth",
+  "MS_C_steep",
+  "MS_D_smooth",
+  "MS_D_steep",
+  "MS_E_smooth",
+  "MS_E_steep",
+  "MS_F_smooth",
+  "MS_F_steep",
+  "MS_G_smooth",
+  "MS_G_steep",
+  "MS_H_smooth",
+  "MS_H_steep",
+  "MS_X077_smooth",
+  "MS_X077_steep",
+  "MS_X085_smooth",
+  "MS_X085_steep",
+  "MS_X100_smooth",
+  "MS_X100_steep",
+  "MS_X105_smooth",
+  "MS_X105_steep"
+ ],
+ "design": {
+  "field": "see round_ms docstring: smooth = two trigonometric modes + quadratic term scaled to peak Green-Lagrange strain s; steep = weaker smooth part + regularised corner layer (rho^2 + delta^2)^(lam_c/2) - delta^lam_c at the class's rate-limiting corner (class A: top of the hole, exponent 2/3), peak strain 3-10%; amplitudes fixed by bisection on the reference mesh's quadrature points; a sample whose exact field has J <= 0 is excluded and listed",
+  "loads": "body force -Div P (neo-Hookean, symbolic), exact traction P N on all non-Dirichlet edges (tangential part on symmetry edges), exact displacement on clamped edges, exact normal displacement on symmetry edges; load fraction scales the field",
+  "fem": "the platform's P2 meshes (gpu_fem_assessment.level, base class's verified reference mesh and level; coarse levels 2,3,4,6,8 with the same mesh type), Newton/PARDISO with convergence and J > 0 checks, load steps 4 -> 64",
+  "data": "100 training (seed 0) and 20 test samples (seed 1) per MMS class at the reference level",
+  "operators": "deeponet and transolver_film, l2h1 loss, round-Z configurations unchanged, 400 epochs, seeds 0 and 1, trained on the reference-level FEM fields",
+  "errors": "relative L2, relative H1 seminorm, relative L2 of the first Piola-Kirchhoff stress against the exact field (isoparametric quadrature), mean over the test samples and the two seeds; operators also against the reference FEM field"
+ },
+ "usable_class": "both splits generated and both operators finished both seeds",
+ "min_usable_classes": 18,
+ "hypotheses_and_predictions": {
+  "MS1": {
+   "statement": "The reference-level FEM (the platform's ground truth) is within rel. L2 1e-3 and rel. H1 1e-2 of the exact field on every usable smooth class",
+   "prediction": true
+  },
+  "MS2": {
+   "statement": "transolver_film's rel. L2 error against the exact field is at most 1% on >= 2/3 of the usable smooth classes",
+   "prediction": true
+  },
+  "MS3": {
+   "statement": "transolver_film has a lower rel. H1 error against the exact field than deeponet on >= 2/3 of all usable classes",
+   "prediction": true
+  },
+  "MS4": {
+   "statement": "On >= 1/2 of the base classes with both families usable, FEM matches transolver_film's H1 error at a coarser level on the steep family than on the smooth family (the steep corner layer costs the operator more than FEM)",
+   "prediction": true
+  },
+  "MS5": {
+   "statement": "For >= 9/10 of the (class, operator, L2 or H1) cases, the operator error measured against the reference FEM differs by at most 5% (relative) from the error measured against the exact field: the refined FEM reference is an adequate ground truth for evaluating operators",
+   "prediction": true
+  }
+ },
+ "scoring": "round_ms.score(); matched level = coarsest of 2,3,4,6,8 whose mean error <= the operator's (99 if none); fewer than 18 usable classes -> INCONCLUSIVE",
+ "exploratory_not_preregistered": [
+  "stress errors",
+  "coarse FEM failures on the steep family",
+  "per-sample worst cases",
+  "the minimum-requirements check of the MMS classes"
+ ]
+}

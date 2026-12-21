@@ -66,6 +66,12 @@ LESSONS = [   # implementation experience, each with its evidence (file or date 
      "admissibility, matched accuracy, optimised GPU FEM, complete costs, zero-shot transfer, fairness, "
      "uncertainty, pre-registration, learning curve) and report every MISSING or NOT MET item",
      "no_requirements.md / no_requirements.json, 21 Dec (round Z: NR6 not met on 7/8 classes, inverted elements)"),
+    # 21 Dec: p/hp at the re-entrant corner (pq_refine): optimal grading g = p/lam breaks down in floating point
+    ("graded h-refinement with g = p/lam reaches the optimal rate N^(-p/2) for p = 1-3, but for p = 4 (g = 7.35) the "
+     "smallest corner element falls below about 1e-11 of the domain and the error rises (round-off, conditioning); "
+     "cap the grading at h_min >= 1e-9 L or use geometric layers, where hp converges exponentially (corr -0.997 "
+     "with N^(1/3)); p on a fixed mesh gives twice the h rate (-0.49 against -0.27)",
+     "pq_refine_result.json / pq_refine_score.json, 21 Dec (Q2 refuted)"),
     ("for near-incompressible mixed formulations a manufactured displacement whose pressure is lam ln J is "
      "unbounded (Newton fails at 64 load steps); build the MMS with an independent bounded pressure, or skip it",
      "G6b of 3 Dec (refuted) and its post hoc MixedMMSBody"),

@@ -48,6 +48,11 @@ PREREG = os.path.join(HERE, "ms_preregistration.json")
 BASES = ("A_nh_plate_hole", "B_nh_cook", "C_nh_l_bracket", "D_nh_two_holes", "E_nh_square_hole",
          "F_nh_notched_bar", "G_nh_stepped_plate", "H_nh_beam_hole",
          "X077_generated", "X085_generated", "X100_generated", "X105_generated")
+# amendment before data (21 Dec, 2nd freeze): the Mooney-Rivlin and Arruda-Boyce materials of round MA on two
+# hand-made geometries with a re-entrant corner (L-bracket C, stepped plate G); the reference mesh of the base class
+MATERIAL_BASES = (("C_nh_l_bracket", "mooney_rivlin"), ("C_nh_l_bracket", "arruda_boyce"),
+                  ("G_nh_stepped_plate", "mooney_rivlin"), ("G_nh_stepped_plate", "arruda_boyce"))
+MAT_TAG = {"neo_hookean": "", "mooney_rivlin": "mr", "arruda_boyce": "ab"}
 LOAD_NAMES = ("tx", "ty", "F", "load")
 FIELD = {"smooth": {"k1": (0.5, 2.0), "k2": (0.5, 2.0), "phase": (0.0, 3.1416), "beta": (-1.0, 1.0),
                     "strain": (0.02, 0.10)},
@@ -66,12 +71,16 @@ CFG = {"deeponet": {"lr": 0.003, "wd": 0.0, "batch": 4, "width": 64, "depth": 6}
 TASKS = 6
 
 
-def ms_name(base, fam):
-    return f"MS_{base.split('_')[0]}_{fam}"
+def ms_name(base, fam, material="neo_hookean"):
+    return f"MS_{base.split('_')[0]}{MAT_TAG[material]}_{fam}"
+
+
+def all_bases():
+    return [(b, "neo_hookean") for b in BASES] + list(MATERIAL_BASES)
 
 
 def ms_classes():
-    return [ms_name(b, f) for b in BASES for f in FAMILIES]
+    return [ms_name(b, f, m) for b, m in all_bases() for f in FAMILIES]
 
 
 # ------------------------------------------------------------------ class registry ------------------------
@@ -79,21 +88,22 @@ def _register():
     """MS classes in dataset_platform.CLASSES (geometry/material parameters of the base + field parameters), so
     that no_platform_models / no_zoo read their data like any platform class."""
     from omar_pfem.verification_agent import dataset_platform as P
-    for base in BASES:
+    for base, material in all_bases():
         C = P.CLASSES[base]
         keep = [k for k in C["names"] if k not in LOAD_NAMES]
         load_mid = {k: float(np.mean(C["box"][k])) for k in C["names"] if k in LOAD_NAMES}
         for fam in FAMILIES:
             names = tuple(keep) + tuple(FIELD[fam])
 
-            def desc(p, base=base, keep=tuple(keep), load_mid=load_mid):
+            def desc(p, base=base, keep=tuple(keep), load_mid=load_mid, material=material):
                 C_ = P.CLASSES[base]
                 v = dict(zip(keep, list(p)[:len(keep)]), **load_mid)
-                return C_["description"]([v[k] for k in C_["names"]])
-            P.CLASSES[ms_name(base, fam)] = {
+                d = C_["description"]([v[k] for k in C_["names"]])
+                return {**d, "material": material} if material != "neo_hookean" else d
+            P.CLASSES[ms_name(base, fam, material)] = {
                 "names": names, "box": {**{k: C["box"][k] for k in keep}, **FIELD[fam]}, "description": desc,
                 "main": (keep[0], "strain"), "base": base, "family": fam, "n_geom": len(keep),
-                "text": f"manufactured {fam} field on the geometry of {base}"}
+                "material": material, "text": f"manufactured {fam} field on the geometry of {base}, {material}"}
 
 
 _register()
@@ -115,11 +125,11 @@ def reference(base):
 _LAMB = {}
 
 
-def _functions():
+def _functions(material="neo_hookean"):
     """u, grad u and the body force -Div P of the neo-Hookean material (lambdified once, numpy). Arguments:
     x, y, A, k1, k2, ph, be, Al, d, th, cx, cy, lc, x0, y0, S, mu, lam."""
-    if _LAMB:
-        return _LAMB
+    if material in _LAMB:
+        return _LAMB[material]
     import sympy as sp
     x, y, A, k1, k2, ph, be, Al, d, th, cx, cy, lc, x0, y0, S, mu, lam = sp.symbols(
         "x y A k1 k2 ph be Al d th cx cy lc x0 y0 S mu lam", real=True)
@@ -135,22 +145,28 @@ def _functions():
     J = F[0, 0] * F[1, 1] - F[0, 1] * F[1, 0]
     Fit = sp.Matrix([[F[1, 1], -F[1, 0]], [-F[0, 1], F[0, 0]]]) / J
     Pm = mu * (F - Fit) + lam * sp.log(J) * Fit
+    if material != "neo_hookean":                     # round MA's materials (materials2d, verified by MMS 20 Dec)
+        from omar_pfem.verification_agent.materials2d import sympy_P
+        Pm = sympy_P(material, F, mu, lam)
     bx = -(sp.diff(Pm[0, 0], x) + sp.diff(Pm[0, 1], y))
     by = -(sp.diff(Pm[1, 0], x) + sp.diff(Pm[1, 1], y))
     args = (x, y, A, k1, k2, ph, be, Al, d, th, cx, cy, lc, x0, y0, S, mu, lam)
     lf = lambda e: sp.lambdify(args, e, "numpy", cse=True)          # noqa: E731
-    _LAMB.update({"u": [lf(ux), lf(uy)], "g": [[lf(G[i][j]) for j in range(2)] for i in range(2)],
-                  "b": [lf(bx), lf(by)]})
-    return _LAMB
+    _LAMB[material] = {"u": [lf(ux), lf(uy)], "g": [[lf(G[i][j]) for j in range(2)] for i in range(2)],
+                       "b": [lf(bx), lf(by)]}
+    return _LAMB[material]
 
 
-def nh_P(Gr, mu, lam):
-    """First Piola-Kirchhoff stress of the plane-strain neo-Hookean material from displacement gradients
-    Gr (2, 2, ...)."""
+def nh_P(Gr, mu, lam, material="neo_hookean"):
+    """First Piola-Kirchhoff stress of the plane-strain material from displacement gradients Gr (2, 2, ...)
+    (neo-Hookean in closed form; Mooney-Rivlin / Arruda-Boyce from materials2d)."""
     F = Gr + np.eye(2).reshape((2, 2) + (1,) * (Gr.ndim - 2))
     J = F[0, 0] * F[1, 1] - F[0, 1] * F[1, 0]
     Fit = np.array([[F[1, 1], -F[1, 0]], [-F[0, 1], F[0, 0]]]) / J
     with np.errstate(invalid="ignore", divide="ignore"):
+        if material != "neo_hookean":
+            from omar_pfem.verification_agent.materials2d import Material
+            return Material(material, mu, lam).P(F), J
         return mu * (F - Fit) + lam * np.log(J) * Fit, J
 
 
@@ -160,6 +176,7 @@ class Field:
     def __init__(self, cls, p, prob, xq):
         C = info(cls)
         self.prob, self.mu, self.lam = prob, prob.mu, prob.lame
+        self.mat = getattr(prob, "desc", {}).get("material", "neo_hookean")
         v = dict(zip(C["names"], p))
         from omar_pfem.verification_agent import no_platform_models as NPM
         ctx = NPM.Context(cls)
@@ -168,12 +185,12 @@ class Field:
         self.d = v.get("delta", 0.01)
         self.th = v.get("theta", 0.0)
         self.cx, self.cy, self.lc = corner(prob)
-        f = _functions()
+        f = _functions(self.mat)
         self.f = f
         self.A = self._amp(xq, v["strain"], smooth=True)
         self.Al = self._amp(xq, v["layer_strain"], smooth=False) if "layer_strain" in v else 0.0
         Gr = self.grad(xq[0], xq[1])
-        _, J = nh_P(Gr, self.mu, self.lam)
+        _, J = nh_P(Gr, self.mu, self.lam, self.mat)
         self.min_J = float(np.min(J))
         self.peak_strain = float(np.max(_strain(Gr)))
 
@@ -207,7 +224,7 @@ class Field:
         return [np.broadcast_to(self.f["b"][i](*a), np.shape(x)).astype(float) for i in range(2)]
 
     def traction(self, x, y, nx, ny, frac=1.0):
-        Pk, _ = nh_P(self.grad(x, y, frac), self.mu, self.lam)
+        Pk, _ = nh_P(self.grad(x, y, frac), self.mu, self.lam, self.mat)
         return [Pk[0, 0] * nx + Pk[0, 1] * ny, Pk[1, 0] * nx + Pk[1, 1] * ny]
 
     def aux(self):
@@ -292,6 +309,19 @@ def solve(prob, L, field, nsteps):
                 + (mu - lam * lnJ) * np.einsum("il...,kj...,kl...,ij...->...", Fit, Fit, dF, gv)
                 + lam * np.einsum("ij...,ij...->...", Fit, gv) * np.einsum("kl...,kl...->...", Fit, dF))
 
+    mat = None
+    if field.mat != "neo_hookean":                   # P and A once per Newton iteration, as the reference solver
+        from omar_pfem.verification_agent.materials2d import material_of
+        mat = material_of(prob)
+
+        @fem.LinearForm
+        def internal_q(v, w):
+            return np.einsum("ij...,ij...->...", w["Pq"], v.grad)
+
+        @fem.BilinearForm
+        def tangent_q(du, v, w):
+            return np.einsum("ijkl...,kl...,ij...->...", w["Aq"], du.grad, v.grad)
+
     def external(fr):
         bx, by = field.body(X[0], X[1], fr)
         f = fem.asm(fem.LinearForm(lambda v, w: bx * v.value[0] + by * v.value[1]), b)
@@ -315,10 +345,10 @@ def solve(prob, L, field, nsteps):
             xD = np.zeros(b.N)
             xD[D] = target - u[D]
             Uf = b.interpolate(u)
-            _, Jq, _ = _kin(Uf.grad)
+            Fq, Jq, _ = _kin(Uf.grad)
             if not np.all(Jq > 0):
                 raise RuntimeError(f"J <= 0 in load step {s}/{nsteps}")
-            R = fem.asm(internal, b, U=Uf) - fext
+            R = (fem.asm(internal, b, U=Uf) if mat is None else fem.asm(internal_q, b, Pq=mat.P(Fq))) - fext
             R[D] = 0.0
             nr = float(np.linalg.norm(R))
             r0 = nr if r0 is None else r0
@@ -328,7 +358,7 @@ def solve(prob, L, field, nsteps):
                 break
             if it == 30 or not np.isfinite(nr):
                 break
-            K = fem.asm(tangent, b, U=Uf)
+            K = fem.asm(tangent, b, U=Uf) if mat is None else fem.asm(tangent_q, b, Aq=mat.A(Fq))
             du = fem.solve(*fem.condense(K, -R, x=xD, D=D), solver=lambda A_, r_: pypardiso.spsolve(A_.tocsr(), r_))
             u += du
             last_du = float(np.linalg.norm(du))
@@ -353,12 +383,12 @@ def errors(nodes, elems, u_nodal, field, ref_nodal=None):
     w = o["w"]
     ue = np.array(field.u(xq[:, 0], xq[:, 1]))
     ge = field.grad(xq[:, 0], xq[:, 1])
-    Pe, _ = nh_P(ge, field.mu, field.lam)
+    Pe, _ = nh_P(ge, field.mu, field.lam, field.mat)
 
     def meas(f):
         uh = np.stack([o["N"] @ f[:, 0], o["N"] @ f[:, 1]])
         gh = np.array([[o["Gx"] @ f[:, i], o["Gy"] @ f[:, i]] for i in range(2)])
-        Ph, J = nh_P(gh, field.mu, field.lam)
+        Ph, J = nh_P(gh, field.mu, field.lam, field.mat)
         return uh, gh, Ph, J
 
     def rel(a, b_):
@@ -500,11 +530,12 @@ def _restore(field, cls, p, prob, aux):
     from omar_pfem.verification_agent import no_platform_models as NPM
     ctx = NPM.Context(cls)
     field.prob, field.mu, field.lam = prob, prob.mu, prob.lame
+    field.mat = getattr(prob, "desc", {}).get("material", "neo_hookean")
     field.x0, field.y0, field.S = float(ctx.x0[0]), float(ctx.x0[1]), float(ctx.scale_x)
     field.k1, field.k2, field.ph, field.be = v["k1"], v["k2"], v["phase"], v["beta"]
     field.d, field.th = v.get("delta", 0.01), v.get("theta", 0.0)
     field.A, field.Al, field.cx, field.cy, field.lc = [float(a) for a in aux[:5]]
-    field.f = _functions()
+    field.f = _functions(field.mat)
 
 
 def gpu(task, device="cuda", log=print):

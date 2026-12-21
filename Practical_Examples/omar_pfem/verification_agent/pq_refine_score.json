@@ -1,0 +1,40 @@
+{
+ "frozen": "2026-12-21T16:44:00",
+ "slopes": {
+  "h-uniform P1": -0.2673635291476314,
+  "h-graded P1 (g=1.84)": -0.43195910415872335,
+  "h-uniform P2": -0.2710461320634879,
+  "h-graded P2 (g=3.67)": -0.9052738269916097,
+  "h-uniform P3": -0.27139558771902966,
+  "h-graded P3 (g=5.51)": -1.3611987066429134,
+  "h-uniform P4": -0.2715852204640013,
+  "h-graded P4 (g=7.35)": 1.907976374407304,
+  "p-uniform (n=2)": -0.48620268405235706
+ },
+ "hp": {
+  "b": 0.28629919552249006,
+  "log_e_vs_N13_corr": -0.9966072780950515
+ },
+ "hypotheses": {
+  "Q1": {
+   "statement": "h-uniform: the slope over the last three meshes is -lam_1/2 = -0.27 within 0.1, for every p = 1..4",
+   "predicted": true,
+   "verdict": "TRUE"
+  },
+  "Q2": {
+   "statement": "h-graded with g = p/lam_1: the slope is -p/2 within 15% + 0.05, for every p = 1..4",
+   "predicted": true,
+   "verdict": "FALSE"
+  },
+  "Q3": {
+   "statement": "p-uniform (n = 2): the slope over p = 2..4 is -lam_1 within 0.15",
+   "predicted": true,
+   "verdict": "TRUE"
+  },
+  "Q4": {
+   "statement": "hp-geometric at p = 4 has a smaller energy error than every other strategy run with at most as many unknowns",
+   "predicted": true,
+   "verdict": "TRUE"
+  }
+ }
+}
