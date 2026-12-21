@@ -1,0 +1,39 @@
+(Draft prepared on 21 December 2026 for Omar: what has been finished since the update of 19 December and what is
+running now. No attachment. NOT SENT. Omar sends it.)
+
+Subject: Progress on the verification workflow: finished and running
+
+Dear Professor Rabczuk,
+
+Here is a short update on the work in progress. Every study was pre-registered before it was run; so far 32 of 47 predictions were confirmed and 15 refuted.
+
+Finished:
+
+- Solvers and preconditioners. We compared seven linear solvers inside the optimised P2 Newton solver on 8 classes, from about 400 to 400,000 unknowns. The solvers were cuDSS; PARDISO; CG on the GPU with Jacobi or algebraic multigrid; CG on the CPU with algebraic multigrid; and GMRES with ILU on the CPU.
+  - The direct GPU solver was fastest in 37 of 48 cases.
+  - At the largest sizes, CG with an algebraic multigrid kept fixed over the Newton iterations won on up to 3 of 8 classes.
+  - All solvers agree to 5e-12.
+
+- Published claims reproduced. TensorMesh reports 1,024 Poisson solves in about 34 ms on one RTX PRO 6000. Following its recipe, we measured 45.5 ms on an A100, with a speedup of 212 over the CPU (225 reported).
+
+- NVIDIA Warp as another GPU FEM. Its results are correct (agreement 8.5e-7). However, at a typical mesh size it is 1.7 to 2.7 times slower than our cuDSS solver on all 8 classes; on a fine mesh it is faster on only 1 of 7 classes.
+
+- Learning across problem classes. We tested the agent's memory on 82 newly generated classes (984 decisions). In each decision it chooses the FEM level for a prescribed accuracy.
+  - The improved memory missed the target in 7.5% of the decisions, against 60.7% for the original rule.
+  - It improved along the sequence, from 8.5% to 6.5% misses.
+  - Its choices took on average 1.24 times the time of the cheapest adequate level.
+
+- New materials. We added Mooney-Rivlin and Arruda-Boyce in plane strain. Stresses and tangents are derived symbolically from the strain energy, all three materials have the same small-strain moduli, and both new models were verified with manufactured solutions.
+
+- A solver issue found and fixed. The reference solver accepted load steps whose Newton iteration had not converged. It now requires convergence and a positive Jacobian, and otherwise retries with more load steps. The issue appeared in the new material classes, which are being regenerated. A check of all 4,239 stored reference solutions found no inverted elements.
+
+Running now on the cluster:
+
+- 1,000 further generated classes, and 40 Mooney-Rivlin and Arruda-Boyce classes, to test the memory at a larger scale.
+- Neural operators in 3D on six parametrised bodies. Three are your 3D examples from Samaniego et al. (2020): the cube with a spherical cavity, the twisted cuboid and the hollow sphere under internal pressure. The other three are an extruded plate with a hole, a grooved shaft and an L-bracket. Five architectures are trained with two seeds each, and every model is evaluated on all quantities of interest. The new boundary conditions are verified: a rigid rotation is reproduced to 1e-11, and the hollow sphere matches the exact solution to 2e-5.
+- Neural operators on 24 randomly drawn generated classes, with complete costs (data generation, training, inference) and the break-even against the optimised GPU FEM for every quantity of interest. Each class is also checked against the minimum requirements.
+
+I will send the full update document as soon as these runs are finished.
+
+Best regards,
+Omar

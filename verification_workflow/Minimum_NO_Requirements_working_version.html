@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Minimum requirements for neural-operator comparisons</title>
+<style>
+ @page { size: A4; margin: 18mm 16mm; }
+ body { font-family: "DejaVu Serif", Georgia, serif; font-size: 10.5pt; line-height: 1.42; color: #111; background: #fff; }
+ h1 { font-size: 16pt; margin: 0 0 4px; }
+ .sub { color: #444; margin: 0 0 14px; font-size: 10pt; }
+ h2 { font-size: 12.5pt; margin: 18px 0 6px; border-bottom: 1px solid #bbb; padding-bottom: 2px; }
+ table { border-collapse: collapse; width: 100%; font-size: 9.3pt; margin: 6px 0 10px; }
+ th, td { border: 1px solid #bbb; padding: 4px 6px; vertical-align: top; text-align: left; }
+ th { background: #eee; }
+ td.id { white-space: nowrap; font-weight: bold; }
+ .note { background: #f4f4f4; border-left: 3px solid #888; padding: 7px 10px; margin: 8px 0 12px; }
+ ul { margin: 4px 0 8px 18px; padding: 0; }
+ li { margin: 2px 0; }
+</style></head><body>
+<h1>Minimum requirements for neural-operator comparisons</h1>
+<p class="sub">Working version, 21 December 2026 &middot; Omar Amro</p>
+
+<div class="note"><b>Status.</b> This list reconstructs the minimum requirements from four sources:
+the emails of 30 November and 5 December, the evaluation used in our first paper, and the CRASHTRAL evaluation
+protocol. It stands in for the group's own requirement document, which I have not received. When that document
+arrives, its items replace or extend this list, and the agent's checks are run again.</div>
+
+<p>The agent goes through the list for every problem class before it reports a comparison. For each requirement it
+looks for the evidence in the stored results and assigns one status:</p>
+<ul>
+<li><b>met:</b> the evidence exists and satisfies the requirement;</li>
+<li><b>not met:</b> the evidence exists and shows a violation. This is a finding about a method, not missing work;</li>
+<li><b>missing:</b> the evidence does not exist yet;</li>
+<li><b>not applicable:</b> the requirement does not apply, with the reason.</li>
+</ul>
+
+<h2>1. Requirements</h2>
+<table>
+<tr><th>Id</th><th>Requirement</th><th>Source</th><th>Evidence checked</th></tr>
+<tr><td class="id">NR1</td><td>Reference data numerically verified by mesh refinement to a stated criterion; the evidence is kept</td><td>email 30 Nov; CRASHTRAL</td><td>candidate meshes tried; relative L2 difference between levels n and 2n &le; 10<sup>-4</sup></td></tr>
+<tr><td class="id">NR2</td><td>Code verification by MMS once per formulation; MMS per class only where it can test something new, otherwise neglected with the reason</td><td>email 5 Dec</td><td>code-verified formulations; per-class verification plan with reasons</td></tr>
+<tr><td class="id">NR3</td><td>Coarsest resolution that still captures the physics; training on coarser data tested</td><td>email 5 Dec</td><td>reference = first adequate candidate; trainings on coarser data</td></tr>
+<tr><td class="id">NR4</td><td>Full set of quantities, not only mean displacement L2: H1, energy, stresses, reaction forces</td><td>email 5 Dec; first paper; CRASHTRAL</td><td>per-sample quantities of every operator</td></tr>
+<tr><td class="id">NR5</td><td>Local and worst-case errors: local displacement and von Mises stress away from singular corners; maximum over the test samples</td><td>email 5 Dec; first paper; CRASHTRAL</td><td>mean and maximum of the local errors</td></tr>
+<tr><td class="id">NR6</td><td>Physically admissible predictions: no inverted elements, so energy and reactions are finite</td><td>first paper</td><td>share of test samples with a non-finite energy</td></tr>
+<tr><td class="id">NR7</td><td>Comparison at matched physical accuracy: the FEM level matched per quantity, on the same reference</td><td>emails 30 Nov, 5 Dec</td><td>coarse-FEM errors at levels 2&ndash;8 for every quantity</td></tr>
+<tr><td class="id">NR8</td><td>Baseline is a genuinely optimised GPU FEM, timed, and checked against an independent solver</td><td>emails 30 Nov, 5 Dec</td><td>optimised P2 solver (cuDSS); agreement with scikit-fem + PARDISO to 10<sup>-6</sup></td></tr>
+<tr><td class="id">NR9</td><td>Complete costs: data generation, training, inference and break-even</td><td>emails 30 Nov, 5 Dec; first paper</td><td>break-even per quantity</td></tr>
+<tr><td class="id">NR10</td><td>Zero-shot resolution transfer; independence of the training and inference meshes</td><td>email 5 Dec; CRASHTRAL</td><td>evaluation on coarser and finer inference meshes</td></tr>
+<tr><td class="id">NR11</td><td>Fair comparison: several architectures, the same data, an equal tuning budget, at least two seeds</td><td>email 5 Dec; CRASHTRAL</td><td>trained models per architecture and seed</td></tr>
+<tr><td class="id">NR12</td><td>Statistical uncertainty of the comparison</td><td>CRASHTRAL</td><td>95% bootstrap interval of the mean error, best two operators</td></tr>
+<tr><td class="id">NR13</td><td>Predictions pre-registered before the data; post-hoc changes labelled</td><td>our working rule</td><td>freeze time or hashes of the frozen code, otherwise commit order</td></tr>
+<tr><td class="id">NR14</td><td>Data efficiency: learning curve over the number of training samples</td><td>CRASHTRAL</td><td>learning-curve runs</td></tr>
+</table>
+<p>NR2, NR13 and NR14 are checked once for the whole programme. All other requirements are checked per class.</p>
+
+<h2>2. When MMS is neglected (NR2)</h2>
+<p>MMS verifies the <b>code</b> of a formulation. It does not verify the mesh for a particular problem class.
+The agent therefore runs MMS once for each new formulation:</p>
+<ul>
+<li>the 2D and 3D displacement formulations;</li>
+<li>the mixed u-p formulations, with an independent, bounded manufactured pressure, because &lambda; ln J is unbounded near incompressibility;</li>
+<li>each new material model (neo-Hookean, Mooney-Rivlin, Arruda-Boyce).</li>
+</ul>
+<p>It does not repeat MMS for a new geometry of an already verified formulation, and it records the reason for each
+class:</p>
+<ul>
+<li><b>Classes with stress-singular corners:</b> a smooth manufactured solution would not test the corners. These
+classes are verified by mesh refinement, with grading at the rate-limiting corners.</li>
+<li><b>Smooth classes:</b> refinement against the reference criterion is enough.</li>
+</ul>
+
+<h2>3. Result on the eight benchmark classes</h2>
+<ul>
+<li><b>NR1&ndash;NR5 and NR7&ndash;NR12:</b> met on all 8 classes.</li>
+<li><b>NR6:</b> not met on 7 of 8 classes. Every operator produces inverted elements near the stress-singular
+corners in some test samples, so energy and reactions are not finite there. Only the plate with a hole has no
+such case.</li>
+<li><b>Programme level:</b> NR2 is met (six formulations verified by MMS); NR13 is met (62 pre-registrations); NR14
+is met (learning curves with 50 to 400 training samples).</li>
+</ul>
+<p>The same check runs automatically on the 24 generated classes of the current platform round as soon as their
+results are in.</p>
+</body></html>
