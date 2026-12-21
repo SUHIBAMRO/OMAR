@@ -1,0 +1,47 @@
+(Draft prepared on 21 December 2026 for Omar. ONE email that merges the reply of 19 December, the email about the movie and the requirements, and the progress email; it replaces all three. Attachments:
+ 1. the update document (PDF; being updated to 21 December, attach the new export, not the 19 December one)
+ 2. verification_workflow/movie/explainer_v3_2026-12-18.mp4 (3 min 9 s, 8.9 MB)
+ 3. verification_workflow/Minimum_NO_Requirements_working_version.pdf (3 pages)
+NOT SENT. Omar sends it.)
+
+Subject: Re: Autonomous verification workflow: progress report
+
+Dear Professor Rabczuk,
+
+Thank you very much for your detailed reply and for the new programme. I am sorry for the late answer: I first finished the revision of our paper, which has now been resubmitted, and then worked through the four points of your email. Three files are attached: the update document, a short movie and a working list of minimum requirements for neural-operator comparisons. Every study was pre-registered, and refuted predictions are reported as such: of 47 predictions so far, 32 were confirmed and 15 refuted.
+
+KINN: a coarser integration grid made the paper's KINN about four times faster at the same accuracy (relative L2 error 1e-3 on the neo-Hookean plate in 69 s instead of 277 s), and a shallow network with random Fourier features reached the smallest errors. FEM on the same GPU node remained hundreds to tens of thousands of times faster at every accuracy KINN reached, as you expected.
+
+Neural operators: once the architectures were tuned equally and fed the same inputs, DeepONet's lead disappeared. A Transolver whose blocks are modulated by the problem parameters (global conditioning, as in DeepONet's branch) was the most accurate architecture on 6 of 8 classes. Beyond the displacement error, operators trained on displacements alone give stresses worse than those of the coarsest FEM level, and on 7 of 8 classes they even invert elements. Adding the H1 error to the training loss reduced the stress error of this Transolver 15 to 1,572 times on all 8 classes and also lowered its displacement error.
+
+Following CRASHTRAL, we re-implemented five of its baseline architectures (Transolver++, Transolver-3, GeoTransolver, MeshGraphNet-Transformer and SMART), each with the same tuning budget. None was more than 10% more accurate than the FiLM-conditioned Transolver on any class, and they need about twice its training time; the MeshGraphNet-Transformer, closest in accuracy, inverts fewer elements. Larger models did not help at our data size. The comparison also includes per-sample statistics as in CRASHTRAL. The FiLM Transolver ranks first in paired comparisons on all error measures. However, its lead in the mean displacement error is statistically clear on only 2 of 8 classes, against 5 of 8 for the H1 error. With the H1 loss its worst local displacement error is below 2% on every class, about the level of FEM level 4.
+
+The attention-based operators, however, are tied to their training mesh. Zero-shot on coarser or finer meshes their error grows by 36% to 344%, while DeepONet's changes by about 1%. The coarsest usable resolution is therefore architecture-dependent.
+
+GPU-native FEM: after a survey of available implementations and our own codes, the agent assembled an optimised P2 solver (geometry once per mesh, closed-form tangent, reused cuDSS analysis, batching). It agrees with the reference solver to 1e-10. It is 10 to 16 times faster than the reference on the CPU, and 5 to 11 times faster than TensorMesh on the GPU.
+
+- Linear solvers: seven solvers inside its Newton iteration, on 8 classes from about 400 to 400,000 unknowns. The direct GPU solver was fastest in 37 of 48 cases. At the largest sizes, CG with an algebraic multigrid kept fixed over the Newton iterations won on up to 3 of 8 classes. All solvers agree to 5e-12.
+- Published claims: we reproduced TensorMesh's published timing (1,024 Poisson solves in about 34 ms on one RTX PRO 6000). Following its recipe we measured 45.5 ms on an A100, with a speedup of 212 over the CPU (225 reported).
+- NVIDIA Warp: its results are correct, but at a typical mesh size it is 1.7 to 2.7 times slower than our cuDSS solver on all 8 classes.
+
+Against this solver, the break-even number of queries of the best neural operators grows by a factor of 2.7 to 11.6. With complete costs (data generation, training, inference) and each quantity of interest matched separately, the most accurate operator pays off only after 46,000 to 630,000 queries per class. For the strain energy and reaction forces the operators still fail on 5 of 8 classes, because their fields invert elements.
+
+Learning from the investigations: the agent keeps one memory of all evidence, including refuted predictions and implementation lessons, and uses it to choose the FEM level for a prescribed accuracy on new problem classes. A first test on 12 generated classes missed the target far more often than predicted. The main lesson was that in more than half of the decisions no coarse level can meet the target, so the agent has to recognise this and refine further. With this lesson the improved memory was tested on 82 new classes (984 decisions):
+- it missed the target in 7.5% of the decisions, against 60.7% for the original rule;
+- it improved along the sequence, from 8.5% to 6.5%;
+- its choices took on average 1.24 times the time of the cheapest adequate level.
+
+We also added Mooney-Rivlin and Arruda-Boyce materials in plane strain, derived symbolically from the strain energy with equal small-strain moduli and verified with manufactured solutions. While doing so we found and fixed a solver issue: the reference solver accepted load steps whose Newton iteration had not converged. It now requires convergence and a positive Jacobian, and otherwise retries with more load steps. A check of all 4,239 stored reference solutions found no inverted elements.
+
+Minimum requirements: since your group's document has not reached me, I reconstructed a working list from your emails, our first paper and CRASHTRAL (attached). It has 14 requirements, each with its source, including the rule for when MMS is used and when it is neglected: MMS once per formulation for code verification, and mesh refinement instead of MMS for the solution verification of each new problem class, since a smooth manufactured solution does not exercise the corner singularities. The agent now checks every problem class against this list before it reports a comparison. On the eight benchmark classes every requirement is met except one: the operators invert elements near stress-singular corners on 7 of 8 classes. Could you please send me your group's document? I will replace the working list with it.
+
+Running now on the cluster:
+- 1,000 further generated classes and 40 Mooney-Rivlin and Arruda-Boyce classes, to test the memory at a larger scale.
+- Neural operators in 3D on six parametrised bodies, all evaluated on every quantity of interest. Three are your 3D examples from Samaniego et al. (2020): the cube with a spherical cavity, the twisted cuboid and the hollow sphere under internal pressure. The other three are an extruded plate with a hole, a grooved shaft and an L-bracket. The new boundary conditions are verified: a rigid rotation is reproduced to 1e-11, and the hollow sphere matches the exact solution to 2e-5.
+- Neural operators on 24 randomly drawn generated classes, with complete costs and the break-even against the optimised GPU FEM for every quantity of interest, each class checked against the minimum requirements.
+I will send these results as soon as the runs are finished.
+
+Thank you also for the idea of the short movie; a first version is attached. It summarises the work up to 18 December and contains no names. The example of your student has not reached me yet, so I would be glad to receive it.
+
+Best regards,
+Omar
