@@ -1,0 +1,20 @@
+arXiv submission details (prepared 21 Dec 2026; the paper is the revised version resubmitted to Computers & Structures, now under review)
+
+Title:
+Accuracy- and Hardware-Matched Comparison of GPU-Native Finite Element Solvers and Neural Operators for Hyperelasticity
+
+Authors (exactly as in the paper):
+Suhib Amro, Timon Rabczuk
+
+Abstract (1715 characters; arXiv limit 1,920):
+Speed-ups reported for neural operators are often measured against finite-element codes on a CPU and without the cost of training. This study asks whether a physics-informed neural operator keeps a cost advantage over finite-element solutions on the same GPU, at matched accuracy, with training included, for hyperelasticity. A Transolver operator is trained without labeled data by minimizing the total potential energy, following PFEM pretraining, and three GPU-native finite-element solvers are developed; the fastest, an assembled direct cuDSS solver, solves a 1,962,801-node plane problem in 23.68 s. On two plane-strain benchmarks with three hyperelastic materials and random fields, the operator's displacement error is 7.3-11.2% against finite-element solutions on the same mesh; in 2D no cost advantage is claimed, as the operator misses a 5% H^1 accuracy target. On a three-dimensional rubber bushing with a grooved core, the operator's prediction on the production mesh has 2.7% displacement, 3.9% energy and 2.2% reaction-moment error against a 950,400-element reference, and, with accuracy and cost from one configuration on one GPU, is about 300 times faster than the cheapest finite-element mesh of matching accuracy, repaying its training within about 2,600 solves. Local stresses are not reproduced to engineering accuracy: at the groove shoulders, where stresses are largest, the von Mises error is 12-14% when the operator is evaluated at the fine reference nodes, but 20-21% on the production mesh, no better than finite elements there (19-20%). The benchmarks are simple and free of instabilities, so the conclusions are not extrapolated to strongly nonlinear problems or variable geometry.
+
+Comments:
+50 pages, 32 figures. Revised version, submitted to Computers & Structures.
+
+Primary category: cs.CE (Computational Engineering, Finance, and Science)
+Cross-lists: cs.LG (Machine Learning), physics.comp-ph (Computational Physics)
+
+License: arXiv.org perpetual, non-exclusive license (the default; compatible with the journal's preprint policy)
+
+Files to upload: arxiv_source.tar.gz (main_revised.tex, main_revised.bbl, figures/). arXiv compiles it with pdfLaTeX; it was compiled in an empty folder: 50 pages, no undefined references, text identical to the resubmitted PDF except the date.
