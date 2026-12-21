@@ -169,6 +169,10 @@ class Extruded3DNH(G3.Extruded3D):
                     tf(fr, w)[i] * v.value[i] for i in range(3))), fb)
             return f
 
+        if getattr(self, "_setup_only", False):          # 21 Dec: the discrete problem for fem_fast3d (GPU)
+            self.last_setup = {"msh": msh, "b": b, "D": D, "dir_val": dir_val, "external": external,
+                               "material": getattr(self, "material", "neo_hookean"), "mu": mu, "lam": lam}
+            return {"setup_only": True}
         def attempt(nsteps):
             u = np.zeros(b.N)
             hist = []

@@ -81,11 +81,11 @@ def material_of(prob):
 class ManufacturedMat3D:
     """geometry3d_nh.ManufacturedNH3D with the material's own P and A (body force b_i = -A_ijkl d2u_k/dX_l dX_j)."""
 
-    def __init__(self, prob, strain=0.10):
+    def __init__(self, prob, strain=0.10, mat_prob=None):
         from omar_pfem.verification_agent.geometry3d_nh import ManufacturedNH3D
         self.base = ManufacturedNH3D(prob, strain)
         self.amp, self.field = self.base.amp, self.base.field
-        self.mat = material_of(prob)
+        self.mat = material_of(mat_prob if mat_prob is not None else prob)
 
     def u(self, x, y, z, frac=1.0):
         return self.base.u(x, y, z, frac)

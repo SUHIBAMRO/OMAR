@@ -1,0 +1,135 @@
+{
+ "name": "Round MS3: manufactured solutions as exact references for FEM versus neural operators on the six 3D classes",
+ "frozen": "2026-12-21T17:00:00",
+ "status": "frozen before any data of this round; before freezing, a smoke test in a scratch copy (MS3_C4_steep: 2 train, 1 test sample, coarse levels, 2 epochs; fem_fast3d CPU path) checked the code: reference level 4 vs exact rel. L2 5.6e-4, H1 1.7e-2; fem_fast3d equal to the 3D solver to 1e-14 (fem_fast3d_check.json) and its errors equal to the CPU solver's",
+ "motivation": "Professor Rabczuk, 21 Dec: MMS for FEM vs NO on all added classes; the 3D references could only be checked to about 1e-3 in energy",
+ "classes": [
+  "MS3_T1_smooth",
+  "MS3_T1_steep",
+  "MS3_C2_smooth",
+  "MS3_C2_steep",
+  "MS3_C3_smooth",
+  "MS3_C3_steep",
+  "MS3_C4_smooth",
+  "MS3_C4_steep",
+  "MS3_C5_smooth",
+  "MS3_C5_steep",
+  "MS3_C6_smooth",
+  "MS3_C6_steep"
+ ],
+ "fields": {
+  "smooth": {
+   "k1": [
+    0.5,
+    1.5
+   ],
+   "k2": [
+    0.5,
+    1.5
+   ],
+   "k3": [
+    0.5,
+    1.5
+   ],
+   "phase": [
+    0.0,
+    3.1416
+   ],
+   "strain": [
+    0.02,
+    0.1
+   ]
+  },
+  "steep": {
+   "k1": [
+    0.5,
+    1.5
+   ],
+   "k2": [
+    0.5,
+    1.5
+   ],
+   "k3": [
+    0.5,
+    1.5
+   ],
+   "phase": [
+    0.0,
+    3.1416
+   ],
+   "strain": [
+    0.02,
+    0.06
+   ],
+   "delta": [
+    0.01,
+    0.04
+   ],
+   "theta": [
+    0.0,
+    6.2832
+   ],
+   "layer_strain": [
+    0.03,
+    0.1
+   ]
+  }
+ },
+ "coarse_levels": {
+  "T1_plate_hole_tension": [
+   2,
+   4,
+   6
+  ],
+  "C2_cube_spherical_cavity": [
+   2,
+   3,
+   4
+  ],
+  "C3_twisted_cuboid": [
+   4,
+   6,
+   8
+  ],
+  "C4_hollow_sphere_pressure": [
+   2,
+   3
+  ],
+  "C5_grooved_shaft": [
+   2,
+   3,
+   4
+  ],
+  "C6_L_bracket_bolt": [
+   2,
+   4,
+   6
+  ]
+ },
+ "design": "see round_ms3 docstring; data 100 train (seed 1) + 20 test (seed 2) at the Z3 level; operators deeponet and transolver_film via no_zoo3d.final (l2h1, 400 epochs, seeds 0, 1); fem_fast3d (cuDSS) timed at all levels on test samples 1-5 on the training GPU",
+ "usable_class": "both splits and both operators with both seeds",
+ "min_usable_classes": 9,
+ "hypotheses_and_predictions": {
+  "M3a": {
+   "statement": "The reference-level 3D FEM is within rel. H1 1e-2 of the exact field on >= 5/6 of the usable smooth classes",
+   "prediction": true
+  },
+  "M3b": {
+   "statement": "transolver_film's rel. L2 error against the exact field is <= 2% on >= 2/3 of the usable smooth classes",
+   "prediction": true
+  },
+  "M3c": {
+   "statement": "transolver_film has a lower rel. H1 error than deeponet on >= 2/3 of the usable classes",
+   "prediction": true
+  },
+  "M3d": {
+   "statement": "operator errors against the reference FEM are within 10% of those against the exact field in >= 4/5 of the (class, operator, L2/H1) cases",
+   "prediction": true
+  },
+  "M3e": {
+   "statement": "transolver_film's 3D break-even against the optimised GPU FEM (H1 matched against the exact field; generation = 100 x the optimised reference-level time + training) is <= 1e5 queries on >= 1/2 of the usable classes",
+   "prediction": true
+  }
+ },
+ "scoring": "round_ms3.score()"
+}

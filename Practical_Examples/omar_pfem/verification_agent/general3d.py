@@ -58,8 +58,8 @@ def validate(desc):
             err.append("pressure needs p")
         if b.get("type") == "symmetry" and "plane" not in b.get("select", {}):
             err.append("symmetry is supported on planes only")
-    if desc.get("material", "linear_elastic") not in ("neo_hookean", "linear_elastic"):
-        err.append("material must be neo_hookean or linear_elastic")
+    if desc.get("material", "linear_elastic") not in ("neo_hookean", "linear_elastic", "mooney_rivlin", "arruda_boyce"):
+        err.append("material must be neo_hookean, mooney_rivlin, arruda_boyce or linear_elastic")   # 21 Dec: materials3d
     if float(desc.get("nu", 0.3)) > 0.49 and desc.get("formulation") != "mixed":
         err.append("nu > 0.49: displacement-only elements lock (use formulation 'mixed')")
     if desc.get("formulation") == "mixed" and desc.get("material", "neo_hookean") != "neo_hookean":
@@ -358,6 +358,10 @@ class General3D:
             return w["RP"] * q
 
         Kpp = fem.asm(fem.BilinearForm(lambda dp, q, w: -dp * q / lam), bp) if mixed else None
+        mat3 = None
+        if self.material in ("mooney_rivlin", "arruda_boyce"):
+            from omar_pfem.verification_agent.materials3d import Material3D
+            mat3 = Material3D(self.material, mu, lam)
 
         def PA(grad, P=None):
             if P is not None:                               # mixed: p is an unknown field
@@ -373,6 +377,9 @@ class General3D:
                 A = (mu * (np.einsum("ik,jl->ijkl", I3, I3) + np.einsum("il,jk->ijkl", I3, I3))
                      + lam * np.einsum("ij,kl->ijkl", I3, I3))[..., None, None] * np.ones_like(grad[0, 0])
                 return Pk, A
+            if mat3 is not None:                            # 21 Dec: Mooney-Rivlin / Arruda-Boyce (materials3d)
+                F = _kin3(grad)[0]
+                return mat3.P(F), mat3.A(F)
             F, J, Fit = _kin3(grad)
             lnJ = np.log(J)
             Pk = mu * (F - Fit) + lam * lnJ * Fit
@@ -401,6 +408,10 @@ class General3D:
             return f
 
         Np = bp.N if mixed else 0
+        if getattr(self, "_setup_only", False):          # 21 Dec: the discrete problem for fem_fast3d (GPU)
+            self.last_setup = {"msh": msh, "b": b, "D": D, "dir_val": dir_val, "external": external,
+                               "material": getattr(self, "material", "neo_hookean"), "mu": mu, "lam": lam}
+            return {"setup_only": True}
 
         def attempt(nsteps):
             u = np.zeros(b.N + Np)
@@ -477,6 +488,8 @@ class General3D:
             if mixed:                                       # the two-field energy at the solution
                 P = np.asarray(bp.interpolate(p_nodal).value)
                 W = mu / 2 * (np.einsum("ij...,ij...->...", F, F) - 3 - 2 * lnJ) + P * lnJ - P ** 2 / (2 * lam)
+            elif mat3 is not None:
+                W = mat3.W(F)
             else:
                 W = mu / 2 * (np.einsum("ij...,ij...->...", F, F) - 3 - 2 * lnJ) + lam / 2 * lnJ ** 2
             row["min_detF"] = float(J.min())
@@ -538,6 +551,9 @@ def ManufacturedNH3D_for(prob):
 def manufactured(prob):
     if prob.desc.get("formulation") == "mixed":           # post hoc (G6b), see MixedMMSBody
         return MixedMMSBody(prob)
+    if getattr(prob, "material", "neo_hookean") in ("mooney_rivlin", "arruda_boyce"):    # 21 Dec: materials3d
+        from omar_pfem.verification_agent.materials3d import ManufacturedMat3D
+        return ManufacturedMat3D(_MMSProxy(prob), mat_prob=prob)
     from omar_pfem.verification_agent.geometry3d_nh import ManufacturedNH3D
     return ManufacturedNH3D(_MMSProxy(prob))
 
