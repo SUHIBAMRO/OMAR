@@ -25,7 +25,7 @@ import os
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-E30, E05, P1, CR = "email 30 Nov", "email 5 Dec", "first paper", "CRASHTRAL protocol"
+E30, E05, P1, CR, E21 = "email 30 Nov", "email 5 Dec", "first paper", "CRASHTRAL protocol", "email 21 Dec"
 QOIS = ("rel_L2", "rel_H1", "energy", "reaction", "stress_L2", "local_u", "local_vm")
 Z_CLASSES = ("class_A", "B_nh_cook", "C_nh_l_bracket", "D_nh_two_holes", "E_nh_square_hole", "F_nh_notched_bar",
              "G_nh_stepped_plate", "H_nh_beam_hole")
@@ -48,6 +48,8 @@ REQUIREMENTS = [
     ("NR12", "Statistical uncertainty of the comparison (bootstrap intervals over test samples)", (CR,)),
     ("NR13", "Predictions pre-registered before the data; post-hoc changes labelled", ("project rule",)),
     ("NR14", "Data efficiency (learning curve over the number of training samples)", (CR,)),
+    ("NR15", "FEM and operators also compared against EXACT (manufactured) solutions on the class's geometry, so that "
+             "the accuracy of the refined FEM reference itself is known", (E21,)),
 ]
 TEXT = {k: t for k, t, _ in REQUIREMENTS}
 
@@ -172,6 +174,11 @@ def check_class(cls):
         R["NR9"] = ("MET", "break-even (rel. L2 matched, batch 1): " + "; ".join(cells))
     else:
         R["NR9"] = ("MISSING", "no break-even computed")
+    # NR15: an MMS class on this geometry (round MS: MS_<letter>_*, round MS3) with operator results
+    letter = cls.split("_")[0] if not cls.startswith("class_A") else "A"
+    ms = [f for f in glob.glob(os.path.join(HERE, "ms_runs", f"MS_{letter}*_*", "transolver_film_seed0.json"))]
+    R["NR15"] = ("MET", f"{len(ms)} MMS classes with operator results on this geometry") if ms else \
+        ("MISSING", "round MS prepared (ms_preregistration.json), results not yet in")
     return R
 
 

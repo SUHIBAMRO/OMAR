@@ -35,6 +35,7 @@ When the group's document arrives, its items replace or extend this list, and th
 | NR12 | Statistical uncertainty of the comparison | CRASHTRAL | 95% bootstrap interval of the mean relative L2, best two operators |
 | NR13 | Predictions pre-registered before the data; post-hoc changes labelled | project rule | freeze time or frozen-code hashes, otherwise git order |
 | NR14 | Data efficiency: learning curve over the number of training samples | CRASHTRAL | learning-curve runs |
+| NR15 | FEM and operators also compared against exact (manufactured) solutions on the class's geometry, so that the accuracy of the refined FEM reference itself is known | email 21 Dec | rounds MS (2D) and MS3 (3D) |
 
 NR2, NR13 and NR14 are checked once for the whole programme. All other requirements are checked per class.
 

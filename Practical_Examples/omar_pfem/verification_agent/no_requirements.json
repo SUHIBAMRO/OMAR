@@ -109,6 +109,13 @@
    "sources": [
     "CRASHTRAL protocol"
    ]
+  },
+  {
+   "id": "NR15",
+   "text": "FEM and operators also compared against EXACT (manufactured) solutions on the class's geometry, so that the accuracy of the refined FEM reference itself is known",
+   "sources": [
+    "email 21 Dec"
+   ]
   }
  ],
  "programme": {
@@ -118,7 +125,7 @@
   },
   "NR13": {
    "status": "MET",
-   "evidence": "55 pre-registrations carry a freeze time or frozen-code hashes; 7 older ones were committed before their score files (git history)"
+   "evidence": "60 pre-registrations carry a freeze time or frozen-code hashes; 7 older ones were committed before their score files (git history)"
   },
   "NR14": {
    "status": "MET",
@@ -174,6 +181,10 @@
    "NR12": {
     "status": "MET",
     "evidence": "95% bootstrap of mean rel. L2: transolver_film_l2h1 2.06e-03 [1.83e-03, 2.33e-03]; deeponet_l2h1 2.96e-03 [2.63e-03, 3.31e-03] (best two separated)"
+   },
+   "NR15": {
+    "status": "MISSING",
+    "evidence": "round MS prepared (ms_preregistration.json), results not yet in"
    }
   },
   "B_nh_cook": {
@@ -224,6 +235,10 @@
    "NR12": {
     "status": "MET",
     "evidence": "95% bootstrap of mean rel. L2: transolver_film_l2h1 2.30e-03 [1.91e-03, 2.72e-03]; transolver_film_l2 4.52e-03 [3.89e-03, 5.24e-03] (best two separated)"
+   },
+   "NR15": {
+    "status": "MISSING",
+    "evidence": "round MS prepared (ms_preregistration.json), results not yet in"
    }
   },
   "C_nh_l_bracket": {
@@ -274,6 +289,10 @@
    "NR12": {
     "status": "MET",
     "evidence": "95% bootstrap of mean rel. L2: transolver_film_l2h1 4.77e-03 [3.79e-03, 5.88e-03]; transolver_film_l2 5.75e-03 [4.88e-03, 6.76e-03] (best two overlap)"
+   },
+   "NR15": {
+    "status": "MISSING",
+    "evidence": "round MS prepared (ms_preregistration.json), results not yet in"
    }
   },
   "D_nh_two_holes": {
@@ -324,6 +343,10 @@
    "NR12": {
     "status": "MET",
     "evidence": "95% bootstrap of mean rel. L2: transolver_film_l2h1 3.52e-03 [2.83e-03, 4.31e-03]; transolver_film_l2 6.53e-03 [5.23e-03, 8.05e-03] (best two separated)"
+   },
+   "NR15": {
+    "status": "MISSING",
+    "evidence": "round MS prepared (ms_preregistration.json), results not yet in"
    }
   },
   "E_nh_square_hole": {
@@ -374,6 +397,10 @@
    "NR12": {
     "status": "MET",
     "evidence": "95% bootstrap of mean rel. L2: transolver_film_l2h1 2.82e-03 [2.14e-03, 3.59e-03]; mgn_t_l2 3.85e-03 [3.08e-03, 4.77e-03] (best two overlap)"
+   },
+   "NR15": {
+    "status": "MISSING",
+    "evidence": "round MS prepared (ms_preregistration.json), results not yet in"
    }
   },
   "F_nh_notched_bar": {
@@ -424,6 +451,10 @@
    "NR12": {
     "status": "MET",
     "evidence": "95% bootstrap of mean rel. L2: transolver_film_l2h1 2.64e-03 [2.13e-03, 3.21e-03]; deeponet_ff_l2 2.74e-03 [2.36e-03, 3.14e-03] (best two overlap)"
+   },
+   "NR15": {
+    "status": "MISSING",
+    "evidence": "round MS prepared (ms_preregistration.json), results not yet in"
    }
   },
   "G_nh_stepped_plate": {
@@ -474,6 +505,10 @@
    "NR12": {
     "status": "MET",
     "evidence": "95% bootstrap of mean rel. L2: transolver_film_l2h1 3.16e-03 [2.69e-03, 3.64e-03]; transolver_film_l2 4.57e-03 [4.04e-03, 5.11e-03] (best two separated)"
+   },
+   "NR15": {
+    "status": "MISSING",
+    "evidence": "round MS prepared (ms_preregistration.json), results not yet in"
    }
   },
   "H_nh_beam_hole": {
@@ -524,6 +559,10 @@
    "NR12": {
     "status": "MET",
     "evidence": "95% bootstrap of mean rel. L2: transolver_film_l2h1 2.30e-03 [1.77e-03, 2.93e-03]; transolver_film_l2 3.81e-03 [3.30e-03, 4.34e-03] (best two separated)"
+   },
+   "NR15": {
+    "status": "MISSING",
+    "evidence": "round MS prepared (ms_preregistration.json), results not yet in"
    }
   }
  },
@@ -564,6 +603,9 @@
   },
   "NR12": {
    "MET": 8
+  },
+  "NR15": {
+   "MISSING": 8
   }
  }
 }

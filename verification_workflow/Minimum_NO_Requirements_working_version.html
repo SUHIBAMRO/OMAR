@@ -49,6 +49,7 @@ looks for the evidence in the stored results and assigns one status:</p>
 <tr><td class="id">NR12</td><td>Statistical uncertainty of the comparison</td><td>CRASHTRAL</td><td>95% bootstrap interval of the mean error, best two operators</td></tr>
 <tr><td class="id">NR13</td><td>Predictions pre-registered before the data; post-hoc changes labelled</td><td>our working rule</td><td>freeze time or hashes of the frozen code, otherwise commit order</td></tr>
 <tr><td class="id">NR14</td><td>Data efficiency: learning curve over the number of training samples</td><td>CRASHTRAL</td><td>learning-curve runs</td></tr>
+<tr><td class="id">NR15</td><td>FEM and operators also compared against exact (manufactured) solutions on the class's geometry, so that the accuracy of the refined FEM reference itself is known</td><td>email 21 Dec</td><td>manufactured-solution classes on the 2D and 3D geometries</td></tr>
 </table>
 <p>NR2, NR13 and NR14 are checked once for the whole programme. All other requirements are checked per class.</p>
 
@@ -74,6 +75,7 @@ classes are verified by mesh refinement, with grading at the rate-limiting corne
 <li><b>NR6:</b> not met on 7 of 8 classes. Every operator produces inverted elements near the stress-singular
 corners in some test samples, so energy and reactions are not finite there. Only the plate with a hole has no
 such case.</li>
+<li><b>NR15:</b> missing so far; the manufactured-solution comparison on all 2D and 3D geometries is prepared and runs next.</li>
 <li><b>Programme level:</b> NR2 is met (six formulations verified by MMS); NR13 is met (62 pre-registrations); NR14
 is met (learning curves with 50 to 400 training samples).</li>
 </ul>

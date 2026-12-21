@@ -209,3 +209,22 @@ mesh volume must equal the domain volume; 3D memory guard (`VERIF_MAX_DOF`, defa
 
 Cluster jobs: `python -m omar_pfem.verification_agent.cluster_ladder import <returned.json> <md5>`
 merges returned levels only if the md5 and the code fingerprint match; then run the problem again.
+
+## Neural operators against optimised FEM, and the gap items (16-21 Dec 2026)
+
+| module | what | pre-registration |
+|---|---|---|
+| `no_zoo.py`, `no_qoi.py`, `no_zoo_breakeven.py` | architectures, full QoIs, break-even on the 8 hand-made classes (rounds Z, Z2) | `no_zoo*_preregistration.json` |
+| `fem_fast.py`, `fem_iter.py`, `warp_fem.py`, `tm_repro.py` | optimised P2 GPU solver; solvers and preconditioners (S); Warp (W); TensorMesh claim (R) | `fem_fast_*`, `fem_iter_*`, `warp_*`, `tm_repro_*` |
+| `knowledge.py` | memory of all evidence; FEM-level choice on unseen classes (rounds M, M2, MA, K) | `knowledge_*_preregistration.json` |
+| `materials2d.py`, `materials3d.py` | neo-Hookean, Mooney-Rivlin, Arruda-Boyce in 2D (plane strain) and 3D | checks in `materials2d_verification.json`, `materials3d_check.json`, `materials3d_mms.json` |
+| `no_zoo3d.py` | neural operators in 3D, six classes (round Z3) | `no_zoo3d_preregistration.json` |
+| `round_ng.py` | operators on 24 random generated classes with complete costs | `ng_preregistration.json` |
+| `round_ms.py`, `round_ms3.py` | manufactured solutions as exact references for FEM vs operators, 2D (32 classes) and 3D (12) | `ms_preregistration.json`, `ms3_preregistration.json` |
+| `fem_fast3d.py` | optimised tet10 GPU solver from the 3D solvers' own discrete problem | `fem_fast3d_check.json` |
+| `gpu_timing.py` | cuDSS vs MKL PARDISO (published claim); optimised solver at the reference levels | `gpu_timing_preregistration.json` |
+| `pq_refine.py` | h-, p- and hp-refinement at the re-entrant corner (exact L-shape) | `pq_refine_preregistration.json` |
+| `platform_data.py` | training and extra test data for every verified generated class | data only |
+| `no_requirements.py` | minimum NO requirements (working reconstruction, NR1-NR15), checked per class | `no_requirements.md` |
+
+Cluster bundles and step-by-step guides are in `transfer/` (manual submission only).
