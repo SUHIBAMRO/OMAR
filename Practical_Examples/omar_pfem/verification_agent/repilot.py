@@ -33,10 +33,14 @@ def repilot(first, last, log=print):
         pf, before = os.path.join(d, "pilot.json"), os.path.join(d, "pilot_before_fix.json")
         if os.path.exists(pf):
             old = json.load(open(pf))
-            if old.get("reference") is not None or old.get("error") or os.path.exists(before):
-                continue                                 # verified, genuine failure, or already re-run
-            shutil.copy(pf, before)
-            os.remove(pf)
+            done = os.path.exists(os.path.join(d, "qoi_fem_coarse.json"))
+            if old.get("reference") is not None and not done:
+                old = {"error": "unfinished (resumed)"}  # verified reference, generation interrupted: finish it
+            elif old.get("reference") is not None or old.get("error") or os.path.exists(before):
+                continue                                 # complete, genuine failure, or already re-run
+            else:
+                shutil.copy(pf, before)
+                os.remove(pf)
         elif os.path.exists(before):                     # a re-run that was interrupted: run it again
             old = json.load(open(before))
         else:                                            # no data at all (a task that stopped): generate it
