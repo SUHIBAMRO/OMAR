@@ -1,0 +1,12 @@
+(Draft of 21 December 2026: reply to Professor Rabczuk's question about MMS for the added classes. NOT SENT. Omar sends it.)
+
+Dear Professor Rabczuk,
+
+Thank you. For the added problem classes, the FEM and neural-operator errors have so far been measured against refined FEM references, each verified by mesh refinement; MMS was used once per formulation to verify the code.
+
+Following your suggestion, we have now set up manufactured solutions for FEM versus neural operators on all twelve geometries of the platform: eight hand-made and four generated classes, each with a smooth family and a family with a steep layer at the critical corner, 24 MMS classes in total. For each class, the reference FEM, coarser FEM meshes and two neural operators are compared with the exact solution, which also shows how accurate the refined FEM references themselves are. The runs are on the cluster now, and I will send you the results.
+
+I will also share the paper and the movie on LinkedIn.
+
+Best regards,
+Omar
