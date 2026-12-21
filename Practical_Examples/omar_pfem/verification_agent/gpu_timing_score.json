@@ -1,0 +1,577 @@
+{
+ "preregistration_frozen": "2026-12-21T16:49:00",
+ "gpu": "NVIDIA A100-SXM4-40GB",
+ "hypotheses": {
+  "T1": {
+   "value": true,
+   "faster": 7,
+   "of": 8,
+   "detail": {
+    "class_A": {
+     "n_dof": 291702,
+     "fact_speedup": 7.036622470512867,
+     "solve_speedup": 25.195703591617452,
+     "analysis_speedup": 0.5629032335155087,
+     "rel_residual_pardiso": 2.5809553433041903e-12,
+     "rel_residual_cudss": 3.0591859364736127e-12
+    },
+    "B_nh_cook": {
+     "n_dof": 124760,
+     "fact_speedup": 5.870754465787632,
+     "solve_speedup": 17.010457835091696,
+     "analysis_speedup": 0.6211789918296237,
+     "rel_residual_pardiso": 2.5097185377116206e-11,
+     "rel_residual_cudss": 3.009893541834893e-11
+    },
+    "C_nh_l_bracket": {
+     "failed": "RuntimeError: no converged state"
+    },
+    "D_nh_two_holes": {
+     "n_dof": 417012,
+     "fact_speedup": 7.620492995516895,
+     "solve_speedup": 32.502538331983956,
+     "analysis_speedup": 0.658938632427213,
+     "rel_residual_pardiso": 3.9380339763144835e-12,
+     "rel_residual_cudss": 5.039947739608543e-12
+    },
+    "E_nh_square_hole": {
+     "n_dof": 388698,
+     "fact_speedup": 7.425547967426413,
+     "solve_speedup": 30.16100270927124,
+     "analysis_speedup": 0.6669737809872406,
+     "rel_residual_pardiso": 3.0203405352156078e-12,
+     "rel_residual_cudss": 3.885363215446285e-12
+    },
+    "F_nh_notched_bar": {
+     "n_dof": 150886,
+     "fact_speedup": 8.046069811257025,
+     "solve_speedup": 26.20935774686745,
+     "analysis_speedup": 0.707188003583048,
+     "rel_residual_pardiso": 2.324767077868333e-12,
+     "rel_residual_cudss": 2.9482812787558357e-12
+    },
+    "G_nh_stepped_plate": {
+     "n_dof": 157010,
+     "fact_speedup": 9.093387023861597,
+     "solve_speedup": 19.72212465811314,
+     "analysis_speedup": 0.7423745084141965,
+     "rel_residual_pardiso": 1.5979240808688259e-12,
+     "rel_residual_cudss": 2.0131477072536094e-12
+    },
+    "H_nh_beam_hole": {
+     "n_dof": 147646,
+     "fact_speedup": 9.876450521241964,
+     "solve_speedup": 18.579647075288378,
+     "analysis_speedup": 0.8130502164470306,
+     "rel_residual_pardiso": 1.6210133951475617e-10,
+     "rel_residual_cudss": 1.965286243073368e-10
+    }
+   },
+   "prediction": true,
+   "outcome": "confirmed"
+  },
+  "T2": {
+   "value": true,
+   "gmean_fact_speedup_L128": 7.756549830947856,
+   "classes": 7,
+   "prediction": false,
+   "outcome": "refuted"
+  },
+  "T3": {
+   "value": false,
+   "gmean_solve_speedup_L128": 23.564852551787386,
+   "classes": 7,
+   "prediction": false,
+   "outcome": "confirmed"
+  },
+  "T4": {
+   "value": true,
+   "solved": 32,
+   "of": 32,
+   "max_rel_diff": 7.32396441619695e-11,
+   "detail": {
+    "class_A": {
+     "level": 16,
+     "n_dof": 4616,
+     "gpu_s": 0.05811710674315691,
+     "cpu_opt_s": 0.4558365451171994,
+     "reference_cpu_s": 2.3213467623900046,
+     "speedup_gpu_vs_reference": 39.94257272043804
+    },
+    "B_nh_cook": {
+     "level": 32,
+     "n_dof": 8222,
+     "gpu_s": 0.07850546343252063,
+     "cpu_opt_s": 1.383563461806625,
+     "reference_cpu_s": 8.00211261884011,
+     "speedup_gpu_vs_reference": 101.93064621188213
+    },
+    "C_nh_l_bracket": {
+     "level": 32,
+     "n_dof": 13566,
+     "gpu_s": 0.183086599688977,
+     "cpu_opt_s": 1.5761934820562602,
+     "reference_cpu_s": 16.17395356647976,
+     "speedup_gpu_vs_reference": 88.34045524880398
+    },
+    "D_nh_two_holes": {
+     "level": 16,
+     "n_dof": 8450,
+     "gpu_s": 0.07556390417739749,
+     "cpu_opt_s": 0.9178974117152393,
+     "reference_cpu_s": 5.176544209360036,
+     "speedup_gpu_vs_reference": 68.50551550654833
+    },
+    "E_nh_square_hole": {
+     "level": 32,
+     "n_dof": 27924,
+     "gpu_s": 0.3950671120546758,
+     "cpu_opt_s": 2.2504368738271294,
+     "reference_cpu_s": 44.01303954443996,
+     "speedup_gpu_vs_reference": 111.40648816737932
+    },
+    "F_nh_notched_bar": {
+     "level": 32,
+     "n_dof": 11814,
+     "gpu_s": 0.6436258083209395,
+     "cpu_opt_s": 1.835054727178067,
+     "reference_cpu_s": 32.19897253536001,
+     "speedup_gpu_vs_reference": 50.02747266980975
+    },
+    "G_nh_stepped_plate": {
+     "level": 16,
+     "n_dof": 3290,
+     "gpu_s": 0.04812504993751645,
+     "cpu_opt_s": 0.4576715277507901,
+     "reference_cpu_s": 4.465800864640007,
+     "speedup_gpu_vs_reference": 92.79576583168675
+    },
+    "H_nh_beam_hole": {
+     "level": 32,
+     "n_dof": 11420,
+     "gpu_s": 0.09755094582214952,
+     "cpu_opt_s": 1.1152262202464045,
+     "reference_cpu_s": 18.674760816960024,
+     "speedup_gpu_vs_reference": 191.4359790114901
+    },
+    "X077_generated": {
+     "level": 32,
+     "n_dof": 14296,
+     "gpu_s": 0.18356107203289868,
+     "cpu_opt_s": 1.1799138955771924,
+     "reference_cpu_s": 9.315490760619287,
+     "speedup_gpu_vs_reference": 50.74872715359671
+    },
+    "X085_generated": {
+     "level": 32,
+     "n_dof": 24554,
+     "gpu_s": 0.17347367536276578,
+     "cpu_opt_s": 1.2458669326268137,
+     "reference_cpu_s": 9.956800373643636,
+     "speedup_gpu_vs_reference": 57.396607023066245
+    },
+    "X100_generated": {
+     "level": 32,
+     "n_dof": 18360,
+     "gpu_s": 0.5421115208417178,
+     "cpu_opt_s": 1.6704540880396963,
+     "reference_cpu_s": 11.902301129233091,
+     "speedup_gpu_vs_reference": 21.95544767385279
+    },
+    "X105_generated": {
+     "level": 32,
+     "n_dof": 20806,
+     "gpu_s": 0.2392445278353989,
+     "cpu_opt_s": 1.8962763386778534,
+     "reference_cpu_s": 12.069331315997989,
+     "speedup_gpu_vs_reference": 50.44767972415959
+    },
+    "X1076_generated": {
+     "level": 32,
+     "n_dof": 11976,
+     "gpu_s": 0.3152620413340628,
+     "cpu_opt_s": 1.2433081987313925,
+     "reference_cpu_s": 7.389684378542006,
+     "speedup_gpu_vs_reference": 23.439816437373235
+    },
+    "X1102_generated": {
+     "level": 32,
+     "n_dof": 22064,
+     "gpu_s": 0.438376447185874,
+     "cpu_opt_s": 1.9982452129945159,
+     "reference_cpu_s": 16.77529154527001,
+     "speedup_gpu_vs_reference": 38.266863224422266
+    },
+    "X198_generated": {
+     "level": 16,
+     "n_dof": 5462,
+     "gpu_s": 0.06222674250602722,
+     "cpu_opt_s": 0.8614837488159537,
+     "reference_cpu_s": 2.902119059441611,
+     "speedup_gpu_vs_reference": 46.6378110530294
+    },
+    "X229_generated": {
+     "level": 32,
+     "n_dof": 14608,
+     "gpu_s": 0.12618245109915732,
+     "cpu_opt_s": 1.1222305479459465,
+     "reference_cpu_s": 6.0305005289963445,
+     "speedup_gpu_vs_reference": 47.79191144620758
+    },
+    "X254_generated": {
+     "level": 32,
+     "n_dof": 8918,
+     "gpu_s": 0.07969024386256933,
+     "cpu_opt_s": 1.0098228956572712,
+     "reference_cpu_s": 5.541837485786528,
+     "speedup_gpu_vs_reference": 69.54223273985411
+    },
+    "X319_generated": {
+     "level": 16,
+     "n_dof": 4094,
+     "gpu_s": 0.05301044788211584,
+     "cpu_opt_s": 1.154983814433217,
+     "reference_cpu_s": 2.2664258096367123,
+     "speedup_gpu_vs_reference": 42.75432297189357
+    },
+    "X355_generated": {
+     "level": 32,
+     "n_dof": 9100,
+     "gpu_s": 0.08350944556295872,
+     "cpu_opt_s": 0.8792967138811946,
+     "reference_cpu_s": 3.6762437618337573,
+     "speedup_gpu_vs_reference": 44.02189162017841
+    },
+    "X375_generated": {
+     "level": 32,
+     "n_dof": 16294,
+     "gpu_s": 0.12685383278876544,
+     "cpu_opt_s": 1.0195729010738432,
+     "reference_cpu_s": 13.401870329119266,
+     "speedup_gpu_vs_reference": 105.64813088017452
+    },
+    "X378_generated": {
+     "level": 32,
+     "n_dof": 14376,
+     "gpu_s": 0.33050056714564563,
+     "cpu_opt_s": 1.536794438958168,
+     "reference_cpu_s": 9.431316779309418,
+     "speedup_gpu_vs_reference": 28.536461709468735
+    },
+    "X420_generated": {
+     "level": 32,
+     "n_dof": 15284,
+     "gpu_s": 0.1238094449043274,
+     "cpu_opt_s": 0.9046862832270562,
+     "reference_cpu_s": 5.926756919990294,
+     "speedup_gpu_vs_reference": 47.869990246464155
+    },
+    "X651_generated": {
+     "level": 32,
+     "n_dof": 12126,
+     "gpu_s": 0.18212889637798071,
+     "cpu_opt_s": 0.971945564635098,
+     "reference_cpu_s": 6.935034062317572,
+     "speedup_gpu_vs_reference": 38.0776153605245
+    },
+    "X730_generated": {
+     "level": 32,
+     "n_dof": 13562,
+     "gpu_s": 0.11153282234445214,
+     "cpu_opt_s": 1.2372527570463716,
+     "reference_cpu_s": 7.270179161208216,
+     "speedup_gpu_vs_reference": 65.1842122201066
+    },
+    "X748_generated": {
+     "level": 32,
+     "n_dof": 10048,
+     "gpu_s": 0.09120229054242372,
+     "cpu_opt_s": 1.2826957432553172,
+     "reference_cpu_s": 7.527010958455503,
+     "speedup_gpu_vs_reference": 82.5309420814846
+    },
+    "X762_generated": {
+     "level": 32,
+     "n_dof": 15164,
+     "gpu_s": 0.26084055034443737,
+     "cpu_opt_s": 1.4038898868486285,
+     "reference_cpu_s": 9.75060807785485,
+     "speedup_gpu_vs_reference": 37.381488671831384
+    },
+    "X812_generated": {
+     "level": 32,
+     "n_dof": 16232,
+     "gpu_s": 0.12746704993769525,
+     "cpu_opt_s": 1.020914031378925,
+     "reference_cpu_s": 7.880661470233463,
+     "speedup_gpu_vs_reference": 61.825087142798544
+    },
+    "X908_generated": {
+     "level": 16,
+     "n_dof": 4034,
+     "gpu_s": 0.054388608783483505,
+     "cpu_opt_s": 0.5648304922506213,
+     "reference_cpu_s": 2.264263290539384,
+     "speedup_gpu_vs_reference": 41.63120442284571
+    },
+    "X950_generated": {
+     "level": 32,
+     "n_dof": 14040,
+     "gpu_s": 0.44097206434234976,
+     "cpu_opt_s": 1.622093008365482,
+     "reference_cpu_s": 9.228410923399498,
+     "speedup_gpu_vs_reference": 20.927427539344073
+    },
+    "X965_generated": {
+     "level": 16,
+     "n_dof": 5340,
+     "gpu_s": 0.05932800136506557,
+     "cpu_opt_s": 0.7094454539939761,
+     "reference_cpu_s": 3.0838378843385725,
+     "speedup_gpu_vs_reference": 51.97946691921507
+    },
+    "X987_generated": {
+     "level": 32,
+     "n_dof": 20626,
+     "gpu_s": 0.3209189077839255,
+     "cpu_opt_s": 1.9224603087641299,
+     "reference_cpu_s": 14.034808006556705,
+     "speedup_gpu_vs_reference": 43.733191364362774
+    },
+    "X992_generated": {
+     "level": 32,
+     "n_dof": 18548,
+     "gpu_s": 0.6563147958368063,
+     "cpu_opt_s": 2.3493511849083006,
+     "reference_cpu_s": 55.23594283186831,
+     "speedup_gpu_vs_reference": 84.16074600518805
+    }
+   },
+   "prediction": true,
+   "outcome": "confirmed"
+  },
+  "T5": {
+   "value": true,
+   "falls_2x": 8,
+   "need": 6,
+   "detail": {
+    "class_A": {
+     "generation_old_s": 1213.2026707560021,
+     "generation_new_s": 5.811710674315691,
+     "train_s": 523.54114965396,
+     "fixed_old_s": 1736.7438204099622,
+     "fixed_new_s": 529.3528603282757,
+     "factor": 3.2808811486027083,
+     "break_even_old": 106877.2883580914,
+     "break_even_new": 32575.787880523894
+    },
+    "B_nh_cook": {
+     "generation_old_s": 751.7717314239944,
+     "generation_new_s": 7.850546343252063,
+     "train_s": 141.51528945285827,
+     "fixed_old_s": 893.2870208768527,
+     "fixed_new_s": 149.36583579611033,
+     "factor": 5.980531063985885,
+     "break_even_old": 56270.86370541673,
+     "break_even_new": 9409.007846188413
+    },
+    "C_nh_l_bracket": {
+     "generation_old_s": 1828.5681595269944,
+     "generation_new_s": 18.3086599688977,
+     "train_s": 150.07856392348185,
+     "fixed_old_s": 1978.6467234504762,
+     "fixed_new_s": 168.38722389237955,
+     "factor": 11.75057511913777,
+     "break_even_old": 57222.44167946575,
+     "break_even_new": 4869.756679932157
+    },
+    "D_nh_two_holes": {
+     "generation_old_s": 461.9038088599991,
+     "generation_new_s": 7.556390417739749,
+     "train_s": 137.59544035978615,
+     "fixed_old_s": 599.4992492197853,
+     "fixed_new_s": 145.1518307775259,
+     "factor": 4.13015286137615,
+     "break_even_old": 22182.208396483908,
+     "break_even_new": 5370.795982861731
+    },
+    "E_nh_square_hole": {
+     "generation_old_s": 3358.945467220012,
+     "generation_new_s": 39.50671120546758,
+     "train_s": 193.69830351741984,
+     "fixed_old_s": 3552.6437707374316,
+     "fixed_new_s": 233.20501472288743,
+     "factor": 15.233993895710016,
+     "break_even_old": 136429.2653276045,
+     "break_even_new": 8955.580937053137
+    },
+    "F_nh_notched_bar": {
+     "generation_old_s": 3357.6461117610042,
+     "generation_new_s": 64.36258083209395,
+     "train_s": 143.45279917912558,
+     "fixed_old_s": 3501.09891094013,
+     "fixed_new_s": 207.81538001121953,
+     "factor": 16.84715977590837,
+     "break_even_old": 110497.68205696945,
+     "break_even_new": 6558.831490099738
+    },
+    "G_nh_stepped_plate": {
+     "generation_old_s": 429.6038404200008,
+     "generation_new_s": 4.812504993751645,
+     "train_s": 128.41752741718665,
+     "fixed_old_s": 558.0213678371874,
+     "fixed_new_s": 133.2300324109383,
+     "factor": 4.188405254725236,
+     "break_even_old": 33460.936309733544,
+     "break_even_new": 7988.944305707739
+    },
+    "H_nh_beam_hole": {
+     "generation_old_s": 1966.385211791998,
+     "generation_new_s": 9.755094582214952,
+     "train_s": 143.0733129172586,
+     "fixed_old_s": 2109.4585247092564,
+     "fixed_new_s": 152.82840749947354,
+     "factor": 13.802790719497112,
+     "break_even_old": 125947.81552313286,
+     "break_even_new": 9124.808024889158
+    }
+   },
+   "prediction": true,
+   "outcome": "confirmed"
+  },
+  "T6": {
+   "value": false,
+   "falls_2x": 4,
+   "need": 6,
+   "detail": {
+    "class_A": {
+     "generation_old_s": 1213.2026707560021,
+     "generation_new_s": 5.811710674315691,
+     "train_s": 3741.230649198871,
+     "fixed_old_s": 4954.433319954873,
+     "fixed_new_s": 3747.042359873187,
+     "factor": 1.322225062895352,
+     "break_even_old": 418481.1257782167,
+     "break_even_new": 316497.65045433684
+    },
+    "B_nh_cook": {
+     "generation_old_s": 751.7717314239944,
+     "generation_new_s": 7.850546343252063,
+     "train_s": 950.4774442957714,
+     "fixed_old_s": 1702.2491757197658,
+     "fixed_new_s": 958.3279906390235,
+     "factor": 1.7762699121254797,
+     "break_even_old": 113005.50572563767,
+     "break_even_new": 63619.55745251328
+    },
+    "C_nh_l_bracket": {
+     "generation_old_s": 1828.5681595269944,
+     "generation_new_s": 18.3086599688977,
+     "train_s": 1064.6446858164854,
+     "fixed_old_s": 2893.21284534348,
+     "fixed_new_s": 1082.9533457853831,
+     "factor": 2.671595093734397,
+     "break_even_old": 96688.8583140411,
+     "break_even_new": 36191.43430110433
+    },
+    "D_nh_two_holes": {
+     "generation_old_s": 461.9038088599991,
+     "generation_new_s": 7.556390417739749,
+     "train_s": 950.0384530534502,
+     "fixed_old_s": 1411.9422619134493,
+     "fixed_new_s": 957.59484347119,
+     "factor": 1.4744672776174246,
+     "break_even_old": 56728.33394371485,
+     "break_even_new": 38473.782907804874
+    },
+    "E_nh_square_hole": {
+     "generation_old_s": 3358.945467220012,
+     "generation_new_s": 39.50671120546758,
+     "train_s": 1640.6830572432373,
+     "fixed_old_s": 4999.628524463249,
+     "fixed_new_s": 1680.1897684487049,
+     "factor": 2.975633239975824,
+     "break_even_old": 369007.57215245283,
+     "break_even_new": 124009.76276076649
+    },
+    "F_nh_notched_bar": {
+     "generation_old_s": 3357.6461117610042,
+     "generation_new_s": 64.36258083209395,
+     "train_s": 1022.4007624597289,
+     "fixed_old_s": 4380.046874220733,
+     "fixed_new_s": 1086.7633432918228,
+     "factor": 4.030359416571325,
+     "break_even_old": 178616.375365351,
+     "break_even_new": 44317.72874422751
+    },
+    "G_nh_stepped_plate": {
+     "generation_old_s": 429.6038404200008,
+     "generation_new_s": 4.812504993751645,
+     "train_s": 916.9430485335179,
+     "fixed_old_s": 1346.5468889535186,
+     "fixed_new_s": 921.7555535272695,
+     "factor": 1.4608503130799764,
+     "break_even_old": 73535.04509098668,
+     "break_even_new": 50337.15256969035
+    },
+    "H_nh_beam_hole": {
+     "generation_old_s": 1966.385211791998,
+     "generation_new_s": 9.755094582214952,
+     "train_s": 1011.5850630372297,
+     "fixed_old_s": 2977.9702748292275,
+     "fixed_new_s": 1021.3401576194447,
+     "factor": 2.915747758092981,
+     "break_even_old": 146003.45599232256,
+     "break_even_new": 50074.10383393893
+    }
+   },
+   "prediction": false,
+   "outcome": "confirmed"
+  }
+ },
+ "all_levels": {
+  "32": {
+   "classes": 8,
+   "gmean_fact": 3.437611393554815,
+   "gmean_solve": 4.110852558884555
+  },
+  "64": {
+   "classes": 7,
+   "gmean_fact": 5.792881364830768,
+   "gmean_solve": 10.031578941861332
+  },
+  "128": {
+   "classes": 7,
+   "gmean_fact": 7.756549830947856,
+   "gmean_solve": 23.564852551787386
+  }
+ },
+ "sensitivity_n_train": {
+  "note": "not scored: generation with n_train samples instead of 100",
+  "deeponet_l2h1": {
+   "class_A": 3.1762654716352756,
+   "B_nh_cook": 5.980531063985885,
+   "C_nh_l_bracket": 11.75057511913777,
+   "D_nh_two_holes": 4.13015286137615,
+   "E_nh_square_hole": 15.285784469192409,
+   "F_nh_notched_bar": 16.84715977590837,
+   "G_nh_stepped_plate": 4.188405254725236,
+   "H_nh_beam_hole": 13.802790719497112
+  },
+  "transolver_film_l2h1": {
+   "class_A": 1.3161011934910969,
+   "B_nh_cook": 1.7762699121254797,
+   "C_nh_l_bracket": 2.671595093734397,
+   "D_nh_two_holes": 1.4744672776174246,
+   "E_nh_square_hole": 2.977033234124559,
+   "F_nh_notched_bar": 4.030359416571325,
+   "G_nh_stepped_plate": 1.4608503130799764,
+   "H_nh_beam_hole": 2.915747758092981
+  }
+ },
+ "notes": [
+  "C_nh_l_bracket: no converged state at levels 64 and 128 (counted as not faster in T1, left out of the geometric means of T2/T3)",
+  "published figures are geometric means over engineering matrices on a B200 GPU; here an A100-SXM4-40GB against 8 MKL threads on the same node, 2D P2 hyperelastic tangents",
+  "the analysis (reordering) phase is slower on cuDSS here; the optimised solver reuses it across Newton iterations"
+ ]
+}

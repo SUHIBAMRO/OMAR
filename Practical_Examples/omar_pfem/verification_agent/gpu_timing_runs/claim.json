@@ -1,0 +1,454 @@
+{
+ "rows": [
+  {
+   "class": "class_A",
+   "n": 32,
+   "n_dof": 18658,
+   "nnz": 421454,
+   "pardiso": {
+    "analysis": 0.1055363891646266,
+    "factorization": 0.027435300406068563,
+    "solve": 0.005438763648271561,
+    "rel_residual": 3.2695450066100395e-13,
+    "threads": "8"
+   },
+   "cudss": {
+    "analysis": 0.08268037904053926,
+    "factorization": 0.0036105532199144363,
+    "solve": 0.0009431960061192513,
+    "rel_residual": 3.7322695024443134e-13,
+    "gpu": "NVIDIA A100-SXM4-40GB"
+   }
+  },
+  {
+   "class": "class_A",
+   "n": 64,
+   "n_dof": 73710,
+   "nnz": 1680150,
+   "pardiso": {
+    "analysis": 0.18457375513389707,
+    "factorization": 0.0735696810297668,
+    "solve": 0.01837961282581091,
+    "rel_residual": 9.169803305313289e-13,
+    "threads": "8"
+   },
+   "cudss": {
+    "analysis": 0.24630829226225615,
+    "factorization": 0.011144697200506926,
+    "solve": 0.0017982018180191517,
+    "rel_residual": 1.0771729286042887e-12,
+    "gpu": "NVIDIA A100-SXM4-40GB"
+   }
+  },
+  {
+   "class": "class_A",
+   "n": 128,
+   "n_dof": 291702,
+   "nnz": 6678798,
+   "pardiso": {
+    "analysis": 0.5506106889806688,
+    "factorization": 0.26969198137521744,
+    "solve": 0.07865380682051182,
+    "rel_residual": 2.5809553433041903e-12,
+    "threads": "8"
+   },
+   "cudss": {
+    "analysis": 0.9781622420996428,
+    "factorization": 0.03832690790295601,
+    "solve": 0.0031217150390148163,
+    "rel_residual": 3.0591859364736127e-12,
+    "gpu": "NVIDIA A100-SXM4-40GB"
+   }
+  },
+  {
+   "class": "B_nh_cook",
+   "n": 32,
+   "n_dof": 8786,
+   "nnz": 193612,
+   "pardiso": {
+    "analysis": 0.020987540017813444,
+    "factorization": 0.005161446053534746,
+    "solve": 0.001867431215941906,
+    "rel_residual": 3.472302349086497e-12,
+    "threads": "8"
+   },
+   "cudss": {
+    "analysis": 0.04758288385346532,
+    "factorization": 0.0016635418869554996,
+    "solve": 0.0005633179098367691,
+    "rel_residual": 4.087117947087395e-12,
+    "gpu": "NVIDIA A100-SXM4-40GB"
+   }
+  },
+  {
+   "class": "B_nh_cook",
+   "n": 64,
+   "n_dof": 31898,
+   "nnz": 717916,
+   "pardiso": {
+    "analysis": 0.06554441899061203,
+    "factorization": 0.018542242236435413,
+    "solve": 0.007624723948538303,
+    "rel_residual": 9.016847339896565e-12,
+    "threads": "8"
+   },
+   "cudss": {
+    "analysis": 0.12154216412454844,
+    "factorization": 0.004529437981545925,
+    "solve": 0.0011250050738453865,
+    "rel_residual": 1.0698455928190089e-11,
+    "gpu": "NVIDIA A100-SXM4-40GB"
+   }
+  },
+  {
+   "class": "B_nh_cook",
+   "n": 128,
+   "n_dof": 124760,
+   "nnz": 2839768,
+   "pardiso": {
+    "analysis": 0.24226836115121841,
+    "factorization": 0.09117226721718907,
+    "solve": 0.03628483833745122,
+    "rel_residual": 2.5097185377116206e-11,
+    "threads": "8"
+   },
+   "cudss": {
+    "analysis": 0.3900137711316347,
+    "factorization": 0.015529906377196312,
+    "solve": 0.0021330900490283966,
+    "rel_residual": 3.009893541834893e-11,
+    "gpu": "NVIDIA A100-SXM4-40GB"
+   }
+  },
+  {
+   "class": "C_nh_l_bracket",
+   "n": 32,
+   "n_dof": 11198,
+   "nnz": 248132,
+   "pardiso": {
+    "analysis": 0.02577631827443838,
+    "factorization": 0.007152095902711153,
+    "solve": 0.0025766477920114994,
+    "rel_residual": 3.537246627979049e-11,
+    "threads": "8"
+   },
+   "cudss": {
+    "analysis": 0.055537916254252195,
+    "factorization": 0.001981061417609453,
+    "solve": 0.0006149071268737316,
+    "rel_residual": 4.126947125978404e-11,
+    "gpu": "NVIDIA A100-SXM4-40GB"
+   }
+  },
+  {
+   "class": "C_nh_l_bracket",
+   "n": 64,
+   "failed": "RuntimeError: no converged state"
+  },
+  {
+   "class": "C_nh_l_bracket",
+   "n": 128,
+   "failed": "RuntimeError: no converged state"
+  },
+  {
+   "class": "D_nh_two_holes",
+   "n": 32,
+   "n_dof": 27212,
+   "nnz": 615656,
+   "pardiso": {
+    "analysis": 0.05523130809888244,
+    "factorization": 0.01751815713942051,
+    "solve": 0.006760607939213514,
+    "rel_residual": 5.116294066362041e-13,
+    "threads": "8"
+   },
+   "cudss": {
+    "analysis": 0.11058306461200118,
+    "factorization": 0.004439419135451317,
+    "solve": 0.0011695148423314095,
+    "rel_residual": 6.305535165694081e-13,
+    "gpu": "NVIDIA A100-SXM4-40GB"
+   }
+  },
+  {
+   "class": "D_nh_two_holes",
+   "n": 64,
+   "n_dof": 105622,
+   "nnz": 2409716,
+   "pardiso": {
+    "analysis": 0.24486924894154072,
+    "factorization": 0.09831595420837402,
+    "solve": 0.025050860829651356,
+    "rel_residual": 1.41420679911647e-12,
+    "threads": "8"
+   },
+   "cudss": {
+    "analysis": 0.3306256430223584,
+    "factorization": 0.01508298795670271,
+    "solve": 0.002074410207569599,
+    "rel_residual": 1.762721733286557e-12,
+    "gpu": "NVIDIA A100-SXM4-40GB"
+   }
+  },
+  {
+   "class": "D_nh_two_holes",
+   "n": 128,
+   "n_dof": 417012,
+   "nnz": 9552960,
+   "pardiso": {
+    "analysis": 0.9396559847518802,
+    "factorization": 0.4058286459185183,
+    "solve": 0.11837043892592192,
+    "rel_residual": 3.9380339763144835e-12,
+    "threads": "8"
+   },
+   "cudss": {
+    "analysis": 1.4260144094005227,
+    "factorization": 0.05325490701943636,
+    "solve": 0.003641882911324501,
+    "rel_residual": 5.039947739608543e-12,
+    "gpu": "NVIDIA A100-SXM4-40GB"
+   }
+  },
+  {
+   "class": "E_nh_square_hole",
+   "n": 32,
+   "n_dof": 26712,
+   "nnz": 601224,
+   "pardiso": {
+    "analysis": 0.057617176324129105,
+    "factorization": 0.016485642176121473,
+    "solve": 0.006764987949281931,
+    "rel_residual": 4.059607978297926e-13,
+    "threads": "8"
+   },
+   "cudss": {
+    "analysis": 0.1081138770096004,
+    "factorization": 0.004465528763830662,
+    "solve": 0.0011449139565229416,
+    "rel_residual": 4.885956652792783e-13,
+    "gpu": "NVIDIA A100-SXM4-40GB"
+   }
+  },
+  {
+   "class": "E_nh_square_hole",
+   "n": 64,
+   "n_dof": 100242,
+   "nnz": 2282364,
+   "pardiso": {
+    "analysis": 0.2465490009635687,
+    "factorization": 0.07846024772152305,
+    "solve": 0.023146289866417646,
+    "rel_residual": 1.0858148608480658e-12,
+    "threads": "8"
+   },
+   "cudss": {
+    "analysis": 0.3155735027976334,
+    "factorization": 0.013351586647331715,
+    "solve": 0.001975470222532749,
+    "rel_residual": 1.362549652908925e-12,
+    "gpu": "NVIDIA A100-SXM4-40GB"
+   }
+  },
+  {
+   "class": "E_nh_square_hole",
+   "n": 128,
+   "n_dof": 388698,
+   "nnz": 8896980,
+   "pardiso": {
+    "analysis": 0.8735575578175485,
+    "factorization": 0.34202133817598224,
+    "solve": 0.10272577265277505,
+    "rel_residual": 3.0203405352156078e-12,
+    "threads": "8"
+   },
+   "cudss": {
+    "analysis": 1.30973298009485,
+    "factorization": 0.046060080640017986,
+    "solve": 0.0034059137105941772,
+    "rel_residual": 3.885363215446285e-12,
+    "gpu": "NVIDIA A100-SXM4-40GB"
+   }
+  },
+  {
+   "class": "F_nh_notched_bar",
+   "n": 32,
+   "n_dof": 10538,
+   "nnz": 234516,
+   "pardiso": {
+    "analysis": 0.025053981225937605,
+    "factorization": 0.0053495741449296474,
+    "solve": 0.0019434206187725067,
+    "rel_residual": 3.195044700285093e-13,
+    "threads": "8"
+   },
+   "cudss": {
+    "analysis": 0.05363824497908354,
+    "factorization": 0.002029761206358671,
+    "solve": 0.0006471271626651287,
+    "rel_residual": 3.7817300140111593e-13,
+    "gpu": "NVIDIA A100-SXM4-40GB"
+   }
+  },
+  {
+   "class": "F_nh_notched_bar",
+   "n": 64,
+   "n_dof": 38840,
+   "nnz": 879232,
+   "pardiso": {
+    "analysis": 0.08978062402456999,
+    "factorization": 0.03894654521718621,
+    "solve": 0.011233977042138577,
+    "rel_residual": 8.519864708912578e-13,
+    "threads": "8"
+   },
+   "cudss": {
+    "analysis": 0.14003695594146848,
+    "factorization": 0.005969922058284283,
+    "solve": 0.0014578728005290031,
+    "rel_residual": 1.0455823240766924e-12,
+    "gpu": "NVIDIA A100-SXM4-40GB"
+   }
+  },
+  {
+   "class": "F_nh_notched_bar",
+   "n": 128,
+   "n_dof": 150886,
+   "nnz": 3443636,
+   "pardiso": {
+    "analysis": 0.3377938983030617,
+    "factorization": 0.13644211320206523,
+    "solve": 0.049722843803465366,
+    "rel_residual": 2.324767077868333e-12,
+    "threads": "8"
+   },
+   "cudss": {
+    "analysis": 0.4776578457094729,
+    "factorization": 0.01695760991424322,
+    "solve": 0.001897140871733427,
+    "rel_residual": 2.9482812787558357e-12,
+    "gpu": "NVIDIA A100-SXM4-40GB"
+   }
+  },
+  {
+   "class": "G_nh_stepped_plate",
+   "n": 32,
+   "n_dof": 10942,
+   "nnz": 243500,
+   "pardiso": {
+    "analysis": 0.03659997694194317,
+    "factorization": 0.005272394977509975,
+    "solve": 0.001963370945304632,
+    "rel_residual": 2.1276991846019536e-13,
+    "threads": "8"
+   },
+   "cudss": {
+    "analysis": 0.0568118398077786,
+    "factorization": 0.002134260255843401,
+    "solve": 0.0006451867520809174,
+    "rel_residual": 2.417297906785239e-13,
+    "gpu": "NVIDIA A100-SXM4-40GB"
+   }
+  },
+  {
+   "class": "G_nh_stepped_plate",
+   "n": 64,
+   "n_dof": 40456,
+   "nnz": 915680,
+   "pardiso": {
+    "analysis": 0.20709454827010632,
+    "factorization": 0.03503347421064973,
+    "solve": 0.022500893101096153,
+    "rel_residual": 5.699883305069159e-13,
+    "threads": "8"
+   },
+   "cudss": {
+    "analysis": 0.1485498258844018,
+    "factorization": 0.006467978935688734,
+    "solve": 0.001497413031756878,
+    "rel_residual": 7.083724325120223e-13,
+    "gpu": "NVIDIA A100-SXM4-40GB"
+   }
+  },
+  {
+   "class": "G_nh_stepped_plate",
+   "n": 128,
+   "n_dof": 157010,
+   "nnz": 3583060,
+   "pardiso": {
+    "analysis": 0.3785112560726702,
+    "factorization": 0.16193708218634129,
+    "solve": 0.041747202165424824,
+    "rel_residual": 1.5979240808688259e-12,
+    "threads": "8"
+   },
+   "cudss": {
+    "analysis": 0.509865642990917,
+    "factorization": 0.017808225005865097,
+    "solve": 0.0021167700178921223,
+    "rel_residual": 2.0131477072536094e-12,
+    "gpu": "NVIDIA A100-SXM4-40GB"
+   }
+  },
+  {
+   "class": "H_nh_beam_hole",
+   "n": 32,
+   "n_dof": 10024,
+   "nnz": 223256,
+   "pardiso": {
+    "analysis": 0.03028842620551586,
+    "factorization": 0.004651037976145744,
+    "solve": 0.0019793896935880184,
+    "rel_residual": 2.1897247158840954e-11,
+    "threads": "8"
+   },
+   "cudss": {
+    "analysis": 0.051561104599386454,
+    "factorization": 0.0019254609942436218,
+    "solve": 0.000606846995651722,
+    "rel_residual": 2.392983285451404e-11,
+    "gpu": "NVIDIA A100-SXM4-40GB"
+   }
+  },
+  {
+   "class": "H_nh_beam_hole",
+   "n": 64,
+   "n_dof": 37494,
+   "nnz": 848612,
+   "pardiso": {
+    "analysis": 0.08806040184572339,
+    "factorization": 0.032256067264825106,
+    "solve": 0.011990963015705347,
+    "rel_residual": 5.65017898550315e-11,
+    "threads": "8"
+   },
+   "cudss": {
+    "analysis": 0.13943381840363145,
+    "factorization": 0.005389715079218149,
+    "solve": 0.001331212930381298,
+    "rel_residual": 6.627791419735125e-11,
+    "gpu": "NVIDIA A100-SXM4-40GB"
+   }
+  },
+  {
+   "class": "H_nh_beam_hole",
+   "n": 128,
+   "n_dof": 147646,
+   "nnz": 3369060,
+   "pardiso": {
+    "analysis": 0.3756544687785208,
+    "factorization": 0.1587115372531116,
+    "solve": 0.03703034482896328,
+    "rel_residual": 1.6210133951475617e-10,
+    "threads": "8"
+   },
+   "cudss": {
+    "analysis": 0.46203107899054885,
+    "factorization": 0.016069693956524134,
+    "solve": 0.0019930596463382244,
+    "rel_residual": 1.965286243073368e-10,
+    "gpu": "NVIDIA A100-SXM4-40GB"
+   }
+  }
+ ]
+}
