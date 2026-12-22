@@ -242,3 +242,132 @@ if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "results":
             print("wrote", f.__name__)
         except Exception as ex:                                  # noqa: BLE001
             print("FAILED", f.__name__, type(ex).__name__, ex)
+
+
+ARCH_LABEL = {"deeponet": "DeepONet", "deeponet_ff": "DeepONet-FF", "transolver": "Transolver",
+              "transolver_film": "Transolver-FiLM", "lno": "LNO", "gnot": "GNOT", "mgn": "MeshGraphNet",
+              "transolver_pp": "Transolver++", "transolver3": "Transolver-3", "geotransolver": "GeoTransolver",
+              "mgn_t": "MGN-Transformer", "smart": "SMART"}
+
+
+def learning():
+    """Learning curves on class A (50-400 training samples, seed 0)."""
+    fig, ax = plt.subplots(figsize=(3.6, 2.6))
+    archs = sorted({f.split("_n")[0] for f in os.listdir(os.path.join(VA, "no_zoo_runs", "curve"))})
+    cols = plt.cm.tab10(np.linspace(0, 1, 10))
+    for j, a in enumerate(archs):
+        pts = []
+        for n in (50, 100, 200, 400):
+            f = os.path.join(VA, "no_zoo_runs", "curve", f"{a}_n{n}_seed0.json")
+            if os.path.exists(f):
+                r = json.load(open(f))
+                if r.get("mean_rel_L2") is not None:
+                    pts.append((n, r["mean_rel_L2"]))
+        if len(pts) > 1:
+            n, e = zip(*pts)
+            ax.loglog(n, e, "o-", ms=2.5, lw=0.9, color=cols[j % 10], label=ARCH_LABEL.get(a, a))
+    ax.set_xlabel("training samples")
+    ax.set_ylabel("mean relative $L^2$ error")
+    ax.set_xticks([50, 100, 200, 400])
+    ax.set_xticklabels(["50", "100", "200", "400"])
+    ax.xaxis.set_minor_locator(matplotlib.ticker.NullLocator())
+    ax.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+    ax.legend(frameon=False, fontsize=5.5, ncol=2)
+    fig.tight_layout()
+    fig.savefig(os.path.join(OUT, "learning.pdf"))
+
+
+def meshdep():
+    """Zero-shot inference on meshes at half and twice the reference resolution: median change of the error."""
+    d = json.load(open(os.path.join(VA, "no_zoo_resolution.json")))["inference"]
+    archs = [a for a in ARCH_LABEL if a in d]
+    fig, ax = plt.subplots(figsize=(3.6, 2.6))
+    y = np.arange(len(archs))
+    for side, col, off in (("coarser", C2, -0.15), ("finer", C1, 0.15)):
+        med = [100 * np.median([v for v in d[a].get(side, {}).values() if v is not None]) if d[a].get(side) else np.nan
+               for a in archs]
+        ax.barh(y + off, med, height=0.3, color=col, label=f"{side} inference mesh")
+    ax.set_yticks(y)
+    ax.set_yticklabels([ARCH_LABEL[a] for a in archs], fontsize=6)
+    ax.set_xscale("symlog", linthresh=10)
+    ax.axvline(0, color="k", lw=0.5)
+    ax.set_xlabel("median change of the test error (%)")
+    ax.legend(frameon=False, fontsize=6, loc="lower right")
+    fig.tight_layout()
+    fig.savefig(os.path.join(OUT, "meshdep.pdf"))
+
+
+def errdist():
+    """Per-sample test errors (25 samples, seed 0) of four operators on the eight hand-made classes."""
+    runs = [("deeponet_l2", "DeepONet, $L^2$", C3), ("deeponet_l2h1", "DeepONet, $H^1$", "#a6a6a6"),
+            ("transolver_film_l2", "Transolver-FiLM, $L^2$", "#9dc3e6"), ("transolver_film_l2h1", "Transolver-FiLM, $H^1$", C1)]
+    fig, ax = plt.subplots(figsize=(7.0, 2.6))
+    for j, (k, cls) in enumerate(HAND):
+        for i, (tag, lab, col) in enumerate(runs):
+            f = os.path.join(VA, "no_zoo_runs", "final", cls, f"{tag}_seed0.json")
+            if not os.path.exists(f):
+                continue
+            e = [r["rel_L2"] for r in json.load(open(f))["rows"]]
+            b = ax.boxplot([e], positions=[j * 5 + i], widths=0.7, patch_artist=True, showfliers=True,
+                           flierprops=dict(ms=1.5), medianprops=dict(color="k", lw=0.8))
+            b["boxes"][0].set_facecolor(col)
+    ax.set_yscale("log")
+    ax.set_xticks([j * 5 + 1.5 for j in range(len(HAND))])
+    ax.set_xticklabels([f"{k}" for k, _ in HAND])
+    ax.set_ylabel("relative $L^2$ error per test sample")
+    for tag, lab, col in runs:
+        ax.plot([], [], "s", color=col, label=lab)
+    ax.legend(frameon=False, fontsize=6, ncol=4, loc="upper center", bbox_to_anchor=(0.5, 1.12))
+    fig.tight_layout()
+    fig.savefig(os.path.join(OUT, "errdist.pdf"))
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "more":
+    for f in (learning, meshdep, errdist):
+        try:
+            f()
+            print("wrote", f.__name__)
+        except Exception as ex:                                  # noqa: BLE001
+            print("FAILED", f.__name__, type(ex).__name__, ex)
+
+
+def bodies3d(src=None):
+    """The six 3D bodies at the centre of their parameter box: displacement magnitude on the deformed boundary
+    surface (true scale). The solutions are recomputed with no_zoo3d.solve and saved to src (npz per body)."""
+    from mpl_toolkits.mplot3d.art3d import Poly3DCollection
+    src = src or os.environ.get("SOL3D", "")
+    order = [("T1_plate_hole_tension", "T1 plate with hole"), ("C2_cube_spherical_cavity", "C2 cube with cavity"),
+             ("C3_twisted_cuboid", "C3 twisted cuboid"), ("C4_hollow_sphere_pressure", "C4 hollow sphere"),
+             ("C5_grooved_shaft", "C5 grooved shaft"), ("C6_L_bracket_bolt", "C6 L-bracket")]
+    fig = plt.figure(figsize=(7.0, 4.2))
+    for k, (cls, title) in enumerate(order):
+        f = os.path.join(src, cls + ".npz")
+        ax = fig.add_subplot(2, 3, k + 1, projection="3d")
+        ax.set_axis_off()
+        ax.set_title(title, fontsize=7, pad=0)
+        if not os.path.exists(f):
+            continue
+        z = np.load(f)
+        x, e, u = z["x"], z["e"][:, :4], z["u"]
+        faces = np.concatenate([e[:, [0, 1, 2]], e[:, [0, 1, 3]], e[:, [0, 2, 3]], e[:, [1, 2, 3]]])
+        key = np.sort(faces, 1)
+        _, inv, cnt = np.unique(key, axis=0, return_inverse=True, return_counts=True)
+        bnd = faces[cnt[inv.ravel()] == 1]                                  # faces that belong to one tetrahedron
+        xd = x + u
+        m = np.linalg.norm(u, axis=1)[bnd].mean(1)
+        cm = plt.cm.viridis((m - m.min()) / (np.ptp(m) + 1e-30))
+        pc = Poly3DCollection(xd[bnd], facecolors=cm, edgecolors=(1, 1, 1, 0.15), linewidths=0.05)
+        ax.add_collection3d(pc)
+        lo, hi = xd.min(0), xd.max(0)
+        c, r = (lo + hi) / 2, (hi - lo).max() / 2
+        ax.set_xlim(c[0] - r, c[0] + r)
+        ax.set_ylim(c[1] - r, c[1] + r)
+        ax.set_zlim(c[2] - r, c[2] + r)
+        ax.view_init(elev=22, azim=-58)
+    fig.tight_layout(pad=0.1)
+    fig.savefig(os.path.join(OUT, "bodies3d.pdf"), dpi=250)
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "3d":
+    bodies3d(sys.argv[2] if len(sys.argv) > 2 else None)
+    print("wrote bodies3d")
