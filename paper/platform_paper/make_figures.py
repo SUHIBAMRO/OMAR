@@ -400,7 +400,7 @@ def bodies3d(src=None):
         bnd = faces[cnt[inv.ravel()] == 1]                                  # faces that belong to one tetrahedron
         xd = x + u
         m = np.linalg.norm(u, axis=1)[bnd].mean(1)
-        cm = plt.cm.viridis((m - m.min()) / (np.ptp(m) + 1e-30))
+        cm = plt.cm.viridis(m / (m.max() + 1e-30))                           # zero to the largest displacement
         pc = Poly3DCollection(xd[bnd], facecolors=cm, edgecolors=(1, 1, 1, 0.15), linewidths=0.05)
         ax.add_collection3d(pc)
         lo, hi = xd.min(0), xd.max(0)
@@ -409,6 +409,7 @@ def bodies3d(src=None):
         ax.set_ylim(c[1] - r, c[1] + r)
         ax.set_zlim(c[2] - r, c[2] + r)
         ax.view_init(elev=22, azim=-58)
+        ax.set_title(f"{title}\nmax $|u|$ = {np.linalg.norm(u, axis=1).max():.3g}", fontsize=7, pad=0)
     fig.tight_layout(pad=0.1)
     fig.savefig(os.path.join(OUT, "bodies3d.pdf"), dpi=250)
 
