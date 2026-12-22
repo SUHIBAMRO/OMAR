@@ -279,6 +279,37 @@ def boundary(prob, L):
     return neu
 
 
+def _facet_mapping(msh):
+    """Fix of 22 Dec 2026 (post hoc, after the msdata run): skfem's isoparametric inverse mapping stops its
+    Newton iteration at an absolute reference-coordinate step of 1e-12. On graded P2 meshes the corner elements
+    are about 2e-4 wide at coordinates of order 10, so round-off alone gives steps of about 1e-10 and the
+    iteration never terminates ("Newton iteration didn't converge up to TOL=1e-12"). This excluded every sample
+    of MS_X077_* and MS_X105_*. Used only where the default fails (_facet_basis). Only the facet quadrature points are located with this mapping; 1e-9 in
+    reference coordinates is far below any quadrature error. Affine meshes are unchanged."""
+    if msh.affine:
+        return None
+    from skfem.mapping import MappingIsoparametric
+
+    class _M(MappingIsoparametric):
+        def invF(self, x, tind=None, newton_max_iters=50, newton_tol=1e-9):
+            return super().invF(x, tind=tind, newton_max_iters=newton_max_iters, newton_tol=newton_tol)
+    if not hasattr(msh, "_facet_map_tol"):
+        msh._facet_map_tol = _M(msh, msh.elem(), msh.bndelem)
+    return msh._facet_map_tol
+
+
+def _facet_basis(msh, elem, sel):
+    """skfem's default first (so every sample that worked before is unchanged), the mapping above only if the
+    default inverse mapping does not terminate."""
+    import skfem as fem
+    try:
+        return fem.FacetBasis(msh, elem, intorder=6, facets=sel)
+    except Exception as e:                                   # noqa: BLE001
+        if "Newton iteration didn't converge" not in str(e) or msh.affine:
+            raise
+        return fem.FacetBasis(msh, elem, intorder=6, facets=sel, mapping=_facet_mapping(msh))
+
+
 def solve(prob, L, field, nsteps):
     """Newton (PARDISO) with the convergence and J > 0 checks of gpu_fem_assessment.solve_skfem_pardiso; the load
     fraction scales the manufactured field (body force, tractions, Dirichlet values)."""
@@ -293,7 +324,7 @@ def solve(prob, L, field, nsteps):
     node_of[L["vmap"][:, 1]] = np.arange(len(L["nodes"]))
     XD = L["nodes"][node_of[D]].T
     X = b.global_coordinates().value
-    fbs = [(fem.FacetBasis(L["msh"], b.elem, intorder=6, facets=sel), cm) for sel, cm in boundary(prob, L)]
+    fbs = [(_facet_basis(L["msh"], b.elem, sel), cm) for sel, cm in boundary(prob, L)]
 
     @fem.LinearForm
     def internal(v, w):
