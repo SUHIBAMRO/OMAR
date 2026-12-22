@@ -5,12 +5,18 @@
 # From the laptop (one password each):
 #   ssh gole3157@cslogin.tu-ilmenau.de "bash ~/go.sh status"
 #   ssh gole3157@cslogin.tu-ilmenau.de "bash ~/go.sh fetch"; scp -O gole3157@cslogin.tu-ilmenau.de:~/results_latest.tar.gz $HOME\Downloads\
+# LSF commands are on PATH only in a login shell; load the profiles when run through "ssh ... bash ~/go.sh"
+command -v bjobs >/dev/null 2>&1 || for f in /etc/profile ~/.bash_profile ~/.profile ~/.bashrc; do [ -f $f ] && . $f >/dev/null 2>&1; done
 P=~/OMAR_z/Practical_Examples
 V=$P/omar_pfem/verification_agent
 case "$1" in
   status)
     echo "== bjobs ($(date '+%d.%m. %H:%M'))"
-    bjobs 2>&1 | awk 'NR==1 || /RUN|PEND/' | awk '{print $1, $3, $7}' | sort | uniq -c | sort -k3
+    if command -v bjobs >/dev/null 2>&1; then
+      bjobs -w 2>&1 | awk 'NR>1 && ($3=="RUN" || $3=="PEND") {split($7, a, "["); n[$1" "a[1]" "$3]++} END {for (k in n) print k, n[k]} /No unfinished/ {print}' | sort
+    else
+      echo "bjobs not found in this shell: log in with ssh and run bjobs there"
+    fi
     cd $P
     echo "== checks (job prefix: finished-ok / files / ^FAILED / Traceback / EXCLUDED)"
     for p in msdataR msR ms3dataR ms3R nbdata nbgen nb v4data v4; do
