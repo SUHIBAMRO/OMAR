@@ -4,7 +4,7 @@ Subject: Re: NO minimum requirements and movie
 
 Dear Professor Rabczuk,
 
-Thank you for the two files and the movie. I will check our neural-operator evaluation against the requirements in your document and report any point that is still missing.
+Thank you for the document and the movie. I have checked our neural-operator evaluation against the 14 items of the minimum bar: 5 are met, 7 partly, one is missing (validated early stopping) and one does not apply (we make no resolution-independence claim). The runs that close the open items are prepared and registered: resolution transfer with two training and five inference resolutions against exact solutions, early stopping with an audit, out-of-distribution tests, and batch and memory scaling of both the operators and the GPU FEM. Physics-only and hybrid training on the same backbone are still open.
 
 KINN: yes. At the same accuracy, the fastest KINN variant we found is about 370 to 5,300 times slower than FEM on the neo-Hookean plate, and 10,000 to 42,000 times slower on the linear-elastic plate.
 
