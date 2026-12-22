@@ -1,0 +1,213 @@
+{
+ "note": "post hoc: corrected rerun scored with the registered code and thresholds; the first-run scores remain the registered result",
+ "rounds": {
+  "MS (2D)": {
+   "usable": {
+    "first_run": 28,
+    "rerun": 32
+   },
+   "hypotheses": {
+    "MS1": {
+     "first_run": "TRUE (14/14)",
+     "rerun": "TRUE (16/16)",
+     "predicted": true,
+     "changed": false
+    },
+    "MS2": {
+     "first_run": "FALSE (0/14)",
+     "rerun": "FALSE (0/16)",
+     "predicted": true,
+     "changed": false
+    },
+    "MS3": {
+     "first_run": "TRUE (28/28)",
+     "rerun": "TRUE (31/32)",
+     "predicted": true,
+     "changed": false
+    },
+    "MS4": {
+     "first_run": "FALSE (3/14)",
+     "rerun": "FALSE (2/16)",
+     "predicted": true,
+     "changed": false
+    },
+    "MS5": {
+     "first_run": "TRUE (112/112)",
+     "rerun": "TRUE (128/128)",
+     "predicted": true,
+     "changed": false
+    }
+   },
+   "exclusions": {
+    "first_run": {
+     "requested": 3840,
+     "excluded": 817
+    },
+    "rerun": {
+     "requested": 3840,
+     "excluded": 8
+    }
+   },
+   "classes_with_exclusions_rerun": {
+    "MS_D_smooth": {
+     "test": {
+      "n": 20,
+      "requested": 20,
+      "excluded": 0
+     },
+     "train": {
+      "n": 99,
+      "requested": 100,
+      "excluded": 1
+     }
+    },
+    "MS_F_smooth": {
+     "test": {
+      "n": 20,
+      "requested": 20,
+      "excluded": 0
+     },
+     "train": {
+      "n": 99,
+      "requested": 100,
+      "excluded": 1
+     }
+    },
+    "MS_F_steep": {
+     "test": {
+      "n": 20,
+      "requested": 20,
+      "excluded": 0
+     },
+     "train": {
+      "n": 99,
+      "requested": 100,
+      "excluded": 1
+     }
+    },
+    "MS_G_smooth": {
+     "test": {
+      "n": 20,
+      "requested": 20,
+      "excluded": 0
+     },
+     "train": {
+      "n": 99,
+      "requested": 100,
+      "excluded": 1
+     }
+    },
+    "MS_Gmr_smooth": {
+     "test": {
+      "n": 20,
+      "requested": 20,
+      "excluded": 0
+     },
+     "train": {
+      "n": 99,
+      "requested": 100,
+      "excluded": 1
+     }
+    },
+    "MS_H_steep": {
+     "test": {
+      "n": 20,
+      "requested": 20,
+      "excluded": 0
+     },
+     "train": {
+      "n": 99,
+      "requested": 100,
+      "excluded": 1
+     }
+    },
+    "MS_X077_smooth": {
+     "test": {
+      "n": 20,
+      "requested": 20,
+      "excluded": 0
+     },
+     "train": {
+      "n": 99,
+      "requested": 100,
+      "excluded": 1
+     }
+    },
+    "MS_X105_steep": {
+     "test": {
+      "n": 20,
+      "requested": 20,
+      "excluded": 0
+     },
+     "train": {
+      "n": 99,
+      "requested": 100,
+      "excluded": 1
+     }
+    }
+   }
+  },
+  "MS3 (3D)": {
+   "usable": {
+    "first_run": 12,
+    "rerun": 12
+   },
+   "hypotheses": {
+    "M3a": {
+     "first_run": "FALSE (0/6)",
+     "rerun": "FALSE (1/6)",
+     "predicted": true,
+     "changed": false
+    },
+    "M3b": {
+     "first_run": "FALSE (0/6)",
+     "rerun": "FALSE (0/6)",
+     "predicted": true,
+     "changed": false
+    },
+    "M3c": {
+     "first_run": "TRUE (12/12)",
+     "rerun": "TRUE (12/12)",
+     "predicted": true,
+     "changed": false
+    },
+    "M3d": {
+     "first_run": "FALSE (35/48)",
+     "rerun": "TRUE (48/48)",
+     "predicted": true,
+     "changed": true
+    },
+    "M3e": {
+     "first_run": "TRUE (12/12)",
+     "rerun": "TRUE (12/12)",
+     "predicted": true,
+     "changed": false
+    }
+   },
+   "exclusions": {
+    "first_run": {
+     "requested": 1440,
+     "excluded": 110
+    },
+    "rerun": {
+     "requested": 1440,
+     "excluded": 2
+    }
+   },
+   "classes_with_exclusions_rerun": {
+    "MS3_T1_steep": {
+     "test": {
+      "n": 18,
+      "requested": 20,
+      "excluded": 2
+     },
+     "train": {
+      "n": 100,
+      "requested": 100,
+      "excluded": 0
+     }
+    }
+   }
+  }
+ }
+}

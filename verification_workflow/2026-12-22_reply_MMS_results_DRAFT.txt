@@ -1,0 +1,20 @@
+(Draft of 22 December 2026: results of the manufactured-solution comparison asked for by Professor Rabczuk on 21 December. Replaces the 21 Dec MMS draft if that one was not sent; otherwise send as a follow-up. Numbers from ms_score.json, ms3_score.json and ms_rerun_compare.json (rerun = corrected run, reported as post hoc). NOT SENT. Omar sends it.)
+
+Dear Professor Rabczuk,
+
+The manufactured-solution comparison on all added geometries has finished: 32 families in 2D (the eight hand-made and four generated classes, smooth and with a steep corner layer, plus Mooney-Rivlin and Arruda-Boyce on two geometries) and 12 in 3D. FEM and the neural operators are compared with the exact solution.
+
+The main results:
+
+1. The refined FEM references are accurate: in 2D their relative L2 error against the exact field is 7e-6 to 2e-4. In 3D their H1 error is 0.4 to 2.8%, so the affordable tet10 levels do not reach 1% in H1 on every class. Still, the operator errors measured against the FEM reference agree with those against the exact field in all 128 2D and all 48 3D cases (within 5% and 10%), so the references do not distort the comparison.
+
+2. The neural operators reach 8 to 33% relative L2 error in 2D (Transolver, median 17%; DeepONet 17 to 40%) and 10 to 22% in 3D with 100 training samples. These families have 6 to 8 parameters, and 100 samples are not enough; on the platform classes, whose solutions depend on fewer parameters, the same operators reach 0.1 to 0.3%. The larger data sets now prepared (1,000 training samples per class) will show how far more data helps.
+
+3. In 3D the Transolver's break-even against the optimised GPU solver, at matched accuracy against the exact field, is 2,900 to 26,000 queries.
+
+Two numerical problems were found and fixed on the way, and the whole comparison was rerun: an inverse-mapping tolerance on very small graded corner elements, and the load path from the undeformed state, which sometimes ended on a different discrete equilibrium; the solver now starts Newton at full load from the interpolant of the exact field. The platform's own training and test data were checked and are not affected (175 of 175 samples give the same solution with 16 instead of 4 load steps). The first-run results are kept and the rerun is reported separately.
+
+The updated report is attached.
+
+Best regards,
+Omar Amro
