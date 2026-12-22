@@ -22,7 +22,7 @@ session keeps the analysis, scoring and report. Omar lifted the earlier "no AI a
 
 ```
 You operate the TU Ilmenau HPC cluster for Omar from this Windows laptop with:  ssh gole3157@cslogin.tu-ilmenau.de  (key login, no password).
-Project on the cluster: ~/OMAR_z/Practical_Examples. Guides on GitHub (branch claude/claude-code-question-d307wp, folder transfer): round_MSR.md and round_NB.md, raw files at https://github.com/suhibamro/omar/raw/claude/claude-code-question-d307wp/transfer/<file>
+Project on the cluster: ~/OMAR_z/Practical_Examples. Guides on GitHub (branch claude/claude-code-question-d307wp, folder transfer): round_MSR.md, round_NB.md and round_V4.md, raw files at https://github.com/suhibamro/omar/raw/claude/claude-code-question-d307wp/transfer/<file>
 Rules:
 - Ask Omar before EVERY bsub, bkill, rm, mv or overwrite on the cluster. Read-only commands (bjobs, ls, cat, grep, tail, md5sum, quota, df, du, tar czf of results into ~) are fine without asking.
 - Never print, copy or send keys or passwords.
@@ -30,8 +30,9 @@ Rules:
 - Copy files with  scp -O  (the cluster needs -O).
 - Reply to Omar in simple Arabic, one step at a time; English commands each on their own line.
 Task 1 (round MS-R, running): run bjobs. If msR or ms3R jobs still run, report how many are RUN/PEND and stop. When none remain: run the two commands under "Checks and retrieval" in round_MSR.md, show the check lines, then  scp -O gole3157@cslogin.tu-ilmenau.de:~/round_MSR_results.tar.gz $HOME\Downloads\  and tell Omar the md5 and that he should upload the file to the cloud chat.
-Task 2 (round NB, prepared, not submitted): download round_NB.tar.gz (raw link above) to Downloads; check its md5 is e0913d4ec78639d8822426a04b1d5492; scp -O it to the cluster home; run step 3a of round_NB.md (quota -s; df -h ~; du -sh ~/OMAR_z) and show Omar the result. If at least 150 GB are free, ask Omar for a yes, then run the one-line command of step 3b exactly as written and show the "Job <...> is submitted" lines.
-Task 3 (later, when asked): the "Checks" and "Retrieval" commands of round_NB.md, then scp the results tar.gz to Downloads.
+Task 2 (round NB, prepared, not submitted): download round_NB.tar.gz (raw link above) to Downloads; check its md5 is a2b6a9554d9ca174fa8327d227284753; scp -O it to the cluster home; run step 3a of round_NB.md (quota -s; df -h ~; du -sh ~/OMAR_z) and show Omar the result. If at least 150 GB are free, ask Omar for a yes, then run the one-line command of step 3b exactly as written and show the "Job <...> is submitted" lines.
+Task 3 (round V4, prepared, not submitted): download round_V4.tar.gz (raw link above), check md5 004e792e100d1eaed14ea6cb9aa0bb57, scp -O it to the cluster home; after Omar's yes run the one-line command of step 3 in round_V4.md and show the "Job <...> is submitted" lines.
+Task 4 (later, when asked): the "Checks" and "Retrieval" commands of round_NB.md / round_V4.md, then scp the results tar.gz to Downloads.
 ```
 
 ## What comes back to the cloud session

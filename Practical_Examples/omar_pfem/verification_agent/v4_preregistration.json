@@ -1,0 +1,71 @@
+{
+ "name": "Round V4: experiments for the open items of the group standard 'NO paper minimum requirements V4' (received 22 Dec 2026)",
+ "frozen_utc": "2026-12-22T18:24:49",
+ "status": "frozen before any data of this round exist. Known: rounds MS/MS3 first run (operators 8-45% vs exact with 100 samples; train loss ~0.016), round Z zero-shot inference on other meshes (test_M*), rounds NG/Z (one-cycle schedule, 400 epochs).",
+ "protocol": {
+  "R": "round_v4.data + run: families MS_B_smooth, MS_B_steep, MS_D_smooth, MS_D_steep, MS_G_smooth, MS_G_steep; training data solved independently at t1 = reference/2 and t2 = reference (100 samples, seed 0) and a mixed set (first 50 of each); validation 25 (seed 4) at each training level; test 25 (seed 1) at six levels reference/8 ... reference x 4 (stored field amplitudes); OOD sets (25 each, reference level): field strain in [hi, 1.5 hi] (seed 5), wavenumbers k1, k2 in [hi, 1.5 hi] (seed 6). deeponet and transolver_film, losses l2 and l2h1, round-Z configurations, 400 epochs, seed 0, validation H1 every 10 epochs with snapshots. All errors against the exact manufactured field (round_ms.errors).",
+  "B": "round_v4.batchmem on B_nh_cook, C_nh_l_bracket, F_nh_notched_bar: operators trained as in round Z (l2h1, 400 epochs, seed 0); inference batch sweep 1, 2, 4, ... (until out of memory) on the reference-level test meshes (level 32) and the independent level-64 meshes, latency, throughput, peak GPU memory, fp16 autocast at batch 1; fem_fast cuDSS batch sweep 1-32 at levels 32 and 64 with peak memory, same GPU.",
+  "jobs": "v4data[1-6] (Batch72), v4[1-9] (BatchGPU, 1-6 after ended(v4data))"
+ },
+ "hypotheses_and_predictions": {
+  "V1a_finer_deeponet": {
+   "statement": "For deeponet models trained at a single resolution, the exact-field L2 error at 2x and 4x the training level is at most 1.1x the error at the training level, on at least 2/3 of the models.",
+   "prediction": true
+  },
+  "V1b_finer_film": {
+   "statement": "The same for transolver_film models.",
+   "prediction": false
+  },
+  "V2_coarser": {
+   "statement": "For single-resolution models, the exact-field L2 error at 1/4 of the training level is at least 2x the error at the training level, on at least 2/3 of the models (the coarse mesh cannot represent the field).",
+   "prediction": true
+  },
+  "V3_sobolev_H1": {
+   "statement": "At the training level, the l2h1 model's exact-field H1 error is below the l2 model's (same family, architecture, training set) in at least 2/3 of the pairs.",
+   "prediction": true
+  },
+  "V4_mixed": {
+   "statement": "The mixed-resolution model's worse exact-field L2 error over the two training levels is no larger than the best single-resolution model's worse error over the same two levels, in at least 1/2 of the cases.",
+   "prediction": false
+  },
+  "V5a_es_accuracy": {
+   "statement": "Validation-H1 early stopping (patience 50 epochs, cadence 10, best checkpoint) gives an exact-field test H1 error within 5% of the full-budget final model on at least 2/3 of the models.",
+   "prediction": true
+  },
+  "V5b_es_saving": {
+   "statement": "The same rule stops at or before 75% of the budget (epoch 300) on at least 1/2 of the models.",
+   "prediction": false
+  },
+  "V6_ood_strain": {
+   "statement": "For models trained at the reference level, the exact-field L2 error on the strain-OOD set is at least 2x the in-distribution test error at that level, on at least 2/3 of the models.",
+   "prediction": true
+  },
+  "V7_ood_freq": {
+   "statement": "The same for the wavenumber-OOD set.",
+   "prediction": true
+  },
+  "V8_fem_ood": {
+   "statement": "The reference FEM's mean exact-field L2 error on each OOD set is at most 2x its in-distribution error, in at least 2/3 of the (family, OOD set) cases.",
+   "prediction": true
+  },
+  "V9_batch_shrinks": {
+   "statement": "The operators' throughput-optimal inference batch at level 64 is smaller than at level 32 in at least 1/2 of the (class, architecture) cases.",
+   "prediction": true
+  },
+  "V10_equal_memory": {
+   "statement": "Within the FEM's peak GPU memory at its largest batch (level 32), the operator's best throughput exceeds the FEM's best throughput in every (class, architecture) case.",
+   "prediction": true
+  },
+  "V11_fp16": {
+   "statement": "fp16 autocast inference changes the batch-1 prediction by at most 1e-3 (relative L2) in at least 2/3 of the (class, architecture, level) cases.",
+   "prediction": true
+  }
+ },
+ "not_covered_with_reason": {
+  "item5_decoupling": "N_theta/N_q/N_u decoupling is required only when resolution independence is claimed; no such claim is made. The transfer matrix of part R reports the data-driven behaviour across N_u at fixed N_theta.",
+  "physics_only_and_hybrid_on_same_backbone": "not in this round (needs a new energy-loss training path for the same backbones); reported as open.",
+  "training_batch_size_at_equal_steps": "not in this round; reported as open."
+ },
+ "min_usable_runs": 48,
+ "scoring": "round_v4.score(); INCONCLUSIVE below the minimum counts; anything changed after a result is seen is reported as post hoc."
+}

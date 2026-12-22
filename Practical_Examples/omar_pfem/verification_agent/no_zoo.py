@@ -119,7 +119,7 @@ def boundary_flags(desc, nodes, a):
 class ClassData:
     """Train/test samples of one class with inputs, targets, FE operators and graphs."""
 
-    def __init__(self, cls, n_train=None, train_split="train", extra_tests=True, extra_splits=()):
+    def __init__(self, cls, n_train=None, train_split="train", extra_tests=True, extra_splits=(), test_split="test"):
         from omar_pfem.verification_agent import dataset_platform as P
         from omar_pfem.verification_agent import no_platform_models as NPM
         self.cls = cls
@@ -130,7 +130,7 @@ class ClassData:
         self.scale = float(np.sqrt(np.mean(np.concatenate([u.ravel() ** 2 for u in tr["u"]]))))
         desc = P.CLASSES[KEY.get(cls, cls)]["description"]
         self.samples = {}
-        splits = [("train", tr), ("test", NPM.load(cls, "test"))]
+        splits = [("train", tr), ("test", NPM.load(cls, test_split))]
         if extra_tests:                     # inference meshes other than the reference mesh (no_meshvar)
             for f in sorted(glob.glob(os.path.join(HERE, "no_runs", cls, "test_M*.npz"))):
                 sp_ = os.path.basename(f)[:-4]
@@ -728,7 +728,11 @@ def split_out(out, b, arch):
 
 
 def train_eval(D, arch, cfg, train_idx, eval_split, eval_idx, epochs, seed, device, loss="l2", log=print,
-               save_pred=None):
+               save_pred=None, snap_every=None, val_split=None, keep_model=False):
+    """snap_every / val_split / keep_model (22 Dec, round V4; all off by default, behaviour then unchanged):
+    every snap_every epochs the mean validation L2/H1 on D.samples[val_split] is recorded (r["val_curve"]) and a
+    CPU copy of the weights is kept (r["_snapshots"], not serialised); the validation time is excluded from
+    train_seconds and reported as val_seconds; keep_model returns the trained model as r["_model"]."""
     import torch
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
@@ -745,6 +749,7 @@ def train_eval(D, arch, cfg, train_idx, eval_split, eval_idx, epochs, seed, devi
     sync = (lambda: torch.cuda.synchronize()) if device.startswith("cuda") else (lambda: None)
     tr = D.samples["train"]
     hist = []
+    snaps, vcurve, t_val = [], [], 0.0
     sync()
     t0 = time.perf_counter()
     for ep in range(epochs):
@@ -768,12 +773,26 @@ def train_eval(D, arch, cfg, train_idx, eval_split, eval_idx, epochs, seed, devi
             tot += float(lv) * len(ss)
             if not math.isfinite(tot):
                 return {"diverged": True, "epoch": ep, "n_param": n_param}
+        if snap_every and (ep + 1) % snap_every == 0:
+            sync()
+            tv = time.perf_counter()
+            model.eval()
+            vl = []
+            with torch.no_grad():
+                for sv in D.samples[val_split]:
+                    bv = make_batch([sv], arch, device)
+                    vl.append(fe_errors(split_out(model(bv), bv, arch)[0], sv, D.scale, device))
+            vcurve.append([ep + 1, float(np.mean([float(x[0]) for x in vl])), float(np.mean([float(x[1]) for x in vl]))])
+            snaps.append((ep + 1, {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}))
+            model.train()
+            sync()
+            t_val += time.perf_counter() - tv
         if ep % 25 == 0 or ep == epochs - 1:
             sync()
             hist.append([ep, tot / len(perm), round(time.perf_counter() - t0, 1)])
             log(f"{D.cls} {arch} ep {ep}: train {hist[-1][1]:.3e} ({hist[-1][2]:.0f} s)")
     sync()
-    train_s = time.perf_counter() - t0
+    train_s = time.perf_counter() - t0 - t_val
     model.eval()
     ev = D.samples[eval_split]
     rows, tms, preds_out = [], [], {}
@@ -806,10 +825,16 @@ def train_eval(D, arch, cfg, train_idx, eval_split, eval_idx, epochs, seed, devi
                 preds_out[f"pred_{i}"] = pr.cpu().numpy().astype(np.float64) * D.scale
     if save_pred:
         np.savez_compressed(save_pred, **preds_out)
-    return {"n_param": n_param, "train_seconds": train_s, "history": hist, "rows": rows, "other_meshes": other,
-            "mean_rel_L2": float(np.mean([r["rel_L2"] for r in rows])),
-            "mean_rel_H1": float(np.mean([r["rel_H1"] for r in rows])),
-            "inference_seconds_mean": float(np.mean(tms))}
+    out = {"n_param": n_param, "train_seconds": train_s, "history": hist, "rows": rows, "other_meshes": other,
+           "mean_rel_L2": float(np.mean([r["rel_L2"] for r in rows])),
+           "mean_rel_H1": float(np.mean([r["rel_H1"] for r in rows])),
+           "inference_seconds_mean": float(np.mean(tms))}
+    if snap_every:
+        out |= {"val_curve": vcurve, "val_seconds": t_val, "val_split": val_split, "snap_every": snap_every,
+                "_snapshots": snaps}
+    if keep_model:
+        out["_model"] = model
+    return out
 
 
 # ================================================================== drivers =========================

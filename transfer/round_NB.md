@@ -16,7 +16,8 @@ The 400 classes include all 82 verified classes of round M2 and the 24 of round 
 **Clean-room test (passed).** The bundle code (byte-identical apart from the test sizes) was run in a clean copy
 on class X001 with 12 training and 4 test samples, 2 epochs, CPU: data 12/12 + 4/4, FEM bench (agreement with
 scikit-fem 1e-13), deeponet n = 3/6/9/12 and transolver_film n = 3/12 with full QoIs and the test200 errors,
-break-even and score; 0 FAILED, 0 Traceback. Every other file the jobs use is unchanged from earlier bundles.
+break-even and score; 0 FAILED, 0 Traceback. Every other file the jobs use is unchanged from earlier bundles. Rebuilt 22 Dec evening with the no_zoo.py of
+round V4 (identical in both bundles; its new options are off by default, so round NB's code path is unchanged).
 
 ## Jobs
 
@@ -42,7 +43,7 @@ shared Batch72 queue are used by this round at any time.
 - **Output:** `no_runs/<class>/train1000.npz`, `test200.npz`, `ng_runs/<class>/*_manifest.json`,
   `nb_runs/<class>/bench.json`, `nb_runs/final/<class>/*.json`, `no_runs/X1157_generated` ... `X6156_generated`.
 
-## Steps (bundle `transfer/round_NB.tar.gz`, md5 e0913d4ec78639d8822426a04b1d5492)
+## Steps (bundle `transfer/round_NB.tar.gz`, md5 a2b6a9554d9ca174fa8327d227284753)
 
 1. Download: https://github.com/suhibamro/omar/raw/claude/claude-code-question-d307wp/transfer/round_NB.tar.gz
 2. `scp -O $HOME\Downloads\round_NB.tar.gz gole3157@cslogin.tu-ilmenau.de:~/`
