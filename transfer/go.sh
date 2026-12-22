@@ -2,7 +2,8 @@
 # go.sh: one command for Omar on the cluster (read-only: it never submits, kills or deletes jobs).
 #   bash ~/go.sh status   -> running jobs + checks of every round (ok / FAILED / Traceback / EXCLUDED)
 #   bash ~/go.sh fetch    -> packs the JSON results of every round into ~/results_latest.tar.gz and prints its md5
-#   bash ~/go.sh figs     -> packs the stored predictions and test sets used by the paper figures into ~/figs_latest.tar.gz
+#   bash ~/go.sh figs     -> packs the stored 2D final-run predictions used by the paper figures into ~/figs_latest.tar.gz
+#   bash ~/go.sh figs3d   -> packs the first stored test sample of each 3D body into ~/figs3d.tar.gz
 # From the laptop (one password each):
 #   ssh gole3157@cslogin.tu-ilmenau.de "bash ~/go.sh status"
 #   ssh gole3157@cslogin.tu-ilmenau.de "bash ~/go.sh fetch"; scp -O gole3157@cslogin.tu-ilmenau.de:~/results_latest.tar.gz $HOME\Downloads\
@@ -35,17 +36,23 @@ case "$1" in
     ls -la ~/results_latest.tar.gz; md5sum ~/results_latest.tar.gz
     ;;
   figs)
-    # only what the paper figures read: the 2D final-run predictions (FiLM + DeepONet, H1 loss, seed 0) and the
-    # FIRST stored test sample of each 3D body (extracted with numpy into ~/figs3d, nothing else is touched)
     cd $V
     F=$(ls no_zoo_runs/final/*/transolver_film_l2h1_seed0_pred.npz no_zoo_runs/final/*/deeponet_l2h1_seed0_pred.npz 2>/dev/null)
+    tar czf ~/figs_latest.tar.gz $F
+    echo "$(echo "$F" | wc -l) 2D prediction files"
+    ls -la ~/figs_latest.tar.gz; md5sum ~/figs_latest.tar.gz
+    ;;
+  figs3d)
+    # first stored test sample of each 3D body, extracted with numpy into ~/figs3d (run files are only read)
+    cd $V
     PY=""
-    for c in python python3 ~/miniconda3/bin/python ~/anaconda3/bin/python /opt/conda/bin/python; do
+    for c in ~/miniconda3/envs/omar/bin/python python python3 ~/miniconda3/bin/python ~/anaconda3/bin/python; do
       command -v $c >/dev/null 2>&1 && $c -c "import numpy" 2>/dev/null && { PY=$c; break; }
     done
+    [ -z "$PY" ] && { echo "no python with numpy found"; exit 1; }
+    echo "python: $PY"
     rm -rf ~/figs3d; mkdir -p ~/figs3d
-    if [ -n "$PY" ]; then
-      $PY -c "
+    $PY -c "
 import numpy as np, glob, os
 for f in sorted(glob.glob('no_runs3d/*/test.npz')):
     z = np.load(f); c = f.split('/')[1]
@@ -53,12 +60,8 @@ for f in sorted(glob.glob('no_runs3d/*/test.npz')):
                         u=z['u_0'], params=z['params'][0], level=z['level'])
     print('3D first sample', c, len(z['nodes_0']), 'nodes')
 "
-    else
-      echo "no python with numpy found: 3D samples skipped"
-    fi
-    tar czf ~/figs_latest.tar.gz $F -C ~ figs3d
-    echo "$(echo "$F" | wc -l) 2D prediction files + $(ls ~/figs3d | wc -l) 3D samples"
-    ls -la ~/figs_latest.tar.gz; md5sum ~/figs_latest.tar.gz
+    tar czf ~/figs3d.tar.gz -C ~ figs3d
+    ls -la ~/figs3d.tar.gz; md5sum ~/figs3d.tar.gz
     ;;
-  *) echo "usage: bash ~/go.sh status | fetch | figs" ;;
+  *) echo "usage: bash ~/go.sh status | fetch | figs | figs3d" ;;
 esac
