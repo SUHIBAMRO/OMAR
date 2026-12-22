@@ -371,3 +371,160 @@ def bodies3d(src=None):
 if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "3d":
     bodies3d(sys.argv[2] if len(sys.argv) > 2 else None)
     print("wrote bodies3d")
+
+
+# ----------------------------------------------------------------------------------- case-study fields (22 Dec)
+def von_mises(x, e, u, mu, lam):
+    """Cauchy von Mises stress per element at the centroid of each P2 triangle (plane strain, neo-Hookean),
+    from the isoparametric P2 gradients (node order: vertices, then edges 01, 12, 02)."""
+    s = t = 1.0 / 3.0
+    l = 1 - s - t
+    dS = np.array([-(4 * l - 1), 4 * s - 1, 0.0, 4 * (l - s), 4 * t, -4 * t])
+    dT = np.array([-(4 * l - 1), 0.0, 4 * t - 1, -4 * s, 4 * s, 4 * (l - t)])
+    Xe, Ue = x[e], u[e]                                                  # (ne, 6, 2)
+    Jm = np.stack([Xe.T @ dS if False else np.einsum("eac,a->ec", Xe, dS), np.einsum("eac,a->ec", Xe, dT)], -1)
+    Ji = np.linalg.inv(Jm)                                                # (ne, 2, 2): d(s,t)/dx
+    Gu = np.stack([np.einsum("eac,a->ec", Ue, dS), np.einsum("eac,a->ec", Ue, dT)], -1) @ Ji
+    F = np.eye(2) + Gu
+    J = np.linalg.det(F)
+    B = F @ np.transpose(F, (0, 2, 1))
+    sig = (mu * (B - np.eye(2)) + (lam * np.log(np.abs(J)))[:, None, None] * np.eye(2)) / J[:, None, None]
+    szz = lam * np.log(np.abs(J)) / J
+    sxx, syy, sxy = sig[:, 0, 0], sig[:, 1, 1], sig[:, 0, 1]
+    return np.sqrt(0.5 * ((sxx - syy) ** 2 + (syy - szz) ** 2 + (szz - sxx) ** 2) + 3 * sxy ** 2)
+
+
+def _material(cls, p):
+    from omar_pfem.verification_agent import dataset_platform as P
+    from omar_pfem.verification_agent import geometry2d as G2
+    key = {"class_A": "A_nh_plate_hole"}.get(cls, cls)
+    pr = G2.make(P.CLASSES[key]["description"](list(p)))
+    return float(pr.mu), float(pr.lame)
+
+
+def _field_panel(ax, x, e, val, title, norm=None, cmap="magma", deform=None):
+    import matplotlib.tri as mtri
+    xd = x + (deform if deform is not None else 0)
+    tri = mtri.Triangulation(xd[:, 0], xd[:, 1], e[:, :3])
+    tc = ax.tripcolor(tri, facecolors=val, cmap=cmap, norm=norm, edgecolors="none")
+    ax.set_aspect("equal")
+    ax.axis("off")
+    ax.set_title(title, fontsize=7, pad=2)
+    return tc
+
+
+def stress_hand():
+    """Von Mises stress of the reference solutions of the eight hand-made classes (first test sample), log scale."""
+    from matplotlib.colors import LogNorm
+    fig, axs = plt.subplots(2, 4, figsize=(7.0, 3.3))
+    for ax, (k, cls) in zip(axs.ravel(), HAND):
+        z = np.load(os.path.join(VA, "no_runs", cls, "test.npz"))
+        x, e, u = z["nodes_0"], z["elements_0"], z["u_0"]
+        mu, lam = _material(cls, z["params"][0])
+        vm = von_mises(x, e, u, mu, lam)
+        lo = max(np.percentile(vm, 1), 1e-6)
+        tc = _field_panel(ax, x, e, vm, f"{k} {NAMES[k]}", norm=LogNorm(lo, vm.max()), deform=u)
+        cb = fig.colorbar(tc, ax=ax, fraction=0.04, pad=0.02)
+        cb.ax.tick_params(labelsize=5)
+    fig.tight_layout(pad=0.3)
+    fig.savefig(os.path.join(OUT, "stress_hand.pdf"), dpi=300)
+
+
+def stress_generated():
+    """Von Mises stress of reference solutions of generated classes (first test sample)."""
+    from matplotlib.colors import LogNorm
+    cls = [c for c in sorted(os.listdir(os.path.join(VA, "no_runs"))) if c.startswith("X") and
+           os.path.exists(os.path.join(VA, "no_runs", c, "test.npz"))][:8]
+    fig, axs = plt.subplots(2, 4, figsize=(7.0, 2.6))
+    for ax, c in zip(axs.ravel(), cls):
+        z = np.load(os.path.join(VA, "no_runs", c, "test.npz"))
+        x, e, u = z["nodes_0"], z["elements_0"], z["u_0"]
+        mu, lam = _material(c, z["params"][0])
+        vm = von_mises(x, e, u, mu, lam)
+        tc = _field_panel(ax, x, e, vm, c.split("_")[0], norm=LogNorm(max(np.percentile(vm, 1), 1e-6), vm.max()), deform=u)
+        cb = fig.colorbar(tc, ax=ax, fraction=0.04, pad=0.02)
+        cb.ax.tick_params(labelsize=5)
+    for ax in axs.ravel()[len(cls):]:
+        ax.axis("off")
+    fig.tight_layout(pad=0.3)
+    fig.savefig(os.path.join(OUT, "stress_generated.pdf"), dpi=300)
+
+
+def load_ramp(cls="H_nh_beam_hole"):
+    """Deformation under increasing load (25, 50, 75, 100% of the largest load of the class box), other parameters at
+    the box centre, reference mesh: von Mises stress on the deformed configuration (true scale, one colour scale)."""
+    from omar_pfem.verification_agent import dataset_platform as P
+    from omar_pfem.verification_agent import no_data as ND
+    from matplotlib.colors import LogNorm
+    C = P.CLASSES[cls]
+    ref = json.load(open(os.path.join(VA, "no_runs", cls, "pilot.json")))["reference"]
+    lk = [k for k in C["names"] if k in ("tx", "ty", "F", "load")][0]
+    p0 = {k: float(np.mean(C["box"][k])) for k in C["names"]}
+    hi = C["box"][lk][0] if abs(C["box"][lk][0]) > abs(C["box"][lk][1]) else C["box"][lk][1]
+    res = []
+    for f in (0.25, 0.5, 0.75, 1.0):
+        p = dict(p0, **{lk: hi * f})
+        s = P.solve(cls, [p[k] for k in C["names"]], ref["level"], ref["mesh"])
+        x, e, u = ND.nodal(s)
+        mu, lam = _material(cls, [p[k] for k in C["names"]])
+        res.append((f, x, e, u, von_mises(x, e, u, mu, lam)))
+    vmax = max(r[4].max() for r in res)
+    vmin = max(min(np.percentile(r[4], 1) for r in res), 1e-6)
+    fig, axs = plt.subplots(1, 4, figsize=(7.0, 1.8))
+    for ax, (f, x, e, u, vm) in zip(axs, res):
+        tc = _field_panel(ax, x, e, vm, f"{int(100 * f)}% load, max $|u|$ = {np.linalg.norm(u, axis=1).max():.2f}",
+                          norm=LogNorm(vmin, vmax), deform=u)
+    lo, hi_ = np.min([r[1] + r[3] for r in res], axis=(0, 1)), np.max([r[1] + r[3] for r in res], axis=(0, 1))
+    for ax in axs:
+        ax.set_xlim(lo[0] - 0.3, hi_[0] + 0.3)
+        ax.set_ylim(lo[1] - 0.3, hi_[1] + 0.3)
+    cb = fig.colorbar(tc, ax=axs, fraction=0.015, pad=0.01)
+    cb.ax.tick_params(labelsize=5)
+    fig.savefig(os.path.join(OUT, f"load_ramp_{cls.split('_')[0]}.pdf"), dpi=300, bbox_inches="tight")
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "fields":
+    for f in (stress_hand, stress_generated, load_ramp):
+        try:
+            f()
+            print("wrote", f.__name__)
+        except Exception as ex:                                  # noqa: BLE001
+            import traceback
+            traceback.print_exc()
+            print("FAILED", f.__name__)
+
+
+def case_no(cls="G_nh_stepped_plate", arch="deeponet"):
+    """Case study (illustration, local CPU rerun with the round-Z recipe and the H1 loss): for the median and the
+    worst test sample, the reference von Mises stress, the operator's von Mises stress and the pointwise displacement
+    error relative to the largest reference displacement."""
+    from matplotlib.colors import LogNorm
+    base = os.path.join(ROOT, "paper", "platform_paper", "case")
+    P_ = np.load(os.path.join(base, f"{cls}_{arch}_pred.npz"))
+    R = json.load(open(os.path.join(base, f"{cls}_{arch}.json")))
+    z = np.load(os.path.join(VA, "no_runs", cls, "test.npz"))
+    err = np.array([r["rel_L2"] for r in R["rows"]])
+    idx = [int(R["rows"][int(np.argsort(err)[len(err) // 2])]["i"]), int(R["rows"][int(np.argmax(err))]["i"])]
+    fig, axs = plt.subplots(2, 3, figsize=(7.0, 3.2))
+    for row, i in enumerate(idx):
+        x, e, u = z[f"nodes_{i}"], z[f"elements_{i}"], z[f"u_{i}"]
+        up = P_[f"pred_{i}"]
+        mu, lam = _material(cls, z["params"][i])
+        vr, vp = von_mises(x, e, u, mu, lam), von_mises(x, e, up, mu, lam)
+        norm = LogNorm(max(np.percentile(vr, 1), 1e-6), max(vr.max(), vp.max()))
+        lab = "median" if row == 0 else "worst"
+        t1 = _field_panel(axs[row, 0], x, e, vr, f"reference FEM ({lab} sample)", norm=norm)
+        _field_panel(axs[row, 1], x, e, vp, "DeepONet, $H^1$ loss", norm=norm)
+        d = np.linalg.norm(up - u, axis=1)[e[:, :3]].mean(1) / np.linalg.norm(u, axis=1).max()
+        t3 = _field_panel(axs[row, 2], x, e, 100 * d, f"displacement error (%), rel. $L^2$ {100 * err[R['rows'].index(next(r for r in R['rows'] if r['i'] == i))]:.2f}%",
+                          cmap="viridis")
+        for t, a in ((t1, axs[row, 1]), (t3, axs[row, 2])):
+            cb = fig.colorbar(t, ax=a, fraction=0.04, pad=0.02)
+            cb.ax.tick_params(labelsize=5)
+    fig.tight_layout(pad=0.3)
+    fig.savefig(os.path.join(OUT, f"case_{cls.split('_')[0]}_{arch}.pdf"), dpi=300)
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "case":
+    case_no(*(sys.argv[2:4] if len(sys.argv) > 3 else ()))
+    print("wrote case")

@@ -188,6 +188,32 @@ solutions of the hand-made classes.
 deformed configuration (true scale) with the vertex triangulation of the P2 reference mesh.}\label{fig:solutions}
 \end{figure}
 
+Figures~\ref{fig:stresshand} and \ref{fig:stressgen} show the von Mises stress of the reference solutions (Cauchy
+stress at the centroid of each P2 element, logarithmic scale): the singular corners of the L-bracket, the notched bar
+and the stepped plate, and the holes and notches of the generated classes, concentrate the stress, which is why
+these classes need graded meshes. Figure~\ref{fig:ramp} follows the cantilever with a hole through its load range.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/stress_hand.pdf}
+\caption{Von Mises stress of the reference solutions of the eight hand-made classes (first test sample, deformed
+configuration, logarithmic colour scale per class).}\label{fig:stresshand}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/stress_generated.pdf}
+\caption{Von Mises stress of reference solutions of generated classes (first test sample).}\label{fig:stressgen}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/load_ramp_H.pdf}
+\caption{Cantilever with a hole (class H) at 25, 50, 75 and 100\% of the largest load of its box, other parameters
+at the box centre, on its verified reference mesh: von Mises stress on the deformed configuration (true scale, one
+logarithmic colour scale).}\label{fig:ramp}
+\end{figure}
+
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/gallery.pdf}
@@ -497,6 +523,19 @@ its $H^1$ error 6 to 17 times on all 8 classes, and its displacement error by 15
 $2.1$--$4.8\times10^{-3}$. Its worst local displacement error was then below 2\% on every class (about finite-element
 level 4), while the worst local von Mises error remained 224\% and 2,400\% on two classes where elements still
 invert near a corner.
+
+Figure~\ref{fig:case} shows one case in detail (an illustration, retrained locally with the same recipe): the
+operator reproduces the stress concentration at the re-entrant corner of the stepped plate, and its displacement
+error is largest there, up to 2.5\% of the largest displacement in the median test sample.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/case_G_deeponet.pdf}
+\caption{Stepped plate (class G), median (top) and worst (bottom) test sample: von Mises stress of the reference
+solution and of DeepONet trained with the $H^1$ loss on 100 samples (same logarithmic scale), and the pointwise
+displacement error in \% of the largest reference displacement. Illustration retrained on a CPU with the round-Z
+recipe (test errors 0.66\% $L^2$, 8.2\% $H^1$).}\label{fig:case}
+\end{figure}
 
 Figure~\ref{fig:femvsno} places the operator's errors among the finite-element levels: in displacement it matches
 levels 3 to 8 depending on the class, in stress between level 2 (L-bracket) and beyond level 8 (Cook panel, two holes).
