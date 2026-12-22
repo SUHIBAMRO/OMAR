@@ -828,6 +828,11 @@ def bodies3d_stored(src):
     deformed boundary surface (true scale)."""
     tmp = os.path.join(src, "_bodies3d")
     os.makedirs(tmp, exist_ok=True)
+    if os.path.isdir(os.path.join(src, "figs3d")):                      # first samples packed by "go.sh figs"
+        for f in os.listdir(os.path.join(src, "figs3d")):
+            z = np.load(os.path.join(src, "figs3d", f))
+            np.savez(os.path.join(tmp, f), x=z["nodes"], e=z["elements"], u=z["u"])
+        return bodies3d(tmp)
     for cls in os.listdir(os.path.join(src, "no_runs3d")):
         f = os.path.join(src, "no_runs3d", cls, "test.npz")
         if os.path.exists(f):
@@ -843,6 +848,6 @@ if __name__ == "__main__" and len(sys.argv) > 2 and sys.argv[1] == "preds":
             print("wrote pred", k)
         except FileNotFoundError as ex:
             print("missing", k, ex.filename)
-    if os.path.isdir(os.path.join(sys.argv[2], "no_runs3d")):
+    if any(os.path.isdir(os.path.join(sys.argv[2], d)) for d in ("figs3d", "no_runs3d")):
         bodies3d_stored(sys.argv[2])
         print("wrote bodies3d from stored test samples")

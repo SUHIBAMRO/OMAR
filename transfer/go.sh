@@ -35,11 +35,29 @@ case "$1" in
     ls -la ~/results_latest.tar.gz; md5sum ~/results_latest.tar.gz
     ;;
   figs)
+    # only what the paper figures read: the 2D final-run predictions (FiLM + DeepONet, H1 loss, seed 0) and the
+    # FIRST stored test sample of each 3D body (extracted with numpy into ~/figs3d, nothing else is touched)
     cd $V
-    F=$(ls no_zoo_runs/final/*/transolver_film_l2h1_seed0_pred.npz no_zoo_runs/final/*/deeponet_l2h1_seed0_pred.npz \
-          no_zoo3d_runs/*/*_seed0_pred.npz no_runs3d/*/test.npz ms_runs/*/*_seed0_pred.npz ms_runs/*/test.npz 2>/dev/null)
-    echo "$(echo "$F" | wc -l) files, $(du -ch $F 2>/dev/null | tail -1 | cut -f1) before compression"
-    tar czf ~/figs_latest.tar.gz $F
+    F=$(ls no_zoo_runs/final/*/transolver_film_l2h1_seed0_pred.npz no_zoo_runs/final/*/deeponet_l2h1_seed0_pred.npz 2>/dev/null)
+    PY=""
+    for c in python python3 ~/miniconda3/bin/python ~/anaconda3/bin/python /opt/conda/bin/python; do
+      command -v $c >/dev/null 2>&1 && $c -c "import numpy" 2>/dev/null && { PY=$c; break; }
+    done
+    rm -rf ~/figs3d; mkdir -p ~/figs3d
+    if [ -n "$PY" ]; then
+      $PY -c "
+import numpy as np, glob, os
+for f in sorted(glob.glob('no_runs3d/*/test.npz')):
+    z = np.load(f); c = f.split('/')[1]
+    np.savez_compressed(os.path.expanduser('~/figs3d/' + c + '.npz'), nodes=z['nodes_0'], elements=z['elements_0'],
+                        u=z['u_0'], params=z['params'][0], level=z['level'])
+    print('3D first sample', c, len(z['nodes_0']), 'nodes')
+"
+    else
+      echo "no python with numpy found: 3D samples skipped"
+    fi
+    tar czf ~/figs_latest.tar.gz $F -C ~ figs3d
+    echo "$(echo "$F" | wc -l) 2D prediction files + $(ls ~/figs3d | wc -l) 3D samples"
     ls -la ~/figs_latest.tar.gz; md5sum ~/figs_latest.tar.gz
     ;;
   *) echo "usage: bash ~/go.sh status | fetch | figs" ;;
