@@ -1,11 +1,14 @@
-\documentclass[final,5p,times]{elsarticle}
+\documentclass[preprint,12pt]{elsarticle}
 
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{longtable}
 \usepackage{makecell}
 \usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
 \usepackage{hyperref}
 \usepackage{xurl}
 
@@ -39,21 +42,23 @@ classes in finite-strain hyperelasticity from a geometric grammar, verifies a re
 each class by graded mesh refinement, generates training and test data, trains and costs neural operators
 against an optimised GPU finite-element solver on the same hardware, and learns from its own record which
 discretisation meets a prescribed accuracy for an unseen class. Every study was pre-registered before its data
-existed. On 1,082 generated classes (79.9\% of the 1,000-class run verified), the agent's memory-based choice
-of the finite-element level missed the accuracy target in 5.2\% of 9,588 decisions, against 59.6\% for a fixed
-rule. Verified data exist for 910 classes \pending{NB: 6,082 classes through the loop; 1,200 problems for 400
-classes}. Against an optimised P2 solver that reproduces the references to $7\times10^{-11}$ and is 21 to 191
-times faster than the reference solver, the most accurate operator (a parameter-conditioned Transolver trained
-with a Sobolev loss) reaches displacement errors of 0.12--0.34\% on 24 random classes but pays off only after
-41,000 to 106,000 queries with complete costs. Manufactured solutions on all platform geometries show that the
-refined references are accurate to $7\times10^{-6}$--$2\times10^{-4}$ in 2D, while the operators do not
-generalise beyond 8--33\% error from 100 samples when the solution family has six to eight parameters. The
-evaluation follows the group standard for neural-operator papers; its status is reported item by item.
+existed. On 1,000 generated classes (79.9\% verified), the agent's memory-based choice of the finite-element
+level missed the accuracy target in 5.2\% of 9,588 decisions, against 59.6\% for a fixed rule. Verified data exist
+for 910 classes \pending{NB: 6,082 classes through the loop; 1,200 problems for 400 classes}. Against an optimised
+P2 solver that reproduces the references to $7\times10^{-11}$ and is 21 to 191 times faster than the reference
+solver, the most accurate operator, a parameter-conditioned Transolver trained with a Sobolev loss, reaches
+displacement errors of 0.12--0.34\% on 24 random classes but pays off only after 41,000 to 106,000 queries with
+complete costs. Manufactured solutions on all platform geometries show that the refined references are accurate
+to $7\times10^{-6}$--$2\times10^{-4}$ in 2D, while the operators do not generalise beyond 8--33\% error from 100
+samples when the solution family has six to eight parameters. Physics-informed training remains far slower:
+the fastest Kolmogorov-Arnold-informed network was 370 to 42,000 times slower than the finite-element solver at
+every accuracy it reached. The evaluation follows the group standard for neural-operator papers; its status is
+reported item by item, and all 86 pre-registered predictions are reported with their outcome.
 \end{abstract}
 
 \begin{keyword}
-neural operators \sep finite element method \sep verification \sep hyperelasticity \sep GPU \sep benchmark \sep
-autonomous agents
+neural operators \sep finite element method \sep verification \sep manufactured solutions \sep hyperelasticity
+\sep GPU \sep benchmark \sep autonomous agents
 \end{keyword}
 
 \end{frontmatter}
@@ -61,67 +66,224 @@ autonomous agents
 %% ============================================================================================
 \section{Introduction}
 
-Neural operators learn maps from problem parameters to solution fields and promise fast surrogate
-solutions once trained \cite{lu2021deeponet,li2021fno,wu2024transolver}. Their reported speed-ups are often
-measured against finite-element codes on a CPU, without the cost of generating the training data, on a few
-problems chosen by the authors, and against reference solutions whose own discretisation error is not
-quantified. A fair comparison needs four things at once: verified references, a strongly optimised numerical
-baseline on the same hardware, complete cost accounting including data generation, and enough problems that
-conclusions do not depend on the choice of examples.
+Neural operators learn maps from problem parameters to solution fields and promise fast surrogates once
+trained \cite{lu2021deeponet,li2021fno,wu2024transolver}. Physics-informed and energy-based networks promise
+solutions without labelled data \cite{samaniego2020,wang2025kinn}. Their reported speed-ups are often measured
+against finite-element codes on a CPU, without the cost of generating the training data, on a few problems
+chosen by the authors, and against reference solutions whose own discretisation error is not quantified. A
+fair comparison needs four things at once: verified references, a strongly optimised numerical baseline on the
+same hardware, complete cost accounting including data generation, and enough problems that the conclusions do
+not depend on the choice of examples. Our own group has made such requirements explicit in a standard for
+neural-operator papers, which demands, among other items, a manufactured-solution family, matched-accuracy
+comparisons with an optimised solver and break-even counts that include data generation.
 
 This paper describes an autonomous verification agent that provides these four things for finite-strain
-hyperelasticity. It contributes:
+hyperelasticity and reports what it found. The contributions are:
 \begin{enumerate}
-\item a platform of parametrised problem classes, eight designed by hand and thousands generated from a
-grammar, each with a reference discretisation verified by graded mesh refinement and training/test data
+\item a platform of parametrised problem classes, eight designed by hand and thousands generated from a grammar,
+each with a reference discretisation verified by graded mesh refinement and with training and test data
 (Section~\ref{sec:platform});
-\item an agentic loop that verifies each class, chooses discretisations and learns from its own record, tested
-on 1,082 unseen generated classes \pending{NB: 6,082} (Section~\ref{sec:agent});
-\item an optimised GPU-native P2 solver and a reproduction of published solver claims, used as the baseline
-(Section~\ref{sec:fem});
+\item an agentic loop that verifies each class, chooses discretisations and learns from its own record, with a
+memory whose decisions were tested on 893 unseen generated classes with a verified reference, among 1,116 drawn \pending{NB: 5,000 more}
+(Sections~\ref{sec:agent} and \ref{sec:res-agent});
+\item an optimised GPU-native P2 solver, a comparison of seven linear solvers and the reproduction of two
+published solver claims (Section~\ref{sec:res-fem});
+\item a measurement of how far physics-informed Kolmogorov-Arnold networks can be accelerated
+(Section~\ref{sec:res-kinn});
 \item a comparison of twelve neural-operator architectures with full quantities of interest and break-even
-against that baseline, on hand-made and randomly drawn classes in 2D and on six 3D bodies
-(Section~\ref{sec:no});
+against the optimised solver, on hand-made and randomly drawn classes in 2D and on six 3D bodies
+(Section~\ref{sec:res-no});
 \item a verification of references and operators against exact manufactured solutions on every platform
-geometry (Section~\ref{sec:mms});
-\item an item-by-item assessment against the group standard for neural-operator papers
-(Section~\ref{sec:standard}).
+geometry (Section~\ref{sec:res-mms});
+\item an item-by-item assessment against the group standard (Section~\ref{sec:res-standard}).
 \end{enumerate}
-All 86 predictions registered before the corresponding runs are reported with their outcome, including the 26
-that were refuted (\ref{app:predictions}).
+All predictions were registered with a time stamp before the data of the corresponding study existed; changes
+after a result was seen are labelled post hoc. Of 86 predictions scored so far, 57 were confirmed, 26 refuted
+and 3 are inconclusive (\ref{app:predictions}).
 
 %% ============================================================================================
-\section{Problem classes and the platform}\label{sec:platform}
+\section{Related work}\label{sec:related}
 
-\paragraph{Physics} Compressible neo-Hookean material in plane strain (2D) and 3D, static, finite strain;
-Mooney-Rivlin and Arruda-Boyce materials with equal small-strain moduli for selected classes. Reference
-solutions use quadratic elements (P2 triangles, tet10), scikit-fem assembly \cite{gustafsson2020skfem}, a direct
-solver and Newton's method with load steps; every step must converge to $|R|\le10^{-10}$ with a positive
-Jacobian at every quadrature point.
+\paragraph{Neural operators} DeepONet \cite{lu2021deeponet} conditions a trunk network on the query point by a
+branch network on the input parameters; the Fourier neural operator \cite{li2021fno} learns convolution kernels
+in Fourier space on regular grids; Transolver \cite{wu2024transolver} attends over learned physical slices of an
+unstructured point cloud. Graph-based models pass messages over the mesh. The discretisation dependence of such
+operators is studied in \cite{gao2025mismatch}.
 
-\paragraph{Classes} A class is a parametrised family: a geometry type, boundary conditions and a material law.
-Eight classes were designed by hand (plate with a hole, Cook panel, L-bracket, plate with two holes, square
-hole, notched bar, stepped plate, cantilever with a hole). Further classes are drawn from a grammar: a plate of
-width $W\in\{12,16,20,24\}$ and height $H\in\{4,6,8,10\}$, clamped at $x=0$ and loaded at $x=W$ in tension or end
-shear, with zero to two circular holes and an optional rectangular or V-shaped edge notch. Within each class four
-parameters vary (a hole-size factor, a notch-depth or second-hole factor, Poisson's ratio and the load); all
-other quantities are fixed. Samples are drawn by Latin hypercube sampling with fixed seeds.
+\paragraph{Physics-informed and energy-based solvers} The deep energy method minimises the potential energy of a
+network ansatz \cite{samaniego2020}; Kolmogorov-Arnold-informed networks replace the multilayer perceptron by
+Kolmogorov-Arnold networks \cite{wang2025kinn}. Neural operators can also accelerate a convergent solver as warm
+starts \cite{nows2026} or be pretrained by energy minimisation \cite{pfem2026}.
 
-\paragraph{Verified references} For each class a pilot selects the reference discretisation: uniform and
-corner-graded meshes at levels 16 and 32 are tried in that order, and the first is accepted whose relative $L^2$
-difference to the twice-refined mesh is at most $10^{-4}$ on a set of pilot points that includes the corners
-of the parameter box. Grading is applied at re-entrant corners with singular exponent $\lambda<p$, with grading
-exponent $g>p/\lambda$. Classes without such a mesh receive no data, and samples whose reference solve fails are
-excluded and listed.
+\paragraph{GPU finite elements} Differentiable GPU finite-element codes in JAX \cite{jaxfem2023} and PyTorch
+(torch-fem, TensorMesh) and sparse direct solvers on the GPU (cuDSS) make an accelerator-resident baseline
+available; we optimise such a solver for the repeated small problems of operator training data.
 
-\paragraph{Scale} Table~\ref{tab:scale} summarises the platform; Fig.~\ref{fig:gallery} shows generated classes.
+\paragraph{Verification} Code verification by manufactured solutions \cite{roache2002} and the distinction
+between code and solution verification \cite{oberkampf2010} are standard in computational mechanics; for
+singular problems, graded and $hp$ meshes restore optimal convergence \cite{babuska1992hp}. Benchmark studies of
+neural surrogates increasingly report severe cases and statistics \cite{crashtral2026}. To our knowledge, no
+previous study combines verified references, an optimised same-hardware baseline, complete costs and
+pre-registration over thousands of generated problem classes.
 
-\begin{figure*}[t]
+%% ============================================================================================
+\section{Methods}\label{sec:methods}
+
+\subsection{Hyperelastic model and discretisation}\label{sec:model}
+
+For a displacement $\boldsymbol u$ on the reference domain $\Omega$ with deformation gradient
+$\mathbf F=\mathbf I+\nabla\boldsymbol u$ and $J=\det\mathbf F$, the compressible neo-Hookean energy density is
+\begin{equation}
+W(\mathbf F)=\frac{\mu}{2}\left(\operatorname{tr}\mathbf C-3-2\ln J\right)+\frac{\lambda}{2}(\ln J)^2,\qquad
+\mathbf C=\mathbf F^{\mathsf T}\mathbf F,
+\end{equation}
+with the first Piola-Kirchhoff stress $\mathbf P=\mu(\mathbf F-\mathbf F^{-\mathsf T})+\lambda\ln J\,\mathbf
+F^{-\mathsf T}$. In plane strain the out-of-plane stretch is one, so $\operatorname{tr}\mathbf C$ carries an
+additional unit term. Mooney-Rivlin ($c_1:c_2=3:1$) and Arruda-Boyce (eight-chain, five terms, $N=5$) energies are
+used with parameters that give the same small-strain moduli; their stresses and tangents are derived
+symbolically. The static equilibrium minimises
+\begin{equation}
+\Pi(\boldsymbol u)=\int_\Omega W(\mathbf F)\,\mathrm d\Omega-\int_{\Gamma_N}\bar{\boldsymbol t}\cdot\boldsymbol
+u\,\mathrm d\Gamma-\int_\Omega\boldsymbol b\cdot\boldsymbol u\,\mathrm d\Omega
+\end{equation}
+over displacements that satisfy the Dirichlet conditions. We discretise with quadratic elements (P2 triangles,
+tet10), an order-6 quadrature rule in 2D, and solve the discrete equations by Newton's method with load steps.
+A step is accepted only if Newton converges to $\|\mathbf R\|\le10^{-10}$ and $J>0$ at every quadrature point;
+otherwise the step count is doubled up to 64.
+
+\subsection{Graded meshes}\label{sec:grading}
+At a re-entrant corner the displacement behaves like $r^{\lambda}$ with the smallest singular exponent
+$\lambda<1$; with uniform meshes the energy error then decays like $N^{-\lambda/2}$ for every degree $p$. A
+graded mesh with node positions $x_i=(i/n)^g$ near the corner restores the optimal rate $N^{-p/2}$ when
+$g>p/\lambda$ \cite{babuska1992hp}. The agent computes $\lambda$ for every corner from the Williams eigenproblem
+and grades at the corners with $\lambda<p$.
+
+\subsection{Problem classes and the grammar}\label{sec:platform}
+A class is a parametrised family: a geometry type, boundary conditions and a material law, with four parameters
+that vary within a box and everything else fixed. Eight classes were designed by hand: a plate with a hole (A),
+the Cook panel (B), an L-bracket (C), a plate with two holes (D), a square hole (E), a notched bar (F), a stepped
+plate (G) and a cantilever with a hole (H). Generated classes are drawn from a grammar: a plate of width
+$W\in\{12,16,20,24\}$ and height $H\in\{4,6,8,10\}$, clamped at $x=0$ and loaded at $x=W$ in tension (probability
+0.6) or end shear, with zero, one or two circular holes (0.3, 0.45, 0.25) and an optional rectangular or V-shaped
+edge notch (0.6); a draw is kept if holes and notch fit at their largest size and at least one of them is present.
+The four parameters are a hole-size factor $s\in[0.7,1.3]$, a notch-depth or second-hole factor $d\in[0.6,1.4]$,
+Poisson's ratio $\nu\in[0.2,0.45]$ and the load magnitude. Samples are drawn by Latin hypercube sampling with
+fixed seeds (training 0, test 1). Figure~\ref{fig:gallery} shows 24 generated classes.
+
+\begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/gallery.pdf}
-\caption{Twenty-four generated classes (largest hole and notch factors): clamped edge (black), load at the right
+\caption{Twenty-four generated classes (largest hole and notch factors): clamped edge (black) and load at the right
 edge in tension or end shear (arrow).}\label{fig:gallery}
-\end{figure*}
+\end{figure}
+
+\subsection{Verified references}\label{sec:pilot}
+For each class a pilot chooses the reference discretisation $\mathcal T^\star$. The candidates are uniform and
+graded meshes at levels 16 and 32 (level $n$ = $n$ elements along the characteristic length), tried in that
+order. A candidate $\mathcal T_n$ is accepted if
+\begin{equation}
+\max_{\boldsymbol p\in\mathcal P}\frac{\|\boldsymbol u_n(\boldsymbol p)-\boldsymbol u_{2n}(\boldsymbol
+p)\|_{L^2(\Omega)}}{\|\boldsymbol u_{2n}(\boldsymbol p)\|_{L^2(\Omega)}}\le10^{-4},
+\end{equation}
+where $\mathcal P$ contains the corners of the box in the two main parameters, the box centre and six random
+points. A class without an accepted candidate receives no data; a sample whose reference solve fails is excluded
+and listed. Coarse levels 2, 3, 4, 6 and 8 are solved on the test samples and every quantity of interest is
+evaluated against the reference on its quadrature points.
+
+\subsection{The agentic loop}\label{sec:agent}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=5mm and 7mm, every node/.style={font=\footnotesize, align=center},
+ box/.style={draw, rounded corners, minimum width=26mm, minimum height=9mm, fill=blue!5},
+ mem/.style={draw, rounded corners, minimum width=26mm, minimum height=9mm, fill=orange!10}]
+\node[box] (gen) {generate class\\(grammar)};
+\node[box, right=of gen] (pilot) {verify reference\\(graded pilot)};
+\node[box, right=of pilot] (data) {training and\\test data};
+\node[box, below=of data] (no) {train and cost\\operators};
+\node[box, left=of no] (fem) {optimised FEM\\on the same GPU};
+\node[box, left=of fem] (dec) {decide level for\\a target accuracy};
+\node[mem, below=10mm of fem] (memory) {memory: FEM, operator, KINN,\\prediction and lesson records};
+\node[box, above=8mm of pilot, fill=green!8] (prereg) {pre-registered predictions};
+\draw[-{Stealth}] (gen) -- (pilot);
+\draw[-{Stealth}] (pilot) -- (data);
+\draw[-{Stealth}] (data) -- (no);
+\draw[-{Stealth}] (no) -- (fem);
+\draw[-{Stealth}] (fem) -- (dec);
+\draw[-{Stealth}] (dec) |- (memory);
+\draw[-{Stealth}] (no) |- (memory);
+\draw[-{Stealth}] (memory) -| (dec);
+\draw[-{Stealth}, dashed] (prereg) -- (pilot);
+\end{tikzpicture}
+\caption{The agentic verification loop. Every study is pre-registered; every result, including refuted
+predictions and implementation lessons, is stored in the memory that informs later decisions.}\label{fig:loop}
+\end{figure}
+
+Figure~\ref{fig:loop} shows the loop. The agent keeps one record per piece of evidence: finite-element records
+(unknowns, the mean error of every quantity of interest and the solve time per class and level), operator records
+(architecture, data, errors and costs), KINN records, the outcome of every registered prediction, and
+implementation lessons. A decision on a new class uses only the records of other classes. Each class is described
+by a feature vector $\boldsymbol f$ (number of holes, re-entrant corners, smallest singular exponent, aspect ratio,
+symmetry, bending), standardised over the classes in memory.
+
+\paragraph{Decision rule} For a quantity of interest $q$ and target $\tau$, the predicted error at level $n$ is the
+geometric mean over the three nearest classes $\mathcal N_3(\boldsymbol f)$,
+\begin{equation}
+\hat e_n=\exp\Big(\frac{1}{|\mathcal N_3|}\sum_{c\in\mathcal N_3(\boldsymbol f)}\ln e_{c,n}\Big).
+\end{equation}
+The improved rule corrects this prediction with the classes already seen: $b$ is the median and $s$ the standard
+deviation of $\ln(e_{c,n}/\hat e_{c,n})$ over those classes, each predicted from the others, and the chosen level
+is the coarsest $n\in\{2,3,4,6,8\}$ with
+\begin{equation}
+\hat e_n\,e^{b}\,e^{\min(s,\ln3)}\le\tau,
+\end{equation}
+or ``finer than 8'' if none qualifies. A decision misses if the chosen level's mean error exceeds $\tau$, if a
+coarse level is chosen while none meets $\tau$, or if ``finer than 8'' is answered while one does. The cost regret
+is the time of the chosen level over that of the cheapest adequate level. The original rule used $b=s=0$ and fell
+back to level 8.
+
+\paragraph{When to use manufactured solutions} The agent verifies the code by a manufactured solution once per
+formulation (2D displacement with three materials, 2D and 3D mixed, 3D displacement) and each class by graded
+refinement, since a smooth manufactured field does not exercise the corner singularities that limit the accuracy.
+Section~\ref{sec:res-mms} tests this choice on every geometry.
+
+\subsection{Neural operators}\label{sec:no-methods}
+Twelve architectures were implemented in plain PyTorch: DeepONet and DeepONet with a random-Fourier-feature trunk;
+Transolver and Transolver with FiLM conditioning of every block by the parameters; the latent neural operator;
+a GNOT-type transformer; MeshGraphNet; and five baselines of CRASHTRAL \cite{crashtral2026} (Transolver++,
+Transolver-3, GeoTransolver, MeshGraphNet-Transformer, SMART). All receive the nodal coordinates, the
+parameters and three boundary flags per node, and are trained on the relative error in the finite-element norms
+of each reference mesh,
+\begin{equation}
+\mathcal L_{L^2}=\frac{\|\boldsymbol u_\theta-\boldsymbol u_h\|_{L^2}}{\|\boldsymbol u_h\|_{L^2}},\qquad
+\mathcal L_{H^1}=\mathcal L_{L^2}+\frac{|\boldsymbol u_\theta-\boldsymbol u_h|_{H^1}}{|\boldsymbol u_h|_{H^1}},
+\end{equation}
+evaluated with the quadrature of the P2 mesh, which does not over-weight refined corners as a nodal loss does.
+Each architecture received the same tuning budget (random search over eight configurations of its own
+hyperparameters on classes A, C and G, 100 epochs); the winner was trained for 400 epochs with a one-cycle
+schedule and two seeds. Quantities of interest on the test set: relative $L^2$ and $H^1$ errors, strain energy,
+reaction force and moment, Cauchy stress, local displacement and von Mises stress away from singular corners, peak
+von Mises stress; mean, median, 95th percentile and maximum over the test samples.
+
+\subsection{Cost accounting and break-even}\label{sec:cost}
+For each quantity $q$, the matched finite-element level is the coarsest whose mean error is at most the operator's.
+With $C_{\mathrm{gen}}$ the data-generation time, $C_{\mathrm{train}}$ the training time, $t_{\mathrm{FEM}}$ the time
+per query of the optimised solver at the matched level and $t_{\mathrm{inf}}$ the operator's inference time, the
+break-even number of queries is
+\begin{equation}
+N^\star=\frac{C_{\mathrm{gen}}+C_{\mathrm{train}}}{t_{\mathrm{FEM}}-t_{\mathrm{inf}}},
+\end{equation}
+for one query at a time (batch 1) and for batched queries. Both methods are timed on the same GPU in the same job.
+
+%% ============================================================================================
+\section{Results}\label{sec:results}
+
+\subsection{Platform}
+Table~\ref{tab:scale} summarises the platform. Of the first 16 generated classes 12 received a verified reference;
+of 100 further classes 82; of 1,000 further classes 799. The classes without a reference failed at a corner of their
+parameter box, where the solution inverts elements at a singular corner even with 64 load steps, or did not meet
+the criterion. Of 40 classes with Mooney-Rivlin or Arruda-Boyce material at three to eight times larger loads, 17
+received a reference.
 
 \begin{table}[t]
 \centering\small
@@ -130,127 +292,227 @@ edge in tension or end shear (arrow).}\label{fig:gallery}
 \toprule
  & Now & After round NB \\
 \midrule
-Classes through the agentic loop & 1,082 & \pending{6,082} \\
-Classes with operator training data & 910 & 910 + \pending{400 at 1,200} \\
+Classes through the agentic loop & 1,156 generated + 8 hand-made & \pending{6,156 + 8} \\
+Classes with operator training data & 910 & 910 + \pending{400 at 1,200 samples} \\
 Problems per class (train + test) & 100 + 25 & \pending{1,000 + 200} \\
-Classes with trained operators & 38 & \pending{438} \\
+Classes with trained operators & 38 (8 + 24 in 2D, 6 in 3D) & \pending{438} \\
 Verified FE solutions & about 114,000 & \pending{about 1.1 million} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-%% ============================================================================================
-\section{The agentic verification loop}\label{sec:agent}
+\subsection{The agent's decisions}\label{sec:res-agent}
+Table~\ref{tab:memory} gives the three tests of the memory. On the first 12 unseen classes the memory chose cheaper
+levels than the default (cost regret 1.22 against 2.19) but missed 70\% of the decisions against a predicted 15\%:
+in 81 of the 144 decisions no level up to 8 meets the target (all 36 stress decisions, 32 of 36 $H^1$ decisions).
+Both lessons, recognising infeasible targets and correcting the predicted error, were built in before new data
+existed. The improved rule then missed 7.5\% on 82 classes and 5.2\% on 799 classes, improving along the sequence
+(Fig.~\ref{fig:memory}). A frozen memory was nearly as good (5.5\%), so most of the gain comes from the decision
+rule, and some from the growing memory. \pending{NB: 5,000 further classes.}
 
-\paragraph{Memory} The agent keeps one record per piece of evidence: finite-element records (unknowns, the error
-of every quantity of interest, solve times per class and level), operator records, KINN records, the outcome of
-every registered prediction, and implementation lessons. Decisions on a new class use only the records of other
-classes, through nearest neighbours in a feature space of holes, re-entrant corners, the smallest singular
-exponent, aspect ratio, symmetry and bending.
-
-\paragraph{Decision task} For each class, quantity of interest (displacement $L^2$, $H^1$ seminorm, strain energy,
-stress) and target ($10^{-2}$, $3\times10^{-3}$, $10^{-3}$), choose the coarsest finite-element level that meets the
-target. A decision misses if the chosen level's mean error exceeds the target, or if a coarse level is chosen
-while none meets it.
-
-\paragraph{Results} On the first 12 unseen classes the memory missed 70\% of 144 decisions, against a predicted
-15\%: in 81 of them no level up to 8 met the target. Two lessons were built in before new data existed: the agent
-may answer ``finer than level 8'', and it corrects its predicted error by the ratio observed on classes already
-seen. On 82 further classes the improved agent missed 7.5\% of 984 decisions (original rule 60.7\%), and on 1,000
-further classes (799 verified, 9,588 decisions) 5.2\% (original rule 59.6\%, frozen memory 5.5\%), improving from
-6.0\% in the first quarter of the sequence to 4.8\% in the last (Fig.~\ref{fig:memory}). \pending{NB: 5,000 further
-classes, NBK1--NBK5.}
+\begin{table}[t]
+\centering\small
+\caption{Missed decisions of the agents (targets $10^{-2}$, $3\times10^{-3}$, $10^{-3}$ for displacement $L^2$,
+$H^1$, strain energy and stress).}\label{tab:memory}
+\begin{tabular}{lccc}
+\toprule
+Test & 12 classes (144) & 82 classes (984) & 799 classes (9,588) \\
+\midrule
+Original rule, growing memory & 70\% & 60.7\% & 59.6\% \\
+Improved rule, growing memory & -- & 7.5\% & 5.2\% \\
+Improved rule, frozen memory & -- & 8.4\% & 5.5\% \\
+No memory (level 8) & 56\% & -- & -- \\
+Mean cost regret, growing memory & 1.22 & 1.24 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/memory.pdf}
-\caption{Missed decisions along the 1,000-class run (deciles of the drawn sequence; 9,588 decisions on 799 verified
-classes).}\label{fig:memory}
+\includegraphics[width=0.6\textwidth]{figures/memory.pdf}
+\caption{Missed decisions along the 1,000-class run (deciles of the drawn sequence).}\label{fig:memory}
 \end{figure}
 
-\paragraph{When to use manufactured solutions} The agent's rule, built from the project's evidence, is to verify
-the code by a manufactured solution once per formulation, and each class by graded refinement, since a smooth
-manufactured solution does not exercise the corner singularities that limit accuracy (Section~\ref{sec:mms}
-tests this choice on every geometry).
-
-%% ============================================================================================
-\section{Optimised finite-element baseline}\label{sec:fem}
-
-The agent surveyed GPU finite-element implementations (torch-fem, TensorMesh, JAX-FEM, NVIDIA Warp, MFEM/libCEED,
-deal.II, cuda-dolfinx, cuDSS, AmgX) and built an optimised P2 solver from six measures: geometry once per mesh, a
+\subsection{Optimised finite-element baseline}\label{sec:res-fem}
+A survey of GPU finite-element implementations (torch-fem, TensorMesh, JAX-FEM, NVIDIA Warp, MFEM/libCEED, deal.II,
+cuda-dolfinx, cuDSS, AmgX) led to an optimised P2 solver built from six measures: geometry once per mesh, a
 closed-form neo-Hookean tangent, a static sparse scatter map, the cuDSS analysis phase reused across Newton
-iterations, full Newton steps from the full load with fallback load steps, and optional block-diagonal
-batching.
+iterations, full Newton steps from the full load with fallback load steps, and optional block-diagonal batching.
+Table~\ref{tab:fem} compares it with the other implementations at levels 2--8; at the reference levels it reproduced
+all 32 reference data sets to $7\times10^{-11}$, 21 to 191 times faster than the reference solver (0.05--0.66~s per
+sample on an A100). Warp was 1.7 to 2.7 times slower.
 
-\begin{itemize}
-\item It agrees with the reference solver to $1.3\times10^{-10}$ at levels 2--8 and reproduces all 32 reference
-data sets at their reference levels to $7\times10^{-11}$, 21 to 191 times faster than the reference solver (0.05
-to 0.66~s per sample on an A100).
-\item At levels 2--8 it takes 0.010--0.100~s per sample on the GPU, against 0.22--0.42~s for TensorMesh and
-0.62--0.93~s for torch-fem; Warp was 1.7 to 2.7 times slower.
-\item Among seven linear solvers inside Newton (direct cuDSS and PARDISO, CG with Jacobi or algebraic multigrid,
-GMRES-ILU) up to 420,000 unknowns, direct GPU factorisation was fastest in 37 of 48 class-size cases; a fixed
-multigrid hierarchy wins only at the largest sizes.
-\item Published claims were tested: TensorMesh's batched Poisson timing was reproduced (45.5~ms for 1,024 solves,
-212 times faster than a loop), and NVIDIA's cuDSS factorisation speed-up over MKL (5.9) was reproduced (7.8 at
-130,000--420,000 unknowns) while the solve speed-up (151) was not (24).
-\end{itemize}
+\begin{table}[t]
+\centering\small
+\caption{Time per sample at levels 2--8 on the test samples of every hand-made class.}\label{tab:fem}
+\begin{tabular}{lcc}
+\toprule
+Implementation & s per sample & Max.\ difference to reference \\
+\midrule
+scikit-fem + PARDISO, 4 load steps (CPU reference) & 0.15--1.30 & -- \\
+torch-fem, direct (GPU) & 0.62--0.93 & $2.0\times10^{-3}$ \\
+TensorMesh + cuDSS (GPU) & 0.22--0.42 & $3.3\times10^{-4}$ \\
+optimised solver, CPU & 0.012--0.087 & $1.3\times10^{-10}$ \\
+optimised solver, GPU, one sample & 0.023--0.046 & $1.3\times10^{-10}$ \\
+optimised solver, GPU, 25 samples batched & 0.010--0.100 & $1.3\times10^{-10}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-At re-entrant corners, uniform $h$-refinement converged at the singular rate for P1--P4, graded refinement at the
-optimal rate for P1--P3, and $hp$-refinement on geometric meshes exponentially.
+\paragraph{Linear solvers} Seven linear solvers inside the optimised Newton solver (cuDSS, PARDISO, GPU CG with
+Jacobi, GPU CG with smoothed-aggregation multigrid rebuilt or fixed, CPU CG with multigrid, GMRES-ILU) were compared
+at levels 4--128 (380 to 420,000 unknowns, Table~\ref{tab:solvers}). Direct GPU factorisation was fastest in 37 of
+48 class-size cases; keeping the multigrid hierarchy fixed beat rebuilding it on 8 of 8 classes at levels 32--128
+and starts to win against cuDSS only at the largest sizes. Every converged iterative solve agreed with cuDSS to
+$5.4\times10^{-12}$.
 
-%% ============================================================================================
-\section{Neural operators on the platform}\label{sec:no}
+\begin{table}[t]
+\centering\small
+\caption{Fastest linear solver per level (classes out of 8).}\label{tab:solvers}
+\begin{tabular}{lll}
+\toprule
+Level & Unknowns & Fastest \\
+\midrule
+4 & 380--770 & GMRES-ILU CPU 4, cuDSS 3, GPU CG-AMG 1 \\
+8 & 940--2,600 & cuDSS 8 \\
+16 & 2,700--7,900 & cuDSS 8 \\
+32 & 8,800--27,000 & cuDSS 7, CG with fixed AMG 1 \\
+64 & 32,000--106,000 & cuDSS 6, CG with fixed AMG 2 \\
+128 & 130,000--420,000 & cuDSS 5, CG with fixed AMG 3 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\paragraph{Fair tuning} Seven architectures (DeepONet with and without a Fourier-feature trunk, Transolver with and
-without FiLM conditioning by the parameters, LNO, a GNOT-type transformer, MeshGraphNet) and five further
-baselines from CRASHTRAL received the same inputs and the same tuning budget, and were trained on the relative
-error in the finite-element $L^2$ norm of each reference mesh. Transolver-FiLM was the most accurate on 6 of 8
-hand-made classes; none of the five later baselines was more than 10\% more accurate than it on any class, and
-larger models did not help.
+\paragraph{Published claims} TensorMesh's batched Poisson benchmark was rerun with its own recipe: 1,024 batched
+solves took 45.5~ms on an A100 (published: about 34~ms on an RTX PRO 6000), 212 times faster than a loop (published:
+225). NVIDIA's cuDSS factorisation speed-up over MKL PARDISO (5.9) was reproduced on the tangents of the eight
+classes at 130,000--420,000 unknowns (7.8), the solve speed-up (151) was not (24).
 
-\paragraph{Derivative quantities} Trained on the displacement $L^2$ error alone, every operator gave stresses worse
-than the coarsest finite-element level on every class and inverted elements near corners. Adding the $H^1$
-seminorm to the loss lowered Transolver-FiLM's stress error 15 to 1,572 times on all 8 classes and its displacement
-error by 15--49\% (to $2.1$--$4.8\times10^{-3}$).
+\paragraph{Refinement at a re-entrant corner} For the L-shape with the exact Williams solution, uniform
+$h$-refinement converged at the singular rate for P1--P4 (slopes $-0.267$ to $-0.272$ against $-0.27$), graded
+refinement at the optimal rate for P1--P3 ($-0.43$, $-0.91$, $-1.36$ against $-0.5$, $-1$, $-1.5$), $p$-refinement at
+$-0.49$ and $hp$-refinement on geometric meshes exponentially. For P4 the optimal grading puts the smallest element
+below $10^{-11}$ of the domain size and the error rises again; grading must be capped or replaced by $hp$ layers.
 
-\paragraph{Mesh dependence} Evaluated zero-shot at half and twice the reference resolution, DeepONet changed its error
-by about 1\%, every Transolver variant by 36--344\% (median).
+\subsection{Physics-informed networks}\label{sec:res-kinn}
+The Kolmogorov-Arnold-informed network \cite{wang2025kinn} was accelerated by varying one factor at a time from the
+published setting (optimiser, integration resolution, architecture) for 600~s with two seeds, with the
+finite-element solver timed on the same GPU (Table~\ref{tab:kinn}). A coarser integration grid (a quarter of the
+points) was both faster and as accurate; random-Fourier-feature networks reached the smallest errors ($2.0\times10^{-5}$
+linear, $6.7\times10^{-5}$ neo-Hookean). Still, the finite-element solver was 370 to 5,340 times faster on the
+neo-Hookean plate and 10,000 to 42,000 times on the linear plate at every accuracy reached.
 
-\paragraph{Complete costs} With the data generated by the reference solver and every quantity matched separately,
-the most accurate operator pays off only after 46,000 to 630,000 queries per hand-made class. On 24 classes drawn
-at random from the verified generated classes, Transolver-FiLM had the lower $H^1$ error than DeepONet on all 24,
-displacement errors of 0.12--0.34\%, and a break-even of 41,000--106,000 queries against the optimised solver on
-the same GPU; the finite-element solver matched its stress error only at level 6 or finer on 23 of 24 classes
-(Fig.~\ref{fig:breakeven}). DeepONet, less accurate but about six times cheaper to train, pays off earlier.
+\begin{table}[t]
+\centering\small
+\caption{Neo-Hookean plate with a hole: training time to a target displacement error.}\label{tab:kinn}
+\begin{tabular}{lcccc}
+\toprule
+Target & Published setting & Fastest KINN setting & FEM & KINN/FEM \\
+\midrule
+$10^{-2}$ & 193~s & 25~s (shallow KAN, L-BFGS, 1/4 points) & 0.068~s & 371 \\
+$10^{-3}$ & 277~s & 69~s (published KAN, 1/4 points) & 0.068~s & 1,010 \\
+$3\times10^{-4}$ & 351~s & 89~s (published KAN, 1/4 points) & 0.091~s & 980 \\
+$10^{-4}$ & not reached & 487~s (random Fourier features) & 0.091~s & 5,340 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\begin{figure*}[t]
+\subsection{Neural operators}\label{sec:res-no}
+
+\paragraph{Fair tuning} Table~\ref{tab:no} lists the mean displacement errors of the first seven architectures. Once
+tuned equally and fed the same inputs, DeepONet's earlier lead disappeared: FiLM conditioning made the Transolver
+more accurate on 8 of 8 classes (up to 44\%), and Transolver-FiLM was the most accurate on 6 of 8. None of the five
+CRASHTRAL baselines was more than 10\% more accurate than it on any class (geometric means $\times10^{-3}$: 4.31
+against 5.11--7.59), they needed 1.6 to 2.2 times its training time, and doubling or quadrupling its width helped on
+3 and 1 of 8 classes.
+
+\begin{table}[t]
+\centering\small
+\caption{Mean relative $L^2$ displacement error ($\times10^{-3}$), 100 training samples, two seeds.}\label{tab:no}
+\begin{tabular}{lccccccc}
+\toprule
+Class & DeepONet & DeepONet-FF & Transolver & Transolver-FiLM & LNO & GNOT & MGN \\
+\midrule
+A plate with hole & 3.89 & 3.04 & 3.54 & 3.28 & 391$^a$ & 3.66 & 6.16 \\
+B Cook panel & 8.36 & 4.69 & 6.90 & 4.52 & 4.80 & 4.89 & 7.28 \\
+C L-bracket & 9.61 & 8.99 & 10.26 & 5.75 & 8.68 & 9.28 & 11.78 \\
+D two holes & 12.22 & 8.35 & 9.30 & 6.53 & 10.98 & 8.11 & 15.63 \\
+E square hole & 8.43 & 4.00 & 4.46 & 3.95 & 7.22 & 4.27 & 14.73 \\
+F notched bar & 5.33 & 2.74 & 4.41 & 3.11 & 4.77 & 3.55 & 4.68 \\
+G stepped plate & 8.68 & 6.53 & 5.26 & 4.57 & 7.46 & 4.64 & 7.34 \\
+H cantilever with hole & 9.40 & 6.79 & 6.02 & 3.81 & 5.77 & 4.29 & 8.54 \\
+\bottomrule
+\multicolumn{8}{l}{\footnotesize $^a$ one seed diverged.}
+\end{tabular}
+\end{table}
+
+\paragraph{Derivative quantities} Trained on the displacement $L^2$ error alone, every operator gave larger stress and
+local von Mises errors than finite-element level 2 on every class, and 0.1--2\% of the quadrature points had $J\le0$
+on 7 of 8 classes. Adding the $H^1$ seminorm to the loss lowered Transolver-FiLM's stress error 15 to 1,572 times and
+its $H^1$ error 6 to 17 times on all 8 classes, and its displacement error by 15--49\% to
+$2.1$--$4.8\times10^{-3}$. Its worst local displacement error was then below 2\% on every class (about finite-element
+level 4), while the worst local von Mises error remained 224\% and 2,400\% on two classes where elements still
+invert near a corner.
+
+\paragraph{Mesh dependence} Evaluated zero-shot at half and twice the reference resolution, DeepONet, DeepONet-FF and
+LNO changed their error by less than 10\% on 7 or 8 of 8 classes (median about 1\%), every Transolver variant by
+36--344\% (median). With training data from half the reference level DeepONet stays within 10\% on 8 of 8 classes;
+Transolver-FiLM loses 225\% (median).
+
+\paragraph{Complete costs} With the training data generated by the reference solver and each quantity matched
+separately, the most accurate operator pays off only after 46,000 to 630,000 queries per hand-made class, and after
+about twice as many against batched queries. Generating the data with the optimised solver lowers DeepONet's
+break-even 3.3 to 17 times but Transolver-FiLM's only 1.3 to 4.0 times, because its training dominates its fixed cost.
+
+\paragraph{Randomly drawn classes} On 24 classes drawn at random from the verified generated classes, Transolver-FiLM
+had the lower $H^1$ error than DeepONet on all 24, displacement errors of 0.12--0.34\%, and a break-even of
+41,000--106,000 queries against the optimised solver on the same GPU (Fig.~\ref{fig:breakeven}); finite elements
+matched its stress error only at level 6 or finer on 23 of 24 classes, and it inverted elements on only 3 of 24
+classes. DeepONet, about six times cheaper to train, pays off earlier.
+
+\begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/breakeven.pdf}
 \caption{Twenty-four randomly drawn generated classes, 100 training samples each: test $H^1$ error (left) and
 break-even against the optimised GPU solver with the displacement error matched, one query at a time (right).}\label{fig:breakeven}
-\end{figure*}
+\end{figure}
 
-\paragraph{3D} On six bodies, three of them from Samaniego et al.\ \cite{samaniego2020}, no architecture dominated;
-all displacement errors were below 0.4\%, but stress errors reached 22\% at the singular edges of a clamped bolt
-hole.
+\paragraph{3D} Table~\ref{tab:3d} gives six 3D bodies, three of them from \cite{samaniego2020}. No architecture
+dominated; all displacement errors were below 0.4\%, but the stress errors reached 22\% at the singular edges of the
+clamped bolt hole.
 
-\paragraph{More data} \pending{NB: learning curves with 100, 250, 500 and 1,000 samples on 400 classes (DeepONet) and
-200 classes (Transolver-FiLM); break-even as a function of the number of samples (NB1--NB6).}
+\begin{table}[t]
+\centering\small
+\caption{Operators on six 3D bodies (two seeds).}\label{tab:3d}
+\begin{tabular}{lccc}
+\toprule
+Body & Best mean $L^2$ (architecture) & Transolver-FiLM $L^2$ & Stress $L^2$: FiLM / DeepONet \\
+\midrule
+Plate with hole & $1.1\times10^{-3}$ (MGN-T) & $1.3\times10^{-3}$ & 2.6\% / 6.0\% \\
+Cube with cavity & $3.2\times10^{-3}$ (FiLM) & $3.2\times10^{-3}$ & 1.0\% / 3.1\% \\
+Twisted cuboid & $2.6\times10^{-3}$ (FiLM) & $2.6\times10^{-3}$ & 5.0\% / 16\% \\
+Hollow sphere & $2.6\times10^{-3}$ (MGN-T) & $2.8\times10^{-3}$ & 4.3\% / 4.8\% \\
+Grooved shaft & $1.9\times10^{-3}$ (DeepONet-FF) & $2.1\times10^{-3}$ & 5.4\% / 11\% \\
+L-bracket & $2.5\times10^{-3}$ (DeepONet-FF) & $2.6\times10^{-3}$ & 22\% / 56\% \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-%% ============================================================================================
-\section{Verification against manufactured solutions}\label{sec:mms}
+\paragraph{More data and other training} \pending{NB: learning curves with 100, 250, 500 and 1,000 samples on 400
+classes (DeepONet) and 200 classes (Transolver-FiLM), break-even versus samples (NB1--NB6). PH: physics-only and hybrid
+training on the same backbone (PH1--PH4).}
 
-On every platform geometry (12 in 2D, including Mooney-Rivlin and Arruda-Boyce on two of them, and 6 bodies in 3D)
-a smooth and a steep (boundary-layer) family of exact fields with six to eight parameters was defined, with body
+\subsection{Verification against manufactured solutions}\label{sec:res-mms}
+On every platform geometry (12 in 2D, with Mooney-Rivlin and Arruda-Boyce on two of them, and 6 bodies in 3D) a
+smooth and a steep (boundary-layer) family of exact fields with six to eight parameters was defined, with body
 forces and tractions computed exactly; 100 training and 20 test samples per family were solved at the class's
-verified reference level. Two numerical problems found in the first run were fixed and all 44 families rerun:
-an absolute tolerance in the inverse isoparametric mapping that failed on the smallest graded corner elements,
-and load stepping from the undeformed state that occasionally ended on a different discrete equilibrium (the
-solver now starts Newton at full load from the interpolant of the exact field). The first-run scores remain the
-registered result; Table~\ref{tab:mms} gives both.
+reference level. Two numerical problems found in the first run were fixed and all 44 families rerun: an absolute
+tolerance in the inverse isoparametric mapping that failed on the smallest graded corner elements, and load
+stepping from the undeformed state that occasionally ended on a different discrete equilibrium (the solver now
+starts Newton at full load from the interpolant of the exact field). The first-run scores remain the registered
+result; Table~\ref{tab:mms} gives both.
 
-\begin{table*}[t]
+\begin{table}[t]
 \centering\small
 \caption{Manufactured-solution comparison: first run (registered) and corrected rerun (post hoc).}\label{tab:mms}
 \begin{tabular}{lcc}
@@ -258,96 +520,153 @@ registered result; Table~\ref{tab:mms} gives both.
  & First run & Rerun \\
 \midrule
 Usable families, 2D / 3D & 28 / 12 & 32 / 12 \\
-Excluded samples, 2D / 3D & 817 / 110 & 8 / 2 \\
+Excluded samples, 2D / 3D & 817 of 3,840 / 110 of 1,440 & 8 / 2 \\
 Reference vs exact, 2D, rel.\ $L^2$ & $2.5\times10^{-6}$--$1.9\times10^{-4}$ & $7.4\times10^{-6}$--$1.9\times10^{-4}$ \\
 Reference vs exact, 3D, rel.\ $H^1$ & $1.1\times10^{-2}$--$0.30$ & $4.1\times10^{-3}$--$2.8\times10^{-2}$ \\
 Transolver-FiLM vs exact, 2D (median) & 8--69\% (21\%) & 8--33\% (17\%) \\
+DeepONet vs exact, 2D (median) & 17--100\% (29\%) & 17--40\% (27\%) \\
 Transolver-FiLM vs exact, 3D (median) & 10--32\% (11.5\%) & 10--22\% (11\%) \\
 Break-even in 3D, queries & 790--35,000 & 2,900--26,000 \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
 
-Two conclusions follow. First, the refined references are adequate ground truth: the operators' errors measured
-against them agree with those against the exact field in all 128 2D cases (within 5\%) and, after the rerun, in
-all 48 3D cases (within 10\%). Second, with 100 samples the operators do not generalise over families with six to
-eight parameters (final training losses about 1.6\%), whereas on the platform classes, whose solutions depend
-smoothly on four parameters, the same operators reach 0.1--0.3\%. The platform's own data were checked for the
-load-path problem: 175 of 175 stored test samples are reproduced to $2\times10^{-11}$ with 16 instead of 4 load
-steps.
+The refined references are adequate ground truth: the operators' errors measured against them agree with those
+against the exact field in all 128 2D cases (within 5\%) and, after the rerun, in all 48 3D cases (within 10\%). With
+100 samples the operators do not generalise over families with six to eight parameters (final training losses about
+1.6\%), whereas on the platform classes, whose solutions depend smoothly on four parameters, the same operators reach
+0.1--0.3\%. The platform's own data were checked for the load-path problem: 175 of 175 stored test samples are
+reproduced to $2\times10^{-11}$ with 16 instead of 4 load steps.
 
-%% ============================================================================================
-\section{Assessment against the group standard}\label{sec:standard}
+\subsection{Assessment against the group standard}\label{sec:res-standard}
+Table~\ref{tab:v4} reports the status of the 14 items of the minimum bar, checked automatically from the stored
+results.
 
-Table~\ref{tab:v4} reports the status of the 14 items of the minimum bar of the group standard for
-neural-operator papers, as checked automatically from the stored results.
-
-\begin{table*}[t]
+\begin{table}[t]
 \centering\small
 \caption{Status against the minimum bar of the group standard (22 Dec 2026; rounds V4 and PH running).}\label{tab:v4}
-\begin{tabular}{p{6.2cm}p{1.6cm}p{8.6cm}}
+\begin{tabular}{p{6.2cm}p{1.4cm}p{6.6cm}}
 \toprule
 Item & Status & Evidence \\
 \midrule
 1 Problem family: varying vs fixed, ranges, sampling & met & Section~\ref{sec:platform} \\
-2 Parameterised MMS family, solver verified first & met & Section~\ref{sec:mms} \\
-3 Data-driven resolution study, $L^2$ and Sobolev & partly & \pending{V4: independent data at two levels + mixed} \\
-4 2 training $\times$ 5 inference resolutions & partly & \pending{V4: six levels against the exact field} \\
+2 Parameterised MMS family, solver verified first & met & Section~\ref{sec:res-mms} \\
+3 Data-driven resolution study, $L^2$ and Sobolev & partly & \pending{V4} \\
+4 2 training $\times$ 5 inference resolutions & partly & \pending{V4: six levels vs the exact field} \\
 5 Decoupling of model size and resolutions & n/a & no resolution-independence claim \\
-6 Data-only, Sobolev, physics-only, hybrid on one backbone & partly & \pending{PH: energy-based physics-only and hybrid} \\
-7 $L^2$, $H^1$, energy, global and local QoIs & met & Section~\ref{sec:no} \\
+6 Data-only, Sobolev, physics-only, hybrid on one backbone & partly & \pending{PH} \\
+7 $L^2$, $H^1$, energy, global and local QoIs & met & Section~\ref{sec:no-methods} \\
 8 Full computational cost & partly & \pending{V4: peak memory} \\
-9 Optimised baseline on the same hardware & met & Section~\ref{sec:fem} \\
-10 Optimise both sides & partly & \pending{V4: half precision}; training batch size open \\
-11 Batching and memory scaling & partly & \pending{V4: batch sweeps at two resolutions} \\
-12 Validated early stopping & missing & \pending{V4: validation curves, patience audit} \\
-13 Break-even including data generation & met & Section~\ref{sec:no} \\
-14 ID / interpolation / OOD separated; V\&V record & partly & \pending{V4: two OOD sets}; release prepared \\
+9 Optimised baseline on the same hardware & met & Section~\ref{sec:res-fem} \\
+10 Optimise both sides & partly & \pending{V4: half precision} \\
+11 Batching and memory scaling & partly & \pending{V4: batch sweeps} \\
+12 Validated early stopping & missing & \pending{V4: patience audit} \\
+13 Break-even including data generation & met & Section~\ref{sec:cost} \\
+14 ID / interpolation / OOD; V\&V record & partly & \pending{V4: two OOD sets}; release prepared \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
 
 %% ============================================================================================
-\section{Discussion}
+\section{Discussion}\label{sec:discussion}
 
-The optimised numerical baseline changes the comparison more than any operator improvement: generating training
-data with it lowers DeepONet's break-even 3 to 17 times, and against it the break-even of the best operators grows
-2.7 to 11.6 times compared with an unoptimised solver. The operators are accurate in displacement on smooth
-four-parameter families, but their advantage requires tens to hundreds of thousands of queries per class, and the
-attention-based architectures are tied to their training mesh. Derivative quantities need a Sobolev loss.
-Manufactured solutions are essential to establish the accuracy of the references, but they also reveal that
-operator accuracy degrades quickly with the number of parameters of the solution family. The agent's memory
-became reliable only after it learned to recognise infeasible targets, which a pre-registered protocol exposed
-rather than hid.
+\paragraph{The baseline decides} The optimised numerical baseline changes the comparison more than any operator
+improvement: against it, the break-even of the best operators grows 2.7 to 11.6 times, and generating training data
+with it lowers DeepONet's break-even 3 to 17 times. At the sizes of operator training data the per-call overhead,
+not the arithmetic, dominates, which favours a direct GPU solver with a reused analysis phase.
 
-\paragraph{Limitations} Mostly plane strain; one load type per class; operators trained per class; the 3D
-references reach 0.4--2.8\% in $H^1$; the coarsest level of the manufactured families still shows isolated
-convergence to another equilibrium. \pending{Large-scale problems with millions of unknowns are the next step.}
+\paragraph{What the operators can and cannot do} On smooth four-parameter families the best operator reaches
+displacement errors of 0.1--0.3\% and, with a Sobolev loss, stresses comparable to finite-element levels 6--8. But
+its advantage requires tens to hundreds of thousands of queries per class, the attention-based architectures are tied
+to their training mesh, and with six to eight solution parameters 100 samples are not enough. The deciding factor
+for the architecture ranking was how the parameters enter the network, not the backbone.
 
-\section{Conclusions}
+\paragraph{Verification at scale} Manufactured solutions were essential to establish the accuracy of the references
+and found two solver problems that refinement studies had not exposed. The memory became reliable only after it
+learned to recognise infeasible targets, which the pre-registered protocol exposed rather than hid: a third of all
+predictions were refuted and are reported.
+
+\paragraph{Limitations} The 2D classes are plane strain with one load type per class; operators are trained per
+class; the 3D references reach 0.4--2.8\% in $H^1$; the coarsest level of the manufactured families still shows
+isolated convergence to another equilibrium; Mooney-Rivlin and Arruda-Boyce classes at large loads often fail the
+reference criterion. Problems with millions of unknowns are the next step \pending{large-scale study}.
+
+\section{Conclusions}\label{sec:conclusions}
 \pending{to be written after rounds NB, V4 and PH.}
 
 \section*{Data availability}
-Code, class specifications, pre-registrations, scores and reproduction commands are in the project repository;
-the finite-element data are packed for public release \pending{repository and license}.
+Code, class specifications, pre-registrations, scores and the command that reproduces each score are in the project
+repository; the finite-element data are packed for public release \pending{repository and license}.
 
 \appendix
 \section{Pre-registered predictions}\label{app:predictions}
-Of 86 predictions scored so far, 57 were confirmed, 26 refuted and 3 are inconclusive; the full list with the
-registration times is in the supplementary material. \pending{NB, V4 and PH: 28 further predictions.}
+Table~\ref{tab:pred} summarises the 86 predictions scored so far by study; the full list with the registration
+times is in the supplementary material. \pending{NB (11), V4 (13), PH (4).}
 
-\begin{thebibliography}{9}
+\begin{table}[h]
+\centering\small
+\caption{Pre-registered predictions by study.}\label{tab:pred}
+\begin{tabular}{lcccc}
+\toprule
+Study & Predictions & Confirmed & Refuted & Inconclusive \\
+\midrule
+KINN acceleration & 6 & 1 & 5 & 0 \\
+Neural operators, eight classes & 9 & 6 & 3 & 0 \\
+Optimised GPU solver & 6 & 4 & 2 & 0 \\
+Memory, 12 classes & 5 & 3 & 2 & 0 \\
+CRASHTRAL baselines and model size & 4 & 3 & 1 & 0 \\
+Linear solvers & 4 & 2 & 2 & 0 \\
+Published claims (TensorMesh) & 3 & 3 & 0 & 0 \\
+NVIDIA Warp & 4 & 4 & 0 & 0 \\
+Memory, 82 classes & 6 & 6 & 0 & 0 \\
+Neural operators, 3D & 4 & 2 & 2 & 0 \\
+Operators on 24 random classes & 5 & 4 & 1 & 0 \\
+Memory, 1,000 classes & 5 & 5 & 0 & 0 \\
+New materials & 5 & 1 & 1 & 3 \\
+Refinement at a re-entrant corner & 4 & 3 & 1 & 0 \\
+GPU timing and cuDSS claim & 6 & 5 & 1 & 0 \\
+Manufactured solutions, 2D & 5 & 3 & 2 & 0 \\
+Manufactured solutions, 3D & 5 & 2 & 3 & 0 \\
+\midrule
+Total & 86 & 57 & 26 & 3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
 \bibitem{lu2021deeponet} L.~Lu, P.~Jin, G.~Pang, Z.~Zhang, G.~E.~Karniadakis, Learning nonlinear operators via
 DeepONet based on the universal approximation theorem of operators, Nature Machine Intelligence 3 (2021) 218--229.
 \bibitem{li2021fno} Z.~Li, N.~Kovachki, K.~Azizzadenesheli, B.~Liu, K.~Bhattacharya, A.~Stuart, A.~Anandkumar,
-Fourier neural operator for parametric partial differential equations, ICLR (2021).
-\bibitem{wu2024transolver} H.~Wu, H.~Luo, H.~Wang, J.~Wang, M.~Long, Transolver: a fast transformer solver for
-PDEs on general geometries, ICML (2024).
-\bibitem{gustafsson2020skfem} T.~Gustafsson, G.~D.~McBain, scikit-fem: A Python package for finite element
-assembly, Journal of Open Source Software 5 (2020) 2369.
+Fourier neural operator for parametric partial differential equations, in: International Conference on Learning
+Representations, 2021.
+\bibitem{wu2024transolver} H.~Wu, H.~Luo, H.~Wang, J.~Wang, M.~Long, Transolver: a fast transformer solver for PDEs
+on general geometries, in: International Conference on Machine Learning, 2024.
+\bibitem{gao2025mismatch} Discretization-invariance? On the discretization mismatch errors in neural operators, in:
+International Conference on Learning Representations, 2025. \pending{verify author list}
 \bibitem{samaniego2020} E.~Samaniego, C.~Anitescu, S.~Goswami, V.~M.~Nguyen-Thanh, H.~Guo, K.~Hamdia, X.~Zhuang,
 T.~Rabczuk, An energy approach to the solution of partial differential equations in computational mechanics via
-machine learning, Computer Methods in Applied Mechanics and Engineering 362 (2020) 112790.
+machine learning: concepts, implementation and applications, Computer Methods in Applied Mechanics and Engineering
+362 (2020) 112790.
+\bibitem{wang2025kinn} Y.~Wang, J.~Sun, J.~Bai, C.~Anitescu, M.~S.~Eshaghi, X.~Zhuang, T.~Rabczuk, Y.~Liu,
+Kolmogorov-Arnold-informed neural network: a physics-informed deep learning framework for solving forward and
+inverse problems based on Kolmogorov-Arnold networks, Computer Methods in Applied Mechanics and Engineering 433
+(2025) 117518. \pending{verify}
+\bibitem{nows2026} Neural operator warm starts for accelerating iterative solvers, Computer Methods in Applied
+Mechanics and Engineering 458 (2026) 118989. \pending{verify author list}
+\bibitem{pfem2026} Pretrain finite element method: physics-informed neural-operator pretraining and warm starts,
+Journal of the Mechanics and Physics of Solids 214 (2026) 106682. \pending{verify author list}
+\bibitem{jaxfem2023} T.~Xue, S.~Liao, Z.~Gan, C.~Park, X.~Xie, W.~K.~Liu, J.~Cao, JAX-FEM: a differentiable
+GPU-accelerated 3D finite element solver for automatic inverse design and mechanistic data science, Computer Physics
+Communications 291 (2023) 108802.
+\bibitem{roache2002} P.~J.~Roache, Code verification by the method of manufactured solutions, Journal of Fluids
+Engineering 124 (2002) 4--10.
+\bibitem{oberkampf2010} W.~L.~Oberkampf, C.~J.~Roy, Verification and Validation in Scientific Computing, Cambridge
+University Press, 2010.
+\bibitem{babuska1992hp} I.~Babu\v{s}ka, B.~Q.~Guo, The $h$, $p$ and $h$-$p$ version of the finite element method;
+basis theory and applications, Advances in Engineering Software 15 (1992) 159--174.
+\bibitem{crashtral2026} CRASHTRAL, arXiv:2612.04257 (2026). \pending{complete reference}
+\bibitem{gustafsson2020skfem} T.~Gustafsson, G.~D.~McBain, scikit-fem: a Python package for finite element
+assembly, Journal of Open Source Software 5 (2020) 2369.
 \end{thebibliography}
 
 \end{document}
