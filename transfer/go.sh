@@ -13,7 +13,7 @@ case "$1" in
   status)
     echo "== bjobs ($(date '+%d.%m. %H:%M'))"
     if command -v bjobs >/dev/null 2>&1; then
-      bjobs -w 2>&1 | awk 'NR>1 && ($3=="RUN" || $3=="PEND") {split($7, a, "["); n[$1" "a[1]" "$3]++} END {for (k in n) print k, n[k]} /No unfinished/ {print}' | sort
+      bjobs -w 2>&1 | awk 'NR>1 && ($3=="RUN" || $3=="PEND") {nm = ($3=="PEND") ? $6 : $7; split(nm, a, "["); n[$1" "a[1]" "$3]++} END {for (k in n) print k, n[k]} /No unfinished/ {print}' | sort
     else
       echo "bjobs not found in this shell: log in with ssh and run bjobs there"
     fi
