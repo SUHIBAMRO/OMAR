@@ -1,0 +1,40 @@
+(Draft of 22 December 2026, late: ONE email combining the reply to the email of 22 December (classes, data, V4 check, enlargement) and the manufactured-solution results. Replaces 2026-12-22_reply_classes_DRAFT.txt and 2026-12-22_reply_MMS_results_DRAFT.txt for sending. Attachment: verification_workflow/Autonomous_Verification_Workflow_Update_2026-12-22.pdf. NOT SENT. Omar sends it.)
+
+Subject: Re: NO minimum requirements and movie
+
+Dear Professor Rabczuk,
+
+Thank you for the document and the movie. I have checked our neural-operator evaluation against the 14 items of the minimum bar: 5 are met, 7 partly, one is missing (validated early stopping) and one does not apply (we make no resolution-independence claim). The runs that close the open items are registered and now running on the cluster: resolution transfer with two training and five inference resolutions against exact solutions, early stopping with an audit, out-of-distribution tests, and batch and memory scaling of both the operators and the GPU FEM. Physics-only and hybrid training on the same backbone are still open.
+
+KINN: yes. At the same accuracy, the fastest KINN variant we found is about 370 to 5,300 times slower than FEM on the neo-Hookean plate, and 10,000 to 42,000 times slower on the linear-elastic plate.
+
+On the number of classes, to be precise:
+
+1. What a class is: a parametrised problem family with its own geometry type, boundary conditions and material. Within a class, four parameters vary (for example two dimensions, Poisson's ratio and the load). Each draw of these parameters is one concrete problem.
+
+2. The full agentic loop (verified reference solution, choice of mesh and level, learning from earlier classes): first tested on 82 generated classes, then on 1,000 further generated classes. In the 1,000-class run, 79.9% of the classes received a verified reference solution, and the agent's mesh-level decision was wrong in 5.2% of the cases (59.6% with the original fixed rule).
+
+3. Data for neural operators: verified reference data now exist for 910 classes, with 100 training and 25 test problems each, about 114,000 solved problems in total. So it is 125 concrete problems per class, not 200-1000. More problems per class can be generated if needed; the generator is the same.
+
+4. Neural operators trained and evaluated so far: the 8 hand-designed 2D classes, 24 randomly drawn generated classes with the complete cost comparison against optimised FEM, and 6 classes in 3D. The comparison with exact (manufactured) solutions on 32 2D and 12 3D families has finished (below).
+
+To answer your question fully, I am now enlarging all three numbers with the same tools: 1,200 problems per class (1,000 training and 200 test) for 400 classes, including all 82 classes of the agentic-loop test; neural operators on these classes with 100, 250, 500 and 1,000 training samples, so that the gain from more data and its cost are measured directly; and 5,000 further generated classes through the agentic loop. These runs started today; the predictions were registered before them, as before. I will send you the results when they are finished.
+
+On the manufactured solutions you asked about on 21 December: the comparison on all added geometries covers 32 families in 2D (the eight hand-made and four generated classes, smooth and with a steep corner layer, plus Mooney-Rivlin and Arruda-Boyce on two geometries) and 12 in 3D. FEM and the neural operators are compared with the exact solution.
+
+The main results:
+
+1. The refined FEM references are accurate: in 2D their relative L2 error against the exact field is 7e-6 to 2e-4. In 3D their H1 error is 0.4 to 2.8%, so the affordable tet10 levels do not reach 1% in H1 on every class. Still, the operator errors measured against the FEM reference agree with those against the exact field in all 128 2D and all 48 3D cases (within 5% and 10%), so the references do not distort the comparison.
+
+2. The neural operators reach 8 to 33% relative L2 error in 2D (Transolver, median 17%; DeepONet 17 to 40%) and 10 to 22% in 3D with 100 training samples. These families have 6 to 8 parameters, and 100 samples are not enough; on the platform classes, whose solutions depend on fewer parameters, the same operators reach 0.1 to 0.3%. The larger data sets now being generated (1,000 training samples per class) will show how far more data helps.
+
+3. In 3D the Transolver's break-even against the optimised GPU solver, at matched accuracy against the exact field, is 2,900 to 26,000 queries.
+
+Two numerical problems were found and fixed on the way, and the whole comparison was rerun: an inverse-mapping tolerance on very small graded corner elements, and the load path from the undeformed state, which sometimes ended on a different discrete equilibrium; the solver now starts Newton at full load from the interpolant of the exact field. The platform's own training and test data were checked and are not affected (175 of 175 samples give the same solution with 16 instead of 4 load steps). The first-run results are kept and the rerun is reported separately.
+
+I agree that the data must be public. A release is prepared with the code, the class definitions, the reference data, the pre-registered predictions and all scores, with the command that reproduces each number. Could you let me know which license and which repository you prefer (for example Zenodo or the university repository)?
+
+The large-scale examples with millions to billions of degrees of freedom are noted as the next step for the agent. The updated report is attached. I look forward to hearing about the new topic.
+
+Best regards,
+Omar Amro
