@@ -19,6 +19,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.ticker
+import matplotlib.figure
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -27,6 +28,24 @@ OUT = os.path.join(ROOT, "paper", "platform_paper", "figures")
 sys.path.insert(0, os.path.join(ROOT, "Practical_Examples"))
 plt.rcParams.update({"font.size": 8, "font.family": "serif", "axes.spines.top": False, "axes.spines.right": False})
 C1, C2, C3 = "#1f4e79", "#c55a11", "#7f7f7f"
+_cb0 = matplotlib.figure.Figure.colorbar
+
+
+def _colorbar(self, *a, **k):
+    """Colour bars without the crowded minor tick labels of logarithmic scales."""
+    cb = _cb0(self, *a, **k)
+    from matplotlib.colors import LogNorm
+    ax_ = cb.ax.xaxis if cb.orientation == "horizontal" else cb.ax.yaxis
+    if isinstance(cb.norm, LogNorm):
+        sub = (1.0,) if cb.norm.vmax / cb.norm.vmin > 300 else (1.0, 2.0, 5.0)
+        cb.locator = matplotlib.ticker.LogLocator(base=10, subs=sub)
+        cb.formatter = matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g}" if 1e-3 <= v < 1e4 else f"{v:.0e}")
+        cb.update_ticks()
+    ax_.set_minor_formatter(matplotlib.ticker.NullFormatter())
+    return cb
+
+
+matplotlib.figure.Figure.colorbar = _colorbar
 
 
 def gallery():
@@ -510,7 +529,7 @@ def load_ramp(cls="H_nh_beam_hole"):
 
 
 if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "fields":
-    for f in (stress_hand, stress_generated, load_ramp):
+    for f in (stress_hand,):                                  # load_ramp, stress_generated: not in the paper
         try:
             f()
             print("wrote", f.__name__)
@@ -800,26 +819,39 @@ def pred_case(k, cls, src):
     z = np.load(os.path.join(VA, "no_runs", cls, "test.npz"))
     ids = sorted(R["transolver_film"], key=R["transolver_film"].get)
     pick = [("median", ids[len(ids) // 2]), ("worst", ids[-1])]
-    fig, axs = plt.subplots(2, 4, figsize=(7.0, 3.0))
+    x0 = z[f"nodes_{pick[0][1]}"]
+    asp = np.ptp(x0[:, 1]) / np.ptp(x0[:, 0])
+    wide = asp < 0.45
+    if wide:                                   # slender body: one row per field, one column per sample
+        fig, A = plt.subplots(4, 2, figsize=(7.0, 4 * 3.3 * asp + 1.0), squeeze=False)
+        axs = A.T
+    else:
+        fig, axs = plt.subplots(2, 4, figsize=(7.0, 2 * 1.65 * max(asp, 0.6) + 1.1), squeeze=False,
+                                gridspec_kw={"hspace": 0.75})
     for row, (lab, i) in enumerate(pick):
         x, e, u = z[f"nodes_{i}"], z[f"elements_{i}"], z[f"u_{i}"]
         mu, lam = _material(cls, z["params"][i])
         vr = von_mises(x, e, u, mu, lam)
         vp = {a: von_mises(x, e, P[a][f"pred_{i}"], mu, lam) for a, _ in ops}
-        norm = LogNorm(max(np.percentile(vr, 1), 1e-8), max(vr.max(), *(v.max() for v in vp.values())))
-        t = _field_panel(axs[row, 0], x, e, vr, f"reference, {lab} sample (no. {i})", norm=norm, deform=u)
+        # colour scale from the reference: 1st to 99.5th percentile (the singular peak is shown as "above")
+        norm = LogNorm(max(np.percentile(vr, 1), 1e-8), np.percentile(vr, 99.5))
+        t = _field_panel(axs[row, 0], x, e, vr, f"reference ({lab}, no. {i})", norm=norm, deform=u)
         for j, (a, nm) in enumerate(ops):
-            _field_panel(axs[row, j + 1], x, e, vp[a], f"{nm} ({100 * R[a][i]:.2f}%)", norm=norm, deform=P[a][f"pred_{i}"])
-        cb = fig.colorbar(t, ax=axs[row, 2], fraction=0.04, pad=0.02)
-        cb.ax.tick_params(labelsize=5)
-        cb.set_label("von Mises", fontsize=5)
+            _field_panel(axs[row, j + 1], x, e, vp[a], f"{nm}, error {100 * R[a][i]:.2f}%", norm=norm,
+                         deform=P[a][f"pred_{i}"])
         d = np.linalg.norm(P["transolver_film"][f"pred_{i}"] - u, axis=1)[e[:, :3]].mean(1) / np.linalg.norm(u, axis=1).max()
-        t3 = _field_panel(axs[row, 3], x, e, 100 * d, "FiLM error $|u-u_h|$ / max$|u|$ (%)", cmap="viridis", deform=u)
-        cb = fig.colorbar(t3, ax=axs[row, 3], fraction=0.04, pad=0.02)
+        t3 = _field_panel(axs[row, 3], x, e, 100 * d, "FiLM $|u-u_h|$ (% of max $|u|$)", cmap="viridis", deform=u)
+        kw = dict(orientation="horizontal", fraction=0.08, pad=0.04, aspect=25) if not wide else dict(fraction=0.03, pad=0.02)
+        cb = fig.colorbar(t, ax=list(axs[row, :3]), extend="max", **kw)
         cb.ax.tick_params(labelsize=5)
-    fig.suptitle(f"Class {k} ({NAMES[k]}): stored predictions of the final runs (seed 0, $H^1$ loss)", fontsize=7)
-    fig.tight_layout(pad=0.3)
-    fig.savefig(os.path.join(OUT, f"pred_{k}.pdf"), dpi=300)
+        cb.set_label("von Mises stress", fontsize=5.5, labelpad=1)
+        cb = fig.colorbar(t3, ax=axs[row, 3], **kw)
+        cb.ax.tick_params(labelsize=5)
+        cb.locator = matplotlib.ticker.MaxNLocator(4)
+        cb.update_ticks()
+    fig.suptitle(f"Class {k} ({NAMES[k]}): stored predictions of the final runs (seed 0, $H^1$ loss), "
+                 "median and worst test sample of Transolver-FiLM", fontsize=7)
+    fig.savefig(os.path.join(OUT, f"pred_{k}.pdf"), dpi=300, bbox_inches="tight")
     plt.close(fig)
 
 

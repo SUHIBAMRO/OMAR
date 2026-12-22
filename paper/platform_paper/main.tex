@@ -562,9 +562,11 @@ $2.1$--$4.8\times10^{-3}$. Its worst local displacement error was then below 2\%
 level 4), while the worst local von Mises error remained 224\% and 2,400\% on two classes where elements still
 invert near a corner.
 
-\pending{Per-sample comparison of reference and operator fields (median and worst test sample of every hand-made
-class, from the stored predictions of the final runs) to be added once the prediction files are retrieved from the
-cluster.}
+Appendix~\ref{app:preds} compares the stored predictions of the final runs with the reference, field by field, for
+the median and the worst test sample of Transolver-FiLM in every hand-made class. Both operators reproduce the
+stress concentrations at the holes, notches and re-entrant corners. The displacement error of Transolver-FiLM stays
+below 2\% of the largest reference displacement at every node of every test sample of the eight classes (largest:
+1.98\%, L-bracket; 0.67--1.98\% per class).
 
 Figure~\ref{fig:femvsno} places the operator's errors among the finite-element levels: in displacement it matches
 levels 3 to 8 depending on the class, in stress between level 2 (L-bracket) and beyond level 8 (Cook panel, two holes).
@@ -618,9 +620,9 @@ clamped bolt hole. Figure~\ref{fig:bodies3d} shows the six bodies.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/bodies3d.pdf}
-\caption{The six 3D bodies at the centre of their parameter box: displacement magnitude on the deformed boundary
-surface (P2 tetrahedra at the levels used for the operators, true scale). \pending{To be replaced by stored test
-samples of the 3D runs once retrieved from the cluster.}}\label{fig:bodies3d}
+\caption{The six 3D bodies: displacement magnitude on the deformed boundary
+surface (P2 tetrahedra at the levels used for the operators, true scale), first stored test sample of each
+body; colour scaled per body from its smallest to its largest displacement.}\label{fig:bodies3d}
 \end{figure}
 
 \begin{table}[t]
@@ -858,6 +860,91 @@ on the deformed configuration. One colour scale per quantity across the four sam
 \caption{Class H (cantilever with hole): four stored test samples ordered by the magnitude of the load. Top (or left): deformed
 configuration coloured by the displacement magnitude, undeformed boundary in grey; bottom (or right): von Mises stress
 on the deformed configuration. One colour scale per quantity across the four samples.}\label{fig:samplesH}
+\end{figure}
+\clearpage
+
+\section{Stored operator predictions of the hand-made classes}\label{app:preds}
+Figures~\ref{fig:predA}--\ref{fig:predH} are drawn from the prediction files written by the final runs on the
+cluster and the stored test sets; nothing was retrained or re-solved.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/pred_A.pdf}
+\caption{Class A (plate with hole), stored predictions of the final runs (seed 0, $H^1$ loss) for the median and the worst test
+sample of Transolver-FiLM: von Mises stress of the reference, of Transolver-FiLM and of DeepONet on their own deformed
+configurations (one logarithmic scale per sample, from the reference; values above its 99.5th percentile at the top
+colour), and the pointwise displacement error of Transolver-FiLM in \% of the largest reference displacement. The
+percentages in the titles are the relative $L^2$ displacement errors of the sample.}\label{fig:predA}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/pred_B.pdf}
+\caption{Class B (Cook panel), stored predictions of the final runs (seed 0, $H^1$ loss) for the median and the worst test
+sample of Transolver-FiLM: von Mises stress of the reference, of Transolver-FiLM and of DeepONet on their own deformed
+configurations (one logarithmic scale per sample, from the reference; values above its 99.5th percentile at the top
+colour), and the pointwise displacement error of Transolver-FiLM in \% of the largest reference displacement. The
+percentages in the titles are the relative $L^2$ displacement errors of the sample.}\label{fig:predB}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/pred_C.pdf}
+\caption{Class C (L-bracket), stored predictions of the final runs (seed 0, $H^1$ loss) for the median and the worst test
+sample of Transolver-FiLM: von Mises stress of the reference, of Transolver-FiLM and of DeepONet on their own deformed
+configurations (one logarithmic scale per sample, from the reference; values above its 99.5th percentile at the top
+colour), and the pointwise displacement error of Transolver-FiLM in \% of the largest reference displacement. The
+percentages in the titles are the relative $L^2$ displacement errors of the sample.}\label{fig:predC}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/pred_D.pdf}
+\caption{Class D (two holes), stored predictions of the final runs (seed 0, $H^1$ loss) for the median and the worst test
+sample of Transolver-FiLM: von Mises stress of the reference, of Transolver-FiLM and of DeepONet on their own deformed
+configurations (one logarithmic scale per sample, from the reference; values above its 99.5th percentile at the top
+colour), and the pointwise displacement error of Transolver-FiLM in \% of the largest reference displacement. The
+percentages in the titles are the relative $L^2$ displacement errors of the sample.}\label{fig:predD}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/pred_E.pdf}
+\caption{Class E (square hole), stored predictions of the final runs (seed 0, $H^1$ loss) for the median and the worst test
+sample of Transolver-FiLM: von Mises stress of the reference, of Transolver-FiLM and of DeepONet on their own deformed
+configurations (one logarithmic scale per sample, from the reference; values above its 99.5th percentile at the top
+colour), and the pointwise displacement error of Transolver-FiLM in \% of the largest reference displacement. The
+percentages in the titles are the relative $L^2$ displacement errors of the sample.}\label{fig:predE}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/pred_F.pdf}
+\caption{Class F (notched bar), stored predictions of the final runs (seed 0, $H^1$ loss) for the median and the worst test
+sample of Transolver-FiLM: von Mises stress of the reference, of Transolver-FiLM and of DeepONet on their own deformed
+configurations (one logarithmic scale per sample, from the reference; values above its 99.5th percentile at the top
+colour), and the pointwise displacement error of Transolver-FiLM in \% of the largest reference displacement. The
+percentages in the titles are the relative $L^2$ displacement errors of the sample.}\label{fig:predF}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/pred_G.pdf}
+\caption{Class G (stepped plate), stored predictions of the final runs (seed 0, $H^1$ loss) for the median and the worst test
+sample of Transolver-FiLM: von Mises stress of the reference, of Transolver-FiLM and of DeepONet on their own deformed
+configurations (one logarithmic scale per sample, from the reference; values above its 99.5th percentile at the top
+colour), and the pointwise displacement error of Transolver-FiLM in \% of the largest reference displacement. The
+percentages in the titles are the relative $L^2$ displacement errors of the sample.}\label{fig:predG}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/pred_H.pdf}
+\caption{Class H (cantilever with hole), stored predictions of the final runs (seed 0, $H^1$ loss) for the median and the worst test
+sample of Transolver-FiLM: von Mises stress of the reference, of Transolver-FiLM and of DeepONet on their own deformed
+configurations (one logarithmic scale per sample, from the reference; values above its 99.5th percentile at the top
+colour), and the pointwise displacement error of Transolver-FiLM in \% of the largest reference displacement. The
+percentages in the titles are the relative $L^2$ displacement errors of the sample.}\label{fig:predH}
 \end{figure}
 \clearpage
 
