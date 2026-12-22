@@ -18,6 +18,8 @@ On the number of classes, to be precise:
 
 4. Neural operators trained and evaluated so far: the 8 hand-designed 2D classes, 24 randomly drawn generated classes with the complete cost comparison against optimised FEM, and 6 classes in 3D. Runs with exact (manufactured) solutions for 32 2D and 12 3D families are on the cluster now.
 
+To answer your question fully, I am now enlarging all three numbers with the same tools: 1,200 problems per class (1,000 training and 200 test) for 400 classes, including all 82 classes of the agentic-loop test; neural operators on these classes with 100, 250, 500 and 1,000 training samples, so that the gain from more data and its cost are measured directly; and 5,000 further generated classes through the agentic loop. The predictions for this round are registered before the runs, as before. I will send you the results when they are finished.
+
 I agree that the data must be public. I will prepare a release with the code, the class definitions, the reference data, the pre-registered predictions and all scores, so that every number can be reproduced.
 
 The large-scale examples with millions to billions of degrees of freedom are noted as the next step for the agent. I look forward to hearing about the new topic.
