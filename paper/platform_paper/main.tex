@@ -4,6 +4,14 @@
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{adjustbox}
+\usepackage[section]{placeins}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{makecell}
@@ -179,28 +187,60 @@ $W\in\{12,16,20,24\}$ and height $H\in\{4,6,8,10\}$, clamped at $x=0$ and loaded
 edge notch (0.6); a draw is kept if holes and notch fit at their largest size and at least one of them is present.
 The four parameters are a hole-size factor $s\in[0.7,1.3]$, a notch-depth or second-hole factor $d\in[0.6,1.4]$,
 Poisson's ratio $\nu\in[0.2,0.45]$ and the load magnitude. Samples are drawn by Latin hypercube sampling with
-fixed seeds (training 0, test 1). Figure~\ref{fig:gallery} shows 24 generated classes and Fig.~\ref{fig:solutions} reference
-solutions of the hand-made classes.
+fixed seeds (training 0, test 1). Figure~\ref{fig:gallery} shows 24 generated classes.
 
-\begin{figure}[t]
+
+
+Figures~\ref{fig:samplesA}--\ref{fig:samplesH} show each hand-made class separately: four test samples taken
+unchanged from the stored test sets (smallest, largest and two intermediate load magnitudes), with the parameters of
+each sample above it, the deformed configuration at true scale over the undeformed boundary, and the von Mises stress
+(Cauchy stress at the centroid of each P2 element, plane strain, logarithmic scale). The singular corners of the
+L-bracket, the notched bar and the stepped plate, and the holes and notches, concentrate the stress, which is why these
+classes need graded meshes. Figure~\ref{fig:samplesgen} shows one stored test sample of twelve generated classes.
+\begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{figures/solutions.pdf}
-\caption{Reference solutions of the eight hand-made classes (first test sample): displacement magnitude on the
-deformed configuration (true scale) with the vertex triangulation of the P2 reference mesh.}\label{fig:solutions}
+\includegraphics[width=\textwidth]{figures/samples_A.pdf}
+\caption{Class A (plate with hole): four stored test samples ordered by the magnitude of the load. Top (or left): deformed
+configuration coloured by the displacement magnitude, undeformed boundary in grey; bottom (or right): von Mises stress
+on the deformed configuration. One colour scale per quantity across the four samples.}\label{fig:samplesA}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/samples_B.pdf}
+\caption{Class B (Cook panel): four stored test samples, ordered by load (layout as in Fig.~\ref{fig:samplesA}).}\label{fig:samplesB}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/samples_C.pdf}
+\caption{Class C (L-bracket): four stored test samples, ordered by load (layout as in Fig.~\ref{fig:samplesA}).}\label{fig:samplesC}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/samples_D.pdf}
+\caption{Class D (two holes): four stored test samples, ordered by load (layout as in Fig.~\ref{fig:samplesA}).}\label{fig:samplesD}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/samples_E.pdf}
+\caption{Class E (square hole): four stored test samples, ordered by load (layout as in Fig.~\ref{fig:samplesA}).}\label{fig:samplesE}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/samples_F.pdf}
+\caption{Class F (notched bar): four stored test samples, ordered by load (layout as in Fig.~\ref{fig:samplesA}).}\label{fig:samplesF}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/samples_G.pdf}
+\caption{Class G (stepped plate): four stored test samples, ordered by load (layout as in Fig.~\ref{fig:samplesA}).}\label{fig:samplesG}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/samples_H.pdf}
+\caption{Class H (cantilever with hole): four stored test samples, ordered by load (layout as in Fig.~\ref{fig:samplesA}).}\label{fig:samplesH}
 \end{figure}
 
-Figure~\ref{fig:stresshand} shows the von Mises stress of the reference solutions (Cauchy
-stress at the centroid of each P2 element, logarithmic scale): the singular corners of the L-bracket, the notched bar
-and the stepped plate, and the holes and notches, concentrate the stress, which is why
-these classes need graded meshes. Appendix~\ref{app:samples} shows, for each hand-made class separately, four stored
-test samples ordered by their load, and Fig.~\ref{fig:samplesgen} one stored test sample of twelve generated classes.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/stress_hand.pdf}
-\caption{Von Mises stress of the reference solutions of the eight hand-made classes (first test sample, deformed
-configuration, logarithmic colour scale per class).}\label{fig:stresshand}
-\end{figure}
 
 \begin{figure}[t]
 \centering
@@ -562,11 +602,52 @@ $2.1$--$4.8\times10^{-3}$. Its worst local displacement error was then below 2\%
 level 4), while the worst local von Mises error remained 224\% and 2,400\% on two classes where elements still
 invert near a corner.
 
-Appendix~\ref{app:preds} compares the stored predictions of the final runs with the reference, field by field, for
-the median and the worst test sample of Transolver-FiLM in every hand-made class. Both operators reproduce the
+Figures~\ref{fig:predA}--\ref{fig:predH} compare the stored predictions of the final runs (drawn from the prediction
+files written on the cluster; nothing was retrained or re-solved) with the reference, field by field, for the median
+and the worst test sample of Transolver-FiLM in every hand-made class. Both operators reproduce the
 stress concentrations at the holes, notches and re-entrant corners. The displacement error of Transolver-FiLM stays
 below 2\% of the largest reference displacement at every node of every test sample of the eight classes (largest:
 1.98\%, L-bracket; 0.67--1.98\% per class).
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/pred_A.pdf}
+\caption{Class A (plate with hole): stored predictions of the final runs (seed 0, $H^1$ loss) for the median and the worst test sample of Transolver-FiLM. Von Mises stress of the reference, of Transolver-FiLM and of DeepONet on their own deformed configurations (one logarithmic scale per sample, from the reference; values above its 99.5th percentile at the top colour), and the pointwise displacement error of Transolver-FiLM in \% of the largest reference displacement. Percentages in the titles: relative $L^2$ displacement error of the sample.}\label{fig:predA}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/pred_B.pdf}
+\caption{Class B (Cook panel): stored predictions of the final runs, median and worst test sample (layout as in Fig.~\ref{fig:predA}).}\label{fig:predB}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/pred_C.pdf}
+\caption{Class C (L-bracket): stored predictions of the final runs, median and worst test sample (layout as in Fig.~\ref{fig:predA}).}\label{fig:predC}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/pred_D.pdf}
+\caption{Class D (two holes): stored predictions of the final runs, median and worst test sample (layout as in Fig.~\ref{fig:predA}).}\label{fig:predD}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/pred_E.pdf}
+\caption{Class E (square hole): stored predictions of the final runs, median and worst test sample (layout as in Fig.~\ref{fig:predA}).}\label{fig:predE}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/pred_F.pdf}
+\caption{Class F (notched bar): stored predictions of the final runs, median and worst test sample (layout as in Fig.~\ref{fig:predA}).}\label{fig:predF}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/pred_G.pdf}
+\caption{Class G (stepped plate): stored predictions of the final runs, median and worst test sample (layout as in Fig.~\ref{fig:predA}).}\label{fig:predG}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/pred_H.pdf}
+\caption{Class H (cantilever with hole): stored predictions of the final runs, median and worst test sample (layout as in Fig.~\ref{fig:predA}).}\label{fig:predH}
+\end{figure}
 
 Figure~\ref{fig:femvsno} places the operator's errors among the finite-element levels: in displacement it matches
 levels 3 to 8 depending on the class, in stress between level 2 (L-bracket) and beyond level 8 (Cook panel, two holes).
@@ -792,160 +873,6 @@ Total & 86 & 57 & 26 & 3 \\
 \end{adjustbox}
 \end{table}
 
-\section{Stored test samples of the hand-made classes}\label{app:samples}
-Figures~\ref{fig:samplesA}--\ref{fig:samplesH} show, one class per figure, four test samples taken unchanged from the
-stored test sets of the runs (the samples with the smallest, the largest and two intermediate load magnitudes). The
-parameters of each sample are given above it; the deformation is at true scale. The von Mises stress is the Cauchy
-stress at the centroid of each P2 element (plane strain, neo-Hookean).
-
-\begin{figure}[p]
-\centering
-\includegraphics[width=\textwidth]{figures/samples_A.pdf}
-\caption{Class A (plate with hole): four stored test samples ordered by the magnitude of the load. Top (or left): deformed
-configuration coloured by the displacement magnitude, undeformed boundary in grey; bottom (or right): von Mises stress
-on the deformed configuration. One colour scale per quantity across the four samples.}\label{fig:samplesA}
-\end{figure}
-
-\begin{figure}[p]
-\centering
-\includegraphics[width=\textwidth]{figures/samples_B.pdf}
-\caption{Class B (Cook panel): four stored test samples ordered by the magnitude of the load. Top (or left): deformed
-configuration coloured by the displacement magnitude, undeformed boundary in grey; bottom (or right): von Mises stress
-on the deformed configuration. One colour scale per quantity across the four samples.}\label{fig:samplesB}
-\end{figure}
-
-\begin{figure}[p]
-\centering
-\includegraphics[width=\textwidth]{figures/samples_C.pdf}
-\caption{Class C (L-bracket): four stored test samples ordered by the magnitude of the load. Top (or left): deformed
-configuration coloured by the displacement magnitude, undeformed boundary in grey; bottom (or right): von Mises stress
-on the deformed configuration. One colour scale per quantity across the four samples.}\label{fig:samplesC}
-\end{figure}
-
-\begin{figure}[p]
-\centering
-\includegraphics[width=\textwidth]{figures/samples_D.pdf}
-\caption{Class D (two holes): four stored test samples ordered by the magnitude of the load. Top (or left): deformed
-configuration coloured by the displacement magnitude, undeformed boundary in grey; bottom (or right): von Mises stress
-on the deformed configuration. One colour scale per quantity across the four samples.}\label{fig:samplesD}
-\end{figure}
-
-\begin{figure}[p]
-\centering
-\includegraphics[width=\textwidth]{figures/samples_E.pdf}
-\caption{Class E (square hole): four stored test samples ordered by the magnitude of the load. Top (or left): deformed
-configuration coloured by the displacement magnitude, undeformed boundary in grey; bottom (or right): von Mises stress
-on the deformed configuration. One colour scale per quantity across the four samples.}\label{fig:samplesE}
-\end{figure}
-
-\begin{figure}[p]
-\centering
-\includegraphics[width=\textwidth]{figures/samples_F.pdf}
-\caption{Class F (notched bar): four stored test samples ordered by the magnitude of the load. Top (or left): deformed
-configuration coloured by the displacement magnitude, undeformed boundary in grey; bottom (or right): von Mises stress
-on the deformed configuration. One colour scale per quantity across the four samples.}\label{fig:samplesF}
-\end{figure}
-
-\begin{figure}[p]
-\centering
-\includegraphics[width=\textwidth]{figures/samples_G.pdf}
-\caption{Class G (stepped plate): four stored test samples ordered by the magnitude of the load. Top (or left): deformed
-configuration coloured by the displacement magnitude, undeformed boundary in grey; bottom (or right): von Mises stress
-on the deformed configuration. One colour scale per quantity across the four samples.}\label{fig:samplesG}
-\end{figure}
-
-\begin{figure}[p]
-\centering
-\includegraphics[width=\textwidth]{figures/samples_H.pdf}
-\caption{Class H (cantilever with hole): four stored test samples ordered by the magnitude of the load. Top (or left): deformed
-configuration coloured by the displacement magnitude, undeformed boundary in grey; bottom (or right): von Mises stress
-on the deformed configuration. One colour scale per quantity across the four samples.}\label{fig:samplesH}
-\end{figure}
-\clearpage
-
-\section{Stored operator predictions of the hand-made classes}\label{app:preds}
-Figures~\ref{fig:predA}--\ref{fig:predH} are drawn from the prediction files written by the final runs on the
-cluster and the stored test sets; nothing was retrained or re-solved.
-
-\begin{figure}[p]
-\centering
-\includegraphics[width=\textwidth]{figures/pred_A.pdf}
-\caption{Class A (plate with hole), stored predictions of the final runs (seed 0, $H^1$ loss) for the median and the worst test
-sample of Transolver-FiLM: von Mises stress of the reference, of Transolver-FiLM and of DeepONet on their own deformed
-configurations (one logarithmic scale per sample, from the reference; values above its 99.5th percentile at the top
-colour), and the pointwise displacement error of Transolver-FiLM in \% of the largest reference displacement. The
-percentages in the titles are the relative $L^2$ displacement errors of the sample.}\label{fig:predA}
-\end{figure}
-
-\begin{figure}[p]
-\centering
-\includegraphics[width=\textwidth]{figures/pred_B.pdf}
-\caption{Class B (Cook panel), stored predictions of the final runs (seed 0, $H^1$ loss) for the median and the worst test
-sample of Transolver-FiLM: von Mises stress of the reference, of Transolver-FiLM and of DeepONet on their own deformed
-configurations (one logarithmic scale per sample, from the reference; values above its 99.5th percentile at the top
-colour), and the pointwise displacement error of Transolver-FiLM in \% of the largest reference displacement. The
-percentages in the titles are the relative $L^2$ displacement errors of the sample.}\label{fig:predB}
-\end{figure}
-
-\begin{figure}[p]
-\centering
-\includegraphics[width=\textwidth]{figures/pred_C.pdf}
-\caption{Class C (L-bracket), stored predictions of the final runs (seed 0, $H^1$ loss) for the median and the worst test
-sample of Transolver-FiLM: von Mises stress of the reference, of Transolver-FiLM and of DeepONet on their own deformed
-configurations (one logarithmic scale per sample, from the reference; values above its 99.5th percentile at the top
-colour), and the pointwise displacement error of Transolver-FiLM in \% of the largest reference displacement. The
-percentages in the titles are the relative $L^2$ displacement errors of the sample.}\label{fig:predC}
-\end{figure}
-
-\begin{figure}[p]
-\centering
-\includegraphics[width=\textwidth]{figures/pred_D.pdf}
-\caption{Class D (two holes), stored predictions of the final runs (seed 0, $H^1$ loss) for the median and the worst test
-sample of Transolver-FiLM: von Mises stress of the reference, of Transolver-FiLM and of DeepONet on their own deformed
-configurations (one logarithmic scale per sample, from the reference; values above its 99.5th percentile at the top
-colour), and the pointwise displacement error of Transolver-FiLM in \% of the largest reference displacement. The
-percentages in the titles are the relative $L^2$ displacement errors of the sample.}\label{fig:predD}
-\end{figure}
-
-\begin{figure}[p]
-\centering
-\includegraphics[width=\textwidth]{figures/pred_E.pdf}
-\caption{Class E (square hole), stored predictions of the final runs (seed 0, $H^1$ loss) for the median and the worst test
-sample of Transolver-FiLM: von Mises stress of the reference, of Transolver-FiLM and of DeepONet on their own deformed
-configurations (one logarithmic scale per sample, from the reference; values above its 99.5th percentile at the top
-colour), and the pointwise displacement error of Transolver-FiLM in \% of the largest reference displacement. The
-percentages in the titles are the relative $L^2$ displacement errors of the sample.}\label{fig:predE}
-\end{figure}
-
-\begin{figure}[p]
-\centering
-\includegraphics[width=\textwidth]{figures/pred_F.pdf}
-\caption{Class F (notched bar), stored predictions of the final runs (seed 0, $H^1$ loss) for the median and the worst test
-sample of Transolver-FiLM: von Mises stress of the reference, of Transolver-FiLM and of DeepONet on their own deformed
-configurations (one logarithmic scale per sample, from the reference; values above its 99.5th percentile at the top
-colour), and the pointwise displacement error of Transolver-FiLM in \% of the largest reference displacement. The
-percentages in the titles are the relative $L^2$ displacement errors of the sample.}\label{fig:predF}
-\end{figure}
-
-\begin{figure}[p]
-\centering
-\includegraphics[width=\textwidth]{figures/pred_G.pdf}
-\caption{Class G (stepped plate), stored predictions of the final runs (seed 0, $H^1$ loss) for the median and the worst test
-sample of Transolver-FiLM: von Mises stress of the reference, of Transolver-FiLM and of DeepONet on their own deformed
-configurations (one logarithmic scale per sample, from the reference; values above its 99.5th percentile at the top
-colour), and the pointwise displacement error of Transolver-FiLM in \% of the largest reference displacement. The
-percentages in the titles are the relative $L^2$ displacement errors of the sample.}\label{fig:predG}
-\end{figure}
-
-\begin{figure}[p]
-\centering
-\includegraphics[width=\textwidth]{figures/pred_H.pdf}
-\caption{Class H (cantilever with hole), stored predictions of the final runs (seed 0, $H^1$ loss) for the median and the worst test
-sample of Transolver-FiLM: von Mises stress of the reference, of Transolver-FiLM and of DeepONet on their own deformed
-configurations (one logarithmic scale per sample, from the reference; values above its 99.5th percentile at the top
-colour), and the pointwise displacement error of Transolver-FiLM in \% of the largest reference displacement. The
-percentages in the titles are the relative $L^2$ displacement errors of the sample.}\label{fig:predH}
-\end{figure}
 \clearpage
 
 \begin{thebibliography}{99}
