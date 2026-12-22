@@ -158,6 +158,16 @@ graded mesh with node positions $x_i=(i/n)^g$ near the corner restores the optim
 $g>p/\lambda$ \cite{babuska1992hp}. The agent computes $\lambda$ for every corner from the Williams eigenproblem
 and grades at the corners with $\lambda<p$.
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/grading.pdf}
+\caption{Verified reference mesh of the L-bracket (class C): whole mesh and two zooms on its most refined corner
+(the boxes mark the next window).}\label{fig:grading}
+\end{figure}
+
+Figure~\ref{fig:grading} shows a graded reference mesh: the smallest element is $2\times10^{-5}$ wide on a domain of
+size about 10.
+
 \subsection{Problem classes and the grammar}\label{sec:platform}
 A class is a parametrised family: a geometry type, boundary conditions and a material law, with four parameters
 that vary within a box and everything else fixed. Eight classes were designed by hand: a plate with a hole (A),
@@ -168,7 +178,15 @@ $W\in\{12,16,20,24\}$ and height $H\in\{4,6,8,10\}$, clamped at $x=0$ and loaded
 edge notch (0.6); a draw is kept if holes and notch fit at their largest size and at least one of them is present.
 The four parameters are a hole-size factor $s\in[0.7,1.3]$, a notch-depth or second-hole factor $d\in[0.6,1.4]$,
 Poisson's ratio $\nu\in[0.2,0.45]$ and the load magnitude. Samples are drawn by Latin hypercube sampling with
-fixed seeds (training 0, test 1). Figure~\ref{fig:gallery} shows 24 generated classes.
+fixed seeds (training 0, test 1). Figure~\ref{fig:gallery} shows 24 generated classes and Fig.~\ref{fig:solutions} reference
+solutions of the hand-made classes.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/solutions.pdf}
+\caption{Reference solutions of the eight hand-made classes (first test sample): displacement magnitude on the
+deformed configuration (true scale) with the vertex triangulation of the P2 reference mesh.}\label{fig:solutions}
+\end{figure}
 
 \begin{figure}[t]
 \centering
@@ -394,6 +412,15 @@ refinement at the optimal rate for P1--P3 ($-0.43$, $-0.91$, $-1.36$ against $-0
 $-0.49$ and $hp$-refinement on geometric meshes exponentially. For P4 the optimal grading puts the smallest element
 below $10^{-11}$ of the domain size and the error rises again; grading must be capped or replaced by $hp$ layers.
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.55\textwidth]{figures/hp.pdf}
+\caption{Relative energy error against unknowns at the re-entrant corner of the L-shape with the exact Williams
+solution: uniform, graded, $p$ and $hp$ refinement.}\label{fig:hp}
+\end{figure}
+
+Figure~\ref{fig:hp} shows the four strategies.
+
 \subsection{Physics-informed networks}\label{sec:res-kinn}
 The Kolmogorov-Arnold-informed network \cite{wang2025kinn} was accelerated by varying one factor at a time from the
 published setting (optimiser, integration resolution, architecture) for 600~s with two seeds, with the
@@ -454,6 +481,16 @@ $2.1$--$4.8\times10^{-3}$. Its worst local displacement error was then below 2\%
 level 4), while the worst local von Mises error remained 224\% and 2,400\% on two classes where elements still
 invert near a corner.
 
+Figure~\ref{fig:femvsno} places the operator's errors among the finite-element levels: in displacement it matches
+levels 3 to 8 depending on the class, in stress between level 2 (L-bracket) and beyond level 8 (Cook panel, two holes).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fem_vs_no.pdf}
+\caption{Mean error of finite-element levels 2--8 against the verified reference (solid) and of Transolver-FiLM
+trained with the $H^1$ loss (dotted level), for the eight hand-made classes: displacement (left) and stress (right).}\label{fig:femvsno}
+\end{figure}
+
 \paragraph{Mesh dependence} Evaluated zero-shot at half and twice the reference resolution, DeepONet, DeepONet-FF and
 LNO changed their error by less than 10\% on 7 or 8 of 8 classes (median about 1\%), every Transolver variant by
 36--344\% (median). With training data from half the reference level DeepONet stays within 10\% on 8 of 8 classes;
@@ -511,6 +548,13 @@ tolerance in the inverse isoparametric mapping that failed on the smallest grade
 stepping from the undeformed state that occasionally ended on a different discrete equilibrium (the solver now
 starts Newton at full load from the interpolant of the exact field). The first-run scores remain the registered
 result; Table~\ref{tab:mms} gives both.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.55\textwidth]{figures/mms.pdf}
+\caption{Smooth manufactured families in 2D (rerun): finite-element error against the exact field over levels 2--8
+(lines), the reference finite-element solution, and the two operators trained on 100 samples.}\label{fig:mms}
+\end{figure}
 
 \begin{table}[t]
 \centering\small
