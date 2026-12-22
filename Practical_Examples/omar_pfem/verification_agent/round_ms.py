@@ -63,6 +63,12 @@ FAMILIES = ("smooth", "steep")
 LEVELS = (2, 3, 4, 6, 8)
 N_TRAIN, N_TEST = 100, 20
 STEPS = (4, 8, 16, 32, 64)
+# 22 Dec 2026 (post hoc, after rounds MS/MS3): the load path from the undeformed state can end on a different
+# discrete equilibrium (J > 0, relative error 0.6 against the exact field at the 3D reference level, up to 200 at
+# coarse 2D levels), or fail half way, although the manufactured field is mild. Newton at the full load started
+# from the interpolant of the exact field finds the equilibrium that approximates it; where both converge to the
+# same equilibrium the results agree to 1e-15. The load path remains the fallback.
+START = "exact"
 ARCHS = ("deeponet", "transolver_film")
 SEEDS = (0, 1)
 CFG = {"deeponet": {"lr": 0.003, "wd": 0.0, "batch": 4, "width": 64, "depth": 6},
@@ -310,7 +316,7 @@ def _facet_basis(msh, elem, sel):
         return fem.FacetBasis(msh, elem, intorder=6, facets=sel, mapping=_facet_mapping(msh))
 
 
-def solve(prob, L, field, nsteps):
+def solve(prob, L, field, nsteps, start="zero"):
     """Newton (PARDISO) with the convergence and J > 0 checks of gpu_fem_assessment.solve_skfem_pardiso; the load
     fraction scales the manufactured field (body force, tractions, Dirichlet values)."""
     import pypardiso
@@ -364,6 +370,10 @@ def solve(prob, L, field, nsteps):
         return f
     t0 = time.perf_counter()
     u = np.zeros(b.N)
+    if start == "exact":                   # 22 Dec (post hoc): Newton at the full load from the exact interpolant
+        ue0 = field.u(b.doflocs[0], b.doflocs[1], 1.0)
+        u = np.where(comp == 0, ue0[0], ue0[1]).astype(float)
+        nsteps = 1
     for s in range(1, nsteps + 1):
         fr = s / nsteps
         ue = field.u(XD[0], XD[1], fr)
@@ -391,6 +401,11 @@ def solve(prob, L, field, nsteps):
                 break
             K = fem.asm(tangent, b, U=Uf) if mat is None else fem.asm(tangent_q, b, Aq=mat.A(Fq))
             du = fem.solve(*fem.condense(K, -R, x=xD, D=D), solver=lambda A_, r_: pypardiso.spsolve(A_.tocsr(), r_))
+            if start == "exact":           # backtracking: halve the update until J > 0 (at most 6 times)
+                for _ in range(6):
+                    if np.all(_kin(b.interpolate(u + du).grad)[1] > 0):
+                        break
+                    du = 0.5 * du
             u += du
             last_du = float(np.linalg.norm(du))
         if not conv:
@@ -456,9 +471,10 @@ def _one(args):
             Lr = None
         L = Lr if (Lr is not None and (n, mesh) == (ref["level"], ref["mesh"])) else level(prob, n, mesh)
         err = None
-        for st in STEPS:
+        for st in ((("exact", 1),) if START == "exact" else ()) + tuple(("zero", k) for k in STEPS):
+            start, st = st
             try:
-                u, sec = solve(prob, L, field, st)
+                u, sec = solve(prob, L, field, st, start)
                 un = u[L["vmap"]]
                 return (L["nodes"], L["elements"].astype(np.int32), un, sec, st, field.aux(),
                         errors(L["nodes"], L["elements"], un, field)), None
@@ -516,7 +532,8 @@ def data(cls, workers=8, n_train=N_TRAIN, n_test=N_TEST, levels=LEVELS, log=prin
             for n in levels:
                 for j, (r, e) in enumerate(ex.map(_one, [(cls, p, n, ref["mesh"], ref, ax) for p, ax in zip(Ps, AX)])):
                     rows.append({"i": j, "n": n, **(r[6] if r is not None else {"failed": e}),
-                                 **({"seconds": r[3], "n_dof": int(2 * len(r[0]))} if r is not None else {})})
+                                 **({"seconds": r[3], "n_dof": int(2 * len(r[0])), "load_steps": r[4]}
+                                    if r is not None else {})})
                 log(f"{cls} coarse level {n} done")
             json.dump({"class": cls, "rows": rows}, open(cf, "w"), indent=0, default=float)
     return man

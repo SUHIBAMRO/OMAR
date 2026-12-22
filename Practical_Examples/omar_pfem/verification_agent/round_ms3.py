@@ -218,7 +218,11 @@ def _ref_quadrature(prob, n):
     return fem.Basis(msh, el, intorder=4).global_coordinates().value.reshape(3, -1)
 
 
+START = "exact"     # 22 Dec 2026 (post hoc): Newton at the full load from the exact interpolant first (round_ms.START)
+
+
 def solve(prob, n, field):
+    prob.mms_start = START
     row = prob.solve(n, mms=field) if hasattr(prob, "bbox") else prob.solve(n, None, "P2", mms=field)
     if row.get("failed"):
         raise RuntimeError("3D MMS solve failed")

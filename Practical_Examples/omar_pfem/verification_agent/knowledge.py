@@ -72,6 +72,16 @@ LESSONS = [   # implementation experience, each with its evidence (file or date 
      "cap the grading at h_min >= 1e-9 L or use geometric layers, where hp converges exponentially (corr -0.997 "
      "with N^(1/3)); p on a fixed mesh gives twice the h rate (-0.49 against -0.27)",
      "pq_refine_result.json / pq_refine_score.json, 21 Dec (Q2 refuted)"),
+    # 22 Dec: rounds MS/MS3
+    ("with a manufactured load applied in steps from the undeformed state, the discrete hyperelastic problem can "
+     "end on a different equilibrium (J > 0, error 0.6-200 against the exact field) or fail half way although the "
+     "field is mild; start Newton at the full load from the exact interpolant (load path as fallback): identical "
+     "results where both converge, every failed or wrong-branch sample tried converged. Without an exact field, "
+     "check that the reference is the same equilibrium across refinement levels",
+     "transfer/round_MSR.md, 22 Dec (MS3 exclusions up to 31/120, coarse-FEM outliers)"),
+    ("skfem's inverse isoparametric mapping uses an absolute step tolerance of 1e-12: on graded P2 meshes with "
+     "corner elements ~2e-4 wide at coordinates ~10 it never terminates; fall back to 1e-9 for facet quadrature",
+     "round_ms._facet_basis, 22 Dec (MS_X077/X105 all samples, D/H/X085 part of the samples)"),
     ("for near-incompressible mixed formulations a manufactured displacement whose pressure is lam ln J is "
      "unbounded (Newton fails at 64 load steps); build the MMS with an independent bounded pressure, or skip it",
      "G6b of 3 Dec (refuted) and its post hoc MixedMMSBody"),

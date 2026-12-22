@@ -415,6 +415,9 @@ class General3D:
 
         def attempt(nsteps):
             u = np.zeros(b.N + Np)
+            if mms is not None and nsteps == 1 and getattr(self, "mms_start", "zero") == "exact":   # 22 Dec, opt-in
+                for i, idx in enumerate(split):
+                    u[idx] = mms.u(b.doflocs[0, idx], b.doflocs[1, idx], b.doflocs[2, idx], 1.0)[i]
             hist = []
             for s in range(1, nsteps + 1):
                 fr = s / nsteps
@@ -456,6 +459,8 @@ class General3D:
             return u, hist
 
         nsteps, tried = (1 if linear else 4), []
+        if mms is not None and getattr(self, "mms_start", "zero") == "exact":
+            nsteps = 1                     # Newton at the full load from the exact field's interpolant
         while True:
             u, hist = attempt(nsteps)
             tried.append(nsteps)
