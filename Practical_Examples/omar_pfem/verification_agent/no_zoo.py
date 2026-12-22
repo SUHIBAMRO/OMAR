@@ -728,11 +728,13 @@ def split_out(out, b, arch):
 
 
 def train_eval(D, arch, cfg, train_idx, eval_split, eval_idx, epochs, seed, device, loss="l2", log=print,
-               save_pred=None, snap_every=None, val_split=None, keep_model=False):
+               save_pred=None, snap_every=None, val_split=None, keep_model=False, extra_loss=None, data_weight=1.0):
     """snap_every / val_split / keep_model (22 Dec, round V4; all off by default, behaviour then unchanged):
     every snap_every epochs the mean validation L2/H1 on D.samples[val_split] is recorded (r["val_curve"]) and a
     CPU copy of the weights is kept (r["_snapshots"], not serialised); the validation time is excluded from
-    train_seconds and reported as val_seconds; keep_model returns the trained model as r["_model"]."""
+    train_seconds and reported as val_seconds; keep_model returns the trained model as r["_model"].
+    extra_loss / data_weight (22 Dec, physics-informed baselines; off by default): the loss of a training sample
+    becomes data_weight * (data loss) + extra_loss(train index, prediction in scaled units)."""
     import torch
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
@@ -757,13 +759,20 @@ def train_eval(D, arch, cfg, train_idx, eval_split, eval_idx, epochs, seed, devi
         tot = 0.0
         perm = rng.permutation(train_idx)
         for k in range(0, len(perm), bs):
-            ss = [tr[i] for i in perm[k:k + bs]]
+            idx = perm[k:k + bs]
+            ss = [tr[i] for i in idx]
             b = make_batch(ss, arch, device)
             preds = split_out(model(b), b, arch)
             ls = []
-            for pr, s in zip(preds, ss):
-                l2, h1 = fe_errors(pr, s, D.scale, device)
-                ls.append(l2 + h1 if loss == "l2h1" else l2)
+            for pr, s, i_ in zip(preds, ss, idx):
+                if data_weight:
+                    l2, h1 = fe_errors(pr, s, D.scale, device)
+                    lsi = data_weight * (l2 + h1 if loss == "l2h1" else l2)
+                else:
+                    lsi = 0.0
+                if extra_loss is not None:
+                    lsi = lsi + extra_loss(int(i_), pr)
+                ls.append(lsi)
             lv = torch.stack(ls).mean()
             opt.zero_grad()
             lv.backward()

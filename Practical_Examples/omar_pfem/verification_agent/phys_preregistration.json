@@ -1,0 +1,26 @@
+{
+ "name": "Round PH: data-only L2, data-only Sobolev, physics-only and hybrid training on the same backbone (group standard V4, item 6)",
+ "frozen_utc": "2026-12-22T19:32:31",
+ "status": "frozen before any training of this round. Checked before the freeze (verification of the loss, not a result): on 2 training samples each of B and D the rebuilt meshes match the stored ones, the FEM label is an equilibrium of fem_fast's energy (|R|/|f| <= 1.4e-11), and +-1% random perturbations raise the energy. Known: round Z (l2 vs l2h1 on the same classes, l2h1 lowers H1 on 7/8 classes).",
+ "protocol": "round_phys.run on B_nh_cook, D_nh_two_holes, F_nh_notched_bar, G_nh_stepped_plate; deeponet and transolver_film with the round-Z configurations (round_ng.CFG), 100 training samples (the stored platform split), 400 epochs, seed 0; modes l2 (data L2), l2h1 (data L2 + H1), physics (discrete potential energy on the sample's reference mesh, label-free scale |f|^2/mu, barrier for det F < 0.05, no labels used), hybrid (l2h1 + relative energy-norm error from the energy gap to the label). Evaluation: rel. L2/H1 and full QoIs on the stored test samples (no_qoi). Jobs: ph[1-4] (BatchGPU), one class each.",
+ "hypotheses_and_predictions": {
+  "PH1_physics_vs_data": {
+   "statement": "Physics-only training reaches a test L2 error at most 2x that of data-only L2 training in at least 1/2 of the (class, architecture) cases.",
+   "prediction": false
+  },
+  "PH2_hybrid_H1": {
+   "statement": "Hybrid training gives a test H1 error no larger than data-only Sobolev (l2h1) training in at least 2/3 of the cases.",
+   "prediction": true
+  },
+  "PH3_physics_admissible": {
+   "statement": "Physics-only predictions have a finite energy (no inverted elements) on every test sample in at least 2/3 of the cases.",
+   "prediction": true
+  },
+  "PH4_sobolev_H1": {
+   "statement": "Sobolev training gives a lower test H1 error than data-only L2 training in at least 2/3 of the cases (replication of round Z).",
+   "prediction": true
+  }
+ },
+ "min_cases": 6,
+ "scoring": "round_phys.score(); a case counts when all four modes finished without divergence; INCONCLUSIVE below 6 cases; anything changed after a result is seen is reported as post hoc."
+}
