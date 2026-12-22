@@ -114,7 +114,14 @@ of the parameter box. Grading is applied at re-entrant corners with singular exp
 exponent $g>p/\lambda$. Classes without such a mesh receive no data, and samples whose reference solve fails are
 excluded and listed.
 
-\paragraph{Scale} Table~\ref{tab:scale} summarises the platform.
+\paragraph{Scale} Table~\ref{tab:scale} summarises the platform; Fig.~\ref{fig:gallery} shows generated classes.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/gallery.pdf}
+\caption{Twenty-four generated classes (largest hole and notch factors): clamped edge (black), load at the right
+edge in tension or end shear (arrow).}\label{fig:gallery}
+\end{figure*}
 
 \begin{table}[t]
 \centering\small
@@ -151,7 +158,15 @@ while none meets it.
 may answer ``finer than level 8'', and it corrects its predicted error by the ratio observed on classes already
 seen. On 82 further classes the improved agent missed 7.5\% of 984 decisions (original rule 60.7\%), and on 1,000
 further classes (799 verified, 9,588 decisions) 5.2\% (original rule 59.6\%, frozen memory 5.5\%), improving from
-6.0\% in the first quarter of the sequence to 4.8\% in the last. \pending{NB: 5,000 further classes, NBK1--NBK5.}
+6.0\% in the first quarter of the sequence to 4.8\% in the last (Fig.~\ref{fig:memory}). \pending{NB: 5,000 further
+classes, NBK1--NBK5.}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/memory.pdf}
+\caption{Missed decisions along the 1,000-class run (deciles of the drawn sequence; 9,588 decisions on 799 verified
+classes).}\label{fig:memory}
+\end{figure}
 
 \paragraph{When to use manufactured solutions} The agent's rule, built from the project's evidence, is to verify
 the code by a manufactured solution once per formulation, and each class by graded refinement, since a smooth
@@ -206,7 +221,15 @@ by about 1\%, every Transolver variant by 36--344\% (median).
 the most accurate operator pays off only after 46,000 to 630,000 queries per hand-made class. On 24 classes drawn
 at random from the verified generated classes, Transolver-FiLM had the lower $H^1$ error than DeepONet on all 24,
 displacement errors of 0.12--0.34\%, and a break-even of 41,000--106,000 queries against the optimised solver on
-the same GPU; the finite-element solver matched its stress error only at level 6 or finer on 23 of 24 classes.
+the same GPU; the finite-element solver matched its stress error only at level 6 or finer on 23 of 24 classes
+(Fig.~\ref{fig:breakeven}). DeepONet, less accurate but about six times cheaper to train, pays off earlier.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/breakeven.pdf}
+\caption{Twenty-four randomly drawn generated classes, 100 training samples each: test $H^1$ error (left) and
+break-even against the optimised GPU solver with the displacement error matched, one query at a time (right).}\label{fig:breakeven}
+\end{figure*}
 
 \paragraph{3D} On six bodies, three of them from Samaniego et al.\ \cite{samaniego2020}, no architecture dominated;
 all displacement errors were below 0.4\%, but stress errors reached 22\% at the singular edges of a clamped bolt
