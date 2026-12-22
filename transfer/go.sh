@@ -2,6 +2,7 @@
 # go.sh: one command for Omar on the cluster (read-only: it never submits, kills or deletes jobs).
 #   bash ~/go.sh status   -> running jobs + checks of every round (ok / FAILED / Traceback / EXCLUDED)
 #   bash ~/go.sh fetch    -> packs the JSON results of every round into ~/results_latest.tar.gz and prints its md5
+#   bash ~/go.sh figs     -> packs the stored predictions and test sets used by the paper figures into ~/figs_latest.tar.gz
 # From the laptop (one password each):
 #   ssh gole3157@cslogin.tu-ilmenau.de "bash ~/go.sh status"
 #   ssh gole3157@cslogin.tu-ilmenau.de "bash ~/go.sh fetch"; scp -O gole3157@cslogin.tu-ilmenau.de:~/results_latest.tar.gz $HOME\Downloads\
@@ -33,5 +34,13 @@ case "$1" in
     tar czf ~/results_latest.tar.gz --exclude='*.npz' $L $(echo "$N" | sort -u) 2>/dev/null
     ls -la ~/results_latest.tar.gz; md5sum ~/results_latest.tar.gz
     ;;
-  *) echo "usage: bash ~/go.sh status | fetch" ;;
+  figs)
+    cd $V
+    F=$(ls no_zoo_runs/final/*/transolver_film_l2h1_seed0_pred.npz no_zoo_runs/final/*/deeponet_l2h1_seed0_pred.npz \
+          no_zoo3d_runs/*/*_seed0_pred.npz no_runs3d/*/test.npz ms_runs/*/*_seed0_pred.npz ms_runs/*/test.npz 2>/dev/null)
+    echo "$(echo "$F" | wc -l) files, $(du -ch $F 2>/dev/null | tail -1 | cut -f1) before compression"
+    tar czf ~/figs_latest.tar.gz $F
+    ls -la ~/figs_latest.tar.gz; md5sum ~/figs_latest.tar.gz
+    ;;
+  *) echo "usage: bash ~/go.sh status | fetch | figs" ;;
 esac

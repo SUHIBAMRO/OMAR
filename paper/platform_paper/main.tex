@@ -3,6 +3,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
+\usepackage{adjustbox}
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{makecell}
@@ -188,10 +189,11 @@ solutions of the hand-made classes.
 deformed configuration (true scale) with the vertex triangulation of the P2 reference mesh.}\label{fig:solutions}
 \end{figure}
 
-Figures~\ref{fig:stresshand} and \ref{fig:stressgen} show the von Mises stress of the reference solutions (Cauchy
+Figure~\ref{fig:stresshand} shows the von Mises stress of the reference solutions (Cauchy
 stress at the centroid of each P2 element, logarithmic scale): the singular corners of the L-bracket, the notched bar
-and the stepped plate, and the holes and notches of the generated classes, concentrate the stress, which is why
-these classes need graded meshes. Figure~\ref{fig:ramp} follows the cantilever with a hole through its load range.
+and the stepped plate, and the holes and notches, concentrate the stress, which is why
+these classes need graded meshes. Appendix~\ref{app:samples} shows, for each hand-made class separately, four stored
+test samples ordered by their load, and Fig.~\ref{fig:samplesgen} one stored test sample of twelve generated classes.
 
 \begin{figure}[t]
 \centering
@@ -202,16 +204,10 @@ configuration, logarithmic colour scale per class).}\label{fig:stresshand}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/stress_generated.pdf}
-\caption{Von Mises stress of reference solutions of generated classes (first test sample).}\label{fig:stressgen}
-\end{figure}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/load_ramp_H.pdf}
-\caption{Cantilever with a hole (class H) at 25, 50, 75 and 100\% of the largest load of its box, other parameters
-at the box centre, on its verified reference mesh: von Mises stress on the deformed configuration (true scale, one
-logarithmic colour scale).}\label{fig:ramp}
+\includegraphics[width=\textwidth]{figures/samples_generated.pdf}
+\caption{One stored test sample (the first) of each of the twelve generated classes whose test sets are in the
+repository: displacement magnitude on the deformed configuration (true scale), undeformed boundary in grey, level
+of the verified reference mesh in the title.}\label{fig:samplesgen}
 \end{figure}
 
 \begin{figure}[t]
@@ -332,6 +328,7 @@ received a reference.
 \begin{table}[t]
 \centering\small
 \caption{Scale of the platform.}\label{tab:scale}
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{lcc}
 \toprule
  & Now & After round NB \\
@@ -343,6 +340,7 @@ Classes with trained operators & 38 (8 + 24 in 2D, 6 in 3D) & \pending{438} \\
 Verified FE solutions & about 114,000 & \pending{about 1.1 million} \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 \subsection{The agent's decisions}\label{sec:res-agent}
@@ -358,6 +356,7 @@ rule, and some from the growing memory. \pending{NB: 5,000 further classes.}
 \centering\small
 \caption{Missed decisions of the agents (targets $10^{-2}$, $3\times10^{-3}$, $10^{-3}$ for displacement $L^2$,
 $H^1$, strain energy and stress).}\label{tab:memory}
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{lccc}
 \toprule
 Test & 12 classes (144) & 82 classes (984) & 799 classes (9,588) \\
@@ -369,6 +368,7 @@ No memory (level 8) & 56\% & -- & -- \\
 Mean cost regret, growing memory & 1.22 & 1.24 & -- \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 \begin{figure}[t]
@@ -384,11 +384,31 @@ closed-form neo-Hookean tangent, a static sparse scatter map, the cuDSS analysis
 iterations, full Newton steps from the full load with fallback load steps, and optional block-diagonal batching.
 Table~\ref{tab:fem} compares it with the other implementations at levels 2--8; at the reference levels it reproduced
 all 32 reference data sets to $7\times10^{-11}$, 21 to 191 times faster than the reference solver (0.05--0.66~s per
-sample on an A100). Warp was 1.7 to 2.7 times slower.
+sample on an A100, Fig.~\ref{fig:gpuref}). Warp was 1.7 to 2.7 times slower. Solving several samples together
+pays off on the GPU at every level (Fig.~\ref{fig:gpubatch}): at the small levels 2--8 one GPU solve at a time is
+slower than the CPU up to level 4, a batch of 5 or 10 is faster at every level.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/gpu_reference.pdf}
+\caption{Seconds per sample at the verified reference level: the original reference solver (CPU), the optimised
+solver on the CPU and the optimised solver on the GPU (cuDSS, A100). (a) The eight hand-made classes with their
+number of unknowns; (b) all 32 classes with a reference-level timing against unknowns (same colours and order:
+reference circles, optimised CPU triangles, optimised GPU squares).}\label{fig:gpuref}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.55\textwidth]{figures/gpu_batch.pdf}
+\caption{Seconds per sample of the optimised solver against the mesh level on the 24 randomly drawn generated
+classes (10 samples per class and level): CPU, and GPU with 1, 5 or 10 samples solved together. Lines: median over
+the classes; bands: 25--75\%. The second tick row gives the median number of unknowns.}\label{fig:gpubatch}
+\end{figure}
 
 \begin{table}[t]
 \centering\small
 \caption{Time per sample at levels 2--8 on the test samples of every hand-made class.}\label{tab:fem}
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{lcc}
 \toprule
 Implementation & s per sample & Max.\ difference to reference \\
@@ -401,6 +421,7 @@ optimised solver, GPU, one sample & 0.023--0.046 & $1.3\times10^{-10}$ \\
 optimised solver, GPU, 25 samples batched & 0.010--0.100 & $1.3\times10^{-10}$ \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 \paragraph{Linear solvers} Seven linear solvers inside the optimised Newton solver (cuDSS, PARDISO, GPU CG with
@@ -413,6 +434,7 @@ $5.4\times10^{-12}$.
 \begin{table}[t]
 \centering\small
 \caption{Fastest linear solver per level (classes out of 8).}\label{tab:solvers}
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{lll}
 \toprule
 Level & Unknowns & Fastest \\
@@ -425,12 +447,24 @@ Level & Unknowns & Fastest \\
 128 & 130,000--420,000 & cuDSS 5, CG with fixed AMG 3 \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 \paragraph{Published claims} TensorMesh's batched Poisson benchmark was rerun with its own recipe: 1,024 batched
 solves took 45.5~ms on an A100 (published: about 34~ms on an RTX PRO 6000), 212 times faster than a loop (published:
 225). NVIDIA's cuDSS factorisation speed-up over MKL PARDISO (5.9) was reproduced on the tangents of the eight
-classes at 130,000--420,000 unknowns (7.8), the solve speed-up (151) was not (24).
+classes at 130,000--420,000 unknowns (7.8), the solve speed-up (151) was not (24). Figure~\ref{fig:gpusolver}
+shows both solvers over the whole range: the GPU advantage grows with the size of the system, and it disappears when
+the symbolic analysis is repeated for every solve, which is why the optimised solver reuses it.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/gpu_solver.pdf}
+\caption{One linear solve with the tangent matrix of the hand-made classes at levels 32, 64 and 128 (22 of 24
+class-level cases; the L-bracket failed at 64 and 128): (a) numeric factorisation plus solve on the CPU (MKL PARDISO,
+8 threads) and on the GPU (cuDSS, A100); (b) CPU time divided by GPU time, without (squares) and with (circles) the
+symbolic analysis phase.}\label{fig:gpusolver}
+\end{figure}
 
 \paragraph{Refinement at a re-entrant corner} For the L-shape with the exact Williams solution, uniform
 $h$-refinement converged at the singular rate for P1--P4 (slopes $-0.267$ to $-0.272$ against $-0.27$), graded
@@ -458,6 +492,7 @@ neo-Hookean plate and 10,000 to 42,000 times on the linear plate at every accura
 \begin{table}[t]
 \centering\small
 \caption{Neo-Hookean plate with a hole: training time to a target displacement error.}\label{tab:kinn}
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{lcccc}
 \toprule
 Target & Published setting & Fastest KINN setting & FEM & KINN/FEM \\
@@ -468,6 +503,7 @@ $3\times10^{-4}$ & 351~s & 89~s (published KAN, 1/4 points) & 0.091~s & 980 \\
 $10^{-4}$ & not reached & 487~s (random Fourier features) & 0.091~s & 5,340 \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 \subsection{Neural operators}\label{sec:res-no}
@@ -499,6 +535,7 @@ Transolver-FiLM trained with the $L^2$ and the $H^1$ loss.}\label{fig:errdist}
 \begin{table}[t]
 \centering\small
 \caption{Mean relative $L^2$ displacement error ($\times10^{-3}$), 100 training samples, two seeds.}\label{tab:no}
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{lccccccc}
 \toprule
 Class & DeepONet & DeepONet-FF & Transolver & Transolver-FiLM & LNO & GNOT & MGN \\
@@ -514,6 +551,7 @@ H cantilever with hole & 9.40 & 6.79 & 6.02 & 3.81 & 5.77 & 4.29 & 8.54 \\
 \bottomrule
 \multicolumn{8}{l}{\footnotesize $^a$ one seed diverged.}
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 \paragraph{Derivative quantities} Trained on the displacement $L^2$ error alone, every operator gave larger stress and
@@ -524,18 +562,9 @@ $2.1$--$4.8\times10^{-3}$. Its worst local displacement error was then below 2\%
 level 4), while the worst local von Mises error remained 224\% and 2,400\% on two classes where elements still
 invert near a corner.
 
-Figure~\ref{fig:case} shows one case in detail (an illustration, retrained locally with the same recipe): the
-operator reproduces the stress concentration at the re-entrant corner of the stepped plate, and its displacement
-error is largest there, up to 2.5\% of the largest displacement in the median test sample.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/case_G_deeponet.pdf}
-\caption{Stepped plate (class G), median (top) and worst (bottom) test sample: von Mises stress of the reference
-solution and of DeepONet trained with the $H^1$ loss on 100 samples (same logarithmic scale), and the pointwise
-displacement error in \% of the largest reference displacement. Illustration retrained on a CPU with the round-Z
-recipe (test errors 0.66\% $L^2$, 8.2\% $H^1$).}\label{fig:case}
-\end{figure}
+\pending{Per-sample comparison of reference and operator fields (median and worst test sample of every hand-made
+class, from the stored predictions of the final runs) to be added once the prediction files are retrieved from the
+cluster.}
 
 Figure~\ref{fig:femvsno} places the operator's errors among the finite-element levels: in displacement it matches
 levels 3 to 8 depending on the class, in stress between level 2 (L-bracket) and beyond level 8 (Cook panel, two holes).
@@ -543,8 +572,10 @@ levels 3 to 8 depending on the class, in stress between level 2 (L-bracket) and 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fem_vs_no.pdf}
-\caption{Mean error of finite-element levels 2--8 against the verified reference (solid) and of Transolver-FiLM
-trained with the $H^1$ loss (dotted level), for the eight hand-made classes: displacement (left) and stress (right).}\label{fig:femvsno}
+\caption{One panel per hand-made class: mean relative error of finite-element levels 2--8 against the verified
+reference (solid) and of Transolver-FiLM trained with the $H^1$ loss (dashed), for the displacement (blue) and the
+stress (orange). Where a dashed line crosses the solid line of the same colour, finite elements at that level are as
+accurate as the operator.}\label{fig:femvsno}
 \end{figure}
 
 \paragraph{Mesh dependence} Evaluated zero-shot at half and twice the reference resolution, DeepONet, DeepONet-FF and
@@ -555,8 +586,9 @@ Transolver-FiLM loses 225\% (median).
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.55\textwidth]{figures/meshdep.pdf}
-\caption{Zero-shot inference on independent meshes at half (coarser) and twice (finer) the reference resolution:
-median change of the test error over the eight hand-made classes (symmetric logarithmic axis).}\label{fig:meshdep}
+\caption{Zero-shot inference on independent meshes at half and twice the reference resolution: test error on the
+new mesh divided by the test error on the training mesh, median over the eight hand-made classes (1 = unchanged;
+green band: within 10\%).}\label{fig:meshdep}
 \end{figure}
 
 Figure~\ref{fig:meshdep} shows this split between the point-wise and the attention-based architectures.
@@ -587,12 +619,14 @@ clamped bolt hole. Figure~\ref{fig:bodies3d} shows the six bodies.
 \centering
 \includegraphics[width=\textwidth]{figures/bodies3d.pdf}
 \caption{The six 3D bodies at the centre of their parameter box: displacement magnitude on the deformed boundary
-surface (P2 tetrahedra at the levels used for the operators, true scale).}\label{fig:bodies3d}
+surface (P2 tetrahedra at the levels used for the operators, true scale). \pending{To be replaced by stored test
+samples of the 3D runs once retrieved from the cluster.}}\label{fig:bodies3d}
 \end{figure}
 
 \begin{table}[t]
 \centering\small
 \caption{Operators on six 3D bodies (two seeds).}\label{tab:3d}
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{lccc}
 \toprule
 Body & Best mean $L^2$ (architecture) & Transolver-FiLM $L^2$ & Stress $L^2$: FiLM / DeepONet \\
@@ -605,6 +639,7 @@ Grooved shaft & $1.9\times10^{-3}$ (DeepONet-FF) & $2.1\times10^{-3}$ & 5.4\% / 
 L-bracket & $2.5\times10^{-3}$ (DeepONet-FF) & $2.6\times10^{-3}$ & 22\% / 56\% \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 \paragraph{More data and other training} \pending{NB: learning curves with 100, 250, 500 and 1,000 samples on 400
@@ -631,6 +666,7 @@ result; Table~\ref{tab:mms} gives both.
 \begin{table}[t]
 \centering\small
 \caption{Manufactured-solution comparison: first run (registered) and corrected rerun (post hoc).}\label{tab:mms}
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{lcc}
 \toprule
  & First run & Rerun \\
@@ -645,6 +681,7 @@ Transolver-FiLM vs exact, 3D (median) & 10--32\% (11.5\%) & 10--22\% (11\%) \\
 Break-even in 3D, queries & 790--35,000 & 2,900--26,000 \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 The refined references are adequate ground truth: the operators' errors measured against them agree with those
@@ -661,6 +698,7 @@ results.
 \begin{table}[t]
 \centering\small
 \caption{Status against the minimum bar of the group standard (22 Dec 2026; rounds V4 and PH running).}\label{tab:v4}
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{p{6.2cm}p{1.4cm}p{6.6cm}}
 \toprule
 Item & Status & Evidence \\
@@ -681,6 +719,7 @@ Item & Status & Evidence \\
 14 ID / interpolation / OOD; V\&V record & partly & \pending{V4: two OOD sets}; release prepared \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 %% ============================================================================================
@@ -722,6 +761,7 @@ times is in the supplementary material. \pending{NB (11), V4 (13), PH (4).}
 \begin{table}[h]
 \centering\small
 \caption{Pre-registered predictions by study.}\label{tab:pred}
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{lcccc}
 \toprule
 Study & Predictions & Confirmed & Refuted & Inconclusive \\
@@ -747,7 +787,79 @@ Manufactured solutions, 3D & 5 & 2 & 3 & 0 \\
 Total & 86 & 57 & 26 & 3 \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
+
+\section{Stored test samples of the hand-made classes}\label{app:samples}
+Figures~\ref{fig:samplesA}--\ref{fig:samplesH} show, one class per figure, four test samples taken unchanged from the
+stored test sets of the runs (the samples with the smallest, the largest and two intermediate load magnitudes). The
+parameters of each sample are given above it; the deformation is at true scale. The von Mises stress is the Cauchy
+stress at the centroid of each P2 element (plane strain, neo-Hookean).
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/samples_A.pdf}
+\caption{Class A (plate with hole): four stored test samples ordered by the magnitude of the load. Top (or left): deformed
+configuration coloured by the displacement magnitude, undeformed boundary in grey; bottom (or right): von Mises stress
+on the deformed configuration. One colour scale per quantity across the four samples.}\label{fig:samplesA}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/samples_B.pdf}
+\caption{Class B (Cook panel): four stored test samples ordered by the magnitude of the load. Top (or left): deformed
+configuration coloured by the displacement magnitude, undeformed boundary in grey; bottom (or right): von Mises stress
+on the deformed configuration. One colour scale per quantity across the four samples.}\label{fig:samplesB}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/samples_C.pdf}
+\caption{Class C (L-bracket): four stored test samples ordered by the magnitude of the load. Top (or left): deformed
+configuration coloured by the displacement magnitude, undeformed boundary in grey; bottom (or right): von Mises stress
+on the deformed configuration. One colour scale per quantity across the four samples.}\label{fig:samplesC}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/samples_D.pdf}
+\caption{Class D (two holes): four stored test samples ordered by the magnitude of the load. Top (or left): deformed
+configuration coloured by the displacement magnitude, undeformed boundary in grey; bottom (or right): von Mises stress
+on the deformed configuration. One colour scale per quantity across the four samples.}\label{fig:samplesD}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/samples_E.pdf}
+\caption{Class E (square hole): four stored test samples ordered by the magnitude of the load. Top (or left): deformed
+configuration coloured by the displacement magnitude, undeformed boundary in grey; bottom (or right): von Mises stress
+on the deformed configuration. One colour scale per quantity across the four samples.}\label{fig:samplesE}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/samples_F.pdf}
+\caption{Class F (notched bar): four stored test samples ordered by the magnitude of the load. Top (or left): deformed
+configuration coloured by the displacement magnitude, undeformed boundary in grey; bottom (or right): von Mises stress
+on the deformed configuration. One colour scale per quantity across the four samples.}\label{fig:samplesF}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/samples_G.pdf}
+\caption{Class G (stepped plate): four stored test samples ordered by the magnitude of the load. Top (or left): deformed
+configuration coloured by the displacement magnitude, undeformed boundary in grey; bottom (or right): von Mises stress
+on the deformed configuration. One colour scale per quantity across the four samples.}\label{fig:samplesG}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/samples_H.pdf}
+\caption{Class H (cantilever with hole): four stored test samples ordered by the magnitude of the load. Top (or left): deformed
+configuration coloured by the displacement magnitude, undeformed boundary in grey; bottom (or right): von Mises stress
+on the deformed configuration. One colour scale per quantity across the four samples.}\label{fig:samplesH}
+\end{figure}
+\clearpage
 
 \begin{thebibliography}{99}
 \bibitem{lu2021deeponet} L.~Lu, P.~Jin, G.~Pang, Z.~Zhang, G.~E.~Karniadakis, Learning nonlinear operators via
