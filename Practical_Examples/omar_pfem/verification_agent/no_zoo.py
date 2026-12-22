@@ -119,7 +119,7 @@ def boundary_flags(desc, nodes, a):
 class ClassData:
     """Train/test samples of one class with inputs, targets, FE operators and graphs."""
 
-    def __init__(self, cls, n_train=None, train_split="train", extra_tests=True):
+    def __init__(self, cls, n_train=None, train_split="train", extra_tests=True, extra_splits=()):
         from omar_pfem.verification_agent import dataset_platform as P
         from omar_pfem.verification_agent import no_platform_models as NPM
         self.cls = cls
@@ -135,6 +135,9 @@ class ClassData:
             for f in sorted(glob.glob(os.path.join(HERE, "no_runs", cls, "test_M*.npz"))):
                 sp_ = os.path.basename(f)[:-4]
                 splits.append((sp_, NPM.load(cls, sp_)))
+        for sp_ in extra_splits:            # 22 Dec, round NB: further test samples on the reference mesh
+            splits.append((sp_, NPM.load(cls, sp_)))
+        self.extra_eval = tuple(extra_splits)
         self.train_split = train_split
         for split, S in splits:
             out = []
@@ -778,7 +781,7 @@ def train_eval(D, arch, cfg, train_idx, eval_split, eval_idx, epochs, seed, devi
     with torch.no_grad():
         if eval_split == "test":            # zero-shot: the same model on the other inference meshes
             for sp_ in D.samples:
-                if sp_.startswith("test_M"):
+                if sp_.startswith("test_M") or sp_ in getattr(D, "extra_eval", ()):
                     l2s, h1s = [], []
                     for s_ in D.samples[sp_]:
                         b = make_batch([s_], arch, device)
