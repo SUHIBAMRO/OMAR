@@ -1,0 +1,374 @@
+{
+"class": "B_nh_cook",
+"gpu": "NVIDIA A100-SXM4-40GB",
+"no": {
+"deeponet": {
+"train_seconds": 156.15572708798572,
+"n_param": 54786,
+"levels": {
+"32": {
+"split": "test",
+"nodes_mean": 4338.8,
+"rows": [
+{
+"batch": 1,
+"latency_s": 0.0005860370583832264,
+"throughput": 1706.3767311214497,
+"peak_mb": 1953.4794921875
+},
+{
+"batch": 2,
+"latency_s": 0.0006215736890832583,
+"throughput": 3217.639412874352,
+"peak_mb": 1954.91650390625
+},
+{
+"batch": 4,
+"latency_s": 0.0008267426552871863,
+"throughput": 4838.264935792525,
+"peak_mb": 1957.7578125
+},
+{
+"batch": 8,
+"latency_s": 0.0015621924151976903,
+"throughput": 5121.008092327491,
+"peak_mb": 1965.14599609375
+},
+{
+"batch": 16,
+"latency_s": 0.0029876019495228925,
+"throughput": 5355.465778349466,
+"peak_mb": 1989.46875
+},
+{
+"batch": 32,
+"latency_s": 0.00592423090711236,
+"throughput": 5401.545027825007,
+"peak_mb": 2031.8642578125
+},
+{
+"batch": 64,
+"latency_s": 0.011640353438754877,
+"throughput": 5498.114841334735,
+"peak_mb": 2116.85400390625
+},
+{
+"batch": 128,
+"latency_s": 0.019476411553720634,
+"throughput": 6572.052538885059,
+"peak_mb": 2290.0166015625
+},
+{
+"batch": 256,
+"latency_s": 0.03622909029945731,
+"throughput": 7066.144854424752,
+"peak_mb": 2633.19140625
+}
+],
+"max_batch": 256,
+"best_batch": 256,
+"best_throughput": 7066.144854424752,
+"fp16": {
+"latency_s": 0.000664370289693276,
+"speedup_vs_fp32_b1": 0.88209401816235,
+"rel_change": 0.0008173624519258738
+}
+},
+"64": {
+"split": "test_M64",
+"nodes_mean": 15598.8,
+"rows": [
+{
+"batch": 1,
+"latency_s": 0.0006556333974003792,
+"throughput": 1525.2426187638587,
+"peak_mb": 1957.15185546875
+},
+{
+"batch": 2,
+"latency_s": 0.001086441334336996,
+"throughput": 1840.8725227860607,
+"peak_mb": 1963.08837890625
+},
+{
+"batch": 4,
+"latency_s": 0.0020922600912551084,
+"throughput": 1911.8082004806934,
+"peak_mb": 1981.19091796875
+},
+{
+"batch": 8,
+"latency_s": 0.00406334704409043,
+"throughput": 1968.8202639828367,
+"peak_mb": 2018.4384765625
+},
+{
+"batch": 16,
+"latency_s": 0.008290109690278769,
+"throughput": 1930.010650976317,
+"peak_mb": 2099.96728515625
+},
+{
+"batch": 32,
+"latency_s": 0.01643818337470293,
+"throughput": 1946.6871290197114,
+"peak_mb": 2254.8623046875
+},
+{
+"batch": 64,
+"latency_s": 0.03263077776258191,
+"throughput": 1961.3384782200792,
+"peak_mb": 2565.20556640625
+},
+{
+"batch": 128,
+"latency_s": 0.0650423769839108,
+"throughput": 1967.9477586076337,
+"peak_mb": 3184.39208984375
+},
+{
+"batch": 256,
+"latency_s": 0.13004076403255263,
+"throughput": 1968.6134721256824,
+"peak_mb": 4425.14306640625
+}
+],
+"max_batch": 256,
+"best_batch": 8,
+"best_throughput": 1968.8202639828367,
+"fp16": {
+"latency_s": 0.0006569732601443926,
+"speedup_vs_fp32_b1": 0.9979605520874336,
+"rel_change": 0.0007977474597282708
+}
+}
+}
+},
+"transolver_film": {
+"train_seconds": 990.1328461356461,
+"n_param": 222794,
+"levels": {
+"32": {
+"split": "test",
+"nodes_mean": 4338.8,
+"rows": [
+{
+"batch": 1,
+"latency_s": 0.00598700422172745,
+"throughput": 167.02844410413104,
+"peak_mb": 2001.609375
+},
+{
+"batch": 2,
+"latency_s": 0.007020289388795693,
+"throughput": 284.8885408045968,
+"peak_mb": 2019.29638671875
+},
+{
+"batch": 4,
+"latency_s": 0.008832570320616165,
+"throughput": 452.86930698571075,
+"peak_mb": 2055.90380859375
+},
+{
+"batch": 8,
+"latency_s": 0.0127218016423285,
+"throughput": 628.841749377861,
+"peak_mb": 2129.40771484375
+},
+{
+"batch": 16,
+"latency_s": 0.026419144899894793,
+"throughput": 605.6214181278712,
+"peak_mb": 2250.642578125
+},
+{
+"batch": 32,
+"latency_s": 0.047445795964449644,
+"throughput": 674.4538551735347,
+"peak_mb": 2450.57666015625
+},
+{
+"batch": 64,
+"latency_s": 0.08925388334318995,
+"throughput": 717.0556350351021,
+"peak_mb": 2919.9501953125
+},
+{
+"batch": 128,
+"latency_s": 0.1770795799481372,
+"throughput": 722.8388504054982,
+"peak_mb": 3853.61181640625
+},
+{
+"batch": 256,
+"latency_s": 0.34834636468440294,
+"throughput": 734.9007366043062,
+"peak_mb": 5724.7783203125
+}
+],
+"max_batch": 256,
+"best_batch": 256,
+"best_throughput": 734.9007366043062,
+"fp16": {
+"latency_s": 0.005623942706733942,
+"speedup_vs_fp32_b1": 1.064556403563427,
+"rel_change": 0.0020740891341120005
+}
+},
+"64": {
+"split": "test_M64",
+"nodes_mean": 15598.8,
+"rows": [
+{
+"batch": 1,
+"latency_s": 0.018994027903924387,
+"throughput": 52.64812735130227,
+"peak_mb": 2013.97705078125
+},
+{
+"batch": 2,
+"latency_s": 0.022818605570743482,
+"throughput": 87.64777469856742,
+"peak_mb": 2077.64453125
+},
+{
+"batch": 4,
+"latency_s": 0.029875381384044886,
+"throughput": 133.88950415663052,
+"peak_mb": 2186.88525390625
+},
+{
+"batch": 8,
+"latency_s": 0.04450269369408488,
+"throughput": 179.76439931912094,
+"peak_mb": 2345.7421875
+},
+{
+"batch": 16,
+"latency_s": 0.09243955137208104,
+"throughput": 173.08608450075607,
+"peak_mb": 2790.1357421875
+},
+{
+"batch": 32,
+"latency_s": 0.16753956954926252,
+"throughput": 190.9996551029151,
+"peak_mb": 3634.35107421875
+},
+{
+"batch": 64,
+"latency_s": 0.31775765990217525,
+"throughput": 201.41135234852564,
+"peak_mb": 5321.53857421875
+},
+{
+"batch": 128,
+"latency_s": 0.6344926950211326,
+"throughput": 201.73597112215262,
+"peak_mb": 8690.9140625
+},
+{
+"batch": 256,
+"latency_s": 1.2522031050175428,
+"throughput": 204.43967833510007,
+"peak_mb": 15435.81494140625
+}
+],
+"max_batch": 256,
+"best_batch": 256,
+"best_throughput": 204.43967833510007,
+"fp16": {
+"latency_s": 0.005445160437375307,
+"speedup_vs_fp32_b1": 3.4882402681012548,
+"rel_change": NaN
+}
+}
+}
+}
+},
+"fem": {
+"32": {
+"rows": [
+{
+"batch": 1,
+"latency_s": 0.07060084724798799,
+"throughput": 14.164135969749264,
+"peak_mb": 2015.1494140625,
+"n_dof": 8786,
+"load_steps": 1
+},
+{
+"batch": 2,
+"latency_s": 0.10861448291689157,
+"throughput": 18.413750600187804,
+"peak_mb": 2052.978515625,
+"n_dof": 8786,
+"load_steps": 1
+},
+{
+"batch": 4,
+"latency_s": 0.17140440782532096,
+"throughput": 23.336622731875245,
+"peak_mb": 2146.203125,
+"n_dof": 8786,
+"load_steps": 1
+},
+{
+"batch": 8,
+"latency_s": 0.2796999611891806,
+"throughput": 28.602077619127883,
+"peak_mb": 2342.93310546875,
+"n_dof": 8786,
+"load_steps": 1
+},
+{
+"batch": 16,
+"latency_s": 0.6028422522358596,
+"throughput": 26.54093992360055,
+"peak_mb": 2729.330078125,
+"n_dof": 8786,
+"load_steps": 1
+},
+{
+"batch": 32,
+"latency_s": 1.2419378478080034,
+"throughput": 25.766184722109394,
+"peak_mb": 3522.8408203125,
+"n_dof": 8786,
+"load_steps": 1
+}
+],
+"max_batch": 32,
+"best_batch": 8,
+"best_throughput": 28.602077619127883
+},
+"64": {
+"rows": [
+{
+"batch": 1,
+"latency_s": 0.16424252279102802,
+"throughput": 6.088557232357773,
+"peak_mb": 2171.83984375,
+"n_dof": 31898,
+"load_steps": 1
+},
+{
+"batch": 2,
+"latency_s": 0.4994484940543771,
+"throughput": 4.004416919479692,
+"peak_mb": 2339.88232421875,
+"n_dof": 31898,
+"load_steps": 2
+},
+{
+"batch": 4,
+"failed": "RuntimeError: no convergence with 8 load steps: Newton not converged in load step 8/8: nan / 2"
+}
+],
+"max_batch": 2,
+"best_batch": 1,
+"best_throughput": 6.088557232357773
+}
+}
+}

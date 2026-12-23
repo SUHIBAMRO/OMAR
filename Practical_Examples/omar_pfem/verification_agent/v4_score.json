@@ -1,0 +1,108 @@
+{
+ "preregistration_frozen": "2026-12-22T18:24:49",
+ "runs": 72,
+ "hypotheses": {
+  "V1a_finer_deeponet": {
+   "count": "24/24",
+   "threshold": ">= 2/3",
+   "verdict": "TRUE",
+   "prediction": true,
+   "prediction_confirmed": true
+  },
+  "V1b_finer_film": {
+   "count": "15/24",
+   "threshold": ">= 2/3",
+   "verdict": "FALSE",
+   "prediction": false,
+   "prediction_confirmed": true
+  },
+  "V2_coarser": {
+   "count": "0/48",
+   "threshold": ">= 2/3",
+   "verdict": "FALSE",
+   "prediction": true,
+   "prediction_confirmed": false
+  },
+  "V3_sobolev_H1": {
+   "count": "36/36",
+   "threshold": ">= 2/3",
+   "verdict": "TRUE",
+   "prediction": true,
+   "prediction_confirmed": true
+  },
+  "V4_mixed": {
+   "count": "0/24",
+   "threshold": ">= 1/2",
+   "verdict": "FALSE",
+   "prediction": false,
+   "prediction_confirmed": true
+  },
+  "V5a_es_accuracy": {
+   "count": "46/72",
+   "threshold": ">= 2/3",
+   "verdict": "FALSE",
+   "prediction": true,
+   "prediction_confirmed": false
+  },
+  "V5b_es_saving": {
+   "count": "42/72",
+   "threshold": ">= 1/2",
+   "verdict": "TRUE",
+   "prediction": false,
+   "prediction_confirmed": false
+  },
+  "V6_ood_strain": {
+   "count": "1/24",
+   "threshold": ">= 2/3",
+   "verdict": "FALSE",
+   "prediction": true,
+   "prediction_confirmed": false
+  },
+  "V7_ood_freq": {
+   "count": "12/24",
+   "threshold": ">= 2/3",
+   "verdict": "FALSE",
+   "prediction": true,
+   "prediction_confirmed": false
+  },
+  "V8_fem_ood": {
+   "count": "5/12",
+   "threshold": ">= 2/3",
+   "verdict": "FALSE",
+   "prediction": true,
+   "prediction_confirmed": false
+  },
+  "V9_batch_shrinks": {
+   "count": "5/6",
+   "threshold": ">= 1/2",
+   "verdict": "TRUE",
+   "prediction": true,
+   "prediction_confirmed": true
+  },
+  "V10_equal_memory": {
+   "count": "6/6",
+   "threshold": ">= 1/1",
+   "verdict": "TRUE",
+   "prediction": true,
+   "prediction_confirmed": true
+  },
+  "V11_fp16": {
+   "count": "6/12",
+   "threshold": ">= 2/3",
+   "verdict": "FALSE",
+   "prediction": true,
+   "prediction_confirmed": false
+  }
+ },
+ "es_patience_sensitivity": {
+  "20": {
+   "median_stop_epoch": 80.0
+  },
+  "50": {
+   "median_stop_epoch": 260.0
+  },
+  "100": {
+   "median_stop_epoch": 400.0
+  }
+ }
+}

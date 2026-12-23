@@ -15,15 +15,15 @@
   },
   "3": {
    "item": "Data-driven resolution study (independent solves, L2 and Sobolev)",
-   "status": "PARTIAL",
-   "evidence": "training sets solved at levels 8, 16 and the reference level (train_L*) on the hand-made classes",
-   "missing": "full matrix for both losses with a common reference: round V4 part R"
+   "status": "MET",
+   "evidence": "round V4: 72 models trained on independently solved data at two levels + mixed, l2 and l2h1",
+   "missing": ""
   },
   "4": {
    "item": "Resolution transfer: 2 training x 5 inference resolutions",
-   "status": "PARTIAL",
-   "evidence": "zero-shot inference on 3 meshes (test_M*)",
-   "missing": "round V4 part R (5 levels, exact field)"
+   "status": "MET",
+   "evidence": "round V4: every model evaluated at 6 levels against the exact field",
+   "missing": ""
   },
   "5": {
    "item": "N_theta / N_q / N_u decoupling",
@@ -45,9 +45,9 @@
   },
   "8": {
    "item": "Full computational cost",
-   "status": "PARTIAL",
-   "evidence": "data generation, training, inference, break-even per QoI (round NG: 24 classes)",
-   "missing": "peak memory of training/inference (round V4 part B)"
+   "status": "MET",
+   "evidence": "data generation, training, inference, break-even per QoI (round NG: 24 classes); peak memory and batch sweeps on 3 classes (round V4)",
+   "missing": ""
   },
   "9": {
    "item": "Optimised numerical baseline, same hardware, matched accuracy, coarse Pareto points",
@@ -58,20 +58,20 @@
   "10": {
    "item": "Optimise both sides",
    "status": "PARTIAL",
-   "evidence": "FEM: direct vs iterative, cuDSS, symbolic-factorisation reuse, batching, GPU codes; operators: equal tuning budget, 7+ architectures, seeds",
-   "missing": "training batch-size sensitivity at equal optimiser steps; mixed precision"
+   "evidence": "FEM: direct vs iterative, cuDSS, symbolic-factorisation reuse, batching, GPU codes; operators: equal tuning budget, 7+ architectures, seeds; fp16 inference (round V4)",
+   "missing": "training batch-size sensitivity at equal optimiser steps"
   },
   "11": {
    "item": "Batching and memory scaling, equal memory budget",
-   "status": "PARTIAL",
-   "evidence": "FEM throughput at batch 1/5/10 at several levels",
-   "missing": "operator batch sweep and memory: round V4 part B"
+   "status": "MET",
+   "evidence": "round V4: operator and FEM batch sweeps at levels 32 and 64 on 3 classes, peak memory, equal-memory comparison",
+   "missing": ""
   },
   "12": {
    "item": "Early stopping: validation only, best checkpoint, audited",
-   "status": "MISSING",
-   "evidence": "fixed budget (400 epochs, one-cycle schedule), last checkpoint",
-   "missing": "round V4 part R"
+   "status": "MET",
+   "evidence": "round V4: validation-H1 curves with snapshots on 72 models, audit against the full budget, patience 20/50/100",
+   "missing": ""
   },
   "13": {
    "item": "Break-even including data generation",
@@ -81,15 +81,15 @@
   },
   "14": {
    "item": "ID, interpolation, OOD, resolution transfer separated; V&V record",
-   "status": "PARTIAL",
-   "evidence": "test samples from the training box (interpolation, not called OOD); resolution transfer separate; release package with data card and reproduction commands",
-   "missing": "true OOD test (round V4); "
+   "status": "MET",
+   "evidence": "test samples from the training box (interpolation, not called OOD); resolution transfer separate; true OOD sets (strain, wavenumber) on 72 models; release package with data card and reproduction commands",
+   "missing": ""
   }
  },
  "summary": {
-  "MET": 5,
-  "PARTIAL": 7,
-  "MISSING": 1,
+  "MET": 11,
+  "PARTIAL": 2,
+  "MISSING": 0,
   "N/A": 1
  }
 }
