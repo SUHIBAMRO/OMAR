@@ -62,7 +62,7 @@ to $7\times10^{-6}$--$2\times10^{-4}$ in 2D, while the operators do not generali
 samples when the solution family has six to eight parameters. Physics-informed training remains far slower:
 the fastest Kolmogorov-Arnold-informed network was 370 to 42,000 times slower than the finite-element solver at
 every accuracy it reached. The evaluation follows the group standard for neural-operator papers; its status is
-reported item by item, and all 86 pre-registered predictions are reported with their outcome.
+reported item by item, and all 99 pre-registered predictions are reported with their outcome.
 \end{abstract}
 
 \begin{keyword}
@@ -107,7 +107,7 @@ geometry (Section~\ref{sec:res-mms});
 \item an item-by-item assessment against the group standard (Section~\ref{sec:res-standard}).
 \end{enumerate}
 All predictions were registered with a time stamp before the data of the corresponding study existed; changes
-after a result was seen are labelled post hoc. Of 86 predictions scored so far, 57 were confirmed, 26 refuted
+after a result was seen are labelled post hoc. Of 99 predictions scored so far, 64 were confirmed, 32 refuted
 and 3 are inconclusive (\ref{app:predictions}).
 
 %% ============================================================================================
@@ -776,11 +776,27 @@ reproduced to $2\times10^{-11}$ with 16 instead of 4 load steps.
 
 \subsection{Assessment against the group standard}\label{sec:res-standard}
 Table~\ref{tab:v4} reports the status of the 14 items of the minimum bar, checked automatically from the stored
-results.
+results. Round V4 closed most of the open items with 72 models (DeepONet and Transolver-FiLM, $L^2$ and $H^1$ loss,
+trained at two levels and on both) on six manufactured families, evaluated against the exact field at six levels from
+a quarter to four times the training level and on two out-of-distribution sets; 13 predictions were registered and
+7 confirmed. DeepONet's error was the same at every inference level (24 of 24 models within 10\%), Transolver-FiLM's
+changed by a few per cent. Because the operators' own error on these families (12--40\%) is far larger than the
+discretisation error, a four times coarser inference mesh did not double the error in any of 48 models (predicted to
+double), and training on both levels was never better than the best single level (0 of 24). The $H^1$ loss lowered
+the $H^1$ error in 36 of 36 pairs. Early stopping on the validation $H^1$ error (patience 50 epochs) stopped by
+epoch 300 in 42 of 72 models but stayed within 5\% of the full-budget error in only 46 of 72; the median stopping epoch
+was 80, 260 and 400 for a patience of 20, 50 and 100. Out of distribution, larger strains raised the error 1.4 to 1.8
+times (twice in 1 of 24 models) and higher wavenumbers up to five times (twice or more in 12 of 24); the reference
+solver itself stayed within twice its in-distribution error in only 5 of 12 (family, set) cases. On an A100 (classes
+B, C and F, levels 32 and 64) the throughput-optimal batch of the operators shrank at the finer level in 5 of 6 cases;
+at batches that fit in the finite-element solver's peak memory (3.5--6.0~GB at its best batch of 32) both operators
+had a higher throughput than the solver (6--29 samples per second at level 32) in 6 of 6 cases. Half precision changed
+DeepONet's prediction by at most $8.3\times10^{-4}$ but Transolver-FiLM's by $1.4$--$2.2\times10^{-3}$ at level 32,
+and gave non-finite values at level 64.
 
 \begin{table}[t]
 \centering\small
-\caption{Status against the minimum bar of the group standard (22 Dec 2026; rounds V4 and PH running).}\label{tab:v4}
+\caption{Status against the minimum bar of the group standard (23 Dec 2026, after round V4; round PH partly rerun).}\label{tab:v4}
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{p{6.2cm}p{1.4cm}p{6.6cm}}
 \toprule
@@ -788,18 +804,18 @@ Item & Status & Evidence \\
 \midrule
 1 Problem family: varying vs fixed, ranges, sampling & met & Section~\ref{sec:platform} \\
 2 Parameterised MMS family, solver verified first & met & Section~\ref{sec:res-mms} \\
-3 Data-driven resolution study, $L^2$ and Sobolev & partly & \pending{V4} \\
-4 2 training $\times$ 5 inference resolutions & partly & \pending{V4: six levels vs the exact field} \\
+3 Data-driven resolution study, $L^2$ and Sobolev & met & round V4: independent solves at two levels, $L^2$ and $H^1$ \\
+4 2 training $\times$ 5 inference resolutions & met & round V4: six inference levels against the exact field \\
 5 Decoupling of model size and resolutions & n/a & no resolution-independence claim \\
-6 Data-only, Sobolev, physics-only, hybrid on one backbone & partly & \pending{PH} \\
+6 Data-only, Sobolev, physics-only, hybrid on one backbone & partly & round PH: 24 of 32 runs; \pending{rerun of B and D} \\
 7 $L^2$, $H^1$, energy, global and local QoIs & met & Section~\ref{sec:no-methods} \\
-8 Full computational cost & partly & \pending{V4: peak memory} \\
+8 Full computational cost & met & times of every stage; peak GPU memory (round V4) \\
 9 Optimised baseline on the same hardware & met & Section~\ref{sec:res-fem} \\
-10 Optimise both sides & partly & \pending{V4: half precision} \\
-11 Batching and memory scaling & partly & \pending{V4: batch sweeps} \\
-12 Validated early stopping & missing & \pending{V4: patience audit} \\
+10 Optimise both sides & partly & tuned operators and solver; half precision (round V4); training batch size not varied at equal steps \\
+11 Batching and memory scaling & met & round V4: batch sweeps of both sides, equal memory budget \\
+12 Validated early stopping & met & round V4: validation-only $H^1$, best checkpoint, patience 20/50/100 \\
 13 Break-even including data generation & met & Section~\ref{sec:cost} \\
-14 ID / interpolation / OOD; V\&V record & partly & \pending{V4: two OOD sets}; release prepared \\
+14 ID / interpolation / OOD; V\&V record & met & round V4: strain and wavenumber OOD sets; pre-registrations and release \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -838,8 +854,8 @@ repository; the finite-element data are packed for public release \pending{repos
 
 \appendix
 \section{Pre-registered predictions}\label{app:predictions}
-Table~\ref{tab:pred} summarises the 86 predictions scored so far by study; the full list with the registration
-times is in the supplementary material. \pending{NB (11), V4 (13), PH (4).}
+Table~\ref{tab:pred} summarises the 99 predictions scored so far by study; the full list with the registration
+times is in the supplementary material. \pending{NB (11), PH (4).}
 
 \begin{table}[h]
 \centering\small
@@ -866,8 +882,9 @@ Refinement at a re-entrant corner & 4 & 3 & 1 & 0 \\
 GPU timing and cuDSS claim & 6 & 5 & 1 & 0 \\
 Manufactured solutions, 2D & 5 & 3 & 2 & 0 \\
 Manufactured solutions, 3D & 5 & 2 & 3 & 0 \\
+Group standard (round V4) & 13 & 7 & 6 & 0 \\
 \midrule
-Total & 86 & 57 & 26 & 3 \\
+Total & 99 & 64 & 32 & 3 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
