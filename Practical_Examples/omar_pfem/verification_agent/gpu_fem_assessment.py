@@ -45,6 +45,29 @@ def level(prob, n, plan=None, straight=False):
     msh, el = prob.build_mesh(n, plan, "P2")
     if straight:                       # affine geometry: exact inverse map on tiny graded elements
         msh = fem.MeshTri(msh.p, msh.t)
+    return _level_of_mesh(prob, msh, el)
+
+
+def level_from_nodes(prob, nodes, elements, straight=False):
+    """23 Dec (round PH): the same dict as level() for a STORED P2 mesh (nodes (Nn, 2), elements (ne, 6) in the
+    order written by level()), without calling gmsh. Vertices must come first in the node list. straight=True
+    rebuilds the affine mesh from the vertices (as level() does for graded straight-edged domains), otherwise the
+    quadratic mesh from all nodes. The caller checks that the returned nodes and elements equal the stored ones."""
+    import skfem as fem
+    e = np.asarray(elements)
+    nv = int(e[:, :3].max()) + 1
+    if not np.array_equal(np.unique(e[:, :3]), np.arange(nv)):
+        raise RuntimeError("stored mesh: vertices are not the first nodes")
+    if straight:
+        msh = fem.MeshTri(np.ascontiguousarray(nodes[:nv].T), np.ascontiguousarray(e[:, :3].T))
+    else:
+        msh = fem.MeshTri2(np.ascontiguousarray(nodes.T), np.ascontiguousarray(e.T))
+    return _level_of_mesh(prob, msh, fem.ElementTriP2())
+
+
+def _level_of_mesh(prob, msh, el):
+    """P2 node numbering in torch-fem order, fixed DOFs and the consistent load vector of a skfem mesh."""
+    import skfem as fem
     bs = fem.Basis(msh, el)
     bv = fem.Basis(msh, fem.ElementVector(el), intorder=6)
     nodes = bs.doflocs.T.copy()                                  # (Nn, 2)

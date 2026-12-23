@@ -37,21 +37,28 @@ def _p(*a):
 
 
 def discretisations(cls, samples, device):
-    """fem_fast.Discretisation of every training sample on its reference mesh (the mesh the label was solved on);
-    the node order is checked against the stored sample."""
+    """fem_fast.Discretisation of every training sample on its reference mesh (the mesh the label was solved on).
+    23 Dec (post hoc, implementation fix): the mesh is built from the STORED nodes and elements of the sample
+    (GA.level_from_nodes) instead of being regenerated with gmsh; inside the GPU jobs of 22 Dec the regenerated
+    meshes of B and D did not match the stored ones (8 of 32 runs stopped), although they match on the login node
+    and locally. Supports and loads are computed on the stored mesh as before; nodes and elements are checked to be
+    identical, and run() checks that every label is an equilibrium of the discretisation."""
     from omar_pfem.verification_agent import dataset_platform as P
     from omar_pfem.verification_agent import fem_fast as FF
     from omar_pfem.verification_agent import geometry2d as G2
     from omar_pfem.verification_agent import gpu_fem_assessment as GA
     ref = json.load(open(os.path.join(HERE, "no_runs", cls, "pilot.json")))["reference"]
     out = []
-    for s in samples:
+    for j, s in enumerate(samples):
         prob = G2.make(P.CLASSES[cls]["description"](s["p"]))
         straight = not any("circle" in h for h in prob.desc.get("domain", {}).get("holes", []))
-        L = GA.level(prob, ref["level"], P.grading_plan(prob) if ref["mesh"] == "graded" else None,
-                     straight=straight and ref["mesh"] == "graded")
-        if L["nodes"].shape != s["x"].shape or not np.allclose(L["nodes"], s["x"], atol=1e-10):
-            raise RuntimeError(f"{cls}: rebuilt mesh differs from the stored sample")
+        L = GA.level_from_nodes(prob, s["x"], s["e"], straight=straight and ref["mesh"] == "graded")
+        tol = 1e-12 * float(np.ptp(s["x"], axis=0).max())
+        if (L["nodes"].shape != s["x"].shape or not np.array_equal(L["elements"], s["e"])
+                or not np.allclose(L["nodes"], s["x"], rtol=0, atol=tol)):
+            d = float(np.abs(L["nodes"] - s["x"]).max()) if L["nodes"].shape == s["x"].shape else None
+            raise RuntimeError(f"{cls} sample {j}: mesh from the stored nodes differs (shape {L['nodes'].shape} vs "
+                               f"{s['x'].shape}, max diff {d}, elements equal {np.array_equal(L['elements'], s['e'])})")
         out.append(FF.Discretisation(prob, L, device))
     return out
 
@@ -83,8 +90,13 @@ def run(cls, arch, mode, device="cuda", log=print, epochs=None):
         Ds = discretisations(cls, tr, device)
         uf_ref = [torch.tensor(s["u"].reshape(-1), dtype=torch.float64, device=device)[d.free_t] for s, d in zip(tr, Ds)]
         pi_ref = [float(energy(d, u)) for d, u in zip(Ds, uf_ref)]
+        # every label must be an equilibrium of its discretisation (supports, loads, node order)
+        res = [float(torch.linalg.norm(d.residual(u)) / (torch.linalg.norm(d.fext) + 1e-300)) for d, u in zip(Ds, uf_ref)]
+        if max(res) > 1e-6:
+            raise RuntimeError(f"{cls}: label residual {max(res):.2e} at training sample {int(np.argmax(res))}")
         c = [float(d.fext @ d.fext) / d.mu + 1e-30 for d in Ds]
-        info = {"setup_seconds": __import__("time").perf_counter() - t0, "pi_ref_mean": float(np.mean(pi_ref))}
+        info = {"setup_seconds": __import__("time").perf_counter() - t0, "pi_ref_mean": float(np.mean(pi_ref)),
+                "label_residual_max": max(res), "mesh": "stored nodes and elements (23 Dec fix)"}
 
         def extra(i, pr):
             uf = (pr.double() * D.scale).reshape(-1)[Ds[i].free_t]
