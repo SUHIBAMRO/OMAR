@@ -71,10 +71,14 @@ def check():
         "reports the behaviour across N_u at fixed N_theta)")
     finals = [json.load(open(f)) for f in _files("no_zoo_runs/final/*/*.json") if not f.endswith("_pred.npz")]
     fl = {r.get("loss") for r in finals if isinstance(r, dict)}
-    put(6, "Learning baselines on the same backbone: data L2, data Sobolev, physics-only, hybrid", "PARTIAL",
-        f"data-only losses on the same backbones: {sorted(x for x in fl if x)}; physics-only as KINN (other backbone) "
-        "and PINO in the paper",
-        "physics-only and hybrid training of the same DeepONet/Transolver")
+    ph = _j("phys_score.json")                       # round PH (23 Dec): complete when its scoring is conclusive
+    ph_ok = bool(ph) and all(v.get("verdict") != "INCONCLUSIVE" for v in ph.get("hypotheses", {}).values())
+    put(6, "Learning baselines on the same backbone: data L2, data Sobolev, physics-only, hybrid",
+        "MET" if ph_ok else "PARTIAL",
+        f"data-only losses on the same backbones: {sorted(x for x in fl if x)}"
+        + ("; round PH: l2, l2h1, physics-only and hybrid on the same DeepONet and Transolver-FiLM" if ph_ok else
+           "; physics-only as KINN (other backbone) and PINO in the paper"),
+        "" if ph_ok else "physics-only and hybrid training of the same DeepONet/Transolver (round PH)")
     put(7, "Accuracy: L2, H1, energy, global and local QoIs", "MET",
         "no_qoi: rel. L2, H1, energy, reaction force and moment, Cauchy stress, local displacement and von Mises, "
         "peak von Mises; mean/median/p95/max per class")
@@ -88,10 +92,15 @@ def check():
     put(9, "Optimised numerical baseline, same hardware, matched accuracy, coarse Pareto points", "MET",
         "fem_fast CPU PARDISO and GPU cuDSS batched on the same GPU as the training, levels 2-8, agreement 1e-6; "
         "iterative solvers (round S), Warp (W), TensorMesh (R), torch-fem studied" + ("" if fem else ""))
-    put(10, "Optimise both sides", "PARTIAL",
+    bs = _j("bs_score.json")                         # round BS (23 Dec): complete when its scoring is conclusive
+    bs_ok = bool(bs) and all(v.get("verdict") != "INCONCLUSIVE" for v in bs.get("hypotheses", {}).values())
+    miss10 = ([] if bs_ok else ["training batch-size sensitivity at equal optimiser steps (round BS)"]) + \
+        ([] if bm else ["mixed precision"])
+    put(10, "Optimise both sides", "MET" if not miss10 else "PARTIAL",
         "FEM: direct vs iterative, cuDSS, symbolic-factorisation reuse, batching, GPU codes; operators: equal tuning "
-        "budget, 7+ architectures, seeds" + ("; fp16 inference (round V4)" if bm else ""),
-        "training batch-size sensitivity at equal optimiser steps" + ("" if bm else "; mixed precision"))
+        "budget, 7+ architectures, seeds" + ("; fp16 inference (round V4)" if bm else "")
+        + ("; training batches 1-16 at equal steps and equal samples, two problem sizes (round BS)" if bs_ok else ""),
+        "; ".join(miss10))
     if bm:
         put(11, "Batching and memory scaling, equal memory budget", "MET",
             f"round V4: operator and FEM batch sweeps at levels 32 and 64 on {len(bm)} classes, peak memory, "

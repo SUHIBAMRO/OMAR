@@ -1,0 +1,30 @@
+{
+ "name": "Round BS: training batch-size sensitivity at an equal optimisation budget (group standard V4, item 10, Sec. 7.3)",
+ "frozen_utc": "2026-12-23T21:41:29",
+ "status": "frozen before any training of this round. Amended before any training (first freeze 21:40:55 UTC, same day): the read-only pre-check found 98 stored training samples for E_nh_square_hole (2 excluded at generation), so the budgets cannot be exact with 100; the round uses the first 96 training samples of each class and batches 1, 2, 4, 8, 16 (divisors of 96). Known before the freeze: the final runs of the eight hand-made classes with the default batches (deeponet 4, transolver_film 1, 400 epochs, l2h1): test L2 6.5e-3 (G) and 5.4e-3 (E) for deeponet, 3.5e-3 and 2.8e-3 for transolver_film; training times 128-194 s and 921-1642 s; round V4's inference batch sweeps.",
+ "protocol": "Classes G_nh_stepped_plate (3,290 unknowns) and E_nh_square_hole (27,924), the first 96 stored training samples and the 25 test samples; deeponet and transolver_film with the round-Z configurations (round_ng.CFG) except the batch; loss l2h1; batches 1, 2, 4, 8, 16; budget 'steps': the default configuration's number of optimiser steps (9,600 for deeponet, 38,400 for transolver_film), epochs = steps / ceil(96/batch); budget 'samples': 400 epochs (38,400 processed samples); the default batch is one model for both budgets; learning rate, weight decay, one-cycle schedule over the run's total steps and gradient clipping unchanged; seeds 0 and 1. Recorded: test rel. L2/H1, training time, steps, processed samples, peak GPU memory in training; a batch that does not fit is recorded as out of memory. Jobs bs[1-40] (BatchGPU), one (class, architecture, seed, batch) each.",
+ "hypotheses_and_predictions": {
+  "BS1_steps_gain": {
+   "statement": "At equal optimiser steps, the best of the five batches has a test L2 error at least 10% below the default batch's in at least 1/2 of the (class, architecture, seed) cases.",
+   "prediction": true
+  },
+  "BS2_samples_large_batch_worse": {
+   "statement": "At equal processed samples (400 epochs), batch 16 has a higher test L2 error than the default batch in at least 2/3 of the cases.",
+   "prediction": true
+  },
+  "BS3_throughput": {
+   "statement": "Training throughput (processed samples per second) at batch 16 is at least 3 times that at batch 1 (equal steps) in at least 2/3 of the cases.",
+   "prediction": true
+  },
+  "BS4_same_best_batch": {
+   "statement": "At equal steps, the best batch is the same on the small (G) and the large (E) class for a given architecture and seed in at least 1/2 of the (architecture, seed) cases.",
+   "prediction": false
+  },
+  "BS5_effect_above_seed_noise": {
+   "statement": "For a (class, architecture), the range over the batches of the seed-mean test L2 error (equal steps) exceeds the mean difference between the two seeds in at least 2/3 of the (class, architecture) cases.",
+   "prediction": true
+  }
+ },
+ "min_usable_models": 48,
+ "scoring": "round_bs.score(); diverged and out-of-memory models are excluded from the error comparisons (out-of-memory batches are reported); INCONCLUSIVE when fewer than 48 of the 72 models are usable (2 classes x 2 architectures x 2 seeds x (1 default + 4 x 2 budgets) = 72). Anything changed after a result is seen is reported as post hoc."
+}

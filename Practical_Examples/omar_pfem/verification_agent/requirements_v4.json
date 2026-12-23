@@ -35,7 +35,7 @@
    "item": "Learning baselines on the same backbone: data L2, data Sobolev, physics-only, hybrid",
    "status": "PARTIAL",
    "evidence": "data-only losses on the same backbones: ['l2', 'l2h1']; physics-only as KINN (other backbone) and PINO in the paper",
-   "missing": "physics-only and hybrid training of the same DeepONet/Transolver"
+   "missing": "physics-only and hybrid training of the same DeepONet/Transolver (round PH)"
   },
   "7": {
    "item": "Accuracy: L2, H1, energy, global and local QoIs",
@@ -59,7 +59,7 @@
    "item": "Optimise both sides",
    "status": "PARTIAL",
    "evidence": "FEM: direct vs iterative, cuDSS, symbolic-factorisation reuse, batching, GPU codes; operators: equal tuning budget, 7+ architectures, seeds; fp16 inference (round V4)",
-   "missing": "training batch-size sensitivity at equal optimiser steps"
+   "missing": "training batch-size sensitivity at equal optimiser steps (round BS)"
   },
   "11": {
    "item": "Batching and memory scaling, equal memory budget",

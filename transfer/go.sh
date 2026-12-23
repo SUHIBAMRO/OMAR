@@ -21,7 +21,7 @@ case "$1" in
     fi
     cd $P
     echo "== checks (job prefix: finished-ok / files / ^FAILED / Traceback / EXCLUDED)"
-    for p in msdataR msR ms3dataR ms3R nbdata nbgen nb v4data v4 ph vbdata vb; do
+    for p in msdataR msR ms3dataR ms3R nbdata nbgen nb v4data v4 ph vbdata vb bs; do
       n=$(ls $p.*.out 2>/dev/null | wc -l)
       [ "$n" -eq 0 ] && continue
       echo "$p: ok=$(grep -l 'Successfully completed' $p.*.out | wc -l) files=$n FAILED=$(cat $p.*.out | grep -c '^FAILED') Traceback=$(cat $p.*.err 2>/dev/null | grep -c Traceback) EXCLUDED=$(cat $p.*.out | grep -c EXCLUDED)"
@@ -30,7 +30,7 @@ case "$1" in
     ;;
   fetch)
     cd $V
-    L=$(ls -d ms_runs ms3_runs nb_runs v4_runs ng_runs phys_runs vb_runs 2>/dev/null)
+    L=$(ls -d ms_runs ms3_runs nb_runs v4_runs ng_runs phys_runs vb_runs bs_runs 2>/dev/null)
     N=$(ls -d no_runs/X1157_generated 2>/dev/null && for k in $(seq 1157 6156); do [ -d no_runs/X${k}_generated ] && echo no_runs/X${k}_generated; done)
     tar czf ~/results_latest.tar.gz --exclude='*.npz' $L $(echo "$N" | sort -u) 2>/dev/null
     ls -la ~/results_latest.tar.gz; md5sum ~/results_latest.tar.gz
