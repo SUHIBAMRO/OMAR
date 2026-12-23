@@ -26,5 +26,14 @@
   }
  },
  "min_usable_models": 48,
- "scoring": "round_bs.score(); diverged and out-of-memory models are excluded from the error comparisons (out-of-memory batches are reported); INCONCLUSIVE when fewer than 48 of the 72 models are usable (2 classes x 2 architectures x 2 seeds x (1 default + 4 x 2 budgets) = 72). Anything changed after a result is seen is reported as post hoc."
+ "scoring": "round_bs.score(); diverged and out-of-memory models are excluded from the error comparisons (out-of-memory batches are reported); INCONCLUSIVE when fewer than 48 of the 72 models are usable (2 classes x 2 architectures x 2 seeds x (1 default + 4 x 2 budgets) = 72). Anything changed after a result is seen is reported as post hoc.",
+ "amendments": [
+  {
+   "utc": "2026-12-23T22:27",
+   "post_hoc": false,
+   "what": "BS3 (throughput batch 16 vs batch 1) counts only pairs whose two runs ran on the same GPU type; types from bhosts -gpu -l: makalu85/87/91 A100 40 GB, makalu94 A100 80 GB, makalu96 H100 NVL (round_bs.GPU_TYPE, from the host recorded in every run).",
+   "why": "the BatchGPU hosts carry three GPU types (found in the stored results of earlier rounds and confirmed with bhosts), and the two runs of one BS3 pair are separate tasks that can land on different hosts.",
+   "seen_before": "no BS run had started (all 40 tasks pending); no result of this round existed."
+  }
+ ]
 }

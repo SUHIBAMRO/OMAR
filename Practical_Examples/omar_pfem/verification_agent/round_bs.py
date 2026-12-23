@@ -42,6 +42,10 @@ N_TRAIN = 96
 BASE_EPOCHS = 400
 LOSS = "l2h1"
 TASKS = len(CLASSES) * len(ARCHS) * len(SEEDS) * len(BATCHES)
+# 23 Dec (amendment before any BS run): GPU type of the BatchGPU hosts (bhosts -gpu -l: memory, factor); throughput
+# is compared only between runs on the same type (BS3), because the tasks of one comparison can land on different hosts
+GPU_TYPE = {"makalu85": "A100-40GB", "makalu87": "A100-40GB", "makalu91": "A100-40GB", "makalu94": "A100-80GB",
+            "makalu96": "H100-NVL"}
 
 
 def default_batch(arch):
@@ -201,7 +205,7 @@ def score():
         if e_def is not None and sa[big] is not None:
             bs2.append(sa[big] > e_def)
         r1, rb = R[(c, a, 1, "steps", s)], R[(c, a, big, "steps", s)]
-        if r1 and rb:
+        if r1 and rb and GPU_TYPE.get(r1.get("host"), r1.get("host")) == GPU_TYPE.get(rb.get("host"), rb.get("host")):
             bs3.append(rb["samples_processed"] / rb["train_seconds"] >= 3 * r1["samples_processed"] / r1["train_seconds"])
     put("BS1_steps_gain", bs1, 1, 2)
     put("BS2_samples_large_batch_worse", bs2, 2, 3)
