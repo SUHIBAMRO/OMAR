@@ -1,0 +1,42 @@
+{
+ "name": "Round VB: round V4's resolution study with 1,000 training samples and three seeds",
+ "frozen_utc": "2026-12-23T10:26:57",
+ "status": "frozen before any data of this round existed on the cluster (only a local smoke test with 6 samples and 2 epochs, used to check the code path, not results). Known before the freeze: round V4's scores (v4_score.json) and error tables at 100 samples, seed 0 (operators' own exact-field L2 error 11-39% at the training level; FiLM below DeepONet in 6/6 families with l2h1 at t2); class A learning curve 50-400 samples with slope -0.85 (4 parameters); the V4 families have 8 (smooth) and 11 (steep) parameters.",
+ "protocol": "Families: the six V4 manufactured families (MS_B/D/G smooth and steep). Data: 1,000 new training samples per family (Latin hypercube, seed 10), solved independently at the V4 training levels t1 = reference/2 and t2 = reference (same parameters); samples that fail are excluded and listed (a model needs >= 90% of the requested samples). Test (six levels, ref/8 ... 4 ref), validation (25) and OOD sets (strain, wavenumber): round V4's stored sets, unchanged. Models: deeponet and transolver_film with round-Z configurations (round_ng.CFG), losses l2 and l2h1, training levels t1 and t2, 400 epochs (as V4; 10x the optimiser steps with 10x the data), validation H1 every 10 epochs with snapshots; seeds 0, 1, 2 with 1,000 samples (144 models), seeds 1, 2 with V4's 100-sample sets (96 models; V4 itself is seed 0). Every prediction is evaluated against the exact manufactured field (round_v4 procedure). Jobs: vbdata[1-6] (Batch72, one family each), vb[1-36] (BatchGPU, family x architecture x seed, 4 models with 1,000 samples + for seeds 1, 2 the 4 with 100).",
+ "hypotheses_and_predictions": {
+  "VB1_data_smooth": {
+   "statement": "On the smooth families, the exact-field L2 test error at the training level with 1,000 samples is at most half the error with 100 samples (same family, architecture, loss, level and seed) in at least 2/3 of the pairs.",
+   "prediction": true
+  },
+  "VB2_data_steep": {
+   "statement": "The same on the steep families (11 parameters).",
+   "prediction": false
+  },
+  "VB3_seed_spread": {
+   "statement": "With 1,000 samples, the largest over the three seeds of the test L2 error at the training level is at most 1.25 times the smallest, in at least 2/3 of the (family, architecture, loss, level) cases.",
+   "prediction": true
+  },
+  "VB4_film_better": {
+   "statement": "With 1,000 samples and the l2h1 loss, transolver_film has a lower test L2 error than deeponet at the training level in at least 2/3 of the (family, level, seed) cases.",
+   "prediction": true
+  },
+  "VB5_sobolev_H1": {
+   "statement": "With 1,000 samples, the l2h1 model's test H1 error at the training level is below the l2 model's (same family, architecture, level, seed) in at least 2/3 of the pairs (replication of V3).",
+   "prediction": true
+  },
+  "VB6_coarser": {
+   "statement": "With 1,000 samples, the test L2 error at 1/4 of the training level is at least twice the error at the training level in at least 2/3 of the models (replication of V2, which was 0/48 at 100 samples).",
+   "prediction": false
+  },
+  "VB7_ood_strain": {
+   "statement": "With 1,000 samples, models trained at t2 have a strain-OOD L2 error at least twice their in-distribution test error in at least 2/3 of the models (replication of V6, 1/24 at 100 samples).",
+   "prediction": true
+  },
+  "VB8_es_accuracy": {
+   "statement": "With 1,000 samples, validation-H1 early stopping (patience 50 epochs, best checkpoint) gives a test H1 error within 5% of the full-budget final model in at least 2/3 of the models (replication of V5a, 46/72 at 100 samples).",
+   "prediction": true
+  }
+ },
+ "min_models_1000": 96,
+ "scoring": "round_vb.score(); diverged models are excluded; every hypothesis is INCONCLUSIVE when fewer than 96 of the 144 1,000-sample models finished; the 100-sample models of seed 0 are round V4's. Anything changed after a result is seen is reported as post hoc."
+}
