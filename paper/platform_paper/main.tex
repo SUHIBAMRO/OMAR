@@ -109,7 +109,7 @@ geometry (Section~\ref{sec:res-mms});
 \item an item-by-item assessment against the group standard (Section~\ref{sec:res-standard}).
 \end{enumerate}
 All predictions were registered with a time stamp before the data of the corresponding study existed; changes
-after a result was seen are labelled post hoc. Of 103 predictions scored so far, 66 were confirmed, 34 refuted
+after a result was seen are labelled post hoc. Of 103 predictions scored so far, 65 were confirmed, 35 refuted
 and 3 are inconclusive (\ref{app:predictions}).
 
 %% ============================================================================================
@@ -791,14 +791,14 @@ Table~\ref{tab:v4} reports the status of the 14 items of the minimum bar, checke
 results. Round V4 closed most of the open items with 72 models (DeepONet and Transolver-FiLM, $L^2$ and $H^1$ loss,
 trained at two levels and on both) on six manufactured families, evaluated against the exact field at six levels from
 a quarter to four times the training level and on two out-of-distribution sets; 13 predictions were registered and
-7 confirmed. DeepONet's error was the same at every inference level (24 of 24 models within 10\%), Transolver-FiLM's
-changed by a few per cent. Because the operators' own error on these families (12--40\%) is far larger than the
+6 confirmed. DeepONet's error was the same at every inference level (24 of 24 models within 10\%), Transolver-FiLM's
+changed by a few per cent. Because the operators' own error on these families (11--39\% at the training level) is far larger than the
 discretisation error, a four times coarser inference mesh did not double the error in any of 48 models (predicted to
 double), and training on both levels was never better than the best single level (0 of 24). The $H^1$ loss lowered
 the $H^1$ error in 36 of 36 pairs. Early stopping on the validation $H^1$ error (patience 50 epochs) stopped by
 epoch 300 in 42 of 72 models but stayed within 5\% of the full-budget error in only 46 of 72; the median stopping epoch
-was 80, 260 and 400 for a patience of 20, 50 and 100. Out of distribution, larger strains raised the error 1.4 to 1.8
-times (twice in 1 of 24 models) and higher wavenumbers up to five times (twice or more in 12 of 24); the reference
+was 80, 260 and 400 for a patience of 20, 50 and 100. Out of distribution, larger strains raised the error 1.1 to 2.2
+times (at least twice in 1 of 24 models) and higher wavenumbers 1.3 to 6.5 times (at least twice in 12 of 24); the reference
 solver itself stayed within twice its in-distribution error in only 5 of 12 (family, set) cases. On an A100 (classes
 B, C and F, levels 32 and 64) the throughput-optimal batch of the operators shrank at the finer level in 5 of 6 cases;
 at batches that fit in the finite-element solver's peak memory (3.5--6.0~GB at its best batch of 32) both operators
@@ -894,10 +894,10 @@ Refinement at a re-entrant corner & 4 & 3 & 1 & 0 \\
 GPU timing and cuDSS claim & 6 & 5 & 1 & 0 \\
 Manufactured solutions, 2D & 5 & 3 & 2 & 0 \\
 Manufactured solutions, 3D & 5 & 2 & 3 & 0 \\
-Group standard (round V4) & 13 & 7 & 6 & 0 \\
+Group standard (round V4) & 13 & 6 & 7 & 0 \\
 Physics-informed training (round PH) & 4 & 2 & 2 & 0 \\
 \midrule
-Total & 103 & 66 & 34 & 3 \\
+Total & 103 & 65 & 35 & 3 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
