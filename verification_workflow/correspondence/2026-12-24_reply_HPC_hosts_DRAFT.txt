@@ -1,0 +1,16 @@
+DRAFT (Omar sends it himself, if he wants to reply at all)
+
+To: Henning Schwanbeck (HPC, TU Ilmenau)
+Subject: Re: GPU-Jobs
+
+Sehr geehrter Herr Schwanbeck,
+
+vielen Dank für die Erklärung. Wir rechnen nicht auf der GPU der interaktiven Session; alle Rechnungen laufen als
+Batchjobs. Die Hostangaben in unseren Jobskripten entfernen wir. Sie standen dort, weil das Python-Paket gmsh auf
+einigen GPU-Knoten libGLU.so.1 nicht laden kann (z. B. makalu95 am 20.12.); unsere Jobs prüfen das jetzt beim Start
+und werden sonst automatisch auf einem anderen Knoten neu eingereiht.
+
+Falls es möglich ist, libGLU (mesa-libGLU) auf allen GPU-Knoten bereitzustellen, wäre uns damit sehr geholfen.
+
+Mit freundlichen Grüßen
+Omar Amro
