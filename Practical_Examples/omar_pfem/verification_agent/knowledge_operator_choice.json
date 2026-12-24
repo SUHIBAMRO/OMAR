@@ -1,0 +1,548 @@
+{
+ "note": "Exploratory, post hoc (written after the round-NG results were seen; reconstructed 24 Dec 2026 for the number\naudit because the first computation was not stored): choose the architecture and predict Transolver-FiLM's error\n(H1 loss, seed-averaged) for the 24 round-NG classes from the three nearest hand-made classes in the memory's\nfeature space, and compare with a prediction by the median over all hand-made classes.",
+ "classes": 24,
+ "rel_H1": {
+  "within_2x_nearest": 23,
+  "within_2x_median": 20,
+  "gmean_pred_over_actual": 1.3041996560122628,
+  "median_pred_over_actual": 1.357571639352014,
+  "rows": [
+   {
+    "class": "X077_generated",
+    "near": [
+     "F_nh_notched_bar",
+     "G_nh_stepped_plate",
+     "H_nh_beam_hole"
+    ],
+    "pred": 0.008153938315624705,
+    "median_pred": 0.008726604127378457,
+    "actual": 0.012082883027211253
+   },
+   {
+    "class": "X085_generated",
+    "near": [
+     "D_nh_two_holes",
+     "H_nh_beam_hole",
+     "G_nh_stepped_plate"
+    ],
+    "pred": 0.009347266739875086,
+    "median_pred": 0.008726604127378457,
+    "actual": 0.007664657522544351
+   },
+   {
+    "class": "X100_generated",
+    "near": [
+     "G_nh_stepped_plate",
+     "F_nh_notched_bar",
+     "C_nh_l_bracket"
+    ],
+    "pred": 0.00944885513537351,
+    "median_pred": 0.008726604127378457,
+    "actual": 0.009798040177101206
+   },
+   {
+    "class": "X105_generated",
+    "near": [
+     "F_nh_notched_bar",
+     "G_nh_stepped_plate",
+     "C_nh_l_bracket"
+    ],
+    "pred": 0.00944885513537351,
+    "median_pred": 0.008726604127378457,
+    "actual": 0.010819321354282985
+   },
+   {
+    "class": "X1076_generated",
+    "near": [
+     "F_nh_notched_bar",
+     "G_nh_stepped_plate",
+     "C_nh_l_bracket"
+    ],
+    "pred": 0.00944885513537351,
+    "median_pred": 0.008726604127378457,
+    "actual": 0.009448386909594729
+   },
+   {
+    "class": "X1102_generated",
+    "near": [
+     "F_nh_notched_bar",
+     "G_nh_stepped_plate",
+     "C_nh_l_bracket"
+    ],
+    "pred": 0.00944885513537351,
+    "median_pred": 0.008726604127378457,
+    "actual": 0.010715130887333548
+   },
+   {
+    "class": "X198_generated",
+    "near": [
+     "H_nh_beam_hole",
+     "B_nh_cook",
+     "D_nh_two_holes"
+    ],
+    "pred": 0.007440648243007791,
+    "median_pred": 0.008726604127378457,
+    "actual": 0.004043238450488945
+   },
+   {
+    "class": "X229_generated",
+    "near": [
+     "D_nh_two_holes",
+     "H_nh_beam_hole",
+     "G_nh_stepped_plate"
+    ],
+    "pred": 0.009347266739875086,
+    "median_pred": 0.008726604127378457,
+    "actual": 0.004812578128222168
+   },
+   {
+    "class": "X254_generated",
+    "near": [
+     "H_nh_beam_hole",
+     "D_nh_two_holes",
+     "G_nh_stepped_plate"
+    ],
+    "pred": 0.009347266739875086,
+    "median_pred": 0.008726604127378457,
+    "actual": 0.0062497814328835236
+   },
+   {
+    "class": "X319_generated",
+    "near": [
+     "H_nh_beam_hole",
+     "B_nh_cook",
+     "D_nh_two_holes"
+    ],
+    "pred": 0.007440648243007791,
+    "median_pred": 0.008726604127378457,
+    "actual": 0.0037501092079304027
+   },
+   {
+    "class": "X355_generated",
+    "near": [
+     "H_nh_beam_hole",
+     "B_nh_cook",
+     "D_nh_two_holes"
+    ],
+    "pred": 0.007440648243007791,
+    "median_pred": 0.008726604127378457,
+    "actual": 0.003990875556852017
+   },
+   {
+    "class": "X375_generated",
+    "near": [
+     "D_nh_two_holes",
+     "H_nh_beam_hole",
+     "G_nh_stepped_plate"
+    ],
+    "pred": 0.009347266739875086,
+    "median_pred": 0.008726604127378457,
+    "actual": 0.004507772875013442
+   },
+   {
+    "class": "X378_generated",
+    "near": [
+     "F_nh_notched_bar",
+     "C_nh_l_bracket",
+     "G_nh_stepped_plate"
+    ],
+    "pred": 0.00944885513537351,
+    "median_pred": 0.008726604127378457,
+    "actual": 0.0051253286946391615
+   },
+   {
+    "class": "X420_generated",
+    "near": [
+     "D_nh_two_holes",
+     "H_nh_beam_hole",
+     "G_nh_stepped_plate"
+    ],
+    "pred": 0.009347266739875086,
+    "median_pred": 0.008726604127378457,
+    "actual": 0.004767828227672969
+   },
+   {
+    "class": "X651_generated",
+    "near": [
+     "F_nh_notched_bar",
+     "G_nh_stepped_plate",
+     "C_nh_l_bracket"
+    ],
+    "pred": 0.00944885513537351,
+    "median_pred": 0.008726604127378457,
+    "actual": 0.00888672081761175
+   },
+   {
+    "class": "X730_generated",
+    "near": [
+     "F_nh_notched_bar",
+     "G_nh_stepped_plate",
+     "H_nh_beam_hole"
+    ],
+    "pred": 0.008153938315624705,
+    "median_pred": 0.008726604127378457,
+    "actual": 0.009920009700741953
+   },
+   {
+    "class": "X748_generated",
+    "near": [
+     "H_nh_beam_hole",
+     "B_nh_cook",
+     "D_nh_two_holes"
+    ],
+    "pred": 0.007440648243007791,
+    "median_pred": 0.008726604127378457,
+    "actual": 0.004783296621724775
+   },
+   {
+    "class": "X762_generated",
+    "near": [
+     "F_nh_notched_bar",
+     "G_nh_stepped_plate",
+     "C_nh_l_bracket"
+    ],
+    "pred": 0.00944885513537351,
+    "median_pred": 0.008726604127378457,
+    "actual": 0.008491274916803055
+   },
+   {
+    "class": "X812_generated",
+    "near": [
+     "D_nh_two_holes",
+     "H_nh_beam_hole",
+     "G_nh_stepped_plate"
+    ],
+    "pred": 0.009347266739875086,
+    "median_pred": 0.008726604127378457,
+    "actual": 0.005321701612672945
+   },
+   {
+    "class": "X908_generated",
+    "near": [
+     "H_nh_beam_hole",
+     "B_nh_cook",
+     "D_nh_two_holes"
+    ],
+    "pred": 0.007440648243007791,
+    "median_pred": 0.008726604127378457,
+    "actual": 0.0037756394288386433
+   },
+   {
+    "class": "X950_generated",
+    "near": [
+     "F_nh_notched_bar",
+     "G_nh_stepped_plate",
+     "C_nh_l_bracket"
+    ],
+    "pred": 0.00944885513537351,
+    "median_pred": 0.008726604127378457,
+    "actual": 0.009339422685653244
+   },
+   {
+    "class": "X965_generated",
+    "near": [
+     "D_nh_two_holes",
+     "G_nh_stepped_plate",
+     "H_nh_beam_hole"
+    ],
+    "pred": 0.009347266739875086,
+    "median_pred": 0.008726604127378457,
+    "actual": 0.005434870579310983
+   },
+   {
+    "class": "X987_generated",
+    "near": [
+     "F_nh_notched_bar",
+     "G_nh_stepped_plate",
+     "C_nh_l_bracket"
+    ],
+    "pred": 0.00944885513537351,
+    "median_pred": 0.008726604127378457,
+    "actual": 0.011266030564618532
+   },
+   {
+    "class": "X992_generated",
+    "near": [
+     "G_nh_stepped_plate",
+     "F_nh_notched_bar",
+     "C_nh_l_bracket"
+    ],
+    "pred": 0.00944885513537351,
+    "median_pred": 0.008726604127378457,
+    "actual": 0.011153057400350523
+   }
+  ]
+ },
+ "rel_L2": {
+  "within_2x_nearest": 22,
+  "within_2x_median": 23,
+  "gmean_pred_over_actual": 1.4943751206787137,
+  "median_pred_over_actual": 1.4387443717666266,
+  "rows": [
+   {
+    "class": "X077_generated",
+    "near": [
+     "F_nh_notched_bar",
+     "G_nh_stepped_plate",
+     "H_nh_beam_hole"
+    ],
+    "pred": 0.002677168611352536,
+    "median_pred": 0.002730152941802548,
+    "actual": 0.0022231931466361217
+   },
+   {
+    "class": "X085_generated",
+    "near": [
+     "D_nh_two_holes",
+     "H_nh_beam_hole",
+     "G_nh_stepped_plate"
+    ],
+    "pred": 0.002947661896069044,
+    "median_pred": 0.002730152941802548,
+    "actual": 0.0011716800249027275
+   },
+   {
+    "class": "X100_generated",
+    "near": [
+     "G_nh_stepped_plate",
+     "F_nh_notched_bar",
+     "C_nh_l_bracket"
+    ],
+    "pred": 0.0034148078713608187,
+    "median_pred": 0.002730152941802548,
+    "actual": 0.0025074591884482666
+   },
+   {
+    "class": "X105_generated",
+    "near": [
+     "F_nh_notched_bar",
+     "G_nh_stepped_plate",
+     "C_nh_l_bracket"
+    ],
+    "pred": 0.0034148078713608187,
+    "median_pred": 0.002730152941802548,
+    "actual": 0.002126447841414326
+   },
+   {
+    "class": "X1076_generated",
+    "near": [
+     "F_nh_notched_bar",
+     "G_nh_stepped_plate",
+     "C_nh_l_bracket"
+    ],
+    "pred": 0.0034148078713608187,
+    "median_pred": 0.002730152941802548,
+    "actual": 0.0016883002729452274
+   },
+   {
+    "class": "X1102_generated",
+    "near": [
+     "F_nh_notched_bar",
+     "G_nh_stepped_plate",
+     "C_nh_l_bracket"
+    ],
+    "pred": 0.0034148078713608187,
+    "median_pred": 0.002730152941802548,
+    "actual": 0.0021684992211550265
+   },
+   {
+    "class": "X198_generated",
+    "near": [
+     "H_nh_beam_hole",
+     "B_nh_cook",
+     "D_nh_two_holes"
+    ],
+    "pred": 0.002650809746326784,
+    "median_pred": 0.002730152941802548,
+    "actual": 0.0024478325148790583
+   },
+   {
+    "class": "X229_generated",
+    "near": [
+     "D_nh_two_holes",
+     "H_nh_beam_hole",
+     "G_nh_stepped_plate"
+    ],
+    "pred": 0.002947661896069044,
+    "median_pred": 0.002730152941802548,
+    "actual": 0.0024366587744072974
+   },
+   {
+    "class": "X254_generated",
+    "near": [
+     "H_nh_beam_hole",
+     "D_nh_two_holes",
+     "G_nh_stepped_plate"
+    ],
+    "pred": 0.002947661896069044,
+    "median_pred": 0.002730152941802548,
+    "actual": 0.0022484388745126825
+   },
+   {
+    "class": "X319_generated",
+    "near": [
+     "H_nh_beam_hole",
+     "B_nh_cook",
+     "D_nh_two_holes"
+    ],
+    "pred": 0.002650809746326784,
+    "median_pred": 0.002730152941802548,
+    "actual": 0.0019724042995070924
+   },
+   {
+    "class": "X355_generated",
+    "near": [
+     "H_nh_beam_hole",
+     "B_nh_cook",
+     "D_nh_two_holes"
+    ],
+    "pred": 0.002650809746326784,
+    "median_pred": 0.002730152941802548,
+    "actual": 0.0015711768397958484
+   },
+   {
+    "class": "X375_generated",
+    "near": [
+     "D_nh_two_holes",
+     "H_nh_beam_hole",
+     "G_nh_stepped_plate"
+    ],
+    "pred": 0.002947661896069044,
+    "median_pred": 0.002730152941802548,
+    "actual": 0.002035679006354661
+   },
+   {
+    "class": "X378_generated",
+    "near": [
+     "F_nh_notched_bar",
+     "C_nh_l_bracket",
+     "G_nh_stepped_plate"
+    ],
+    "pred": 0.0034148078713608187,
+    "median_pred": 0.002730152941802548,
+    "actual": 0.0018312218464523217
+   },
+   {
+    "class": "X420_generated",
+    "near": [
+     "D_nh_two_holes",
+     "H_nh_beam_hole",
+     "G_nh_stepped_plate"
+    ],
+    "pred": 0.002947661896069044,
+    "median_pred": 0.002730152941802548,
+    "actual": 0.0019358333910399587
+   },
+   {
+    "class": "X651_generated",
+    "near": [
+     "F_nh_notched_bar",
+     "G_nh_stepped_plate",
+     "C_nh_l_bracket"
+    ],
+    "pred": 0.0034148078713608187,
+    "median_pred": 0.002730152941802548,
+    "actual": 0.002388830520884238
+   },
+   {
+    "class": "X730_generated",
+    "near": [
+     "F_nh_notched_bar",
+     "G_nh_stepped_plate",
+     "H_nh_beam_hole"
+    ],
+    "pred": 0.002677168611352536,
+    "median_pred": 0.002730152941802548,
+    "actual": 0.0016827983599519373
+   },
+   {
+    "class": "X748_generated",
+    "near": [
+     "H_nh_beam_hole",
+     "B_nh_cook",
+     "D_nh_two_holes"
+    ],
+    "pred": 0.002650809746326784,
+    "median_pred": 0.002730152941802548,
+    "actual": 0.002348338971271407
+   },
+   {
+    "class": "X762_generated",
+    "near": [
+     "F_nh_notched_bar",
+     "G_nh_stepped_plate",
+     "C_nh_l_bracket"
+    ],
+    "pred": 0.0034148078713608187,
+    "median_pred": 0.002730152941802548,
+    "actual": 0.0018407066495708078
+   },
+   {
+    "class": "X812_generated",
+    "near": [
+     "D_nh_two_holes",
+     "H_nh_beam_hole",
+     "G_nh_stepped_plate"
+    ],
+    "pred": 0.002947661896069044,
+    "median_pred": 0.002730152941802548,
+    "actual": 0.0015553891421291278
+   },
+   {
+    "class": "X908_generated",
+    "near": [
+     "H_nh_beam_hole",
+     "B_nh_cook",
+     "D_nh_two_holes"
+    ],
+    "pred": 0.002650809746326784,
+    "median_pred": 0.002730152941802548,
+    "actual": 0.0018559794525800169
+   },
+   {
+    "class": "X950_generated",
+    "near": [
+     "F_nh_notched_bar",
+     "G_nh_stepped_plate",
+     "C_nh_l_bracket"
+    ],
+    "pred": 0.0034148078713608187,
+    "median_pred": 0.002730152941802548,
+    "actual": 0.0025839503105660067
+   },
+   {
+    "class": "X965_generated",
+    "near": [
+     "D_nh_two_holes",
+     "G_nh_stepped_plate",
+     "H_nh_beam_hole"
+    ],
+    "pred": 0.002947661896069044,
+    "median_pred": 0.002730152941802548,
+    "actual": 0.0015621270982613723
+   },
+   {
+    "class": "X987_generated",
+    "near": [
+     "F_nh_notched_bar",
+     "G_nh_stepped_plate",
+     "C_nh_l_bracket"
+    ],
+    "pred": 0.0034148078713608187,
+    "median_pred": 0.002730152941802548,
+    "actual": 0.0024445957787210546
+   },
+   {
+    "class": "X992_generated",
+    "near": [
+     "G_nh_stepped_plate",
+     "F_nh_notched_bar",
+     "C_nh_l_bracket"
+    ],
+    "pred": 0.0034148078713608187,
+    "median_pred": 0.002730152941802548,
+    "actual": 0.0033678786813697717
+   }
+  ]
+ }
+}
