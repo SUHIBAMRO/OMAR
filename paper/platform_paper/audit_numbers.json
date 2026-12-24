@@ -496,5 +496,389 @@
   "expected_text": "larger stress and\nlocal von Mises errors than finite-element level 2 on every class",
   "ok": true,
   "note": "112 of 112 models"
+ },
+ {
+  "id": "res.femvsno",
+  "expected_text": "it matches\nlevels 3 to 8 depending on the class, in stress between level 2 (L-bracket) and beyond level 8 (Cook panel, two holes, square hole)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "res.meshdep",
+  "expected_text": "changed their error by less than 10\\% on 7 or 8 of 8 classes",
+  "ok": true,
+  "note": "[8, 8, 7]"
+ },
+ {
+  "id": "res.meshdep.tr",
+  "expected_text": "every Transolver variant by\n36--344\\% (median)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "res.meshdep.train",
+  "expected_text": "DeepONet stays within 10\\% on 8 of 8 classes;\nTransolver-FiLM loses 225\\% (median)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "res.costs",
+  "expected_text": "pays off only after 46,000 to 630,000 queries\nper hand-made class when both solve one query at a time. Against batched finite-element queries the break-even is\n1.0 to 3.7 times larger",
+  "ok": true,
+  "note": "never pays off against batches on: ['E_nh_square_hole']"
+ },
+ {
+  "id": "res.costs.nf",
+  "expected_text": "On 5 of 8 classes its strain energy and reaction are not finite on part of the test\nsamples (2--100\\%; inverted elements)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "res.costs.T5T6",
+  "expected_text": "lowers DeepONet's\nbreak-even 3.3 to 17 times but Transolver-FiLM's only 1.3 to 4.0 times",
+  "ok": true,
+  "note": "T5 falls 2x on 8/8, T6 on 4/8 (ranges from the T5/T6 detail)"
+ },
+ {
+  "id": "tab.3d.T1_plate_hole_tension",
+  "expected_text": "Plate with hole & $1.1\\times10^{-3}$ (MGN-T) & $1.3\\times10^{-3}$ & 2.6\\% / 6.0\\%",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "tab.3d.C2_cube_spherical_cavity",
+  "expected_text": "Cube with cavity & $3.2\\times10^{-3}$ (FiLM) & $3.2\\times10^{-3}$ & 1.0\\% / 3.1\\%",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "tab.3d.C3_twisted_cuboid",
+  "expected_text": "Twisted cuboid & $2.6\\times10^{-3}$ (FiLM) & $2.6\\times10^{-3}$ & 5.0\\% / 16\\%",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "tab.3d.C4_hollow_sphere_pressure",
+  "expected_text": "Hollow sphere & $2.6\\times10^{-3}$ (MGN-T) & $2.8\\times10^{-3}$ & 4.3\\% / 4.8\\%",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "tab.3d.C5_grooved_shaft",
+  "expected_text": "Grooved shaft & $1.9\\times10^{-3}$ (DeepONet-FF) & $2.1\\times10^{-3}$ & 5.4\\% / 11\\%",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "tab.3d.C6_L_bracket_bolt",
+  "expected_text": "L-bracket & $2.5\\times10^{-3}$ (DeepONet-FF) & $2.6\\times10^{-3}$ & 22\\% / 56\\%",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "res.3d.film",
+  "expected_text": "Transolver-FiLM's was 0.13--0.32\\%",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "res.ph.phys",
+  "expected_text": "test $L^2$ errors of 0.37--5.0\\%, within twice the data-only error in 3 of 8 cases\n(0.7 to 9.3 times)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "res.ph.h1",
+  "expected_text": "lowered the $H^1$ error 3 to 16 times in 8 of 8 cases",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "res.ph.hyb",
+  "expected_text": "(hybrid $H^1$ error 0.83 to 2.0 times the $H^1$ loss's, lower in 1 of 8)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "res.ph.inv",
+  "expected_text": "in 23 to 25 of 25 test samples in every physics-only case and in 20 to 25\nwith the data-only $L^2$ loss, whereas the $H^1$ loss reduced this to 0 to 17 (none on D and G)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "res.ph.res",
+  "expected_text": "($|R|/|f|\\le 3\\times10^{-11}$)",
+  "ok": true,
+  "note": "max label residual 2.82e-11"
+ },
+ {
+  "id": "tab.mms.usable",
+  "expected_text": "Usable families, 2D / 3D & 28 / 12 & 32 / 12",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "tab.mms.excl",
+  "expected_text": "Excluded samples, 2D / 3D & 817 of 3,840 / 110 of 1,440 & 8 / 2",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "tab.mms.ref2d",
+  "expected_text": "$2.5\\times10^{-6}$--$1.9\\times10^{-4}$ & $7.4\\times10^{-6}$--$1.9\\times10^{-4}$",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "tab.mms.ref3d",
+  "expected_text": "$1.1\\times10^{-2}$--$0.30$ & $4.1\\times10^{-3}$--$2.8\\times10^{-2}$",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "tab.mms.film2d",
+  "expected_text": "Transolver-FiLM vs exact, 2D (median) & 8--69\\% (21\\%) & 8--33\\% (17\\%)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "tab.mms.don2d",
+  "expected_text": "DeepONet vs exact, 2D (median) & 17--100\\% (29\\%) & 17--40\\% (27\\%)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "tab.mms.film3d",
+  "expected_text": "Transolver-FiLM vs exact, 3D (median) & 10--32\\% (11.5\\%) & 10--22\\% (11\\%)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "tab.mms.be3d",
+  "expected_text": "Break-even in 3D, queries & 790--35,000 & 2,900--26,000",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "abs.mms",
+  "expected_text": "accurate\nto $7\\times10^{-6}$--$2\\times10^{-4}$ in 2D, while the operators do not generalise beyond 8--33\\% error",
+  "ok": true,
+  "note": "ref 7.35e-06-1.92e-04"
+ },
+ {
+  "id": "res.mms.cases",
+  "expected_text": "in all 128 2D cases (within 5\\%) and, after the rerun, in all 48 3D cases (within 10\\%)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "res.mms.npar",
+  "expected_text": "families with seven to eleven parameters",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "res.mms.loss",
+  "expected_text": "(final training loss about\n1.7\\% for Transolver-FiLM and 5\\% for DeepONet)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "res.mms.four",
+  "expected_text": "smoothly on four parameters",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "res.mms.branch",
+  "expected_text": "175 of 175 stored test samples are\nreproduced to $2\\times10^{-11}$ with 16 instead of 4 load steps",
+  "ok": true,
+  "note": "max diff 2.012e-11"
+ },
+ {
+  "id": "res.v4.pred",
+  "expected_text": "13 predictions were registered and\n6 confirmed",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "res.v4.don",
+  "expected_text": "(24 of 24 models within 10\\%), Transolver-FiLM's within 10\\% in 15 of 24",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "res.v4.err",
+  "expected_text": "(11--39\\% at the training level)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "res.v4.counts",
+  "expected_text": "did not double the error in any of 48 models",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "res.v4.mix",
+  "expected_text": "best single level (0 of 24)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "res.v4.h1",
+  "expected_text": "the $H^1$ error in 36 of 36 pairs",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "res.v4.es",
+  "expected_text": "epoch 300 in 42 of 72 models but stayed within 5\\% of the full-budget error in only 46 of 72",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "res.v4.esmed",
+  "expected_text": "was 80, 260 and 400 for a patience",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "res.v4.ood",
+  "expected_text": "larger strains raised the error 1.1 to 2.2\ntimes (at least twice in 1 of 24 models) and higher wavenumbers 1.3 to 6.5 times (at least twice in 12 of 24)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "res.v4.fem",
+  "expected_text": "in only 5 of 12 (family, set) cases",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "res.v4.batch",
+  "expected_text": "shrank at the finer level in 5 of 6 cases",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "res.v4.mem",
+  "expected_text": "(3.4--5.8~GiB at its largest batch, 32)",
+  "ok": true,
+  "note": "peak GB [3.44, 5.85, 5.03] (1024 MB per GB)"
+ },
+ {
+  "id": "res.v4.thr",
+  "expected_text": "(6--29 samples per second at level 32) in 6 of 6 cases",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "res.v4.fp16",
+  "expected_text": "by at most $8.3\\times10^{-4}$ but Transolver-FiLM's by $1.4$--$2.2\\times10^{-3}$ at level 32",
+  "ok": true,
+  "note": "FiLM level 64: [nan, nan, nan]"
+ },
+ {
+  "id": "tab.bs.G_nh_stepped_plate deeponet",
+  "expected_text": "G & DeepONet & 1.33 & 0.89 & 0.67 & 0.54$^b$ & 0.51 \\\\",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "tab.bs.G_nh_stepped_plate transolver_film",
+  "expected_text": "G & Transolver-FiLM & 0.31 & 0.22 & 0.21 & 0.22 & 0.22 \\\\",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "tab.bs.E_nh_square_hole deeponet",
+  "expected_text": "E & DeepONet & 1.66 & 0.65 & 0.54 & 0.44 & 0.37 \\\\",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "tab.bs.E_nh_square_hole transolver_film",
+  "expected_text": "E & Transolver-FiLM & 0.28 & 0.20 & 0.17 & 0.15 & 0.19 \\\\",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "res.bs.models",
+  "expected_text": "With 70 of the 72\nmodels finished",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "res.bs.don",
+  "expected_text": "DeepONet improves up to batch 16 (2.6 and 4.4 times lower error\nthan batch 1)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "res.bs.samples",
+  "expected_text": "batch 16 was worse than the default\nin 8 of 8 cases",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "res.bs.thr",
+  "expected_text": "batch 16 processed 2.2 to 2.4 times more samples per\nsecond than batch 1 for DeepONet and 2.9 to 6.4 times for Transolver-FiLM",
+  "ok": true,
+  "note": "hosts {'makalu96'}"
+ },
+ {
+  "id": "res.bs.mem",
+  "expected_text": "the peak training memory was 10.4~GiB",
+  "ok": true,
+  "note": "E_nh_square_hole transolver_film b16"
+ },
+ {
+  "id": "res.bs.dofs",
+  "expected_text": "G (3,200--3,800 degrees of freedom per sample) and E (26,000--31,000)",
+  "ok": true,
+  "note": "{'G_nh_stepped_plate': (3202, 3768), 'E_nh_square_hole': (26082, 30882)}"
+ },
+ {
+  "id": "abs.scale",
+  "expected_text": "Verified data exist\nfor 910 classes, 400 of them with 1,200 problems each; 6,156 generated classes have been through the agentic loop\n(4,992 verified)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "abs.fem",
+  "expected_text": "is 21 to 191 times faster than the reference\nsolver",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "abs.kinn",
+  "expected_text": "was 370 to 42,000 times slower than the finite-element solver",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "disc.third",
+  "expected_text": "a third of all\npredictions were refuted",
+  "ok": true,
+  "note": "35 of 103 = 34%"
+ },
+ {
+  "id": "disc.growth",
+  "expected_text": "grows 2.7 to 11.6 times",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "disc.ng",
+  "expected_text": "displacement errors of 0.12--0.34\\% and, with a Sobolev loss, stress errors that finite elements match only at level 6\nor finer (23 of 24 random classes)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "disc.lim3d",
+  "expected_text": "the 3D references reach 0.4--2.8\\% in $H^1$",
+  "ok": true,
+  "note": ""
  }
 ]

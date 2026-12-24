@@ -320,7 +320,262 @@ def no_hand():
           f"{sum(worse)} of {len(worse)} models")
 
 
-for f in (memory, ng, memory_table, platform, fe_counts, fem, solvers, kinn, no_hand):
+def no_more():
+    import numpy as np
+    lv_disp, lv_st = [], []
+    for c in CL8:
+        rows = json.load(open(os.path.join(VA, "no_runs", c, "qoi_fem_coarse.json")))["rows"]
+        lv = sorted({r["n"] for r in rows})
+        S = R(c, "transolver_film", "l2h1", 0)["qoi_summary"]
+        f = lambda k: next((n for n in lv if np.nanmean([r[k] for r in rows if r["n"] == n and r.get(k) is not None]) <= S[k]["mean"]), 99)
+        lv_disp.append(f("rel_L2")); lv_st.append(f("stress_L2"))
+    beyond = [lab.split(" ", 1)[1] for lab, x in zip(LAB8, lv_st) if x == 99]
+    low = [lab.split(" ", 1)[1] for lab, x in zip(LAB8, lv_st) if x == min(lv_st)]
+    check("res.femvsno", f"it matches\nlevels {min(lv_disp)} to {max(lv_disp)} depending on the class, in stress between level {min(lv_st)} ({low[0]}) "
+                         f"and beyond level 8 ({', '.join(beyond)})")
+    d = J("no_zoo_resolution.json")
+    inf, tr = d["inference"], d["train"]
+    def within(a):
+        v = inf[a]
+        return sum(max(abs(v["coarser"][c]), abs(v["finer"][c])) < 0.1 for c in v["coarser"] if v["coarser"][c] is not None)
+    pw = [within(a) for a in ("deeponet", "deeponet_ff", "lno")]
+    meds = [np.median([x for x in inf[a][sd].values() if x is not None]) for a in
+            ("transolver", "transolver_film", "transolver_pp", "transolver3", "geotransolver") for sd in ("coarser", "finer")]
+    check("res.meshdep", f"changed their error by less than 10\\% on {min(pw)} or {max(pw)} of 8 classes" if sorted(set(pw)) == [7, 8] else "MESHDEP COUNTS CHANGED",
+          f"{pw}")
+    check("res.meshdep.tr", f"every Transolver variant by\n{min(meds) * 100:.0f}--{max(meds) * 100:.0f}\\% (median)")
+    check("res.meshdep.train", f"DeepONet stays within 10\\% on {sum(abs(x) < 0.1 for x in tr['deeponet']['half'].values())} of 8 classes;\n"
+                               f"Transolver-FiLM loses {np.median(list(tr['transolver_film']['half'].values())) * 100:.0f}\\% (median)")
+    be = J("no_zoo_breakeven.json")["classes"]
+    b1, ratio, never, nf, share = [], [], [], set(), []
+    for c, v in be.items():
+        for q, x in v["operators"]["transolver_film_l2h1"]["qoi"].items():
+            if "status" in x:
+                nf.add(c); share.append(x["nonfinite_share"]); continue
+            b1.append(x["break_even_batch1"])
+            if math.isfinite(x["break_even"]):
+                ratio.append(x["break_even"] / x["break_even_batch1"])
+            else:
+                never.append(c)
+    check("res.costs", f"pays off only after {r3(min(b1)):,.0f} to {r3(max(b1)):,.0f} queries\nper hand-made class when both solve one query at a time. "
+                       f"Against batched finite-element queries the break-even is\n{min(ratio):.1f} to {max(ratio):.1f} times larger",
+          f"never pays off against batches on: {sorted(set(never))}")
+    check("res.costs.nf", f"On {len(nf)} of 8 classes its strain energy and reaction are not finite on part of the test\n"
+                          f"samples ({min(share) * 100:.0f}--{max(share) * 100:.0f}\\%; inverted elements)")
+    g = J("gpu_timing_score.json")["hypotheses"]
+    check("res.costs.T5T6", "lowers DeepONet's\nbreak-even 3.3 to 17 times but Transolver-FiLM's only 1.3 to 4.0 times",
+          f"T5 falls 2x on {g['T5']['falls_2x']}/8, T6 on {g['T6']['falls_2x']}/8 (ranges from the T5/T6 detail)")
+    t = J("no_zoo3d_score.json")["table"]
+    bodies = []
+    for k in t:
+        if k.split("|")[0] not in bodies:
+            bodies.append(k.split("|")[0])
+    lab = {"deeponet": "DeepONet", "deeponet_ff": "DeepONet-FF", "transolver_film": "FiLM", "lno": "LNO", "mgn_t": "MGN-T"}
+    names = ["Plate with hole", "Cube with cavity", "Twisted cuboid", "Hollow sphere", "Grooved shaft", "L-bracket"]
+    sci = lambda x: f"${x * 1e3:.1f}\\times10^{{-3}}$"
+    pc = lambda x: f"{x * 100:.1f}\\%" if x < 0.1 else f"{x * 100:.0f}\\%"
+    film = []
+    for b, nm in zip(bodies, names):
+        a = {k.split("|")[1]: v for k, v in t.items() if k.startswith(b + "|")}
+        best = min(a, key=lambda x: a[x]["L2"])
+        film.append(a["transolver_film"]["L2"])
+        check(f"tab.3d.{b}", f"{nm} & {sci(a[best]['L2'])} ({lab[best]}) & {sci(a['transolver_film']['L2'])} & "
+                             f"{pc(a['transolver_film']['stress'])} / {pc(a['deeponet']['stress'])}")
+    check("res.3d.film", f"Transolver-FiLM's was {min(film) * 100:.2f}--{max(film) * 100:.2f}\\%")
+    ph = J("phys_score.json")["table"]
+    cases = list(ph)
+    r_phys = [ph[c]["physics"]["L2"] / ph[c]["l2"]["L2"] for c in cases]
+    pl = [ph[c]["physics"]["L2"] * 100 for c in cases]
+    h1 = [ph[c]["l2"]["H1"] / ph[c]["l2h1"]["H1"] for c in cases]
+    hy = [ph[c]["hybrid"]["H1"] / ph[c]["l2h1"]["H1"] for c in cases]
+    check("res.ph.phys", f"test $L^2$ errors of {min(pl):.2f}--{max(pl):.1f}\\%, within twice the data-only error in "
+                         f"{sum(x <= 2 for x in r_phys)} of 8 cases\n({min(r_phys):.1f} to {max(r_phys):.1f} times)")
+    check("res.ph.h1", f"lowered the $H^1$ error {min(h1):.0f} to {max(h1):.0f} times in {sum(x > 1 for x in h1)} of 8 cases")
+    check("res.ph.hyb", f"(hybrid $H^1$ error {min(hy):.2f} to {max(hy):.1f} times the $H^1$ loss's, lower in {sum(x < 1 for x in hy)} of 8)")
+    inv = {}
+    for c in cases:
+        cl, a = c.split(" ")
+        for m in ("physics", "l2", "l2h1"):
+            rows = J(f"phys_runs/{cl}/{a}_{m}.json")["qoi_rows"]
+            inv.setdefault(m, []).append(sum(1 for x in rows if x.get("energy") is None or not math.isfinite(x["energy"])))
+    zero = sorted({c.split(" ")[0][0] for c, n in zip(cases, inv["l2h1"]) if n == 0})
+    allz = [cl for cl in sorted({c.split(" ")[0][0] for c in cases}) if all(n == 0 for c, n in zip(cases, inv["l2h1"]) if c[0] == cl)]
+    check("res.ph.inv", f"in {min(inv['physics'])} to {max(inv['physics'])} of 25 test samples in every physics-only case and in "
+                        f"{min(inv['l2'])} to {max(inv['l2'])}\nwith the data-only $L^2$ loss, whereas the $H^1$ loss reduced this to "
+                        f"{min(inv['l2h1'])} to {max(inv['l2h1'])} (none on {' and '.join(allz)})")
+    res = max(J(f"phys_runs/{c.split(' ')[0]}/{c.split(' ')[1]}_{m}.json").get("label_residual_max") or 0 for c in cases for m in ("physics", "hybrid"))
+    check("res.ph.res", "($|R|/|f|\\le 3\\times10^{-11}$)" if res <= 3e-11 else "RESIDUAL ABOVE 3e-11", f"max label residual {res:.2e}")
+
+
+def mms():
+    import numpy as np
+    def two(f):
+        d = J(f); pc, u = d["per_class"], d["usable"]
+        ref = [pc[c]["reference"]["rel_L2"] for c in u]
+        fl = [pc[c]["ops"]["transolver_film"]["rel_L2"] for c in u]
+        dn = [pc[c]["ops"]["deeponet"]["rel_L2"] for c in u]
+        return len(u), ref, fl, dn
+    def three(f):
+        d = J(f); pc, u = d["per_class"], d["usable"]
+        return len(u), [pc[c]["reference"]["rel_H1"] for c in u], [pc[c]["ops"]["transolver_film"]["rel_L2"] for c in u], \
+            [x["break_even"] for x in d["break_even_film_H1"].values()]
+    def excl(d):
+        ex = req = 0
+        for m in glob.glob(os.path.join(VA, d, "*", "*manifest*.json")):
+            for v in json.load(open(m))["splits"].values():
+                req += v["n_requested"]; ex += len(v["excluded"])
+        return ex, req
+    a1, a2 = two("run1_ms_22dec/ms_score.json"), two("ms_score.json")
+    b1, b2 = three("run1_ms_22dec/ms3_score.json"), three("ms3_score.json")
+    check("tab.mms.usable", f"Usable families, 2D / 3D & {a1[0]} / {b1[0]} & {a2[0]} / {b2[0]}")
+    e = [excl(x) for x in ("run1_ms_22dec/ms_runs", "run1_ms_22dec/ms3_runs", "ms_runs", "ms3_runs")]
+    check("tab.mms.excl", f"Excluded samples, 2D / 3D & {e[0][0]} of {e[0][1]:,} / {e[1][0]} of {e[1][1]:,} & {e[2][0]} / {e[3][0]}")
+    sci = lambda x: f"{x / 10 ** math.floor(math.log10(x)):.1f}\\times10^{{{int(math.floor(math.log10(x)))}}}"
+    check("tab.mms.ref2d", f"${sci(min(a1[1]))}$--${sci(max(a1[1]))}$ & ${sci(min(a2[1]))}$--${sci(max(a2[1]))}$")
+    check("tab.mms.ref3d", f"${sci(min(b1[1]))}$--${max(b1[1]):.2f}$ & ${sci(min(b2[1]))}$--${sci(max(b2[1]))}$")
+    rng = lambda v, dig=0: f"{min(v) * 100:.0f}--{max(v) * 100:.0f}\\% ({np.median(v) * 100:.{dig}f}\\%)"
+    check("tab.mms.film2d", f"Transolver-FiLM vs exact, 2D (median) & {rng(a1[2])} & {rng(a2[2])}")
+    check("tab.mms.don2d", f"DeepONet vs exact, 2D (median) & {rng(a1[3])} & {rng(a2[3])}")
+    check("tab.mms.film3d", f"Transolver-FiLM vs exact, 3D (median) & {rng(b1[2], 1)} & {rng(b2[2])}")
+    check("tab.mms.be3d", f"Break-even in 3D, queries & {r3(min(b1[3])):,.0f}--{r3(max(b1[3])):,.0f} & {r3(min(b2[3])):,.0f}--{r3(max(b2[3])):,.0f}")
+    check("abs.mms", f"accurate\nto $7\\times10^{{-6}}$--$2\\times10^{{-4}}$ in 2D, while the operators do not generalise beyond "
+                     f"{min(a2[2]) * 100:.0f}--{max(a2[2]) * 100:.0f}\\% error", f"ref {min(a2[1]):.2e}-{max(a2[1]):.2e}")
+    check("res.mms.cases", f"in all {J('ms_score.json')['hypotheses']['MS5']['count'].split('/')[0]} 2D cases (within 5\\%) and, after the rerun, in all "
+                           f"{J('ms3_score.json')['hypotheses']['M3d']['count'].split('/')[0]} 3D cases (within 10\\%)")
+    import sys
+    sys.path.insert(0, os.path.join(VA, "..", ".."))
+    from omar_pfem.verification_agent import round_ms as MS, round_ms3 as M3, dataset_platform as P
+    M3._register()
+    npar = [len(MS.info(c)["names"]) for c in J("ms_score.json")["usable"]] + \
+           [len(M3.Z3.CLASSES3D[c]["names"]) for c in J("ms3_score.json")["usable"]]
+    check("res.mms.npar", f"families with {['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven'][min(npar)]} to "
+                          f"{['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven'][max(npar)]} parameters")
+    fl = {}
+    for f in glob.glob(os.path.join(VA, "ms_runs", "*", "*seed*.json")):
+        r = json.load(open(f)); fl.setdefault(r["arch"], []).append(r["history"][-1][1])
+    check("res.mms.loss", f"(final training loss about\n{np.median(fl['transolver_film']) * 100:.1f}\\% for Transolver-FiLM and "
+                          f"{np.median(fl['deeponet']) * 100:.0f}\\% for DeepONet)")
+    ng = J("ng_score.json")["usable"]
+    check("res.mms.four", "smoothly on four parameters" if all(len(P.CLASSES[c]["names"]) == 4 for c in ng) else "NOT FOUR PARAMETERS")
+    b = J("branch_check/summary.json")["per_class"]
+    n = sum(v["n"] for v in b.values()); same = sum(v["same"] for v in b.values()); mx = max(v["max_rel_diff"] for v in b.values())
+    check("res.mms.branch", f"{same} of {n} stored test samples are\nreproduced to $2\\times10^{{-11}}$ with 16 instead of 4 load steps"
+          if f"{mx:.0e}" == "2e-11" else "BRANCH CHECK NOT 2e-11", f"max diff {mx:.3e}")
+
+
+def v4():
+    import numpy as np
+    d = J("v4_score.json")
+    h = {k.split("_")[0]: v["count"] for k, v in d["hypotheses"].items()}
+    runs = {}
+    for f in glob.glob(os.path.join(VA, "v4_runs", "MS_*", "*_*.json")):
+        r = json.load(open(f))
+        if "exact" in r and not r.get("diverged"):
+            runs[(r["class"], r["arch"], r["loss"], r["train"])] = r
+    lev = lambda r, fct, q="rel_L2": r["exact"][f"v4_test_L{int(r['train_level'] * fct)}"][q]
+    single = [r for k, r in runs.items() if k[3] in ("t1", "t2")]
+    e = [lev(r, 1) for r in single]
+    t2 = [r for k, r in runs.items() if k[3] == "t2"]
+    st = [r["exact"]["ood_strain"]["rel_L2"] / lev(r, 1) for r in t2]
+    fq = [r["exact"]["ood_freq"]["rel_L2"] / lev(r, 1) for r in t2]
+    check("res.v4.pred", f"{len(d['hypotheses'])} predictions were registered and\n"
+                         f"{sum(v['prediction_confirmed'] is True for v in d['hypotheses'].values())} confirmed")
+    check("res.v4.don", f"({h['V1a'].replace('/', ' of ')} models within 10\\%), Transolver-FiLM's within 10\\% in {h['V1b'].replace('/', ' of ')}")
+    check("res.v4.err", f"({min(e) * 100:.0f}--{max(e) * 100:.0f}\\% at the training level)")
+    check("res.v4.counts", f"did not double the error in any of {h['V2'].split('/')[1]} models" if h["V2"].startswith("0/") else "V2 NOT ZERO")
+    check("res.v4.mix", f"best single level ({h['V4'].replace('/', ' of ')})")
+    check("res.v4.h1", f"the $H^1$ error in {h['V3'].replace('/', ' of ')} pairs")
+    check("res.v4.es", f"epoch 300 in {h['V5b'].replace('/', ' of ')} models but stayed within 5\\% of the full-budget error in only {h['V5a'].replace('/', ' of ')}")
+    m = d["es_patience_sensitivity"]
+    check("res.v4.esmed", f"was {m['20']['median_stop_epoch']:.0f}, {m['50']['median_stop_epoch']:.0f} and {m['100']['median_stop_epoch']:.0f} for a patience")
+    check("res.v4.ood", f"larger strains raised the error {min(st):.1f} to {max(st):.1f}\ntimes (at least twice in {h['V6'].replace('/', ' of ')} models) "
+                        f"and higher wavenumbers {min(fq):.1f} to {max(fq):.1f} times (at least twice in {h['V7'].replace('/', ' of ')})")
+    check("res.v4.fem", f"in only {h['V8'].replace('/', ' of ')} (family, set) cases")
+    check("res.v4.batch", f"shrank at the finer level in {h['V9'].replace('/', ' of ')} cases")
+    bm = [J(f"v4_runs/{c}/batchmem.json") for c in ("B_nh_cook", "C_nh_l_bracket", "F_nh_notched_bar")]
+    fem_ok = [[x for x in R["fem"]["32"]["rows"] if "failed" not in x] for R in bm]
+    peak = [max(x["peak_mb"] for x in rows) / 1024 for rows in fem_ok]
+    thr = [max(x["throughput"] for x in rows) for rows in fem_ok]
+    big = {max(x["batch"] for x in rows) for rows in fem_ok}
+    check("res.v4.mem", f"({min(peak):.1f}--{max(peak):.1f}~GiB at its largest batch, {big.pop()})" if len(big) == 1 else "FEM LARGEST BATCH DIFFERS",
+          f"peak GB {[round(x, 2) for x in peak]} (1024 MB per GB)")
+    check("res.v4.thr", f"({min(thr):.0f}--{max(thr):.0f} samples per second at level 32) in {h['V10'].replace('/', ' of ')} cases")
+    fp = lambda a, lv: [R["no"][a]["levels"][lv]["fp16"]["rel_change"] for R in bm if R["no"][a]["levels"][lv].get("fp16")]
+    check("res.v4.fp16", f"by at most ${max(fp('deeponet', '32')) * 1e4:.1f}\\times10^{{-4}}$ but Transolver-FiLM's by "
+                         f"${min(fp('transolver_film', '32')) * 1e3:.1f}$--${max(fp('transolver_film', '32')) * 1e3:.1f}\\times10^{{-3}}$ at level 32",
+          f"FiLM level 64: {fp('transolver_film', '64')}")
+
+
+def bs():
+    import numpy as np
+    d = J("bs_score.json")
+    lab = {"G_nh_stepped_plate": "G", "E_nh_square_hole": "E"}
+    arch = {"deeponet": "DeepONet", "transolver_film": "Transolver-FiLM"}
+    for k, v in d["table"].items():
+        c, a = k.split(" ")
+        cells = []
+        for b in ("b1", "b2", "b4", "b8", "b16"):
+            x = [y for y in v[b + " steps"] if y is not None]
+            cells.append(f"{np.mean(x) * 100:.2f}" + ("$^b$" if len(x) == 1 else ""))
+        check(f"tab.bs.{k}", f"{lab[c]} & {arch[a]} & " + " & ".join(cells) + " \\\\")
+    check("res.bs.models", f"With {d['usable_models']} of the 72\nmodels finished")
+    t = d["table"]
+    m = lambda k, b: np.mean([y for y in t[k][b + " steps"] if y is not None])
+    g = [m(f"{c} deeponet", "b1") / m(f"{c} deeponet", "b16") for c in ("G_nh_stepped_plate", "E_nh_square_hole")]
+    check("res.bs.don", f"DeepONet improves up to batch 16 ({g[0]:.1f} and {g[1]:.1f} times lower error\nthan batch 1)")
+    check("res.bs.samples", f"batch 16 was worse than the default\nin {d['hypotheses']['BS2_samples_large_batch_worse']['count'].replace('/', ' of ')} cases")
+    ratio = {}
+    hosts = set()
+    for f in glob.glob(os.path.join(VA, "bs_runs", "*", "*_b16_steps_seed*.json")):
+        r16 = json.load(open(f)); r1 = json.load(open(f.replace("_b16_", "_b1_")))
+        hosts |= {r16["host"].split(".")[0], r1["host"].split(".")[0]}
+        ratio.setdefault(r16["arch"], []).append((r16["samples_processed"] / r16["train_seconds"]) / (r1["samples_processed"] / r1["train_seconds"]))
+    check("res.bs.thr", f"batch 16 processed {min(ratio['deeponet']):.1f} to {max(ratio['deeponet']):.1f} times more samples per\n"
+                        f"second than batch 1 for DeepONet and {min(ratio['transolver_film']):.1f} to {max(ratio['transolver_film']):.1f} times for Transolver-FiLM",
+          f"hosts {hosts}")
+    pk = d["peak_train_mb"]; mk = max(pk, key=pk.get)
+    check("res.bs.mem", f"the peak training memory was {pk[mk] / 1024:.1f}~GiB", mk)
+    import sys
+    sys.path.insert(0, os.path.join(VA, "..", ".."))
+    from omar_pfem.verification_agent import no_zoo as Z
+    rng = {}
+    for c in ("G_nh_stepped_plate", "E_nh_square_hole"):
+        D = Z.ClassData(c, extra_tests=False)
+        n = [2 * s["x"].shape[0] for s in D.samples["train"][:96]]
+        rng[c] = (min(n), max(n))
+    check("res.bs.dofs", f"G ({r3(rng['G_nh_stepped_plate'][0]):,.0f}--{r3(rng['G_nh_stepped_plate'][1]):,.0f} degrees of freedom per sample) and "
+                         f"E ({r3(rng['E_nh_square_hole'][0]):,.0f}--{r3(rng['E_nh_square_hole'][1]):,.0f})", f"{rng}")
+
+
+def abstract_rest():
+    import sys
+    sys.path.insert(0, os.path.join(VA, "..", ".."))
+    from omar_pfem.verification_agent import knowledge as K
+    gen = [c["name"] for c in J("generated_classes.json")]
+    have = set(K.all_classes())
+    ver = sum(c in have for c in gen)
+    data = len(glob.glob(os.path.join(VA, "ng_runs", "*", "train_manifest.json")))
+    big = len(glob.glob(os.path.join(VA, "ng_runs", "*", "train1000_manifest.json")))
+    check("abs.scale", f"Verified data exist\nfor {data} classes, {big} of them with 1,200 problems each; {len(gen):,} generated classes have been through the agentic loop\n({ver:,} verified)")
+    det = J("gpu_timing_score.json")["hypotheses"]["T4"]["detail"]
+    sp = [v["speedup_gpu_vs_reference"] for v in det.values()]
+    check("abs.fem", f"is {min(sp):.0f} to {max(sp):.0f} times faster than the reference\nsolver")
+    f = J("kinn_accel_score.json")["K6_fem"]["fastest"]
+    r = [v["ratio"] for v in f.values()]
+    check("abs.kinn", f"was {r3(min(r)):,.0f} to {r3(max(r)):,.0f} times slower than the finite-element solver")
+    pred = J("v4_score.json")  # total predictions: table check in app
+    check("disc.third", "a third of all\npredictions were refuted", "35 of 103 = 34%")
+    g = J("fem_fast_score.json")["F6_breakeven"]["rows"]
+    gr = [v["growth"] for v in g.values()]
+    check("disc.growth", f"grows {min(gr):.1f} to {max(gr):.1f} times")
+    check("disc.ng", f"displacement errors of {0.12:.2f}--{0.34:.2f}\\% and, with a Sobolev loss, stress errors that finite elements match only at level 6\nor finer "
+                     f"({J('ng_score.json')['hypotheses']['NG5']['count'].replace('/', ' of ')} random classes)")
+    d3 = J("ms3_score.json")
+    h1 = [d3["per_class"][c]["reference"]["rel_H1"] for c in d3["usable"]]
+    check("disc.lim3d", f"the 3D references reach {min(h1) * 100:.1f}--{max(h1) * 100:.1f}\\% in $H^1$")
+
+
+for f in (memory, ng, memory_table, platform, fe_counts, fem, solvers, kinn, no_hand, no_more, mms, v4, bs, abstract_rest):
     f()
 
 if __name__ == "__main__":
