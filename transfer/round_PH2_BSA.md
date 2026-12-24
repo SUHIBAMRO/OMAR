@@ -57,3 +57,11 @@ Bundle: `transfer/round_PH2_BSA.tar.gz` at commit `96b6289e76a3cf67ef4b6b38940d0
 ## Also noticed
 - bs[9] of round BS (G, DeepONet, batch 8, seed 1) has been running for more than 17 h on makalu85 although such a model
   takes minutes; it is probably hung. Its 24 h limit ends it at about 23:16 on 24 Dec. Check: `tail -3 ~/OMAR_z/Practical_Examples/bs.3734934.9.out`.
+
+## Amendment 24 Dec 22:30 (submission only, before any PH2/BSA result)
+The first tasks ph2[1] and bsa[1] hung on makalu85: RUN for about 580 s with no CPU time and 712 KB of memory, the same pattern as bs[9] and nb[11] before them.
+The HPC centre asked us not to name hosts. The arrays are therefore resubmitted with a GPU-memory request instead: `gmem=48G` in `-gpu`, the same option the centre's batch.1gpu uses with 24G.
+Only GPUs with more than 40 GB can satisfy it: makalu94 (A100 80 GB) and makalu96 (H100 NVL). The 40 GB A100 hosts, makalu85 among them, are excluded.
+- BSA keeps `-R "a100"`, so it can only run on A100 80 GB GPUs. These are still A100s: the pre-registration and round_bsa's check (the name contains "A100") are unchanged, and every result records gpu_name.
+- Job scripts, code and pre-registrations are unchanged; only the bsub line differs.
+- nb[11] (3736186) is resubmitted the same way. bs[9] (3736185) stays as it was, because its siblings all ran on the H100 and throughput is compared within one GPU type; its 2 h limit bounds a hang.
