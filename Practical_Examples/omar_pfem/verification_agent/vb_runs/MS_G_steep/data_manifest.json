@@ -1,0 +1,46 @@
+{
+ "class": "MS_G_steep",
+ "reference": {
+  "mesh": "graded",
+  "level": 16
+ },
+ "levels": {
+  "t1": 8,
+  "t2": 16,
+  "test": [
+   2,
+   4,
+   8,
+   16,
+   32,
+   64
+  ]
+ },
+ "splits": {
+  "vb_train1000_t1": {
+   "n": 999,
+   "n_requested": 1000,
+   "seed": 10,
+   "level": 8,
+   "excluded": [
+    {
+     "index": 869,
+     "error": "no convergence with 64 load steps: Newton not converged in load step 64/64"
+    }
+   ],
+   "wall_seconds": 328.53656911849976,
+   "cpu_seconds_total": 233.1861038673669,
+   "fem_vs_exact_L2_mean": 0.0008787715783408098
+  },
+  "vb_train1000_t2": {
+   "n": 1000,
+   "n_requested": 1000,
+   "seed": 10,
+   "level": 16,
+   "excluded": [],
+   "wall_seconds": 332.60073685646057,
+   "cpu_seconds_total": 413.35832941997796,
+   "fem_vs_exact_L2_mean": 0.00011072856669719694
+  }
+ }
+}

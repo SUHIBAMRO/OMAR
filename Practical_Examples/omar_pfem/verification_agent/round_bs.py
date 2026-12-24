@@ -48,6 +48,12 @@ GPU_TYPE = {"makalu85": "A100-40GB", "makalu87": "A100-40GB", "makalu91": "A100-
             "makalu96": "H100-NVL"}
 
 
+def gpu_type(host):
+    """GPU type of a recorded host name (the cluster records the full name, e.g. makalu96.rz.tu-ilmenau.de)."""
+    h = (host or "").split(".")[0]
+    return GPU_TYPE.get(h, h)
+
+
 def default_batch(arch):
     from omar_pfem.verification_agent import round_ng as NG
     return NG.CFG[arch]["batch"]
@@ -175,7 +181,7 @@ def score():
          for s in SEEDS}
     files = {k: os.path.exists(path_of(*k)) for k in R}
     oom = sorted({(k[0], k[1], k[2]) for k in R if files[k] and json.load(open(path_of(*k))).get("out_of_memory")})
-    usable = sum(v is not None for v in R.values())
+    usable = len({path_of(*k) for k, v in R.items() if v is not None})    # unique models (the default batch serves both budgets)
     out = {"preregistration_frozen": pre["frozen_utc"], "usable_models": usable, "out_of_memory": oom,
            "hypotheses": {}}
     need = pre["min_usable_models"]
@@ -205,7 +211,7 @@ def score():
         if e_def is not None and sa[big] is not None:
             bs2.append(sa[big] > e_def)
         r1, rb = R[(c, a, 1, "steps", s)], R[(c, a, big, "steps", s)]
-        if r1 and rb and GPU_TYPE.get(r1.get("host"), r1.get("host")) == GPU_TYPE.get(rb.get("host"), rb.get("host")):
+        if r1 and rb and gpu_type(r1.get("host")) == gpu_type(rb.get("host")):
             bs3.append(rb["samples_processed"] / rb["train_seconds"] >= 3 * r1["samples_processed"] / r1["train_seconds"])
     put("BS1_steps_gain", bs1, 1, 2)
     put("BS2_samples_large_batch_worse", bs2, 2, 3)

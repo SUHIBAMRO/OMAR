@@ -1,0 +1,51 @@
+{
+ "class": "MS_G_smooth",
+ "reference": {
+  "mesh": "graded",
+  "level": 16
+ },
+ "levels": {
+  "t1": 8,
+  "t2": 16,
+  "test": [
+   2,
+   4,
+   8,
+   16,
+   32,
+   64
+  ]
+ },
+ "splits": {
+  "vb_train1000_t1": {
+   "n": 999,
+   "n_requested": 1000,
+   "seed": 10,
+   "level": 8,
+   "excluded": [
+    {
+     "index": 700,
+     "error": "no convergence with 64 load steps: J <= 0 in load step 56/64"
+    }
+   ],
+   "wall_seconds": 303.35140323638916,
+   "cpu_seconds_total": 192.322264094837,
+   "fem_vs_exact_L2_mean": 0.0022387527898897258
+  },
+  "vb_train1000_t2": {
+   "n": 999,
+   "n_requested": 1000,
+   "seed": 10,
+   "level": 16,
+   "excluded": [
+    {
+     "index": 700,
+     "error": "no convergence with 64 load steps: J <= 0 in load step 4/64"
+    }
+   ],
+   "wall_seconds": 312.5434901714325,
+   "cpu_seconds_total": 400.93922227062285,
+   "fem_vs_exact_L2_mean": 0.000246099530466641
+  }
+ }
+}

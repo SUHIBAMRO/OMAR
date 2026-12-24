@@ -1,0 +1,243 @@
+{
+ "preregistration_frozen": "2026-12-23T21:41:29",
+ "usable_models": 70,
+ "out_of_memory": [],
+ "hypotheses": {
+  "BS1_steps_gain": {
+   "count": "7/7",
+   "threshold": ">= 1/2",
+   "verdict": "TRUE",
+   "prediction": true,
+   "prediction_confirmed": true
+  },
+  "BS2_samples_large_batch_worse": {
+   "count": "8/8",
+   "threshold": ">= 2/3",
+   "verdict": "TRUE",
+   "prediction": true,
+   "prediction_confirmed": true
+  },
+  "BS3_throughput": {
+   "count": "3/8",
+   "threshold": ">= 2/3",
+   "verdict": "FALSE",
+   "prediction": true,
+   "prediction_confirmed": false
+  },
+  "BS4_same_best_batch": {
+   "count": "1/3",
+   "threshold": ">= 1/2",
+   "verdict": "FALSE",
+   "prediction": false,
+   "prediction_confirmed": true
+  },
+  "BS5_effect_above_seed_noise": {
+   "count": "3/3",
+   "threshold": ">= 2/3",
+   "verdict": "TRUE",
+   "prediction": true,
+   "prediction_confirmed": true
+  }
+ },
+ "best_batch_equal_steps": {
+  "G_nh_stepped_plate deeponet seed0": 16,
+  "G_nh_stepped_plate transolver_film seed0": 4,
+  "G_nh_stepped_plate transolver_film seed1": 4,
+  "E_nh_square_hole deeponet seed0": 16,
+  "E_nh_square_hole deeponet seed1": 16,
+  "E_nh_square_hole transolver_film seed0": 8,
+  "E_nh_square_hole transolver_film seed1": 8
+ },
+ "table": {
+  "G_nh_stepped_plate deeponet": {
+   "b1 steps": [
+    0.013785020299255848,
+    0.012862962540239095
+   ],
+   "b1 samples": [
+    0.007401573313400149,
+    0.008585367295891046
+   ],
+   "b2 steps": [
+    0.009111179616302251,
+    0.008723331168293953
+   ],
+   "b2 samples": [
+    0.0070739573705941436,
+    0.006446447744965553
+   ],
+   "b4 steps": [
+    0.006023443099111319,
+    0.007303639240562916
+   ],
+   "b4 samples": [
+    0.006023443099111319,
+    0.007303639240562916
+   ],
+   "b8 steps": [
+    0.0053722815308719874,
+    null
+   ],
+   "b8 samples": [
+    0.006945899073034525,
+    null
+   ],
+   "b16 steps": [
+    0.004757198262959719,
+    0.005540941702201962
+   ],
+   "b16 samples": [
+    0.008428015671670437,
+    0.008519204538315535
+   ]
+  },
+  "G_nh_stepped_plate transolver_film": {
+   "b1 steps": [
+    0.0033249515807256104,
+    0.0027798790205270053
+   ],
+   "b1 samples": [
+    0.0033249515807256104,
+    0.0027798790205270053
+   ],
+   "b2 steps": [
+    0.002287513129413128,
+    0.0021290579240303485
+   ],
+   "b2 samples": [
+    0.0029360233689658343,
+    0.002606726214289665
+   ],
+   "b4 steps": [
+    0.002148817712441087,
+    0.0021166687621735035
+   ],
+   "b4 samples": [
+    0.003152582768816501,
+    0.002996524800546467
+   ],
+   "b8 steps": [
+    0.0022148142103105783,
+    0.002153985179029405
+   ],
+   "b8 samples": [
+    0.003539007999934256,
+    0.0030917005427181722
+   ],
+   "b16 steps": [
+    0.002151425573974848,
+    0.002245516662951559
+   ],
+   "b16 samples": [
+    0.004257269413210451,
+    0.004625130039639771
+   ]
+  },
+  "E_nh_square_hole deeponet": {
+   "b1 steps": [
+    0.016498335115611554,
+    0.016642318479716776
+   ],
+   "b1 samples": [
+    0.0061032934999093414,
+    0.007848653700202704
+   ],
+   "b2 steps": [
+    0.006069640489295125,
+    0.00696017132140696
+   ],
+   "b2 samples": [
+    0.00561600664164871,
+    0.007525260653346777
+   ],
+   "b4 steps": [
+    0.00513438006862998,
+    0.0057016228325665
+   ],
+   "b4 samples": [
+    0.00513438006862998,
+    0.0057016228325665
+   ],
+   "b8 steps": [
+    0.004325164062902331,
+    0.00443404374178499
+   ],
+   "b8 samples": [
+    0.005977679211646318,
+    0.005212866403162479
+   ],
+   "b16 steps": [
+    0.003541456051170826,
+    0.003918437245301902
+   ],
+   "b16 samples": [
+    0.008590354267507792,
+    0.011592110432684422
+   ]
+  },
+  "E_nh_square_hole transolver_film": {
+   "b1 steps": [
+    0.00290331965778023,
+    0.0027234223089180887
+   ],
+   "b1 samples": [
+    0.00290331965778023,
+    0.0027234223089180887
+   ],
+   "b2 steps": [
+    0.0019235556025523693,
+    0.0021241179760545493
+   ],
+   "b2 samples": [
+    0.003066796627826989,
+    0.0028752054530195893
+   ],
+   "b4 steps": [
+    0.001694030377548188,
+    0.0017623651353642345
+   ],
+   "b4 samples": [
+    0.003004748411476612,
+    0.0031710184901021423
+   ],
+   "b8 steps": [
+    0.0014213377085980027,
+    0.0016469791944837197
+   ],
+   "b8 samples": [
+    0.003786389408633113,
+    0.0036570099974051118
+   ],
+   "b16 steps": [
+    0.001668221348663792,
+    0.0021240693697473032
+   ],
+   "b16 samples": [
+    0.00570041078608483,
+    0.00487864559981972
+   ]
+  }
+ },
+ "peak_train_mb": {
+  "G_nh_stepped_plate deeponet b1": 437.78369140625,
+  "G_nh_stepped_plate deeponet b2": 437.7978515625,
+  "G_nh_stepped_plate deeponet b4": 437.8271484375,
+  "G_nh_stepped_plate deeponet b8": 437.88671875,
+  "G_nh_stepped_plate deeponet b16": 459.35009765625,
+  "G_nh_stepped_plate transolver_film b1": 440.85791015625,
+  "G_nh_stepped_plate transolver_film b2": 475.29931640625,
+  "G_nh_stepped_plate transolver_film b4": 596.49609375,
+  "G_nh_stepped_plate transolver_film b8": 828.27490234375,
+  "G_nh_stepped_plate transolver_film b16": 1306.3740234375,
+  "E_nh_square_hole deeponet b1": 3572.787109375,
+  "E_nh_square_hole deeponet b2": 3572.81298828125,
+  "E_nh_square_hole deeponet b4": 3585.17578125,
+  "E_nh_square_hole deeponet b8": 3571.77197265625,
+  "E_nh_square_hole deeponet b16": 3709.11279296875,
+  "E_nh_square_hole transolver_film b1": 3628.38330078125,
+  "E_nh_square_hole transolver_film b2": 3836.4619140625,
+  "E_nh_square_hole transolver_film b4": 4792.16357421875,
+  "E_nh_square_hole transolver_film b8": 6734.37158203125,
+  "E_nh_square_hole transolver_film b16": 10652.59765625
+ }
+}

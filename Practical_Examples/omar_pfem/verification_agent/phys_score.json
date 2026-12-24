@@ -1,0 +1,244 @@
+{
+ "preregistration_frozen": "2026-12-22T19:32:31",
+ "cases": 8,
+ "hypotheses": {
+  "PH1_physics_vs_data": {
+   "count": "3/8",
+   "threshold": ">= 1/2",
+   "verdict": "FALSE",
+   "prediction": false,
+   "prediction_confirmed": true
+  },
+  "PH2_hybrid_H1": {
+   "count": "1/8",
+   "threshold": ">= 2/3",
+   "verdict": "FALSE",
+   "prediction": true,
+   "prediction_confirmed": false
+  },
+  "PH3_physics_admissible": {
+   "count": "0/8",
+   "threshold": ">= 2/3",
+   "verdict": "FALSE",
+   "prediction": true,
+   "prediction_confirmed": false
+  },
+  "PH4_sobolev_H1": {
+   "count": "8/8",
+   "threshold": ">= 2/3",
+   "verdict": "TRUE",
+   "prediction": true,
+   "prediction_confirmed": true
+  }
+ },
+ "table": {
+  "B_nh_cook deeponet": {
+   "l2": {
+    "L2": 0.008364759683609009,
+    "H1": 0.19571707904338836,
+    "train_s": 110.59129944583401,
+    "finite_energy": false
+   },
+   "l2h1": {
+    "L2": 0.006363863321021199,
+    "H1": 0.03038142152130604,
+    "train_s": 157.4554663724266,
+    "finite_energy": false
+   },
+   "physics": {
+    "L2": 0.016911919172853233,
+    "H1": 0.10853080034255981,
+    "train_s": 85.14676980511285,
+    "finite_energy": false
+   },
+   "hybrid": {
+    "L2": 0.00921034935861826,
+    "H1": 0.03573052987456322,
+    "train_s": 171.85096189798787,
+    "finite_energy": false
+   }
+  },
+  "B_nh_cook transolver_film": {
+   "l2": {
+    "L2": 0.005024060527794063,
+    "H1": 0.06594903290271759,
+    "train_s": 932.1582913431339,
+    "finite_energy": false
+   },
+   "l2h1": {
+    "L2": 0.0022010674607008695,
+    "H1": 0.004017037879675627,
+    "train_s": 976.7166254641488,
+    "finite_energy": false
+   },
+   "physics": {
+    "L2": 0.0036684302031062543,
+    "H1": 0.02391433924436569,
+    "train_s": 650.107737676939,
+    "finite_energy": false
+   },
+   "hybrid": {
+    "L2": 0.0029270999366417527,
+    "H1": 0.008178013116121293,
+    "train_s": 698.4725866119843,
+    "finite_energy": false
+   }
+  },
+  "D_nh_two_holes deeponet": {
+   "l2": {
+    "L2": 0.011567267533391714,
+    "H1": 0.37691474199295044,
+    "train_s": 108.23703290242702,
+    "finite_energy": false
+   },
+   "l2h1": {
+    "L2": 0.00822110434062779,
+    "H1": 0.09447483390569687,
+    "train_s": 153.6875022049062,
+    "finite_energy": true
+   },
+   "physics": {
+    "L2": 0.017064150087535382,
+    "H1": 0.8262263536453247,
+    "train_s": 85.0342841160018,
+    "finite_energy": false
+   },
+   "hybrid": {
+    "L2": 0.008042037114500999,
+    "H1": 0.10331176638603211,
+    "train_s": 172.45773095986806,
+    "finite_energy": true
+   }
+  },
+  "D_nh_two_holes transolver_film": {
+   "l2": {
+    "L2": 0.0072926222812384365,
+    "H1": 0.15982706248760223,
+    "train_s": 911.9869282068685,
+    "finite_energy": false
+   },
+   "l2h1": {
+    "L2": 0.0035491845826618375,
+    "H1": 0.018560611344873905,
+    "train_s": 965.0545526151545,
+    "finite_energy": true
+   },
+   "physics": {
+    "L2": 0.023170295655727386,
+    "H1": 3.1155879497528076,
+    "train_s": 669.4835395619739,
+    "finite_energy": false
+   },
+   "hybrid": {
+    "L2": 0.004666325678117573,
+    "H1": 0.015461062490940094,
+    "train_s": 773.1114734560251,
+    "finite_energy": true
+   }
+  },
+  "F_nh_notched_bar deeponet": {
+   "l2": {
+    "L2": 0.0053612075001001356,
+    "H1": 0.29373700737953184,
+    "train_s": 117.76618405617774,
+    "finite_energy": false
+   },
+   "l2h1": {
+    "L2": 0.003574843569658697,
+    "H1": 0.08506574347615242,
+    "train_s": 155.49623159412295,
+    "finite_energy": false
+   },
+   "physics": {
+    "L2": 0.049881808161735534,
+    "H1": 3.424266805648804,
+    "train_s": 118.10626340471208,
+    "finite_energy": false
+   },
+   "hybrid": {
+    "L2": 0.007429699022322893,
+    "H1": 0.11131848245859147,
+    "train_s": 251.23028418933973,
+    "finite_energy": false
+   }
+  },
+  "F_nh_notched_bar transolver_film": {
+   "l2": {
+    "L2": 0.003267040913924575,
+    "H1": 0.15859037458896638,
+    "train_s": 962.5910028330982,
+    "finite_energy": false
+   },
+   "l2h1": {
+    "L2": 0.0024008990451693537,
+    "H1": 0.011192960031330586,
+    "train_s": 1045.1301783611998,
+    "finite_energy": false
+   },
+   "physics": {
+    "L2": 0.008818819746375084,
+    "H1": 0.4596901249885559,
+    "train_s": 890.4705852158368,
+    "finite_energy": false
+   },
+   "hybrid": {
+    "L2": 0.0030438979261089116,
+    "H1": 0.014626978300511836,
+    "train_s": 1099.9627626496367,
+    "finite_energy": false
+   }
+  },
+  "G_nh_stepped_plate deeponet": {
+   "l2": {
+    "L2": 0.008886426407843828,
+    "H1": 0.2594831609725952,
+    "train_s": 102.57389273028821,
+    "finite_energy": false
+   },
+   "l2h1": {
+    "L2": 0.006492942264303565,
+    "H1": 0.08074154675006867,
+    "train_s": 143.50400747684762,
+    "finite_energy": true
+   },
+   "physics": {
+    "L2": 0.04507512584328652,
+    "H1": 2.197731604576111,
+    "train_s": 111.37564991367981,
+    "finite_energy": false
+   },
+   "hybrid": {
+    "L2": 0.007968844473361969,
+    "H1": 0.08240843176841736,
+    "train_s": 237.88232764415443,
+    "finite_energy": true
+   }
+  },
+  "G_nh_stepped_plate transolver_film": {
+   "l2": {
+    "L2": 0.004645752366632223,
+    "H1": 0.10934463739395142,
+    "train_s": 878.0990370586514,
+    "finite_energy": false
+   },
+   "l2h1": {
+    "L2": 0.00280292954063043,
+    "H1": 0.007407240048050881,
+    "train_s": 937.4626740859821,
+    "finite_energy": true
+   },
+   "physics": {
+    "L2": 0.004557303255423904,
+    "H1": 0.43763561964035036,
+    "train_s": 858.6238064002246,
+    "finite_energy": false
+   },
+   "hybrid": {
+    "L2": 0.0022754351515322925,
+    "H1": 0.008152908608317376,
+    "train_s": 999.1648517982103,
+    "finite_energy": true
+   }
+  }
+ }
+}
