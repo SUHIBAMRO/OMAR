@@ -27535,3 +27535,4 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   * round_bs.py on the cluster is f55fbd0b; local 64caf45a differs only in scoring (GPU_TYPE map, unique-model count) - shipped in the bundle (training identical).
   * bs[9] of round BS (G, DeepONet, b8, seed 1) has run > 17 h on makalu85 (a model takes minutes): probably hung; ends by the 24 h limit ~23:16 on 24 Dec. To do: check its log; resubmit index 9 afterwards if needed.
   * NOT submitted (needs Omar's OK).
+- 2026-12-24 21:54 SUBMITTED (Omar): round_PH2_BSA unpacked (all md5 OK, ph2 precheck ALL PRESENT); ph2[1-12]%6 = 3736167, bsa[1-40]%6 = 3736168 (-R "a100" accepted). bpeek bs[9] (3734934): "Not yet started" -> it is pending, not running (the 16:40 listing showed the submit time, not a start time); history to be checked with bhist -l.
