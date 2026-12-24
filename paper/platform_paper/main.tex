@@ -53,7 +53,8 @@ against an optimised GPU finite-element solver on the same hardware, and learns 
 discretisation meets a prescribed accuracy for an unseen class. Every study was pre-registered before its data
 existed. On 1,000 generated classes (79.9\% verified), the agent's memory-based choice of the finite-element
 level missed the accuracy target in 5.2\% of 9,588 decisions, against 59.6\% for a fixed rule. Verified data exist
-for 910 classes \pending{NB: 6,082 classes through the loop; 1,200 problems for 400 classes}. Against an optimised
+for 910 classes, 400 of them with 1,200 problems each; 6,156 generated classes have been through the agentic loop
+(4,992 verified). Against an optimised
 P2 solver that reproduces the references to $7\times10^{-11}$ and is 21 to 191 times faster than the reference
 solver, the most accurate operator, a parameter-conditioned Transolver trained with a Sobolev loss, reaches
 displacement errors of 0.12--0.34\% on 24 random classes but pays off only after 41,000 to 106,000 queries with
@@ -62,7 +63,7 @@ to $7\times10^{-6}$--$2\times10^{-4}$ in 2D, while the operators do not generali
 samples when the solution family has six to eight parameters. Physics-informed training remains far slower:
 the fastest Kolmogorov-Arnold-informed network was 370 to 42,000 times slower than the finite-element solver at
 every accuracy it reached. The evaluation follows the group standard for neural-operator papers; its status is
-reported item by item, and all 99 pre-registered predictions are reported with their outcome.
+reported item by item, and all 103 pre-registered predictions are reported with their outcome.
 \end{abstract}
 
 \begin{keyword}
@@ -93,7 +94,8 @@ hyperelasticity and reports what it found. The contributions are:
 each with a reference discretisation verified by graded mesh refinement and with training and test data
 (Section~\ref{sec:platform});
 \item an agentic loop that verifies each class, chooses discretisations and learns from its own record, with a
-memory whose decisions were tested on 893 unseen generated classes with a verified reference, among 1,116 drawn \pending{NB: 5,000 more}
+memory whose decisions were tested on 893 unseen generated classes with a verified reference, among 1,116 drawn;
+5,000 further classes were drawn, 4,082 of them verified \pending{memory test on them}
 (Sections~\ref{sec:agent} and \ref{sec:res-agent});
 \item an optimised GPU-native P2 solver, a comparison of seven linear solvers and the reproduction of two
 published solver claims (Section~\ref{sec:res-fem});
@@ -107,7 +109,7 @@ geometry (Section~\ref{sec:res-mms});
 \item an item-by-item assessment against the group standard (Section~\ref{sec:res-standard}).
 \end{enumerate}
 All predictions were registered with a time stamp before the data of the corresponding study existed; changes
-after a result was seen are labelled post hoc. Of 99 predictions scored so far, 64 were confirmed, 32 refuted
+after a result was seen are labelled post hoc. Of 103 predictions scored so far, 66 were confirmed, 34 refuted
 and 3 are inconclusive (\ref{app:predictions}).
 
 %% ============================================================================================
@@ -371,13 +373,13 @@ received a reference.
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{lcc}
 \toprule
- & Now & After round NB \\
+ & Before round NB & After round NB \\
 \midrule
-Classes through the agentic loop & 1,156 generated + 8 hand-made & \pending{6,156 + 8} \\
-Classes with operator training data & 910 & 910 + \pending{400 at 1,200 samples} \\
-Problems per class (train + test) & 100 + 25 & \pending{1,000 + 200} \\
+Classes through the agentic loop & 1,156 generated + 8 hand-made & 6,156 generated (4,992 verified) + 8 \\
+Classes with operator training data & 910 & 910, of which 400 with 1,200 samples \\
+Problems per class (train + test) & 100 + 25 & 1,000 + 200 for the 400 classes \\
 Classes with trained operators & 38 (8 + 24 in 2D, 6 in 3D) & \pending{438} \\
-Verified FE solutions & about 114,000 & \pending{about 1.1 million} \\
+Verified FE solutions in operator data sets & about 114,000 & about 594,000 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -390,7 +392,8 @@ in 81 of the 144 decisions no level up to 8 meets the target (all 36 stress deci
 Both lessons, recognising infeasible targets and correcting the predicted error, were built in before new data
 existed. The improved rule then missed 7.5\% on 82 classes and 5.2\% on 799 classes, improving along the sequence
 (Fig.~\ref{fig:memory}). A frozen memory was nearly as good (5.5\%), so most of the gain comes from the decision
-rule, and some from the growing memory. \pending{NB: 5,000 further classes.}
+rule, and some from the growing memory. Round NB drew 5,000 further classes, of which 4,082 have a verified
+reference (81.6\%) \pending{memory decisions on them}.
 
 \begin{table}[t]
 \centering\small
@@ -725,9 +728,18 @@ L-bracket & $2.5\times10^{-3}$ (DeepONet-FF) & $2.6\times10^{-3}$ & 22\% / 56\% 
 \end{adjustbox}
 \end{table}
 
-\paragraph{More data and other training} \pending{NB: learning curves with 100, 250, 500 and 1,000 samples on 400
-classes (DeepONet) and 200 classes (Transolver-FiLM), break-even versus samples (NB1--NB6). PH: physics-only and hybrid
-training on the same backbone (PH1--PH4).}
+\paragraph{More data} \pending{NB: learning curves with 100, 250, 500 and 1,000 samples on 400 classes (DeepONet)
+and 200 classes (Transolver-FiLM), break-even versus samples (NB1--NB6).}
+
+\paragraph{Physics-informed training on the same backbones} Round PH trained DeepONet and Transolver-FiLM on four
+hand-made classes (B, D, F, G) with the data $L^2$ loss, the $H^1$ loss, the discrete potential energy alone (no
+labels) and a hybrid of the $H^1$ loss and the energy gap to the label; 4 predictions were registered and 2 confirmed.
+Training on the energy alone reached test $L^2$ errors of 0.37--5.0\%, within twice the data-only error in 3 of 8 cases
+(0.7 to 9.3 times). The $H^1$ loss lowered the $H^1$ error 3 to 17 times in 8 of 8 cases; adding the energy gap did
+not help (hybrid $H^1$ error 0.83 to 2.0 times the $H^1$ loss's, lower in 1 of 8). The predicted deformation gradient
+was inverted somewhere (non-finite energy) in 23 to 25 of 25 test samples in every physics-only case and in 20 to 25
+with the data-only $L^2$ loss, whereas the $H^1$ loss reduced this to 0 to 17 (none on D and G). In the physics and
+hybrid runs every label was checked to be an equilibrium of its discretisation ($|R|/|f|\le 3\times10^{-11}$).
 
 \subsection{Verification against manufactured solutions}\label{sec:res-mms}
 On every platform geometry (12 in 2D, with Mooney-Rivlin and Arruda-Boyce on two of them, and 6 bodies in 3D) a
@@ -796,7 +808,7 @@ and gave non-finite values at level 64.
 
 \begin{table}[t]
 \centering\small
-\caption{Status against the minimum bar of the group standard (23 Dec 2026, after round V4; round PH partly rerun).}\label{tab:v4}
+\caption{Status against the minimum bar of the group standard (24 Dec 2026, after rounds V4 and PH; round BS running).}\label{tab:v4}
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{p{6.2cm}p{1.4cm}p{6.6cm}}
 \toprule
@@ -807,7 +819,7 @@ Item & Status & Evidence \\
 3 Data-driven resolution study, $L^2$ and Sobolev & met & round V4: independent solves at two levels, $L^2$ and $H^1$ \\
 4 2 training $\times$ 5 inference resolutions & met & round V4: six inference levels against the exact field \\
 5 Decoupling of model size and resolutions & n/a & no resolution-independence claim \\
-6 Data-only, Sobolev, physics-only, hybrid on one backbone & partly & round PH: 24 of 32 runs; \pending{rerun of B and D} \\
+6 Data-only, Sobolev, physics-only, hybrid on one backbone & met & round PH: 32 runs, DeepONet and Transolver-FiLM \\
 7 $L^2$, $H^1$, energy, global and local QoIs & met & Section~\ref{sec:no-methods} \\
 8 Full computational cost & met & times of every stage; peak GPU memory (round V4) \\
 9 Optimised baseline on the same hardware & met & Section~\ref{sec:res-fem} \\
@@ -854,8 +866,8 @@ repository; the finite-element data are packed for public release \pending{repos
 
 \appendix
 \section{Pre-registered predictions}\label{app:predictions}
-Table~\ref{tab:pred} summarises the 99 predictions scored so far by study; the full list with the registration
-times is in the supplementary material. \pending{NB (11), PH (4).}
+Table~\ref{tab:pred} summarises the 103 predictions scored so far by study; the full list with the registration
+times is in the supplementary material. \pending{NB (11), BS (5).}
 
 \begin{table}[h]
 \centering\small
@@ -883,8 +895,9 @@ GPU timing and cuDSS claim & 6 & 5 & 1 & 0 \\
 Manufactured solutions, 2D & 5 & 3 & 2 & 0 \\
 Manufactured solutions, 3D & 5 & 2 & 3 & 0 \\
 Group standard (round V4) & 13 & 7 & 6 & 0 \\
+Physics-informed training (round PH) & 4 & 2 & 2 & 0 \\
 \midrule
-Total & 99 & 64 & 32 & 3 \\
+Total & 103 & 66 & 34 & 3 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
