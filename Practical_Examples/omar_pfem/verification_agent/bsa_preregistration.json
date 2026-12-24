@@ -1,0 +1,31 @@
+{
+ "name": "Round BSA: round BS (training batch size at an equal budget) repeated on A100 GPUs",
+ "frozen_utc": "2026-12-24T16:47:40",
+ "status": "frozen before any run of this round. Known: round BS preliminary scores (bs_score.json, 70 of 72 models, all on one H100 NVL): BS1 7/7, BS2 8/8, BS3 3/8, BS4 1/3, BS5 3/3; equal-step errors in the BS table.",
+ "protocol": "round_bsa.gpu = round_bs.gpu unchanged (classes G_nh_stepped_plate and E_nh_square_hole, first 96 training samples, deeponet and transolver_film with the H1 loss, seeds 0 and 1, batches 1, 2, 4, 8, 16, budgets 'steps' and 'samples' as round BS) with output bsa_runs/; submitted with -R \"a100\" and a check of the GPU name (A100) in every task; same 40 tasks.",
+ "hypotheses_and_predictions": {
+  "BA1_throughput_a100": {
+   "statement": "On the A100, batch 16 processes at least 3 times more samples per second than batch 1 (equal-steps runs, same GPU type) in at least 2/3 of the (class, architecture, seed) cases (BS3 on A100).",
+   "prediction": false
+  },
+  "BA2_same_best_batch": {
+   "statement": "The most accurate batch at equal steps on the A100 is the same as on the H100 (round BS) in at least 2/3 of the (class, architecture, seed) cases with all five batches on both.",
+   "prediction": true
+  },
+  "BA3_error_reproducible": {
+   "statement": "The test L2 error of a model on the A100 is within 10% of the same model (class, architecture, batch, budget, seed) on the H100 in at least 90% of the pairs.",
+   "prediction": true
+  },
+  "BA4_bs1_replicates": {
+   "statement": "At equal steps the most accurate batch is at least 10% more accurate than the default batch in at least 1/2 of the cases (BS1 on A100).",
+   "prediction": true
+  },
+  "BA5_bs2_replicates": {
+   "statement": "At equal processed samples batch 16 is less accurate than the default batch in at least 2/3 of the cases (BS2 on A100).",
+   "prediction": true
+  }
+ },
+ "min_usable_models": 64,
+ "scoring": "round_bsa.score(); out-of-memory or diverged runs are not usable; INCONCLUSIVE below 64 usable models of 72; anything changed after a result is seen is reported as post hoc.",
+ "budget": "round BS measured at most 3,629 s per model (transolver_film, class E, batch 16, H100), at most two models per task; on an A100 up to about twice slower -> -W 8:00, which also stops a hung task (bs[9] of round BS has run for more than 17 h on makalu85 at the time of freezing)."
+}

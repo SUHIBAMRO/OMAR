@@ -1,0 +1,43 @@
+{
+ "name": "Round PH2: admissible physics-informed training (point-wise det F penalty) and three seeds for the learning baselines of round PH",
+ "frozen_utc": "2026-12-24T16:44:45",
+ "status": "frozen before any run of this round (no PH2 model has been trained, not even a smoke test). Known: round PH results (phys_score.json: physics-only and data-L2 models invert in 20-25 of 25 test samples; l2h1 in 0-17; PH1 3/8, PH4 8/8).",
+ "protocol": "round_ph2.run on B_nh_cook, D_nh_two_holes, F_nh_notched_bar, G_nh_stepped_plate; deeponet and transolver_film with the round-Z configurations (round_ng.CFG), the stored 100 training and 25 test samples, 400 epochs, seeds 0, 1, 2; modes l2, l2h1, physics (as round PH), physics_adm = physics + V, l2h1_adm = l2 + H1 + V, with V_i = sum over the quadrature points of the training mesh of max(0.05 - det F, 0) / 0.05, weight 1. Inverted test sample = predicted strain energy not finite (no_qoi.predictions, as round PH). 12 GPU tasks = class x seed.",
+ "hypotheses_and_predictions": {
+  "PA1_adm_reduces_inversion": {
+   "statement": "physics_adm has at most one fifth of the inverted test samples of physics (same class, architecture, seed) in at least 2/3 of the cases; a diverged or missing physics_adm run counts as failing.",
+   "prediction": true
+  },
+  "PA2_adm_admissible": {
+   "statement": "physics_adm has no inverted test sample in at least 2/3 of the cases (failing as in PA1).",
+   "prediction": false
+  },
+  "PA3_adm_accuracy": {
+   "statement": "physics_adm test L2 error is at most 1.5 times that of physics in at least 2/3 of the cases (failing as in PA1).",
+   "prediction": true
+  },
+  "PA4_sobolev_adm_admissible": {
+   "statement": "l2h1_adm has no inverted test sample in at least 2/3 of the cases.",
+   "prediction": true
+  },
+  "PA5_sobolev_adm_cost": {
+   "statement": "l2h1_adm test H1 error is at most 1.1 times that of l2h1 in at least 2/3 of the cases.",
+   "prediction": true
+  },
+  "PA6_ph1_three_seeds": {
+   "statement": "physics test L2 error is at most 2 times that of l2 in at least 1/2 of the 24 (class, architecture, seed) cases (PH1 with three seeds).",
+   "prediction": false
+  },
+  "PA7_ph4_three_seeds": {
+   "statement": "l2h1 gives a lower test H1 error than l2 in at least 2/3 of the 24 cases (PH4 with three seeds).",
+   "prediction": true
+  },
+  "PA8_seed_spread": {
+   "statement": "for l2h1, the largest test L2 error over the three seeds is at most 1.5 times the smallest in at least 2/3 of the 8 (class, architecture) pairs.",
+   "prediction": true
+  }
+ },
+ "min_cases": 18,
+ "scoring": "round_ph2.score(); a case (class, architecture, seed) counts when l2, l2h1 and physics finished without divergence; INCONCLUSIVE below 18 cases (PA8: below 6 pairs); anything changed after a result is seen is reported as post hoc.",
+ "budget": "per task 2 architectures x 5 modes; round PH measured at most 1,245 s per run (transolver_film hybrid on F incl. setup), i.e. about 2 h per task on that GPU; -W 8:00."
+}

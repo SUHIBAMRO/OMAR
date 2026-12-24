@@ -1,0 +1,49 @@
+# Rounds PH2 and BSA (24 Dec 2026) - improved experiments
+
+Omar, 24 Dec: "make everything as exact, correct and good as possible". Two new rounds, both pre-registered before
+any run (no smoke test either), new files only (round_phys, round_bs unchanged):
+
+- **PH2** (`round_ph2.py`, `ph2_preregistration.json`, frozen 2026-12-24T16:44:45 UTC): round PH found that physics-only
+  and data-L2 models invert the deformation somewhere in 20-25 of 25 test samples. PH2 adds a point-wise admissibility
+  penalty V = sum_q max(0.05 - det F, 0)/0.05 (every quadrature point counts equally; one inverted point costs >= 1),
+  as `physics_adm` and `l2h1_adm`, and repeats l2, l2h1, physics with **three seeds** (0, 1, 2). 8 hypotheses PA1-PA8.
+  12 tasks = 4 classes x 3 seeds, each 2 architectures x 5 modes.
+- **BSA** (`round_bsa.py`, `bsa_preregistration.json`, frozen 2026-12-24T16:47:40 UTC): round BS ran entirely on one
+  H100. BSA = round BS unchanged on **A100** GPUs (output `bsa_runs/`), requested with `-R "a100"` as in the HPC
+  centre's `batch.1gpu`; the code exits 3 on a non-A100 GPU (requeued). 5 hypotheses BA1-BA5. 40 tasks as round BS.
+
+Bundle: `transfer/round_PH2_BSA.tar.gz` - commit and md5 in the table below (filled in after the commit).
+
+## Steps (Omar)
+1. PowerShell (laptop): download the bundle and go.sh from the commit given in chat, check the two MD5 values, scp both to
+   the cluster.
+2. Cluster: `cd ~/OMAR_z && tar xzf ~/round_PH2_BSA.tar.gz && md5sum <key files>` (values in chat).
+3. Read-only check: `cd ~/OMAR_z/Practical_Examples && ~/miniconda3/envs/omar/bin/python -m omar_pfem.verification_agent.round_ph2 precheck`
+   -> `4 classes, 12 tasks (class x seed), 10 runs each: ALL PRESENT`.
+4. (after Omar's OK) submit, one line each, no host names:
+   - `bsub -J "ph2[1-12]%6" -gpu "num=1:mode=exclusive_process" -q BatchGPU -Q "EXCLUDE(3)" -R "span[hosts=1] rusage[mem=48000]" -n 4 -W 8:00 -o ph2.%J.%I.out -e ph2.%J.%I.err < ph2_job.sh`
+   - `bsub -J "bsa[1-40]%6" -gpu "num=1:mode=exclusive_process" -q BatchGPU -Q "EXCLUDE(3)" -R "a100 span[hosts=1] rusage[mem=32000]" -n 4 -W 8:00 -o bsa.%J.%I.out -e bsa.%J.%I.err < bsa_job.sh`
+5. Check: `bash ~/go.sh status` (prefixes ph2, bsa; PRECHECK_FAILED = requeued elsewhere). Fetch: `bash ~/go.sh fetch`
+   (includes ph2_runs, bsa_runs, without the prediction .npz files).
+
+## Tested locally (isolated copy, same entry points)
+- PH2 `round_ph2 gpu 10 --device cpu --epochs 1` (class G, seed 0): all 10 runs (2 architectures x 5 modes), label
+  residual and label-admissibility checks pass, outputs in ph2_runs/; precheck lists missing classes correctly; a second
+  run does no work; the score runs on a simulated complete set.
+- BSA `round_bsa gpu 1 --device cpu --epochs 1`: writes only to bsa_runs/ (bs_runs untouched); the A100 guard exits
+  with code 3 on a simulated H100; `round_bsa score` on a copy of the H100 results reproduces round BS exactly
+  (BA1 3/8 = BS3, BA2 7/7, BA3 70/70, BA4 7/7 = BS1, BA5 8/8 = BS2).
+- Job scripts through bash: the precheck exits 3 without CUDA (ph2, bsa).
+- Time limits from the worst measured runs (not the mean): PH run <= 1,245 s -> ~2 h per PH2 task; BS model <= 3,629 s
+  on an H100, at most two per task -> `-W 8:00` for both (A100 up to ~2x slower); the limit also stops a hung task.
+
+## Not testable here, and how it is guarded
+- GPU success path: the training code is the one of rounds PH and BS, which ran on these GPUs; new code is only the
+  penalty (tested on CPU) and the output directory.
+- Whether `-R "a100"` is a valid resource on BatchGPU: it is the string of the HPC centre's own batch.1gpu. If bsub
+  rejects it, nothing is submitted (error at once).
+- PH2 physics modes need gmsh on the node (stored-mesh discretisations): precheck exit 3 -> requeue.
+
+## Also noticed
+- bs[9] of round BS (G, DeepONet, batch 8, seed 1) has been running for more than 17 h on makalu85 although such a model
+  takes minutes; it is probably hung. Its 24 h limit ends it at about 23:16 on 24 Dec. Check: `tail -3 ~/OMAR_z/Practical_Examples/bs.3734934.9.out`.
