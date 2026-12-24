@@ -13,6 +13,11 @@ etwa 4 Minuten. Ich habe den Job beendet und neu abgeschickt. Dasselbe Bild zeig
 (Job 3736168): beide nach rund 580 s im Zustand RUN ohne CPU-Zeit, Speicher 712 KB bzw. "-". Gleich aufgebaute
 Jobs von mir laufen auf anderen Knoten normal. bhosts zeigt makalu85 als "ok".
 
+bhosts -gpu zeigt auf makalu85 für die GPUs 1 und 2 (je ein Job, also meine beiden) nur 518 MB belegten Speicher, so
+viel wie eine leere GPU. Meine Jobs kommen dort offenbar nicht über den Start des Jobskripts hinaus, das zuerst
+~/miniconda3/etc/profile.d/conda.sh lädt und nach ~/OMAR_z wechselt. Vielleicht ist das Home-Verzeichnis auf makalu85
+nicht erreichbar; das kann ich von außen aber nicht prüfen.
+
 Könnten Sie bitte prüfen, ob auf makalu85 ein Problem vorliegt? Gibt es außerdem eine von Ihnen empfohlene Möglichkeit,
 einen einzelnen fehlerhaften Knoten zu meiden, ohne im Jobskript auf Hosts zu verweisen?
 

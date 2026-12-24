@@ -58,7 +58,12 @@ Bundle: `transfer/round_PH2_BSA.tar.gz` at commit `96b6289e76a3cf67ef4b6b38940d0
 - bs[9] of round BS (G, DeepONet, batch 8, seed 1) has been running for more than 17 h on makalu85 although such a model
   takes minutes; it is probably hung. Its 24 h limit ends it at about 23:16 on 24 Dec. Check: `tail -3 ~/OMAR_z/Practical_Examples/bs.3734934.9.out`.
 
-## Amendment 24 Dec 22:30 (submission only, before any PH2/BSA result)
+## Amendment 24 Dec 22:30: WITHDRAWN 22:20 after the read-only check (nothing was killed or resubmitted)
+Check `bhosts -gpu -w` showed that LSF does not know the GPU models of the A100/H100 hosts (MODEL '--'). It also reserves gmem far above the physical memory: 144G on a 40 GB GPU of makalu85, which is gmem times slots. So gmem=48G would NOT exclude makalu85, and the plan below is not used.
+`bhosts -R "a100"` also lists H100 and other GPU hosts (makalu95, 96, 97-100, ...). `-R "a100"` therefore does NOT restrict BSA to A100s; round_bsa's own check (exit 3 if the GPU name lacks "A100", requeued by EXCLUDE(3)) is what guarantees A100 results.
+Current decision: leave ph2[1]/bsa[1] running (they hold makalu85's free GPUs, so no further tasks land there) and ask the HPC centre to fix makalu85.
+
+### Original (withdrawn) text
 The first tasks ph2[1] and bsa[1] hung on makalu85: RUN for about 580 s with no CPU time and 712 KB of memory, the same pattern as bs[9] and nb[11] before them.
 The HPC centre asked us not to name hosts. The arrays are therefore resubmitted with a GPU-memory request instead: `gmem=48G` in `-gpu`, the same option the centre's batch.1gpu uses with 24G.
 Only GPUs with more than 40 GB can satisfy it: makalu94 (A100 80 GB) and makalu96 (H100 NVL). The 40 GB A100 hosts, makalu85 among them, are excluded.
