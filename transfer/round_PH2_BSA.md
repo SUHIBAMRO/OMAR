@@ -12,7 +12,17 @@ any run (no smoke test either), new files only (round_phys, round_bs unchanged):
   H100. BSA = round BS unchanged on **A100** GPUs (output `bsa_runs/`), requested with `-R "a100"` as in the HPC
   centre's `batch.1gpu`; the code exits 3 on a non-A100 GPU (requeued). 5 hypotheses BA1-BA5. 40 tasks as round BS.
 
-Bundle: `transfer/round_PH2_BSA.tar.gz` - commit and md5 in the table below (filled in after the commit).
+Bundle: `transfer/round_PH2_BSA.tar.gz` at commit `96b6289e76a3cf67ef4b6b38940d0d69277b22e1`
+
+| file | md5 |
+|---|---|
+| round_PH2_BSA.tar.gz | a2eded5a4434621d2a61acaf8ef933c7 |
+| go.sh | 781fb649813d51525a3acd39838b3cac |
+| round_ph2.py | 1202d7717c733666c306bb338d63aa3e |
+| round_bsa.py | 58dea9c72a065c35d3e0b8a5772fb5eb |
+| round_bs.py | 64caf45a93e115acd3d8cfdb274ab403 (cluster has f55fbd0b; the difference is in the scoring only, training identical) |
+| ph2_job.sh | 3d84e7b1a0fd539916452df75bcf59df |
+| bsa_job.sh | 8a7faf4dee27a438463157d0c4548d29 |
 
 ## Steps (Omar)
 1. PowerShell (laptop): download the bundle and go.sh from the commit given in chat, check the two MD5 values, scp both to
