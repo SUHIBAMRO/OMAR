@@ -10,7 +10,8 @@ Mir ist dabei etwas auf makalu85 aufgefallen. Mehrere meiner Jobs stehen dort im
 über Stunden weder CPU-Zeit noch Speicherverbrauch an ("-"), und es entsteht keine Ausgabe. Beispiel: Ein Arrayelement
 (Job 3734934, Element bs[9]) lief dort etwa 61.000 s ohne Ergebnis; dieselbe Rechnung braucht auf einem anderen GPU-Knoten
 etwa 4 Minuten. Ich habe den Job beendet und neu abgeschickt. Dasselbe Bild zeigte nb[11] (Job 3733284). Derzeit betrifft es ph2[1] (Job 3736167) und bsa[1]
-(Job 3736168). bhosts zeigt makalu85 als "ok".
+(Job 3736168): beide nach rund 580 s im Zustand RUN ohne CPU-Zeit, Speicher 712 KB bzw. "-". Dieselben Skripte
+laufen auf anderen Knoten normal. bhosts zeigt makalu85 als "ok".
 
 Könnten Sie bitte prüfen, ob auf makalu85 ein Problem vorliegt? Gibt es außerdem eine von Ihnen empfohlene Möglichkeit,
 einen einzelnen fehlerhaften Knoten zu meiden, ohne im Jobskript auf Hosts zu verweisen?
