@@ -19,6 +19,8 @@ prediction kept on the patch boundary, on loaded and supported edges and everywh
        Convergence: ||g|| <= 1e-10 ||g_0|| or an update below 1e-12 of the solution norm, within 25 iterations.
     4. success = converged and det F > 0 at every quadrature point of the whole mesh; otherwise the rings are
        doubled (2, 4, ..., 64) as long as the patch holds at most a quarter of the elements.
+  harmonic=True (25 Dec, round WS only; off by default, so round AR is unchanged): when both load-step predictors
+  invert, the predictor is t times the harmonic extension of the patch-boundary values.
   The repaired field equals the prediction outside the patch; inside it is the discrete equilibrium for the
   predicted boundary values, so it is admissible by construction when the repair succeeds.
 """
@@ -156,12 +158,27 @@ def _newton(pt, u0, free2, log=None):
     return u, bool(np.linalg.norm(g[free2]) <= RTOL * max(g0, 1e-300)), NEWTON_IT
 
 
-def _solve_patch(pt, u_target, free, log=None):
+def _harmonic(pt, u_target, free):
+    """Harmonic extension of the patch-boundary values into the free nodes (P2 Laplacian of the patch)."""
+    import scipy.sparse.linalg as spla
+    o = pt.ops
+    import scipy.sparse as sp
+    Lp = (o["Gx"].T @ sp.diags(o["w"]) @ o["Gx"] + o["Gy"].T @ sp.diags(o["w"]) @ o["Gy"]).tocsr()
+    Lff = Lp[free][:, free].tocsc()
+    Lfb = Lp[free][:, ~free]
+    h = u_target.copy()
+    for c in (0, 1):
+        h[free, c] = spla.spsolve(Lff, -(Lfb @ u_target[~free, c]))
+    return h
+
+
+def _solve_patch(pt, u_target, free, log=None, harmonic=False):
     """Load steps from the undeformed state: at t the patch-boundary values are t * u_target; the predictor is
     the previous solution plus the increment of t * u_target (the prediction), or, if that inverts, the previous
     solution with the new boundary values."""
     n = len(pt.pn)
     free2 = np.concatenate([free, free])
+    hext = None
     for ns in STEPS:
         u = np.zeros((n, 2))
         ok, its = True, 0
@@ -171,6 +188,9 @@ def _solve_patch(pt, u_target, free, log=None):
             if not np.isfinite(pt.energy(u_try)[0]):
                 u_try = u.copy()
                 u_try[~free] = (s / ns) * u_target[~free]
+                if not np.isfinite(pt.energy(u_try)[0]) and harmonic:     # 25 Dec, round WS only (default off)
+                    hext = _harmonic(pt, u_target, free) if hext is None else hext
+                    u_try = (s / ns) * hext
                 if not np.isfinite(pt.energy(u_try)[0]):
                     ok = False
                     break
@@ -184,7 +204,7 @@ def _solve_patch(pt, u_target, free, log=None):
     return None, False, None, None
 
 
-def repair(nodes, elems, u_pred, prob, log=None):
+def repair(nodes, elems, u_pred, prob, log=None, harmonic=False):
     """Repaired nodal displacement and a record of what was done (see the module docstring)."""
     from omar_pfem.verification_agent.no_zoo import fe_ops
     if getattr(prob, "material", "neo_hookean") != "neo_hookean":
@@ -215,7 +235,7 @@ def repair(nodes, elems, u_pred, prob, log=None):
         free = ~(outside[pt.pn] | bcn[pt.pn])
         if not free.any():
             continue
-        up, ok, ns, its = _solve_patch(pt, u_pred[pt.pn], free)
+        up, ok, ns, its = _solve_patch(pt, u_pred[pt.pn], free, harmonic=harmonic)
         if not ok:
             continue
         u = u_pred.copy()

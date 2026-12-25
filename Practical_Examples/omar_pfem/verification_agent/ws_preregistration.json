@@ -1,0 +1,35 @@
+{
+ "round": "WS (exact finite-element solution started from the operator prediction)",
+ "frozen_utc": "2026-12-25T11:32:18",
+ "motivation": "Omar, 25 Dec: the repair of round AR is exact only on the patch; he asked for a result that is right at every point. That is the discrete FE equilibrium; the question is whether the operator prediction makes that solve cheaper. Method in round_ws.py (docstring).",
+ "development": "Developed on the first test sample of B, C, X100 and E (labelled; part of the evaluation set): cold start 4-12 Newton iterations at the full load (1 load step), 0.2-1.6 s; warm start 5-12 iterations, 0.5-4.5 s, and DeepONet on C did not converge from its start (21 s with the fall-back). Found in development and fixed before registration: the prediction is not exactly zero at supported DOFs; they are set to zero before the repair (tiny elements at supports invert otherwise), and admissible_repair.repair got an optional harmonic predictor (off by default; round AR outputs checked identical on 3 cases). The predictions below are informed by these four samples.",
+ "data": "Stored final predictions (figs_latest.tar.gz md5 d8f947cb2568850f584ddcc2bfe9246a) and stored test meshes/solutions; the first 5 test samples of each of the 32 classes.",
+ "hypotheses_and_predictions": {
+  "WS1_full_load": {
+   "statement": "The warm start converges at the full load (no fall-back) in at least 90% of the (sample, architecture) runs.",
+   "prediction": true
+  },
+  "WS2_same_solution": {
+   "statement": "Where both converge, the warm and cold solutions agree to 1e-8 (relative) in at least 95% of the runs.",
+   "prediction": true
+  },
+  "WS3_fewer_iterations": {
+   "statement": "The converged warm start needs fewer Newton iterations than the cold start in at least 2/3 of the runs.",
+   "prediction": false
+  },
+  "WS4_speedup_1p5": {
+   "statement": "The median speed-up (cold seconds / warm seconds including the repair) over all runs is at least 1.5.",
+   "prediction": false
+  },
+  "WS5_speedup_3": {
+   "statement": "The median speed-up is at least 3.",
+   "prediction": false
+  },
+  "WS6_film_fewer": {
+   "statement": "Started from Transolver-FiLM, the warm start needs fewer iterations on average than started from DeepONet on at least 2/3 of the classes.",
+   "prediction": true
+  }
+ },
+ "min_samples": 100,
+ "scoring": "round_ws.score(); INCONCLUSIVE below min_samples converged cold samples (WS6: fewer than 20 classes). Changes after a result is seen are reported as post hoc."
+}
