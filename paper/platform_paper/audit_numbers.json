@@ -883,9 +883,9 @@
  },
  {
   "id": "disc.third",
-  "expected_text": "a third of all\npredictions were refuted",
+  "expected_text": "nearly a third of all\npredictions were refuted",
   "ok": true,
-  "note": "37 of 113 = 33%"
+  "note": "37 of 120 = 31%"
  },
  {
   "id": "app.pred.bs",
@@ -901,25 +901,25 @@
  },
  {
   "id": "app.pred.total",
-  "expected_text": "Total & 113 & 73 & 37 & 3 \\\\",
+  "expected_text": "Total & 120 & 79 & 37 & 4 \\\\",
   "ok": true,
-  "note": "21 rows"
+  "note": "22 rows"
  },
  {
   "id": "app.pred.text",
-  "expected_text": "summarises the 113 predictions scored so far",
+  "expected_text": "summarises the 120 predictions scored so far",
   "ok": true,
   "note": ""
  },
  {
   "id": "intro.pred",
-  "expected_text": "Of 113 predictions scored so far, 73 were confirmed, 37 refuted\nand 3 are inconclusive",
+  "expected_text": "Of 120 predictions scored so far, 79 were confirmed, 37 refuted\nand 4 are inconclusive",
   "ok": true,
   "note": ""
  },
  {
   "id": "abs.pred",
-  "expected_text": "all 113 pre-registered predictions scored so far are reported",
+  "expected_text": "all 120 pre-registered predictions scored so far are reported",
   "ok": true,
   "note": ""
  },
@@ -940,5 +940,71 @@
   "expected_text": "the 3D references reach 0.4--2.8\\% in $H^1$",
   "ok": true,
   "note": ""
+ },
+ {
+  "id": "ar.counts",
+  "expected_text": "168 of 1,030 test samples have at least one inverted element (128 of DeepONet's 515,\n40 of Transolver-FiLM's)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ar.patch",
+  "expected_text": "succeeded on all 168 samples, on 30 elements (median; at most 135, or 3.7\\% of the mesh)",
+  "ok": true,
+  "note": "168 of 168"
+ },
+ {
+  "id": "ar.l2",
+  "expected_text": "The displacement error was\nunchanged to five digits",
+  "ok": true,
+  "note": "max ratio 1.0000000"
+ },
+ {
+  "id": "ar.stress",
+  "expected_text": "the stress error fell in all 168 samples (median 17.2\\% to 14.5\\%)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ar.local",
+  "expected_text": "Mises error fell from 700\\% to 96\\% (medians)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ar.energy",
+  "expected_text": "the strain energy became finite (median error 1.4\\%",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ar.time",
+  "expected_text": "A repair took 0.32~s (median; at most 3.2~s) on a 2.1~GHz Xeon, 1.9\\% (at most 22\\%) of the\nstored reference solve",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "abs.ar",
+  "expected_text": "a finite-element repair on 30 elements (median)\nremoves every inversion (168 of 168 samples) at 1.9\\% of the cost of a reference solve",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ar.pred",
+  "expected_text": "Registered after this diagnosis (7 predictions; 6 confirmed, 1 inconclusive)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "app.pred.ar",
+  "expected_text": "Repair of inverted predictions (round AR) & 7 & 6 & 0 & 1 \\\\",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ar.ph2",
+  "expected_text": "from 0.22--1.7\\% to 12--22\\% and left inverted elements in 7 to 25 of 25 test samples",
+  "ok": true,
+  "note": "10 runs"
  }
 ]

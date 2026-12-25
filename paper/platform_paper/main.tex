@@ -59,12 +59,13 @@ for 910 classes, 400 of them with 1,200 problems each; 6,156 generated classes h
 P2 solver that reproduces the references to $7\times10^{-11}$ and is 21 to 191 times faster than the reference
 solver, the most accurate operator, a parameter-conditioned Transolver trained with a Sobolev loss, reaches
 displacement errors of 0.12--0.34\% on 24 random classes but pays off only after 41,000 to 106,000 queries with
-complete costs. Manufactured solutions on all platform geometries show that the refined references are accurate
+complete costs. Where its predictions invert tiny corner elements, a finite-element repair on 30 elements (median)
+removes every inversion (168 of 168 samples) at 1.9\% of the cost of a reference solve. Manufactured solutions on all platform geometries show that the refined references are accurate
 to $7\times10^{-6}$--$2\times10^{-4}$ in 2D, while the operators do not generalise beyond 8--33\% error from 100
 samples when the solution family has seven to eleven parameters. Physics-informed training remains far slower:
 the fastest Kolmogorov-Arnold-informed network was 370 to 42,000 times slower than the finite-element solver at
 every accuracy it reached. The evaluation follows the group standard for neural-operator papers; its status is
-reported item by item, and all 113 pre-registered predictions scored so far are reported with their outcome.
+reported item by item, and all 120 pre-registered predictions scored so far are reported with their outcome.
 \end{abstract}
 
 \begin{keyword}
@@ -109,8 +110,8 @@ geometry (Section~\ref{sec:res-mms});
 \item an item-by-item assessment against the group standard (Section~\ref{sec:res-standard}).
 \end{enumerate}
 All predictions were registered with a time stamp before the data of the corresponding study existed; changes
-after a result was seen are labelled post hoc. Of 113 predictions scored so far, 73 were confirmed, 37 refuted
-and 3 are inconclusive (\ref{app:predictions}).
+after a result was seen are labelled post hoc. Of 120 predictions scored so far, 79 were confirmed, 37 refuted
+and 4 are inconclusive (\ref{app:predictions}).
 
 %% ============================================================================================
 \section{Related work}\label{sec:related}
@@ -757,6 +758,32 @@ was inverted somewhere (non-finite energy) in 23 to 25 of 25 test samples in eve
 with the data-only $L^2$ loss, whereas the $H^1$ loss reduced this to 0 to 17 (none on D and G). In the physics and
 hybrid runs every label was checked to be an equilibrium of its discretisation ($|R|/|f|\le 3\times10^{-11}$).
 
+\paragraph{Repairing inverted predictions (round AR)} In the stored final predictions (seed 0, $H^1$ loss) on the 8
+hand-made and 24 random classes, 168 of 1,030 test samples have at least one inverted element (128 of DeepONet's 515,
+40 of Transolver-FiLM's). The inverted elements are graded corner elements about 1,000 times smaller than the median
+element, where a nodal error of 0.1--1\% of the largest displacement is enough to invert them. A training penalty on
+$\det F$ did not remove them: in the first finished task of round PH2 (class B, seed 0) it raised the test $L^2$ error
+from 0.22--1.7\% to 12--22\% and left inverted elements in 7 to 25 of 25 test samples. Round AR therefore repairs the
+prediction after inference: the finite-element problem is solved on the inverted elements and two rings of neighbours,
+with the prediction kept on the patch boundary, on supported and loaded edges and everywhere else (neo-Hookean
+energy, Newton's method with a line search that keeps $\det F>0$, load steps from the undeformed state), so the result
+is admissible by construction. Registered after this diagnosis (7 predictions; 6 confirmed, 1 inconclusive), the repair
+succeeded on all 168 samples, on 30 elements (median; at most 135, or 3.7\% of the mesh). The displacement error was
+unchanged to five digits, the stress error fell in all 168 samples (median 17.2\% to 14.5\%), the largest local von
+Mises error fell from 700\% to 96\% (medians) and the strain energy became finite (median error 1.4\%;
+Fig.~\ref{fig:ar}). A repair took 0.32~s (median; at most 3.2~s) on a 2.1~GHz Xeon, 1.9\% (at most 22\%) of the
+stored reference solve on the cluster.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/ar_inverted.pdf}\\[2mm]
+\includegraphics[width=0.9\textwidth]{figures/ar_sample.pdf}
+\caption{Repair of inverted predictions (round AR). Top: test samples with inverted elements per class and operator
+before and after the repair. Bottom: one sample (class B, DeepONet): smallest $\det F$ per element around the
+inverted elements (red) before and after the repair (patch outlined) and in the reference, and the von Mises stress.}
+\label{fig:ar}
+\end{figure}
+
 \subsection{Verification against manufactured solutions}\label{sec:res-mms}
 On every platform geometry (12 in 2D, with Mooney-Rivlin and Arruda-Boyce on two of them, and 6 bodies in 3D) a
 smooth and a steep (boundary-layer) family of exact fields with seven or eight (smooth) and ten or eleven (steep) parameters was defined, with body
@@ -894,7 +921,7 @@ for the architecture ranking was how the parameters enter the network, not the b
 
 \paragraph{Verification at scale} Manufactured solutions were essential to establish the accuracy of the references
 and found two solver problems that refinement studies had not exposed. The memory became reliable only after it
-learned to recognise infeasible targets, which the pre-registered protocol exposed rather than hid: a third of all
+learned to recognise infeasible targets, which the pre-registered protocol exposed rather than hid: nearly a third of all
 predictions were refuted and are reported.
 
 \paragraph{Limitations} The 2D classes are plane strain with one load type per class; operators are trained per
@@ -911,7 +938,7 @@ repository; the finite-element data are packed for public release \pending{repos
 
 \appendix
 \section{Pre-registered predictions}\label{app:predictions}
-Table~\ref{tab:pred} summarises the 113 predictions scored so far by study; the full list with the registration
+Table~\ref{tab:pred} summarises the 120 predictions scored so far by study; the full list with the registration
 times is in the supplementary material. \pending{NB operators (6).}
 
 \begin{table}[h]
@@ -943,8 +970,9 @@ Group standard (round V4) & 13 & 6 & 7 & 0 \\
 Physics-informed training (round PH) & 4 & 2 & 2 & 0 \\
 Training batch size (round BS) & 5 & 3 & 2 & 0 \\
 Memory, 5,000 classes (round NB) & 5 & 5 & 0 & 0 \\
+Repair of inverted predictions (round AR) & 7 & 6 & 0 & 1 \\
 \midrule
-Total & 113 & 73 & 37 & 3 \\
+Total & 120 & 79 & 37 & 4 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}

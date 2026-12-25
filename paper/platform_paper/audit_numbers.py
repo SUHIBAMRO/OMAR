@@ -591,7 +591,7 @@ def abstract_rest():
     r = [v["ratio"] for v in f.values()]
     check("abs.kinn", f"was {r3(min(r)):,.0f} to {r3(max(r)):,.0f} times slower than the finite-element solver")
     pred = J("v4_score.json")  # total predictions: table check in app
-    check("disc.third", "a third of all\npredictions were refuted", "37 of 113 = 33%")
+    check("disc.third", "nearly a third of all\npredictions were refuted", "37 of 120 = 31%")
     # predictions table: rows of BS and NB from their scores, totals = column sums of the table
     def row(hyp):
         n = len(hyp); c = sum(bool(v.get("prediction_confirmed")) for v in hyp.values())
@@ -620,7 +620,51 @@ def abstract_rest():
     check("disc.lim3d", f"the 3D references reach {min(h1) * 100:.1f}--{max(h1) * 100:.1f}\\% in $H^1$")
 
 
-for f in (memory, ng, memory_table, platform, fe_counts, fem, solvers, kinn, no_hand, no_more, mms, v4, bs, abstract_rest):
+def ar():
+    """Round AR (admissibility repair) and the PH2 sentence before it."""
+    D = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(VA, "ar_runs", "*", "*.json")))]
+    rep = [r for d in D for r in d["rows"] if r["repaired"]]
+    ok = [r for r in rep if r["success"]]
+    n_all = sum(len(d["rows"]) for d in D)
+    by = {a: (sum(r["repaired"] for d in D if d["arch"] == a for r in d["rows"]), sum(len(d["rows"]) for d in D if d["arch"] == a))
+          for a in ("deeponet", "transolver_film")}
+    check("ar.counts", f"{len(rep)} of {n_all:,} test samples have at least one inverted element ({by['deeponet'][0]} of DeepONet's {by['deeponet'][1]},\n"
+                       f"{by['transolver_film'][0]} of Transolver-FiLM's)")
+    import numpy as np
+    pe = [r["patch_elements"] for r in ok]
+    pf = max(r["patch_elements"] / r["n_elements"] for r in ok)
+    check("ar.patch", f"succeeded on all {len(ok)} samples, on {np.median(pe):.0f} elements (median; at most {max(pe)}, or {pf * 100:.1f}\\% of the mesh)",
+          f"{len(ok)} of {len(rep)}")
+    l2 = max(r["after"]["rel_L2"] / r["before"]["rel_L2"] for r in rep)
+    check("ar.l2", "The displacement error was\nunchanged to five digits" if abs(l2 - 1) < 5e-6 else "MISMATCH", f"max ratio {l2:.7f}")
+    sb = np.array([r["before"]["stress_L2"] for r in ok]); sa = np.array([r["after"]["stress_L2"] for r in ok])
+    check("ar.stress", f"the stress error fell in all {int((sa < sb).sum())} samples (median {np.median(sb) * 100:.1f}\\% to {np.median(sa) * 100:.1f}\\%)"
+          if (sa < sb).all() else "MISMATCH")
+    lb = np.nanmedian([np.nan if r["before"]["local_vm_all"] is None else r["before"]["local_vm_all"] for r in ok])
+    la = np.median([r["after"]["local_vm_all"] for r in ok])
+    check("ar.local", f"Mises error fell from {lb * 100:.0f}\\% to {la * 100:.0f}\\% (medians)")
+    en = [r["after"]["energy"] for r in ok]
+    check("ar.energy", f"the strain energy became finite (median error {np.median(en) * 100:.1f}\\%" if all(e is not None for e in en) else "MISMATCH")
+    t = np.array([r["seconds"] for r in ok]); fe = np.array([r["fe_seconds"] for r in ok])
+    check("ar.time", f"A repair took {np.median(t):.2f}~s (median; at most {t.max():.1f}~s) on a 2.1~GHz Xeon, {np.median(t / fe) * 100:.1f}\\% (at most {(t / fe).max() * 100:.0f}\\%) of the\nstored reference solve")
+    check("abs.ar", f"a finite-element repair on {np.median(pe):.0f} elements (median)\nremoves every inversion ({len(ok)} of {len(rep)} samples) at {np.median(t / fe) * 100:.1f}\\% of the cost of a reference solve")
+    sc = J("ar_score.json")["hypotheses"]
+    conf = sum(bool(v["prediction_confirmed"]) for v in sc.values()); inc = sum(v["verdict"] == "INCONCLUSIVE" for v in sc.values())
+    check("ar.pred", f"Registered after this diagnosis ({len(sc)} predictions; {conf} confirmed, {inc} inconclusive)")
+    check("app.pred.ar", "Repair of inverted predictions (round AR) & %d & %d & %d & %d \\\\" % (len(sc), conf, len(sc) - conf - inc, inc))
+    # PH2, first task (class B, seed 0)
+    import sys
+    sys.path.insert(0, os.path.join(VA, "..", ".."))
+    from omar_pfem.verification_agent import round_ph2 as P
+    R = [json.load(open(f)) for f in glob.glob(os.path.join(VA, "ph2_runs", "B_nh_cook", "*_seed0.json"))]
+    base = [r["qoi_summary"]["rel_L2"]["mean"] for r in R if r["mode"] in ("physics", "l2h1")]
+    adm = [r["qoi_summary"]["rel_L2"]["mean"] for r in R if r["mode"].endswith("_adm")]
+    inv = [P.inverted(r) for r in R if r["mode"].endswith("_adm")]
+    check("ar.ph2", f"from {min(base) * 100:.2f}--{max(base) * 100:.1f}\\% to {min(adm) * 100:.0f}--{max(adm) * 100:.0f}\\% and left inverted elements in {min(inv)} to {max(inv)} of 25 test samples",
+          f"{len(R)} runs")
+
+
+for f in (memory, ng, memory_table, platform, fe_counts, fem, solvers, kinn, no_hand, no_more, mms, v4, bs, abstract_rest, ar):
     f()
 
 if __name__ == "__main__":
