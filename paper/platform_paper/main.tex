@@ -796,7 +796,9 @@ and reproduced the stored references to $7\times10^{-11}$. The warm solve conver
 runs and reached the same solution ($1.5\times10^{-11}$), but needed fewer iterations than the cold solve in only 63 of
 316 runs; its median speed-up was 0.74 (DeepONet 0.65, Transolver-FiLM 0.92; at most 1.9; Fig.~\ref{fig:ws}). All 6
 predictions were confirmed: the optimised solver already converges from the undeformed state in a few Newton
-iterations, and the prediction's errors in the smallest elements cost as many iterations as they save.
+iterations, and the prediction's errors in the smallest elements cost as many iterations as they save. The savings
+reported for warm starts \cite{nows2026,pfem2026} were measured with other solvers and problems; with a direct
+solve per Newton iteration and about five iterations from zero, there is little left to save here.
 
 \begin{figure}[t]
 \centering
@@ -1010,8 +1012,8 @@ Fourier neural operator for parametric partial differential equations, in: Inter
 Representations, 2021.
 \bibitem{wu2024transolver} H.~Wu, H.~Luo, H.~Wang, J.~Wang, M.~Long, Transolver: a fast transformer solver for PDEs
 on general geometries, in: International Conference on Machine Learning, 2024.
-\bibitem{gao2025mismatch} Discretization-invariance? On the discretization mismatch errors in neural operators, in:
-International Conference on Learning Representations, 2025. \pending{verify author list}
+\bibitem{gao2025mismatch} W.~Gao, R.~Xu, Y.~Deng, Y.~Liu, Discretization-invariance? On the discretization mismatch
+errors in neural operators, in: International Conference on Learning Representations, 2025.
 \bibitem{samaniego2020} E.~Samaniego, C.~Anitescu, S.~Goswami, V.~M.~Nguyen-Thanh, H.~Guo, K.~Hamdia, X.~Zhuang,
 T.~Rabczuk, An energy approach to the solution of partial differential equations in computational mechanics via
 machine learning: concepts, implementation and applications, Computer Methods in Applied Mechanics and Engineering
@@ -1019,11 +1021,12 @@ machine learning: concepts, implementation and applications, Computer Methods in
 \bibitem{wang2025kinn} Y.~Wang, J.~Sun, J.~Bai, C.~Anitescu, M.~S.~Eshaghi, X.~Zhuang, T.~Rabczuk, Y.~Liu,
 Kolmogorov-Arnold-informed neural network: a physics-informed deep learning framework for solving forward and
 inverse problems based on Kolmogorov-Arnold networks, Computer Methods in Applied Mechanics and Engineering 433
-(2025) 117518. \pending{verify}
-\bibitem{nows2026} Neural operator warm starts for accelerating iterative solvers, Computer Methods in Applied
-Mechanics and Engineering 458 (2026) 118989. \pending{verify author list}
-\bibitem{pfem2026} Pretrain finite element method: physics-informed neural-operator pretraining and warm starts,
-Journal of the Mechanics and Physics of Solids 214 (2026) 106682. \pending{verify author list}
+(2025) 117518.
+\bibitem{nows2026} M.~S.~Eshaghi, C.~Anitescu, N.~Valizadeh, Y.~Wang, X.~Zhuang, T.~Rabczuk, NOWS: neural operator
+warm starts for accelerating iterative solvers, arXiv:2511.02481 (2025). \pending{journal version, if published}
+\bibitem{pfem2026} Y.~Wang, Z.~Hao, M.~S.~Eshaghi, C.~Anitescu, X.~Zhuang, T.~Rabczuk, Y.~Liu, Pretrain finite
+element method: a pretraining and warm-start framework for PDEs via physics-informed neural operators,
+arXiv:2601.03086 (2026). \pending{journal version, if published}
 \bibitem{jaxfem2023} T.~Xue, S.~Liao, Z.~Gan, C.~Park, X.~Xie, W.~K.~Liu, J.~Cao, JAX-FEM: a differentiable
 GPU-accelerated 3D finite element solver for automatic inverse design and mechanistic data science, Computer Physics
 Communications 291 (2023) 108802.
@@ -1033,7 +1036,8 @@ Engineering 124 (2002) 4--10.
 University Press, 2010.
 \bibitem{babuska1992hp} I.~Babu\v{s}ka, B.~Q.~Guo, The $h$, $p$ and $h$-$p$ version of the finite element method;
 basis theory and applications, Advances in Engineering Software 15 (1992) 159--174.
-\bibitem{crashtral2026} CRASHTRAL, arXiv:2612.04257 (2026). \pending{complete reference}
+\bibitem{crashtral2026} B.~Holzschuh et al., Crashtral: a foundation model for full-vehicle crash simulation,
+arXiv:2612.04257 (2026).
 \bibitem{gustafsson2020skfem} T.~Gustafsson, G.~D.~McBain, scikit-fem: a Python package for finite element
 assembly, Journal of Open Source Software 5 (2020) 2369.
 \end{thebibliography}
