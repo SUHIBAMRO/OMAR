@@ -882,12 +882,6 @@
   "note": ""
  },
  {
-  "id": "disc.third",
-  "expected_text": "nearly a third of all\npredictions were refuted",
-  "ok": true,
-  "note": "37 of 120 = 31%"
- },
- {
   "id": "app.pred.bs",
   "expected_text": "Training batch size (round BS) & 5 & 3 & 2 & 0 \\\\",
   "ok": true,
@@ -901,25 +895,25 @@
  },
  {
   "id": "app.pred.total",
-  "expected_text": "Total & 126 & 85 & 37 & 4 \\\\",
+  "expected_text": "Total & 131 & 89 & 38 & 4 \\\\",
   "ok": true,
-  "note": "23 rows"
+  "note": "24 rows"
  },
  {
   "id": "app.pred.text",
-  "expected_text": "summarises the 126 predictions scored so far",
+  "expected_text": "summarises the 131 predictions scored so far",
   "ok": true,
   "note": ""
  },
  {
   "id": "intro.pred",
-  "expected_text": "Of 126 predictions scored so far, 85 were confirmed, 37 refuted\nand 4 are inconclusive",
+  "expected_text": "Of 131 predictions scored so far, 89 were confirmed, 38 refuted\nand 4 are inconclusive",
   "ok": true,
   "note": ""
  },
  {
   "id": "abs.pred",
-  "expected_text": "all 126 pre-registered predictions scored so far are reported",
+  "expected_text": "all 131 pre-registered predictions scored so far are reported",
   "ok": true,
   "note": ""
  },
@@ -1054,5 +1048,59 @@
   "expected_text": "first 5 test samples of the 32 classes",
   "ok": true,
   "note": ""
+ },
+ {
+  "id": "ws2.pfem",
+  "expected_text": "Newton iterations of 4.90 against 1.34 (neo-Hookean beam) and 8.38 against 1.55 (Cook's membrane)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ws2.n",
+  "expected_text": "Round WS2 repeated round WS on the\nsame 160 samples",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ws2.it",
+  "expected_text": "From zero the solver needed 3.4 iterations on average, from the repaired\nDeepONet prediction 5.5 and from the repaired Transolver-FiLM prediction 3.8: ratios of 0.60 and 0.88, against 3.66\nand 5.41 in the PFEM paper",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ws2.tol",
+  "expected_text": "The ratios hardly changed at $10^{-6}$ and $10^{-10}$ (0.65--0.70 and\n0.88--0.91)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ws2.res",
+  "expected_text": "The residual of the repaired prediction was 0.98 (DeepONet) and 0.26 (Transolver-FiLM) times",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ws2.plain",
+  "expected_text": "from 129 of 160 DeepONet and 61 of 160 Transolver-FiLM predictions",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ws2.pred",
+  "expected_text": "(4 of 5 predictions\nconfirmed)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "app.pred.ws2",
+  "expected_text": "The same under the PFEM conditions (round WS2) & 5 & 4 & 1 & 0 \\\\",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "disc.refuted",
+  "expected_text": "29\\% of all\npredictions were refuted",
+  "ok": true,
+  "note": "['Total ', ' 131 ', ' 89 ', ' 38 ', ' 4 ']"
  }
 ]

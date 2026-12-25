@@ -66,7 +66,7 @@ to $7\times10^{-6}$--$2\times10^{-4}$ in 2D, while the operators do not generali
 samples when the solution family has seven to eleven parameters. Physics-informed training remains far slower:
 the fastest Kolmogorov-Arnold-informed network was 370 to 42,000 times slower than the finite-element solver at
 every accuracy it reached. The evaluation follows the group standard for neural-operator papers; its status is
-reported item by item, and all 126 pre-registered predictions scored so far are reported with their outcome.
+reported item by item, and all 131 pre-registered predictions scored so far are reported with their outcome.
 \end{abstract}
 
 \begin{keyword}
@@ -111,7 +111,7 @@ geometry (Section~\ref{sec:res-mms});
 \item an item-by-item assessment against the group standard (Section~\ref{sec:res-standard}).
 \end{enumerate}
 All predictions were registered with a time stamp before the data of the corresponding study existed; changes
-after a result was seen are labelled post hoc. Of 126 predictions scored so far, 85 were confirmed, 37 refuted
+after a result was seen are labelled post hoc. Of 131 predictions scored so far, 89 were confirmed, 38 refuted
 and 4 are inconclusive (\ref{app:predictions}).
 
 %% ============================================================================================
@@ -800,6 +800,30 @@ iterations, and the prediction's errors in the smallest elements cost as many it
 reported for warm starts \cite{nows2026,pfem2026} were measured on other problems and solver set-ups; with a direct
 solve per Newton iteration and about five iterations from zero, there is little left to save here.
 
+\paragraph{The same test under the conditions of the PFEM paper (round WS2)} The PFEM paper \cite{pfem2026} reports
+Newton iterations of 4.90 against 1.34 (neo-Hookean beam) and 8.38 against 1.55 (Cook's membrane) from zero and from
+its physics-informed Transolver, with one load step, a tolerance of $10^{-3}$, uniform meshes of $50\times50$ linear and
+$30\times30$ quadratic quadrilaterals, and the ratio of iterations as the speed-up. Round WS2 repeated round WS on the
+same 160 samples with these conditions (one load step; iterations to $\|R\|\le10^{-3}\|f\|$, read from the residual
+histories; the ratio of the mean iterations). From zero the solver needed 3.4 iterations on average, from the repaired
+DeepONet prediction 5.5 and from the repaired Transolver-FiLM prediction 3.8: ratios of 0.60 and 0.88, against 3.66
+and 5.41 in the PFEM paper (Fig.~\ref{fig:ws2}). The ratios hardly changed at $10^{-6}$ and $10^{-10}$ (0.65--0.70 and
+0.88--0.91), so the prediction that the benefit falls with a stricter tolerance was refuted (4 of 5 predictions
+confirmed). The residual of the repaired prediction was 0.98 (DeepONet) and 0.26 (Transolver-FiLM) times $\|f\|$
+(medians), not far below the residual at zero. Without the repair Newton could not start at all (non-finite residual)
+from 129 of 160 DeepONet and 61 of 160 Transolver-FiLM predictions. The difference to the PFEM paper is therefore not
+the tolerance: on the graded meshes that give our references their accuracy, the operator's errors in the smallest
+corner elements produce large residuals or inverted elements, which uniform meshes do not have. Note that the PFEM
+tolerance is stated as a relative error, ours as a residual relative to $\|f\|$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/ws2.pdf}
+\caption{Round WS2. Left: residual of Newton's method from zero and from the repaired predictions (median and
+quartiles over 160 test samples). Right: iteration ratio (cold/warm) at three tolerances, with the two hyperelastic
+results of the PFEM paper \cite{pfem2026} at $10^{-3}$.}\label{fig:ws2}
+\end{figure}
+
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.95\textwidth]{figures/ws.pdf}
@@ -944,7 +968,7 @@ for the architecture ranking was how the parameters enter the network, not the b
 
 \paragraph{Verification at scale} Manufactured solutions were essential to establish the accuracy of the references
 and found two solver problems that refinement studies had not exposed. The memory became reliable only after it
-learned to recognise infeasible targets, which the pre-registered protocol exposed rather than hid: nearly a third of all
+learned to recognise infeasible targets, which the pre-registered protocol exposed rather than hid: 29\% of all
 predictions were refuted and are reported.
 
 \paragraph{Limitations} The 2D classes are plane strain with one load type per class; operators are trained per
@@ -961,7 +985,7 @@ repository; the finite-element data are packed for public release \pending{repos
 
 \appendix
 \section{Pre-registered predictions}\label{app:predictions}
-Table~\ref{tab:pred} summarises the 126 predictions scored so far by study; the full list with the registration
+Table~\ref{tab:pred} summarises the 131 predictions scored so far by study; the full list with the registration
 times is in the supplementary material. \pending{NB operators (6).}
 
 \begin{table}[h]
@@ -995,8 +1019,9 @@ Training batch size (round BS) & 5 & 3 & 2 & 0 \\
 Memory, 5,000 classes (round NB) & 5 & 5 & 0 & 0 \\
 Repair of inverted predictions (round AR) & 7 & 6 & 0 & 1 \\
 Exact solve from the prediction (round WS) & 6 & 6 & 0 & 0 \\
+The same under the PFEM conditions (round WS2) & 5 & 4 & 1 & 0 \\
 \midrule
-Total & 126 & 85 & 37 & 4 \\
+Total & 131 & 89 & 38 & 4 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}

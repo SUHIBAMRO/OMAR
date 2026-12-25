@@ -591,7 +591,6 @@ def abstract_rest():
     r = [v["ratio"] for v in f.values()]
     check("abs.kinn", f"was {r3(min(r)):,.0f} to {r3(max(r)):,.0f} times slower than the finite-element solver")
     pred = J("v4_score.json")  # total predictions: table check in app
-    check("disc.third", "nearly a third of all\npredictions were refuted", "37 of 120 = 31%")
     # predictions table: rows of BS and NB from their scores, totals = column sums of the table
     def row(hyp):
         n = len(hyp); c = sum(bool(v.get("prediction_confirmed")) for v in hyp.values())
@@ -692,7 +691,37 @@ def ws():
     check("ws.n", f"first {json.load(open(os.path.join(VA, 'ws_preregistration.json')))['data'].split('first ')[1].split(' ')[0]} test samples of the {len(D)} classes")
 
 
-for f in (memory, ng, memory_table, platform, fe_counts, fem, solvers, kinn, no_hand, no_more, mms, v4, bs, abstract_rest, ar, ws):
+def ws2():
+    """Round WS2 and the PFEM values it compares with (pfem_reference_values.json, extracted from the arXiv HTML)."""
+    import sys
+    sys.path.insert(0, os.path.join(VA, "..", ".."))
+    from omar_pfem.verification_agent import round_ws2 as W2
+    S = W2.summary(); pf = J("pfem_reference_values.json")
+    t3 = S["by_tol"]["0.001"]
+    check("ws2.pfem", f"Newton iterations of {pf['beam_fem_newton']:.2f} against {pf['beam_pfem_newton']:.2f} (neo-Hookean beam) and {pf['cook_fem_newton']:.2f} against {pf['cook_pfem_newton']:.2f} (Cook's membrane)")
+    check("ws2.n", f"Round WS2 repeated round WS on the\nsame {S['n_samples']} samples")
+    check("ws2.it", f"From zero the solver needed {t3['cold_iterations_mean']:.1f} iterations on average, from the repaired\n"
+                    f"DeepONet prediction {t3['deeponet']['warm_iterations_mean']:.1f} and from the repaired Transolver-FiLM prediction {t3['transolver_film']['warm_iterations_mean']:.1f}: ratios of "
+                    f"{t3['deeponet']['iteration_ratio_of_means']:.2f} and {t3['transolver_film']['iteration_ratio_of_means']:.2f}, against "
+                    f"{pf['beam_fem_newton'] / pf['beam_pfem_newton']:.2f}\nand {pf['cook_fem_newton'] / pf['cook_pfem_newton']:.2f} in the PFEM paper")
+    d6, d10 = S["by_tol"]["1e-06"], S["by_tol"]["1e-10"]
+    rd = sorted([d6["deeponet"]["iteration_ratio_of_means"], d10["deeponet"]["iteration_ratio_of_means"]])
+    rf = sorted([d6["transolver_film"]["iteration_ratio_of_means"], d10["transolver_film"]["iteration_ratio_of_means"]])
+    check("ws2.tol", f"The ratios hardly changed at $10^{{-6}}$ and $10^{{-10}}$ ({rd[0]:.2f}--{rd[1]:.2f} and\n{rf[0]:.2f}--{rf[1]:.2f})")
+    sr = S["start_residual_median"]
+    check("ws2.res", f"The residual of the repaired prediction was {sr['deeponet']:.2f} (DeepONet) and {sr['transolver_film']:.2f} (Transolver-FiLM) times")
+    pc = S["plain_cannot_start"]
+    check("ws2.plain", f"from {pc['deeponet']} of {S['n_samples']} DeepONet and {pc['transolver_film']} of {S['n_samples']} Transolver-FiLM predictions")
+    sc = J("ws2_score.json")["hypotheses"]
+    conf = sum(bool(v["prediction_confirmed"]) for v in sc.values()); inc = sum(v["verdict"] == "INCONCLUSIVE" for v in sc.values())
+    check("ws2.pred", f"({conf} of {len(sc)} predictions\nconfirmed)")
+    check("app.pred.ws2", "The same under the PFEM conditions (round WS2) & %d & %d & %d & %d \\\\" % (len(sc), conf, len(sc) - conf - inc, inc))
+    tab = TEX[TEX.index("\\label{tab:pred}"):]
+    tot = tab[tab.index("Total &"):].split("\\\\")[0].split("&")
+    check("disc.refuted", f"{int(tot[3]) / int(tot[1]) * 100:.0f}\\% of all\npredictions were refuted", f"{tot}")
+
+
+for f in (memory, ng, memory_table, platform, fe_counts, fem, solvers, kinn, no_hand, no_more, mms, v4, bs, abstract_rest, ar, ws, ws2):
     f()
 
 if __name__ == "__main__":

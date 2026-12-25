@@ -1,0 +1,95 @@
+{
+ "preregistration_frozen": "2026-12-25T13:13:53",
+ "summary": {
+  "n_classes": 32,
+  "n_samples": 160,
+  "by_tol": {
+   "0.001": {
+    "cold_iterations_mean": 3.36875,
+    "deeponet": {
+     "warm_iterations_mean": 5.464968152866242,
+     "iteration_ratio_of_means": 0.6025641025641025,
+     "reached": "157/160",
+     "already_at_start": 0,
+     "wall_speedup_median": 0.5371955962304942
+    },
+    "transolver_film": {
+     "warm_iterations_mean": 3.79874213836478,
+     "iteration_ratio_of_means": 0.880794701986755,
+     "reached": "159/160",
+     "already_at_start": 0,
+     "wall_speedup_median": 0.9271145284754188
+    }
+   },
+   "1e-06": {
+    "cold_iterations_mean": 4.49375,
+    "deeponet": {
+     "warm_iterations_mean": 6.789808917197452,
+     "iteration_ratio_of_means": 0.650093808630394,
+     "reached": "157/160",
+     "already_at_start": 0,
+     "wall_speedup_median": 0.5674343361262859
+    },
+    "transolver_film": {
+     "warm_iterations_mean": 5.069182389937107,
+     "iteration_ratio_of_means": 0.8821339950372208,
+     "reached": "159/160",
+     "already_at_start": 0,
+     "wall_speedup_median": 0.9083478235206554
+    }
+   },
+   "1e-10": {
+    "cold_iterations_mean": 5.39375,
+    "deeponet": {
+     "warm_iterations_mean": 7.6369426751592355,
+     "iteration_ratio_of_means": 0.6964136780650543,
+     "reached": "157/160",
+     "already_at_start": 0,
+     "wall_speedup_median": 0.6176708827452693
+    },
+    "transolver_film": {
+     "warm_iterations_mean": 5.930817610062893,
+     "iteration_ratio_of_means": 0.9056203605514317,
+     "reached": "159/160",
+     "already_at_start": 0,
+     "wall_speedup_median": 0.9032240161814655
+    }
+   }
+  },
+  "plain_cannot_start": {
+   "deeponet": 129,
+   "transolver_film": 61
+  },
+  "start_residual_median": {
+   "deeponet": 0.9818420593888113,
+   "transolver_film": 0.2628746989516255
+  }
+ },
+ "hypotheses": {
+  "W2_1_ratio_ge_2": {
+   "verdict": "FALSE",
+   "prediction": false,
+   "prediction_confirmed": true
+  },
+  "W2_2_start_not_converged": {
+   "verdict": "TRUE",
+   "prediction": true,
+   "prediction_confirmed": true
+  },
+  "W2_3_plain_cannot_start": {
+   "verdict": "TRUE",
+   "prediction": true,
+   "prediction_confirmed": true
+  },
+  "W2_4_wall_speedup_ge_1": {
+   "verdict": "FALSE",
+   "prediction": false,
+   "prediction_confirmed": true
+  },
+  "W2_5_benefit_drops": {
+   "verdict": "FALSE",
+   "prediction": true,
+   "prediction_confirmed": false
+  }
+ }
+}
