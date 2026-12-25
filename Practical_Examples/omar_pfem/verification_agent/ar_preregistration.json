@@ -1,0 +1,41 @@
+{
+ "round": "AR (admissibility repair of neural-operator predictions)",
+ "frozen_utc": "2026-12-25T10:42:57",
+ "motivation": "Round PH2 task 1 (B seed 0, 25 Dec) showed that the registered training penalty does not remove inverted elements and costs accuracy. Exploratory diagnosis on the stored final predictions of the hand-made classes (25 Dec): the inverted elements are 1-10 of 2,000-7,000, about 1,000 times smaller than the median element (graded corner elements), with reference det F 0.4-1.06 there. Method in admissible_repair.py (module docstring). This round is motivated by those observations and is labelled accordingly.",
+ "development": "The method was developed on class B, DeepONet, test samples 1 and 3 only (repair succeeded; stress L2 0.107 -> 0.097 and 0.504 -> 0.102; reaction error 0.093 -> 0.180 on sample 1). These two samples are part of the evaluation set and are reported as such.",
+ "data": "Stored final predictions (seed 0, H1 loss) of DeepONet and Transolver-FiLM on the test sets of the 8 hand-made and the 24 round-NG classes: figs_latest.tar.gz (go.sh figs, 22 Dec), md5 d8f947cb2568850f584ddcc2bfe9246a, 64 *_pred.npz. Reference: stored test meshes and solutions (no_runs/<cls>/test.npz) through no_qoi.StoredRef (stored-mesh path) before and after the repair.",
+ "unit": "A case = (class, architecture) with at least one inverted test sample (det F <= 0 at a quadrature point). Inverted samples are repaired; the others are left unchanged by construction.",
+ "timing": "Repair seconds measured on this container (Intel Xeon 2.10 GHz, one Python process) against the stored reference-solve seconds of the same sample (test.npz 'seconds', measured where the data were generated). Different machines; stated with the result.",
+ "hypotheses_and_predictions": {
+  "AR1_success": {
+   "statement": "The repair succeeds (det F > 0 at every quadrature point of the whole mesh) on every inverted test sample of the case, in at least 90% of the cases.",
+   "prediction": true
+  },
+  "AR2_displacement_kept": {
+   "statement": "The mean relative L2 displacement error over the test set after the repair is at most 1.01 times that before, in at least 90% of the cases.",
+   "prediction": true
+  },
+  "AR3_stress": {
+   "statement": "On the repaired samples, the mean stress L2 error after the repair is below that before (before: non-finite points excluded, as in the paper), in at least 2/3 of the cases.",
+   "prediction": true
+  },
+  "AR4_energy": {
+   "statement": "On the repaired samples, the median strain-energy error after the repair is at most twice the median energy error of the never-inverted samples of the same case, in at least 2/3 of the cases with at least 5 never-inverted samples.",
+   "prediction": true
+  },
+  "AR5_cost": {
+   "statement": "The median repair time of the repaired samples is at most 10% of the median stored reference-solve time of the same samples, in at least 90% of the cases.",
+   "prediction": true
+  },
+  "AR6_local_peak": {
+   "statement": "On the repaired samples, the mean largest local von Mises error (local_vm_all) after the repair is at most that before, in at least 2/3 of the cases.",
+   "prediction": true
+  },
+  "AR7_reaction": {
+   "statement": "On the repaired samples with a finite reaction error before, the mean reaction error after the repair is at most 1.1 times that before, in at least 2/3 of the cases.",
+   "prediction": false
+  }
+ },
+ "min_cases": 20,
+ "scoring": "round_ar.score(); INCONCLUSIVE with fewer than min_cases cases (AR4: fewer than 10 eligible cases). Changes after a result is seen are reported as post hoc."
+}
