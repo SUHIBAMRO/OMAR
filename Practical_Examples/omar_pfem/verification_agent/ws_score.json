@@ -1,0 +1,54 @@
+{
+ "preregistration_frozen": "2026-12-25T11:32:18",
+ "n_classes": 32,
+ "n_samples": 160,
+ "hypotheses": {
+  "WS1_full_load": {
+   "count": "316/320",
+   "threshold": 0.9,
+   "verdict": "TRUE",
+   "prediction": true,
+   "prediction_confirmed": true
+  },
+  "WS2_same_solution": {
+   "count": "316/316",
+   "threshold": 0.95,
+   "verdict": "TRUE",
+   "prediction": true,
+   "prediction_confirmed": true
+  },
+  "WS3_fewer_iterations": {
+   "count": "63/316",
+   "threshold": 0.6666666666666666,
+   "verdict": "FALSE",
+   "prediction": false,
+   "prediction_confirmed": true
+  },
+  "WS4_speedup_1p5": {
+   "count": "0/1",
+   "threshold": 1,
+   "verdict": "FALSE",
+   "prediction": false,
+   "prediction_confirmed": true
+  },
+  "WS5_speedup_3": {
+   "count": "0/1",
+   "threshold": 1,
+   "verdict": "FALSE",
+   "prediction": false,
+   "prediction_confirmed": true
+  },
+  "WS6_film_fewer": {
+   "count": "28/32",
+   "threshold": 0.6666666666666666,
+   "verdict": "TRUE",
+   "prediction": true,
+   "prediction_confirmed": true
+  }
+ },
+ "speedup_median": 0.7449046280622833,
+ "speedup_by_arch": {
+  "deeponet": 0.6516082744849625,
+  "transolver_film": 0.9171838156199651
+ }
+}

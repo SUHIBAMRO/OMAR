@@ -156,10 +156,10 @@ def _disc_A(cls, samp):
     from omar_pfem.verification_agent import fem_fast as FF
     from omar_pfem.verification_agent import geometry2d as G2
     from omar_pfem.verification_agent import gpu_fem_assessment as GA
-    ref = json.load(open(os.path.join(HERE, "no_runs", cls, "pilot.json")))["reference"]
+    ref = json.load(open(os.path.join(HERE, "no_runs", cls, "pilot.json"))).get("reference", {})   # class A: older pilot format
     prob = G2.make(P.CLASSES[KEY[cls]]["description"](samp["p"]))
     straight = not any("circle" in h for h in prob.desc.get("domain", {}).get("holes", []))
-    L = GA.level_from_nodes(prob, samp["x"], samp["e"], straight=straight and ref["mesh"] == "graded")
+    L = GA.level_from_nodes(prob, samp["x"], samp["e"], straight=straight and ref.get("mesh") == "graded")
     if L["nodes"].shape != samp["x"].shape or not np.array_equal(L["elements"], samp["e"]):
         raise RuntimeError(f"{cls}: mesh from the stored nodes differs")
     return FF.Discretisation(prob, L, "cpu")

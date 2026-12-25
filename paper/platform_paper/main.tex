@@ -60,12 +60,13 @@ P2 solver that reproduces the references to $7\times10^{-11}$ and is 21 to 191 t
 solver, the most accurate operator, a parameter-conditioned Transolver trained with a Sobolev loss, reaches
 displacement errors of 0.12--0.34\% on 24 random classes but pays off only after 41,000 to 106,000 queries with
 complete costs. Where its predictions invert tiny corner elements, a finite-element repair on 30 elements (median)
-removes every inversion (168 of 168 samples) at 1.9\% of the cost of a reference solve. Manufactured solutions on all platform geometries show that the refined references are accurate
+removes every inversion (168 of 168 samples) at 1.9\% of the cost of a reference solve, while starting the exact solve
+from the prediction does not make it faster (median 0.74 times the speed from zero). Manufactured solutions on all platform geometries show that the refined references are accurate
 to $7\times10^{-6}$--$2\times10^{-4}$ in 2D, while the operators do not generalise beyond 8--33\% error from 100
 samples when the solution family has seven to eleven parameters. Physics-informed training remains far slower:
 the fastest Kolmogorov-Arnold-informed network was 370 to 42,000 times slower than the finite-element solver at
 every accuracy it reached. The evaluation follows the group standard for neural-operator papers; its status is
-reported item by item, and all 120 pre-registered predictions scored so far are reported with their outcome.
+reported item by item, and all 126 pre-registered predictions scored so far are reported with their outcome.
 \end{abstract}
 
 \begin{keyword}
@@ -110,7 +111,7 @@ geometry (Section~\ref{sec:res-mms});
 \item an item-by-item assessment against the group standard (Section~\ref{sec:res-standard}).
 \end{enumerate}
 All predictions were registered with a time stamp before the data of the corresponding study existed; changes
-after a result was seen are labelled post hoc. Of 120 predictions scored so far, 79 were confirmed, 37 refuted
+after a result was seen are labelled post hoc. Of 126 predictions scored so far, 85 were confirmed, 37 refuted
 and 4 are inconclusive (\ref{app:predictions}).
 
 %% ============================================================================================
@@ -784,6 +785,26 @@ inverted elements (red) before and after the repair (patch outlined) and in the 
 \label{fig:ar}
 \end{figure}
 
+\paragraph{Exact solve from the prediction (round WS)} The repair is exact only on its patch; a field that is right at
+every point is the finite-element equilibrium itself. Round WS asked whether the prediction makes that solve cheaper:
+Newton's method at the full load from the repaired prediction (warm) against the same solver from zero (cold), on the
+first 5 test samples of the 32 classes, on one machine with the same sparse direct solver. The predictions were
+registered after a development run on four samples (stated in the registration), which also showed that the predictions are not exactly zero
+at supports; setting them to zero inverts the smallest support elements, so the supports are set before the repair.
+The cold solve converged at the full load in one load step in all 160 samples (median 5 Newton iterations, 3 to 16)
+and reproduced the stored references to $7\times10^{-11}$. The warm solve converged at the full load in 316 of 320
+runs and reached the same solution ($1.5\times10^{-11}$), but needed fewer iterations than the cold solve in only 63 of
+316 runs; its median speed-up was 0.74 (DeepONet 0.65, Transolver-FiLM 0.92; at most 1.9; Fig.~\ref{fig:ws}). All 6
+predictions were confirmed: the optimised solver already converges from the undeformed state in a few Newton
+iterations, and the prediction's errors in the smallest elements cost as many iterations as they save.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/ws.pdf}
+\caption{Exact solve started from zero (cold) and from the repaired operator prediction (warm), round WS: Newton
+iterations and wall time per test sample.}\label{fig:ws}
+\end{figure}
+
 \subsection{Verification against manufactured solutions}\label{sec:res-mms}
 On every platform geometry (12 in 2D, with Mooney-Rivlin and Arruda-Boyce on two of them, and 6 bodies in 3D) a
 smooth and a steep (boundary-layer) family of exact fields with seven or eight (smooth) and ten or eleven (steep) parameters was defined, with body
@@ -938,7 +959,7 @@ repository; the finite-element data are packed for public release \pending{repos
 
 \appendix
 \section{Pre-registered predictions}\label{app:predictions}
-Table~\ref{tab:pred} summarises the 120 predictions scored so far by study; the full list with the registration
+Table~\ref{tab:pred} summarises the 126 predictions scored so far by study; the full list with the registration
 times is in the supplementary material. \pending{NB operators (6).}
 
 \begin{table}[h]
@@ -971,8 +992,9 @@ Physics-informed training (round PH) & 4 & 2 & 2 & 0 \\
 Training batch size (round BS) & 5 & 3 & 2 & 0 \\
 Memory, 5,000 classes (round NB) & 5 & 5 & 0 & 0 \\
 Repair of inverted predictions (round AR) & 7 & 6 & 0 & 1 \\
+Exact solve from the prediction (round WS) & 6 & 6 & 0 & 0 \\
 \midrule
-Total & 120 & 79 & 37 & 4 \\
+Total & 126 & 85 & 37 & 4 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}

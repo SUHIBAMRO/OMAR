@@ -1,0 +1,186 @@
+{
+"class": "D_nh_two_holes",
+"host": "vm",
+"rows": [
+{
+"i": 0,
+"dofs": 7384,
+"label_residual": 9.537799071989051e-14,
+"cold": {
+"seconds": 0.23303740500023196,
+"iterations": 4,
+"load_steps": 1,
+"converged": true,
+"diff_to_label": 1.0559063796656536e-15
+},
+"warm": {
+"deeponet": {
+"repair_seconds": 0.007881949999955395,
+"repaired": false,
+"repair_success": true,
+"inverted_elements_after_bc": 0,
+"iterations": 14,
+"converged": true,
+"seconds": 0.8287235049997435,
+"diff_to_cold": 6.274683150065593e-16,
+"start_error": 0.005911359914246398
+},
+"transolver_film": {
+"repair_seconds": 0.008677302000251075,
+"repaired": false,
+"repair_success": true,
+"inverted_elements_after_bc": 0,
+"iterations": 5,
+"converged": true,
+"seconds": 0.34961122499998964,
+"diff_to_cold": 3.4802543130650023e-16,
+"start_error": 0.0016674633495704675
+}
+}
+},
+{
+"i": 1,
+"dofs": 7566,
+"label_residual": 1.7596172025296705e-13,
+"cold": {
+"seconds": 0.23867881500018484,
+"iterations": 4,
+"load_steps": 1,
+"converged": true,
+"diff_to_label": 2.0637947973559182e-14
+},
+"warm": {
+"deeponet": {
+"repair_seconds": 0.06764261199987232,
+"repaired": true,
+"repair_success": true,
+"inverted_elements_after_bc": 3,
+"iterations": 5,
+"converged": true,
+"seconds": 0.3742730999997548,
+"diff_to_cold": 1.431925628247577e-15,
+"start_error": 0.005061526915648331
+},
+"transolver_film": {
+"repair_seconds": 0.009518180999748438,
+"repaired": false,
+"repair_success": true,
+"inverted_elements_after_bc": 0,
+"iterations": 4,
+"converged": true,
+"seconds": 0.37564703999987614,
+"diff_to_cold": 1.6020949492812772e-15,
+"start_error": 0.0016018008268925508
+}
+}
+},
+{
+"i": 2,
+"dofs": 8358,
+"label_residual": 4.97499204647947e-12,
+"cold": {
+"seconds": 0.3012949130002198,
+"iterations": 4,
+"load_steps": 1,
+"converged": true,
+"diff_to_label": 6.4394049785499755e-12
+},
+"warm": {
+"deeponet": {
+"repair_seconds": 0.05724231299973326,
+"repaired": true,
+"repair_success": true,
+"inverted_elements_after_bc": 4,
+"iterations": 5,
+"converged": true,
+"seconds": 0.4335985869997785,
+"diff_to_cold": 2.658498081088805e-12,
+"start_error": 0.028606383389977907
+},
+"transolver_film": {
+"repair_seconds": 0.04557654700010971,
+"repaired": true,
+"repair_success": true,
+"inverted_elements_after_bc": 1,
+"iterations": 5,
+"converged": true,
+"seconds": 0.42161398799999006,
+"diff_to_cold": 2.648979481524926e-12,
+"start_error": 0.008373263437769922
+}
+}
+},
+{
+"i": 3,
+"dofs": 8328,
+"label_residual": 3.7127136019886817e-13,
+"cold": {
+"seconds": 0.30482053800005815,
+"iterations": 4,
+"load_steps": 1,
+"converged": true,
+"diff_to_label": 5.672096686492722e-14
+},
+"warm": {
+"deeponet": {
+"repair_seconds": 0.08756418399980248,
+"repaired": true,
+"repair_success": true,
+"inverted_elements_after_bc": 3,
+"iterations": 5,
+"converged": true,
+"seconds": 0.46569928700000673,
+"diff_to_cold": 4.529335321502344e-16,
+"start_error": 0.0050814191451205104
+},
+"transolver_film": {
+"repair_seconds": 0.009504165000180365,
+"repaired": false,
+"repair_success": true,
+"inverted_elements_after_bc": 0,
+"iterations": 5,
+"converged": true,
+"seconds": 0.387997852999888,
+"diff_to_cold": 3.4154633327926206e-16,
+"start_error": 0.0016789648624568442
+}
+}
+},
+{
+"i": 4,
+"dofs": 8410,
+"label_residual": 1.3118524932674433e-13,
+"cold": {
+"seconds": 0.3184438090002004,
+"iterations": 4,
+"load_steps": 1,
+"converged": true,
+"diff_to_label": 1.4559422699874235e-15
+},
+"warm": {
+"deeponet": {
+"repair_seconds": 0.08120976700001847,
+"repaired": true,
+"repair_success": true,
+"inverted_elements_after_bc": 2,
+"iterations": 5,
+"converged": true,
+"seconds": 0.4704082970001764,
+"diff_to_cold": 1.3839725227732127e-15,
+"start_error": 0.003665155094543109
+},
+"transolver_film": {
+"repair_seconds": 0.009883188999992853,
+"repaired": false,
+"repair_success": true,
+"inverted_elements_after_bc": 0,
+"iterations": 4,
+"converged": true,
+"seconds": 0.35154733499985014,
+"diff_to_cold": 7.520486514963657e-16,
+"start_error": 0.0006833220204100458
+}
+}
+}
+]
+}

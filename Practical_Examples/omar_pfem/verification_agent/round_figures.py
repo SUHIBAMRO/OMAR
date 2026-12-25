@@ -202,6 +202,35 @@ def _miss(r, key):
     raise KeyError(f"row has no miss flag for {key}: keys {sorted(r)[:20]}")
 
 
+# ------------------------------------------------------------------ WS: warm-started exact solve -------------
+def ws():
+    plt = _plt()
+    D = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(HERE, "ws_runs", "*.json")))]
+    if not D:
+        print("no ws results"); return
+    R = [r for d in D for r in d["rows"] if r["cold"]["converged"]]
+    fig, axs = plt.subplots(1, 2, figsize=(10, 3.8))
+    bins = np.arange(0.5, 31.5, 1)
+    axs[0].hist([r["cold"]["iterations"] for r in R], bins=bins, color="#555555", alpha=0.85, label="from zero (cold)")
+    for a in ("deeponet", "transolver_film"):
+        axs[0].hist([r["warm"][a]["iterations"] for r in R if r["warm"][a]["converged"]], bins=bins, histtype="step",
+                    lw=1.6, color=C[a], label=f"from {NAME[a]} (warm)")
+    axs[0].set_xlabel("Newton iterations to ||R|| <= 1e-10"); axs[0].set_ylabel("test samples")
+    axs[0].set_title("Iterations of the exact solve"); axs[0].legend(fontsize=7)
+    for a, mk in (("deeponet", "o"), ("transolver_film", "s")):
+        axs[1].scatter([r["cold"]["seconds"] for r in R], [r["warm"][a]["seconds"] for r in R], s=12, marker=mk,
+                       color=C[a], alpha=0.6, lw=0, label=NAME[a])
+    lim = np.array([min(axs[1].get_xlim()[0], axs[1].get_ylim()[0]), max(axs[1].get_xlim()[1], axs[1].get_ylim()[1])])
+    axs[1].plot(lim, lim, color="#777", lw=0.8, label="equal time")
+    axs[1].plot(lim, lim / 2, "--", color="#777", lw=0.8, label="warm 2x faster")
+    axs[1].set_xscale("log"); axs[1].set_yscale("log")
+    axs[1].set_xlabel("from zero (s)"); axs[1].set_ylabel("from the prediction, incl. repair (s)")
+    axs[1].set_title("Time of the exact solve (same machine, same solver)"); axs[1].legend(fontsize=7)
+    fig.suptitle(f"Exact finite-element solve started from the operator prediction: {len(R)} test samples, {len(D)} classes", y=1.02)
+    fig.tight_layout()
+    _save(fig, "ws", "iterations_time"); plt.close(fig)
+
+
 # ------------------------------------------------------------------ GPU utilisation logs ----------------------
 def gpu(csvs):
     """nvidia-smi --query-gpu=timestamp,utilization.gpu,memory.used,power.draw --format=csv,noheader,nounits -l 10"""
@@ -240,6 +269,8 @@ def main(argv):
     if what in ("ar", "all"):
         from omar_pfem.verification_agent import round_ar_figures as RAF
         RAF.main()
+    if what in ("ws", "all"):
+        ws()
     if what == "gpu":
         gpu(argv[1:])
 

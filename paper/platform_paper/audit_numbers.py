@@ -664,7 +664,35 @@ def ar():
           f"{len(R)} runs")
 
 
-for f in (memory, ng, memory_table, platform, fe_counts, fem, solvers, kinn, no_hand, no_more, mms, v4, bs, abstract_rest, ar):
+def ws():
+    """Round WS (exact solve from the prediction)."""
+    import numpy as np
+    D = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(VA, "ws_runs", "*.json")))]
+    R = [r for d in D for r in d["rows"]]
+    cold_ok = [r for r in R if r["cold"]["converged"]]
+    it = [r["cold"]["iterations"] for r in cold_ok]
+    steps = {r["cold"]["load_steps"] for r in cold_ok}
+    lab = max(r["cold"]["diff_to_label"] for r in cold_ok)
+    check("ws.cold", f"The cold solve converged at the full load in one load step in all {len(cold_ok)} samples (median {np.median(it):.0f} Newton iterations, {min(it)} to {max(it)})"
+          if steps == {1} and len(cold_ok) == len(R) else "MISMATCH", f"{len(D)} classes")
+    check("ws.label", f"reproduced the stored references to $" + ("%.0e" % lab).replace("e-", "\\times10^{-").replace("e+", "\\times10^{") + "}$" if False else
+          f"reproduced the stored references to ${float('%.0e' % lab) / 10 ** int(np.floor(np.log10(float('%.0e' % lab)))):.0f}\\times10^{{{int(np.floor(np.log10(float('%.0e' % lab))))}}}$", f"{lab:.2e}")
+    W = [(r, r["warm"][a], a) for r in cold_ok for a in ("deeponet", "transolver_film")]
+    conv = [(r, w, a) for r, w, a in W if w["converged"]]
+    dmax = max(w["diff_to_cold"] for r, w, a in conv)
+    fewer = sum(w["iterations"] < r["cold"]["iterations"] for r, w, a in conv)
+    check("ws.warm", f"The warm solve converged at the full load in {len(conv)} of {len(W)}\nruns and reached the same solution (${float('%.1e' % dmax) / 10 ** int(np.floor(np.log10(dmax))):.1f}\\times10^{{{int(np.floor(np.log10(dmax)))}}}$), but needed fewer iterations than the cold solve in only {fewer} of\n{len(conv)} runs")
+    sp = lambda a=None: [r["cold"]["seconds"] / w["seconds"] for r, w, aa in W if a is None or aa == a]
+    check("ws.speed", f"its median speed-up was {np.median(sp()):.2f} (DeepONet {np.median(sp('deeponet')):.2f}, Transolver-FiLM {np.median(sp('transolver_film')):.2f}; at most {max(sp()):.1f}")
+    check("abs.ws", f"does not make it faster (median {np.median(sp()):.2f} times the speed from zero)")
+    sc = J("ws_score.json")["hypotheses"]
+    conf = sum(bool(v["prediction_confirmed"]) for v in sc.values()); inc = sum(v["verdict"] == "INCONCLUSIVE" for v in sc.values())
+    check("ws.pred", f"All {len(sc)}\npredictions were confirmed" if conf == len(sc) else "MISMATCH")
+    check("app.pred.ws", "Exact solve from the prediction (round WS) & %d & %d & %d & %d \\\\" % (len(sc), conf, len(sc) - conf - inc, inc))
+    check("ws.n", f"first {json.load(open(os.path.join(VA, 'ws_preregistration.json')))['data'].split('first ')[1].split(' ')[0]} test samples of the {len(D)} classes")
+
+
+for f in (memory, ng, memory_table, platform, fe_counts, fem, solvers, kinn, no_hand, no_more, mms, v4, bs, abstract_rest, ar, ws):
     f()
 
 if __name__ == "__main__":

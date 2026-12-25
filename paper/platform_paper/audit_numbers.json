@@ -901,25 +901,25 @@
  },
  {
   "id": "app.pred.total",
-  "expected_text": "Total & 120 & 79 & 37 & 4 \\\\",
+  "expected_text": "Total & 126 & 85 & 37 & 4 \\\\",
   "ok": true,
-  "note": "22 rows"
+  "note": "23 rows"
  },
  {
   "id": "app.pred.text",
-  "expected_text": "summarises the 120 predictions scored so far",
+  "expected_text": "summarises the 126 predictions scored so far",
   "ok": true,
   "note": ""
  },
  {
   "id": "intro.pred",
-  "expected_text": "Of 120 predictions scored so far, 79 were confirmed, 37 refuted\nand 4 are inconclusive",
+  "expected_text": "Of 126 predictions scored so far, 85 were confirmed, 37 refuted\nand 4 are inconclusive",
   "ok": true,
   "note": ""
  },
  {
   "id": "abs.pred",
-  "expected_text": "all 120 pre-registered predictions scored so far are reported",
+  "expected_text": "all 126 pre-registered predictions scored so far are reported",
   "ok": true,
   "note": ""
  },
@@ -1006,5 +1006,53 @@
   "expected_text": "from 0.22--1.7\\% to 12--22\\% and left inverted elements in 7 to 25 of 25 test samples",
   "ok": true,
   "note": "10 runs"
+ },
+ {
+  "id": "ws.cold",
+  "expected_text": "The cold solve converged at the full load in one load step in all 160 samples (median 5 Newton iterations, 3 to 16)",
+  "ok": true,
+  "note": "32 classes"
+ },
+ {
+  "id": "ws.label",
+  "expected_text": "reproduced the stored references to $7\\times10^{-11}$",
+  "ok": true,
+  "note": "7.32e-11"
+ },
+ {
+  "id": "ws.warm",
+  "expected_text": "The warm solve converged at the full load in 316 of 320\nruns and reached the same solution ($1.5\\times10^{-11}$), but needed fewer iterations than the cold solve in only 63 of\n316 runs",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ws.speed",
+  "expected_text": "its median speed-up was 0.74 (DeepONet 0.65, Transolver-FiLM 0.92; at most 1.9",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "abs.ws",
+  "expected_text": "does not make it faster (median 0.74 times the speed from zero)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ws.pred",
+  "expected_text": "All 6\npredictions were confirmed",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "app.pred.ws",
+  "expected_text": "Exact solve from the prediction (round WS) & 6 & 6 & 0 & 0 \\\\",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ws.n",
+  "expected_text": "first 5 test samples of the 32 classes",
+  "ok": true,
+  "note": ""
  }
 ]
