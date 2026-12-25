@@ -1,0 +1,952 @@
+{
+ "preregistration_frozen": "2026-12-24T16:44:45",
+ "cases": 24,
+ "hypotheses": {
+  "PA1_adm_reduces_inversion": {
+   "count": "0/24",
+   "threshold": ">= 2/3",
+   "verdict": "FALSE",
+   "prediction": true,
+   "prediction_confirmed": false
+  },
+  "PA2_adm_admissible": {
+   "count": "0/24",
+   "threshold": ">= 2/3",
+   "verdict": "FALSE",
+   "prediction": false,
+   "prediction_confirmed": true
+  },
+  "PA3_adm_accuracy": {
+   "count": "10/24",
+   "threshold": ">= 2/3",
+   "verdict": "FALSE",
+   "prediction": true,
+   "prediction_confirmed": false
+  },
+  "PA4_sobolev_adm_admissible": {
+   "count": "12/24",
+   "threshold": ">= 2/3",
+   "verdict": "FALSE",
+   "prediction": true,
+   "prediction_confirmed": false
+  },
+  "PA5_sobolev_adm_cost": {
+   "count": "3/24",
+   "threshold": ">= 2/3",
+   "verdict": "FALSE",
+   "prediction": true,
+   "prediction_confirmed": false
+  },
+  "PA6_ph1_three_seeds": {
+   "count": "6/24",
+   "threshold": ">= 1/2",
+   "verdict": "FALSE",
+   "prediction": false,
+   "prediction_confirmed": true
+  },
+  "PA7_ph4_three_seeds": {
+   "count": "24/24",
+   "threshold": ">= 2/3",
+   "verdict": "TRUE",
+   "prediction": true,
+   "prediction_confirmed": true
+  },
+  "PA8_seed_spread": {
+   "count": "8/8",
+   "threshold": ">= 2/3",
+   "verdict": "TRUE",
+   "prediction": true,
+   "prediction_confirmed": true
+  }
+ },
+ "table": {
+  "B_nh_cook deeponet seed0": {
+   "l2": {
+    "L2": 0.007972472235560418,
+    "H1": 0.19283453106880188,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 75.51394817396067
+   },
+   "l2h1": {
+    "L2": 0.00652398175559938,
+    "H1": 0.030287716016173364,
+    "inverted": 17,
+    "diverged": false,
+    "train_s": 111.12583679892123
+   },
+   "physics": {
+    "L2": 0.016911919172853233,
+    "H1": 0.10853080034255981,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 85.57042283797637
+   },
+   "physics_adm": {
+    "L2": 0.21893838912248612,
+    "H1": 0.2697457665205002,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 123.08673235983588
+   },
+   "l2h1_adm": {
+    "L2": 0.14927294835448265,
+    "H1": 0.23744456946849823,
+    "inverted": 7,
+    "diverged": false,
+    "train_s": 156.74857396702282
+   }
+  },
+  "B_nh_cook deeponet seed1": {
+   "l2": {
+    "L2": 0.008474129056558012,
+    "H1": 0.1657649287581444,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 108.5128479693085
+   },
+   "l2h1": {
+    "L2": 0.006929554138332605,
+    "H1": 0.030608310773968698,
+    "inverted": 17,
+    "diverged": false,
+    "train_s": 150.0860957549885
+   },
+   "physics": {
+    "L2": 0.021898753214627503,
+    "H1": 0.04804396077990532,
+    "inverted": 11,
+    "diverged": false,
+    "train_s": 116.19718407280743
+   },
+   "physics_adm": {
+    "L2": 0.21962035119533538,
+    "H1": 0.2733133697509766,
+    "inverted": 24,
+    "diverged": false,
+    "train_s": 164.72452692501247
+   },
+   "l2h1_adm": {
+    "L2": 0.14015223443508149,
+    "H1": 0.21068436443805694,
+    "inverted": 14,
+    "diverged": false,
+    "train_s": 212.71651202533394
+   }
+  },
+  "B_nh_cook deeponet seed2": {
+   "l2": {
+    "L2": 0.008664906546473504,
+    "H1": 0.18478924572467803,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 109.91688452102244
+   },
+   "l2h1": {
+    "L2": 0.006271040681749582,
+    "H1": 0.030141287222504615,
+    "inverted": 16,
+    "diverged": false,
+    "train_s": 155.54138417448848
+   },
+   "physics": {
+    "L2": 0.024690247196704148,
+    "H1": 0.09466298580169678,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 116.20557970087975
+   },
+   "physics_adm": {
+    "L2": 0.23890727549791335,
+    "H1": 0.28679851472377776,
+    "inverted": 9,
+    "diverged": false,
+    "train_s": 164.54154116939753
+   },
+   "l2h1_adm": {
+    "L2": 0.2010592544078827,
+    "H1": 0.5344582867622375,
+    "inverted": 18,
+    "diverged": false,
+    "train_s": 212.02007297147065
+   }
+  },
+  "B_nh_cook transolver_film seed0": {
+   "l2": {
+    "L2": 0.004759226487949491,
+    "H1": 0.0666894268989563,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 617.9945902570616
+   },
+   "l2h1": {
+    "L2": 0.0021583148022182286,
+    "H1": 0.003990195319056511,
+    "inverted": 5,
+    "diverged": false,
+    "train_s": 721.5059800860472
+   },
+   "physics": {
+    "L2": 0.0036684302031062543,
+    "H1": 0.02391433924436569,
+    "inverted": 23,
+    "diverged": false,
+    "train_s": 688.538547988981
+   },
+   "physics_adm": {
+    "L2": 0.11945069015026093,
+    "H1": 0.15195416316390037,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 721.2975937430747
+   },
+   "l2h1_adm": {
+    "L2": 0.2055955022573471,
+    "H1": 0.5594342947006226,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 768.3089015309233
+   }
+  },
+  "B_nh_cook transolver_film seed1": {
+   "l2": {
+    "L2": 0.004357031318359077,
+    "H1": 0.06676666095852851,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 913.7291669165716
+   },
+   "l2h1": {
+    "L2": 0.002598330695182085,
+    "H1": 0.004482122715562582,
+    "inverted": 3,
+    "diverged": false,
+    "train_s": 957.8289755778387
+   },
+   "physics": {
+    "L2": 0.0030044884327799083,
+    "H1": 0.06317992299795151,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 890.8012217096984
+   },
+   "physics_adm": {
+    "L2": 0.14767535269260407,
+    "H1": 0.205096837580204,
+    "inverted": 24,
+    "diverged": false,
+    "train_s": 931.3090954208747
+   },
+   "l2h1_adm": {
+    "L2": 0.023075195252895354,
+    "H1": 0.070474943369627,
+    "inverted": 14,
+    "diverged": false,
+    "train_s": 1015.5385706545785
+   }
+  },
+  "B_nh_cook transolver_film seed2": {
+   "l2": {
+    "L2": 0.004007850675843656,
+    "H1": 0.07982786357402802,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 915.1666162740439
+   },
+   "l2h1": {
+    "L2": 0.002727353549562395,
+    "H1": 0.004341444363817572,
+    "inverted": 5,
+    "diverged": false,
+    "train_s": 958.5185629315674
+   },
+   "physics": {
+    "L2": 0.002926210043951869,
+    "H1": 0.09200857147574425,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 900.2815738786012
+   },
+   "physics_adm": {
+    "L2": 0.16109388276934625,
+    "H1": 0.21301379829645156,
+    "inverted": 15,
+    "diverged": false,
+    "train_s": 947.7533326670527
+   },
+   "l2h1_adm": {
+    "L2": 0.006388710746541619,
+    "H1": 0.021675586700439453,
+    "inverted": 14,
+    "diverged": false,
+    "train_s": 1025.014107520692
+   }
+  },
+  "D_nh_two_holes deeponet seed0": {
+   "l2": {
+    "L2": 0.011774933952838183,
+    "H1": 0.3942741334438324,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 76.90385175100528
+   },
+   "l2h1": {
+    "L2": 0.008658762164413929,
+    "H1": 0.09624887019395828,
+    "inverted": 0,
+    "diverged": false,
+    "train_s": 109.35452344710939
+   },
+   "physics": {
+    "L2": 0.017064150087535382,
+    "H1": 0.8262263536453247,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 85.3893940791022
+   },
+   "physics_adm": {
+    "L2": 0.01844516510143876,
+    "H1": 0.5835490453243256,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 118.08303596288897
+   },
+   "l2h1_adm": {
+    "L2": 0.011889851205050945,
+    "H1": 0.12196360737085342,
+    "inverted": 0,
+    "diverged": false,
+    "train_s": 151.2543609640561
+   }
+  },
+  "D_nh_two_holes deeponet seed1": {
+   "l2": {
+    "L2": 0.012899037674069405,
+    "H1": 0.3868292784690857,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 109.05021698679775
+   },
+   "l2h1": {
+    "L2": 0.006275962525978685,
+    "H1": 0.09333954721689225,
+    "inverted": 0,
+    "diverged": false,
+    "train_s": 153.14041277952492
+   },
+   "physics": {
+    "L2": 0.02445582002401352,
+    "H1": 2.1977234268188477,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 117.86882587149739
+   },
+   "physics_adm": {
+    "L2": 0.01879737861454487,
+    "H1": 0.3054093933105469,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 160.79244324658066
+   },
+   "l2h1_adm": {
+    "L2": 0.009983747499063611,
+    "H1": 0.11703593641519547,
+    "inverted": 0,
+    "diverged": false,
+    "train_s": 210.3582015801221
+   }
+  },
+  "D_nh_two_holes deeponet seed2": {
+   "l2": {
+    "L2": 0.012681712359189988,
+    "H1": 0.4463725185394287,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 101.76455196295865
+   },
+   "l2h1": {
+    "L2": 0.007523152460344136,
+    "H1": 0.09202371001243591,
+    "inverted": 0,
+    "diverged": false,
+    "train_s": 144.24221513303928
+   },
+   "physics": {
+    "L2": 0.026309394985437395,
+    "H1": 2.5394341945648193,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 106.24214363703504
+   },
+   "physics_adm": {
+    "L2": 0.020172570087015628,
+    "H1": 0.8888792717456817,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 148.00372565700673
+   },
+   "l2h1_adm": {
+    "L2": 0.01238101693801582,
+    "H1": 0.11678310245275497,
+    "inverted": 0,
+    "diverged": false,
+    "train_s": 196.70138497790322
+   }
+  },
+  "D_nh_two_holes transolver_film seed0": {
+   "l2": {
+    "L2": 0.005999758993275464,
+    "H1": 0.15488117575645446,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 617.0023069379386
+   },
+   "l2h1": {
+    "L2": 0.003542501521296799,
+    "H1": 0.014959434531629085,
+    "inverted": 0,
+    "diverged": false,
+    "train_s": 636.4594682380557
+   },
+   "physics": {
+    "L2": 0.023170295655727386,
+    "H1": 3.1155879497528076,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 606.9665277821478
+   },
+   "physics_adm": {
+    "L2": 0.02559204161167145,
+    "H1": 3.7349142742156984,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 637.3539313869551
+   },
+   "l2h1_adm": {
+    "L2": 0.005183641829062253,
+    "H1": 0.021334626339375974,
+    "inverted": 0,
+    "diverged": false,
+    "train_s": 676.418325931998
+   }
+  },
+  "D_nh_two_holes transolver_film seed1": {
+   "l2": {
+    "L2": 0.006321521615609527,
+    "H1": 0.14054154604673386,
+    "inverted": 24,
+    "diverged": false,
+    "train_s": 901.9290865231305
+   },
+   "l2h1": {
+    "L2": 0.004641985851339996,
+    "H1": 0.020952931866049768,
+    "inverted": 0,
+    "diverged": false,
+    "train_s": 954.896361160092
+   },
+   "physics": {
+    "L2": 0.015515346452593804,
+    "H1": 2.0941203165054323,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 914.6232361448929
+   },
+   "physics_adm": {
+    "L2": 0.0370612396299839,
+    "H1": 5.080861339569092,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 949.1799646746367
+   },
+   "l2h1_adm": {
+    "L2": 0.0036751813255250453,
+    "H1": 0.018323976919054984,
+    "inverted": 0,
+    "diverged": false,
+    "train_s": 1026.7003399757668
+   }
+  },
+  "D_nh_two_holes transolver_film seed2": {
+   "l2": {
+    "L2": 0.006089259423315525,
+    "H1": 0.14956118583679198,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 798.3450406999327
+   },
+   "l2h1": {
+    "L2": 0.00363777622114867,
+    "H1": 0.017381394244730473,
+    "inverted": 0,
+    "diverged": false,
+    "train_s": 845.0426849499345
+   },
+   "physics": {
+    "L2": 0.030758831351995468,
+    "H1": 3.9449104022979737,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 771.6440373410005
+   },
+   "physics_adm": {
+    "L2": 0.02133177615702152,
+    "H1": 3.0068466091156005,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 808.0374156450853
+   },
+   "l2h1_adm": {
+    "L2": 0.004160386400762946,
+    "H1": 0.021585470400750636,
+    "inverted": 0,
+    "diverged": false,
+    "train_s": 922.9114680800121
+   }
+  },
+  "F_nh_notched_bar deeponet seed0": {
+   "l2": {
+    "L2": 0.00517566354945302,
+    "H1": 0.2745130753517151,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 114.2599388435483
+   },
+   "l2h1": {
+    "L2": 0.0036965206591412425,
+    "H1": 0.08537776559591294,
+    "inverted": 12,
+    "diverged": false,
+    "train_s": 160.64060518331826
+   },
+   "physics": {
+    "L2": 0.04135075062513351,
+    "H1": 0.2790493953227997,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 116.75127062387764
+   },
+   "physics_adm": {
+    "L2": 0.2561850079894066,
+    "H1": 0.7088357901573181,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 165.44378388486803
+   },
+   "l2h1_adm": {
+    "L2": 0.017399369552731515,
+    "H1": 0.21824348211288452,
+    "inverted": 9,
+    "diverged": false,
+    "train_s": 217.47633811924607
+   }
+  },
+  "F_nh_notched_bar deeponet seed1": {
+   "l2": {
+    "L2": 0.005318708773702383,
+    "H1": 0.33533737003803255,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 75.9432237050496
+   },
+   "l2h1": {
+    "L2": 0.00405361124780029,
+    "H1": 0.0841635574400425,
+    "inverted": 11,
+    "diverged": false,
+    "train_s": 113.54365028999746
+   },
+   "physics": {
+    "L2": 0.044485144317150116,
+    "H1": 0.31552269160747526,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 86.69534081313759
+   },
+   "physics_adm": {
+    "L2": 0.2665536385774612,
+    "H1": 0.7585800886154175,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 115.0363991369959
+   },
+   "l2h1_adm": {
+    "L2": 0.03641042113304138,
+    "H1": 0.23755479454994202,
+    "inverted": 3,
+    "diverged": false,
+    "train_s": 147.9484261199832
+   }
+  },
+  "F_nh_notched_bar deeponet seed2": {
+   "l2": {
+    "L2": 0.005720221931114793,
+    "H1": 0.3128365308046341,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 102.52818827982992
+   },
+   "l2h1": {
+    "L2": 0.004130587768740952,
+    "H1": 0.08826006263494492,
+    "inverted": 10,
+    "diverged": false,
+    "train_s": 144.07870960398577
+   },
+   "physics": {
+    "L2": 0.04232252150774002,
+    "H1": 1.3156927275657653,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 101.71815527789295
+   },
+   "physics_adm": {
+    "L2": 0.27098195999860764,
+    "H1": 0.7255368590354919,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 152.50402684416622
+   },
+   "l2h1_adm": {
+    "L2": 0.01715065345168114,
+    "H1": 0.22507206380367278,
+    "inverted": 9,
+    "diverged": false,
+    "train_s": 230.04003413883038
+   }
+  },
+  "F_nh_notched_bar transolver_film seed0": {
+   "l2": {
+    "L2": 0.003065700652077794,
+    "H1": 0.1692008349299431,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 980.5766319446266
+   },
+   "l2h1": {
+    "L2": 0.0023375905584543943,
+    "H1": 0.01095120657235384,
+    "inverted": 5,
+    "diverged": false,
+    "train_s": 1029.2535746218637
+   },
+   "physics": {
+    "L2": 0.015286992378532887,
+    "H1": 2.5907706737518312,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 882.2805591942742
+   },
+   "physics_adm": {
+    "L2": 0.10438474647700786,
+    "H1": 1.508016128540039,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 1032.66695288755
+   },
+   "l2h1_adm": {
+    "L2": 0.008168839085847139,
+    "H1": 0.07104307040572166,
+    "inverted": 7,
+    "diverged": false,
+    "train_s": 1100.257423507981
+   }
+  },
+  "F_nh_notched_bar transolver_film seed1": {
+   "l2": {
+    "L2": 0.0030298550799489022,
+    "H1": 0.13307057976722717,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 618.9175571689848
+   },
+   "l2h1": {
+    "L2": 0.002660986902192235,
+    "H1": 0.011310001406818627,
+    "inverted": 7,
+    "diverged": false,
+    "train_s": 705.4095482069533
+   },
+   "physics": {
+    "L2": 0.01753026682883501,
+    "H1": 3.5711244678497316,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 671.1429694921244
+   },
+   "physics_adm": {
+    "L2": 0.11307896256446838,
+    "H1": 1.403712990283966,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 683.0964001261164
+   },
+   "l2h1_adm": {
+    "L2": 0.007738963337615133,
+    "H1": 0.07342434644699097,
+    "inverted": 12,
+    "diverged": false,
+    "train_s": 678.1729697559495
+   }
+  },
+  "F_nh_notched_bar transolver_film seed2": {
+   "l2": {
+    "L2": 0.0034329391783103347,
+    "H1": 0.15767743140459062,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 980.4913057480007
+   },
+   "l2h1": {
+    "L2": 0.002578763673081994,
+    "H1": 0.010876033063977957,
+    "inverted": 7,
+    "diverged": false,
+    "train_s": 1005.7002631761134
+   },
+   "physics": {
+    "L2": 0.008955847639590502,
+    "H1": 1.352574074268341,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 822.4023125048261
+   },
+   "physics_adm": {
+    "L2": 0.041708694603294134,
+    "H1": 1.1317026901245117,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 832.6678705478553
+   },
+   "l2h1_adm": {
+    "L2": 0.007944346321746707,
+    "H1": 0.05803502395749092,
+    "inverted": 8,
+    "diverged": false,
+    "train_s": 985.0412470600568
+   }
+  },
+  "G_nh_stepped_plate deeponet seed0": {
+   "l2": {
+    "L2": 0.008927090559154749,
+    "H1": 0.2673659145832062,
+    "inverted": 22,
+    "diverged": false,
+    "train_s": 100.23419108218513
+   },
+   "l2h1": {
+    "L2": 0.00644209754653275,
+    "H1": 0.08033178716897965,
+    "inverted": 0,
+    "diverged": false,
+    "train_s": 134.80996658001095
+   },
+   "physics": {
+    "L2": 0.03940184123814106,
+    "H1": 1.139342554807663,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 106.52500121295452
+   },
+   "physics_adm": {
+    "L2": 0.04292157001793385,
+    "H1": 1.9273049807548523,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 159.42256216192618
+   },
+   "l2h1_adm": {
+    "L2": 0.00816038867458701,
+    "H1": 0.08874956995248795,
+    "inverted": 0,
+    "diverged": false,
+    "train_s": 196.4519734219648
+   }
+  },
+  "G_nh_stepped_plate deeponet seed1": {
+   "l2": {
+    "L2": 0.008055432662367822,
+    "H1": 0.2394040960073471,
+    "inverted": 22,
+    "diverged": false,
+    "train_s": 107.42062251176685
+   },
+   "l2h1": {
+    "L2": 0.0067214928008615974,
+    "H1": 0.08289989322423935,
+    "inverted": 0,
+    "diverged": false,
+    "train_s": 151.0026316801086
+   },
+   "physics": {
+    "L2": 0.040712641179561616,
+    "H1": 1.0760577082633973,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 120.7122183283791
+   },
+   "physics_adm": {
+    "L2": 0.0422509878128767,
+    "H1": 1.83897616147995,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 167.65815309714526
+   },
+   "l2h1_adm": {
+    "L2": 0.008811414521187545,
+    "H1": 0.08881155520677567,
+    "inverted": 0,
+    "diverged": false,
+    "train_s": 209.79522384889424
+   }
+  },
+  "G_nh_stepped_plate deeponet seed2": {
+   "l2": {
+    "L2": 0.008373163603246213,
+    "H1": 0.2682732057571411,
+    "inverted": 24,
+    "diverged": false,
+    "train_s": 72.55069982097484
+   },
+   "l2h1": {
+    "L2": 0.006687475210055709,
+    "H1": 0.08201132684946061,
+    "inverted": 0,
+    "diverged": false,
+    "train_s": 99.6934424880892
+   },
+   "physics": {
+    "L2": 0.06941844373941422,
+    "H1": 5.401504030227661,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 85.28251211997122
+   },
+   "physics_adm": {
+    "L2": 0.05061292201280594,
+    "H1": 2.8124533748626708,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 117.17929804883897
+   },
+   "l2h1_adm": {
+    "L2": 0.008680791407823563,
+    "H1": 0.09168891638517379,
+    "inverted": 0,
+    "diverged": false,
+    "train_s": 139.99903909303248
+   }
+  },
+  "G_nh_stepped_plate transolver_film seed0": {
+   "l2": {
+    "L2": 0.004707767385989428,
+    "H1": 0.10962820410728455,
+    "inverted": 20,
+    "diverged": false,
+    "train_s": 815.4119240390137
+   },
+   "l2h1": {
+    "L2": 0.003368125450797379,
+    "H1": 0.007409685347229242,
+    "inverted": 0,
+    "diverged": false,
+    "train_s": 875.1509678738657
+   },
+   "physics": {
+    "L2": 0.006103198286145925,
+    "H1": 0.836991879940033,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 846.0059698121622
+   },
+   "physics_adm": {
+    "L2": 0.012663195617496967,
+    "H1": 1.773186960220337,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 902.13545724703
+   },
+   "l2h1_adm": {
+    "L2": 0.0022581863054074347,
+    "H1": 0.007590832896530628,
+    "inverted": 0,
+    "diverged": false,
+    "train_s": 932.6013397611678
+   }
+  },
+  "G_nh_stepped_plate transolver_film seed1": {
+   "l2": {
+    "L2": 0.004529942790977657,
+    "H1": 0.1252585145831108,
+    "inverted": 15,
+    "diverged": false,
+    "train_s": 884.8652054741979
+   },
+   "l2h1": {
+    "L2": 0.0024974674242548645,
+    "H1": 0.007383675053715706,
+    "inverted": 0,
+    "diverged": false,
+    "train_s": 918.6443443857133
+   },
+   "physics": {
+    "L2": 0.0451175831258297,
+    "H1": 4.830742626190186,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 881.8025179989636
+   },
+   "physics_adm": {
+    "L2": 0.03512971863150596,
+    "H1": 4.070057401657104,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 935.9559079697356
+   },
+   "l2h1_adm": {
+    "L2": 0.003226669747382402,
+    "H1": 0.008823715057224036,
+    "inverted": 0,
+    "diverged": false,
+    "train_s": 982.2282205317169
+   }
+  },
+  "G_nh_stepped_plate transolver_film seed2": {
+   "l2": {
+    "L2": 0.003875793810002506,
+    "H1": 0.10473754242062569,
+    "inverted": 16,
+    "diverged": false,
+    "train_s": 610.0197479801718
+   },
+   "l2h1": {
+    "L2": 0.0023809037706814706,
+    "H1": 0.007062019035220146,
+    "inverted": 0,
+    "diverged": false,
+    "train_s": 699.5727751229424
+   },
+   "physics": {
+    "L2": 0.028382328376173972,
+    "H1": 3.197027769088745,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 614.1887607758399
+   },
+   "physics_adm": {
+    "L2": 0.004931479180231691,
+    "H1": 0.5052844703197479,
+    "inverted": 25,
+    "diverged": false,
+    "train_s": 642.9721274329349
+   },
+   "l2h1_adm": {
+    "L2": 0.003986948940437287,
+    "H1": 0.008927079122513533,
+    "inverted": 0,
+    "diverged": false,
+    "train_s": 663.7568146248814
+   }
+  }
+ }
+}
