@@ -13,7 +13,13 @@
  },
  {
   "id": "intro.memory.tested",
-  "expected_text": "tested on 893 unseen generated classes with a verified reference, among 1,116 drawn",
+  "expected_text": "tested on 4,975 unseen generated classes with a verified reference, among 6,116 drawn",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "abs.NB.miss",
+  "expected_text": "and in 4.9\\% of\n48,984 decisions on 4,082 further verified classes",
   "ok": true,
   "note": ""
  },
@@ -67,43 +73,43 @@
  },
  {
   "id": "tab.memory.orig",
-  "expected_text": "Original rule, growing memory & 70\\% & 60.7\\% & 59.6\\%",
+  "expected_text": "Original rule, growing memory & 70\\% & 60.7\\% & 59.6\\% & 59.3\\%",
   "ok": true,
   "note": ""
  },
  {
   "id": "tab.memory.impr",
-  "expected_text": "Improved rule, growing memory & -- & 7.5\\% & 5.2\\%",
+  "expected_text": "Improved rule, growing memory & -- & 7.5\\% & 5.2\\% & 4.9\\%",
   "ok": true,
   "note": ""
  },
  {
   "id": "tab.memory.frozen",
-  "expected_text": "Improved rule, frozen memory & -- & 8.4\\% & 5.5\\%",
+  "expected_text": "Improved rule, frozen memory & -- & 8.4\\% & 5.5\\% & 5.5\\%",
   "ok": true,
   "note": ""
  },
  {
   "id": "tab.memory.default",
-  "expected_text": "No memory (level 8) & 56\\% & 53.5\\% & 53.3\\%",
+  "expected_text": "No memory (level 8) & 56\\% & 53.5\\% & 53.3\\% & 53.8\\%",
   "ok": true,
   "note": ""
  },
  {
   "id": "tab.memory.regret_orig",
-  "expected_text": "Mean cost regret, original rule & 1.22 & 1.10 & 1.08",
+  "expected_text": "Mean cost regret, original rule & 1.22 & 1.10 & 1.08 & 1.08",
   "ok": true,
   "note": ""
  },
  {
   "id": "tab.memory.regret_impr",
-  "expected_text": "Mean cost regret, improved rule (growing) & -- & 1.24 & 1.22",
+  "expected_text": "Mean cost regret, improved rule (growing) & -- & 1.24 & 1.22 & 1.21",
   "ok": true,
   "note": ""
  },
  {
   "id": "tab.memory.header",
-  "expected_text": "12 classes (144) & 82 classes (984) & 799 classes (9,588)",
+  "expected_text": "12 classes (144) & 82 classes (984) & 799 classes (9,588) & 4,082 classes (48,984)",
   "ok": true,
   "note": ""
  },
@@ -128,6 +134,12 @@
  {
   "id": "res.memory.frozen",
   "expected_text": "nearly as good (5.5\\%)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "res.memory.nb",
+  "expected_text": "Round NB drew 5,000 further classes, of which 4,082 have a verified\nreference (81.6\\%). On their 48,984 decisions the improved rule with a growing memory missed 4.9\\% (5.0\\% on the\nfirst quarter of the sequence, 4.8\\% on the last), the frozen memory 5.5\\%, the original rule 59.3\\% and level 8\n53.8\\%; all five predictions of this test were confirmed.",
   "ok": true,
   "note": ""
  },
@@ -781,7 +793,7 @@
  },
  {
   "id": "tab.bs.G_nh_stepped_plate deeponet",
-  "expected_text": "G & DeepONet & 1.33 & 0.89 & 0.67 & 0.54$^b$ & 0.51 \\\\",
+  "expected_text": "G & DeepONet & 1.33 & 0.89 & 0.67 & 0.56 & 0.51 \\\\",
   "ok": true,
   "note": ""
  },
@@ -805,9 +817,15 @@
  },
  {
   "id": "res.bs.models",
-  "expected_text": "With 70 of the 72\nmodels finished",
+  "expected_text": "With all 72\nmodels finished",
   "ok": true,
   "note": ""
+ },
+ {
+  "id": "res.bs.best",
+  "expected_text": "Transolver-FiLM is best at batch 4 on G and batch 8 on E (both seeds), so the best batch depends on the class for\nTransolver-FiLM but not for DeepONet",
+  "ok": true,
+  "note": "BS4 {'count': '2/4', 'threshold': '>= 1/2', 'verdict': 'TRUE', 'prediction': False, 'prediction_confirmed': False}"
  },
  {
   "id": "res.bs.don",
@@ -820,6 +838,12 @@
   "expected_text": "batch 16 was worse than the default\nin 8 of 8 cases",
   "ok": true,
   "note": ""
+ },
+ {
+  "id": "res.bs.gpu",
+  "expected_text": "All runs used the same GPU type (H100) except the two of class G, DeepONet, batch 8, seed 1",
+  "ok": true,
+  "note": "{'makalu96': 70, 'makalu94': 2}"
  },
  {
   "id": "res.bs.thr",
@@ -861,7 +885,43 @@
   "id": "disc.third",
   "expected_text": "a third of all\npredictions were refuted",
   "ok": true,
-  "note": "35 of 103 = 34%"
+  "note": "37 of 113 = 33%"
+ },
+ {
+  "id": "app.pred.bs",
+  "expected_text": "Training batch size (round BS) & 5 & 3 & 2 & 0 \\\\",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "app.pred.nb",
+  "expected_text": "Memory, 5,000 classes (round NB) & 5 & 5 & 0 & 0 \\\\",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "app.pred.total",
+  "expected_text": "Total & 113 & 73 & 37 & 3 \\\\",
+  "ok": true,
+  "note": "21 rows"
+ },
+ {
+  "id": "app.pred.text",
+  "expected_text": "summarises the 113 predictions scored so far",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "intro.pred",
+  "expected_text": "Of 113 predictions scored so far, 73 were confirmed, 37 refuted\nand 3 are inconclusive",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "abs.pred",
+  "expected_text": "all 113 pre-registered predictions scored so far are reported",
+  "ok": true,
+  "note": ""
  },
  {
   "id": "disc.growth",

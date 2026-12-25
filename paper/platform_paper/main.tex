@@ -52,7 +52,8 @@ each class by graded mesh refinement, generates training and test data, trains a
 against an optimised GPU finite-element solver on the same hardware, and learns from its own record which
 discretisation meets a prescribed accuracy for an unseen class. Every study was pre-registered before its data
 existed. On 1,000 generated classes (79.9\% verified), the agent's memory-based choice of the finite-element
-level missed the accuracy target in 5.2\% of 9,588 decisions, against 59.6\% for the agent's original rule. Verified data exist
+level missed the accuracy target in 5.2\% of 9,588 decisions, against 59.6\% for the agent's original rule, and in 4.9\% of
+48,984 decisions on 4,082 further verified classes. Verified data exist
 for 910 classes, 400 of them with 1,200 problems each; 6,156 generated classes have been through the agentic loop
 (4,992 verified). Against an optimised
 P2 solver that reproduces the references to $7\times10^{-11}$ and is 21 to 191 times faster than the reference
@@ -63,7 +64,7 @@ to $7\times10^{-6}$--$2\times10^{-4}$ in 2D, while the operators do not generali
 samples when the solution family has seven to eleven parameters. Physics-informed training remains far slower:
 the fastest Kolmogorov-Arnold-informed network was 370 to 42,000 times slower than the finite-element solver at
 every accuracy it reached. The evaluation follows the group standard for neural-operator papers; its status is
-reported item by item, and all 103 pre-registered predictions are reported with their outcome.
+reported item by item, and all 113 pre-registered predictions scored so far are reported with their outcome.
 \end{abstract}
 
 \begin{keyword}
@@ -94,8 +95,7 @@ hyperelasticity and reports what it found. The contributions are:
 each with a reference discretisation verified by graded mesh refinement and with training and test data
 (Section~\ref{sec:platform});
 \item an agentic loop that verifies each class, chooses discretisations and learns from its own record, with a
-memory whose decisions were tested on 893 unseen generated classes with a verified reference, among 1,116 drawn;
-5,000 further classes were drawn, 4,082 of them verified \pending{memory test on them}
+memory whose decisions were tested on 4,975 unseen generated classes with a verified reference, among 6,116 drawn
 (Sections~\ref{sec:agent} and \ref{sec:res-agent});
 \item an optimised GPU-native P2 solver, a comparison of seven linear solvers and the reproduction of two
 published solver claims (Section~\ref{sec:res-fem});
@@ -109,7 +109,7 @@ geometry (Section~\ref{sec:res-mms});
 \item an item-by-item assessment against the group standard (Section~\ref{sec:res-standard}).
 \end{enumerate}
 All predictions were registered with a time stamp before the data of the corresponding study existed; changes
-after a result was seen are labelled post hoc. Of 103 predictions scored so far, 65 were confirmed, 35 refuted
+after a result was seen are labelled post hoc. Of 113 predictions scored so far, 73 were confirmed, 37 refuted
 and 3 are inconclusive (\ref{app:predictions}).
 
 %% ============================================================================================
@@ -397,23 +397,25 @@ Both lessons, recognising infeasible targets and correcting the predicted error,
 existed. The improved rule then missed 7.5\% on 82 classes and 5.2\% on 799 classes, improving along the sequence
 (Fig.~\ref{fig:memory}). A frozen memory was nearly as good (5.5\%), so most of the gain comes from the decision
 rule, and some from the growing memory. Round NB drew 5,000 further classes, of which 4,082 have a verified
-reference (81.6\%) \pending{memory decisions on them}.
+reference (81.6\%). On their 48,984 decisions the improved rule with a growing memory missed 4.9\% (5.0\% on the
+first quarter of the sequence, 4.8\% on the last), the frozen memory 5.5\%, the original rule 59.3\% and level 8
+53.8\%; all five predictions of this test were confirmed.
 
 \begin{table}[t]
 \centering\small
 \caption{Missed decisions of the agents (targets $10^{-2}$, $3\times10^{-3}$, $10^{-3}$ for displacement $L^2$,
 $H^1$, strain energy and stress).}\label{tab:memory}
 \begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{lccc}
+\begin{tabular}{lcccc}
 \toprule
-Test & 12 classes (144) & 82 classes (984) & 799 classes (9,588) \\
+Test & 12 classes (144) & 82 classes (984) & 799 classes (9,588) & 4,082 classes (48,984) \\
 \midrule
-Original rule, growing memory & 70\% & 60.7\% & 59.6\% \\
-Improved rule, growing memory & -- & 7.5\% & 5.2\% \\
-Improved rule, frozen memory & -- & 8.4\% & 5.5\% \\
-No memory (level 8) & 56\% & 53.5\% & 53.3\% \\
-Mean cost regret, original rule & 1.22 & 1.10 & 1.08 \\
-Mean cost regret, improved rule (growing) & -- & 1.24 & 1.22 \\
+Original rule, growing memory & 70\% & 60.7\% & 59.6\% & 59.3\% \\
+Improved rule, growing memory & -- & 7.5\% & 5.2\% & 4.9\% \\
+Improved rule, frozen memory & -- & 8.4\% & 5.5\% & 5.5\% \\
+No memory (level 8) & 56\% & 53.5\% & 53.3\% & 53.8\% \\
+Mean cost regret, original rule & 1.22 & 1.10 & 1.08 & 1.08 \\
+Mean cost regret, improved rule (growing) & -- & 1.24 & 1.22 & 1.21 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -823,22 +825,24 @@ and gave non-finite values at level 64.
 \paragraph{Training batch size at an equal budget (round BS)} The standard asks for training batch sizes compared at
 an equal optimisation budget. On classes G (3,200--3,800 degrees of freedom per sample) and E (26,000--31,000), DeepONet and Transolver-FiLM ($H^1$ loss,
 the first 96 training samples, seeds 0 and 1) were trained with batches 1 to 16, once with the number of optimiser
-steps of the default configuration and once with its number of processed samples (400 epochs). With 70 of the 72
-models finished (the scores are preliminary), the defaults (DeepONet batch 4, Transolver-FiLM batch 1) are not the
+steps of the default configuration and once with its number of processed samples (400 epochs). With all 72
+models finished, the defaults (DeepONet batch 4, Transolver-FiLM batch 1) are not the
 most accurate at equal steps (Table~\ref{tab:bs}): DeepONet improves up to batch 16 (2.6 and 4.4 times lower error
-than batch 1), Transolver-FiLM is best at batch 4 to 8. At equal processed samples batch 16 was worse than the default
-in 8 of 8 cases. All runs used the same GPU type (H100), where batch 16 processed 2.2 to 2.4 times more samples per
+than batch 1), Transolver-FiLM is best at batch 4 on G and batch 8 on E (both seeds), so the best batch depends on the class for
+Transolver-FiLM but not for DeepONet. At equal processed samples batch 16 was worse than the default
+in 8 of 8 cases. All runs used the same GPU type (H100) except the two of class G, DeepONet, batch 8, seed 1, which were repeated on
+an A100 after a node failure; on the H100, batch 16 processed 2.2 to 2.4 times more samples per
 second than batch 1 for DeepONet and 2.9 to 6.4 times for Transolver-FiLM; the peak training memory was 10.4~GiB
 (Transolver-FiLM, class E, batch 16).
 
 \begin{table}[t]
 \centering\small
-\caption{Mean test $L^2$ error (\%) at an equal number of optimiser steps (two seeds; $^b$ seed 0 only).}\label{tab:bs}
+\caption{Mean test $L^2$ error (\%) at an equal number of optimiser steps (mean of two seeds).}\label{tab:bs}
 \begin{tabular}{llccccc}
 \toprule
 Class & Operator & Batch 1 & 2 & 4 & 8 & 16 \\
 \midrule
-G & DeepONet & 1.33 & 0.89 & 0.67 & 0.54$^b$ & 0.51 \\
+G & DeepONet & 1.33 & 0.89 & 0.67 & 0.56 & 0.51 \\
 G & Transolver-FiLM & 0.31 & 0.22 & 0.21 & 0.22 & 0.22 \\
 E & DeepONet & 1.66 & 0.65 & 0.54 & 0.44 & 0.37 \\
 E & Transolver-FiLM & 0.28 & 0.20 & 0.17 & 0.15 & 0.19 \\
@@ -848,7 +852,7 @@ E & Transolver-FiLM & 0.28 & 0.20 & 0.17 & 0.15 & 0.19 \\
 
 \begin{table}[t]
 \centering\small
-\caption{Status against the minimum bar of the group standard (24 Dec 2026, after rounds V4, PH and BS; BS with 70 of 72 models).}\label{tab:v4}
+\caption{Status against the minimum bar of the group standard (24 Dec 2026, after rounds V4, PH and BS).}\label{tab:v4}
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{p{6.2cm}p{1.4cm}p{6.6cm}}
 \toprule
@@ -907,8 +911,8 @@ repository; the finite-element data are packed for public release \pending{repos
 
 \appendix
 \section{Pre-registered predictions}\label{app:predictions}
-Table~\ref{tab:pred} summarises the 103 predictions scored so far by study; the full list with the registration
-times is in the supplementary material. \pending{NB (11), BS (5).}
+Table~\ref{tab:pred} summarises the 113 predictions scored so far by study; the full list with the registration
+times is in the supplementary material. \pending{NB operators (6).}
 
 \begin{table}[h]
 \centering\small
@@ -937,8 +941,10 @@ Manufactured solutions, 2D & 5 & 3 & 2 & 0 \\
 Manufactured solutions, 3D & 5 & 2 & 3 & 0 \\
 Group standard (round V4) & 13 & 6 & 7 & 0 \\
 Physics-informed training (round PH) & 4 & 2 & 2 & 0 \\
+Training batch size (round BS) & 5 & 3 & 2 & 0 \\
+Memory, 5,000 classes (round NB) & 5 & 5 & 0 & 0 \\
 \midrule
-Total & 103 & 65 & 35 & 3 \\
+Total & 113 & 73 & 37 & 3 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}

@@ -52,7 +52,12 @@ def memory():
           f"59.6 is the ORIGINAL rule (default level 8 = {k['default']['all']['miss_rate'] * 100:.1f})")
     n = sq["n_classes"] + m2["n_classes"] + nk
     drawn = (sq["n_classes"] + len(sq["excluded"])) + (m2["n_classes"] + len(m2["excluded"])) + (nk + len(k["excluded"]))
-    check("intro.memory.tested", f"tested on {n} unseen generated classes with a verified reference, among {drawn:,} drawn")
+    nb = J("knowledge_experiment_nb.json")
+    n += nb["n_classes"]
+    drawn += nb["n_classes"] + len(nb["excluded"])
+    check("intro.memory.tested", f"tested on {n:,} unseen generated classes with a verified reference, among {drawn:,} drawn")
+    check("abs.NB.miss", f"and in {nb['improved_growing']['all']['miss_rate'] * 100:.1f}\\% of\n{nb['n_decisions']:,} decisions on "
+                         f"{nb['n_classes']:,} further verified classes")
 
 
 def ng():
@@ -83,20 +88,21 @@ def gpu_timing():
 
 def memory_table():
     sq, m2, k = J("knowledge_experiment_sequential.json"), J("knowledge_experiment_m2.json"), J("knowledge_experiment_k.json")
+    nb = J("knowledge_experiment_nb.json")
     pc = lambda d, n: f"{d[n]['all']['miss_rate'] * 100:.1f}\\%"
     rg = lambda d, n: f"{d[n]['all']['mean_regret']:.2f}"
     check("tab.memory.orig", f"Original rule, growing memory & {sq['growing']['all']['miss_rate'] * 100:.0f}\\% & "
-                             f"{pc(m2, 'original_growing')} & {pc(k, 'original_growing')}")
-    check("tab.memory.impr", f"Improved rule, growing memory & -- & {pc(m2, 'improved_growing')} & {pc(k, 'improved_growing')}")
-    check("tab.memory.frozen", f"Improved rule, frozen memory & -- & {pc(m2, 'improved_frozen')} & {pc(k, 'improved_frozen')}")
+                             f"{pc(m2, 'original_growing')} & {pc(k, 'original_growing')} & {pc(nb, 'original_growing')}")
+    check("tab.memory.impr", f"Improved rule, growing memory & -- & {pc(m2, 'improved_growing')} & {pc(k, 'improved_growing')} & {pc(nb, 'improved_growing')}")
+    check("tab.memory.frozen", f"Improved rule, frozen memory & -- & {pc(m2, 'improved_frozen')} & {pc(k, 'improved_frozen')} & {pc(nb, 'improved_frozen')}")
     check("tab.memory.default", f"No memory (level 8) & {sq['default']['all']['miss_rate'] * 100:.0f}\\% & "
-                                f"{pc(m2, 'default')} & {pc(k, 'default')}")
+                                f"{pc(m2, 'default')} & {pc(k, 'default')} & {pc(nb, 'default')}")
     check("tab.memory.regret_orig", f"Mean cost regret, original rule & {sq['growing']['all']['mean_regret']:.2f} & "
-                                    f"{rg(m2, 'original_growing')} & {rg(k, 'original_growing')}")
+                                    f"{rg(m2, 'original_growing')} & {rg(k, 'original_growing')} & {rg(nb, 'original_growing')}")
     check("tab.memory.regret_impr", f"Mean cost regret, improved rule (growing) & -- & {rg(m2, 'improved_growing')} & "
-                                    f"{rg(k, 'improved_growing')}")
+                                    f"{rg(k, 'improved_growing')} & {rg(nb, 'improved_growing')}")
     check("tab.memory.header", f"12 classes ({sq['n_decisions']}) & {m2['n_classes']} classes ({m2['n_decisions']}) & "
-                               f"{k['n_classes']} classes ({k['n_decisions']:,})")
+                               f"{k['n_classes']} classes ({k['n_decisions']:,}) & {nb['n_classes']:,} classes ({nb['n_decisions']:,})")
     rows = sq["rows"]
     inf = [r for r in rows if r["oracle"] is None]
     nq = lambda q, rr: sum(r["qoi"] == q for r in rr)
@@ -108,6 +114,15 @@ def memory_table():
     check("res.memory.m2k", f"missed {m2['improved_growing']['all']['miss_rate'] * 100:.1f}\\% on {m2['n_classes']} classes and "
                             f"{k['improved_growing']['all']['miss_rate'] * 100:.1f}\\% on {k['n_classes']} classes")
     check("res.memory.frozen", f"nearly as good ({k['improved_frozen']['all']['miss_rate'] * 100:.1f}\\%)")
+    ns = J("nb_score.json")["hypotheses"]
+    q = ns["NBK3_learning"]
+    ok5 = all(ns[h]["prediction_confirmed"] for h in ("NBK1_reliability", "NBK2_misses", "NBK3_learning", "NBK4_growing_vs_frozen", "NBK5_original"))
+    drawn_nb = nb["n_classes"] + len(nb["excluded"])
+    check("res.memory.nb", f"Round NB drew {drawn_nb:,} further classes, of which {nb['n_classes']:,} have a verified\nreference "
+                           f"({ns['NBK1_reliability']['fraction'] * 100:.1f}\\%). On their {nb['n_decisions']:,} decisions the improved rule with a growing memory missed "
+                           f"{pc(nb, 'improved_growing')} ({q['first_quarter'] * 100:.1f}\\% on the\nfirst quarter of the sequence, {q['last_quarter'] * 100:.1f}\\% on the last), "
+                           f"the frozen memory {pc(nb, 'improved_frozen')}, the original rule {pc(nb, 'original_growing')} and level 8\n{pc(nb, 'default')}; "
+                           + ("all five predictions of this test were confirmed." if ok5 else "NOT ALL CONFIRMED"))
     pre = J("knowledge_preregistration.json")["hypotheses_and_predictions"]["M1_misses"]
     check("res.memory.pred15", "against a predicted 15\\%", f"registered: {pre}")
 
@@ -518,7 +533,13 @@ def bs():
             x = [y for y in v[b + " steps"] if y is not None]
             cells.append(f"{np.mean(x) * 100:.2f}" + ("$^b$" if len(x) == 1 else ""))
         check(f"tab.bs.{k}", f"{lab[c]} & {arch[a]} & " + " & ".join(cells) + " \\\\")
-    check("res.bs.models", f"With {d['usable_models']} of the 72\nmodels finished")
+    check("res.bs.models", "With all 72\nmodels finished" if d["usable_models"] == 72 else f"With {d['usable_models']} of the 72\nmodels finished")
+    bb = d["best_batch_equal_steps"]
+    fg = {bb[f"G_nh_stepped_plate transolver_film seed{i}"] for i in (0, 1)}; fe = {bb[f"E_nh_square_hole transolver_film seed{i}"] for i in (0, 1)}
+    dd = {v for kk, v in bb.items() if "deeponet" in kk}
+    assert len(fg) == 1 and len(fe) == 1 and dd == {16}, bb
+    check("res.bs.best", f"Transolver-FiLM is best at batch {fg.pop()} on G and batch {fe.pop()} on E (both seeds), so the best batch depends on the class for\n"
+                         "Transolver-FiLM but not for DeepONet", f"BS4 {d['hypotheses']['BS4_same_best_batch']}")
     t = d["table"]
     m = lambda k, b: np.mean([y for y in t[k][b + " steps"] if y is not None])
     g = [m(f"{c} deeponet", "b1") / m(f"{c} deeponet", "b16") for c in ("G_nh_stepped_plate", "E_nh_square_hole")]
@@ -530,6 +551,12 @@ def bs():
         r16 = json.load(open(f)); r1 = json.load(open(f.replace("_b16_", "_b1_")))
         hosts |= {r16["host"].split(".")[0], r1["host"].split(".")[0]}
         ratio.setdefault(r16["arch"], []).append((r16["samples_processed"] / r16["train_seconds"]) / (r1["samples_processed"] / r1["train_seconds"]))
+    allh = {}
+    for f in glob.glob(os.path.join(VA, "bs_runs", "*", "*.json")):
+        r = json.load(open(f)); allh.setdefault(r["host"].split(".")[0], []).append(os.path.basename(os.path.dirname(f)) + "/" + os.path.basename(f))
+    other = sorted(x for h, v in allh.items() if h != "makalu96" for x in v)
+    check("res.bs.gpu", "All runs used the same GPU type (H100) except the two of class G, DeepONet, batch 8, seed 1" if other ==
+          ["G_nh_stepped_plate/deeponet_b8_samples_seed1.json", "G_nh_stepped_plate/deeponet_b8_steps_seed1.json"] else "MISMATCH", f"{ {h: len(v) for h, v in allh.items()} }")
     check("res.bs.thr", f"batch 16 processed {min(ratio['deeponet']):.1f} to {max(ratio['deeponet']):.1f} times more samples per\n"
                         f"second than batch 1 for DeepONet and {min(ratio['transolver_film']):.1f} to {max(ratio['transolver_film']):.1f} times for Transolver-FiLM",
           f"hosts {hosts}")
@@ -564,7 +591,25 @@ def abstract_rest():
     r = [v["ratio"] for v in f.values()]
     check("abs.kinn", f"was {r3(min(r)):,.0f} to {r3(max(r)):,.0f} times slower than the finite-element solver")
     pred = J("v4_score.json")  # total predictions: table check in app
-    check("disc.third", "a third of all\npredictions were refuted", "35 of 103 = 34%")
+    check("disc.third", "a third of all\npredictions were refuted", "37 of 113 = 33%")
+    # predictions table: rows of BS and NB from their scores, totals = column sums of the table
+    def row(hyp):
+        n = len(hyp); c = sum(bool(v.get("prediction_confirmed")) for v in hyp.values())
+        inc = sum(v.get("verdict") == "INCONCLUSIVE" for v in hyp.values())
+        return n, c, n - c - inc, inc
+    bsr = row(J("bs_score.json")["hypotheses"])
+    nbr = row({k: v for k, v in J("nb_score.json")["hypotheses"].items() if k.startswith("NBK")})
+    check("app.pred.bs", "Training batch size (round BS) & %d & %d & %d & %d \\\\" % bsr)
+    check("app.pred.nb", "Memory, 5,000 classes (round NB) & %d & %d & %d & %d \\\\" % nbr)
+    tab = TEX[TEX.index("\\label{tab:pred}"):]
+    tab = tab[tab.index("\\midrule") + 7:tab.index("Total &")]
+    cols = [list(map(int, l.split("&")[1:5])) for l in [x.replace("\\\\", "") for x in tab.splitlines()] if "&" in l]
+    tot = [sum(c[i] for c in cols) for i in range(4)]
+    assert all(c[0] == c[1] + c[2] + c[3] for c in cols)
+    check("app.pred.total", "Total & %d & %d & %d & %d \\\\" % tuple(tot), f"{len(cols)} rows")
+    check("app.pred.text", f"summarises the {tot[0]} predictions scored so far")
+    check("intro.pred", f"Of {tot[0]} predictions scored so far, {tot[1]} were confirmed, {tot[2]} refuted\nand {tot[3]} are inconclusive")
+    check("abs.pred", f"all {tot[0]} pre-registered predictions scored so far are reported")
     g = J("fem_fast_score.json")["F6_breakeven"]["rows"]
     gr = [v["growth"] for v in g.values()]
     check("disc.growth", f"grows {min(gr):.1f} to {max(gr):.1f} times")
