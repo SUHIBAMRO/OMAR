@@ -651,16 +651,87 @@ def ar():
     conf = sum(bool(v["prediction_confirmed"]) for v in sc.values()); inc = sum(v["verdict"] == "INCONCLUSIVE" for v in sc.values())
     check("ar.pred", f"Registered after this diagnosis ({len(sc)} predictions; {conf} confirmed, {inc} inconclusive)")
     check("app.pred.ar", "Repair of inverted predictions (round AR) & %d & %d & %d & %d \\\\" % (len(sc), conf, len(sc) - conf - inc, inc))
-    # PH2, first task (class B, seed 0)
-    import sys
-    sys.path.insert(0, os.path.join(VA, "..", ".."))
-    from omar_pfem.verification_agent import round_ph2 as P
-    R = [json.load(open(f)) for f in glob.glob(os.path.join(VA, "ph2_runs", "B_nh_cook", "*_seed0.json"))]
-    base = [r["qoi_summary"]["rel_L2"]["mean"] for r in R if r["mode"] in ("physics", "l2h1")]
-    adm = [r["qoi_summary"]["rel_L2"]["mean"] for r in R if r["mode"].endswith("_adm")]
-    inv = [P.inverted(r) for r in R if r["mode"].endswith("_adm")]
-    check("ar.ph2", f"from {min(base) * 100:.2f}--{max(base) * 100:.1f}\\% to {min(adm) * 100:.0f}--{max(adm) * 100:.0f}\\% and left inverted elements in {min(inv)} to {max(inv)} of 25 test samples",
-          f"{len(R)} runs")
+
+
+def _pred_row(score_file):
+    sc = J(score_file)["hypotheses"]
+    conf = sum(bool(v["prediction_confirmed"]) for v in sc.values()); inc = sum(v["verdict"] == "INCONCLUSIVE" for v in sc.values())
+    return len(sc), conf, len(sc) - conf - inc, inc
+
+
+def ph2():
+    """Round PH2 (penalty against inversion, three seeds), from ph2_score.json and the preregistration."""
+    import numpy as np
+    T = J("ph2_score.json")["table"]
+    H = J("ph2_score.json")["hypotheses"]
+    n, c, r, i = _pred_row("ph2_score.json")
+    check("app.pred.ph2", "Penalty against inversion, three seeds (round PH2) & %d & %d & %d & %d \\\\" % (n, c, r, i))
+    check("ph2.pred", f"{n} predictions were registered and {c} confirmed")
+    pre = J("ph2_preregistration.json")["protocol"]
+    check("ph2.penalty", "max(0.05 - det F, 0) / 0.05" in pre and "$V=\\sum_q\\max(0.05-\\det F_q,0)/0.05$" or "MISMATCH")
+    pa = [d["physics_adm"]["inverted"] for d in T.values()]
+    check("ph2.inv", f"still left {min(pa)} to 25 of 25 test samples\ninverted in each of the {len(T)} (class, architecture, seed) cases")
+    L = lambda a, m: [d[m]["L2"] * 100 for k, d in T.items() if a in k]
+    f = lambda v: f"{r3(v, 2):g}"
+    check("ph2.l2", f"raised the test $L^2$ error to {f(min(L('deeponet', 'physics_adm')))}--{f(max(L('deeponet', 'physics_adm')))}\\% (DeepONet)\nand "
+                    f"{f(min(L('transolver_film', 'physics_adm')))}--{f(max(L('transolver_film', 'physics_adm')))}\\% (Transolver-FiLM), a median "
+                    f"{np.median([d['physics_adm']['L2'] / d['physics']['L2'] for d in T.values()]):.1f} times that of the energy alone")
+    z = sorted({k.split()[0][0] for k, d in T.items() if d["l2h1_adm"]["inverted"] == 0})
+    z0 = sorted({k.split()[0][0] for k, d in T.items() if d["l2h1"]["inverted"] == 0})
+    nz = sum(d["l2h1_adm"]["inverted"] > 0 for d in T.values())
+    check("ph2.h1", f"inverted samples\nremained in {nz} of {len(T)} cases (none on {z[0]} and {z[1]}, as without the penalty) and the $H^1$ error rose a median "
+                    f"{np.median([d['l2h1_adm']['H1'] / d['l2h1']['H1'] for d in T.values()]):.1f} times" if z == z0 and len(z) == 2 else "MISMATCH")
+    lh = lambda a: [d["l2h1"]["L2"] * 100 for k, d in T.items() if a in k]
+    check("ph2.seeds", f"the energy alone stayed within twice the data-only $L^2$ error in {H['PA6_ph1_three_seeds']['count'].replace('/', ' of ')} cases, the $H^1$ loss\n"
+                       f"lowered the $H^1$ error in {H['PA7_ph4_three_seeds']['count'].replace('/', ' of ')}, and its $L^2$ error "
+                       f"({min(lh('deeponet')):.2f}--{max(lh('deeponet')):.2f}\\% and {min(lh('transolver_film')):.2f}--{max(lh('transolver_film')):.2f}\\%) varied by at most 1.5 times\n"
+                       f"over the seeds in {H['PA8_seed_spread']['count'].replace('/', ' of ')} (class, architecture) pairs")
+
+
+def ar2():
+    """Rounds AR-PH2 (repair v1 on the PH2 runs) and AR2 (repair v2)."""
+    import numpy as np
+    mode = lambda run: run.split("_seed")[0].replace("deeponet_", "").replace("transolver_film_", "")
+    V1 = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(VA, "arph2_runs", "*", "*.json")))]
+    V2 = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(VA, "ar2_runs", "ph2", "*", "*.json")))]
+    AR = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(VA, "ar2_runs", "ar", "*", "*.json")))]
+    assert len(V1) == len(V2) == 120, (len(V1), len(V2))
+    s1 = J("arph2_score.json")["hypotheses"]; s2 = J("ar2_score.json")["hypotheses"]
+    n, c, r, i = _pred_row("arph2_score.json")
+    check("app.pred.arph2", "Repair of the PH2 predictions (round AR-PH2) & %d & %d & %d & %d \\\\" % (n, c, r, i))
+    inv = sum(d["n_inverted_samples"] for d in V1); ok1 = sum(d["n_success"] for d in V1)
+    assert inv == sum(d["n_inverted_samples"] for d in V2)
+    check("arph2.text", f"Applied unchanged to the {len(V1)} PH2 runs ({n} predictions,\n{c} confirmed), the repair succeeded on {ok1:,} of {inv:,} inverted test samples, and on every inverted sample in only "
+                        f"{s1['AP1_success_data']['count'].replace('/', ' of ')} data-trained and {s1['AP4_success_physics']['count'].replace('/', ' of ')} physics-trained cases")
+    n2, c2, r2, i2 = _pred_row("ar2_score.json")
+    check("app.pred.ar2", "Repair with untangling (round AR2) & %d & %d & %d & %d \\\\" % (n2, c2, r2, i2))
+    ok2 = sum(d["n_success"] for d in V2)
+    G = {g: [d for d in V2 if (mode(d["run"]) in ("l2", "l2h1", "l2h1_adm")) == (g == "data")] for g in ("data", "phys")}
+    rows = {g: [r for d in G[g] for r in d["rows"] if r["repaired"]] for g in G}
+    ni = [r["n_inverted_elements"] for g in rows for r in rows[g]]
+    check("arph2.ninv", f"(median {np.median([r['n_inverted_elements'] for r in rows['data']]):.0f} and {np.median([r['n_inverted_elements'] for r in rows['phys']]):.0f}, at\nmost {max(ni)})")
+    sm = lambda g, k: np.median([r[k]["stress_L2"] for r in rows[g]]) * 100
+    pe = lambda g: np.median([r["patch_elements"] / r["n_elements"] for r in rows[g]]) * 100
+    pmax = max(r["patch_elements"] / r["n_elements"] for g in rows for r in rows[g]) * 100
+    check("ar2.main", f"Registered before it ran ({n2} predictions, {c2} confirmed), it repaired all {ok2:,} samples and lowered the mean stress error\nin "
+                      f"{s2['B3_stress']['count'].replace('/', ' of ')} cases (median sample {sm('data', 'before'):.0f}\\% to {sm('data', 'after'):.0f}\\% for the data-trained and "
+                      f"{thou(sm('phys', 'before'))}\\% to {sm('phys', 'after'):.0f}\\% for the physics-trained runs;\nFig.~\\ref{{fig:ar2}}), on {pe('data'):.1f}\\% and {pe('phys'):.1f}\\% of the mesh (medians; at most {pmax:.0f}\\%)"
+          if ok2 == inv else "MISMATCH")
+    case = lambda d: np.mean([r["after"]["rel_L2"] for r in d["rows"]]) / np.mean([r["before"]["rel_L2"] for r in d["rows"]])
+    cd = [case(d) for d in G["data"] if d["n_inverted_samples"]]; cp = [case(d) for d in G["phys"] if d["n_inverted_samples"]]
+    dev = max(abs(x - 1) for x in cd) * 100
+    check("ar2.l2", f"The displacement error of the\ndata-trained runs stayed within 0.03\\%, but in {sum(x > 1.01 for x in cp)} of the {len(cp)} physics-trained cases it rose by more than 1\\% (at most\n{max(cp):.1f} times)"
+          if dev < 0.03 else "MISMATCH", f"max dev {dev:.4f}%")
+    t = lambda g: np.median([r["seconds"] for r in rows[g]]); fr = lambda g: np.median([r["seconds"] / r["fe_seconds"] for r in rows[g]]) * 100
+    nb6 = s2["B6_cost"]["count"].split("/")
+    check("ar2.time", f"A repair took {t('data'):.2f}~s and {t('phys'):.2f}~s\n(medians), {fr('data'):.1f}\\% and {fr('phys'):.1f}\\% of the reference solve; its median exceeded 10\\% of the median reference solve in "
+                      f"{int(nb6[1]) - int(nb6[0])}\nof {nb6[1]} cases, as predicted." if s2["B6_cost"]["prediction_confirmed"] else "MISMATCH")
+    df = sorted(r["diff_to_v1"] for d in AR for r in d["rows"] if r.get("v1_success"))
+    small = [x for x in df if x <= 1e-8]; big = [x for x in df if x > 1e-8]
+    check("ar2.v1", f"On the {len(df)} samples of round AR it reproduced the first repair to $6\\times10^{{-11}}$ in {len(small)}; in two it needed\nfour rings"
+          if max(small) < 6e-11 and len(big) == 2 else "MISMATCH", f"max small {max(small):.2e}")
+    check("ar2.v1big", f"(${big[0] * 1e4:.0f}\\times10^{{-4}}$ and\n${big[1] * 1e3:.1f}\\times10^{{-3}}$ of the largest displacement" if not s2["B4_same_as_v1"]["prediction_confirmed"] else "MISMATCH")
+    check("abs.ar2", f"repairs all {ok2:,}\ninverted test samples of {len(V2)} further runs")
 
 
 def ws():
@@ -721,7 +792,7 @@ def ws2():
     check("disc.refuted", f"{int(tot[3]) / int(tot[1]) * 100:.0f}\\% of all\npredictions were refuted", f"{tot}")
 
 
-for f in (memory, ng, memory_table, platform, fe_counts, fem, solvers, kinn, no_hand, no_more, mms, v4, bs, abstract_rest, ar, ws, ws2):
+for f in (memory, ng, memory_table, platform, fe_counts, fem, solvers, kinn, no_hand, no_more, mms, v4, bs, abstract_rest, ph2, ar, ar2, ws, ws2):
     f()
 
 if __name__ == "__main__":

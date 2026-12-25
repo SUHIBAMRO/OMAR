@@ -895,25 +895,25 @@
  },
  {
   "id": "app.pred.total",
-  "expected_text": "Total & 131 & 89 & 38 & 4 \\\\",
+  "expected_text": "Total & 150 & 100 & 46 & 4 \\\\",
   "ok": true,
-  "note": "24 rows"
+  "note": "27 rows"
  },
  {
   "id": "app.pred.text",
-  "expected_text": "summarises the 131 predictions scored so far",
+  "expected_text": "summarises the 150 predictions scored so far",
   "ok": true,
   "note": ""
  },
  {
   "id": "intro.pred",
-  "expected_text": "Of 131 predictions scored so far, 89 were confirmed, 38 refuted\nand 4 are inconclusive",
+  "expected_text": "Of 150 predictions scored so far, 100 were confirmed, 46 refuted\nand 4 are inconclusive",
   "ok": true,
   "note": ""
  },
  {
   "id": "abs.pred",
-  "expected_text": "all 131 pre-registered predictions scored so far are reported",
+  "expected_text": "all 150 pre-registered predictions scored so far are reported",
   "ok": true,
   "note": ""
  },
@@ -932,6 +932,48 @@
  {
   "id": "disc.lim3d",
   "expected_text": "the 3D references reach 0.4--2.8\\% in $H^1$",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "app.pred.ph2",
+  "expected_text": "Penalty against inversion, three seeds (round PH2) & 8 & 4 & 4 & 0 \\\\",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ph2.pred",
+  "expected_text": "8 predictions were registered and 4 confirmed",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ph2.penalty",
+  "expected_text": "$V=\\sum_q\\max(0.05-\\det F_q,0)/0.05$",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ph2.inv",
+  "expected_text": "still left 9 to 25 of 25 test samples\ninverted in each of the 24 (class, architecture, seed) cases",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ph2.l2",
+  "expected_text": "raised the test $L^2$ error to 1.8--27\\% (DeepONet)\nand 0.49--16\\% (Transolver-FiLM), a median 3.5 times that of the energy alone",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ph2.h1",
+  "expected_text": "inverted samples\nremained in 12 of 24 cases (none on D and G, as without the penalty) and the $H^1$ error rose a median 2.0 times",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ph2.seeds",
+  "expected_text": "the energy alone stayed within twice the data-only $L^2$ error in 6 of 24 cases, the $H^1$ loss\nlowered the $H^1$ error in 24 of 24, and its $L^2$ error (0.37--0.87\\% and 0.22--0.46\\%) varied by at most 1.5 times\nover the seeds in 8 of 8 (class, architecture) pairs",
   "ok": true,
   "note": ""
  },
@@ -996,10 +1038,64 @@
   "note": ""
  },
  {
-  "id": "ar.ph2",
-  "expected_text": "from 0.22--1.7\\% to 12--22\\% and left inverted elements in 7 to 25 of 25 test samples",
+  "id": "app.pred.arph2",
+  "expected_text": "Repair of the PH2 predictions (round AR-PH2) & 5 & 3 & 2 & 0 \\\\",
   "ok": true,
-  "note": "10 runs"
+  "note": ""
+ },
+ {
+  "id": "arph2.text",
+  "expected_text": "Applied unchanged to the 120 PH2 runs (5 predictions,\n3 confirmed), the repair succeeded on 1,425 of 1,979 inverted test samples, and on every inverted sample in only 37 of 48 data-trained and 14 of 48 physics-trained cases",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "app.pred.ar2",
+  "expected_text": "Repair with untangling (round AR2) & 6 & 4 & 2 & 0 \\\\",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "arph2.ninv",
+  "expected_text": "(median 8 and 22, at\nmost 132)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ar2.main",
+  "expected_text": "Registered before it ran (6 predictions, 4 confirmed), it repaired all 1,979 samples and lowered the mean stress error\nin 96 of 96 cases (median sample 99\\% to 33\\% for the data-trained and 1,251\\% to 136\\% for the physics-trained runs;\nFig.~\\ref{fig:ar2}), on 2.5\\% and 5.0\\% of the mesh (medians; at most 27\\%)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ar2.l2",
+  "expected_text": "The displacement error of the\ndata-trained runs stayed within 0.03\\%, but in 23 of the 48 physics-trained cases it rose by more than 1\\% (at most\n2.7 times)",
+  "ok": true,
+  "note": "max dev 0.0245%"
+ },
+ {
+  "id": "ar2.time",
+  "expected_text": "A repair took 0.28~s and 0.65~s\n(medians), 3.6\\% and 7.7\\% of the reference solve; its median exceeded 10\\% of the median reference solve in 27\nof 96 cases, as predicted.",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ar2.v1",
+  "expected_text": "On the 168 samples of round AR it reproduced the first repair to $6\\times10^{-11}$ in 166; in two it needed\nfour rings",
+  "ok": true,
+  "note": "max small 5.88e-11"
+ },
+ {
+  "id": "ar2.v1big",
+  "expected_text": "($5\\times10^{-4}$ and\n$1.3\\times10^{-3}$ of the largest displacement",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "abs.ar2",
+  "expected_text": "repairs all 1,979\ninverted test samples of 120 further runs",
+  "ok": true,
+  "note": ""
  },
  {
   "id": "ws.cold",
@@ -1099,8 +1195,8 @@
  },
  {
   "id": "disc.refuted",
-  "expected_text": "29\\% of all\npredictions were refuted",
+  "expected_text": "31\\% of all\npredictions were refuted",
   "ok": true,
-  "note": "['Total ', ' 131 ', ' 89 ', ' 38 ', ' 4 ']"
+  "note": "['Total ', ' 150 ', ' 100 ', ' 46 ', ' 4 ']"
  }
 ]

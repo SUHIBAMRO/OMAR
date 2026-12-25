@@ -1,0 +1,56 @@
+{
+ "preregistration_frozen": "2026-12-25T21:12:45",
+ "ph2_runs": 120,
+ "ph2_cases": 96,
+ "ph2_inverted_samples": 1979,
+ "ph2_repaired_v2": 1979,
+ "ph2_repaired_v1": 1425,
+ "ar_inverted_samples": 168,
+ "ar_repaired_v2": 168,
+ "ar_compared_with_v1": 168,
+ "ar_max_diff_to_v1": 0.0012591968521498936,
+ "hypotheses": {
+  "B1_success": {
+   "count": "96/96",
+   "threshold": 0.95,
+   "verdict": "TRUE",
+   "prediction": true,
+   "prediction_confirmed": true
+  },
+  "B2_displacement_kept": {
+   "count": "73/96",
+   "threshold": 0.9,
+   "verdict": "FALSE",
+   "prediction": true,
+   "prediction_confirmed": false
+  },
+  "B3_stress": {
+   "count": "96/96",
+   "threshold": 0.6666666666666666,
+   "verdict": "TRUE",
+   "prediction": true,
+   "prediction_confirmed": true
+  },
+  "B4_same_as_v1": {
+   "count": "0/1",
+   "threshold": 1,
+   "verdict": "FALSE",
+   "prediction": true,
+   "prediction_confirmed": false
+  },
+  "B5_more_than_v1": {
+   "count": "1/1",
+   "threshold": 1,
+   "verdict": "TRUE",
+   "prediction": true,
+   "prediction_confirmed": true
+  },
+  "B6_cost": {
+   "count": "69/96",
+   "threshold": 0.9,
+   "verdict": "FALSE",
+   "prediction": false,
+   "prediction_confirmed": true
+  }
+ }
+}

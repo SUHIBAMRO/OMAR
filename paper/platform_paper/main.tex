@@ -60,13 +60,14 @@ P2 solver that reproduces the references to $7\times10^{-11}$ and is 21 to 191 t
 solver, the most accurate operator, a parameter-conditioned Transolver trained with a Sobolev loss, reaches
 displacement errors of 0.12--0.34\% on 24 random classes but pays off only after 41,000 to 106,000 queries with
 complete costs. Where its predictions invert tiny corner elements, a finite-element repair on 30 elements (median)
-removes every inversion (168 of 168 samples) at 1.9\% of the cost of a reference solve, while starting the exact solve
+removes every inversion (168 of 168 samples) at 1.9\% of the cost of a reference solve, and a second variant that first untangles the patch repairs all 1,979
+inverted test samples of 120 further runs, in which a training penalty on $\det F$ had failed; starting the exact solve
 from the prediction does not make it faster (median 0.74 times the speed from zero). Manufactured solutions on all platform geometries show that the refined references are accurate
 to $7\times10^{-6}$--$2\times10^{-4}$ in 2D, while the operators do not generalise beyond 8--33\% error from 100
 samples when the solution family has seven to eleven parameters. Physics-informed training remains far slower:
 the fastest Kolmogorov-Arnold-informed network was 370 to 42,000 times slower than the finite-element solver at
 every accuracy it reached. The evaluation follows the group standard for neural-operator papers; its status is
-reported item by item, and all 131 pre-registered predictions scored so far are reported with their outcome.
+reported item by item, and all 150 pre-registered predictions scored so far are reported with their outcome.
 \end{abstract}
 
 \begin{keyword}
@@ -111,7 +112,7 @@ geometry (Section~\ref{sec:res-mms});
 \item an item-by-item assessment against the group standard (Section~\ref{sec:res-standard}).
 \end{enumerate}
 All predictions were registered with a time stamp before the data of the corresponding study existed; changes
-after a result was seen are labelled post hoc. Of 131 predictions scored so far, 89 were confirmed, 38 refuted
+after a result was seen are labelled post hoc. Of 150 predictions scored so far, 100 were confirmed, 46 refuted
 and 4 are inconclusive (\ref{app:predictions}).
 
 %% ============================================================================================
@@ -759,12 +760,22 @@ was inverted somewhere (non-finite energy) in 23 to 25 of 25 test samples in eve
 with the data-only $L^2$ loss, whereas the $H^1$ loss reduced this to 0 to 17 (none on D and G). In the physics and
 hybrid runs every label was checked to be an equilibrium of its discretisation ($|R|/|f|\le 3\times10^{-11}$).
 
+\paragraph{A training penalty against inversion (round PH2)} Round PH2 repeated round PH with three seeds and added
+a penalty $V=\sum_q\max(0.05-\det F_q,0)/0.05$ over the quadrature points of the training mesh, to the energy loss
+(physics with penalty) and to the $H^1$ loss ($H^1$ with penalty); 8 predictions were registered and 4 confirmed. The
+penalty did not make the predictions admissible: with the energy loss it still left 9 to 25 of 25 test samples
+inverted in each of the 24 (class, architecture, seed) cases and raised the test $L^2$ error to 1.8--27\% (DeepONet)
+and 0.49--16\% (Transolver-FiLM), a median 3.5 times that of the energy alone. With the $H^1$ loss, inverted samples
+remained in 12 of 24 cases (none on D and G, as without the penalty) and the $H^1$ error rose a median 2.0 times.
+With three seeds, the energy alone stayed within twice the data-only $L^2$ error in 6 of 24 cases, the $H^1$ loss
+lowered the $H^1$ error in 24 of 24, and its $L^2$ error (0.37--0.87\% and 0.22--0.46\%) varied by at most 1.5 times
+over the seeds in 8 of 8 (class, architecture) pairs.
+
 \paragraph{Repairing inverted predictions (round AR)} In the stored final predictions (seed 0, $H^1$ loss) on the 8
 hand-made and 24 random classes, 168 of 1,030 test samples have at least one inverted element (128 of DeepONet's 515,
 40 of Transolver-FiLM's). The inverted elements are graded corner elements about 1,000 times smaller than the median
 element, where a nodal error of 0.1--1\% of the largest displacement is enough to invert them. A training penalty on
-$\det F$ did not remove them: in the first finished task of round PH2 (class B, seed 0) it raised the test $L^2$ error
-from 0.22--1.7\% to 12--22\% and left inverted elements in 7 to 25 of 25 test samples. Round AR therefore repairs the
+$\det F$ did not remove them (round PH2, above). Round AR therefore repairs the
 prediction after inference: the finite-element problem is solved on the inverted elements and two rings of neighbours,
 with the prediction kept on the patch boundary, on supported and loaded edges and everywhere else (neo-Hookean
 energy, Newton's method with a line search that keeps $\det F>0$, load steps from the undeformed state), so the result
@@ -783,6 +794,37 @@ stored reference solve on the cluster.
 before and after the repair. Bottom: one sample (class B, DeepONet): smallest $\det F$ per element around the
 inverted elements (red) before and after the repair (patch outlined) and in the reference, and the von Mises stress.}
 \label{fig:ar}
+\end{figure}
+
+\paragraph{Repair of the PH2 predictions (rounds AR-PH2 and AR2)} Applied unchanged to the 120 PH2 runs (5 predictions,
+3 confirmed), the repair succeeded on 1,425 of 1,979 inverted test samples, and on every inverted sample in only 37
+of 48 data-trained and 14 of 48 physics-trained cases. These predictions invert more elements (median 8 and 22, at
+most 132) spread over the body; the load steps from the undeformed state then fail on the small patches, and the
+patch grows past its limit of a quarter of the mesh. A second repair therefore starts from the prediction itself: it
+first untangles the patch by minimising the energy with the regularised determinant $J_d=(J+\sqrt{J^2+4d^2})/2$
+\cite{escobar2003untangling,garanzha2021foldover}, lowering $d$ until every quadrature point has $J>0$, with Newton
+steps on the Hessian projected point by point onto positive definite matrices \cite{teran2005robust}; Newton's method
+on the exact energy then finishes the solve, on patches of 2, 4, 8, 16 and 64 rings and then the whole mesh.
+Registered before it ran (6 predictions, 4 confirmed), it repaired all 1,979 samples and lowered the mean stress error
+in 96 of 96 cases (median sample 99\% to 33\% for the data-trained and 1,251\% to 136\% for the physics-trained runs;
+Fig.~\ref{fig:ar2}), on 2.5\% and 5.0\% of the mesh (medians; at most 27\%). The displacement error of the
+data-trained runs stayed within 0.03\%, but in 23 of the 48 physics-trained cases it rose by more than 1\% (at most
+2.7 times), since there the prediction is far from equilibrium on the whole patch. A repair took 0.28~s and 0.65~s
+(medians), 3.6\% and 7.7\% of the reference solve; its median exceeded 10\% of the median reference solve in 27
+of 96 cases, as predicted. On the 168 samples of round AR it reproduced the first repair to $6\times10^{-11}$ in 166; in two it needed
+four rings where the first repair used two and reached another equilibrium of the larger patch ($5\times10^{-4}$ and
+$1.3\times10^{-3}$ of the largest displacement, the same stress error to three digits), which refuted the prediction
+that both repairs agree everywhere.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/ar2_success.pdf}\\[2mm]
+\includegraphics[width=0.85\textwidth]{figures/ar2_sample.pdf}
+\caption{Repair of the 120 PH2 runs (rounds AR-PH2 and AR2). Top: share of the inverted test samples repaired by the
+first repair (load steps from zero) and by the second (untangling, then Newton's method) per training loss. Bottom: a
+sample that the first repair could not repair (class B, DeepONet, $L^2$ loss): smallest $\det F$ per element around
+the worst inverted element (changed elements outlined) and the von Mises stress on the whole body.}
+\label{fig:ar2}
 \end{figure}
 
 \paragraph{Exact solve from the prediction (round WS)} The repair is exact only on its patch; a field that is right at
@@ -968,7 +1010,7 @@ for the architecture ranking was how the parameters enter the network, not the b
 
 \paragraph{Verification at scale} Manufactured solutions were essential to establish the accuracy of the references
 and found two solver problems that refinement studies had not exposed. The memory became reliable only after it
-learned to recognise infeasible targets, which the pre-registered protocol exposed rather than hid: 29\% of all
+learned to recognise infeasible targets, which the pre-registered protocol exposed rather than hid: 31\% of all
 predictions were refuted and are reported.
 
 \paragraph{Limitations} The 2D classes are plane strain with one load type per class; operators are trained per
@@ -985,7 +1027,7 @@ repository; the finite-element data are packed for public release \pending{repos
 
 \appendix
 \section{Pre-registered predictions}\label{app:predictions}
-Table~\ref{tab:pred} summarises the 131 predictions scored so far by study; the full list with the registration
+Table~\ref{tab:pred} summarises the 150 predictions scored so far by study; the full list with the registration
 times is in the supplementary material. \pending{NB operators (6).}
 
 \begin{table}[h]
@@ -1015,13 +1057,16 @@ Manufactured solutions, 2D & 5 & 3 & 2 & 0 \\
 Manufactured solutions, 3D & 5 & 2 & 3 & 0 \\
 Group standard (round V4) & 13 & 6 & 7 & 0 \\
 Physics-informed training (round PH) & 4 & 2 & 2 & 0 \\
+Penalty against inversion, three seeds (round PH2) & 8 & 4 & 4 & 0 \\
 Training batch size (round BS) & 5 & 3 & 2 & 0 \\
 Memory, 5,000 classes (round NB) & 5 & 5 & 0 & 0 \\
 Repair of inverted predictions (round AR) & 7 & 6 & 0 & 1 \\
+Repair of the PH2 predictions (round AR-PH2) & 5 & 3 & 2 & 0 \\
+Repair with untangling (round AR2) & 6 & 4 & 2 & 0 \\
 Exact solve from the prediction (round WS) & 6 & 6 & 0 & 0 \\
 The same under the PFEM conditions (round WS2) & 5 & 4 & 1 & 0 \\
 \midrule
-Total & 131 & 89 & 38 & 4 \\
+Total & 150 & 100 & 46 & 4 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -1064,6 +1109,13 @@ University Press, 2010.
 basis theory and applications, Advances in Engineering Software 15 (1992) 159--174.
 \bibitem{crashtral2026} B.~Holzschuh et al., Crashtral: a foundation model for full-vehicle crash simulation,
 arXiv:2612.04257 (2026).
+\bibitem{escobar2003untangling} J.~M.~Escobar, E.~Rodr\'{\i}guez, R.~Montenegro, G.~Montero, J.~M.~Gonz\'alez-Yuste,
+Simultaneous untangling and smoothing of tetrahedral meshes, Computer Methods in Applied Mechanics and Engineering 192
+(2003) 2775--2787.
+\bibitem{garanzha2021foldover} V.~Garanzha, I.~Kaporin, L.~Kudryavtseva, F.~Protais, N.~Ray, D.~Sokolov, Foldover-free
+maps in 50 lines of code, ACM Transactions on Graphics 40~(4) (2021).
+\bibitem{teran2005robust} J.~Teran, E.~Sifakis, G.~Irving, R.~Fedkiw, Robust quasistatic finite elements and flesh
+simulation, in: Proceedings of the 2005 ACM SIGGRAPH/Eurographics Symposium on Computer Animation, 2005, pp. 181--190.
 \bibitem{gustafsson2020skfem} T.~Gustafsson, G.~D.~McBain, scikit-fem: a Python package for finite element
 assembly, Journal of Open Source Software 5 (2020) 2369.
 \end{thebibliography}
