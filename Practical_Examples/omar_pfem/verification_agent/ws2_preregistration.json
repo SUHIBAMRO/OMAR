@@ -1,0 +1,31 @@
+{
+ "round": "WS2 (round WS under the conditions of the PFEM paper)",
+ "frozen_utc": "2026-12-25T13:13:53",
+ "motivation": "Omar, 25 Dec: compare fairly with NOWS (CMAME 458 (2026) 118989) and PFEM (JMPS 214 (2026) 106682). PFEM reports Newton iterations 4.90 -> 1.34 (neo-Hookean beam) and 8.38 -> 1.55 (Cook's membrane) with one load step, tolerance 1e-3, uniform meshes, speed-up = iteration ratio. Round WS (tolerance 1e-10, wall clock) found no speed-up. WS2 reads both from residual histories on the same 160 samples.",
+ "development": "Code path tested on class A sample 0 only (cold 2 iterations to 1e-3, warm 1, start without repair possible). The predictions use the results of round WS.",
+ "definitions": "Tolerance relative to ||f_ext||. Iteration ratio = mean cold iterations / mean warm iterations over samples where both reach the tolerance (PFEM's 'speedup' column). Wall speed-up = cold seconds / (repair + warm seconds) to the tolerance, median over samples.",
+ "hypotheses_and_predictions": {
+  "W2_1_ratio_ge_2": {
+   "statement": "At tolerance 1e-3 the iteration ratio is at least 2 for both DeepONet and Transolver-FiLM.",
+   "prediction": false
+  },
+  "W2_2_start_not_converged": {
+   "statement": "The repaired prediction already meets 1e-3 (zero iterations) in fewer than 10% of the 160 samples, for both operators.",
+   "prediction": true
+  },
+  "W2_3_plain_cannot_start": {
+   "statement": "Without the repair (supports set to zero), Newton cannot start from the DeepONet prediction (non-finite residual) in at least 10% of the samples.",
+   "prediction": true
+  },
+  "W2_4_wall_speedup_ge_1": {
+   "statement": "At tolerance 1e-3 the median wall speed-up is at least 1 for both operators.",
+   "prediction": false
+  },
+  "W2_5_benefit_drops": {
+   "statement": "The iteration ratio at 1e-10 is smaller than at 1e-3, for both operators.",
+   "prediction": true
+  }
+ },
+ "min_samples": 100,
+ "scoring": "round_ws2.score(); INCONCLUSIVE with fewer than min_samples samples."
+}
