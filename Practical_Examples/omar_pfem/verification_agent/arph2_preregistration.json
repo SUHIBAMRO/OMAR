@@ -1,0 +1,31 @@
+{
+ "round": "AR-PH2 (admissibility repair applied to the 120 runs of round PH2)",
+ "frozen_utc": "2026-12-25T20:55:36",
+ "motivation": "Round PH2 scored 25 Dec (4 of 8 predictions confirmed): the admissibility penalty did not remove inverted samples and cost accuracy. Round AR repaired all 168 inverted samples of the stored final runs. Does the repair also fix the PH2 predictions, including the physics-only ones, and is the training penalty then needed at all? Method: admissible_repair.repair with default options (as round AR).",
+ "known_before_registration": "PH2 run summaries (errors, inverted counts per run); no repair has been run on PH2 predictions.",
+ "unit": "A case = one PH2 run (class, architecture, mode, seed) with at least one inverted test sample.",
+ "hypotheses_and_predictions": {
+  "AP1_success_data": {
+   "statement": "For the data-trained modes (l2, l2h1, l2h1_adm) the repair succeeds on every inverted test sample in at least 90% of the cases.",
+   "prediction": true
+  },
+  "AP2_displacement_kept": {
+   "statement": "The mean L2 error after the repair is at most 1.01 times that before in at least 90% of the cases.",
+   "prediction": true
+  },
+  "AP3_stress": {
+   "statement": "The mean stress error of the repaired samples falls in at least 2/3 of the cases.",
+   "prediction": true
+  },
+  "AP4_success_physics": {
+   "statement": "For the physics-only modes (physics, physics_adm) the repair succeeds on every inverted sample in at least 90% of the cases.",
+   "prediction": false
+  },
+  "AP5_penalty_not_needed": {
+   "statement": "After the repair, the H1 loss without the penalty (l2h1) gives a lower mean stress error than with the penalty (l2h1_adm) in at least 2/3 of the (class, architecture, seed) pairs.",
+   "prediction": true
+  }
+ },
+ "min_cases": 10,
+ "scoring": "round_arph2.score(); INCONCLUSIVE below min_cases. Changes after a result is seen are reported as post hoc."
+}
