@@ -314,6 +314,9 @@ def main(argv):
     if what in ("ar", "all"):
         from omar_pfem.verification_agent import round_ar_figures as RAF
         RAF.main()
+    if what in ("ar2", "arph2", "all"):
+        from omar_pfem.verification_agent import round_ar2_figures as RA2
+        RA2.main(argv[1:] if what in ("ar2", "arph2") else [])
     if what in ("ws", "all"):
         ws()
     if what in ("ws2", "all"):
