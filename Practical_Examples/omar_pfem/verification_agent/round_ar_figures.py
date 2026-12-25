@@ -130,7 +130,7 @@ def _sample(plt, save, src, cls="B_nh_cook", arch="deeponet", i=3):
     fig.colorbar(pc, ax=axs[1, :], shrink=0.8, label="von Mises stress (element mean)")
     span = s2
     fig.suptitle(f"Class {cls.split('_')[0]}, {'DeepONet' if arch == 'deeponet' else 'Transolver-FiLM'}, test sample {i}: "
-                 f"repair on {info['patch_elements']} of {ne} elements in {info['seconds']:.2f} s "
+                 f"repair on {info['patch_elements']} of {ne} elements in {rec['seconds']:.2f} s "
                  f"(reference solve {rec['fe_seconds']:.1f} s)\ntop: det F, window {2 * s1 / R.prob.a * 100:.3f}% of the body size; "
                  f"bottom: von Mises, window {2 * s2 / R.prob.a * 100:.2f}%", y=1.0, fontsize=10)
     save(fig, f"sample_{cls.split('_')[0]}_{arch}_{i}"); plt.close(fig)
