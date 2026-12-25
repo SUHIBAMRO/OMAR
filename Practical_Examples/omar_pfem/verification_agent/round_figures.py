@@ -231,6 +231,51 @@ def ws():
     _save(fig, "ws", "iterations_time"); plt.close(fig)
 
 
+# ------------------------------------------------------------------ WS2: under the PFEM paper's conditions ----
+def ws2():
+    plt = _plt()
+    from omar_pfem.verification_agent import round_ws2 as W2
+    D = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(HERE, "ws2_runs", "*.json")))]
+    if not D:
+        print("no ws2 results"); return
+    rows = [r for d in D for r in d["rows"]]
+    S = W2.summary()
+    fig, axs = plt.subplots(1, 2, figsize=(10.5, 3.9))
+    K = 16
+    def band(hs, col, lab, ls="-"):
+        M = np.full((len(hs), K), np.nan)
+        for j, h in enumerate(hs):
+            v = [x[0] for x in h if x[0] is not None][:K]
+            M[j, :len(v)] = v
+            if len(v) < K and v:
+                M[j, len(v):] = v[-1]            # converged: stays below the last value
+        med = np.nanmedian(M, 0); lo = np.nanpercentile(M, 25, 0); hi = np.nanpercentile(M, 75, 0)
+        axs[0].plot(range(K), med, ls, color=col, label=lab, marker="o", ms=3)
+        axs[0].fill_between(range(K), lo, hi, color=col, alpha=0.12, lw=0)
+    band([r["cold"]["hist"] for r in rows], "#555555", "from zero (cold)")
+    for a in ("deeponet", "transolver_film"):
+        band([r[a]["warm"]["hist"] for r in rows], C[a], f"from {NAME[a]} (repaired)")
+    for tol, ls in ((1e-3, "--"), (1e-10, ":")):
+        axs[0].axhline(tol, color="#999", ls=ls, lw=0.8)
+        axs[0].text(K - 0.5, tol * 1.6, f"tolerance {tol:g}", ha="right", fontsize=7, color="#777")
+    axs[0].set_yscale("log"); axs[0].set_xlabel("Newton iteration"); axs[0].set_ylabel("||R|| / ||f_ext|| (median, band: quartiles)")
+    axs[0].set_title("Residual of the exact solve"); axs[0].legend(fontsize=7, loc="upper right")
+    tols = list(S["by_tol"].keys())
+    x = np.arange(len(tols))
+    for k, a in enumerate(("deeponet", "transolver_film")):
+        v = [S["by_tol"][t][a]["iteration_ratio_of_means"] for t in tols]
+        axs[1].bar(x + (k - 0.5) * 0.36, v, 0.36, color=C[a], label=f"{NAME[a]} (this study, graded meshes)")
+    for val, lab, mk in ((4.90 / 1.34, "PFEM paper: neo-Hookean beam", "D"), (8.38 / 1.55, "PFEM paper: Cook's membrane", "^")):
+        axs[1].scatter([0], [val], marker=mk, color="k", zorder=5, label=lab)
+    axs[1].axhline(1, color="#777", lw=0.8)
+    axs[1].set_xticks(x); axs[1].set_xticklabels([f"tolerance {t}" for t in tols])
+    axs[1].set_ylabel("iteration ratio (cold / warm)"); axs[1].set_title("Speed-up as the PFEM paper reports it")
+    axs[1].legend(fontsize=7)
+    fig.suptitle(f"Exact solve from zero and from the operator prediction, {len(rows)} test samples of {len(D)} classes (round WS2)", y=1.02)
+    fig.tight_layout()
+    _save(fig, "ws2", "residual_and_ratio"); plt.close(fig)
+
+
 # ------------------------------------------------------------------ GPU utilisation logs ----------------------
 def gpu(csvs):
     """nvidia-smi --query-gpu=timestamp,utilization.gpu,memory.used,power.draw --format=csv,noheader,nounits -l 10"""
@@ -271,6 +316,8 @@ def main(argv):
         RAF.main()
     if what in ("ws", "all"):
         ws()
+    if what in ("ws2", "all"):
+        ws2()
     if what == "gpu":
         gpu(argv[1:])
 
