@@ -24,7 +24,7 @@ case "$1" in
     for p in msdataR msR ms3dataR ms3R nbdata nbgen nb v4data v4 ph vbdata vb bs knb ph2 bsa; do
       n=$(ls $p.*.out 2>/dev/null | wc -l)
       [ "$n" -eq 0 ] && continue
-      echo "$p: ok=$(grep -l 'Successfully completed' $p.*.out | wc -l) files=$n FAILED=$(cat $p.*.out | grep -c '^FAILED') Traceback=$(cat $p.*.err 2>/dev/null | grep -c Traceback) EXCLUDED=$(cat $p.*.out | grep -c EXCLUDED) PRECHECK_FAILED=$(cat $p.*.out | grep -c 'PRECHECK FAILED')"
+      echo "$p: ok=$(grep -l 'Successfully completed' $p.*.out | wc -l) files=$n FAILED=$(cat $p.*.out | grep -c '^FAILED') Traceback=$(cat $p.*.err 2>/dev/null | grep -c Traceback) EXCLUDED=$(cat $p.*.out | grep -c EXCLUDED) PRECHECK_FAILED=$(cat $p.*.out | grep -c '^PRECHECK FAILED on')"
     done
     df -h ~ | tail -1 | awk '{print "== disk: " $4 " free of " $2}'
     ;;
@@ -34,6 +34,14 @@ case "$1" in
     N=$(ls -d no_runs/X1157_generated 2>/dev/null && for k in $(seq 1157 6156); do [ -d no_runs/X${k}_generated ] && echo no_runs/X${k}_generated; done)
     tar czf ~/results_latest.tar.gz --exclude='*.npz' $L $(echo "$N" | sort -u) 2>/dev/null
     ls -la ~/results_latest.tar.gz; md5sum ~/results_latest.tar.gz
+    ;;
+  ph2preds)
+    # stored PH2 predictions (npz, excluded from fetch) for the admissibility repair of round AR applied to PH2
+    cd $V
+    F=$(ls ph2_runs/*/*_pred.npz 2>/dev/null)
+    tar czf ~/ph2_preds.tar.gz $F
+    echo "$(echo "$F" | grep -c npz) PH2 prediction files"
+    ls -la ~/ph2_preds.tar.gz; md5sum ~/ph2_preds.tar.gz
     ;;
   figs)
     cd $V
