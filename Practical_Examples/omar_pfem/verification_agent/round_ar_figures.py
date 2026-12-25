@@ -27,6 +27,9 @@ def _summary(plt, save):
     ax.bar(x, after[order], color="#1f6fb4", label="after the repair")
     ax.set_xticks(x); ax.set_xticklabels([lab[i] for i in order], rotation=90, fontsize=7)
     ax.set_ylabel("test samples with inverted elements (%)"); ax.set_ylim(0, 102)
+    nrep = sum(d["n_inverted_samples"] for d in cases); nok = sum(d["n_success"] for d in cases)
+    ax.text(0.98, 0.62, f"after the repair: {nrep - nok} inverted samples left\n({nok} of {nrep} repaired)",
+            transform=ax.transAxes, ha="right", fontsize=8, color="#1f6fb4")
     ax.legend(loc="upper right")
     ax.set_title(f"Inverted predictions before and after the repair ({len(cases)} of {len(D)} class-operator cases "
                  "have inverted samples)")
