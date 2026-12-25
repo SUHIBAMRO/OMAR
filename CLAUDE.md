@@ -40,3 +40,14 @@ happen. Always work like this." Before anything is sent to the cluster or shown 
 - Verify every number written into a report, paper or email against the data (a script, not memory).
 - Bundles: md5 of the tarball and of key files, the exact commands, what the output must look like.
 - Say honestly what could not be tested locally (GPU nodes, cluster-only data) and how it is guarded.
+
+# Figures rule (Omar, 25 Dec 2026): every round produces its figures
+
+"Every code we write from today on must produce figures." For every new round or script:
+- Case studies (classes, geometries, solutions): figures that show the work and the computation: geometry and mesh,
+  deformed shape, von Mises stress, error maps (prediction vs reference), inverted elements where relevant.
+- GPU work: line charts of time, speed-up, throughput and memory against problem size or batch, GPU utilisation
+  over time (nvidia-smi log written by the job script), training curves (loss against epoch and time).
+- Figures are made from the stored results by `omar_pfem.verification_agent.round_figures <round>` (locally after
+  fetch, so cluster jobs never depend on plotting), saved as PNG + PDF in verification_agent/figures/<round>/,
+  looked at before they are shown, committed, and listed in PROJECT_STATUS.

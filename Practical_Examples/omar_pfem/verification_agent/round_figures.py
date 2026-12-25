@@ -1,0 +1,248 @@
+"""Figures of every round, made from the stored results only (figures rule, CLAUDE.md, 25 Dec 2026).
+
+    python -m omar_pfem.verification_agent.round_figures bs      # batch size: error, throughput, memory, curves
+    python -m omar_pfem.verification_agent.round_figures ph2     # physics-informed training with admissibility
+    python -m omar_pfem.verification_agent.round_figures nbk     # memory decisions on the 4,082 classes of NB
+    python -m omar_pfem.verification_agent.round_figures ar      # admissibility repair: before/after
+    python -m omar_pfem.verification_agent.round_figures gpu <csv> ...   # GPU utilisation logs (nvidia-smi)
+    python -m omar_pfem.verification_agent.round_figures all
+
+Output: figures/<round>/<name>.png (150 dpi) and .pdf. Nothing is recomputed except where a docstring says so.
+"""
+import glob
+import json
+import os
+import sys
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FIG = os.path.join(HERE, "figures")
+C = {"deeponet": "#1f6fb4", "transolver_film": "#d1495b", "G_nh_stepped_plate": "#1f6fb4", "E_nh_square_hole": "#d1495b"}
+NAME = {"deeponet": "DeepONet", "transolver_film": "Transolver-FiLM", "G_nh_stepped_plate": "G (stepped plate)",
+        "E_nh_square_hole": "E (square hole)", "B_nh_cook": "B (Cook panel)", "D_nh_two_holes": "D (two holes)",
+        "F_nh_notched_bar": "F (notched bar)"}
+
+
+def _plt():
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False,
+                         "axes.grid": True, "grid.alpha": 0.3, "legend.frameon": False})
+    return plt
+
+
+GPU_OF_HOST = {"makalu96": "H100 NVL", "makalu95": "H100 NVL", "makalu94": "A100 80 GB", "makalu85": "A100 40 GB",
+               "makalu87": "A100 40 GB", "makalu91": "A100 40 GB"}       # PROJECT_STATUS 23 Dec (bhosts -gpu -l)
+
+
+def _plain(ax):
+    """Plain numbers on a log axis (0.2, 0.5, 1, 2) instead of powers of ten."""
+    from matplotlib.ticker import FuncFormatter, LogLocator
+    ax.yaxis.set_major_locator(LogLocator(base=10, subs=(1, 2, 5)))
+    ax.yaxis.set_minor_formatter(FuncFormatter(lambda v, _: ""))
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+
+
+def _save(fig, rnd, name):
+    d = os.path.join(FIG, rnd)
+    os.makedirs(d, exist_ok=True)
+    fig.savefig(os.path.join(d, name + ".png"), dpi=150, bbox_inches="tight")
+    fig.savefig(os.path.join(d, name + ".pdf"), bbox_inches="tight")
+    print("wrote", os.path.join("figures", rnd, name + ".png"))
+
+
+def _runs(pattern):
+    return [json.load(open(f)) for f in sorted(glob.glob(os.path.join(HERE, pattern)))]
+
+
+# ------------------------------------------------------------------ BS / BSA: training batch size ----------
+def bs(src="bs_runs", rnd="bs"):
+    plt = _plt()
+    R = _runs(f"{src}/*/*.json")
+    if not R:
+        print(f"no {src} results"); return
+    B = (1, 2, 4, 8, 16)
+    classes = [c for c in ("G_nh_stepped_plate", "E_nh_square_hole") if any(r["class"] == c for r in R)]
+    get = lambda c, a, b, bud, s: next((r for r in R if (r["class"], r["arch"], r["batch"], r["seed"]) == (c, a, b, s)
+                                        and r["budget"] in (bud, "both")), None)          # default batch: one model, both budgets
+    # 1. test error against batch at equal steps and at equal samples
+    fig, axs = plt.subplots(1, 2, figsize=(9, 3.4), sharey=True)
+    for ax, bud, title in zip(axs, ("steps", "samples"), ("equal optimiser steps", "equal processed samples (400 epochs)")):
+        for c in classes:
+            for a, ls in (("deeponet", "-"), ("transolver_film", "--")):
+                m, lo, hi = [], [], []
+                for b in B:
+                    v = [r["mean_rel_L2"] * 100 for s in (0, 1) for r in [get(c, a, b, bud, s)] if r]
+                    m.append(np.mean(v) if v else np.nan); lo.append(min(v) if v else np.nan); hi.append(max(v) if v else np.nan)
+                ax.plot(B, m, ls, marker="o", color=C[c], label=f"{NAME[c]}, {NAME[a]}")
+                ax.fill_between(B, lo, hi, color=C[c], alpha=0.12, lw=0)
+        ax.set_xscale("log", base=2); ax.set_yscale("log"); ax.set_xticks(B); ax.set_xticklabels(B)
+        _plain(ax); ax.set_xlabel("training batch size"); ax.set_title(title)
+    axs[0].set_ylabel("mean test L2 error (%)")
+    axs[1].legend(fontsize=7, loc="upper left")
+    fig.suptitle("Training batch size: test error (line = mean of seeds 0 and 1, band = the two seeds)", y=1.02)
+    _save(fig, rnd, "error_vs_batch")
+    plt.close(fig)
+    # 2. GPU throughput and memory against batch (equal steps), on the GPU type most runs used (others left out)
+    gname = lambda r: r.get("gpu_name") or GPU_OF_HOST.get(r["host"].split(".")[0], r["host"].split(".")[0])
+    from collections import Counter
+    main_gpu, _ = Counter(gname(r) for r in R).most_common(1)[0]
+    left_out = sum(gname(r) != main_gpu for r in R)
+    R_all, R = R, [r for r in R if gname(r) == main_gpu]
+    fig, axs = plt.subplots(1, 2, figsize=(9, 3.4))
+    for c in classes:
+        for a, ls in (("deeponet", "-"), ("transolver_film", "--")):
+            thr = [np.mean([r["samples_processed"] / r["train_seconds"] for s in (0, 1) for r in [get(c, a, b, "steps", s)] if r] or [np.nan]) for b in B]
+            mem = [np.max([r["peak_train_mb"] / 1024 for s in (0, 1) for r in [get(c, a, b, "steps", s)] if r] or [np.nan]) for b in B]
+            axs[0].plot(B, thr, ls, marker="o", color=C[c], label=f"{NAME[c]}, {NAME[a]}")
+            axs[1].plot(B, mem, ls, marker="o", color=C[c])
+    gpus = [main_gpu + (f"; {left_out} runs on other GPUs left out" if left_out else "")]
+    for ax, yl in zip(axs, ("training throughput (samples / s)", "peak GPU memory in training (GiB)")):
+        ax.set_xscale("log", base=2); ax.set_xticks(B); ax.set_xticklabels(B); ax.set_xlabel("training batch size"); ax.set_ylabel(yl)
+    axs[0].set_yscale("log"); _plain(axs[0]); axs[0].legend(fontsize=7)
+    fig.suptitle(f"GPU throughput and memory against batch size (equal steps; {', '.join(gpus)})", y=1.02)
+    _save(fig, rnd, "gpu_throughput_memory")
+    plt.close(fig)
+    R = R_all
+    # 3. training curves (loss against wall time), seed 0, equal steps
+    fig, axs = plt.subplots(len(classes), 2, figsize=(9, 3.0 * len(classes)), squeeze=False)
+    cmap = plt.get_cmap("viridis")
+    for i, c in enumerate(classes):
+        for j, a in enumerate(("deeponet", "transolver_film")):
+            ax = axs[i, j]
+            for k, b in enumerate(B):
+                r = get(c, a, b, "steps", 0)
+                if r and r.get("history"):
+                    h = np.array(r["history"], float)
+                    ax.plot(h[:, 2], h[:, 1], color=cmap(k / 4), label=f"batch {b}")
+            ax.set_yscale("log"); ax.set_title(f"{NAME[c]}, {NAME[a]}"); ax.set_xlabel("training time (s)")
+            ax.set_ylabel("training loss")
+    axs[0, 1].legend(fontsize=7)
+    fig.suptitle("Training curves at equal optimiser steps (seed 0)", y=1.01)
+    fig.tight_layout()
+    _save(fig, rnd, "training_curves")
+    plt.close(fig)
+
+
+# ------------------------------------------------------------------ PH2 ------------------------------------
+def ph2():
+    plt = _plt()
+    import importlib
+    P = importlib.import_module("omar_pfem.verification_agent.round_ph2")
+    R = _runs("ph2_runs/*/*.json")
+    if not R:
+        print("no ph2 results"); return
+    modes = ("l2", "l2h1", "physics", "physics_adm", "l2h1_adm")
+    for c in sorted({r["class"] for r in R}):
+        seeds = sorted({r["seed"] for r in R if r["class"] == c})
+        fig, axs = plt.subplots(1, 3, figsize=(11, 3.4))
+        x = np.arange(len(modes))
+        for k, a in enumerate(("deeponet", "transolver_film")):
+            for ax, key, yl in ((axs[0], "rel_L2", "test L2 error (%)"), (axs[1], "rel_H1", "test H1 error (%)")):
+                v = []
+                for m in modes:
+                    q = [r["qoi_summary"][key]["mean"] * 100 for r in R if (r["class"], r["arch"], r["mode"]) == (c, a, m) and "qoi_summary" in r]
+                    v.append(np.mean(q) if q else np.nan)
+                ax.bar(x + (k - 0.5) * 0.38, v, 0.38, color=C[a], label=NAME[a])
+                ax.set_yscale("log"); _plain(ax); ax.set_ylabel(yl)
+            inv = []
+            for m in modes:
+                q = [P.inverted(r) for r in R if (r["class"], r["arch"], r["mode"]) == (c, a, m)]
+                q = [z for z in q if z is not None]
+                inv.append(np.mean(q) if q else np.nan)
+            axs[2].bar(x + (k - 0.5) * 0.38, inv, 0.38, color=C[a])
+        axs[2].set_ylabel("test samples with inverted elements (of 25)"); axs[2].set_ylim(0, 25.5)
+        for ax in axs:
+            ax.set_xticks(x); ax.set_xticklabels(modes, rotation=30, ha="right")
+        axs[0].legend(fontsize=7)
+        fig.suptitle(f"Round PH2, class {NAME.get(c, c)} ({'seed' if len(seeds) == 1 else 'seeds'} {', '.join(map(str, seeds))}): "
+                     "losses with and without the admissibility penalty", y=1.03)
+        _save(fig, "ph2", f"modes_{c.split('_')[0]}")
+        plt.close(fig)
+
+
+# ------------------------------------------------------------------ NB memory --------------------------------
+def nbk():
+    plt = _plt()
+    f = os.path.join(HERE, "knowledge_experiment_nb.json")
+    if not os.path.exists(f):
+        print("no knowledge_experiment_nb.json"); return
+    e = json.load(open(f))
+    rows = e["rows"]
+    pos = np.array([r["position"] for r in rows])
+    order = np.argsort(pos, kind="stable")
+    agents = (("improved_growing", "improved rule, growing memory", "#1f6fb4", "-"),
+              ("improved_frozen", "improved rule, frozen memory", "#1f6fb4", "--"),
+              ("original_growing", "original rule, growing memory", "#d1495b", "-"),
+              ("default", "no memory (level 8)", "#777777", ":"))
+    nb = 10
+    edges = np.linspace(0, len(rows), nb + 1).astype(int)
+    fig, ax = plt.subplots(figsize=(7, 3.6))
+    for key, lab, col, ls in agents:
+        miss = np.array([bool(r[f"{key}_miss"]) if f"{key}_miss" in r else _miss(r, key) for r in rows])[order]
+        y = [miss[edges[i]:edges[i + 1]].mean() * 100 for i in range(nb)]
+        ax.plot(np.arange(1, nb + 1), y, ls, marker="o", color=col, label=f"{lab} ({miss.mean() * 100:.1f}% overall)")
+    ax.set_xlabel("decile of the drawn sequence (X1157 to X6156, 4,082 verified classes)")
+    ax.set_ylabel("missed decisions (%)")
+    ax.set_yscale("log"); _plain(ax); ax.set_xticks(range(1, nb + 1))
+    ax.legend(fontsize=7, loc="center right")
+    ax.set_title(f"Memory decisions on the {e['n_classes']:,} classes of round NB ({e['n_decisions']:,} decisions)")
+    _save(fig, "nbk", "miss_rate_sequence")
+    plt.close(fig)
+
+
+def _miss(r, key):
+    """Miss as scored in knowledge.experiment_m2 (rows store the choice; the miss is recomputed the same way)."""
+    if f"{key}_miss" in r:
+        return bool(r[f"{key}_miss"])
+    if "misses" in r:
+        return bool(r["misses"][key])
+    raise KeyError(f"row has no miss flag for {key}: keys {sorted(r)[:20]}")
+
+
+# ------------------------------------------------------------------ GPU utilisation logs ----------------------
+def gpu(csvs):
+    """nvidia-smi --query-gpu=timestamp,utilization.gpu,memory.used,power.draw --format=csv,noheader,nounits -l 10"""
+    plt = _plt()
+    import datetime
+    for f in csvs:
+        t, ut, mem, pw = [], [], [], []
+        for line in open(f):
+            p = [x.strip() for x in line.split(",")]
+            if len(p) < 4 or not p[1].replace(".", "").isdigit():
+                continue
+            t.append(datetime.datetime.strptime(p[0].split(".")[0], "%Y/%m/%d %H:%M:%S"))
+            ut.append(float(p[1])); mem.append(float(p[2]) / 1024); pw.append(float(p[3]))
+        if not t:
+            continue
+        m = np.array([(x - t[0]).total_seconds() / 60 for x in t])
+        fig, axs = plt.subplots(3, 1, figsize=(7, 5.5), sharex=True)
+        for ax, y, yl in zip(axs, (ut, mem, pw), ("GPU utilisation (%)", "GPU memory used (GiB)", "power (W)")):
+            ax.plot(m, y, color="#1f6fb4", lw=1); ax.set_ylabel(yl)
+        axs[-1].set_xlabel("minutes since job start")
+        fig.suptitle(os.path.basename(f))
+        _save(fig, "gpu", os.path.splitext(os.path.basename(f))[0])
+        plt.close(fig)
+
+
+def main(argv):
+    what = argv[0] if argv else "all"
+    if what in ("bs", "all"):
+        bs()
+    if what in ("bsa", "all"):
+        bs("bsa_runs", "bsa")
+    if what in ("ph2", "all"):
+        ph2()
+    if what in ("nbk", "all"):
+        nbk()
+    if what in ("ar", "all"):
+        from omar_pfem.verification_agent import round_ar_figures as RAF
+        RAF.main()
+    if what == "gpu":
+        gpu(argv[1:])
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
