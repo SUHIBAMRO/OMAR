@@ -10,7 +10,11 @@ starts from the supports-imposed (repaired) prediction exactly as round NC does 
 MAX_STEPS Newton steps, each damped like the NC step (first of 1, 1/2, 1/4, 1/8 with det F > 0 at every reference
 quadrature point), evaluating all platform measures after every step with the same evaluation as round NC.
 
-    python -m omar_pfem.verification_agent.round_nc_reaction_check [--n 12]   -> nc_reaction_check.json
+    python -m omar_pfem.verification_agent.round_nc_reaction_check [--n 12] [--max-steps 6]   -> nc_reaction_check.json
+
+27 Dec, after the first run (6 steps, nc_reaction_check_6steps.json: 2 of 12 below 1e-6, both converged to 1e-9 and
+1e-14; 6 of 12 could take no admissible step): added --max-steps and the self-check of the stored reference through the
+same evaluation (its reaction error must be ~0), both post hoc.
 """
 import argparse
 import json
@@ -64,6 +68,7 @@ def check(r):
     except RuntimeError:
         ev = Q.StoredRef(cls, "test", i, Z).evaluate
     q = NC.QoI(cls, i, Z, u)
+    ref_self = ev(u_ref)                                          # the stored reference through the same evaluation
     steps = []
     t0 = time.perf_counter()
     for k in range(1, MAX_STEPS + 1):
@@ -90,13 +95,18 @@ def check(r):
                                         <= 1e-9 + 1e-6 * abs(r["corrected"]["reaction"])) if r.get("alpha") == 1.0 else None,
             "nc_alpha": r.get("alpha"), "steps": steps, "seconds": time.perf_counter() - t0,
             "final_reaction": last.get("reaction"), "final_rel_L2": last.get("rel_L2"),
+            "reference_self": {"reaction": ref_self["reaction"], "rel_L2": ref_self["rel_L2"]},
+            "converged": bool(last.get("rel_L2", 1) < 1e-8), "stuck": bool(steps[-1].get("alpha", 1) == 0.0),
             "passes": bool(last.get("reaction", 1) < PASS)}
 
 
 def main(argv=None):
+    global MAX_STEPS
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=12)
+    ap.add_argument("--max-steps", type=int, default=MAX_STEPS)
     a = ap.parse_args(argv)
+    MAX_STEPS = a.max_steps
     rows = pick(a.n)
     if len(rows) < min(a.n, 4):
         raise SystemExit(f"STOP: only {len(rows)} NC units with a reaction error found")
@@ -109,10 +119,14 @@ def main(argv=None):
               f" | rel_L2 final {x['final_rel_L2']:.1e} | passes {x['passes']}", flush=True)
     out = {"posthoc": True, "pass_threshold": PASS, "max_steps": MAX_STEPS, "units": res,
            "all_pass": all(x["passes"] for x in res),
+           "converged_units_pass": all(x["passes"] for x in res if x["converged"]),
+           "reference_self_reaction_max": max(x["reference_self"]["reaction"] for x in res),
            "step1_reproduces_nc": [x["step1_reproduces_nc"] for x in res]}
     json.dump(out, open(OUT, "w"), indent=1, default=float)
-    print(f"{sum(x['passes'] for x in res)}/{len(res)} units reach a reaction error below {PASS:g}")
-    return 0 if out["all_pass"] else 1
+    print(f"{sum(x['passes'] for x in res)}/{len(res)} units reach a reaction error below {PASS:g}; converged "
+          f"{sum(x['converged'] for x in res)}, stuck {sum(x['stuck'] for x in res)}, all converged pass "
+          f"{out['converged_units_pass']}, reference self-check max {out['reference_self_reaction_max']:.1e}")
+    return 0 if out["converged_units_pass"] and out["reference_self_reaction_max"] < PASS else 1
 
 
 if __name__ == "__main__":

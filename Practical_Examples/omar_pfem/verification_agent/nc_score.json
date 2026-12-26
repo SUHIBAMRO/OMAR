@@ -1,0 +1,107 @@
+{
+ "preregistration_frozen": "2026-12-26T21:27:05Z",
+ "summary": {
+  "n_rows": 633,
+  "n_corrected": 633,
+  "n_best": 150,
+  "stress_lower_share": 0.8214849921011058,
+  "stress_ratio_median": 0.40497859927038715,
+  "ratio_median": {
+   "rel_L2": 0.18433605830645647,
+   "rel_H1": 0.1673420669883367,
+   "energy": 0.08229861978187072,
+   "reaction": 4.3255903839345144,
+   "stress_L2": 0.40497859927038715,
+   "local_u": 0.125237667469456,
+   "local_vm": 0.48649697503770173,
+   "peak_vm": 0.19495152691098527
+  },
+  "ratio_median_vs_pred_bc": {
+   "rel_L2": 0.18451043669344686,
+   "rel_H1": 0.12626209197684574,
+   "energy": 0.03307695721238092,
+   "reaction": 0.3852054471553198,
+   "stress_L2": 0.25463558544325504,
+   "local_u": 0.125237667469456,
+   "local_vm": 0.08702022187681155,
+   "peak_vm": 0.042846622120882874
+  },
+  "alpha_counts": {
+   "1.0": 396,
+   "0.5": 138,
+   "0.25": 62,
+   "0.125": 21,
+   "0.0": 16
+  },
+  "repair_failed": 0,
+  "best_below_fem8_stress_share": 0.36666666666666664,
+  "cost_over_fem8_median": 0.8966849830439771,
+  "cost_over_reference_median": 0.10435660305269347,
+  "matched": {
+   "nc_cheaper": 117,
+   "cases_with_level": 385,
+   "no_level_reaches": 215,
+   "share": 0.3038961038961039,
+   "by_measure": {
+    "rel_L2": {
+     "nc_cheaper": 59,
+     "fem_cheaper": 45,
+     "no_level_reaches": 46
+    },
+    "rel_H1": {
+     "nc_cheaper": 11,
+     "fem_cheaper": 50,
+     "no_level_reaches": 89
+    },
+    "energy": {
+     "nc_cheaper": 37,
+     "fem_cheaper": 88,
+     "no_level_reaches": 25
+    },
+    "stress_L2": {
+     "nc_cheaper": 10,
+     "fem_cheaper": 85,
+     "no_level_reaches": 55
+    }
+   }
+  },
+  "reference_resolve_rel_diff_max": 2.314828148195301e-15
+ },
+ "hypotheses": {
+  "NC1": {
+   "statement": "For at least 90% of the 633 predictions the NC field has a lower stress_L2 error than the raw operator prediction (a failed repair counts as not lower).",
+   "prediction": true,
+   "p": 0.6,
+   "verdict": "FALSE",
+   "prediction_confirmed": false
+  },
+  "NC2": {
+   "statement": "The median ratio corrected / raw stress_L2 over the corrected predictions is at most 1/3.",
+   "prediction": false,
+   "p": 0.55,
+   "verdict": "FALSE",
+   "prediction_confirmed": true
+  },
+  "NC3": {
+   "statement": "For the best operator (CPU DeepONet, epoch 200; 150 predictions) the NC stress_L2 error is below the FEM level-8 stress_L2 error (exact evaluation, round QA) of the same test sample in at least 50% of the predictions.",
+   "prediction": false,
+   "p": 0.8,
+   "verdict": "FALSE",
+   "prediction_confirmed": true
+  },
+  "NC4": {
+   "statement": "The median cost of the NC step is at most the cost of the full FEM level-8 solve of the same sample.",
+   "prediction": true,
+   "p": 0.6,
+   "verdict": "TRUE",
+   "prediction_confirmed": true
+  },
+  "NC5": {
+   "statement": "Matched cost, best operator, measures rel_L2, rel_H1, energy, stress_L2: among the (prediction, measure) pairs for which some FEM level 2-8 reaches the NC error, the NC step is cheaper than the cheapest such level in at least 50%.",
+   "prediction": false,
+   "p": 0.65,
+   "verdict": "FALSE",
+   "prediction_confirmed": true
+  }
+ }
+}

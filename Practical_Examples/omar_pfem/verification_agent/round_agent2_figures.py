@@ -143,27 +143,31 @@ def _nc_case(plt):
         ne = len(elems)
         return np.nanmean(vm.reshape(ne, -1), 1)
     tri = Triangulation(nodes[:, 0], nodes[:, 1], elems[:, :3])
-    fields = (("reference", u_ref), ("operator", pred), (f"operator + Newton step (alpha {alpha:g})", u_nc))
+    fields = (("reference", u_ref), ("operator", pred), (f"operator + one Newton step (alpha = {alpha:g})", u_nc))
     vref = vm_nodes(u_ref)
     vmax = np.nanpercentile(vref, 99.5)
-    fig, axs = plt.subplots(2, 3, figsize=(13, 5.5))
+    errs = {name: np.abs(vm_nodes(u) - vref) / vmax * 100 for name, u in fields[1:]}
+    emax = max(5, max(np.nanpercentile(e, 99) for e in errs.values()))       # one colour scale for both error maps
+    fig, axs = plt.subplots(2, 3, figsize=(13, 6))
     for j, (name, u) in enumerate(fields):
         ax = axs[0, j]
         t2 = Triangulation(nodes[:, 0] + u[:, 0], nodes[:, 1] + u[:, 1], elems[:, :3])
         pc = ax.tripcolor(t2, facecolors=vm_nodes(u), cmap="viridis", vmin=0, vmax=vmax)
-        ax.set_title(f"{name}: von Mises (deformed)"); ax.set_aspect("equal"); ax.axis("off")
+        ax.set_title(f"{name}\nvon Mises stress, deformed", fontsize=10); ax.set_aspect("equal"); ax.axis("off")
         fig.colorbar(pc, ax=ax, shrink=0.7)
         ax = axs[1, j]
         if j == 0:
             pc = ax.tripcolor(tri, facecolors=np.zeros(len(elems)), cmap="Greys")
-            ax.triplot(tri, lw=0.1, color="k"); ax.set_title(f"mesh ({len(nodes)} nodes, graded)")
+            ax.triplot(tri, lw=0.1, color="k"); ax.set_title(f"mesh ({len(nodes)} nodes, graded)", fontsize=10)
         else:
-            err = np.abs(vm_nodes(u) - vref) / vmax * 100
-            pc = ax.tripcolor(tri, facecolors=err, cmap="magma", vmin=0, vmax=max(5, np.nanpercentile(err, 99)))
-            ax.set_title("|von Mises error| (% of reference max)")
+            err = errs[name]
+            pc = ax.tripcolor(tri, facecolors=err, cmap="magma", vmin=0, vmax=emax)
+            ax.set_title(f"|von Mises error|, % of reference max\n(largest {np.nanmax(err):.0f}%, colours clipped at {emax:.0f}%)",
+                         fontsize=10)
             fig.colorbar(pc, ax=ax, shrink=0.7)
         ax.set_aspect("equal"); ax.axis("off")
     fig.suptitle(f"Round NC case study: class D (two holes), test sample {i}, CPU DeepONet epoch 80 (fields recomputed)")
+    fig.tight_layout()
     RF._save(fig, "nc", "case_D_ep80_test0"); plt.close(fig)
 
 
@@ -204,6 +208,8 @@ def qc():
         ax.hist(np.log10(th), bins=60, histtype="step", color=col, label=names[k])
     ax.axvspan(np.log10(0.5), np.log10(2), color="#999999", alpha=0.2)
     ax.set_xlabel("log10 effectivity (estimate / true), full*"); ax.set_ylabel("predictions"); ax.legend(fontsize=7)
+    ax.set_title("Round QC: effectivity of full* (shaded: within a factor of 2; ratios beyond\n"
+                 "100 or below 1/100, or of opposite sign, are drawn at the edges)", fontsize=10)
     RF._save(fig, "qc", "effectivity_hist"); plt.close(fig)
 
 
@@ -235,12 +241,20 @@ def ts():
     sc = os.path.join(HERE, "ts_score.json")
     if os.path.exists(sc):
         d = json.load(open(sc))["class_shift"]
-        fig, ax = plt.subplots(figsize=(7, 3.4))
+        fig, ax = plt.subplots(figsize=(8, 3.8))
         k = list(d)
-        ax.bar(np.arange(len(k)) - 0.2, [d[x]["cost_over_reference"] for x in k], 0.4, label="policy / always reference")
+        lab = {"rel_L2": "displacement $L^2$", "stress_L2": "stress $L^2$"}
+        names = [f"{lab[x.rsplit('_', 1)[0]]} $\\leq$ {float(x.rsplit('_', 1)[1]) * 100:g}%" for x in k]
+        b1 = ax.bar(np.arange(len(k)) - 0.2, [d[x]["cost_over_reference"] for x in k], 0.4,
+                    color="#1f6fb4", label="trust-or-solve policy (operator + Newton step, else reference)")
         ax.bar(np.arange(len(k)) + 0.2, [d[x]["oracle_fem_mean_s"] / d[x]["reference_mean_s"] for x in k], 0.4,
-               label="oracle FEM level / reference (not attainable)")
-        ax.set_xticks(range(len(k)), k); ax.set_ylabel("mean cost ratio"); ax.legend(fontsize=7)
+               color="#f28e2b", label="cheapest FEM level 2-8 that meets the tolerance (hindsight, not attainable)")
+        for j, x in enumerate(k):
+            ax.annotate(f"risk {d[x]['test_risk']:.3f}\naccepted {d[x]['accept_share'] * 100:.0f}%",
+                        (j - 0.2, d[x]["cost_over_reference"]), ha="center", va="bottom", fontsize=7)
+        ax.set_xticks(range(len(k)), names); ax.set_ylabel("mean cost / always solving the reference")
+        ax.set_ylim(0, 1.15); ax.legend(fontsize=7, loc="upper left")
+        ax.set_title("Round TS, class shift (calibrated on B, D, E; tested on F, G, H; alpha = 0.1)", fontsize=10)
         RF._save(fig, "ts", "cost"); plt.close(fig)
 
 

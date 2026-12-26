@@ -1,0 +1,122 @@
+{
+ "preregistration_frozen": "2026-12-26T21:30:20Z",
+ "alpha": 0.1,
+ "delta": 0.1,
+ "class_shift": {
+  "rel_L2_0.01": {
+   "lambda": 0.05011872336272725,
+   "n_cal": 300,
+   "n_test": 333,
+   "accept_share": 0.6036036036036037,
+   "test_risk": 0.1111111111111111,
+   "raw_operator_risk": 0.7807807807807807,
+   "nc_always_risk": 0.4084084084084084,
+   "cost_mean_s": 3.625897647894897,
+   "reference_mean_s": 6.696574219114121,
+   "cost_over_reference": 0.5414556053967787,
+   "oracle_fem_mean_s": 0.31676787968169806
+  },
+  "rel_L2_0.03": {
+   "lambda": 0.07943282347242822,
+   "n_cal": 300,
+   "n_test": 333,
+   "accept_share": 0.7147147147147147,
+   "test_risk": 0.06606606606606606,
+   "raw_operator_risk": 0.5555555555555556,
+   "nc_always_risk": 0.24324324324324326,
+   "cost_mean_s": 2.7073667363633676,
+   "reference_mean_s": 6.696574219114121,
+   "cost_over_reference": 0.4042913059390419,
+   "oracle_fem_mean_s": 0.19420810232131963
+  },
+  "stress_L2_0.05": {
+   "lambda": 0.01412537544622754,
+   "n_cal": 300,
+   "n_test": 333,
+   "accept_share": 0.2822822822822823,
+   "test_risk": 0.13213213213213212,
+   "raw_operator_risk": 1.0,
+   "nc_always_risk": 0.7087087087087087,
+   "cost_mean_s": 5.731149661381387,
+   "reference_mean_s": 6.696574219114121,
+   "cost_over_reference": 0.8558330683505143,
+   "oracle_fem_mean_s": 0.4164405670901003
+  },
+  "stress_L2_0.1": {
+   "lambda": 0.01584893192461114,
+   "n_cal": 300,
+   "n_test": 333,
+   "accept_share": 0.3033033033033033,
+   "test_risk": 0.11711711711711711,
+   "raw_operator_risk": 0.9579579579579579,
+   "nc_always_risk": 0.6096096096096096,
+   "cost_mean_s": 5.5916324069399455,
+   "reference_mean_s": 6.696574219114121,
+   "cost_over_reference": 0.8349989448305785,
+   "oracle_fem_mean_s": 0.22114544501202993
+  }
+ },
+ "random_splits": {
+  "rel_L2_0.01": {
+   "share_risk_le_alpha": 0.955,
+   "test_risk_mean": 0.07422712933753943,
+   "accept_share_mean": 0.5079337539432176,
+   "cost_over_reference_mean": 0.6323196934264611
+  },
+  "rel_L2_0.03": {
+   "share_risk_le_alpha": 0.97,
+   "test_risk_mean": 0.06965299684542586,
+   "accept_share_mean": 0.7095110410094637,
+   "cost_over_reference_mean": 0.38913767074024674
+  },
+  "stress_L2_0.05": {
+   "share_risk_le_alpha": 0.865,
+   "test_risk_mean": 0.07443217665615141,
+   "accept_share_mean": 0.17507886435331232,
+   "cost_over_reference_mean": 0.9283616278883877
+  },
+  "stress_L2_0.1": {
+   "share_risk_le_alpha": 0.925,
+   "test_risk_mean": 0.07384858044164037,
+   "accept_share_mean": 0.21225552050473184,
+   "cost_over_reference_mean": 0.8982805088053962
+  }
+ },
+ "hypotheses": {
+  "TS1": {
+   "statement": "Class-shift split (calibrate B, D, E; test F, G, H), tau = 3% rel_L2: the test risk of the policy is at most alpha = 0.1.",
+   "prediction": true,
+   "p": 0.8,
+   "verdict": "TRUE",
+   "prediction_confirmed": true
+  },
+  "TS2": {
+   "statement": "Class-shift split, tau = 1% rel_L2: the test risk is at most 0.1.",
+   "prediction": true,
+   "p": 0.7,
+   "verdict": "FALSE",
+   "prediction_confirmed": false
+  },
+  "TS3": {
+   "statement": "Random 50/50 splits, tau = 1% rel_L2: the test risk is at most 0.1 in at least 85% of the 200 splits.",
+   "prediction": true,
+   "p": 0.7,
+   "verdict": "TRUE",
+   "prediction_confirmed": true
+  },
+  "TS4": {
+   "statement": "Class-shift split, tau = 1% rel_L2: the policy's mean cost is at most half the mean cost of always solving with the reference discretization.",
+   "prediction": true,
+   "p": 0.6,
+   "verdict": "FALSE",
+   "prediction_confirmed": false
+  },
+  "TS5": {
+   "statement": "Class-shift split, tau = 5% stress_L2: the policy accepts at least 50% of the test queries with test risk at most 0.1.",
+   "prediction": false,
+   "p": 0.6,
+   "verdict": "FALSE",
+   "prediction_confirmed": true
+  }
+ }
+}
