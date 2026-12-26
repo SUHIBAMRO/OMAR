@@ -13,39 +13,39 @@
    "ok": true
   },
   {
-   "claim": "six rounds: predictions registered",
-   "printed": 29,
-   "computed": 29,
+   "claim": "nine rounds: predictions registered",
+   "printed": 45,
+   "computed": 45,
    "ok": true
   },
   {
-   "claim": "six rounds: predictions confirmed",
-   "printed": 21,
-   "computed": 21,
+   "claim": "nine rounds: predictions confirmed",
+   "printed": 33,
+   "computed": 33,
    "ok": true
   },
   {
-   "claim": "LP/BSA inconclusive",
+   "claim": "LP/BSA/NC/QC/TS inconclusive",
    "printed": 0,
    "computed": 0,
    "ok": true
   },
   {
    "claim": "report total registered (150 + new)",
-   "printed": 184,
-   "computed": 184,
+   "printed": 200,
+   "computed": 200,
    "ok": true
   },
   {
    "claim": "report total confirmed (100 + new)",
-   "printed": 125,
-   "computed": 125,
+   "printed": 137,
+   "computed": 137,
    "ok": true
   },
   {
    "claim": "report total refuted (46 + new)",
-   "printed": 55,
-   "computed": 55,
+   "printed": 59,
+   "computed": 59,
    "ok": true
   },
   {
@@ -559,12 +559,378 @@
    "ok": true
   },
   {
+   "claim": "NC predictions",
+   "printed": 633,
+   "computed": 633,
+   "ok": true
+  },
+  {
+   "claim": "NC ratio displacement",
+   "printed": 0.18,
+   "computed": 0.18433605830645647,
+   "ok": true
+  },
+  {
+   "claim": "NC ratio energy",
+   "printed": 0.08,
+   "computed": 0.08229861978187072,
+   "ok": true
+  },
+  {
+   "claim": "NC ratio stress",
+   "printed": 0.4,
+   "computed": 0.40497859927038715,
+   "ok": true
+  },
+  {
+   "claim": "NC cost / FEM level 8",
+   "printed": 0.9,
+   "computed": 0.8966849830439771,
+   "ok": true
+  },
+  {
+   "claim": "NC cost / reference",
+   "printed": 0.1,
+   "computed": 0.10435660305269347,
+   "ok": true
+  },
+  {
+   "claim": "NC best below FEM8 stress (%)",
+   "printed": 37,
+   "computed": 36.666666666666664,
+   "ok": true
+  },
+  {
+   "claim": "NC best below FEM8 stress (%, table)",
+   "printed": 36.7,
+   "computed": 36.666666666666664,
+   "ok": true
+  },
+  {
+   "claim": "NC best predictions",
+   "printed": 150,
+   "computed": 150,
+   "ok": true
+  },
+  {
+   "claim": "NC matched cheaper",
+   "printed": 117,
+   "computed": 117,
+   "ok": true
+  },
+  {
+   "claim": "NC matched cases",
+   "printed": 385,
+   "computed": 385,
+   "ok": true
+  },
+  {
+   "claim": "NC matched share (%)",
+   "printed": 30,
+   "computed": 30.38961038961039,
+   "ok": true
+  },
+  {
+   "claim": "NC displacement cheaper",
+   "printed": 59,
+   "computed": 59,
+   "ok": true
+  },
+  {
+   "claim": "NC displacement FEM cheaper",
+   "printed": 45,
+   "computed": 45,
+   "ok": true
+  },
+  {
+   "claim": "NC stress cheaper",
+   "printed": 10,
+   "computed": 10,
+   "ok": true
+  },
+  {
+   "claim": "NC stress FEM cheaper",
+   "printed": 85,
+   "computed": 85,
+   "ok": true
+  },
+  {
+   "claim": "NC confirmed",
+   "printed": 4,
+   "computed": 4,
+   "ok": true
+  },
+  {
+   "claim": "NC stress lower (%)",
+   "printed": 82,
+   "computed": 82.14849921011059,
+   "ok": true
+  },
+  {
+   "claim": "NC stress lower (%, table)",
+   "printed": 82.1,
+   "computed": 82.14849921011059,
+   "ok": true
+  },
+  {
+   "claim": "NC1 refuted",
+   "printed": 1,
+   "computed": 1.0,
+   "ok": true
+  },
+  {
+   "claim": "NC reaction ratio",
+   "printed": 4.3,
+   "computed": 4.3255903839345144,
+   "ok": true
+  },
+  {
+   "claim": "NC reaction check units",
+   "printed": 12,
+   "computed": 12,
+   "ok": true
+  },
+  {
+   "claim": "NC reaction check converged",
+   "printed": 6,
+   "computed": 6,
+   "ok": true
+  },
+  {
+   "claim": "NC reaction check all converged pass",
+   "printed": 1,
+   "computed": 1.0,
+   "ok": true
+  },
+  {
+   "claim": "NC reaction check final reaction (upper)",
+   "printed": 2e-11,
+   "computed": 1.7408125079098317e-11,
+   "ok": true
+  },
+  {
+   "claim": "NC reaction check stuck all epoch 5",
+   "printed": 6,
+   "computed": 6,
+   "ok": true
+  },
+  {
+   "claim": "NC reaction check post hoc",
+   "printed": 1,
+   "computed": 1.0,
+   "ok": true
+  },
+  {
+   "claim": "QC full W/R/pt (%)",
+   "printed": 84.9,
+   "computed": 84.87881981032666,
+   "ok": true
+  },
+  {
+   "claim": "QC full W/R/pt pairs",
+   "printed": 1898,
+   "computed": 1898,
+   "ok": true
+  },
+  {
+   "claim": "QC full vm (%)",
+   "printed": 85.3,
+   "computed": 85.30805687203792,
+   "ok": true
+  },
+  {
+   "claim": "QC full vm pairs",
+   "printed": 633,
+   "computed": 633,
+   "ok": true
+  },
+  {
+   "claim": "QC H8 pt (%)",
+   "printed": 83.5,
+   "computed": 83.54430379746836,
+   "ok": true
+  },
+  {
+   "claim": "QC H8 cost / step",
+   "printed": 0.38,
+   "computed": 0.38135330430991593,
+   "ok": true
+  },
+  {
+   "claim": "QC conformal coverage (%)",
+   "printed": 89.7,
+   "computed": 89.67935871743487,
+   "ok": true
+  },
+  {
+   "claim": "QC conformal pairs",
+   "printed": 998,
+   "computed": 998,
+   "ok": true
+  },
+  {
+   "claim": "QC confirmed",
+   "printed": 5,
+   "computed": 5,
+   "ok": true
+  },
+  {
+   "claim": "QC5 refuted",
+   "printed": 1,
+   "computed": 1.0,
+   "ok": true
+  },
+  {
+   "claim": "QC lin R/pt (%)",
+   "printed": 93.1,
+   "computed": 93.12252964426877,
+   "ok": true
+  },
+  {
+   "claim": "QC lin R/pt pairs",
+   "printed": 1265,
+   "computed": 1265,
+   "ok": true
+  },
+  {
+   "claim": "QC lin pt alone (%)",
+   "printed": 86.4,
+   "computed": 86.39240506329115,
+   "ok": true
+  },
+  {
+   "claim": "QC lin R ratio = 1 (identity)",
+   "printed": 1,
+   "computed": 1.0,
+   "ok": true
+  },
+  {
+   "claim": "TS alpha",
+   "printed": 0.1,
+   "computed": 0.1,
+   "ok": true
+  },
+  {
+   "claim": "TS delta",
+   "printed": 0.1,
+   "computed": 0.1,
+   "ok": true
+  },
+  {
+   "claim": "TS 3% risk",
+   "printed": 0.066,
+   "computed": 0.06606606606606606,
+   "ok": true
+  },
+  {
+   "claim": "TS 3% accepted (%)",
+   "printed": 71,
+   "computed": 71.47147147147147,
+   "ok": true
+  },
+  {
+   "claim": "TS 3% cost",
+   "printed": 0.4,
+   "computed": 0.4042913059390419,
+   "ok": true
+  },
+  {
+   "claim": "TS 1% risk",
+   "printed": 0.111,
+   "computed": 0.1111111111111111,
+   "ok": true
+  },
+  {
+   "claim": "TS 1% accepted (%)",
+   "printed": 60,
+   "computed": 60.36036036036037,
+   "ok": true
+  },
+  {
+   "claim": "TS 1% cost",
+   "printed": 0.54,
+   "computed": 0.5414556053967787,
+   "ok": true
+  },
+  {
+   "claim": "TS random splits within alpha (%)",
+   "printed": 95.5,
+   "computed": 95.5,
+   "ok": true
+  },
+  {
+   "claim": "TS confirmed",
+   "printed": 3,
+   "computed": 3,
+   "ok": true
+  },
+  {
+   "claim": "TS oracle FEM 1% (s)",
+   "printed": 0.32,
+   "computed": 0.31676787968169806,
+   "ok": true
+  },
+  {
+   "claim": "TS policy 1% (s)",
+   "printed": 3.6,
+   "computed": 3.625897647894897,
+   "ok": true
+  },
+  {
+   "claim": "TS reference (s)",
+   "printed": 6.7,
+   "computed": 6.696574219114121,
+   "ok": true
+  },
+  {
+   "claim": "TS stress 5% accepted (%)",
+   "printed": 28.2,
+   "computed": 28.22822822822823,
+   "ok": true
+  },
+  {
+   "claim": "TS stress 5% risk",
+   "printed": 0.132,
+   "computed": 0.13213213213213212,
+   "ok": true
+  },
+  {
+   "claim": "summary NC lower factor",
+   "printed": 2.5,
+   "computed": 2.4692662817284874,
+   "ok": true
+  },
+  {
+   "claim": "summary NC upper factor",
+   "printed": 12,
+   "computed": 12.150872063838506,
+   "ok": true
+  },
+  {
+   "claim": "summary QC within factor 2 (%)",
+   "printed": 85,
+   "computed": 84.9861714737258,
+   "ok": true
+  },
+  {
+   "claim": "summary TS factor low",
+   "printed": 11,
+   "computed": 11.446544553501933,
+   "ok": true
+  },
+  {
+   "claim": "summary TS factor high",
+   "printed": 14,
+   "computed": 13.940544724977524,
+   "ok": true
+  },
+  {
    "claim": "NB DeepONet n=1000 classes at the last fetch",
    "printed": 95,
    "computed": 95,
    "ok": true
   }
  ],
- "n": 94,
+ "n": 155,
  "n_bad": 0
 }
