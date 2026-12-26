@@ -299,24 +299,48 @@ def ap():
 def mf():
     plt = RF._plt()
     from omar_pfem.verification_agent import round_mf as M
-    T = {}
+    T, K = {}, {}
     for c in M.CLASSES:
         for cfg in M.CONFIGS:
             R_ = [json.load(open(f)) for f in glob.glob(os.path.join(M.OUT, c, f"{cfg}_seed*.json"))]
             if R_:
                 T[(c, cfg)] = {m: np.mean([r["qoi_summary"][m]["mean"] for r in R_]) for m in ("rel_L2", "stress_L2")}
+                K[c] = R_[0].get("k")
     if not T:
         return
-    fig, axs = plt.subplots(1, 2, figsize=(14, 4))
-    w = 0.1
-    for ax, m in zip(axs, ("rel_L2", "stress_L2")):
-        for k, cfg in enumerate(M.CONFIGS):
-            ax.bar(np.arange(len(M.CLASSES)) + (k - 3.5) * w, [T.get((c, cfg), {}).get(m, np.nan) for c in M.CLASSES],
-                   w, label=cfg)
-        ax.set_xticks(range(len(M.CLASSES)), [c.split("_", 2)[2] for c in M.CLASSES], rotation=15)
-        ax.set_yscale("log"); ax.set_ylabel(f"mean test {m}")
-    axs[0].legend(fontsize=7, ncol=2)
-    fig.suptitle("Round MF: reference labels only (F), coarse level-8 labels (L8) and both (MF) at matched label cost")
+    # the pre-registered comparisons side by side: reference labels only (grey), the cost-matched reference arm
+    # (blue) and the arm that uses level-8 labels (red)
+    groups = (("F25", "F25k", "MF25"), ("F50", "F50k", "MF50"), ("Fk", "L8"))
+    col = {"F25": "#b0b0b0", "F50": "#b0b0b0", "F25k": "#1f6fb4", "F50k": "#1f6fb4", "Fk": "#1f6fb4",
+           "MF25": "#d1495b", "MF50": "#d1495b", "L8": "#d1495b"}
+    x, xt, xl = [], [], []
+    pos = 0.0
+    for g in groups:
+        for cfg in g:
+            x.append((cfg, pos)); pos += 1
+        xt.append(pos - (len(g) + 1) / 2); xl.append(" / ".join(g)); pos += 0.8
+    cls = [c for c in M.CLASSES if any((c, cfg) in T for cfg in M.CONFIGS)]
+    fig, axs = plt.subplots(2, len(cls), figsize=(2.9 * len(cls) + 1, 5.6), squeeze=False)
+    for j, c in enumerate(cls):
+        for i, m in enumerate(("rel_L2", "stress_L2")):
+            ax = axs[i, j]
+            for cfg, xp in x:
+                v = T.get((c, cfg), {}).get(m, np.nan) * 100
+                ax.bar(xp, v, 0.8, color=col[cfg])
+                ax.text(xp, v, cfg, rotation=90, ha="center", va="bottom", fontsize=6)
+            ax.set_xticks([]); ax.margins(y=0.25)
+            if j == 0:
+                ax.set_ylabel(("displacement" if m == "rel_L2" else "stress") + " $L^2$ error (%)")
+            if i == 0:
+                ax.set_title(f"{SHORT.get(c, c)} ({c.split('_', 2)[2].replace('_', ' ')}), k = {K.get(c)}", fontsize=9)
+    from matplotlib.patches import Patch
+    fig.legend(handles=[Patch(color="#b0b0b0", label="reference labels (25 or 50)"),
+                        Patch(color="#1f6fb4", label="reference labels at the cost of the level-8 labels (+k, or k)"),
+                        Patch(color="#d1495b", label="with the level-8 labels (MF: pretrain + fine-tune; L8: level-8 only)")],
+               loc="lower center", ncol=3, fontsize=8, frameon=False)
+    fig.suptitle("Round MF: mean test error over the 25 test samples, mean of 2 seeds "
+                 "(k = reference labels that cost as much as the level-8 labels)", fontsize=10)
+    fig.tight_layout(rect=(0, 0.05, 1, 1))
     RF._save(fig, "mf", "configs"); plt.close(fig)
 
 

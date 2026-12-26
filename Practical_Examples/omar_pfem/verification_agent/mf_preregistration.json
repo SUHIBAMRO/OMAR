@@ -1,10 +1,12 @@
 {
  "round": "MF",
- "frozen_utc": null,
+ "frozen_utc": "2026-12-26T23:55:24Z",
  "purpose": "Label fidelity and multi-fidelity training at equal data-generation cost: are 100 cheap graded level-8 labels plus a few reference labels better training data than reference labels alone?",
- "code": {},
+ "code": {
+  "round_mf.py_sha256": "7a114578417f91226af39e46d884707cea3243c78b23d1f1cfbb7d9946f62555"
+ },
  "protocol": "round_mf.py docstring; classes B, D, E, F, G, H; CPU DeepONet of round CE; 8000 optimiser steps per configuration; seeds 0 and 1 averaged; k = round(n_L8 * median t(level 8) / median t(reference)) from the re-timed samples of round NC (ncqc_runs/_timing, same machine, same process); evaluation on the 25 test samples with no_qoi.predictions. Class E has 98 training samples (98 reference, 98 level-8 labels): its counts are capped at 98 (fixed in the code before freezing).",
- "seen_before_freezing": null,
+ "seen_before_freezing": "Smoke test through the exact entry point (python -m omar_pfem.verification_agent.round_mf run --workers 3 --classes E_nh_square_hole --steps 200) in an isolated copy of the tree (code copied, data linked read-only), 26 Dec 23:24-23:31 UTC: 16/16 runs of class E (98 samples, handled by the cap fixed before freezing) in 412 s, k = 7; a second run did no work (resumable); score on the partial data stops with 'STOP: 80 of 96 runs missing'; figure code tested on the smoke runs (not kept). At 200 steps, not the protocol's 8000, the mean test rel_L2 (2 seeds) was F25 0.098, F25k 0.119, F50 0.135, F50k 0.103, Fk 0.165, L8 0.125, MF25 0.137, MF50 0.154; these unconverged numbers are not used and no other class was run. No prediction or threshold was changed after the smoke test.",
  "probabilities": "each prediction carries the probability (0.5-1) that it is confirmed (round CB)",
  "scoring": "round_mf.py score; requires all 96 runs (6 classes x 8 configurations x 2 seeds), otherwise STOP",
  "hypotheses": {
