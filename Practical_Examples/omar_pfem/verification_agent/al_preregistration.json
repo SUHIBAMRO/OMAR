@@ -1,0 +1,32 @@
+{
+ "round": "AL",
+ "frozen_utc": null,
+ "purpose": "Certificate-driven active learning: does choosing the next reference labels by the reference-free certificate of round CE give a more accurate operator for the same number of labels than random or ensemble-disagreement choice?",
+ "code": {},
+ "protocol": "round_al.py docstring; classes B, D, E, F, G, H; pool = the stored training samples (100; class E 98), test = the 25 test samples; start 10 random labels, 4 acquisitions of 10 (up to 50); CPU DeepONet of round CE retrained from scratch after each acquisition (4000 steps); seeds 0 and 1; the curve of a (class, strategy) is the mean of the two seeds' mean test rel_L2.",
+ "seen_before_freezing": null,
+ "probabilities": "each prediction carries the probability (0.5-1) that it is confirmed (round CB)",
+ "scoring": "round_al.py score; requires all 36 runs (6 classes x 3 strategies x 2 seeds), otherwise STOP",
+ "hypotheses": {
+  "AL1": {
+   "statement": "At 50 labels, certificate acquisition has a lower test rel_L2 than random acquisition in at least 4 of the 6 classes.",
+   "prediction": true,
+   "p": 0.55
+  },
+  "AL2": {
+   "statement": "Over the curve (mean log10 test rel_L2 at 20, 30, 40, 50 labels) certificate acquisition is lower than random in at least 4 of the 6 classes.",
+   "prediction": true,
+   "p": 0.55
+  },
+  "AL3": {
+   "statement": "At 50 labels, certificate acquisition has a lower test rel_L2 than ensemble-disagreement acquisition in at least 4 of the 6 classes.",
+   "prediction": true,
+   "p": 0.5
+  },
+  "AL4": {
+   "statement": "Certificate acquisition with 30 labels is at least as accurate as random acquisition with 50 labels in at least 3 of the 6 classes.",
+   "prediction": false,
+   "p": 0.6
+  }
+ }
+}

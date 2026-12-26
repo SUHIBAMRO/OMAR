@@ -44,18 +44,24 @@ def k_of(cls):
     if len(T) < 10:
         raise SystemExit(f"STOP: only {len(T)} re-timed samples of {cls} in ncqc_runs/_timing (round NC first)")
     r = np.median([t["fem8_seconds"] for t in T]) / np.median([t["reference_seconds"] for t in T])
-    return max(1, int(round(100 * r))), float(r), len(T)
+    return max(1, int(round(n_labels(cls, "train_L8") * r))), float(r), len(T)
+
+
+def n_labels(cls, split):
+    """Number of stored labels of a split (27 Dec, before freezing: class E has 98 training samples, not 100)."""
+    return int(np.load(os.path.join(HERE, "no_runs", cls, f"{split}.npz"))["params"].shape[0])
 
 
 def plan(cls, cfg):
     """[(split, number of labels, steps), ...] for one configuration."""
     k = k_of(cls)[0]
     half = STEPS // 2
+    nr, n8 = n_labels(cls, "train"), n_labels(cls, "train_L8")     # 100 and 100 (class E: 98 and 98)
     return {"F25": [("train", 25, STEPS)], "F50": [("train", 50, STEPS)],
-            "F25k": [("train", min(100, 25 + k), STEPS)], "F50k": [("train", min(100, 50 + k), STEPS)],
-            "MF25": [("train_L8", 100, half), ("train", 25, STEPS - half)],
-            "MF50": [("train_L8", 100, half), ("train", 50, STEPS - half)],
-            "L8": [("train_L8", 100, STEPS)], "Fk": [("train", k, STEPS)]}[cfg]
+            "F25k": [("train", min(nr, 25 + k), STEPS)], "F50k": [("train", min(nr, 50 + k), STEPS)],
+            "MF25": [("train_L8", n8, half), ("train", 25, STEPS - half)],
+            "MF50": [("train_L8", n8, half), ("train", 50, STEPS - half)],
+            "L8": [("train_L8", n8, STEPS)], "Fk": [("train", min(nr, k), STEPS)]}[cfg]
 
 
 def train_one(cls, cfg, seed):
@@ -83,6 +89,8 @@ def train_one(cls, cfg, seed):
     stages = []
     for split, n, steps in plan(cls, cfg):
         S = full if split == "train" else PM.prepare(cls, split, scale)
+        if n > len(S["u"]) or n > len(S["params"]):
+            raise SystemExit(f"STOP: {cls} {split}: {n} labels planned, {len(S['u'])} stored")
         if not np.allclose(S["params"][:n], full["params"][:n]):
             raise SystemExit(f"STOP: {cls} {split}: parameters differ from the reference training set")
         opt = torch.optim.Adam(model.parameters(), lr=1e-3)

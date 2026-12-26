@@ -1,0 +1,37 @@
+{
+ "round": "MF",
+ "frozen_utc": null,
+ "purpose": "Label fidelity and multi-fidelity training at equal data-generation cost: are 100 cheap graded level-8 labels plus a few reference labels better training data than reference labels alone?",
+ "code": {},
+ "protocol": "round_mf.py docstring; classes B, D, E, F, G, H; CPU DeepONet of round CE; 8000 optimiser steps per configuration; seeds 0 and 1 averaged; k = round(n_L8 * median t(level 8) / median t(reference)) from the re-timed samples of round NC (ncqc_runs/_timing, same machine, same process); evaluation on the 25 test samples with no_qoi.predictions. Class E has 98 training samples (98 reference, 98 level-8 labels): its counts are capped at 98 (fixed in the code before freezing).",
+ "seen_before_freezing": null,
+ "probabilities": "each prediction carries the probability (0.5-1) that it is confirmed (round CB)",
+ "scoring": "round_mf.py score; requires all 96 runs (6 classes x 8 configurations x 2 seeds), otherwise STOP",
+ "hypotheses": {
+  "MF1": {
+   "statement": "At equal label cost, MF25 (100 level-8 labels, then the first 25 reference labels) has a lower class-mean test rel_L2 (mean of 2 seeds) than F25k (the first 25 + k reference labels) in at least 4 of the 6 classes.",
+   "prediction": true,
+   "p": 0.65
+  },
+  "MF2": {
+   "statement": "The same at 50: MF50 lower test rel_L2 than F50k in at least 4 of the 6 classes.",
+   "prediction": true,
+   "p": 0.6
+  },
+  "MF3": {
+   "statement": "The 100 level-8 labels alone (L8) give a lower test rel_L2 than the k reference labels of the same cost (Fk) in at least 5 of the 6 classes.",
+   "prediction": true,
+   "p": 0.75
+  },
+  "MF4": {
+   "statement": "MF25 has a lower class-mean test stress_L2 than F25k in at least 4 of the 6 classes.",
+   "prediction": true,
+   "p": 0.55
+  },
+  "MF5": {
+   "statement": "Pre-training on the level-8 labels helps at a fixed number of reference labels: MF25 has a lower test rel_L2 than F25 in all 6 classes.",
+   "prediction": true,
+   "p": 0.6
+  }
+ }
+}
