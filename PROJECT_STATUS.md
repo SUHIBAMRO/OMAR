@@ -27734,3 +27734,7 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
     (partial figures deleted; drawn again from the final results).
   NEXT: NC/QC finish -> score NC/QC + TS -> figures (+ NC case study) -> reaction check -> MF/AL smoke, freeze, run
   -> report + paper paragraphs (numbers by script). Omar: GG upload + precheck, LP/NB status.
+- 2026-12-26 22:05 DECISION (Omar): submit GG now (not after NB). Combined cluster line (md5 x5 -> precheck -> bsub
+  only if both pass) in transfer/round_GG.md "Short form", tested here on the pass, precheck-fail and md5-fail paths
+  (stand-in home + stand-in bsub). Omar runs: PowerShell download/md5/scp, then the cluster line. NEXT: job id, then
+  `bash ~/go.sh status` (line gg) and the first lines of gg.<id>.out (CUDA ok, precheck, pretraining epoch lines).

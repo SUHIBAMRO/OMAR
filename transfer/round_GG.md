@@ -58,6 +58,17 @@ Submission, only after Omar's OK, on the cluster:
 Status: `bash ~/go.sh status` (line gg). Results: `bash ~/go.sh fetch` (includes `gg_runs`, without the optimiser
 checkpoint `pretrain.pt`). If the job reaches the 24 h limit, the same bsub line continues where it stopped.
 
+## Short form (Omar, 26 Dec 22:05: "GG now")
+
+One cluster line: unpack, 5 md5 checks, precheck, and bsub only if both pass (otherwise `STOP ...`, nothing submitted):
+
+    cd ~/OMAR_z && tar xzf ~/round_GG.tar.gz && cd Practical_Examples/omar_pfem/verification_agent && S=$(md5sum ../../gg_job.sh round_gg.py gg_preregistration.json nb_preregistration.json ~/go.sh | cut -c1-8 | tr "\n" " "); echo "$S"; if [ "$S" = "3ca3fdaa d0f5202f 33ab82c9 415c9249 73993a0e " ]; then cd ~/OMAR_z/Practical_Examples && if ~/miniconda3/envs/omar/bin/python -m omar_pfem.verification_agent.round_gg precheck; then bsub -J gg -gpu "num=1:mode=exclusive_process" -q BatchGPU -Q "EXCLUDE(3)" -R "select[hname!=makalu85] span[hosts=1] rusage[mem=48000]" -n 4 -W 24:00 -o gg.%J.out -e gg.%J.err < gg_job.sh; else echo "STOP: precheck failed, nothing submitted"; fi; else echo "STOP: md5 differs, nothing done"; fi
+
+Tested here in a stand-in home with a stand-in bsub, on four paths:
+- the real precheck without the NB data: `STOP: precheck failed, nothing submitted`;
+- precheck passing: bsub is called in `~/OMAR_z/Practical_Examples` with the arguments above, and gg_job.sh on stdin;
+- go.sh changed: `STOP: md5 differs, nothing done`.
+
 ## Checks done here (26 Dec)
 
 All of these were run through the same entry points as the job:
