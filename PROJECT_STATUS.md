@@ -27674,3 +27674,14 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   fb33fee6 re-verified: tarball 39abbf70, go.sh 6715c8a6, contents identical to the current tree.
   NEXT: Omar sends the bsub line / job id; then status after ~1 min (lp.<id>.1.out first lines), fetch when done,
   score locally (round_lp score) + figures (round_figures lp).
+
+- 2026-12-26 15:06 STATUS (Omar, go.sh status): LP SUBMITTED as job 3741357, all 188 elements RUN at once (Batch72 CPU);
+  lp files=188, STOP 0, PRECHECK_FAILED 0, Traceback 0; first lines of lp.3741357.100.out as expected (host
+  makalu166, "set excluded, task 99/184: 5 classes; robust_load_path 4840520d57a4; budget per class 200.0 min", then
+  "X1633_generated uniform n=16: failed points 0, worst 0.0058"); lp_runs 0 of 938 (just started).
+  Since 11:44: NB 37->38 done (8 RUN + nb[11] 3736186 RUN, 153 PEND); VB 24->26 done (4 RUN, 6 PEND);
+  BSA 13->14 done, 1 RUN (first BSA start since ~00:00), 25 PEND. No new failures (vb FAILED 2 / Traceback 4 and
+  ph FAILED 8 are the known old ones; bsa files=41 includes old attempts).
+  NEXT: in 1-2 h check that lp_runs grows; once ~20+ classes incl. some control classes (elements 185-188) exist,
+  fetch them early and check the records locally (format, LP1 control reproduction) before the rest finishes.
+  Worst case per LP element 1,000 min (5 classes x 200 min); nothing else to fetch yet (1 BSA, 2 VB, 1 NB new).
