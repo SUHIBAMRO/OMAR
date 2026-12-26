@@ -67,7 +67,7 @@ to $7\times10^{-6}$--$2\times10^{-4}$ in 2D, while the operators do not generali
 samples when the solution family has seven to eleven parameters. Physics-informed training remains far slower:
 the fastest Kolmogorov-Arnold-informed network was 370 to 42,000 times slower than the finite-element solver at
 every accuracy it reached. The evaluation follows the group standard for neural-operator papers; its status is
-reported item by item, and all 160 pre-registered predictions scored so far are reported with their outcome.
+reported item by item, and all 176 pre-registered predictions scored so far are reported with their outcome.
 \end{abstract}
 
 \begin{keyword}
@@ -112,7 +112,7 @@ geometry (Section~\ref{sec:res-mms});
 \item an item-by-item assessment against the group standard (Section~\ref{sec:res-standard}).
 \end{enumerate}
 All predictions were registered with a time stamp before the data of the corresponding study existed; changes
-after a result was seen are labelled post hoc. Of 160 predictions scored so far, 108 were confirmed, 48 refuted
+after a result was seen are labelled post hoc. Of 176 predictions scored so far, 120 were confirmed, 52 refuted
 and 4 are inconclusive (\ref{app:predictions}).
 
 %% ============================================================================================
@@ -882,6 +882,88 @@ the tolerance: on the graded meshes that give our references their accuracy, the
 corner elements produce large residuals or inverted elements, which uniform meshes do not have. Note that the PFEM
 tolerance is stated as a relative error, ours as a residual relative to $\|f\|$.
 
+\paragraph{One Newton step after the operator (round NC)} Round WS used the prediction only as a starting point.
+Round NC asked whether the prediction followed by one Newton step of the reference discretization
+\cite{cao2023residual} is a better answer than the prediction in every measure of the evaluation, and a cheaper one
+than a coarse finite-element solve of the same accuracy. The supports are imposed, inverted elements are repaired,
+and the Newton step $d$ is damped to $u_p+\alpha d$, with $\alpha$ the first of $1,\frac12,\frac14,\frac18$ that keeps
+$\det F>0$ at every quadrature point of the reference mesh ($\alpha=0$ if none does); repair, step and check are
+timed. The 633 predictions are 33 stored predictions of the operators of the PFEM case study (class G) and those of
+CPU DeepONets of classes B, D, E, F, G and H after 5, 20, 80 and 200 epochs on 25 test samples each; finite-element
+levels 2--8 and the reference were re-timed in the same process. The undamped step was admissible for 396
+predictions, a damped one for 221 and none for 16; the repair never failed. The step lowered the median error to 0.18
+of the prediction's in displacement ($L^2$), 0.17 in $H^1$, 0.08 in energy, 0.40 in stress and 0.19 in peak von Mises
+stress, but the stress error fell for only 82\% of the predictions (90\% predicted, refuted). For the best operator
+(DeepONet, 200 epochs) the corrected stress error was below that of finite-element level 8 for 37\% of its 150
+predictions. The step cost a median 0.90 of a level-8 solve and 0.10 of the reference solve. At matched accuracy it
+was cheaper than the cheapest finite-element level reaching its error in 117 of 385 (prediction, measure) pairs
+(30\%): in displacement in 59 pairs against 45, in stress in 10 against 85; in a further 215 pairs no level up to 8
+reached the corrected error (46 in displacement, 55 in stress). Four of five predictions were confirmed
+(Fig.~\ref{fig:nc}). The error of the reaction resultant rose to a median 4.3 times that of the prediction. This is
+a property of the step, not of the evaluation (post hoc analysis): by translation invariance the internal forces of
+all nodes sum to zero, so for dead loads the resultant of any field differs from that of the reference by the sum of
+its residual over the free degrees of freedom. The prediction does not vanish at the supports; imposing them leaves
+a large residual in the support elements, and the step removes it only to first order and, when damped, only in
+part (median 0.39 of the error of the prediction with supports imposed). On the 12 predictions with the largest
+corrected reaction error (at most two per class), continuing Newton's method with the same damping brought the
+reaction error to at most $2\times10^{-11}$ within 6 to 16 steps in the 6 cases that admitted a damped step; for the
+other 6, all from operators after 5 epochs, no step down to $\alpha=\frac18$ kept $\det F>0$.
+
+\paragraph{Error estimates for quantities of interest without the reference (round QC)} The same step gives
+goal-oriented estimates \cite{becker2001optimal,chakraborty2021multigoal} for four quantities: the strain energy $W$,
+the reaction resultant $R$, the displacement of a point (pt) and the mean von Mises stress on a disk around the stress
+maximum of the prediction (vm). The main estimate full$^*$ is $J(u_p+d)-J(u_p)$ when the undamped step is admissible
+and its linearisation $J'(u_p)\,d$ (the dual-weighted residual with the fine adjoint) otherwise; a cheaper variant
+solves the adjoint on finite-element level 8 (H8). Full$^*$ was within a factor of 2 of the true error for 84.9\% of
+1,898 (prediction, quantity) pairs with $W$, $R$ and pt, and for 85.3\% of the 633 with vm; H8 for 83.5\% of the
+point displacements (Fig.~\ref{fig:qc}). H8 cost a median 0.38 of the Newton step, not the predicted third
+(refuted). Calibrated on classes B, D and E, the conformal bound $|e|\le\hat q\,|\mathrm{full}^*|$ ($\hat q=1.02$,
+1.15 and 1.51 for $W$, $R$ and pt) covered 89.7\% of the 998 pairs of classes F, G and H (85\% predicted). Five of six
+predictions were confirmed, but one is weaker than it looks, which we noticed only after scoring: for the reaction
+resultant the linearised estimate equals the true error by the identity above ($J'(u_p)\,d=\sum_\mathrm{free}r(u_p)$,
+since $Kd=-r$ at the free degrees of freedom), so its 99.8\% within a factor of 2 is no evidence; on the point
+displacement alone the prediction still holds (86.4\%).
+
+\paragraph{Trust or solve with a guarantee (round TS)} The size of the step, $\eta=\|d\|_{L^2}/\|u_p+d\|_{L^2}$, can
+decide each query: deliver the corrected field if $\eta\le\lambda$, otherwise solve with the reference
+discretization. The threshold $\lambda$ was chosen by Learn-then-Test \cite{angelopoulos2021ltt} (fixed-sequence
+binomial tests over 81 values, $\alpha=\delta=0.1$), which bounds the probability of delivering an error above the
+tolerance by $\alpha$, with confidence $1-\delta$, when calibration and test queries are exchangeable. Calibrated on
+classes B, D and E (300 predictions) and tested on F, G and H (333), where exchangeability does not hold, the policy
+kept the risk below $\alpha$ at a displacement tolerance of 3\% (0.066; 71\% accepted; mean cost 0.40 of always
+solving) but not at 1\% (0.111; 60\% accepted; cost 0.54, not the predicted half). On 200 random splits the risk at
+1\% stayed below $\alpha$ in 95.5\%. Always accepting the raw prediction had a risk of 0.78 at 1\%, always accepting
+the corrected field 0.41; at a stress tolerance of 5\% the policy accepted only 28\% (risk 0.13). Three of five
+predictions were confirmed. The more informative comparison is with the coarse finite-element levels: the cheapest
+level 2--8 meeting the tolerance, known in hindsight for every sample, cost 0.32\,s on average at 1\% and 0.19\,s at
+3\%, against 3.6 and 2.7\,s for the policy and 6.7\,s for the reference (Fig.~\ref{fig:ts}). No policy can know
+that level exactly, but the factor of 11 to 14 shows that on these classes the cheap answer to beat is a coarse
+finite-element solve, not the operator.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/nc_cost_accuracy.pdf}
+\caption{Round NC, CPU DeepONet after 200 epochs: displacement (top) and stress (bottom) error against cost per
+sample for finite-element levels 2--8, the operator alone (dotted) and the operator followed by one damped Newton step
+(square); medians over the 25 test samples of each class, all timed in the same process.}\label{fig:nc}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/qc_estimates.pdf}
+\caption{Round QC: estimated against true error of four quantities of interest for 633 predictions; full$^*$ uses
+the Newton step of round NC, H8 an adjoint solved on finite-element level 8 (dashed: equality; dotted: factor of
+2).}\label{fig:qc}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/ts_cost.pdf}
+\caption{Round TS: mean cost of the certified trust-or-solve policy and of the cheapest finite-element level that
+meets the tolerance (known only in hindsight), both relative to always solving with the reference discretization;
+test classes F, G and H, risk and share of accepted queries on the bars.}\label{fig:ts}
+\end{figure}
+
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.95\textwidth]{figures/ws2.pdf}
@@ -1060,7 +1142,11 @@ displacement errors of 0.12--0.34\% and, with a Sobolev loss, stress errors that
 or finer (23 of 24 random classes). But
 its advantage requires tens to hundreds of thousands of queries per class, the attention-based architectures are tied
 to their training mesh, and with seven to eleven solution parameters 100 samples are not enough. The deciding factor
-for the architecture ranking was how the parameters enter the network, not the backbone.
+for the architecture ranking was how the parameters enter the network, not the backbone. One Newton step of the reference
+discretization after the operator lowers the median errors 2.5 to 12 times, depending on the measure, and yields
+estimates of quantities of interest within a factor of 2 in 85\% of the cases (rounds NC and QC); at matched accuracy,
+however, it is cheaper than a coarse finite-element solve in only 30\% of the cases, and a certified trust-or-solve
+policy costs 11 to 14 times more than the right coarse level (round TS).
 
 \paragraph{Verification at scale} Manufactured solutions were essential to establish the accuracy of the references
 and found two solver problems that refinement studies had not exposed. The memory became reliable only after it
@@ -1081,7 +1167,7 @@ repository; the finite-element data are packed for public release \pending{repos
 
 \appendix
 \section{Pre-registered predictions}\label{app:predictions}
-Table~\ref{tab:pred} summarises the 160 predictions scored so far by study; the full list with the registration
+Table~\ref{tab:pred} summarises the 176 predictions scored so far by study; the full list with the registration
 times is in the supplementary material. \pending{NB operators (6).}
 
 \begin{table}[h]
@@ -1121,8 +1207,11 @@ Repair of the PH2 predictions (round AR-PH2) & 5 & 3 & 2 & 0 \\
 Repair with untangling (round AR2) & 6 & 4 & 2 & 0 \\
 Exact solve from the prediction (round WS) & 6 & 6 & 0 & 0 \\
 The same under the PFEM conditions (round WS2) & 5 & 4 & 1 & 0 \\
+One Newton step after the operator (round NC) & 5 & 4 & 1 & 0 \\
+Error estimates for quantities of interest (round QC) & 6 & 5 & 1 & 0 \\
+Certified trust or solve (round TS) & 5 & 3 & 2 & 0 \\
 \midrule
-Total & 160 & 108 & 48 & 4 \\
+Total & 176 & 120 & 52 & 4 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -1180,6 +1269,15 @@ maps in 50 lines of code, ACM Transactions on Graphics 40~(4) (2021).
 simulation, in: Proceedings of the 2005 ACM SIGGRAPH/Eurographics Symposium on Computer Animation, 2005, pp. 181--190.
 \bibitem{gustafsson2020skfem} T.~Gustafsson, G.~D.~McBain, scikit-fem: a Python package for finite element
 assembly, Journal of Open Source Software 5 (2020) 2369.
+\bibitem{cao2023residual} L.~Cao, T.~O'Leary-Roseberry, P.~K.~Jha, J.~T.~Oden, O.~Ghattas, Residual-based error
+correction for neural operator accelerated infinite-dimensional Bayesian inverse problems, Journal of Computational
+Physics 486 (2023) 112104, doi:10.1016/j.jcp.2023.112104.
+\bibitem{becker2001optimal} R.~Becker, R.~Rannacher, An optimal control approach to a posteriori error estimation in
+finite element methods, Acta Numerica 10 (2001) 1--102.
+\bibitem{chakraborty2021multigoal} A.~Chakraborty, T.~Wick, X.~Zhuang, T.~Rabczuk, Multigoal-oriented
+dual-weighted-residual error estimation using deep neural networks, arXiv:2112.11360 (2021).
+\bibitem{angelopoulos2021ltt} A.~N.~Angelopoulos, S.~Bates, E.~J.~Cand\`es, M.~I.~Jordan, L.~Lei, Learn then test:
+calibrating predictive algorithms to achieve risk control, arXiv:2110.01052 (2021).
 \end{thebibliography}
 
 \end{document}

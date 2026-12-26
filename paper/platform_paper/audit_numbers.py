@@ -828,7 +828,78 @@ def lp_bsa():
     check("app.pred.bsa", "Batch size on A100 GPUs (round BSA) & %d & %d & %d & %d \\\\" % (len(hb), cb, len(hb) - cb - ib, ib))
 
 
-for f in (memory, ng, memory_table, platform, fe_counts, fem, solvers, kinn, no_hand, no_more, mms, v4, bs, abstract_rest, ph2, ar, ar2, ws, lp_bsa, ws2):
+def nc_qc_ts():
+    """Rounds NC, QC, TS (nc_score.json, qc_score.json, ts_score.json) and the post hoc reaction check
+    (nc_reaction_check.json), added 27 Dec."""
+    import numpy as np
+    N, Q, T, RC = J("nc_score.json"), J("qc_score.json"), J("ts_score.json"), J("nc_reaction_check.json")
+    S = N["summary"]; a = S["alpha_counts"]; rm = S["ratio_median"]; m = S["matched"]; bm = m["by_measure"]
+    def row(hyp):
+        n = len(hyp); c = sum(bool(v.get("prediction_confirmed")) for v in hyp.values())
+        inc = sum(v.get("verdict") == "INCONCLUSIVE" for v in hyp.values())
+        return n, c, n - c - inc, inc
+    assert S["n_rows"] == S["n_corrected"] == 633 and S["n_best"] == 150 and sum(a.values()) == 633
+    assert sum(bm[k]["nc_cheaper"] for k in bm) == m["nc_cheaper"] and sum(bm[k]["no_level_reaches"] for k in bm) == m["no_level_reaches"]
+    assert m["cases_with_level"] == sum(bm[k]["nc_cheaper"] + bm[k]["fem_cheaper"] for k in bm)
+    check("nc.n", f"The {S['n_rows']} predictions are 33 stored predictions")
+    check("nc.alpha", f"The undamped step was admissible for {a['1.0']}\npredictions, a damped one for {a['0.5'] + a['0.25'] + a['0.125']} and none for {a['0.0']}; the repair never failed"
+          if S["repair_failed"] == 0 else "REPAIR FAILED")
+    check("nc.ratios", f"lowered the median error to {rm['rel_L2']:.2f}\nof the prediction's in displacement ($L^2$), {rm['rel_H1']:.2f} in $H^1$, {rm['energy']:.2f} in energy, "
+          f"{rm['stress_L2']:.2f} in stress and {rm['peak_vm']:.2f} in peak von Mises\nstress, but the stress error fell for only {S['stress_lower_share'] * 100:.0f}\\% of the predictions (90\\% predicted, refuted)")
+    check("nc.best", f"was below that of finite-element level 8 for {S['best_below_fem8_stress_share'] * 100:.0f}\\% of its {S['n_best']}\npredictions")
+    check("nc.cost", f"The step cost a median {S['cost_over_fem8_median']:.2f} of a level-8 solve and {S['cost_over_reference_median']:.2f} of the reference solve")
+    check("nc.matched", f"in {m['nc_cheaper']} of {m['cases_with_level']} (prediction, measure) pairs\n({m['share'] * 100:.0f}\\%): in displacement in {bm['rel_L2']['nc_cheaper']} pairs against {bm['rel_L2']['fem_cheaper']}, "
+          f"in stress in {bm['stress_L2']['nc_cheaper']} against {bm['stress_L2']['fem_cheaper']}; in a further {m['no_level_reaches']} pairs no level up to 8\nreached the corrected error "
+          f"({bm['rel_L2']['no_level_reaches']} in displacement, {bm['stress_L2']['no_level_reaches']} in stress)")
+    hn = row(N["hypotheses"])
+    check("nc.pred", f"{['Zero','One','Two','Three','Four','Five'][hn[1]]} of {['zero','one','two','three','four','five'][hn[0]]} predictions were confirmed\n(Fig.~\\ref{{fig:nc}})")
+    check("nc.reaction", f"The error of the reaction resultant rose to a median {rm['reaction']:.1f} times that of the prediction")
+    check("nc.reaction_bc", f"(median {S['ratio_median_vs_pred_bc']['reaction']:.2f} of the error of the prediction with supports imposed)")
+    U = RC["units"]; conv = [u for u in U if u["converged"]]; stuck = [u for u in U if u["stuck"]]
+    assert len(conv) + len(stuck) == len(U) and all(u["passes"] for u in conv) and all("ep5" in u["source"] for u in stuck)
+    from collections import Counter
+    assert max(Counter(u["class"] for u in U).values()) <= 2
+    ns = [len(u["steps"]) - 1 for u in conv]; fr = max(u["final_reaction"] for u in conv)
+    assert fr <= 2e-11
+    check("nc.rcheck", f"On the {len(U)} predictions with the largest\ncorrected reaction error (at most two per class), continuing Newton's method with the same damping brought the\n"
+          f"reaction error to at most $2\\times10^{{-11}}$ within {min(ns)} to {max(ns)} steps in the {len(conv)} cases that admitted a damped step; for the\nother {len(stuck)}, all from operators after 5 epochs")
+    check("app.pred.nc", "One Newton step after the operator (round NC) & %d & %d & %d & %d \\\\" % hn)
+    # QC
+    q = Q["summary"]; hq = row(Q["hypotheses"]); qh = q["conformal_qhat"]; d = q["descriptive"]
+    check("qc.full", f"Full$^*$ was within a factor of 2 of the true error for {q['full_W_R_pt_within'] * 100:.1f}\\% of\n{q['n_full_W_R_pt']:,} (prediction, quantity) pairs with $W$, $R$ and pt, "
+          f"and for {q['full_vm_within'] * 100:.1f}\\% of the {q['n_full_vm']} with vm; H8 for {q['H8_pt_within'] * 100:.1f}\\% of the\npoint displacements")
+    check("qc.cost", f"H8 cost a median {q['H8_cost_over_step_median']:.2f} of the Newton step, not the predicted third")
+    check("qc.conf", f"($\\hat q={qh['W']:.2f}$,\n{qh['R']:.2f} and {qh['pt']:.2f} for $W$, $R$ and pt) covered {q['conformal_test_coverage'] * 100:.1f}\\% of the {q['n_conformal_test']} pairs of classes F, G and H")
+    check("qc.pred", f"{['Zero','One','Two','Three','Four','Five','Six'][hq[1]]} of {['zero','one','two','three','four','five','six'][hq[0]]}\npredictions were confirmed")
+    assert abs(d["lin_R"]["ratio_median"] - 1) < 1e-4
+    check("qc.identity", f"so its {d['lin_R']['within_0.5_2'] * 100:.1f}\\% within a factor of 2 is no evidence; on the point\ndisplacement alone the prediction still holds ({d['lin_pt']['within_0.5_2'] * 100:.1f}\\%)")
+    assert d["lin_pt"]["within_0.5_2"] >= 0.8
+    check("app.pred.qc", "Error estimates for quantities of interest (round QC) & %d & %d & %d & %d \\\\" % hq)
+    # TS
+    c1, c3, s5 = (T["class_shift"][k] for k in ("rel_L2_0.01", "rel_L2_0.03", "stress_L2_0.05"))
+    assert T["alpha"] == T["delta"] == 0.1 and c1["n_cal"] == 300 and c1["n_test"] == 333
+    ht = row(T["hypotheses"])
+    check("ts.split", f"Calibrated on\nclasses B, D and E ({c1['n_cal']} predictions) and tested on F, G and H ({c1['n_test']})")
+    check("ts.3", f"at a displacement tolerance of 3\\% ({c3['test_risk']:.3f}; {c3['accept_share'] * 100:.0f}\\% accepted; mean cost {c3['cost_over_reference']:.2f} of always\nsolving) "
+          f"but not at 1\\% ({c1['test_risk']:.3f}; {c1['accept_share'] * 100:.0f}\\% accepted; cost {c1['cost_over_reference']:.2f}, not the predicted half)")
+    check("ts.random", f"On 200 random splits the risk at\n1\\% stayed below $\\alpha$ in {T['random_splits']['rel_L2_0.01']['share_risk_le_alpha'] * 100:.1f}\\%")
+    check("ts.raw", f"Always accepting the raw prediction had a risk of {c1['raw_operator_risk']:.2f} at 1\\%, always accepting\nthe corrected field {c1['nc_always_risk']:.2f}; "
+          f"at a stress tolerance of 5\\% the policy accepted only {s5['accept_share'] * 100:.0f}\\% (risk {s5['test_risk']:.2f})")
+    check("ts.pred", f"{['Zero','One','Two','Three','Four','Five'][ht[1]]} of {['zero','one','two','three','four','five'][ht[0]]}\npredictions were confirmed")
+    assert c1["reference_mean_s"] == c3["reference_mean_s"]
+    f1, f3 = c1["cost_mean_s"] / c1["oracle_fem_mean_s"], c3["cost_mean_s"] / c3["oracle_fem_mean_s"]
+    check("ts.oracle", f"cost {c1['oracle_fem_mean_s']:.2f}\\,s on average at 1\\% and {c3['oracle_fem_mean_s']:.2f}\\,s at\n3\\%, against {c1['cost_mean_s']:.1f} and {c3['cost_mean_s']:.1f}\\,s for the policy "
+          f"and {c1['reference_mean_s']:.1f}\\,s for the reference")
+    check("ts.factor", f"but the factor of {f1:.0f} to {f3:.0f} shows")
+    check("app.pred.ts", "Certified trust or solve (round TS) & %d & %d & %d & %d \\\\" % ht)
+    # discussion
+    lo, hi = 1 / rm["stress_L2"], 1 / rm["energy"]
+    check("disc.nc", f"lowers the median errors {lo:.1f} to {hi:.0f} times, depending on the measure, and yields\nestimates of quantities of interest within a factor of 2 in "
+          f"{round((q['full_W_R_pt_within'] * q['n_full_W_R_pt'] + q['full_vm_within'] * q['n_full_vm']) / (q['n_full_W_R_pt'] + q['n_full_vm']) * 100)}\\% of the cases")
+    check("disc.nc2", f"it is cheaper than a coarse finite-element solve in only {m['share'] * 100:.0f}\\% of the cases, and a certified trust-or-solve\npolicy costs {f1:.0f} to {f3:.0f} times more than the right coarse level")
+
+
+for f in (memory, ng, memory_table, platform, fe_counts, fem, solvers, kinn, no_hand, no_more, mms, v4, bs, abstract_rest, ph2, ar, ar2, ws, lp_bsa, nc_qc_ts, ws2):
     f()
 
 if __name__ == "__main__":

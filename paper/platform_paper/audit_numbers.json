@@ -901,25 +901,25 @@
  },
  {
   "id": "app.pred.total",
-  "expected_text": "Total & 160 & 108 & 48 & 4 \\\\",
+  "expected_text": "Total & 176 & 120 & 52 & 4 \\\\",
   "ok": true,
-  "note": "29 rows"
+  "note": "32 rows"
  },
  {
   "id": "app.pred.text",
-  "expected_text": "summarises the 160 predictions scored so far",
+  "expected_text": "summarises the 176 predictions scored so far",
   "ok": true,
   "note": ""
  },
  {
   "id": "intro.pred",
-  "expected_text": "Of 160 predictions scored so far, 108 were confirmed, 48 refuted\nand 4 are inconclusive",
+  "expected_text": "Of 176 predictions scored so far, 120 were confirmed, 52 refuted\nand 4 are inconclusive",
   "ok": true,
   "note": ""
  },
  {
   "id": "abs.pred",
-  "expected_text": "all 160 pre-registered predictions scored so far are reported",
+  "expected_text": "all 176 pre-registered predictions scored so far are reported",
   "ok": true,
   "note": ""
  },
@@ -1212,6 +1212,168 @@
   "note": ""
  },
  {
+  "id": "nc.n",
+  "expected_text": "The 633 predictions are 33 stored predictions",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "nc.alpha",
+  "expected_text": "The undamped step was admissible for 396\npredictions, a damped one for 221 and none for 16; the repair never failed",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "nc.ratios",
+  "expected_text": "lowered the median error to 0.18\nof the prediction's in displacement ($L^2$), 0.17 in $H^1$, 0.08 in energy, 0.40 in stress and 0.19 in peak von Mises\nstress, but the stress error fell for only 82\\% of the predictions (90\\% predicted, refuted)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "nc.best",
+  "expected_text": "was below that of finite-element level 8 for 37\\% of its 150\npredictions",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "nc.cost",
+  "expected_text": "The step cost a median 0.90 of a level-8 solve and 0.10 of the reference solve",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "nc.matched",
+  "expected_text": "in 117 of 385 (prediction, measure) pairs\n(30\\%): in displacement in 59 pairs against 45, in stress in 10 against 85; in a further 215 pairs no level up to 8\nreached the corrected error (46 in displacement, 55 in stress)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "nc.pred",
+  "expected_text": "Four of five predictions were confirmed\n(Fig.~\\ref{fig:nc})",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "nc.reaction",
+  "expected_text": "The error of the reaction resultant rose to a median 4.3 times that of the prediction",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "nc.reaction_bc",
+  "expected_text": "(median 0.39 of the error of the prediction with supports imposed)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "nc.rcheck",
+  "expected_text": "On the 12 predictions with the largest\ncorrected reaction error (at most two per class), continuing Newton's method with the same damping brought the\nreaction error to at most $2\\times10^{-11}$ within 6 to 16 steps in the 6 cases that admitted a damped step; for the\nother 6, all from operators after 5 epochs",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "app.pred.nc",
+  "expected_text": "One Newton step after the operator (round NC) & 5 & 4 & 1 & 0 \\\\",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "qc.full",
+  "expected_text": "Full$^*$ was within a factor of 2 of the true error for 84.9\\% of\n1,898 (prediction, quantity) pairs with $W$, $R$ and pt, and for 85.3\\% of the 633 with vm; H8 for 83.5\\% of the\npoint displacements",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "qc.cost",
+  "expected_text": "H8 cost a median 0.38 of the Newton step, not the predicted third",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "qc.conf",
+  "expected_text": "($\\hat q=1.02$,\n1.15 and 1.51 for $W$, $R$ and pt) covered 89.7\\% of the 998 pairs of classes F, G and H",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "qc.pred",
+  "expected_text": "Five of six\npredictions were confirmed",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "qc.identity",
+  "expected_text": "so its 99.8\\% within a factor of 2 is no evidence; on the point\ndisplacement alone the prediction still holds (86.4\\%)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "app.pred.qc",
+  "expected_text": "Error estimates for quantities of interest (round QC) & 6 & 5 & 1 & 0 \\\\",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ts.split",
+  "expected_text": "Calibrated on\nclasses B, D and E (300 predictions) and tested on F, G and H (333)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ts.3",
+  "expected_text": "at a displacement tolerance of 3\\% (0.066; 71\\% accepted; mean cost 0.40 of always\nsolving) but not at 1\\% (0.111; 60\\% accepted; cost 0.54, not the predicted half)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ts.random",
+  "expected_text": "On 200 random splits the risk at\n1\\% stayed below $\\alpha$ in 95.5\\%",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ts.raw",
+  "expected_text": "Always accepting the raw prediction had a risk of 0.78 at 1\\%, always accepting\nthe corrected field 0.41; at a stress tolerance of 5\\% the policy accepted only 28\\% (risk 0.13)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ts.pred",
+  "expected_text": "Three of five\npredictions were confirmed",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ts.oracle",
+  "expected_text": "cost 0.32\\,s on average at 1\\% and 0.19\\,s at\n3\\%, against 3.6 and 2.7\\,s for the policy and 6.7\\,s for the reference",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ts.factor",
+  "expected_text": "but the factor of 11 to 14 shows",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "app.pred.ts",
+  "expected_text": "Certified trust or solve (round TS) & 5 & 3 & 2 & 0 \\\\",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "disc.nc",
+  "expected_text": "lowers the median errors 2.5 to 12 times, depending on the measure, and yields\nestimates of quantities of interest within a factor of 2 in 85\\% of the cases",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "disc.nc2",
+  "expected_text": "it is cheaper than a coarse finite-element solve in only 30\\% of the cases, and a certified trust-or-solve\npolicy costs 11 to 14 times more than the right coarse level",
+  "ok": true,
+  "note": ""
+ },
+ {
   "id": "ws2.pfem",
   "expected_text": "Newton iterations of 4.90 against 1.34 (neo-Hookean beam) and 8.38 against 1.55 (Cook's membrane)",
   "ok": true,
@@ -1263,6 +1425,6 @@
   "id": "disc.refuted",
   "expected_text": "30\\% of all\npredictions were refuted",
   "ok": true,
-  "note": "['Total ', ' 160 ', ' 108 ', ' 48 ', ' 4 ']"
+  "note": "['Total ', ' 176 ', ' 120 ', ' 52 ', ' 4 ']"
  }
 ]
