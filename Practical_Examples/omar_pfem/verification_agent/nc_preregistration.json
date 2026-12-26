@@ -1,0 +1,41 @@
+{
+ "round": "NC",
+ "purpose": "Is the operator + one Newton step a better and cheaper answer than the operator alone, and than coarse FEM at the same cost, in every platform measure including stress?",
+ "frozen_utc": "2026-12-26T21:27:05Z",
+ "code": {
+  "round_ncqc.py_sha256": "dde5af8f2baee52e0dcf8bfc32a3096d69b5b38e795b660ef4a4e3db961ff61e",
+  "round_ncqc_score.py_sha256": "233a2545d4c60b4740271fd7428ecd3fed4d5993db4ad4977d72cde7251363d8"
+ },
+ "seen_before_freezing": "One prototype (H test 0, CPU DeepONet epoch 200) and a smoke test through round_ncqc.unit on 6 predictions (G paper movie l2 #0; H epoch 5 #0, #1; F epoch 200 #0; E epoch 20 #0; D epoch 80 #0) and an earlier version of B epoch 200 #0. NC stress_L2 raw -> corrected: G 0.547->0.142, H5#0 1.158->1.751, H5#1 1.837->1.640, F 0.269->0.141, E 0.351->0.064, D 0.303->0.045 (B 0.201->0.044); the undamped step inverted elements in 3 of 6 (G, H5#0, F; alpha 0.5 there). Step cost 0.35-1.63 s against FEM level 8 0.6-1.2 s. QoI estimates: 'full' within 15% of the true error for W and pt where the step is admissible, R off by up to 13%; the level-8 adjoint estimate of pt within 20% on the 4 good predictions, of W and R off by a factor 1.5-3. These 7 predictions stay in the scored set. The damping, the full* fallback and the QoI set were fixed after this smoke test and before any further run.",
+ "predictions_set": "the 633 predictions of round CE (round_ce.sources(): 33 stored G paper predictions and CPU DeepONets of B, D, E, F, G, H at epochs 5, 20, 80, 200, 25 test samples each)",
+ "probabilities": "each prediction carries the probability (0.5-1) that it is confirmed (round CB; base rates at freezing: 0.59 for predictions of True, 0.76 for predictions of False)",
+ "timing": "every time measured in the same process on this 4-core machine, one unit at a time (--workers 1): the NC step (repair + assembly + solve + damping check), the FEM levels 2-8 and the reference solve re-timed per test sample with the production step fallback",
+ "scoring": "round_ncqc_score.py; requires 633 unit files, otherwise STOP (no verdicts)",
+ "hypotheses": {
+  "NC1": {
+   "statement": "For at least 90% of the 633 predictions the NC field has a lower stress_L2 error than the raw operator prediction (a failed repair counts as not lower).",
+   "prediction": true,
+   "p": 0.6
+  },
+  "NC2": {
+   "statement": "The median ratio corrected / raw stress_L2 over the corrected predictions is at most 1/3.",
+   "prediction": false,
+   "p": 0.55
+  },
+  "NC3": {
+   "statement": "For the best operator (CPU DeepONet, epoch 200; 150 predictions) the NC stress_L2 error is below the FEM level-8 stress_L2 error (exact evaluation, round QA) of the same test sample in at least 50% of the predictions.",
+   "prediction": false,
+   "p": 0.8
+  },
+  "NC4": {
+   "statement": "The median cost of the NC step is at most the cost of the full FEM level-8 solve of the same sample.",
+   "prediction": true,
+   "p": 0.6
+  },
+  "NC5": {
+   "statement": "Matched cost, best operator, measures rel_L2, rel_H1, energy, stress_L2: among the (prediction, measure) pairs for which some FEM level 2-8 reaches the NC error, the NC step is cheaper than the cheapest such level in at least 50%.",
+   "prediction": false,
+   "p": 0.65
+  }
+ }
+}

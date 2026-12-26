@@ -1,0 +1,48 @@
+{
+ "round": "QC",
+ "purpose": "Goal-oriented (dual-weighted residual) error estimates for quantities of interest of operator predictions, without the reference (Professor Rabczuk's direction A2).",
+ "frozen_utc": "2026-12-26T21:27:05Z",
+ "code": {
+  "round_ncqc.py_sha256": "dde5af8f2baee52e0dcf8bfc32a3096d69b5b38e795b660ef4a4e3db961ff61e",
+  "round_ncqc_score.py_sha256": "233a2545d4c60b4740271fd7428ecd3fed4d5993db4ad4977d72cde7251363d8"
+ },
+ "seen_before_freezing": "One prototype (H test 0, CPU DeepONet epoch 200) and a smoke test through round_ncqc.unit on 6 predictions (G paper movie l2 #0; H epoch 5 #0, #1; F epoch 200 #0; E epoch 20 #0; D epoch 80 #0) and an earlier version of B epoch 200 #0. NC stress_L2 raw -> corrected: G 0.547->0.142, H5#0 1.158->1.751, H5#1 1.837->1.640, F 0.269->0.141, E 0.351->0.064, D 0.303->0.045 (B 0.201->0.044); the undamped step inverted elements in 3 of 6 (G, H5#0, F; alpha 0.5 there). Step cost 0.35-1.63 s against FEM level 8 0.6-1.2 s. QoI estimates: 'full' within 15% of the true error for W and pt where the step is admissible, R off by up to 13%; the level-8 adjoint estimate of pt within 20% on the 4 good predictions, of W and R off by a factor 1.5-3. These 7 predictions stay in the scored set. The damping, the full* fallback and the QoI set were fixed after this smoke test and before any further run.",
+ "predictions_set": "the 633 predictions of round CE (round_ce.sources(): 33 stored G paper predictions and CPU DeepONets of B, D, E, F, G, H at epochs 5, 20, 80, 200, 25 test samples each)",
+ "probabilities": "each prediction carries the probability (0.5-1) that it is confirmed (round CB; base rates at freezing: 0.59 for predictions of True, 0.76 for predictions of False)",
+ "timing": "every time measured in the same process on this 4-core machine, one unit at a time (--workers 1): the NC step (repair + assembly + solve + damping check), the FEM levels 2-8 and the reference solve re-timed per test sample with the production step fallback",
+ "scoring": "round_ncqc_score.py; requires 633 unit files, otherwise STOP (no verdicts)",
+ "estimates": "round_ncqc.py docstring: full*, full, lin, H4, H8; QoIs W, R, pt, vm",
+ "rules": "effectivity = estimate / true error; pairs with |true error| < 1e-5 |J(u_ref)| left out and counted; a missing or non-finite estimate counts as outside every interval; conformal: calibration classes B, D, E, test classes F, G, H, alpha 0.1, score |true| / |full*| per QoI, finite-sample quantile",
+ "hypotheses": {
+  "QC1": {
+   "statement": "full* lies within [0.5, 2] of the true error for at least 80% of the (prediction, QoI) pairs with QoI W, R, pt.",
+   "prediction": true,
+   "p": 0.6
+  },
+  "QC2": {
+   "statement": "full* lies within [0.5, 2] of the true error of the local von Mises QoI vm for at least 70% of the predictions.",
+   "prediction": true,
+   "p": 0.55
+  },
+  "QC3": {
+   "statement": "The first-order estimate lin (= the dual-weighted residual with the fine adjoint) lies within [0.5, 2] of the true error for at least 80% of the pairs with QoI R, pt.",
+   "prediction": true,
+   "p": 0.55
+  },
+  "QC4": {
+   "statement": "The coarse-adjoint estimate H8 of the point displacement pt lies within [0.5, 2] of the true error for at least 70% of the predictions.",
+   "prediction": true,
+   "p": 0.55
+  },
+  "QC5": {
+   "statement": "The median cost of H8 (coarse mesh + adjoint + fine residual) is at most 1/3 of the Newton step's cost without repair.",
+   "prediction": true,
+   "p": 0.6
+  },
+  "QC6": {
+   "statement": "Conformal bound |true| <= qhat |full*| calibrated on B, D, E covers at least 85% of the pairs (W, R, pt) of F, G, H.",
+   "prediction": true,
+   "p": 0.6
+  }
+ }
+}
