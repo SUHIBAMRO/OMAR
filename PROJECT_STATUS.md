@@ -27697,3 +27697,40 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   costs, MF label fidelity / multi-fidelity, AL certificate-driven active learning, AP a-priori operator predictor
   (needs NB results), GG one operator for 400 geometries (GPU), paper framing table, WINO claims (only if Omar
   chooses). Nothing started; Omar chooses.
+
+- 2026-12-26 21:20-22:00 Omar: "do them all" (all nine proposals). Each round pre-registered (with p per prediction)
+  before it ran; smoke-test numbers listed in seen_before_freezing; new files only, no shared module changed.
+  * NC + QC (round_ncqc.py, round_ncqc_score.py; nc_/qc_preregistration.json frozen 21:27:05Z): the 633 CE predictions;
+    supports imposed, AR2 repair, one Newton step damped (alpha 1, 1/2, 1/4, 1/8: first with det F>0 at the reference
+    quadrature points), evaluated by no_qoi on the reference mesh; re-timed FEM levels 2-8 + reference per test sample
+    (ncqc_runs/_timing). QC: DWR estimates for W, R, point displacement, local von Mises (disk 0.05a around the vm
+    maximum): full, lin (fine adjoint), full*, coarse adjoint H4/H8. Smoke (7 predictions): undamped step inverted
+    elements in 3 of 6 -> damping and full* added before freezing (disclosed). RUNNING locally since 21:28
+    (240/633 at 22:00; workers 1 for timing fairness; log scratchpad ncqc_run.log). NC1-NC5, QC1-QC6.
+    Partial look (238 rows, not a result): the step lowers rel_L2 (median ratio 0.14), H1, energy, stress (0.29);
+    the reaction error rises vs the raw prediction (median x4) but falls vs the start of the step (supports imposed:
+    ep200 0.13 raw -> 0.33 imposed -> 0.145 corrected). TO CHECK after the run (CPU free): reaction after 2-3 Newton
+    steps must go to ~0 (else a bug in the evaluation path).
+  * TS (round_ts.py, ts_preregistration.json frozen 21:30:20Z): Learn-then-Test (binomial p-values, fixed sequence)
+    over 81 thresholds on eta; accept the NC field if eta <= lambda-hat else reference solve; class shift (cal B,D,E ->
+    test F,G,H) + 200 random splits; alpha = delta = 0.1; rel_L2 1%/3%, stress 5%/10%. Scored after NC.
+  * AP (round_ap.py, ap_preregistration.json frozen 21:35:52Z): ridge on 13 class features, LOO + jackknife+;
+    final needs >= 150 DeepONet n=1000 classes (NB fetch). Interim (ap_score_interim.json, INCONCLUSIVE verdicts):
+    DeepONet n=1000 LOO R2 0.66 (59 classes), FiLM n=1000 0.34 (44). Figure figures/ap/predicted_vs_true (looked at).
+  * GG (round_gg.py, gg_preregistration.json frozen 21:44:10Z, amended 21:50Z before any run: nvidia-smi log format
+    only): one Transolver-FiLM on 350 NB classes x 60 samples, class-agnostic inputs; seen 50 / zero-shot 50 /
+    fine-tune 100 / scratch 100. Bundle transfer/round_GG.tar.gz md5 e9e922f5..., go.sh 73993a0e (gg in status,
+    gg_runs in fetch), guide transfer/round_GG.md (commit 75c184fc). Worst case ~16 GPU-h, resumable.
+    WAITS FOR OMAR: upload + precheck; bsub only with his OK (competes with the NB GPU tasks; recommended after NB).
+  * MF (round_mf.py) and AL (round_al.py): code committed, NOT yet frozen; smoke + freeze + run after NC (CPU).
+  * WS: the new warm-start round was dropped. Rounds WS/WS2 (25 Dec) already answer it with a stronger cold
+    baseline. round_ws.py of 25 Dec had been overwritten by mistake in c82a2e76 and was restored (29552b54; outputs
+    ws_runs/ws_score.json untouched).
+  * Paper (3107cba3): Table tab:fair (McGreivy & Hakim NMI 6 (2024) 1256-1269: rules 1-2, recommendations 1-3,
+    negative results / pre-registration -> where the study meets each); WINO cited (Zhu, Wang, Zhang, Rabczuk,
+    CMAME 463 (2027) 119356, Crossref-checked) in related work and next to round WS (2.44 +- 1.09 s cold with 4 load
+    increments vs 0.47 +- 0.16 s warm, quoted verbatim from arXiv:2605.24651 v3 Sec. 3.1.1). Audit 201/201.
+  * Figures module round_agent2_figures.py (round_figures nc|qc|ts|ap|mf|al|gg), tested on partial NC data
+    (partial figures deleted; drawn again from the final results).
+  NEXT: NC/QC finish -> score NC/QC + TS -> figures (+ NC case study) -> reaction check -> MF/AL smoke, freeze, run
+  -> report + paper paragraphs (numbers by script). Omar: GG upload + precheck, LP/NB status.
