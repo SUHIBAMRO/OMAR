@@ -34,8 +34,13 @@ def collect():
         S = d["summary"]
         out["CF"] = {**_verdicts(d),
                      "acc_miss_all": {k: round(v["all"]["acc_miss"], 4) for k, v in S.items()},
-                     "over_conservative_all": {k: round(v["all"]["over_conservative_of_feasible"], 4) for k, v in S.items()},
+                     "over_conservative_of_feasible": {k: round(v["all"]["over_conservative_of_feasible"], 4) for k, v in S.items()},
                      "n_decisions": S["improved"]["all"]["n"]}
+        r = _j("cf_result.json")
+        if r:
+            R = r["rows"]
+            out["CF"]["miss_all_nb_definition"] = {   # accuracy miss + '>8' although feasible, over all decisions
+                k: round(sum(x[k + "_acc_miss"] or x[k + "_over"] for x in R) / len(R), 4) for k in S}
     d = _j("ce_score.json")
     if d:
         s = d["summary"]

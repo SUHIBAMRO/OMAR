@@ -96,6 +96,7 @@ def cf():
     ax[1].set_ylabel("'>8' although a coarse\nlevel meets it (% of feasible)")
     ax[1].set_xticks(x)
     ax[1].set_xticklabels(lab, fontsize=8)
+    ax[0].set_ylim(0, ax[0].get_ylim()[1] * 1.3)
     ax[0].legend(loc="upper left", fontsize=8, ncol=3)
     a = S["conformal_0.1"]["all"]
     rows = json.load(open(os.path.join(HERE, "cf_result.json")))["rows"]

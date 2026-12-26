@@ -21,6 +21,68 @@
    "direction": 0.6929
   }
  },
+ "CF": {
+  "verdicts": {
+   "CF1": "TRUE",
+   "CF2": "TRUE",
+   "CF3": "FALSE",
+   "CF4": "TRUE",
+   "CF5": "TRUE"
+  },
+  "confirmed": "4 of 5",
+  "acc_miss_all": {
+   "improved": 0.0137,
+   "conformal_0.1": 0.0888,
+   "conformal_0.05": 0.0461
+  },
+  "over_conservative_of_feasible": {
+   "improved": 0.0769,
+   "conformal_0.1": 0.0252,
+   "conformal_0.05": 0.0477
+  },
+  "n_decisions": 48984,
+  "miss_all_nb_definition": {
+   "improved": 0.0492,
+   "conformal_0.1": 0.1004,
+   "conformal_0.05": 0.0682
+  }
+ },
+ "CE": {
+  "verdicts": {
+   "CE1": "TRUE",
+   "CE2": "TRUE",
+   "CE3": "FALSE",
+   "CE4": "TRUE",
+   "CE5": "TRUE"
+  },
+  "confirmed": "4 of 5",
+  "n": 633,
+  "n_finite": 633,
+  "inverted": 4,
+  "effectivity_median": 1.1027,
+  "effectivity_p5": 0.7198,
+  "effectivity_p95": 2.2527,
+  "within_0.5_2": 0.921,
+  "spearman": 0.9116,
+  "cost_ratio_median": 0.033,
+  "cost_ratio_max": 0.1164,
+  "decisions": {
+   "0.01": {
+    "accepted": 19,
+    "false_accepts": 0,
+    "good_rejected": 11,
+    "good": 25
+   },
+   "0.03": {
+    "accepted": 148,
+    "false_accepts": 3,
+    "good_rejected": 19,
+    "good": 161
+   }
+  },
+  "reference_self_eta_max": 0.0,
+  "corrected_error_median": 0.0256
+ },
  "ST": {
   "verdicts": {
    "ST1": "FALSE",
@@ -76,7 +138,5 @@
   },
   "note": "INTERIM: descriptive only, not all classes have run; no verdicts."
  },
- "CF": "pending",
- "CE": "pending",
  "ST_exact_post_hoc": "pending"
 }
