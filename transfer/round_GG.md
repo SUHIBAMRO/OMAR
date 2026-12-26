@@ -1,6 +1,7 @@
 # Round GG: one neural operator for many geometries (GPU, one job)
 
-Pre-registered in `gg_preregistration.json` (5 hypotheses, frozen 26 Dec 21:44 UTC, before any GPU run).
+Pre-registered in `gg_preregistration.json` (5 hypotheses, frozen 26 Dec 21:44 UTC, before any GPU run; amended
+21:50 UTC before any run: only the format of the nvidia-smi log).
 New files only: `round_gg.py`, `gg_preregistration.json`, `gg_job.sh`, plus a new `go.sh` (adds `gg` to `status` and
 `gg_runs` to `fetch`). No module used by the running jobs (NB, LP, VB, BSA) is changed or shipped.
 GG reads the round-NB data already on the cluster: `no_runs/<class>/train1000.npz` and `test200.npz` of the 400 NB
@@ -33,17 +34,17 @@ GG competes for GPUs with the NB tasks still pending. Choose one of these:
 
 Laptop, PowerShell. This downloads both files, checks both md5s, and uploads only if both are right:
 
-    cd $HOME\Downloads; $u='https://github.com/suhibamro/omar/raw/c82a2e761477563fd52caf181e7a7454e707d811/transfer'; Invoke-WebRequest "$u/round_GG.tar.gz" -OutFile round_GG.tar.gz; Invoke-WebRequest "$u/go.sh" -OutFile go.sh; $a=(Get-FileHash round_GG.tar.gz -Algorithm MD5).Hash; $b=(Get-FileHash go.sh -Algorithm MD5).Hash; "$a $b"; if ($a -eq '585AA20E8D4539D5272E79FEFFEBF9DE' -and $b -eq '73993A0E5FF37E2576C99B842B46B58D') { scp -O round_GG.tar.gz go.sh gole3157@cslogin.tu-ilmenau.de:~/ } else { 'MD5 WRONG - nothing uploaded' }
+    cd $HOME\Downloads; $u='https://github.com/suhibamro/omar/raw/75c184fcb34e833f3fe38b4845ae0cad3414b034/transfer'; Invoke-WebRequest "$u/round_GG.tar.gz" -OutFile round_GG.tar.gz; Invoke-WebRequest "$u/go.sh" -OutFile go.sh; $a=(Get-FileHash round_GG.tar.gz -Algorithm MD5).Hash; $b=(Get-FileHash go.sh -Algorithm MD5).Hash; "$a $b"; if ($a -eq 'E9E922F51808EBD4BAABBECF4F1C45C3' -and $b -eq '73993A0E5FF37E2576C99B842B46B58D') { scp -O round_GG.tar.gz go.sh gole3157@cslogin.tu-ilmenau.de:~/ } else { 'MD5 WRONG - nothing uploaded' }
 
 Cluster, read-only. This unpacks, checks 5 md5s, then runs the precheck. The precheck checks:
 - the data of all 400 classes;
 - the source of the five no_zoo functions GG uses;
 - the NB class lists.
 
-    cd ~/OMAR_z && tar xzf ~/round_GG.tar.gz && cd Practical_Examples/omar_pfem/verification_agent && S=$(md5sum ../../gg_job.sh round_gg.py gg_preregistration.json nb_preregistration.json ~/go.sh | cut -c1-8 | tr "\n" " "); echo "$S"; if [ "$S" = "6618c520 d0f5202f 4dab7330 415c9249 73993a0e " ]; then cd ~/OMAR_z/Practical_Examples && ~/miniconda3/envs/omar/bin/python -m omar_pfem.verification_agent.round_gg precheck; else echo "STOP: md5 differs, nothing done"; fi
+    cd ~/OMAR_z && tar xzf ~/round_GG.tar.gz && cd Practical_Examples/omar_pfem/verification_agent && S=$(md5sum ../../gg_job.sh round_gg.py gg_preregistration.json nb_preregistration.json ~/go.sh | cut -c1-8 | tr "\n" " "); echo "$S"; if [ "$S" = "3ca3fdaa d0f5202f 33ab82c9 415c9249 73993a0e " ]; then cd ~/OMAR_z/Practical_Examples && ~/miniconda3/envs/omar/bin/python -m omar_pfem.verification_agent.round_gg precheck; else echo "STOP: md5 differs, nothing done"; fi
 
 Expected output:
-- `6618c520 d0f5202f 4dab7330 415c9249 73993a0e`
+- `3ca3fdaa d0f5202f 33ab82c9 415c9249 73993a0e`
 - `train classes 350, held-out 50, seen-eval 50; problems 0`
 - a line with the node counts and the memory estimate
 - `ALL PRESENT`
@@ -76,5 +77,5 @@ All of these were run through the same entry points as the job:
 - GPU speed, GPU memory and the real NB data were not available here.
 - The precheck covers the data. A missing CUDA device leads to exit 3 and a requeue.
 - A diverged loss stops with a message naming the stage and epoch.
-- `nvidia-smi` writes `gg_runs/nvidia_smi.csv`. From it, `round_figures gg` will draw the GPU utilisation and
-  memory, and the training curves come from `pretrain.json`.
+- `nvidia-smi` writes `gg_runs/nvidia_smi.csv` every 10 s, in the format read by `round_figures gpu`
+  (utilisation, memory, power). The training curves come from `pretrain.json`.
