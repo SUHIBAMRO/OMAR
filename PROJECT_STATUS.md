@@ -27744,3 +27744,8 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   classes, 200 still required there), amendment 22:06:58Z before any run, tested on stand-in data (4 cases) and the
   combined line on 4 paths (incl. old tarball -> STOP). New bundle md5 48179481..., commit 3605e4e0; guide section
   "Second upload". Median 7,214 nodes per sample (max 18,231), pooled set about 12.2 GB host memory (cluster precheck).
+- 2026-12-26 22:33 UTC GG SUBMITTED (Omar, makalu48): second precheck "problems 0 ... ALL PRESENT" (md5 3ca3fdaa
+  d026085b 47863f3a 415c9249 73993a0e), Job <3741916> BatchGPU. Expected in gg.3741916.out once RUN: the precheck
+  again (ALL PRESENT), "pretrain: 21000 samples of 350 classes loaded in ... s", then "pretrain epoch k/30: loss ...
+  (... s)" (worst case ~10 min per epoch from the 28.8 ms/sample-step bound). NEXT: go.sh status (line gg) + first
+  lines; if an epoch takes > 25 min, the 24 h limit is reached before the end -> resubmit the same line (resumes).
