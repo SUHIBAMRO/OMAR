@@ -1,0 +1,62 @@
+{
+ "note": "26 Dec 22:50 UTC: the cloud container restarted at about 22:34 (sessions are paused when idle); the NC/QC run stopped after 314 units (last file 22:12:14, no unit half-written). Before resuming, three cached samples were re-timed with the same code path (round_ncqc._solve_level, without the cache) to check that the machine type did not change: values are (cached seconds, seconds now, ratio). D matches within 2%, E within 10%; B differs up to 32% (B was timed first, while other local tests ran concurrently) -> same machine type; run-to-run timing noise of about 10-30% on this shared VM is part of the cost comparison's uncertainty.",
+ "rows": [
+  {
+   "class": "B_nh_cook",
+   "i": 0,
+   "fem4": [
+    0.2957586939999146,
+    0.3458734540000705,
+    1.169444756880656
+   ],
+   "fem8": [
+    0.7802900440001395,
+    0.7072915180000336,
+    0.9064469339812661
+   ],
+   "reference": [
+    8.387561082000047,
+    5.721163912999941,
+    0.6821010132823625
+   ]
+  },
+  {
+   "class": "D_nh_two_holes",
+   "i": 3,
+   "fem4": [
+    0.42190141600008246,
+    0.432131021000032,
+    1.024246434384917
+   ],
+   "fem8": [
+    1.1440647920001084,
+    1.1535637529999576,
+    1.0083028173458977
+   ],
+   "reference": [
+    4.101507832999914,
+    4.156873846999929,
+    1.013498941426992
+   ]
+  },
+  {
+   "class": "E_nh_square_hole",
+   "i": 0,
+   "fem4": [
+    0.41392944100016393,
+    0.39850830099999257,
+    0.9627445200251769
+   ],
+   "fem8": [
+    1.320170934000089,
+    1.1879737589999877,
+    0.8998635922095735
+   ],
+   "reference": [
+    14.746910249000393,
+    13.457744545999958,
+    0.9125806232469733
+   ]
+  }
+ ]
+}

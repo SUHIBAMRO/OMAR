@@ -802,7 +802,33 @@ def ws2():
     check("disc.refuted", f"{int(tot[3]) / int(tot[1]) * 100:.0f}\\% of all\npredictions were refuted", f"{tot}")
 
 
-for f in (memory, ng, memory_table, platform, fe_counts, fem, solvers, kinn, no_hand, no_more, mms, v4, bs, abstract_rest, ph2, ar, ar2, ws, ws2):
+def lp_bsa():
+    """Round LP (lp_score.json, post hoc lp_posthoc.json) and round BSA (bsa_score.json), added 27 Dec."""
+    L, P, B = J("lp_score.json"), J("lp_posthoc.json"), J("bsa_score.json")
+    lim = sum(v.get("limited", 0) for v in L["excluded"].values())
+    check("lp.intro", f"The {L['excluded_done']} classes without a verified reference were run again with a robust")
+    check("lp.control", f"together with {L['control_done']} verified classes as controls. All {L['control_same_reference']} controls were\nrecovered with the same reference")
+    check("lp.solver", f"Of the {L['solver_failures']} classes excluded for an inverted element or a Newton failure, {L['solver_recovered']} was\nrecovered; in {lim} the load path")
+    check("lp.noref", f"None of the {L['no_reference_classes']} classes without an adequate reference gained one" if L["no_reference_recovered"] == 0 else "NO-REF CHANGED")
+    h = L["hypotheses"]; c = sum(bool(v["prediction_confirmed"]) for v in h.values()); i = sum(v["verdict"] == "INCONCLUSIVE" for v in h.values())
+    check("lp.pred", f"({c} of {len(h)} predictions confirmed). Post")
+    by = P["by_level"]; bl = P["both_levels_same_point"]
+    assert P["limited_classes"] == lim and sum(v for k, v in P["by_level_and_singular_corner"].items() if k.endswith("True")) == lim
+    check("lp.posthoc", f"all {lim} have a singular corner; {by.get('2n only', 0)} lose stability only on the finer of the two meshes and {by.get('both', 0)} on both, none\nonly on the coarser" if by.get("n only", 0) == 0 else "N-ONLY CHANGED")
+    check("lp.load", f"lower load in {bl['share_2n_lower'] * 100:.0f}\\% of the points (median load\nfraction {bl['lam_ok_2n_median']:.2f} against {bl['lam_ok_n_median']:.2f})")
+    check("app.pred.lp", "Robust load path, excluded classes (round LP) & %d & %d & %d & %d \\\\" % (len(h), c, len(h) - c - i, i))
+    hb = B["hypotheses"]; cb = sum(bool(v["prediction_confirmed"]) for v in hb.values()); ib = sum(v["verdict"] == "INCONCLUSIVE" for v in hb.values())
+    import numpy as np
+    r = np.array(list(B["ratio_a100_over_h100"].values()))
+    n2, d2 = map(int, hb["BA2_same_best_batch"]["count"].split("/"))
+    n4, d4 = map(int, hb["BA4_bs1_replicates"]["count"].split("/")); n5, d5 = map(int, hb["BA5_bs2_replicates"]["count"].split("/"))
+    n3, d3 = map(int, hb["BA3_error_reproducible"]["count"].split("/"))
+    assert (n4, d4) == (n5, d5) and d3 == len(r) == B["usable_models"] and n3 == int(np.sum(np.abs(r - 1) <= 0.1))
+    check("bsa.text", f"Repeated on A100 GPUs (round BSA, {B['usable_models']} models), the most accurate batch at equal steps was the\nsame as on the H100 in {n2} of {d2} cases and the two batch findings above held in {n4} of {d4} cases each, but only {n3} of the\n{d3} errors were within 10\\% of the H100 run of the same model (ratio {r.min():.2f}--{r.max():.2f}, median {np.median(r):.2f}; {cb} of {len(hb)} predictions\nconfirmed)")
+    check("app.pred.bsa", "Batch size on A100 GPUs (round BSA) & %d & %d & %d & %d \\\\" % (len(hb), cb, len(hb) - cb - ib, ib))
+
+
+for f in (memory, ng, memory_table, platform, fe_counts, fem, solvers, kinn, no_hand, no_more, mms, v4, bs, abstract_rest, ph2, ar, ar2, ws, lp_bsa, ws2):
     f()
 
 if __name__ == "__main__":

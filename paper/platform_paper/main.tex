@@ -67,7 +67,7 @@ to $7\times10^{-6}$--$2\times10^{-4}$ in 2D, while the operators do not generali
 samples when the solution family has seven to eleven parameters. Physics-informed training remains far slower:
 the fastest Kolmogorov-Arnold-informed network was 370 to 42,000 times slower than the finite-element solver at
 every accuracy it reached. The evaluation follows the group standard for neural-operator papers; its status is
-reported item by item, and all 150 pre-registered predictions scored so far are reported with their outcome.
+reported item by item, and all 160 pre-registered predictions scored so far are reported with their outcome.
 \end{abstract}
 
 \begin{keyword}
@@ -112,7 +112,7 @@ geometry (Section~\ref{sec:res-mms});
 \item an item-by-item assessment against the group standard (Section~\ref{sec:res-standard}).
 \end{enumerate}
 All predictions were registered with a time stamp before the data of the corresponding study existed; changes
-after a result was seen are labelled post hoc. Of 150 predictions scored so far, 100 were confirmed, 46 refuted
+after a result was seen are labelled post hoc. Of 160 predictions scored so far, 108 were confirmed, 48 refuted
 and 4 are inconclusive (\ref{app:predictions}).
 
 %% ============================================================================================
@@ -410,6 +410,18 @@ rule, and some from the growing memory. Round NB drew 5,000 further classes, of 
 reference (81.6\%). On their 48,984 decisions the improved rule with a growing memory missed 4.9\% (5.0\% on the
 first quarter of the sequence, 4.8\% on the last), the frozen memory 5.5\%, the original rule 59.3\% and level 8
 53.8\%; all five predictions of this test were confirmed.
+
+\paragraph{The excluded classes (round LP)} The 918 classes without a verified reference were run again with a robust
+load path (load-step bisection, a line search that keeps $\det F>0$, and the sign of the lowest tangent eigenvalue to
+tell a loss of stability from a solver failure), together with 20 verified classes as controls. All 20 controls were
+recovered with the same reference. Of the 818 classes excluded for an inverted element or a Newton failure, 1 was
+recovered; in 817 the load path loses stability at the first candidate mesh (a negative tangent eigenvalue or a
+limit point). None of the 100 classes without an adequate reference gained one (4 of 5 predictions confirmed). Post
+hoc: all 817 have a singular corner; 626 lose stability only on the finer of the two meshes and 191 on both, none
+only on the coarser; where both do, the finer mesh loses it at a lower load in 97\% of the points (median load
+fraction 0.24 against 0.69). The loss of stability therefore depends on the mesh, as expected where the resolved
+strain at a sharp corner grows with refinement: these classes have no mesh-converged solution of the sharp-corner
+model at their loads, and their exclusion is a property of the model, not of the solver.
 
 \begin{table}[t]
 \centering\small
@@ -961,7 +973,10 @@ Transolver-FiLM but not for DeepONet. At equal processed samples batch 16 was wo
 in 8 of 8 cases. All runs used the same GPU type (H100) except the two of class G, DeepONet, batch 8, seed 1, which were repeated on
 an A100 after a node failure; on the H100, batch 16 processed 2.2 to 2.4 times more samples per
 second than batch 1 for DeepONet and 2.9 to 6.4 times for Transolver-FiLM; the peak training memory was 10.4~GiB
-(Transolver-FiLM, class E, batch 16).
+(Transolver-FiLM, class E, batch 16). Repeated on A100 GPUs (round BSA, 72 models), the most accurate batch at equal steps was the
+same as on the H100 in 6 of 8 cases and the two batch findings above held in 8 of 8 cases each, but only 58 of the
+72 errors were within 10\% of the H100 run of the same model (ratio 0.83--1.21, median 0.98; 4 of 5 predictions
+confirmed).
 
 \begin{table}[t]
 \centering\small
@@ -1049,7 +1064,7 @@ for the architecture ranking was how the parameters enter the network, not the b
 
 \paragraph{Verification at scale} Manufactured solutions were essential to establish the accuracy of the references
 and found two solver problems that refinement studies had not exposed. The memory became reliable only after it
-learned to recognise infeasible targets, which the pre-registered protocol exposed rather than hid: 31\% of all
+learned to recognise infeasible targets, which the pre-registered protocol exposed rather than hid: 30\% of all
 predictions were refuted and are reported.
 
 \paragraph{Limitations} The 2D classes are plane strain with one load type per class; operators are trained per
@@ -1066,7 +1081,7 @@ repository; the finite-element data are packed for public release \pending{repos
 
 \appendix
 \section{Pre-registered predictions}\label{app:predictions}
-Table~\ref{tab:pred} summarises the 150 predictions scored so far by study; the full list with the registration
+Table~\ref{tab:pred} summarises the 160 predictions scored so far by study; the full list with the registration
 times is in the supplementary material. \pending{NB operators (6).}
 
 \begin{table}[h]
@@ -1098,14 +1113,16 @@ Group standard (round V4) & 13 & 6 & 7 & 0 \\
 Physics-informed training (round PH) & 4 & 2 & 2 & 0 \\
 Penalty against inversion, three seeds (round PH2) & 8 & 4 & 4 & 0 \\
 Training batch size (round BS) & 5 & 3 & 2 & 0 \\
+Batch size on A100 GPUs (round BSA) & 5 & 4 & 1 & 0 \\
 Memory, 5,000 classes (round NB) & 5 & 5 & 0 & 0 \\
+Robust load path, excluded classes (round LP) & 5 & 4 & 1 & 0 \\
 Repair of inverted predictions (round AR) & 7 & 6 & 0 & 1 \\
 Repair of the PH2 predictions (round AR-PH2) & 5 & 3 & 2 & 0 \\
 Repair with untangling (round AR2) & 6 & 4 & 2 & 0 \\
 Exact solve from the prediction (round WS) & 6 & 6 & 0 & 0 \\
 The same under the PFEM conditions (round WS2) & 5 & 4 & 1 & 0 \\
 \midrule
-Total & 150 & 100 & 46 & 4 \\
+Total & 160 & 108 & 48 & 4 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}

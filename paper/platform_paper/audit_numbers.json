@@ -901,25 +901,25 @@
  },
  {
   "id": "app.pred.total",
-  "expected_text": "Total & 150 & 100 & 46 & 4 \\\\",
+  "expected_text": "Total & 160 & 108 & 48 & 4 \\\\",
   "ok": true,
-  "note": "27 rows"
+  "note": "29 rows"
  },
  {
   "id": "app.pred.text",
-  "expected_text": "summarises the 150 predictions scored so far",
+  "expected_text": "summarises the 160 predictions scored so far",
   "ok": true,
   "note": ""
  },
  {
   "id": "intro.pred",
-  "expected_text": "Of 150 predictions scored so far, 100 were confirmed, 46 refuted\nand 4 are inconclusive",
+  "expected_text": "Of 160 predictions scored so far, 108 were confirmed, 48 refuted\nand 4 are inconclusive",
   "ok": true,
   "note": ""
  },
  {
   "id": "abs.pred",
-  "expected_text": "all 150 pre-registered predictions scored so far are reported",
+  "expected_text": "all 160 pre-registered predictions scored so far are reported",
   "ok": true,
   "note": ""
  },
@@ -1152,6 +1152,66 @@
   "note": ""
  },
  {
+  "id": "lp.intro",
+  "expected_text": "The 918 classes without a verified reference were run again with a robust",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "lp.control",
+  "expected_text": "together with 20 verified classes as controls. All 20 controls were\nrecovered with the same reference",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "lp.solver",
+  "expected_text": "Of the 818 classes excluded for an inverted element or a Newton failure, 1 was\nrecovered; in 817 the load path",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "lp.noref",
+  "expected_text": "None of the 100 classes without an adequate reference gained one",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "lp.pred",
+  "expected_text": "(4 of 5 predictions confirmed). Post",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "lp.posthoc",
+  "expected_text": "all 817 have a singular corner; 626 lose stability only on the finer of the two meshes and 191 on both, none\nonly on the coarser",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "lp.load",
+  "expected_text": "lower load in 97\\% of the points (median load\nfraction 0.24 against 0.69)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "app.pred.lp",
+  "expected_text": "Robust load path, excluded classes (round LP) & 5 & 4 & 1 & 0 \\\\",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "bsa.text",
+  "expected_text": "Repeated on A100 GPUs (round BSA, 72 models), the most accurate batch at equal steps was the\nsame as on the H100 in 6 of 8 cases and the two batch findings above held in 8 of 8 cases each, but only 58 of the\n72 errors were within 10\\% of the H100 run of the same model (ratio 0.83--1.21, median 0.98; 4 of 5 predictions\nconfirmed)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "app.pred.bsa",
+  "expected_text": "Batch size on A100 GPUs (round BSA) & 5 & 4 & 1 & 0 \\\\",
+  "ok": true,
+  "note": ""
+ },
+ {
   "id": "ws2.pfem",
   "expected_text": "Newton iterations of 4.90 against 1.34 (neo-Hookean beam) and 8.38 against 1.55 (Cook's membrane)",
   "ok": true,
@@ -1201,8 +1261,8 @@
  },
  {
   "id": "disc.refuted",
-  "expected_text": "31\\% of all\npredictions were refuted",
+  "expected_text": "30\\% of all\npredictions were refuted",
   "ok": true,
-  "note": "['Total ', ' 150 ', ' 100 ', ' 46 ', ' 4 ']"
+  "note": "['Total ', ' 160 ', ' 108 ', ' 48 ', ' 4 ']"
  }
 ]
