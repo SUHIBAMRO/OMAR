@@ -27665,3 +27665,12 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
     "body size" -> "problem's length scale" (FD step is 1e-6 * prob.a = cell_size), the unproven mechanism sentence
     for the wrong gradients replaced by the observed fact, "below half the tolerance" -> "at most half".
   * NEXT: Omar's OK to upload transfer/round_LP.tar.gz + go.sh and submit lp[1-188] (guide transfer/round_LP.md).
+
+- 2026-12-26 15:30 LP: Omar gave the OK to upload and submit. Cluster not reachable from this session (his computer's
+  folders are not offered to cloud sessions), so he runs two one-line commands (transfer/round_LP.md, "Short form"):
+  PowerShell download + md5 check + scp only if right; cluster unpack + 15 md5 checks (job files, go.sh,
+  knowledge_experiment_nb.json 30dcfaec, 11 shared modules) + bsub lp[1-188] only if all right. Cluster line tested
+  here with a stand-in bsub (submits on the right tree; STOP on a changed module or a missing NB file). Bundle at
+  fb33fee6 re-verified: tarball 39abbf70, go.sh 6715c8a6, contents identical to the current tree.
+  NEXT: Omar sends the bsub line / job id; then status after ~1 min (lp.<id>.1.out first lines), fetch when done,
+  score locally (round_lp score) + figures (round_figures lp).

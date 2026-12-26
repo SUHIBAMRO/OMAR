@@ -21,6 +21,22 @@ Bundle: `transfer/round_LP.tar.gz` at commit `fb33fee6dee215c5db3b145c724defd390
 
 The bundle adds 4 new files and the job script; it overwrites no file that the running NB/VB/BSA jobs use.
 
+## Short form (26 Dec, Omar's OK given): two commands, each checks before it acts
+
+Laptop, PowerShell (downloads, checks both md5s, uploads only if both are right):
+
+    cd $HOME\Downloads; $u='https://github.com/suhibamro/omar/raw/fb33fee6dee215c5db3b145c724defd390e3a872/transfer'; Invoke-WebRequest "$u/round_LP.tar.gz" -OutFile round_LP.tar.gz; Invoke-WebRequest "$u/go.sh" -OutFile go.sh; $a=(Get-FileHash round_LP.tar.gz -Algorithm MD5).Hash; $b=(Get-FileHash go.sh -Algorithm MD5).Hash; "$a $b"; if ($a -eq '39ABBF709847FC8C21FFC735BE9BF209' -and $b -eq '6715C8A60F6981BB0BA3D23883042F8E') { scp -O round_LP.tar.gz go.sh gole3157@cslogin.tu-ilmenau.de:~/ } else { 'MD5 WRONG - nothing uploaded' }
+
+Cluster (unpacks, checks the job files, go.sh, knowledge_experiment_nb.json and the 11 shared modules, submits only
+if all 15 md5s are right, otherwise prints STOP and submits nothing):
+
+    cd ~/OMAR_z && tar xzf ~/round_LP.tar.gz && cd Practical_Examples/omar_pfem/verification_agent && S=$(md5sum ../../lp_job.sh round_lp.py ~/go.sh knowledge_experiment_nb.json class_generator.py dataset_platform.py geometry2d.py gpu_fem_assessment.py no_data.py pipeline2d_nh.py materials2d.py kinn.py pipeline2d.py remedy.py corners_ext.py | cut -c1-8 | tr '\n' ' '); echo "$S"; if [ "$S" = "1c407ae6 47e96d83 6715c8a6 30dcfaec 24a11aa0 7df63532 d5992b42 d17e7aac b3238b35 ee8cfbf5 26664fde 46ba6c90 943b3734 6c7a361f 2674d727 " ]; then cd ~/OMAR_z/Practical_Examples && bsub -J "lp[1-188]" -q Batch72 -Q "EXCLUDE(3)" -R "select[hname!=makalu85] span[hosts=1] rusage[mem=16000]" -n 4 -W 72:00 -o lp.%J.%I.out -e lp.%J.%I.err < lp_job.sh; else echo "STOP: md5 differs, nothing submitted"; fi
+
+Expected: the 15 md5 prefixes above, then `Job <id> is submitted to queue <Batch72>.`
+Tested here (26 Dec) on a copy of the tree with a stand-in bsub: right tree -> bsub called with exactly these
+arguments and lp_job.sh on stdin; one shared module changed -> STOP, no bsub; knowledge_experiment_nb.json missing ->
+STOP, no bsub. The PowerShell line could not be run here (no PowerShell); it uses the same commands as step 1.
+
 ## Steps
 
 1. PowerShell:
