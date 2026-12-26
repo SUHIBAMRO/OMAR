@@ -298,8 +298,9 @@ def precheck(log=print):
     check_code()
     tc, hc, sc = class_lists()
     bad, nodes = [], []
+    evaluated = set(sc) | set(hc)           # 27 Dec: test sets are read only for these (seen + held-out classes)
     for c in sorted(set(tc) | set(hc)):
-        for split, need in ((TRAIN_SPLIT, max(N_PER, N_FT)), (TEST_SPLIT, 200)):
+        for split, need in ((TRAIN_SPLIT, max(N_PER, N_FT)),) + (((TEST_SPLIT, 200),) if c in evaluated else ()):
             f = os.path.join(HERE, "no_runs", c, f"{split}.npz")
             if not os.path.exists(f):
                 bad.append(f"{c}/{split} missing")

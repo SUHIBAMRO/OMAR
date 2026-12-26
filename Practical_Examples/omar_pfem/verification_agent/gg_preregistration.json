@@ -3,7 +3,7 @@
  "frozen_utc": "2026-12-26T21:44:10Z",
  "purpose": "One neural operator for many geometries: pooled training on generated classes, zero-shot and fine-tuned on unseen classes, against per-class operators.",
  "code": {
-  "round_gg.py_sha256": "b72b739006adb91668f49ced77001d2e7e31671269e7bce93bbd49011fec7a28",
+  "round_gg.py_sha256": "47101999144eef941830c6a10c49a0858beb231c9427aeb95b19742e188dcedb",
   "gg_job.sh_sha256": "90c5f558fe9d5eb0fdd3344fb7d7fa422b82151601ee7f2394ba99fa6cb0eaeb"
  },
  "protocol": "round_gg.py docstring (class lists by random.Random(27) / (28) from nb_preregistration.json; CFG, N_PER = 60, EPOCHS_PRE = 30, N_FT = 100, EPOCHS_FT = 100, LR_FT = 3e-4); per-class baselines: round NB's transolver_film_n100 (test200 mean rel_L2, l2h1 loss, 400 epochs, batch 1) from nb_runs/final.",
@@ -38,6 +38,7 @@
   }
  },
  "amendments": [
-  "2026-12-26T21:50:03Z: before any run: gg_job.sh logs nvidia-smi in the format of round_figures.gpu (timestamp, utilisation, memory, power; no units; every 10 s) instead of every 30 s with units. No change to any computation or hypothesis. gg_job.sh sha256 now 90c5f558fe9d5eb0fdd3344fb7d7fa422b82151601ee7f2394ba99fa6cb0eaeb"
+  "2026-12-26T21:50:03Z: before any run: gg_job.sh logs nvidia-smi in the format of round_figures.gpu (timestamp, utilisation, memory, power; no units; every 10 s) instead of every 30 s with units. No change to any computation or hypothesis. gg_job.sh sha256 now 90c5f558fe9d5eb0fdd3344fb7d7fa422b82151601ee7f2394ba99fa6cb0eaeb",
+  "2026-12-26T22:06:58Z: before any run (the cluster precheck stopped, nothing was trained): the precheck required 200 test samples for all 400 classes, but test sets are read only for the 50 seen-eval and 50 held-out classes. X108_generated and X572_generated (training classes, not in seen-eval) have 199 test samples, which GG never reads. The precheck now checks test200 only for the evaluated classes (still 200 required there). No change to any computation, class list or hypothesis. round_gg.py sha256 now 47101999144eef941830c6a10c49a0858beb231c9427aeb95b19742e188dcedb"
  ]
 }
