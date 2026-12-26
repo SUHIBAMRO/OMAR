@@ -4,7 +4,7 @@
  "purpose": "One neural operator for many geometries: pooled training on generated classes, zero-shot and fine-tuned on unseen classes, against per-class operators.",
  "code": {
   "round_gg.py_sha256": "b72b739006adb91668f49ced77001d2e7e31671269e7bce93bbd49011fec7a28",
-  "gg_job.sh_sha256": "ac0cf00df793f980c4b22041534ec79a1ce721d793c3ff662582c7f44a681bc0"
+  "gg_job.sh_sha256": "90c5f558fe9d5eb0fdd3344fb7d7fa422b82151601ee7f2394ba99fa6cb0eaeb"
  },
  "protocol": "round_gg.py docstring (class lists by random.Random(27) / (28) from nb_preregistration.json; CFG, N_PER = 60, EPOCHS_PRE = 30, N_FT = 100, EPOCHS_FT = 100, LR_FT = 3e-4); per-class baselines: round NB's transolver_film_n100 (test200 mean rel_L2, l2h1 loss, 400 epochs, batch 1) from nb_runs/final.",
  "seen_before_freezing": "A local smoke test of the exact entry point on hand-made classes B-H (2 epochs, 8 samples; errors near 1, as expected for such budgets) and of resuming from the checkpoint; no NB data used; no cluster run.",
@@ -36,5 +36,8 @@
    "prediction": true,
    "p": 0.6
   }
- }
+ },
+ "amendments": [
+  "2026-12-26T21:50:03Z: before any run: gg_job.sh logs nvidia-smi in the format of round_figures.gpu (timestamp, utilisation, memory, power; no units; every 10 s) instead of every 30 s with units. No change to any computation or hypothesis. gg_job.sh sha256 now 90c5f558fe9d5eb0fdd3344fb7d7fa422b82151601ee7f2394ba99fa6cb0eaeb"
+ ]
 }
