@@ -27608,3 +27608,23 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   * ST: running locally (11/12 classes). Amendment 2 (11:46Z, after the engineering test on X1167): ST4 counts only scorable decisions; no scorable data -> INCONCLUSIVE.
 - 2026-12-26 12:05 FOUND (round ST): stress_L2 of coarse FEM is not monotone in some classes (X2240: 0.108, 0.295, 0.161, 0.013, 0.010, 0.032 at levels 8-48 vs 64). Diagnosis: no_qoi.evaluate_fem takes coarse gradients by central differences with step 1e-6 a at the reference quadrature points; inside the innermost graded reference elements at a singular notch corner (smaller than 1e-6 a) a difference point leaves the coarse domain or lands in the wrong cell (kinn._probe_vec then extrapolates the nearest-centroid cell). At level 48, 10 points at the corner carry 97% of the squared stress error; difference gradient off by up to 0.87 where the exact one is ~0.3. New qoi_exact.py (exact isoparametric P2 gradients, robust point location; no shared module changed). Tests on X2240 (qa_x2240_ladder_test.py -> qa_x2240_ladder.json): linear field exact (1e-14 / 1e-11), values identical to _probe_vec, differences agree with exact gradients to 1.4e-11 outside the corner disks; 518-974 of 205,632 points off by >1e-3; stress_L2 old -> exact 0.108->0.040 (L8), 0.161->0.020 (L16), 0.0098->0.0091 (L32), 0.032->0.0055 (L48); rel_H1 changes <3%; rel_L2, energy, local_vm, peak_vm unchanged. Figure figures/qa/x2240_ladder (looked at).
 - 2026-12-26 12:24:37Z ROUND QA pre-registered (qa_preregistration.json; round_qa.py): hand-made B-H (25 samples, stored references) + 40 NB classes (seed 28, sample 0, reference re-solved via dataset_platform.solve), levels 2-8, old (bitwise = no_qoi.evaluate_fem, checked per unit) vs exact. QA1 reproduce stored (p .75), QA2 non-gradient measures equal (p .8), QA3 rel_H1 within 5% in 95% (p .7), QA4 exact stress <= half old in >=25% NB at L8 (p .6), QA5 exact FEM L8 stress below operator for >=2 of B/D/E (p .55), QA6 exact stress <=1% at L8 in >=20% NB (p .5). Decision rule: QA4 or QA6 TRUE -> NB stress results and the paper's Fig. fem_vs_no recomputed with the exact evaluation (cluster job), old numbers withdrawn with a note; CF/ST stress re-scored post hoc. Running (hand-made first; B and C so far change by 0-5%).
+
+- 2026-12-26 13:05 ROUND QA SCORED + CONSEQUENCES (post hoc, labelled). qa_score.json: QA1 TRUE (875/875 hand-made rows
+  and 40/40 NB classes reproduce the stored values bitwise), QA2 FALSE (local_vm differs in 24 rows up to 60%, peak_vm in 5
+  rows up to 1377%: FD-off points just outside the 0.025a corner disk, e.g. B8 n6, B21 n2, F15 n2, H7 n6, X2543 n2),
+  QA3 TRUE (98.9%), QA4 FALSE (0% of NB classes halve), QA5 FALSE (only E drops below the operator), QA6 FALSE (0%).
+  2 of 6 predictions confirmed. Exact files written: no_runs/<B-H>/qoi_fem_coarse_exact.json (round_qa exact-files).
+  qa_consequences.py -> qa_consequences.json: matched stress level of Transolver-FiLM changes only for E (>8 -> 8);
+  0 of 134 break-even rows change; 0 level-2 flags flip; "every L2-trained operator worse than FEM level 2" holds for
+  all 128 models. NB stress conclusions unaffected (levels <= 8; QA4/QA6 FALSE). NG (24 generated classes) not
+  recomputable locally (no test.npz); evidence from the 40 NB classes says no change at level <= 8.
+  PAPER corrected (labelled in the caption): Fig. fem_vs_no reads the exact files (make_figures + audit fall back to
+  the old file where none exists), sentence "beyond level 8 (Cook panel, two holes)" (square hole removed), caption
+  sentence on the correction (24% E, 8% B, checked by new audit id fig.femvsno.qa), methods sentence on the exact
+  evaluation. audit_numbers 201/201 pass. main.pdf rebuilt (TeX Live installed here incl. texlive-publishers): 43 pages,
+  0 LaTeX errors, 0 undefined references; pages 21 and 27 rendered and read. check_figures.py needs the go.sh figs data
+  (not local) and does not cover fem_vs_no.
+  REPORT (Claude Doc fc97ff9f) checked: "8 or beyond for the stress error on 6 of 8 classes (levels 2 and 3 on the other
+  two)" stays true (E moves to 8); level-2 sentences hold -> no edit needed. Email drafts carry no such claim.
+  Figures: verification_agent/figures/qa/old_vs_exact.png (full data), x2240_ladder.png - looked at.
+  STILL RUNNING locally: round_cf (110/164 chunks), round_st_exact (X2240 n=48), round_ce run.
