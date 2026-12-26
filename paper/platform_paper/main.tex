@@ -127,7 +127,9 @@ operators is studied in \cite{gao2025mismatch}.
 \paragraph{Physics-informed and energy-based solvers} The deep energy method minimises the potential energy of a
 network ansatz \cite{samaniego2020}; Kolmogorov-Arnold-informed networks replace the multilayer perceptron by
 Kolmogorov-Arnold networks \cite{wang2025kinn}. Neural operators can also accelerate a convergent solver as warm
-starts \cite{nows2026} or be pretrained by energy minimisation \cite{pfem2026}.
+starts \cite{nows2026} or be pretrained by energy minimisation \cite{pfem2026}; the weak-form operator WINO is
+trained without solution labels on an unfitted discretisation of variable domains and also serves as a warm start
+\cite{wino2026}.
 
 \paragraph{GPU finite elements} Differentiable GPU finite-element codes in JAX \cite{jaxfem2023} and PyTorch
 (torch-fem, TensorMesh) and sparse direct solvers on the GPU (cuDSS) make an accelerator-resident baseline
@@ -136,7 +138,10 @@ available; we optimise such a solver for the repeated small problems of operator
 \paragraph{Verification} Code verification by manufactured solutions \cite{roache2002} and the distinction
 between code and solution verification \cite{oberkampf2010} are standard in computational mechanics; for
 singular problems, graded and $hp$ meshes restore optimal convergence \cite{babuska1992hp}. Benchmark studies of
-neural surrogates increasingly report severe cases and statistics \cite{crashtral2026}. To our knowledge, no
+neural surrogates increasingly report severe cases and statistics \cite{crashtral2026}. For machine learning
+applied to fluid-related equations, weak baselines and reporting biases were found to make published comparisons
+over-optimistic \cite{mcgreivy2024}; Table~\ref{tab:fair} lists their rules and recommendations and where this
+study meets them. To our knowledge, no
 previous study combines verified references, an optimised same-hardware baseline, complete costs and
 pre-registration over thousands of generated problem classes.
 
@@ -844,7 +849,10 @@ runs and reached the same solution ($1.5\times10^{-11}$), but needed fewer itera
 predictions were confirmed: the optimised solver already converges from the undeformed state in a few Newton
 iterations, and the prediction's errors in the smallest elements cost as many iterations as they save. The savings
 reported for warm starts \cite{nows2026,pfem2026} were measured on other problems and solver set-ups; with a direct
-solve per Newton iteration and about five iterations from zero, there is little left to save here.
+solve per Newton iteration and about five iterations from zero, there is little left to save here. WINO
+\cite{wino2026} reports a nonlinear $\varphi$-FEM solve of $2.44\pm1.09$\,s without and $0.47\pm0.16$\,s with its
+warm start on elliptical domains, comparing four load increments from zero with a single solve from the operator's
+output and restarted GMRES in each Newton iteration; here the cold start itself needs a single load step.
 
 \paragraph{The same test under the conditions of the PFEM paper (round WS2)} The PFEM paper \cite{pfem2026} reports
 Newton iterations of 4.90 against 1.34 (neo-Hookean beam) and 8.38 against 1.55 (Cook's membrane) from zero and from
@@ -1005,6 +1013,33 @@ improvement: against it, the break-even of the best operators of the first round
 with it lowers DeepONet's break-even 3 to 17 times. At the sizes of operator training data the per-call overhead,
 not the arithmetic, dominates, which favours a direct GPU solver with a reused analysis phase.
 
+\begin{table}[t]
+\centering\small
+\caption{The rules and recommendations of \cite{mcgreivy2024} for comparing machine-learned solvers with numerical
+methods, and where this study meets them.}\label{tab:fair}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{p{5.4cm}p{8.8cm}}
+\toprule
+Rule or recommendation & This study \\
+\midrule
+Rule 1: compare at equal accuracy or equal runtime & per quantity, the coarsest finite-element level whose mean error
+is at most the operator's (Section~\ref{sec:cost}); break-even at matched error (Fig.~\ref{fig:breakeven}) \\
+Rule 2: compare with an efficient numerical method & optimised $P_2$ solver on graded meshes, direct CPU and GPU
+solvers with a reused analysis phase, batched (Section~\ref{sec:res-fem}); the cold solve converges from the
+undeformed state in one load step (round WS) \\
+Recommendation 1: be cautious comparing general-purpose tools with specialised algorithms & one solver code for every
+class, each operator trained for one class: the specialisation is on the operators' side \\
+Recommendation 2: justify the hardware & solver and operators timed in the same job on the same GPU for the generated
+classes (round NG); the optimised CPU solver reported next to the GPU solver (Fig.~\ref{fig:gpuref}) \\
+Recommendation 3: report the number of evaluations that recovers the total cost & break-even $N^\star$ with data
+generation and training (Section~\ref{sec:cost}) \\
+Negative results and pre-registration & every prediction frozen before its round ran; refuted predictions are
+reported (\ref{app:predictions}) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
 \paragraph{What the operators can and cannot do} On smooth four-parameter families the best operator reaches
 displacement errors of 0.12--0.34\% and, with a Sobolev loss, stress errors that finite elements match only at level 6
 or finer (23 of 24 random classes). But
@@ -1102,6 +1137,12 @@ warm starts for accelerating iterative solvers, Computer Methods in Applied Mech
 \bibitem{pfem2026} Y.~Wang, Z.~Hao, M.~S.~Eshaghi, C.~Anitescu, X.~Zhuang, T.~Rabczuk, Y.~Liu, Pretrain finite
 element method: a pretraining and warm-start framework for PDEs via physics-informed neural operators,
 Journal of the Mechanics and Physics of Solids 214 (2026) 106682, doi:10.1016/j.jmps.2026.106682.
+\bibitem{wino2026} B.~Zhu, Y.~Wang, Q.~Zhang, T.~Rabczuk, WINO: a weak-form physics informed neural operator for
+hyperelasticity on variable domains, Computer Methods in Applied Mechanics and Engineering 463 (2027) 119356,
+doi:10.1016/j.cma.2026.119356.
+\bibitem{mcgreivy2024} N.~McGreivy, A.~Hakim, Weak baselines and reporting biases lead to overoptimism in machine
+learning for fluid-related partial differential equations, Nature Machine Intelligence 6 (2024) 1256--1269,
+doi:10.1038/s42256-024-00897-5.
 \bibitem{jaxfem2023} T.~Xue, S.~Liao, Z.~Gan, C.~Park, X.~Xie, W.~K.~Liu, J.~Cao, JAX-FEM: a differentiable
 GPU-accelerated 3D finite element solver for automatic inverse design and mechanistic data science, Computer Physics
 Communications 291 (2023) 108802.
