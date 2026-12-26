@@ -27797,7 +27797,7 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   the BS paragraph; predictions paragraph 184/125/55/4; 10 new table rows; open points: NB operator training still
   running (95 classes with DeepONet n=1000 at the last fetch), VB running. report_agent_rounds_check.py extended
   (LP, BSA, totals, open-points count): 94/94 agree.
-* 23:10 UTC, prepared while NC runs (nothing CPU-heavy started, so the NC timings stay clean):
+* 23:00 UTC, prepared while NC runs (nothing CPU-heavy started, so the NC timings stay clean):
   - round_mf.py fixed BEFORE freezing: class E has 98 training samples (98 reference, 98 level-8), not 100; the plan
     capped every label count at the stored number (n_labels), k = round(n_L8 * t8/tref), plus a STOP guard in train_one.
   - Drafts mf_preregistration.json (MF1-MF5) and al_preregistration.json (AL1-AL4) with predictions and p; frozen_utc
