@@ -1,0 +1,49 @@
+{
+ "round": "QA",
+ "frozen_utc": "2026-12-26T12:24:37Z",
+ "purpose": "Audit of the coarse-FEM evaluation no_qoi.evaluate_fem (central-difference gradients, step 1e-6 a) against exact P2 gradients (qoi_exact.py), on the hand-made classes B-H (the paper's Fig. fem_vs_no) and on 40 classes of round NB.",
+ "seen_before_freezing": "Round ST, X2240_generated first test sample: stress_L2 against level 64 was 0.1083, 0.2945, 0.1614, 0.0132, 0.0098, 0.0324 at levels 8-48 (old evaluation); 10 quadrature points at the notch corner carried 97% of the squared error at level 48; exact gradients at the 12 worst points gave 0.0056. Tests of qoi_exact on the same sample (levels 8 and 16 against 64): linear field exact (1e-14 values, 1e-11 gradients); values equal to kinn._probe_vec; central differences agree with the exact gradients to 1.4e-11 (99.9th percentile) outside the corner disks; 518 and 545 of 205,632 points differ by more than 1e-3; stress_L2 old 0.1083 -> exact 0.0397 (level 8), 0.1614 -> 0.0201 (level 16); rel_H1 0.003616 -> 0.003582 and 0.001463 -> 0.001428; rel_L2, energy, local_vm, peak_vm unchanged. Stored values of the hand-made classes (old evaluation) and the operator's stress errors were looked at: level-8 mean stress_L2 B 0.0363, D 0.0201, E 0.0241 against the operator's 0.0327, 0.0142, 0.0234.",
+ "sets": {
+  "handmade": "B-H, all 25 test samples, levels 2,3,4,6,8; reference from the stored mesh and solution.",
+  "nb": "40 classes, numpy default_rng(28).choice of the 4,082 verified NB classes, test sample 0; reference re-solved with dataset_platform.solve (stored test.npz is on the cluster)."
+ },
+ "hypotheses": {
+  "QA1": {
+   "statement": "The old evaluation recomputed here reproduces the stored values (rel_L2, rel_H1, stress_L2 within 1e-6 relative) at every level of test samples 0 and 1 of every hand-made class, and at every level for at least 90% of the 40 NB classes.",
+   "prediction": true,
+   "p": 0.75
+  },
+  "QA2": {
+   "statement": "rel_L2, energy, local_u, local_vm and peak_vm (corner disks excluded) of the exact evaluation equal the old ones within 1e-6 relative in at least 99% of all rows.",
+   "prediction": true,
+   "p": 0.8
+  },
+  "QA3": {
+   "statement": "rel_H1 of the exact evaluation is within 5% of the old one in at least 95% of all rows.",
+   "prediction": true,
+   "p": 0.7
+  },
+  "QA4": {
+   "statement": "In at least 25% of the NB classes (those matching the stored values), the exact stress_L2 at level 8 is at most half the old one.",
+   "prediction": true,
+   "p": 0.6
+  },
+  "QA5": {
+   "statement": "For at least 2 of the classes B, D, E (where the paper places the operator's stress error beyond level 8), the mean exact stress_L2 of level 8 over the 25 test samples is below the operator's mean stress error (Transolver-FiLM, H1 loss, seed 0).",
+   "prediction": true,
+   "p": 0.55
+  },
+  "QA6": {
+   "statement": "In at least 20% of the NB classes (those matching the stored values), the exact stress_L2 of level 8 is at most 1%.",
+   "prediction": true,
+   "p": 0.5
+  }
+ },
+ "decision_rule": "If QA4 or QA6 is TRUE, the stress_L2 results of round NB (memory decisions, the statement that no level up to 8 meets any stress target) and of the paper's Fig. fem_vs_no are recomputed with the exact evaluation (a cluster job for the 4,082 classes, whose test.npz are there) and the old numbers are withdrawn with a note; CF and ST stress results are re-scored post hoc and labelled.",
+ "code": {
+  "round_qa.py": "a664d8ce5f5ba6392d2120667902e9a606a7ce2a07d5f96f44c9a3c0fd4f0caf",
+  "qoi_exact.py": "2dd496e5c299ff366b454ca9c8342e9089be63f4e95fc3e2a6b4dcbcf9717269",
+  "no_qoi.py": "730c6e8f70d019926d6e4afdcef7a946d85c244f4763a8d74ce57f4c9bfb4463",
+  "kinn.py": "77aa4968aef7b68d2fd62cadbdeb873508a2b09832faae66a99fe148e697c7f3"
+ }
+}

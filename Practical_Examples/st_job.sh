@@ -3,7 +3,7 @@
 # the robust load path; errors against level 64 (st_runs/<class>.json). Serial, one thread (the time growth from
 # level 8 is part of the score). Resumable: a class with a file is skipped.
 # MANUAL submission:
-#   bsub -J st -q Batch72 -Q "EXCLUDE(3)" -R "span[hosts=1] rusage[mem=16000]" -n 1 -W 72:00 -o st.%J.out -e st.%J.err < st_job.sh
+#   bsub -J st -q Batch72 -Q "EXCLUDE(3)" -R "select[hname!=makalu85] span[hosts=1] rusage[mem=16000]" -n 1 -W 72:00 -o st.%J.out -e st.%J.err < st_job.sh
 source ~/miniconda3/etc/profile.d/conda.sh
 conda activate omar
 cd ~/OMAR_z/Practical_Examples

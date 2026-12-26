@@ -41,5 +41,9 @@
   }
  },
  "scoring": "round_lp_score.py on lp_runs/*.json; counts must be 918 + 20 files, otherwise INCONCLUSIVE.",
- "interim": "A local run of task 0 of 40 (the exact cluster entry point) is reported as interim only."
+ "interim": "A local run of task 0 of 40 (the exact cluster entry point) is reported as interim only. (Amendment: the cluster job uses 184 + 4 tasks; see amendments.)",
+ "amendments": [
+  "2026-12-26T11:49:50Z: round_lp.run() now first checks the md5 of the shared modules it uses (DEPENDENCIES, the locally tested versions) and stops if the cluster tree differs. No change to any computation; round_lp.py sha256 now d269a6325132f61e039f787f2ea80af09353f0390f07f2a68fbf517e8dccdf49.",
+  "2026-12-26T12:03:31Z: before any cluster run, after the local interim (X1168 done, X1349 still at its third candidate after 30 min on a shared 4-core machine): (1) a wall-time budget per class (--budget-min; the job uses 200 min): when it is used up the class is recorded as outcome 'timeout' with the rows finished so far; a 'timeout' class counts as neither recovered nor limited, so it can only make LP3 and LP4 harder to reach and LP5 easier, and a control class with 'timeout' fails LP1; lp_score.json reports the number of timeouts. (2) The job array is 184 excluded tasks of 4-5 classes plus 4 control tasks of 5 classes (instead of 40 + 1), so that the worst element stays within the 4320 CPU-minute limit of Batch72 (5 x 200 min x 3 workers = 3000). The local run of task 0 of 40 stays an interim. No change to the solver, the pilot points, the candidates, the criterion or any hypothesis. round_lp.py sha256 now 22964527b2f9bcb23801197a35fe73676c232c0b5b5b66b51aecc1ca09b6ce51."
+ ]
 }
