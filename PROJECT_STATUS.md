@@ -27749,3 +27749,10 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   again (ALL PRESENT), "pretrain: 21000 samples of 350 classes loaded in ... s", then "pretrain epoch k/30: loss ...
   (... s)" (worst case ~10 min per epoch from the 28.8 ms/sample-step bound). NEXT: go.sh status (line gg) + first
   lines; if an epoch takes > 25 min, the 24 h limit is reached before the end -> resubmit the same line (resumes).
+- 2026-12-26 23:37 local STATUS (Omar): GG 3741916 RUN on makalu91 (A100 40 GB): precheck ALL PRESENT, "pretrain: 21000
+  samples of 350 classes loaded in 133 s; nodes median 6958 max 25226" (first epoch line pending). LP COMPLETE:
+  lp 188/188 ok, 0 FAILED/Traceback, lp_runs 938/938 classes. BSA complete (40 ok, no bsa in bjobs). NB 45 ok
+  (8 RUN, 147 PEND), DeepONet n=1000 results in 95 classes (AP final needs 150). VB 29 ok (4 RUN, 3 PEND). Old
+  failures unchanged (ph FAILED 8, vb FAILED 2 / Traceback 4). Disk 19 T free.
+  NEXT: go.sh fetch -> Omar uploads results_latest.tar.gz -> score LP (round_lp score + figures lp), BSA, NB/VB
+  partial; GG epoch time from gg.3741916.out.
