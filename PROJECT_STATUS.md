@@ -27756,3 +27756,28 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   failures unchanged (ph FAILED 8, vb FAILED 2 / Traceback 4). Disk 19 T free.
   NEXT: go.sh fetch -> Omar uploads results_latest.tar.gz -> score LP (round_lp score + figures lp), BSA, NB/VB
   partial; GG epoch time from gg.3741916.out.
+- 2026-12-26 22:45 UTC RESULTS FETCHED (results_latest.tar.gz md5 7b0fdfb7..., 48.6 MB, gzip ok; cluster md5 not
+  yet confirmed by Omar): 22,363 files, 1,294 new (nb_runs 224, bsa_runs 49, lp_runs 937, vb_runs 83, gg_runs 1 =
+  nvidia_smi.csv so far), all others identical; the one difference, lp_runs/X1168_generated.json (local pre-flight of
+  26 Dec, host vm), is reproduced by the cluster (same outcome/reference/criterion, worst rel_L2 0.0057111255 vs
+  0.0057111260) and kept as lp_runs_preflight/X1168_generated.json.
+  * LP SCORED (lp_score.json, complete, 0 timeouts): LP1 TRUE (20/20 controls recovered, same reference), LP2 TRUE,
+    LP3 FALSE as predicted (1 of 818 solver-failure classes recovered: one 'J<=0' class), LP4 FALSE, predicted TRUE
+    (191 of 818 limited on both meshes, 23%), LP5 TRUE (0 of 100 no-reference classes recovered) -> 4 of 5 confirmed.
+    POST HOC (round_lp_posthoc.py -> lp_posthoc.json, labelled): all 817 limited classes have a singular corner;
+    626 lose stability only on the finer level 2n, 191 at both, 0 on the coarser level only; at the 609 points
+    unstable at both levels the last stable load fraction is median 0.69 at n vs 0.24 at 2n (ratio 0.33; 2n lower at
+    97%). A converged structural limit load would give the same fraction at both levels -> the loss of stability is
+    mesh-dependent (consistent with a local instability at the singular corner, whose resolved strain grows with
+    refinement); the unstable mode's location is not stored. So the 918 NB exclusions are not solver failures: the
+    sharp-corner neo-Hookean model has no mesh-converged path at those loads (selection bias of NB stays, explained).
+    Figures figures/lp/outcomes, figures/lp/posthoc_levels (looked at).
+  * BSA SCORED (bsa_score.json, 72/72 models on A100 types: 80GB PCIe, 40GB PCIe, SXM4 40GB, SXM4 80GB): BA1 FALSE as
+    predicted (1/2: only 2 cases with b1 and b16 on the same A100 type), BA2 TRUE (6/8 same best batch as H100), BA3
+    FALSE, predicted TRUE (58/72 = 81% within 10% of H100; error ratio A100/H100 median 0.977, range 0.83-1.21),
+    BA4 TRUE (8/8), BA5 TRUE (8/8) -> 4 of 5 confirmed. The batch-size findings of BS replicate on A100.
+    Figures figures/bsa/* (looked at).
+  * AP interim update (ap_score_interim.json): 95 DeepONet n=1000 classes: LOO R2 0.739 (n=1000), 0.684 (n=100);
+    FiLM 0.284 / 0.29 (67 classes); learning-curve extrapolation within 1.5x in 27% (95). Final at >= 150.
+  NEXT: NC/QC finishing locally (check-in 23:13 UTC) -> NC/QC/TS score + figures; then MF/AL; report + paper with
+  LP/BSA (numbers by script); GG first epoch time from Omar.
