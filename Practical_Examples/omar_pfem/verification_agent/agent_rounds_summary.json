@@ -1,0 +1,82 @@
+{
+ "CB": {
+  "verdicts": {
+   "CB1": "TRUE",
+   "CB2": "TRUE",
+   "CB3": "TRUE",
+   "CB4": "TRUE"
+  },
+  "confirmed": "4 of 4",
+  "n_scored": 109,
+  "brier": {
+   "certain": 0.367,
+   "half": 0.25,
+   "pooled": 0.2493,
+   "direction": 0.2492
+  },
+  "log_loss": {
+   "certain": 1.6963,
+   "half": 0.6931,
+   "pooled": 0.6993,
+   "direction": 0.6929
+  }
+ },
+ "ST": {
+  "verdicts": {
+   "ST1": "FALSE",
+   "ST2": "TRUE",
+   "ST3": "TRUE",
+   "ST4": "TRUE"
+  },
+  "confirmed": "3 of 4",
+  "n_classes": 12,
+  "n_scorable": 96,
+  "stress1_pick_meets": 0.6666666666666666,
+  "n_stress1": 3,
+  "acc_miss_all": 0.0417,
+  "time_within_2": 0.8273,
+  "stress1_oracle_le48": 1.0
+ },
+ "QA": {
+  "verdicts": {
+   "QA1": "TRUE",
+   "QA2": "FALSE",
+   "QA3": "TRUE",
+   "QA4": "FALSE",
+   "QA5": "FALSE",
+   "QA6": "FALSE"
+  },
+  "confirmed": "2 of 6",
+  "complete": true
+ },
+ "QA_consequences": {
+  "stress_level_changes": {
+   "E_nh_square_hole": [
+    ">8",
+    8
+   ]
+  },
+  "breakeven_rows_changed": "0 of 134",
+  "level2_claim_all_models_worse": true,
+  "level2_models": 128
+ },
+ "LP": {
+  "excluded_done": 1,
+  "control_done": 0,
+  "excluded": {
+   "newton": {
+    "limited": 1
+   }
+  },
+  "control": {},
+  "limited_both_meshes": 0,
+  "limited_finest_only": 1,
+  "failure_kinds": {
+   "unstable": 1
+  },
+  "note": "INTERIM: descriptive only, not all classes have run; no verdicts."
+ },
+ "CF": "pending",
+ "CE": "pending",
+ "ST_exact_post_hoc": "pending"
+}
