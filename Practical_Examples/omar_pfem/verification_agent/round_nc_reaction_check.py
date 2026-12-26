@@ -14,7 +14,9 @@ quadrature point), evaluating all platform measures after every step with the sa
 
 27 Dec, after the first run (6 steps, nc_reaction_check_6steps.json: 2 of 12 below 1e-6, both converged to 1e-9 and
 1e-14; 6 of 12 could take no admissible step): added --max-steps and the self-check of the stored reference through the
-same evaluation (its reaction error must be ~0), both post hoc.
+same evaluation (its reaction error must be ~0; this only guards the evaluation code, since it compares the reference
+with itself: the real test is that every converged unit reaches ~0), both post hoc.
+25-step run: 6 of 12 converge (reaction 1e-11 to 1e-15, all pass); the other 6 find no admissible step (alpha 0).
 """
 import argparse
 import json

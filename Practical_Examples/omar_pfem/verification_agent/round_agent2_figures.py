@@ -420,7 +420,7 @@ def lpp():
 
 
 def ncr():
-    """POST HOC (round_nc_reaction_check): errors after 1..6 Newton steps from the supports-imposed prediction."""
+    """POST HOC (round_nc_reaction_check): errors along damped Newton steps from the supports-imposed prediction."""
     f = os.path.join(HERE, "nc_reaction_check.json")
     if not os.path.exists(f):
         return
@@ -436,12 +436,16 @@ def ncr():
                         label=f"{SHORT.get(u['class'], u['class'])} {u['source'].replace('cpu_0_', '')} #{u['i']}")
         ax.axhline(R["pass_threshold"], color="k", ls="--", lw=0.8)
         ax.set_xlabel("Newton steps (0 = supports imposed, repaired)"); ax.set_ylabel(lab)
-        ax.set_xticks(range(0, R["max_steps"] + 1))
+        kmax = max(len(u["steps"]) for u in R["units"])
+        ax.set_xticks(range(0, kmax)); ax.set_xlim(-0.5, kmax - 0.5)
+    nst = sum(u.get("stuck", False) for u in R["units"])
     axs[0].set_title(f"Reaction error: {sum(u['passes'] for u in R['units'])} of {len(R['units'])} below "
-                     f"{R['pass_threshold']:g} after at most {R['max_steps']} steps")
-    axs[1].set_title("Displacement error along the same steps")
+                     f"{R['pass_threshold']:g} (limit {R['max_steps']} steps);\n{nst} stop at step 1 or 2: no damped "
+                     f"step down to 1/8 keeps det F > 0", fontsize=10)
+    axs[1].set_title("Displacement error along the same steps", fontsize=10)
     axs[1].legend(fontsize=6.5, ncol=2, loc="upper right")
-    fig.suptitle("Round NC, post hoc check: the evaluation converges to the reference with further Newton steps", y=1.02)
+    fig.suptitle("Round NC, post hoc check: where Newton can continue, every measure converges to the reference "
+                 "(reaction to 1e-11 or below)", y=1.02)
     fig.tight_layout()
     RF._save(fig, "nc", "reaction_check"); plt.close(fig)
 
