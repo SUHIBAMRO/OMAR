@@ -1,0 +1,75 @@
+{
+ "excluded_done": 918,
+ "control_done": 20,
+ "excluded": {
+  "newton": {
+   "limited": 113
+  },
+  "J<=0": {
+   "limited": 704,
+   "recovered": 1
+  },
+  "no_reference": {
+   "no_reference": 100
+  }
+ },
+ "control": {
+  "control": {
+   "recovered": 20
+  }
+ },
+ "limited_both_meshes": 191,
+ "limited_finest_only": 626,
+ "failure_kinds": {
+  "unstable": 792,
+  "collapse": 546
+ },
+ "timeouts": {
+  "excluded": 0,
+  "control": 0
+ },
+ "preregistration_frozen": "2026-12-26T11:23:59Z",
+ "complete": true,
+ "hypotheses": {
+  "LP1": {
+   "statement": "All 20 control classes are 'recovered' with the same reference (mesh, level) as their NB pilot.json, and at that candidate the worst rel_L2_vs_2n is within 1% (relative) of NB's.",
+   "verdict": "TRUE",
+   "prediction": true,
+   "p": 0.85,
+   "prediction_confirmed": true
+  },
+  "LP2": {
+   "statement": "No control class is 'limited' (all solves of all candidates tried converge and stay stable).",
+   "verdict": "TRUE",
+   "prediction": true,
+   "p": 0.8,
+   "prediction_confirmed": true
+  },
+  "LP3": {
+   "statement": "At least 40% of the 818 solver-failure classes ('J<=0' or 'newton') are 'recovered'.",
+   "verdict": "FALSE",
+   "prediction": false,
+   "p": 0.6,
+   "prediction_confirmed": true
+  },
+  "LP4": {
+   "statement": "At least 50% of the 818 solver-failure classes are 'limited' with stability lost on BOTH meshes (n and 2n) at one point at least.",
+   "verdict": "FALSE",
+   "prediction": true,
+   "p": 0.55,
+   "prediction_confirmed": false
+  },
+  "LP5": {
+   "statement": "At most 10% of the 100 'no verified reference' classes are 'recovered'.",
+   "verdict": "TRUE",
+   "prediction": true,
+   "p": 0.7,
+   "prediction_confirmed": true
+  }
+ },
+ "control_same_reference": 20,
+ "solver_failures": 818,
+ "solver_recovered": 1,
+ "no_reference_classes": 100,
+ "no_reference_recovered": 0
+}

@@ -327,7 +327,7 @@ def main(argv):
     if what in ("cb", "cf", "ce", "lp", "st", "qa"):              # 26 Dec: agent-improvement rounds
         from omar_pfem.verification_agent import round_agent_figures as RG
         RG.main(what)
-    if what in ("nc", "qc", "ts", "ap", "mf", "al", "gg"):        # 26 Dec: second set (round_agent2_figures)
+    if what in ("nc", "qc", "ts", "ap", "mf", "al", "gg", "lpp"):  # 26 Dec: second set (round_agent2_figures)
         from omar_pfem.verification_agent import round_agent2_figures as RG2
         RG2.main(what)
 

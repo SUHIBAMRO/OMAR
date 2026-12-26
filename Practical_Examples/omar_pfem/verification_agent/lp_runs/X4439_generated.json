@@ -1,0 +1,1645 @@
+{
+"class": "X4439_generated",
+"reason_nb": "no_reference",
+"criterion": 0.0001,
+"singular": true,
+"tried": [
+{
+"mesh": "uniform",
+"level": 16,
+"failed_points": 0,
+"worst": 0.0050291275000207206,
+"adequate": false
+},
+{
+"mesh": "graded",
+"level": 16,
+"failed_points": 0,
+"worst": 0.0012921539684978946,
+"adequate": false
+},
+{
+"mesh": "uniform",
+"level": 32,
+"failed_points": 0,
+"worst": 0.0021462080723299755,
+"adequate": false
+},
+{
+"mesh": "graded",
+"level": 32,
+"failed_points": 0,
+"worst": 0.0001555430838138865,
+"adequate": false
+}
+],
+"rows": [
+{
+"point": 0,
+"params": [
+0.7,
+1.0,
+0.325,
+0.3
+],
+"mesh": "uniform",
+"level": 16,
+"L16": {
+"status": "ok",
+"seconds": 13.461354531813413,
+"increments": 4,
+"rejected": 0,
+"backtracks": 0,
+"non_descent": 0,
+"min_detF": 0.9939472605806744,
+"qois": {
+"strain_energy": 0.07102969504183868,
+"min_detF": 0.9939472605806744,
+"u_tip": 0.13505014223645737
+}
+},
+"L32": {
+"status": "ok",
+"seconds": 7.140918171964586,
+"increments": 4,
+"rejected": 0,
+"backtracks": 0,
+"non_descent": 0,
+"min_detF": 0.9941018073226943,
+"qois": {
+"strain_energy": 0.07112579103858152,
+"min_detF": 0.9941018073226943,
+"u_tip": 0.13539968238298786
+}
+},
+"rel_L2_vs_2n": 0.004000074210528144
+},
+{
+"point": 1,
+"params": [
+0.7,
+1.0,
+0.325,
+1.2
+],
+"mesh": "uniform",
+"level": 16,
+"L16": {
+"status": "ok",
+"seconds": 13.541968860197812,
+"increments": 4,
+"rejected": 0,
+"backtracks": 0,
+"non_descent": 0,
+"min_detF": 0.9777446024631442,
+"qois": {
+"strain_energy": 1.1473131069416653,
+"min_detF": 0.9777446024631442,
+"u_tip": 0.5079792570548067
+}
+},
+"L32": {
+"status": "ok",
+"seconds": 6.628731545060873,
+"increments": 4,
+"rejected": 0,
+"backtracks": 0,
+"non_descent": 0,
+"min_detF": 0.9777498612626455,
+"qois": {
+"strain_energy": 1.1485727624746718,
+"min_detF": 0.9777498612626455,
+"u_tip": 0.5088162018906404
+}
+},
+"rel_L2_vs_2n": 0.0021032273042076357
+},
+{
+"point": 2,
+"params": [
+1.3,
+1.0,
+0.325,
+0.3
+],
+"mesh": "uniform",
+"level": 16,
+"L16": {
+"status": "ok",
+"seconds": 13.769772500731051,
+"increments": 4,
+"rejected": 0,
+"backtracks": 1,
+"non_descent": 0,
+"min_detF": 0.990774204444308,
+"qois": {
+"strain_energy": 0.07624751066507868,
+"min_detF": 0.990774204444308,
+"u_tip": 0.15150065381224986
+}
+},
+"L32": {
+"status": "ok",
+"seconds": 10.557853005826473,
+"increments": 4,
+"rejected": 0,
+"backtracks": 44,
+"non_descent": 0,
+"min_detF": 0.9911867995704465,
+"qois": {
+"strain_energy": 0.07634889676746978,
+"min_detF": 0.9911867995704465,
+"u_tip": 0.1518717058923559
+}
+},
+"rel_L2_vs_2n": 0.0038580657689829784
+},
+{
+"point": 3,
+"params": [
+1.3,
+1.0,
+0.325,
+1.2
+],
+"mesh": "uniform",
+"level": 16,
+"L16": {
+"status": "ok",
+"seconds": 2.9597046738490462,
+"increments": 4,
+"rejected": 0,
+"backtracks": 3,
+"non_descent": 0,
+"min_detF": 0.9674360256322642,
+"qois": {
+"strain_energy": 1.2181759236093932,
+"min_detF": 0.9674360256322642,
+"u_tip": 0.5497722357891267
+}
+},
+"L32": {
+"status": "ok",
+"seconds": 9.352977955713868,
+"increments": 4,
+"rejected": 0,
+"backtracks": 21,
+"non_descent": 0,
+"min_detF": 0.9689647605323503,
+"qois": {
+"strain_energy": 1.2194001281468303,
+"min_detF": 0.9689647605323503,
+"u_tip": 0.5505864564011068
+}
+},
+"rel_L2_vs_2n": 0.0019367665716307086
+},
+{
+"point": 4,
+"params": [
+1.2374904533395332,
+1.0137048265373898,
+0.37601309623978363,
+0.5662189215014112
+],
+"mesh": "uniform",
+"level": 16,
+"L16": {
+"status": "ok",
+"seconds": 3.20521236397326,
+"increments": 4,
+"rejected": 0,
+"backtracks": 49,
+"non_descent": 0,
+"min_detF": 0.9878303515891718,
+"qois": {
+"strain_energy": 0.25742357015745476,
+"min_detF": 0.9878303515891718,
+"u_tip": 0.2593619344385966
+}
+},
+"L32": {
+"status": "ok",
+"seconds": 8.495977132115513,
+"increments": 4,
+"rejected": 0,
+"backtracks": 24,
+"non_descent": 0,
+"min_detF": 0.9882913917312939,
+"qois": {
+"strain_energy": 0.25780110463299816,
+"min_detF": 0.9882913917312939,
+"u_tip": 0.2599825089071569
+}
+},
+"rel_L2_vs_2n": 0.003292195649630783
+},
+{
+"point": 5,
+"params": [
+0.7699833715088774,
+1.2835262072804983,
+0.32478061230976774,
+0.32681573724258506
+],
+"mesh": "uniform",
+"level": 16,
+"L16": {
+"status": "ok",
+"seconds": 2.7707025320269167,
+"increments": 4,
+"rejected": 0,
+"backtracks": 2,
+"non_descent": 0,
+"min_detF": 0.9923237406361625,
+"qois": {
+"strain_energy": 0.08875945731711335,
+"min_detF": 0.9923237406361625,
+"u_tip": 0.16376863091367755
+}
+},
+"L32": {
+"status": "ok",
+"seconds": 8.025556451175362,
+"increments": 4,
+"rejected": 0,
+"backtracks": 24,
+"non_descent": 0,
+"min_detF": 0.992044711894294,
+"qois": {
+"strain_energy": 0.08891436231322805,
+"min_detF": 0.992044711894294,
+"u_tip": 0.16431093071757957
+}
+},
+"rel_L2_vs_2n": 0.0050291275000207206
+},
+{
+"point": 6,
+"params": [
+0.8202930571247954,
+0.9376086729541705,
+0.2707069822158619,
+0.8582361581848841
+],
+"mesh": "uniform",
+"level": 16,
+"L16": {
+"status": "ok",
+"seconds": 2.5700753927230835,
+"increments": 4,
+"rejected": 0,
+"backtracks": 22,
+"non_descent": 0,
+"min_detF": 0.9793850085015066,
+"qois": {
+"strain_energy": 0.60600641033201,
+"min_detF": 0.9793850085015066,
+"u_tip": 0.37957376087700284
+}
+},
+"L32": {
+"status": "ok",
+"seconds": 7.415600167121738,
+"increments": 4,
+"rejected": 0,
+"backtracks": 0,
+"non_descent": 0,
+"min_detF": 0.9794708321420115,
+"qois": {
+"strain_energy": 0.6066441536841061,
+"min_detF": 0.9794708321420115,
+"u_tip": 0.380241203243575
+}
+},
+"rel_L2_vs_2n": 0.002231541136904383
+},
+{
+"point": 7,
+"params": [
+0.9745130412345875,
+1.207323159215647,
+0.42897715587675195,
+0.6669753971888261
+],
+"mesh": "uniform",
+"level": 16,
+"L16": {
+"status": "ok",
+"seconds": 3.367932087276131,
+"increments": 4,
+"rejected": 0,
+"backtracks": 94,
+"non_descent": 0,
+"min_detF": 0.9920371898614369,
+"qois": {
+"strain_energy": 0.33720115620052277,
+"min_detF": 0.9920371898614369,
+"u_tip": 0.290078887363552
+}
+},
+"L32": {
+"status": "ok",
+"seconds": 9.772282260004431,
+"increments": 4,
+"rejected": 0,
+"backtracks": 52,
+"non_descent": 0,
+"min_detF": 0.9918670371250325,
+"qois": {
+"strain_energy": 0.3378621081367298,
+"min_detF": 0.9918670371250325,
+"u_tip": 0.29095655579722196
+}
+},
+"rel_L2_vs_2n": 0.003820305284700635
+},
+{
+"point": 8,
+"params": [
+1.1004499716565608,
+0.6276450774381662,
+0.21574253210661823,
+1.0516559778477172
+],
+"mesh": "uniform",
+"level": 16,
+"L16": {
+"status": "ok",
+"seconds": 2.5550866439007223,
+"increments": 4,
+"rejected": 0,
+"backtracks": 0,
+"non_descent": 0,
+"min_detF": 0.9725028792013405,
+"qois": {
+"strain_energy": 0.9320332627468916,
+"min_detF": 0.9725028792013405,
+"u_tip": 0.46222269424712903
+}
+},
+"L32": {
+"status": "ok",
+"seconds": 7.514563976787031,
+"increments": 4,
+"rejected": 0,
+"backtracks": 0,
+"non_descent": 0,
+"min_detF": 0.9721761981815833,
+"qois": {
+"strain_energy": 0.9327572183357828,
+"min_detF": 0.9721761981815833,
+"u_tip": 0.4628354188544726
+}
+},
+"rel_L2_vs_2n": 0.0016326494725600327
+},
+{
+"point": 9,
+"params": [
+1.0784691301764402,
+0.8453050621522873,
+0.3411441831552904,
+1.0434086988057925
+],
+"mesh": "uniform",
+"level": 16,
+"L16": {
+"status": "ok",
+"seconds": 2.644594090990722,
+"increments": 4,
+"rejected": 0,
+"backtracks": 0,
+"non_descent": 0,
+"min_detF": 0.9791123258475384,
+"qois": {
+"strain_energy": 0.8669615205189485,
+"min_detF": 0.9791123258475384,
+"u_tip": 0.44265573129964236
+}
+},
+"L32": {
+"status": "ok",
+"seconds": 8.051606435794383,
+"increments": 4,
+"rejected": 0,
+"backtracks": 23,
+"non_descent": 0,
+"min_detF": 0.9793898937541804,
+"qois": {
+"strain_energy": 0.8679331700642812,
+"min_detF": 0.9793898937541804,
+"u_tip": 0.44340750389640554
+}
+},
+"rel_L2_vs_2n": 0.002172082902519538
+},
+{
+"point": 0,
+"params": [
+0.7,
+1.0,
+0.325,
+0.3
+],
+"mesh": "graded",
+"level": 16,
+"L16": {
+"status": "ok",
+"seconds": 4.345552055165172,
+"increments": 4,
+"rejected": 0,
+"backtracks": 0,
+"non_descent": 0,
+"min_detF": 0.992607522451695,
+"qois": {
+"strain_energy": 0.071172982442315,
+"min_detF": 0.992607522451695,
+"u_tip": 0.1356211273360304
+}
+},
+"L32": {
+"status": "ok",
+"seconds": 16.425202584359795,
+"increments": 4,
+"rejected": 0,
+"backtracks": 45,
+"non_descent": 0,
+"min_detF": 0.9760599901295233,
+"qois": {
+"strain_energy": 0.07119850377050825,
+"min_detF": 0.9760599901295233,
+"u_tip": 0.135699966271241
+}
+},
+"rel_L2_vs_2n": 0.0011602934087484357
+},
+{
+"point": 1,
+"params": [
+0.7,
+1.0,
+0.325,
+1.2
+],
+"mesh": "graded",
+"level": 16,
+"L16": {
+"status": "ok",
+"seconds": 4.810814672615379,
+"increments": 4,
+"rejected": 0,
+"backtracks": 0,
+"non_descent": 0,
+"min_detF": 0.9731966212974633,
+"qois": {
+"strain_energy": 1.149176442260085,
+"min_detF": 0.9731966212974633,
+"u_tip": 0.5093768802517478
+}
+},
+"L32": {
+"status": "ok",
+"seconds": 16.787513548042625,
+"increments": 4,
+"rejected": 0,
+"backtracks": 7,
+"non_descent": 0,
+"min_detF": 0.9435836227816656,
+"qois": {
+"strain_energy": 1.1494943227449896,
+"min_detF": 0.9435836227816656,
+"u_tip": 0.509534133966961
+}
+},
+"rel_L2_vs_2n": 0.0005369841486779958
+},
+{
+"point": 2,
+"params": [
+1.3,
+1.0,
+0.325,
+0.3
+],
+"mesh": "graded",
+"level": 16,
+"L16": {
+"status": "ok",
+"seconds": 5.696116155013442,
+"increments": 4,
+"rejected": 0,
+"backtracks": 54,
+"non_descent": 0,
+"min_detF": 0.9909608440340095,
+"qois": {
+"strain_energy": 0.07641823925037994,
+"min_detF": 0.9909608440340095,
+"u_tip": 0.152185452821358
+}
+},
+"L32": {
+"status": "ok",
+"seconds": 21.67843359336257,
+"increments": 4,
+"rejected": 0,
+"backtracks": 59,
+"non_descent": 0,
+"min_detF": 0.9194129767981467,
+"qois": {
+"strain_energy": 0.07644356129262153,
+"min_detF": 0.9194129767981467,
+"u_tip": 0.15226768077547434
+}
+},
+"rel_L2_vs_2n": 0.0011455846824959036
+},
+{
+"point": 3,
+"params": [
+1.3,
+1.0,
+0.325,
+1.2
+],
+"mesh": "graded",
+"level": 16,
+"L16": {
+"status": "ok",
+"seconds": 5.903856915887445,
+"increments": 4,
+"rejected": 0,
+"backtracks": 63,
+"non_descent": 0,
+"min_detF": 0.9682457712326425,
+"qois": {
+"strain_energy": 1.2201948851460478,
+"min_detF": 0.9682457712326425,
+"u_tip": 0.5513089652179555
+}
+},
+"L32": {
+"status": "ok",
+"seconds": 18.264285122044384,
+"increments": 4,
+"rejected": 0,
+"backtracks": 34,
+"non_descent": 0,
+"min_detF": 0.7395216429858831,
+"qois": {
+"strain_energy": 1.2204614639084603,
+"min_detF": 0.7395216429858831,
+"u_tip": 0.5514359098891634
+}
+},
+"rel_L2_vs_2n": 0.00046619688703830635
+},
+{
+"point": 4,
+"params": [
+1.2374904533395332,
+1.0137048265373898,
+0.37601309623978363,
+0.5662189215014112
+],
+"mesh": "graded",
+"level": 16,
+"L16": {
+"status": "ok",
+"seconds": 5.259818313177675,
+"increments": 4,
+"rejected": 0,
+"backtracks": 17,
+"non_descent": 0,
+"min_detF": 0.9489523861499595,
+"qois": {
+"strain_energy": 0.2579981257752692,
+"min_detF": 0.9489523861499595,
+"u_tip": 0.2603946908302204
+}
+},
+"L32": {
+"status": "ok",
+"seconds": 15.934496034868062,
+"increments": 4,
+"rejected": 0,
+"backtracks": 0,
+"non_descent": 0,
+"min_detF": 0.8320752067233702,
+"qois": {
+"strain_energy": 0.25809620339876305,
+"min_detF": 0.8320752067233702,
+"u_tip": 0.2605425693580494
+}
+},
+"rel_L2_vs_2n": 0.0010670798480964289
+},
+{
+"point": 5,
+"params": [
+0.7699833715088774,
+1.2835262072804983,
+0.32478061230976774,
+0.32681573724258506
+],
+"mesh": "graded",
+"level": 16,
+"L16": {
+"status": "ok",
+"seconds": 4.686047461815178,
+"increments": 4,
+"rejected": 0,
+"backtracks": 11,
+"non_descent": 0,
+"min_detF": 0.9923337009733401,
+"qois": {
+"strain_energy": 0.08899127005420945,
+"min_detF": 0.9923337009733401,
+"u_tip": 0.16464781950680593
+}
+},
+"L32": {
+"status": "ok",
+"seconds": 16.329230448696762,
+"increments": 4,
+"rejected": 0,
+"backtracks": 18,
+"non_descent": 0,
+"min_detF": 0.9870641491860965,
+"qois": {
+"strain_energy": 0.08902552651839442,
+"min_detF": 0.9870641491860965,
+"u_tip": 0.16474540579350805
+}
+},
+"rel_L2_vs_2n": 0.0012384373527778419
+},
+{
+"point": 6,
+"params": [
+0.8202930571247954,
+0.9376086729541705,
+0.2707069822158619,
+0.8582361581848841
+],
+"mesh": "graded",
+"level": 16,
+"L16": {
+"status": "ok",
+"seconds": 4.295524218119681,
+"increments": 4,
+"rejected": 0,
+"backtracks": 0,
+"non_descent": 0,
+"min_detF": 0.9193476188844045,
+"qois": {
+"strain_energy": 0.6069482138553979,
+"min_detF": 0.9193476188844045,
+"u_tip": 0.3806845489649808
+}
+},
+"L32": {
+"status": "ok",
+"seconds": 14.464123793877661,
+"increments": 4,
+"rejected": 0,
+"backtracks": 0,
+"non_descent": 0,
+"min_detF": 0.933508801150769,
+"qois": {
+"strain_energy": 0.6071064218971387,
+"min_detF": 0.933508801150769,
+"u_tip": 0.380804217165018
+}
+},
+"rel_L2_vs_2n": 0.0005496549625561991
+},
+{
+"point": 7,
+"params": [
+0.9745130412345875,
+1.207323159215647,
+0.42897715587675195,
+0.6669753971888261
+],
+"mesh": "graded",
+"level": 16,
+"L16": {
+"status": "ok",
+"seconds": 5.360473631881177,
+"increments": 4,
+"rejected": 0,
+"backtracks": 32,
+"non_descent": 0,
+"min_detF": 0.9827315508487261,
+"qois": {
+"strain_energy": 0.3381904660302479,
+"min_detF": 0.9827315508487261,
+"u_tip": 0.29149394915041216
+}
+},
+"L32": {
+"status": "ok",
+"seconds": 19.106287978123873,
+"increments": 4,
+"rejected": 0,
+"backtracks": 38,
+"non_descent": 0,
+"min_detF": 0.9033626454624133,
+"qois": {
+"strain_energy": 0.3383588979215519,
+"min_detF": 0.9033626454624133,
+"u_tip": 0.2917003469575106
+}
+},
+"rel_L2_vs_2n": 0.0012921539684978946
+},
+{
+"point": 8,
+"params": [
+1.1004499716565608,
+0.6276450774381662,
+0.21574253210661823,
+1.0516559778477172
+],
+"mesh": "graded",
+"level": 16,
+"L16": {
+"status": "ok",
+"seconds": 4.602448725141585,
+"increments": 4,
+"rejected": 0,
+"backtracks": 28,
+"non_descent": 0,
+"min_detF": 0.9719978674269001,
+"qois": {
+"strain_energy": 0.9329895875981359,
+"min_detF": 0.9719978674269001,
+"u_tip": 0.4631212720451229
+}
+},
+"L32": {
+"status": "ok",
+"seconds": 15.75531345885247,
+"increments": 4,
+"rejected": 0,
+"backtracks": 22,
+"non_descent": 0,
+"min_detF": 0.9352308492492838,
+"qois": {
+"strain_energy": 0.9331820178816699,
+"min_detF": 0.9352308492492838,
+"u_tip": 0.4632313105699861
+}
+},
+"rel_L2_vs_2n": 0.0004020217183495404
+},
+{
+"point": 9,
+"params": [
+1.0784691301764402,
+0.8453050621522873,
+0.3411441831552904,
+1.0434086988057925
+],
+"mesh": "graded",
+"level": 16,
+"L16": {
+"status": "ok",
+"seconds": 4.717260909732431,
+"increments": 4,
+"rejected": 0,
+"backtracks": 0,
+"non_descent": 0,
+"min_detF": 0.9518090986274393,
+"qois": {
+"strain_energy": 0.8683926759327223,
+"min_detF": 0.9518090986274393,
+"u_tip": 0.44387889372839345
+}
+},
+"L32": {
+"status": "ok",
+"seconds": 17.975494414102286,
+"increments": 4,
+"rejected": 0,
+"backtracks": 13,
+"non_descent": 0,
+"min_detF": 0.9710991228884384,
+"qois": {
+"strain_energy": 0.868615672693726,
+"min_detF": 0.9710991228884384,
+"u_tip": 0.4440139998946388
+}
+},
+"rel_L2_vs_2n": 0.000521901305072386
+},
+{
+"point": 0,
+"params": [
+0.7,
+1.0,
+0.325,
+0.3
+],
+"mesh": "uniform",
+"level": 32,
+"L32": {
+"status": "ok",
+"seconds": 7.710083426907659,
+"increments": 4,
+"rejected": 0,
+"backtracks": 0,
+"non_descent": 0,
+"min_detF": 0.9941018073226943,
+"qois": {
+"strain_energy": 0.07112579103858152,
+"min_detF": 0.9941018073226943,
+"u_tip": 0.13539968238298786
+}
+},
+"L64": {
+"status": "ok",
+"seconds": 31.169112279079854,
+"increments": 4,
+"rejected": 0,
+"backtracks": 3,
+"non_descent": 0,
+"min_detF": 0.9941309360690073,
+"qois": {
+"strain_energy": 0.07116843750078661,
+"min_detF": 0.9941309360690073,
+"u_tip": 0.13556625854465057
+}
+},
+"rel_L2_vs_2n": 0.0017780897461919644
+},
+{
+"point": 1,
+"params": [
+0.7,
+1.0,
+0.325,
+1.2
+],
+"mesh": "uniform",
+"level": 32,
+"L32": {
+"status": "ok",
+"seconds": 7.30222687497735,
+"increments": 4,
+"rejected": 0,
+"backtracks": 0,
+"non_descent": 0,
+"min_detF": 0.9777498612626455,
+"qois": {
+"strain_energy": 1.1485727624746718,
+"min_detF": 0.9777498612626455,
+"u_tip": 0.5088162018906404
+}
+},
+"L64": {
+"status": "ok",
+"seconds": 29.317484042141587,
+"increments": 4,
+"rejected": 0,
+"backtracks": 0,
+"non_descent": 0,
+"min_detF": 0.9781130436349555,
+"qois": {
+"strain_energy": 1.149123838773822,
+"min_detF": 0.9781130436349555,
+"u_tip": 0.509206134376339
+}
+},
+"rel_L2_vs_2n": 0.0009730680794176155
+},
+{
+"point": 2,
+"params": [
+1.3,
+1.0,
+0.325,
+0.3
+],
+"mesh": "uniform",
+"level": 32,
+"L32": {
+"status": "ok",
+"seconds": 10.967655847314745,
+"increments": 4,
+"rejected": 0,
+"backtracks": 44,
+"non_descent": 0,
+"min_detF": 0.9911867995704465,
+"qois": {
+"strain_energy": 0.07634889676746978,
+"min_detF": 0.9911867995704465,
+"u_tip": 0.1518717058923559
+}
+},
+"L64": {
+"status": "ok",
+"seconds": 38.47493473859504,
+"increments": 4,
+"rejected": 0,
+"backtracks": 31,
+"non_descent": 0,
+"min_detF": 0.9912815996395851,
+"qois": {
+"strain_energy": 0.07640174414098966,
+"min_detF": 0.9912815996395851,
+"u_tip": 0.1520810234092929
+}
+},
+"rel_L2_vs_2n": 0.0021462080723299755
+},
+{
+"point": 3,
+"params": [
+1.3,
+1.0,
+0.325,
+1.2
+],
+"mesh": "uniform",
+"level": 32,
+"L32": {
+"status": "ok",
+"seconds": 11.967065678909421,
+"increments": 4,
+"rejected": 0,
+"backtracks": 21,
+"non_descent": 0,
+"min_detF": 0.9689647605323503,
+"qois": {
+"strain_energy": 1.2194001281468303,
+"min_detF": 0.9689647605323503,
+"u_tip": 0.5505864564011068
+}
+},
+"L64": {
+"status": "ok",
+"seconds": 112.68922859989107,
+"increments": 4,
+"rejected": 0,
+"backtracks": 22,
+"non_descent": 0,
+"min_detF": 0.9693745658256121,
+"qois": {
+"strain_energy": 1.2200048780348607,
+"min_detF": 0.9693745658256121,
+"u_tip": 0.5510220638761228
+}
+},
+"rel_L2_vs_2n": 0.00102821867262807
+},
+{
+"point": 4,
+"params": [
+1.2374904533395332,
+1.0137048265373898,
+0.37601309623978363,
+0.5662189215014112
+],
+"mesh": "uniform",
+"level": 32,
+"L32": {
+"status": "ok",
+"seconds": 8.47907723672688,
+"increments": 4,
+"rejected": 0,
+"backtracks": 24,
+"non_descent": 0,
+"min_detF": 0.9882913917312939,
+"qois": {
+"strain_energy": 0.25780110463299816,
+"min_detF": 0.9882913917312939,
+"u_tip": 0.2599825089071569
+}
+},
+"L64": {
+"status": "ok",
+"seconds": 35.99203462107107,
+"increments": 4,
+"rejected": 0,
+"backtracks": 27,
+"non_descent": 0,
+"min_detF": 0.988728507608977,
+"qois": {
+"strain_energy": 0.2579635807093111,
+"min_detF": 0.988728507608977,
+"u_tip": 0.26026761069939097
+}
+},
+"rel_L2_vs_2n": 0.00138366082164805
+},
+{
+"point": 5,
+"params": [
+0.7699833715088774,
+1.2835262072804983,
+0.32478061230976774,
+0.32681573724258506
+],
+"mesh": "uniform",
+"level": 32,
+"L32": {
+"status": "ok",
+"seconds": 8.496448093093932,
+"increments": 4,
+"rejected": 0,
+"backtracks": 24,
+"non_descent": 0,
+"min_detF": 0.992044711894294,
+"qois": {
+"strain_energy": 0.08891436231322805,
+"min_detF": 0.992044711894294,
+"u_tip": 0.16431093071757957
+}
+},
+"L64": {
+"status": "ok",
+"seconds": 35.675614139065146,
+"increments": 4,
+"rejected": 0,
+"backtracks": 30,
+"non_descent": 0,
+"min_detF": 0.9921896207835076,
+"qois": {
+"strain_energy": 0.08897403897736766,
+"min_detF": 0.9921896207835076,
+"u_tip": 0.1645289582334736
+}
+},
+"rel_L2_vs_2n": 0.0018215764552169406
+},
+{
+"point": 6,
+"params": [
+0.8202930571247954,
+0.9376086729541705,
+0.2707069822158619,
+0.8582361581848841
+],
+"mesh": "uniform",
+"level": 32,
+"L32": {
+"status": "ok",
+"seconds": 7.67825964326039,
+"increments": 4,
+"rejected": 0,
+"backtracks": 0,
+"non_descent": 0,
+"min_detF": 0.9794708321420115,
+"qois": {
+"strain_energy": 0.6066441536841061,
+"min_detF": 0.9794708321420115,
+"u_tip": 0.380241203243575
+}
+},
+"L64": {
+"status": "ok",
+"seconds": 35.681896545924246,
+"increments": 4,
+"rejected": 0,
+"backtracks": 19,
+"non_descent": 0,
+"min_detF": 0.9796660265996412,
+"qois": {
+"strain_energy": 0.6069242817848595,
+"min_detF": 0.9796660265996412,
+"u_tip": 0.3805547680610064
+}
+},
+"rel_L2_vs_2n": 0.0010474716657477925
+},
+{
+"point": 7,
+"params": [
+0.9745130412345875,
+1.207323159215647,
+0.42897715587675195,
+0.6669753971888261
+],
+"mesh": "uniform",
+"level": 32,
+"L32": {
+"status": "ok",
+"seconds": 10.199076034128666,
+"increments": 4,
+"rejected": 0,
+"backtracks": 52,
+"non_descent": 0,
+"min_detF": 0.9918670371250325,
+"qois": {
+"strain_energy": 0.3378621081367298,
+"min_detF": 0.9918670371250325,
+"u_tip": 0.29095655579722196
+}
+},
+"L64": {
+"status": "ok",
+"seconds": 45.06143518118188,
+"increments": 4,
+"rejected": 0,
+"backtracks": 76,
+"non_descent": 0,
+"min_detF": 0.9924079616847462,
+"qois": {
+"strain_energy": 0.338160149590107,
+"min_detF": 0.9924079616847462,
+"u_tip": 0.29137699186913113
+}
+},
+"rel_L2_vs_2n": 0.0018192913950183735
+},
+{
+"point": 8,
+"params": [
+1.1004499716565608,
+0.6276450774381662,
+0.21574253210661823,
+1.0516559778477172
+],
+"mesh": "uniform",
+"level": 32,
+"L32": {
+"status": "ok",
+"seconds": 8.035480414982885,
+"increments": 4,
+"rejected": 0,
+"backtracks": 0,
+"non_descent": 0,
+"min_detF": 0.9721761981815833,
+"qois": {
+"strain_energy": 0.9327572183357828,
+"min_detF": 0.9721761981815833,
+"u_tip": 0.4628354188544726
+}
+},
+"L64": {
+"status": "ok",
+"seconds": 32.431255352217704,
+"increments": 4,
+"rejected": 0,
+"backtracks": 0,
+"non_descent": 0,
+"min_detF": 0.9723321635552159,
+"qois": {
+"strain_energy": 0.9330074453611118,
+"min_detF": 0.9723321635552159,
+"u_tip": 0.4630439153706136
+}
+},
+"rel_L2_vs_2n": 0.0005931028449448502
+},
+{
+"point": 9,
+"params": [
+1.0784691301764402,
+0.8453050621522873,
+0.3411441831552904,
+1.0434086988057925
+],
+"mesh": "uniform",
+"level": 32,
+"L32": {
+"status": "ok",
+"seconds": 8.093124020379037,
+"increments": 4,
+"rejected": 0,
+"backtracks": 23,
+"non_descent": 0,
+"min_detF": 0.9793898937541804,
+"qois": {
+"strain_energy": 0.8679331700642812,
+"min_detF": 0.9793898937541804,
+"u_tip": 0.44340750389640554
+}
+},
+"L64": {
+"status": "ok",
+"seconds": 31.12896950310096,
+"increments": 4,
+"rejected": 0,
+"backtracks": 0,
+"non_descent": 0,
+"min_detF": 0.9801801544013837,
+"qois": {
+"strain_energy": 0.8683226282097256,
+"min_detF": 0.9801801544013837,
+"u_tip": 0.44371981599602833
+}
+},
+"rel_L2_vs_2n": 0.0009054478743503937
+},
+{
+"point": 0,
+"params": [
+0.7,
+1.0,
+0.325,
+0.3
+],
+"mesh": "graded",
+"level": 32,
+"L32": {
+"status": "ok",
+"seconds": 16.636881123296916,
+"increments": 4,
+"rejected": 0,
+"backtracks": 45,
+"non_descent": 0,
+"min_detF": 0.9760599901295233,
+"qois": {
+"strain_energy": 0.07119850377050825,
+"min_detF": 0.9760599901295233,
+"u_tip": 0.135699966271241
+}
+},
+"L64": {
+"status": "ok",
+"seconds": 63.936233673244715,
+"increments": 4,
+"rejected": 0,
+"backtracks": 28,
+"non_descent": 0,
+"min_detF": 0.9940956643807801,
+"qois": {
+"strain_energy": 0.07120185778211267,
+"min_detF": 0.9940956643807801,
+"u_tip": 0.13570725965345556
+}
+},
+"rel_L2_vs_2n": 0.0001555430838138865
+},
+{
+"point": 1,
+"params": [
+0.7,
+1.0,
+0.325,
+1.2
+],
+"mesh": "graded",
+"level": 32,
+"L32": {
+"status": "ok",
+"seconds": 16.875682949088514,
+"increments": 4,
+"rejected": 0,
+"backtracks": 7,
+"non_descent": 0,
+"min_detF": 0.9435836227816656,
+"qois": {
+"strain_energy": 1.1494943227449896,
+"min_detF": 0.9435836227816656,
+"u_tip": 0.509534133966961
+}
+},
+"L64": {
+"status": "ok",
+"seconds": 89.64735751925036,
+"increments": 4,
+"rejected": 0,
+"backtracks": 70,
+"non_descent": 0,
+"min_detF": 0.9779383625071069,
+"qois": {
+"strain_energy": 1.1495358602131462,
+"min_detF": 0.9779383625071069,
+"u_tip": 0.5095352214427842
+}
+},
+"rel_L2_vs_2n": 7.200847509136422e-05
+},
+{
+"point": 2,
+"params": [
+1.3,
+1.0,
+0.325,
+0.3
+],
+"mesh": "graded",
+"level": 32,
+"L32": {
+"status": "ok",
+"seconds": 22.580971618182957,
+"increments": 4,
+"rejected": 0,
+"backtracks": 59,
+"non_descent": 0,
+"min_detF": 0.9194129767981467,
+"qois": {
+"strain_energy": 0.07644356129262153,
+"min_detF": 0.9194129767981467,
+"u_tip": 0.15226768077547434
+}
+},
+"L64": {
+"status": "ok",
+"seconds": 85.87749800691381,
+"increments": 4,
+"rejected": 0,
+"backtracks": 38,
+"non_descent": 0,
+"min_detF": 0.9606745401638022,
+"qois": {
+"strain_energy": 0.07644632498901874,
+"min_detF": 0.9606745401638022,
+"u_tip": 0.15227221692520168
+}
+},
+"rel_L2_vs_2n": 0.00012491082836800168
+},
+{
+"point": 3,
+"params": [
+1.3,
+1.0,
+0.325,
+1.2
+],
+"mesh": "graded",
+"level": 32,
+"L32": {
+"status": "ok",
+"seconds": 18.990446713287383,
+"increments": 4,
+"rejected": 0,
+"backtracks": 34,
+"non_descent": 0,
+"min_detF": 0.7395216429858831,
+"qois": {
+"strain_energy": 1.2204614639084603,
+"min_detF": 0.7395216429858831,
+"u_tip": 0.5514359098891634
+}
+},
+"L64": {
+"status": "ok",
+"seconds": 73.58940272592008,
+"increments": 4,
+"rejected": 0,
+"backtracks": 0,
+"non_descent": 0,
+"min_detF": 0.9039352511462759,
+"qois": {
+"strain_energy": 1.220491311332856,
+"min_detF": 0.9039352511462759,
+"u_tip": 0.5514234062639848
+}
+},
+"rel_L2_vs_2n": 5.308367916537726e-05
+},
+{
+"point": 4,
+"params": [
+1.2374904533395332,
+1.0137048265373898,
+0.37601309623978363,
+0.5662189215014112
+],
+"mesh": "graded",
+"level": 32,
+"L32": {
+"status": "ok",
+"seconds": 16.11906909570098,
+"increments": 4,
+"rejected": 0,
+"backtracks": 0,
+"non_descent": 0,
+"min_detF": 0.8320752067233702,
+"qois": {
+"strain_energy": 0.25809620339876305,
+"min_detF": 0.8320752067233702,
+"u_tip": 0.2605425693580494
+}
+},
+"L64": {
+"status": "ok",
+"seconds": 82.769069832284,
+"increments": 4,
+"rejected": 0,
+"backtracks": 25,
+"non_descent": 0,
+"min_detF": 0.9886611947244837,
+"qois": {
+"strain_energy": 0.258105524904685,
+"min_detF": 0.9886611947244837,
+"u_tip": 0.2605460789507389
+}
+},
+"rel_L2_vs_2n": 0.00010024248376043311
+},
+{
+"point": 5,
+"params": [
+0.7699833715088774,
+1.2835262072804983,
+0.32478061230976774,
+0.32681573724258506
+],
+"mesh": "graded",
+"level": 32,
+"L32": {
+"status": "ok",
+"seconds": 17.247477650176734,
+"increments": 4,
+"rejected": 0,
+"backtracks": 18,
+"non_descent": 0,
+"min_detF": 0.9870641491860965,
+"qois": {
+"strain_energy": 0.08902552651839442,
+"min_detF": 0.9870641491860965,
+"u_tip": 0.16474540579350805
+}
+},
+"L64": {
+"status": "ok",
+"seconds": 82.04463724605739,
+"increments": 4,
+"rejected": 0,
+"backtracks": 36,
+"non_descent": 0,
+"min_detF": 0.9921825543347946,
+"qois": {
+"strain_energy": 0.08902948813191049,
+"min_detF": 0.9921825543347946,
+"u_tip": 0.16475139658601928
+}
+},
+"rel_L2_vs_2n": 0.0001475108781861379
+},
+{
+"point": 6,
+"params": [
+0.8202930571247954,
+0.9376086729541705,
+0.2707069822158619,
+0.8582361581848841
+],
+"mesh": "graded",
+"level": 32,
+"L32": {
+"status": "ok",
+"seconds": 14.787884254939854,
+"increments": 4,
+"rejected": 0,
+"backtracks": 0,
+"non_descent": 0,
+"min_detF": 0.933508801150769,
+"qois": {
+"strain_energy": 0.6071064218971387,
+"min_detF": 0.933508801150769,
+"u_tip": 0.380804217165018
+}
+},
+"L64": {
+"status": "ok",
+"seconds": 86.19719191920012,
+"increments": 4,
+"rejected": 0,
+"backtracks": 62,
+"non_descent": 0,
+"min_detF": 0.979548249140933,
+"qois": {
+"strain_energy": 0.6071233349981167,
+"min_detF": 0.979548249140933,
+"u_tip": 0.38080290391605115
+}
+},
+"rel_L2_vs_2n": 6.1451436112817e-05
+},
+{
+"point": 7,
+"params": [
+0.9745130412345875,
+1.207323159215647,
+0.42897715587675195,
+0.6669753971888261
+],
+"mesh": "graded",
+"level": 32,
+"L32": {
+"status": "ok",
+"seconds": 19.642441323958337,
+"increments": 4,
+"rejected": 0,
+"backtracks": 38,
+"non_descent": 0,
+"min_detF": 0.9033626454624133,
+"qois": {
+"strain_energy": 0.3383588979215519,
+"min_detF": 0.9033626454624133,
+"u_tip": 0.2917003469575106
+}
+},
+"L64": {
+"status": "ok",
+"seconds": 91.77236908394843,
+"increments": 4,
+"rejected": 0,
+"backtracks": 18,
+"non_descent": 0,
+"min_detF": 0.8813515068291994,
+"qois": {
+"strain_energy": 0.3383770766364139,
+"min_detF": 0.8813515068291994,
+"u_tip": 0.2917105289011577
+}
+},
+"rel_L2_vs_2n": 0.00013808338980646543
+},
+{
+"point": 8,
+"params": [
+1.1004499716565608,
+0.6276450774381662,
+0.21574253210661823,
+1.0516559778477172
+],
+"mesh": "graded",
+"level": 32,
+"L32": {
+"status": "ok",
+"seconds": 15.071889474056661,
+"increments": 4,
+"rejected": 0,
+"backtracks": 22,
+"non_descent": 0,
+"min_detF": 0.9352308492492838,
+"qois": {
+"strain_energy": 0.9331820178816699,
+"min_detF": 0.9352308492492838,
+"u_tip": 0.4632313105699861
+}
+},
+"L64": {
+"status": "ok",
+"seconds": 64.15539209730923,
+"increments": 4,
+"rejected": 0,
+"backtracks": 5,
+"non_descent": 0,
+"min_detF": 0.972399293278679,
+"qois": {
+"strain_energy": 0.9331975986667517,
+"min_detF": 0.972399293278679,
+"u_tip": 0.4632260561078837
+}
+},
+"rel_L2_vs_2n": 3.325661963550643e-05
+},
+{
+"point": 9,
+"params": [
+1.0784691301764402,
+0.8453050621522873,
+0.3411441831552904,
+1.0434086988057925
+],
+"mesh": "graded",
+"level": 32,
+"L32": {
+"status": "ok",
+"seconds": 17.950708528980613,
+"increments": 4,
+"rejected": 0,
+"backtracks": 13,
+"non_descent": 0,
+"min_detF": 0.9710991228884384,
+"qois": {
+"strain_energy": 0.868615672693726,
+"min_detF": 0.9710991228884384,
+"u_tip": 0.4440139998946388
+}
+},
+"L64": {
+"status": "ok",
+"seconds": 72.23572779586539,
+"increments": 4,
+"rejected": 0,
+"backtracks": 0,
+"non_descent": 0,
+"min_detF": 0.9800993174894084,
+"qois": {
+"strain_energy": 0.8686396810977728,
+"min_detF": 0.9800993174894084,
+"u_tip": 0.44401234728346006
+}
+},
+"rel_L2_vs_2n": 5.7749072879961884e-05
+}
+],
+"budget_s": 12000.0,
+"outcome": "no_reference",
+"reference": null,
+"set": "excluded",
+"seconds": 691.9826838970184,
+"host": "makalu119.rz.tu-ilmenau.de",
+"robust_load_path_sha256": "4840520d57a49291276e857273acc96c4719f911b1e20d8b525861a6da8433a3"
+}

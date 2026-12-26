@@ -359,5 +359,51 @@ def gg():
         RF.gpu([csv])
 
 
+# ------------------------------------------------------------------ LP post hoc -----------------------------------
+def lpp():
+    """POST HOC (round_lp_posthoc): at which mesh level and load the excluded classes lose stability."""
+    plt = RF._plt()
+    import collections
+    BAD = ("unstable", "collapse")
+    pairs, kinds = collections.Counter(), collections.Counter()
+    for f in sorted(glob.glob(os.path.join(HERE, "lp_runs", "*.json"))):
+        r = json.load(open(f))
+        if r["outcome"] != "limited":
+            continue
+        k = set()
+        for row in r["rows"]:
+            n = row["level"]
+            a, b = row.get(f"L{n}", {}), row.get(f"L{2 * n}", {})
+            ba, bb = a.get("status") in BAD, b.get("status") in BAD
+            if ba and bb:
+                k.add("both")
+                if a.get("lam_ok") is not None and b.get("lam_ok") is not None:
+                    pairs[(a["lam_ok"], b["lam_ok"])] += 1
+            elif ba:
+                k.add("n")
+            elif bb:
+                k.add("2n")
+        kinds["at both levels" if "both" in k else ("finer level only" if k == {"2n"} else
+                                                    ("coarser level only" if k == {"n"} else "other"))] += 1
+    if not kinds:
+        return
+    fig, axs = plt.subplots(1, 2, figsize=(11, 4))
+    lab = ["finer level only", "at both levels", "coarser level only"]
+    axs[0].bar(lab, [kinds.get(x, 0) for x in lab], color=["#d1495b", "#f28e2b", "#1f6fb4"])
+    for i, x in enumerate(lab):
+        axs[0].annotate(str(kinds.get(x, 0)), (i, kinds.get(x, 0)), ha="center", va="bottom")
+    axs[0].set_ylabel("limited classes (all with a singular corner)")
+    axs[0].set_title(f"Where the {sum(kinds.values())} limited classes lose stability\n(first candidate, levels n and 2n)")
+    xy = np.array(list(pairs)); c = np.array(list(pairs.values()))
+    axs[1].scatter(xy[:, 0], xy[:, 1], s=8 + 4 * c, color="#d1495b", alpha=0.6)
+    axs[1].plot([0, 1], [0, 1], "k--", lw=0.8)
+    axs[1].set_xlabel("last stable load fraction at level n"); axs[1].set_ylabel("last stable load fraction at level 2n")
+    axs[1].set_title(f"Same pilot point unstable at both levels ({c.sum()} points;\nmarker area ~ number of points)")
+    axs[1].set_xlim(-0.03, 1.03); axs[1].set_ylim(-0.03, 1.03); axs[1].set_aspect("equal")
+    fig.suptitle("Round LP, post hoc: refinement lowers the load at which stability is lost", y=1.03)
+    fig.tight_layout()
+    RF._save(fig, "lp", "posthoc_levels"); plt.close(fig)
+
+
 def main(what):
-    {"nc": nc, "qc": qc, "ts": ts, "ap": ap, "mf": mf, "al": al, "gg": gg}[what]()
+    {"nc": nc, "qc": qc, "ts": ts, "ap": ap, "mf": mf, "al": al, "gg": gg, "lpp": lpp}[what]()
