@@ -27781,3 +27781,19 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
     FiLM 0.284 / 0.29 (67 classes); learning-curve extrapolation within 1.5x in 27% (95). Final at >= 150.
   NEXT: NC/QC finishing locally (check-in 23:13 UTC) -> NC/QC/TS score + figures; then MF/AL; report + paper with
   LP/BSA (numbers by script); GG first epoch time from Omar.
+
+### 26 Dec 2026, ~23:05 UTC — container restart, NC/QC resumed; LP + BSA in paper and report
+* The cloud container restarted at about 22:34 UTC (idle pause); the local NC/QC run had stopped after 314 of 633 units
+  (last unit file 22:12:14, none half-written; units are atomic json writes). Before resuming, three cached samples were
+  re-timed with the same code path (no cache): D within 2%, E within 10%, B up to 32% (B was timed first while other
+  local tests ran) -> same machine type; saved as verification_agent/ncqc_retime_check.json. Run resumed 22:50 UTC
+  (`python3 -m omar_pfem.verification_agent.round_ncqc run`, resumable, skips finished units); 340/633 at 23:05.
+* Paper (main.tex, commit 328ed2f8): new paragraph "The excluded classes (round LP)" after the NB paragraph (post hoc
+  part labelled), BSA sentences after the BS paragraph, predictions table rows LP and BSA (5/4/1/0 each), totals
+  160/108/48/4, "30% of all predictions were refuted". audit_numbers.py: new function lp_bsa (10 checks) -> 211/211.
+  PDF not yet recompiled (waits for the NC run so the timings are not disturbed).
+* Report (Claude Doc fc97ff9f, rev 184): LP item in "Checks of the agent's own methods" with results + post hoc; header
+  "Six rounds ... 29 predictions ... 21 confirmed"; summary bullet (rounds CB..QA, LP; 21 of 29); new BSA paragraph after
+  the BS paragraph; predictions paragraph 184/125/55/4; 10 new table rows; open points: NB operator training still
+  running (95 classes with DeepONet n=1000 at the last fetch), VB running. report_agent_rounds_check.py extended
+  (LP, BSA, totals, open-points count): 94/94 agree.

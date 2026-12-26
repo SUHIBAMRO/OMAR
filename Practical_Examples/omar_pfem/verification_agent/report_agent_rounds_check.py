@@ -1,4 +1,4 @@
-"""Check of every number in the report section "Checks of the agent's own methods" (26 Dec 2026).
+"""Check of every number in the report section "Checks of the agent's own methods" (26 Dec 2026; LP and BSA 27 Dec).
 
 The report (Claude Doc for Professor Rabczuk, Section 4, the summary bullet and the predictions table) prints the
 numbers below. Each is recomputed here from the stored score and result files and compared with the printed value
@@ -42,11 +42,20 @@ def claims():
     n_conf = sum(v["prediction_confirmed"] for f in ("cb_score.json", "cf_score.json", "ce_score.json",
                                                      "st_score.json", "qa_score.json")
                  for v in J(f)["hypotheses"].values())
-    add("predictions registered", 24, n_pred)
-    add("predictions confirmed", 17, n_conf)
-    add("report total registered (150 + new)", 174, 150 + n_pred)
-    add("report total confirmed (100 + new)", 117, 100 + n_conf)
-    add("report total refuted (46 + new)", 53, 46 + n_pred - n_conf)
+    add("predictions registered (CB CF CE ST QA)", 24, n_pred)
+    add("predictions confirmed (CB CF CE ST QA)", 17, n_conf)
+    # 27 Dec: rounds LP (in the same list) and BSA (after round BS) added
+    lp, bsa = J("lp_score.json"), J("bsa_score.json")
+    n6 = n_pred + len(lp["hypotheses"])
+    c6 = n_conf + sum(v["prediction_confirmed"] for v in lp["hypotheses"].values())
+    add("six rounds: predictions registered", 29, n6)
+    add("six rounds: predictions confirmed", 21, c6)
+    nb_, cb_ = len(bsa["hypotheses"]), sum(v["prediction_confirmed"] for v in bsa["hypotheses"].values())
+    inc = sum(v["verdict"] == "INCONCLUSIVE" for f in (lp, bsa) for v in f["hypotheses"].values())
+    add("LP/BSA inconclusive", 0, inc)
+    add("report total registered (150 + new)", 184, 150 + n6 + nb_)
+    add("report total confirmed (100 + new)", 125, 100 + c6 + cb_)
+    add("report total refuted (46 + new)", 55, 46 + (n6 - c6) + (nb_ - cb_))
     # CB
     add("CB scored predictions", 109, cb["n_scored"])
     add("CB Brier certain", 0.367, cb["scores"]["certain"]["brier"], 3)
@@ -134,6 +143,51 @@ def claims():
     # LP
     ex = J("knowledge_experiment_nb.json")["excluded"]
     add("LP excluded classes", 918, len(ex))
+    add("LP excluded classes run", 918, lp["excluded_done"])
+    add("LP controls", 20, lp["control_done"])
+    add("LP controls same reference", 20, lp["control_same_reference"])
+    add("LP controls recovered", 20, lp["control"]["control"].get("recovered", 0))
+    add("LP controls limited", 0, lp["control"]["control"].get("limited", 0))
+    add("LP solver-failure classes", 818, lp["solver_failures"])
+    add("LP solver-failure recovered", 1, lp["solver_recovered"])
+    lim = lp["limited_both_meshes"] + lp["limited_finest_only"]
+    add("LP limited", 817, lim)
+    add("LP no-reference classes", 100, lp["no_reference_classes"])
+    add("LP no-reference recovered", 0, lp["no_reference_recovered"])
+    add("LP both meshes", 191, lp["limited_both_meshes"])
+    h = lp["hypotheses"]
+    add("LP confirmed", 4, sum(v["prediction_confirmed"] for v in h.values()))
+    add("LP4 refuted", 1, float(not h["LP4"]["prediction_confirmed"]))
+    add("LP3 predicted false and confirmed", 1, float(h["LP3"]["prediction"] is False and h["LP3"]["prediction_confirmed"]))
+    P = J("lp_posthoc.json")
+    add("LP post hoc labelled", 1, float(P["posthoc"] is True))
+    add("LP post hoc limited", 817, P["limited_classes"])
+    add("LP all limited singular corner", 817, sum(v for k, v in P["by_level_and_singular_corner"].items() if k.endswith("True")))
+    add("LP finer only", 626, P["by_level"]["2n only"])
+    add("LP coarser only", 0, P["by_level"].get("n only", 0))
+    b = P["both_levels_same_point"]
+    add("LP finer lower load (%)", 97, b["share_2n_lower"], 0, True)
+    add("LP median load fraction finer", 0.24, b["lam_ok_2n_median"], 2)
+    add("LP median load fraction coarser", 0.69, b["lam_ok_n_median"], 2)
+    # BSA
+    hb = bsa["hypotheses"]
+    r = np.array(list(bsa["ratio_a100_over_h100"].values()))
+    add("BSA models", 72, bsa["usable_models"])
+    add("BSA same best batch (of 8)", 6, int(hb["BA2_same_best_batch"]["count"].split("/")[0]))
+    add("BSA same best batch cases", 8, int(hb["BA2_same_best_batch"]["count"].split("/")[1]))
+    add("BSA BS1 replicates (of 8)", 8, int(hb["BA4_bs1_replicates"]["count"].split("/")[0]))
+    add("BSA BS2 replicates (of 8)", 8, int(hb["BA5_bs2_replicates"]["count"].split("/")[0]))
+    add("BSA errors within 10%", 58, int(np.sum(np.abs(r - 1) <= 0.10)))
+    add("BSA error pairs", 72, len(r))
+    add("BSA ratio min", 0.83, r.min(), 2)
+    add("BSA ratio max", 1.21, r.max(), 2)
+    add("BSA ratio median", 0.98, float(np.median(r)), 2)
+    add("BSA throughput cases same A100 model", 2, int(hb["BA1_throughput_a100"]["count"].split("/")[1]))
+    add("BSA throughput >= 3x", 1, int(hb["BA1_throughput_a100"]["count"].split("/")[0]))
+    add("BSA confirmed", 4, cb_)
+    add("BSA BA3 refuted", 1, float(not hb["BA3_error_reproducible"]["prediction_confirmed"]))
+    # open points (27 Dec): NB operator training progress at the last fetch
+    add("NB DeepONet n=1000 classes at the last fetch", 95, J("ap_score_interim.json")["results"]["deeponet_n1000"]["n_classes"])
     return [x for x in out if x]
 
 
