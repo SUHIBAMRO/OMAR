@@ -350,7 +350,9 @@ Each architecture received the same tuning budget (random search over eight conf
 hyperparameters on classes A, C and G, 100 epochs); the winner was trained for 400 epochs with a one-cycle
 schedule and two seeds. Quantities of interest on the test set: relative $L^2$ and $H^1$ errors, strain energy,
 reaction force and moment, Cauchy stress, local displacement and von Mises stress away from singular corners, peak
-von Mises stress; mean, median, 95th percentile and maximum over the test samples.
+von Mises stress; mean, median, 95th percentile and maximum over the test samples. A coarse finite-element solution is
+evaluated at the reference quadrature points with the exact values and gradients of its P2 field in the curved element
+that contains each point.
 
 \subsection{Cost accounting and break-even}\label{sec:cost}
 For each quantity $q$, the matched finite-element level is the coarsest whose mean error is at most the operator's.
@@ -666,7 +668,7 @@ below 2\% of the largest reference displacement at every node of every test samp
 \end{figure}
 
 Figure~\ref{fig:femvsno} places the operator's errors among the finite-element levels: in displacement it matches
-levels 3 to 8 depending on the class, in stress between level 2 (L-bracket) and beyond level 8 (Cook panel, two holes, square hole).
+levels 3 to 8 depending on the class, in stress between level 2 (L-bracket) and beyond level 8 (Cook panel, two holes).
 
 \begin{figure}[t]
 \centering
@@ -674,7 +676,9 @@ levels 3 to 8 depending on the class, in stress between level 2 (L-bracket) and 
 \caption{One panel per hand-made class: mean relative error of finite-element levels 2--8 against the verified
 reference (solid) and of Transolver-FiLM trained with the $H^1$ loss (dashed, seed 0), for the displacement (blue) and the
 stress (orange). Where a dashed line crosses the solid line of the same colour, finite elements at that level are as
-accurate as the operator.}\label{fig:femvsno}
+accurate as the operator. Finite-element gradients at the reference quadrature points are the exact P2 gradients of
+the containing curved element (round QA; the earlier central differences over-estimated the level-8 stress error of
+the square hole by 24\% and of the Cook panel by 8\%).}\label{fig:femvsno}
 \end{figure}
 
 \paragraph{Mesh dependence} Evaluated zero-shot at half and twice the reference resolution, DeepONet, DeepONet-FF and

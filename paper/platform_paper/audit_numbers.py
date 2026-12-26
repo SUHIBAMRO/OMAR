@@ -339,13 +339,23 @@ def no_more():
     import numpy as np
     lv_disp, lv_st = [], []
     for c in CL8:
-        rows = json.load(open(os.path.join(VA, "no_runs", c, "qoi_fem_coarse.json")))["rows"]
+        qx = os.path.join(VA, "no_runs", c, "qoi_fem_coarse_exact.json")      # 26 Dec, round QA: exact P2 gradients
+        rows = json.load(open(qx if os.path.exists(qx) else os.path.join(VA, "no_runs", c, "qoi_fem_coarse.json")))["rows"]
         lv = sorted({r["n"] for r in rows})
         S = R(c, "transolver_film", "l2h1", 0)["qoi_summary"]
         f = lambda k: next((n for n in lv if np.nanmean([r[k] for r in rows if r["n"] == n and r.get(k) is not None]) <= S[k]["mean"]), 99)
         lv_disp.append(f("rel_L2")); lv_st.append(f("stress_L2"))
     beyond = [lab.split(" ", 1)[1] for lab, x in zip(LAB8, lv_st) if x == 99]
     low = [lab.split(" ", 1)[1] for lab, x in zip(LAB8, lv_st) if x == min(lv_st)]
+    over = {}
+    for c in ("E_nh_square_hole", "B_nh_cook"):
+        m = {}
+        for f in ("qoi_fem_coarse.json", "qoi_fem_coarse_exact.json"):
+            rr = json.load(open(os.path.join(VA, "no_runs", c, f)))["rows"]
+            m[f] = np.nanmean([r["stress_L2"] for r in rr if r["n"] == 8 and not r.get("failed")])
+        over[c] = m["qoi_fem_coarse.json"] / m["qoi_fem_coarse_exact.json"] - 1
+    check("fig.femvsno.qa", f"over-estimated the level-8 stress error of\nthe square hole by {over['E_nh_square_hole'] * 100:.0f}\\% "
+                            f"and of the Cook panel by {over['B_nh_cook'] * 100:.0f}\\%")
     check("res.femvsno", f"it matches\nlevels {min(lv_disp)} to {max(lv_disp)} depending on the class, in stress between level {min(lv_st)} ({low[0]}) "
                          f"and beyond level 8 ({', '.join(beyond)})")
     d = J("no_zoo_resolution.json")

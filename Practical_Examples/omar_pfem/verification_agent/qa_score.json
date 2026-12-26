@@ -1,0 +1,157 @@
+{
+ "preregistration_frozen": "2026-12-26T12:24:37Z",
+ "complete": true,
+ "summary": {
+  "units_handmade": 175,
+  "units_nb": 40,
+  "nb_units_matching_stored": 40,
+  "handmade_rows_checked": 70,
+  "handmade_rows_matching": 70,
+  "qa2_share": 0.9767441860465116,
+  "qa3_share": 0.9888372093023255,
+  "qa4_share": 0.0,
+  "qa6_share": 0.0,
+  "qa6_old_share": 0.0,
+  "operator_vs_fem8": {
+   "B_nh_cook": {
+    "operator_stress_mean": 0.03273156495319392,
+    "fem8_old_mean": 0.03627897688496719,
+    "fem8_exact_mean": 0.03361290676445595
+   },
+   "D_nh_two_holes": {
+    "operator_stress_mean": 0.014176609833130177,
+    "fem8_old_mean": 0.020105526898770876,
+    "fem8_exact_mean": 0.02010869605330517
+   },
+   "E_nh_square_hole": {
+    "operator_stress_mean": 0.023379841122984038,
+    "fem8_old_mean": 0.024140956885439796,
+    "fem8_exact_mean": 0.019390504367528053
+   }
+  },
+  "handmade_L2": {
+   "stress_old_median": 0.10644330620630199,
+   "stress_exact_median": 0.10645790026338674,
+   "H1_old_median": 0.06578329681020145,
+   "H1_exact_median": 0.06578353990370424,
+   "fd_off_points_median": 14.0,
+   "fd_off_share_median": 0.00046309159951838475
+  },
+  "nb_L2": {
+   "stress_old_median": 0.12464367361399428,
+   "stress_exact_median": 0.12464785185935068,
+   "H1_old_median": 0.15347615346144963,
+   "H1_exact_median": 0.15347555756191808,
+   "fd_off_points_median": 18.0,
+   "fd_off_share_median": 0.00044584576187136927
+  },
+  "handmade_L3": {
+   "stress_old_median": 0.0734371290878432,
+   "stress_exact_median": 0.07344078319161819,
+   "H1_old_median": 0.040325531297681794,
+   "H1_exact_median": 0.040325531301353586,
+   "fd_off_points_median": 12.0,
+   "fd_off_share_median": 0.00040096230954290296
+  },
+  "nb_L3": {
+   "stress_old_median": 0.08872989603343351,
+   "stress_exact_median": 0.08872989169507856,
+   "H1_old_median": 0.09892540679520453,
+   "H1_exact_median": 0.09892279407713385,
+   "fd_off_points_median": 15.0,
+   "fd_off_share_median": 0.00032219266628701504
+  },
+  "handmade_L4": {
+   "stress_old_median": 0.05554342733735059,
+   "stress_exact_median": 0.0554519828654076,
+   "H1_old_median": 0.02815428796935844,
+   "H1_exact_median": 0.028160722225185664,
+   "fd_off_points_median": 15.0,
+   "fd_off_share_median": 0.0004706325301204819
+  },
+  "nb_L4": {
+   "stress_old_median": 0.07164251902011565,
+   "stress_exact_median": 0.07165055926632902,
+   "H1_old_median": 0.07589704314469961,
+   "H1_exact_median": 0.07587932422454013,
+   "fd_off_points_median": 21.0,
+   "fd_off_share_median": 0.000495556849863476
+  },
+  "handmade_L6": {
+   "stress_old_median": 0.03522932755774542,
+   "stress_exact_median": 0.03446883708786702,
+   "H1_old_median": 0.018757480780347148,
+   "H1_exact_median": 0.018757494761497136,
+   "fd_off_points_median": 16.0,
+   "fd_off_share_median": 0.0004932683379758588
+  },
+  "nb_L6": {
+   "stress_old_median": 0.04971125023933004,
+   "stress_exact_median": 0.049716012203597795,
+   "H1_old_median": 0.044249717275844494,
+   "H1_exact_median": 0.044233538036225026,
+   "fd_off_points_median": 20.5,
+   "fd_off_share_median": 0.0004984205578201097
+  },
+  "handmade_L8": {
+   "stress_old_median": 0.023757374121980413,
+   "stress_exact_median": 0.023757863996053445,
+   "H1_old_median": 0.01406222510632966,
+   "H1_exact_median": 0.014062274055289177,
+   "fd_off_points_median": 17.0,
+   "fd_off_share_median": 0.0005489335006273525
+  },
+  "nb_L8": {
+   "stress_old_median": 0.038390502687889766,
+   "stress_exact_median": 0.0383867611814164,
+   "H1_old_median": 0.030130170044468264,
+   "H1_exact_median": 0.03012979145748183,
+   "fd_off_points_median": 23.0,
+   "fd_off_share_median": 0.0005890458509082877
+  }
+ },
+ "hypotheses": {
+  "QA1": {
+   "statement": "The old evaluation recomputed here reproduces the stored values (rel_L2, rel_H1, stress_L2 within 1e-6 relative) at every level of test samples 0 and 1 of every hand-made class, and at every level for at least 90% of the 40 NB classes.",
+   "verdict": "TRUE",
+   "prediction": true,
+   "p": 0.75,
+   "prediction_confirmed": true
+  },
+  "QA2": {
+   "statement": "rel_L2, energy, local_u, local_vm and peak_vm (corner disks excluded) of the exact evaluation equal the old ones within 1e-6 relative in at least 99% of all rows.",
+   "verdict": "FALSE",
+   "prediction": true,
+   "p": 0.8,
+   "prediction_confirmed": false
+  },
+  "QA3": {
+   "statement": "rel_H1 of the exact evaluation is within 5% of the old one in at least 95% of all rows.",
+   "verdict": "TRUE",
+   "prediction": true,
+   "p": 0.7,
+   "prediction_confirmed": true
+  },
+  "QA4": {
+   "statement": "In at least 25% of the NB classes (those matching the stored values), the exact stress_L2 at level 8 is at most half the old one.",
+   "verdict": "FALSE",
+   "prediction": true,
+   "p": 0.6,
+   "prediction_confirmed": false
+  },
+  "QA5": {
+   "statement": "For at least 2 of the classes B, D, E (where the paper places the operator's stress error beyond level 8), the mean exact stress_L2 of level 8 over the 25 test samples is below the operator's mean stress error (Transolver-FiLM, H1 loss, seed 0).",
+   "verdict": "FALSE",
+   "prediction": true,
+   "p": 0.55,
+   "prediction_confirmed": false
+  },
+  "QA6": {
+   "statement": "In at least 20% of the NB classes (those matching the stored values), the exact stress_L2 of level 8 is at most 1%.",
+   "verdict": "FALSE",
+   "prediction": true,
+   "p": 0.5,
+   "prediction_confirmed": false
+  }
+ }
+}

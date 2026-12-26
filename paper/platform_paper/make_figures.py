@@ -214,6 +214,8 @@ def fem_vs_no():
     fig, axs = plt.subplots(2, 4, figsize=(7.0, 3.6), sharex=True)
     for ax, (k, cls) in zip(axs.ravel(), HAND):
         qf = os.path.join(VA, "no_runs", cls, "qoi_fem_coarse.json")
+        qx = os.path.join(VA, "no_runs", cls, "qoi_fem_coarse_exact.json")   # 26 Dec, round QA: exact P2 gradients
+        qf = qx if os.path.exists(qx) else qf
         of = os.path.join(VA, "no_zoo_runs", "final", cls, "transolver_film_l2h1_seed0.json")
         ax.set_title(f"{k} {NAMES[k]}", fontsize=7, pad=2)
         if not (os.path.exists(qf) and os.path.exists(of)):

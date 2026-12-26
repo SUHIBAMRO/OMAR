@@ -1,0 +1,252 @@
+{
+ "note": "post hoc (round QA): exact coarse-FEM errors for classes B-H; class A unchanged",
+ "matched_levels_transolver_film_l2h1_seed0": {
+  "class_A": {
+   "rel_L2": {
+    "operator": 0.0020624097457958212,
+    "level_old": 3,
+    "level_exact": 3,
+    "fem8_old": 8.502430486437878e-05,
+    "fem8_exact": 8.502430486437878e-05
+   },
+   "rel_H1": {
+    "operator": 0.003424693601498814,
+    "level_old": ">8",
+    "level_exact": ">8",
+    "fem8_old": 0.005030633428821851,
+    "fem8_exact": 0.005030633428821851
+   },
+   "stress_L2": {
+    "operator": 0.0038504028836275957,
+    "level_old": 8,
+    "level_exact": 8,
+    "fem8_old": 0.0035711826298812253,
+    "fem8_exact": 0.0035711826298812253
+   },
+   "local_vm": {
+    "operator": 0.00802499061961532,
+    "level_old": ">8",
+    "level_exact": ">8",
+    "fem8_old": 0.023039488407835335,
+    "fem8_exact": 0.023039488407835335
+   }
+  },
+  "B_nh_cook": {
+   "rel_L2": {
+    "operator": 0.002328291560151267,
+    "level_old": 4,
+    "level_exact": 4,
+    "fem8_old": 0.0006277291147783788,
+    "fem8_exact": 0.000627729114778416
+   },
+   "rel_H1": {
+    "operator": 0.003618641116605174,
+    "level_old": ">8",
+    "level_exact": ">8",
+    "fem8_old": 0.01373238848054988,
+    "fem8_exact": 0.013731597616552847
+   },
+   "stress_L2": {
+    "operator": 0.03273156495319392,
+    "level_old": ">8",
+    "level_exact": ">8",
+    "fem8_old": 0.036278976884630915,
+    "fem8_exact": 0.03361290676445595
+   },
+   "local_vm": {
+    "operator": 5.178694458367179,
+    "level_old": 2,
+    "level_exact": 2,
+    "fem8_old": 0.28235358354450973,
+    "fem8_exact": 0.2797953153866787
+   }
+  },
+  "C_nh_l_bracket": {
+   "rel_L2": {
+    "operator": 0.005136357207010753,
+    "level_old": 6,
+    "level_exact": 6,
+    "fem8_old": 0.0008724226696186747,
+    "fem8_exact": 0.0008724226696186066
+   },
+   "rel_H1": {
+    "operator": 0.010519712306641749,
+    "level_old": 6,
+    "level_exact": 6,
+    "fem8_old": 0.0041852350783747475,
+    "fem8_exact": 0.004165468436431102
+   },
+   "stress_L2": {
+    "operator": 0.33801847536656937,
+    "level_old": 2,
+    "level_exact": 2,
+    "fem8_old": 0.035233933534368995,
+    "fem8_exact": 0.03494709775554969
+   },
+   "local_vm": {
+    "operator": 0.14520627862102653,
+    "level_old": 8,
+    "level_exact": 8,
+    "fem8_old": 0.10578739550765719,
+    "fem8_exact": 0.10578739553401473
+   }
+  },
+  "D_nh_two_holes": {
+   "rel_L2": {
+    "operator": 0.003396844835307074,
+    "level_old": 6,
+    "level_exact": 6,
+    "fem8_old": 0.0005307128219086535,
+    "fem8_exact": 0.0005307128219086004
+   },
+   "rel_H1": {
+    "operator": 0.014617613725635246,
+    "level_old": ">8",
+    "level_exact": ">8",
+    "fem8_old": 0.024562077324733443,
+    "fem8_exact": 0.02456412564360717
+   },
+   "stress_L2": {
+    "operator": 0.014176609833130177,
+    "level_old": ">8",
+    "level_exact": ">8",
+    "fem8_old": 0.02010552689883628,
+    "fem8_exact": 0.02010869605330517
+   },
+   "local_vm": {
+    "operator": 0.034869477577088095,
+    "level_old": ">8",
+    "level_exact": ">8",
+    "fem8_old": 0.10660887864154336,
+    "fem8_exact": 0.10811392442648586
+   }
+  },
+  "E_nh_square_hole": {
+   "rel_L2": {
+    "operator": 0.0027913714289503604,
+    "level_old": 6,
+    "level_exact": 6,
+    "fem8_old": 0.0006350297460353761,
+    "fem8_exact": 0.0006350297460353333
+   },
+   "rel_H1": {
+    "operator": 0.017248316347479264,
+    "level_old": ">8",
+    "level_exact": ">8",
+    "fem8_old": 0.024641155022444378,
+    "fem8_exact": 0.024402794463884415
+   },
+   "stress_L2": {
+    "operator": 0.023379841122984038,
+    "level_old": ">8",
+    "level_exact": 8,
+    "fem8_old": 0.024140956886083198,
+    "fem8_exact": 0.019390504367528053
+   },
+   "local_vm": {
+    "operator": 0.04180946267620492,
+    "level_old": ">8",
+    "level_exact": ">8",
+    "fem8_old": 0.10852538955683155,
+    "fem8_exact": 0.10852538956933903
+   }
+  },
+  "F_nh_notched_bar": {
+   "rel_L2": {
+    "operator": 0.0025864057443759497,
+    "level_old": 8,
+    "level_exact": 8,
+    "fem8_old": 0.002535878854451866,
+    "fem8_exact": 0.0025358788544519516
+   },
+   "rel_H1": {
+    "operator": 0.011058788424536241,
+    "level_old": ">8",
+    "level_exact": ">8",
+    "fem8_old": 0.02989993624057801,
+    "fem8_exact": 0.02865106986569972
+   },
+   "stress_L2": {
+    "operator": 0.043102492175619914,
+    "level_old": 8,
+    "level_exact": 8,
+    "fem8_old": 0.031026283293435188,
+    "fem8_exact": 0.030609591783036592
+   },
+   "local_vm": {
+    "operator": 0.3250042002986679,
+    "level_old": 4,
+    "level_exact": 4,
+    "fem8_old": 0.1270462237904257,
+    "fem8_exact": 0.12704622378763647
+   }
+  },
+  "G_nh_stepped_plate": {
+   "rel_L2": {
+    "operator": 0.0035017544336268937,
+    "level_old": 4,
+    "level_exact": 4,
+    "fem8_old": 0.00044452505198618297,
+    "fem8_exact": 0.0004445250519861331
+   },
+   "rel_H1": {
+    "operator": 0.007709807686348804,
+    "level_old": ">8",
+    "level_exact": ">8",
+    "fem8_old": 0.010602384181531168,
+    "fem8_exact": 0.01060419216874241
+   },
+   "stress_L2": {
+    "operator": 0.012450259220658113,
+    "level_old": 8,
+    "level_exact": 8,
+    "fem8_old": 0.011691942401776982,
+    "fem8_exact": 0.011693659325533774
+   },
+   "local_vm": {
+    "operator": 0.0262432306946362,
+    "level_old": ">8",
+    "level_exact": ">8",
+    "fem8_old": 0.06642312193667194,
+    "fem8_exact": 0.06680910396961308
+   }
+  },
+  "H_nh_beam_hole": {
+   "rel_L2": {
+    "operator": 0.0021942988797927633,
+    "level_old": 6,
+    "level_exact": 6,
+    "fem8_old": 0.0008590829420187076,
+    "fem8_exact": 0.0008590829420187176
+   },
+   "rel_H1": {
+    "operator": 0.006224895366271403,
+    "level_old": 6,
+    "level_exact": 6,
+    "fem8_old": 0.0031490965115284954,
+    "fem8_exact": 0.0031487543400960665
+   },
+   "stress_L2": {
+    "operator": 0.08629740985739778,
+    "level_old": 3,
+    "level_exact": 3,
+    "fem8_old": 0.02808762091720236,
+    "fem8_exact": 0.028040747868960502
+   },
+   "local_vm": {
+    "operator": 0.23364591393843007,
+    "level_old": 6,
+    "level_exact": 6,
+    "fem8_old": 0.17135765576452056,
+    "fem8_exact": 0.17135765574954065
+   }
+  }
+ },
+ "breakeven_changes": [],
+ "level2_claim": {
+  "models": 128,
+  "worse_all": true,
+  "not_worse": []
+ },
+ "breakeven_rows_checked": 134
+}

@@ -236,14 +236,39 @@ def score():
     return out
 
 
+def write_exact_files():
+    """no_runs/<class>/qoi_fem_coarse_exact.json for the hand-made classes from qa_runs (all 25 test samples): the
+    measures of qoi_exact for every row of qoi_fem_coarse.json (the stored rows are reproduced bitwise by the old
+    evaluation, QA1), for the paper's Fig. fem_vs_no."""
+    for c in HANDMADE:
+        U = [u for u in load("handmade") if u["class"] == c]
+        if len(U) != 25 or any("error" in u for u in U):
+            raise SystemExit(f"STOP: {c} has {len(U)} complete units, expected 25")
+        rows = []
+        for u in sorted(U, key=lambda u: u["i"]):
+            for r in u["levels"]:
+                if "old" not in r:
+                    rows.append({"i": u["i"], "n": r["n"], "failed": True})
+                    continue
+                if not r.get("stored_match"):
+                    raise SystemExit(f"STOP: {c} {u['i']} n={r['n']}: old evaluation does not reproduce the stored row")
+                rows.append({"i": u["i"], "n": r["n"], "n_dof": r["n_dof"], **r["exact"],
+                             "nonfinite_stress_fraction": r["exact_nonfinite"]})
+        json.dump({"class": c, "evaluation": "qoi_exact.evaluate_fem_exact (round QA, 26 Dec 2026)", "rows": rows},
+                  open(os.path.join(HERE, "no_runs", c, "qoi_fem_coarse_exact.json"), "w"), indent=0)
+        print(c, len(rows), "rows")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["run", "score"])
+    ap.add_argument("cmd", choices=["run", "score", "exact-files"])
     ap.add_argument("--set", default="handmade")
     ap.add_argument("--workers", type=int, default=3)
     a = ap.parse_args(argv)
     if a.cmd == "run":
         run(a.set, a.workers, log=lambda s: print(time.strftime("%H:%M:%S"), s, flush=True))
+    elif a.cmd == "exact-files":
+        write_exact_files()
     else:
         score()
 
