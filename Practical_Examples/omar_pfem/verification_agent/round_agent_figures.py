@@ -98,12 +98,13 @@ def cf():
     ax[1].set_xticklabels(lab, fontsize=8)
     ax[0].legend(loc="upper left", fontsize=8, ncol=3)
     a = S["conformal_0.1"]["all"]
-    ax[0].set_title(f"FEM level choice on 4,082 new classes (48,984 decisions): all decisions, accuracy misses "
+    rows = json.load(open(os.path.join(HERE, "cf_result.json")))["rows"]
+    ax[0].set_title(f"FEM level choice on {len({r['class'] for r in rows}):,} new classes ({a['n']:,} decisions): "
+                    f"all decisions, accuracy misses "
                     f"{S['improved']['all']['acc_miss'] * 100:.1f}% (improved) vs {a['acc_miss'] * 100:.1f}% (alpha 0.10)")
     fig.tight_layout()
     _save(fig, "cf", "misses_by_target")
     # margin against calibration size for one group
-    rows = json.load(open(os.path.join(HERE, "cf_result.json")))["rows"]
     fig, ax = plt.subplots(1, 3, figsize=(11, 3.2))
     for a_, (q, t) in zip(ax, (("rel_L2", 1e-3), ("rel_H1", 3e-3), ("energy", 1e-3))):
         rr = [r for r in rows if r["qoi"] == q and r["target"] == t]
@@ -281,6 +282,45 @@ def st():
             ax[1].set_ylabel("decisions")
         fig.tight_layout()
         _save(fig, "st", "pick_prediction")
+    _st_exact(plt, RS, runs)
+
+
+def _st_exact(plt, RS, runs):
+    """Post hoc (round QA): the ST errors with the exact P2 evaluation (st_runs_exact/) against the pre-registered
+    central-difference ones (st_runs/), class by class."""
+    d = os.path.join(HERE, "st_runs_exact")
+    ex = {json.load(open(f))["class"]: json.load(open(f)) for f in sorted(glob.glob(os.path.join(d, "*.json")))}
+    pairs = [(r, ex[r["class"]]) for r in runs if r["class"] in ex]
+    if not pairs:
+        return
+    fig, ax = plt.subplots(1, 3, figsize=(12.5, 3.6))
+    cmap = plt.get_cmap("tab20")
+    for j, (o, e) in enumerate(pairs):
+        oo = {x["n"]: x["errors"] for x in o["rows"] if "errors" in x}
+        ee = {x["n"]: x["errors"] for x in e["rows"] if "errors" in x}
+        n = sorted(set(oo) & set(ee))
+        for a_, q in ((ax[0], "stress_L2"), (ax[1], "rel_H1")):
+            a_.plot(n, [oo[k][q] for k in n], "--", color=cmap(j), lw=0.9)
+            a_.plot(n, [ee[k][q] for k in n], "-o", color=cmap(j), lw=1.1, ms=2.5, label=o["class"].split("_")[0])
+        ax[2].scatter([oo[k]["stress_L2"] for k in n], [ee[k]["stress_L2"] for k in n], s=12, color=cmap(j))
+    for a_, q in ((ax[0], "stress_L2"), (ax[1], "rel_H1")):
+        for t in RS.TARGETS:
+            a_.axhline(t, color=GREY, ls=":", lw=0.8)
+        a_.set_xscale("log")
+        a_.set_yscale("log")
+        a_.set_xlabel("level")
+        a_.set_ylabel(f"{q} against level 64")
+        a_.set_title(f"{q}: exact (solid) vs central differences (dashed)", fontsize=9)
+    ax[0].legend(fontsize=6, ncol=2)
+    lim = [min(ax[2].get_xlim()[0], ax[2].get_ylim()[0]), max(ax[2].get_xlim()[1], ax[2].get_ylim()[1])]
+    ax[2].plot(lim, lim, "k-", lw=1)
+    ax[2].set_xscale("log")
+    ax[2].set_yscale("log")
+    ax[2].set_xlabel("stress_L2, central differences (pre-registered)")
+    ax[2].set_ylabel("stress_L2, exact P2 gradients")
+    ax[2].set_title(f"{len(pairs)} classes, levels 8-48 (post hoc)", fontsize=9)
+    fig.tight_layout()
+    _save(fig, "st", "old_vs_exact")
 
 
 # ------------------------------------------------------------------ QA ------------------------------------------
