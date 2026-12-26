@@ -27654,3 +27654,14 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
     Figure figures/st/old_vs_exact (12 classes, looked at).
   * Totals pre-registered: CB 4/4, CF 4/5, CE 4/5, ST 3/4, QA 2/6 -> 17 of 24 predictions confirmed.
   * LP: cluster bundle transfer/round_LP.tar.gz (md5 39abbf70...) + go.sh (6715c8a6) wait for Omar's OK.
+
+- 2026-12-26 15:10 REPORT UPDATED (Claude Doc fc97ff9f, rev 175) with the agent rounds:
+  * title/intro/byline now 16-26 December 2026; new summary bullet "Checks of the agent's own methods" (before
+    "Running."); new paragraph + 6 bullets at the end of Section 4 (CB, CF, CE + post-hoc CE-bc, ST + post-hoc exact,
+    QA, LP prepared); 24 rows appended to the predictions table in plain words (as the older rows); counts now
+    174 registered, 117 confirmed, 53 refuted, 4 inconclusive.
+  * Every number checked by report_agent_rounds_check.py (python -m omar_pfem.verification_agent.report_agent_rounds_check):
+    54/54 agree (report_agent_rounds_check.json). Found and fixed in the process: "at most 1.3%" -> 1.4% (true 1.34%),
+    "body size" -> "problem's length scale" (FD step is 1e-6 * prob.a = cell_size), the unproven mechanism sentence
+    for the wrong gradients replaced by the observed fact, "below half the tolerance" -> "at most half".
+  * NEXT: Omar's OK to upload transfer/round_LP.tar.gz + go.sh and submit lp[1-188] (guide transfer/round_LP.md).

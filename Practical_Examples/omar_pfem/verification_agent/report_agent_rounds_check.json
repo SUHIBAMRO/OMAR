@@ -1,0 +1,330 @@
+{
+ "checks": [
+  {
+   "claim": "predictions registered",
+   "printed": 24,
+   "computed": 24,
+   "ok": true
+  },
+  {
+   "claim": "predictions confirmed",
+   "printed": 17,
+   "computed": 17,
+   "ok": true
+  },
+  {
+   "claim": "report total registered (150 + new)",
+   "printed": 174,
+   "computed": 174,
+   "ok": true
+  },
+  {
+   "claim": "report total confirmed (100 + new)",
+   "printed": 117,
+   "computed": 117,
+   "ok": true
+  },
+  {
+   "claim": "report total refuted (46 + new)",
+   "printed": 53,
+   "computed": 53,
+   "ok": true
+  },
+  {
+   "claim": "CB scored predictions",
+   "printed": 109,
+   "computed": 109,
+   "ok": true
+  },
+  {
+   "claim": "CB Brier certain",
+   "printed": 0.367,
+   "computed": 0.3669724770642202,
+   "ok": true
+  },
+  {
+   "claim": "CB Brier record-based (direction)",
+   "printed": 0.249,
+   "computed": 0.2491543614132484,
+   "ok": true
+  },
+  {
+   "claim": "CB Brier p = 0.5",
+   "printed": 0.25,
+   "computed": 0.25,
+   "ok": true
+  },
+  {
+   "claim": "CF decisions",
+   "printed": 48984,
+   "computed": 48984,
+   "ok": true
+  },
+  {
+   "claim": "CF misses alpha 0.10 (%)",
+   "printed": 8.9,
+   "computed": 8.876367793565246,
+   "ok": true
+  },
+  {
+   "claim": "CF misses alpha 0.05 (%)",
+   "printed": 4.6,
+   "computed": 4.613751429038053,
+   "ok": true
+  },
+  {
+   "claim": "CF improved memory misses (%)",
+   "printed": 1.4,
+   "computed": 1.3739180140454026,
+   "ok": true
+  },
+  {
+   "claim": "CF NB measure improved (%)",
+   "printed": 4.9,
+   "computed": 4.92,
+   "ok": true
+  },
+  {
+   "claim": "CF NB measure alpha 0.10 (%)",
+   "printed": 10.0,
+   "computed": 10.040000000000001,
+   "ok": true
+  },
+  {
+   "claim": "CF NB measure alpha 0.05 (%)",
+   "printed": 6.8,
+   "computed": 6.819999999999999,
+   "ok": true
+  },
+  {
+   "claim": "CF '>8' of feasible alpha 0.10 (%)",
+   "printed": 2.5,
+   "computed": 2.52,
+   "ok": true
+  },
+  {
+   "claim": "CF largest group miss (%)",
+   "printed": 10.2,
+   "computed": 10.240078392944636,
+   "ok": true
+  },
+  {
+   "claim": "CE predictions",
+   "printed": 633,
+   "computed": 633,
+   "ok": true
+  },
+  {
+   "claim": "CE within factor 2 (%)",
+   "printed": 92.1,
+   "computed": 92.10110584518168,
+   "ok": true
+  },
+  {
+   "claim": "CE rank correlation",
+   "printed": 0.91,
+   "computed": 0.9115739884744211,
+   "ok": true
+  },
+  {
+   "claim": "CE median cost (%)",
+   "printed": 3.3,
+   "computed": 3.300493528606919,
+   "ok": true
+  },
+  {
+   "claim": "CE false accepts at 3%",
+   "printed": 3,
+   "computed": 3,
+   "ok": true
+  },
+  {
+   "claim": "CE false accepts smallest error (%)",
+   "printed": 6.6,
+   "computed": 6.605977446746773,
+   "ok": true
+  },
+  {
+   "claim": "CE false accepts largest error (%)",
+   "printed": 7.0,
+   "computed": 7.022715613983317,
+   "ok": true
+  },
+  {
+   "claim": "CE false accepts all class H",
+   "printed": 1,
+   "computed": 1.0,
+   "ok": true
+  },
+  {
+   "claim": "CE reference self-estimate",
+   "printed": 2.1e-11,
+   "computed": 2.1e-11,
+   "ok": true
+  },
+  {
+   "claim": "CE-bc within factor 2 (%)",
+   "printed": 96.8,
+   "computed": 96.84044233807268,
+   "ok": true
+  },
+  {
+   "claim": "CE-bc rank correlation",
+   "printed": 0.97,
+   "computed": 0.9727147978462825,
+   "ok": true
+  },
+  {
+   "claim": "CE-bc false accepts at 1% and 3%",
+   "printed": 0,
+   "computed": 0,
+   "ok": true
+  },
+  {
+   "claim": "CE-bc median cost (%)",
+   "printed": 7.4,
+   "computed": 7.369125905887762,
+   "ok": true
+  },
+  {
+   "claim": "CE-bc one step lowers error about 10x (median factor)",
+   "printed": 10,
+   "computed": 9.602956296090204,
+   "ok": true
+  },
+  {
+   "claim": "CE support miss of the false accepts, up to 0.8% of max |u|",
+   "printed": 0.8,
+   "computed": 0.7697037607591518,
+   "ok": true
+  },
+  {
+   "claim": "ST classes",
+   "printed": 12,
+   "computed": 12,
+   "ok": true
+  },
+  {
+   "claim": "ST misses (%)",
+   "printed": 4.2,
+   "computed": 4.166666666666666,
+   "ok": true
+  },
+  {
+   "claim": "ST scorable decisions",
+   "printed": 96,
+   "computed": 96,
+   "ok": true
+  },
+  {
+   "claim": "ST time within factor 2 (%)",
+   "printed": 82.7,
+   "computed": 82.72727272727273,
+   "ok": true
+  },
+  {
+   "claim": "ST stress 1% met (of 3)",
+   "printed": 2,
+   "computed": 2,
+   "ok": true
+  },
+  {
+   "claim": "ST1 exact post hoc confirmed",
+   "printed": 1,
+   "computed": 1.0,
+   "ok": true
+  },
+  {
+   "claim": "QA hand-made rows reproduced",
+   "printed": 70,
+   "computed": 70,
+   "ok": true
+  },
+  {
+   "claim": "QA NB classes reproduced",
+   "printed": 40,
+   "computed": 40,
+   "ok": true
+  },
+  {
+   "claim": "QA QA2 share (%)",
+   "printed": 97.7,
+   "computed": 97.67441860465115,
+   "ok": true
+  },
+  {
+   "claim": "QA QA3 share (%)",
+   "printed": 98.9,
+   "computed": 98.88372093023256,
+   "ok": true
+  },
+  {
+   "claim": "QA level-8 stress fall, square hole (%)",
+   "printed": 20,
+   "computed": 19.67797937942094,
+   "ok": true
+  },
+  {
+   "claim": "QA level-8 stress fall, Cook panel (%)",
+   "printed": 7,
+   "computed": 7.348801839050678,
+   "ok": true
+  },
+  {
+   "claim": "QA others at most 1.4% (%)",
+   "printed": 1.4,
+   "computed": 1.343027479208736,
+   "ok": true
+  },
+  {
+   "claim": "QA NB at most 2% (%)",
+   "printed": 2,
+   "computed": 1.9844894778053734,
+   "ok": true
+  },
+  {
+   "claim": "QA break-even values changed",
+   "printed": 0,
+   "computed": 0,
+   "ok": true
+  },
+  {
+   "claim": "QA break-even values",
+   "printed": 134,
+   "computed": 134,
+   "ok": true
+  },
+  {
+   "claim": "QA L2 operators worse than level 2",
+   "printed": 128,
+   "computed": 128,
+   "ok": true
+  },
+  {
+   "claim": "QA L2 operators all worse",
+   "printed": 1,
+   "computed": 1.0,
+   "ok": true
+  },
+  {
+   "claim": "QA matched levels that move (only square hole, stress)",
+   "printed": 1,
+   "computed": 1.0,
+   "ok": true
+  },
+  {
+   "claim": "QA square hole moves from beyond 8 to 8",
+   "printed": 1,
+   "computed": 1.0,
+   "ok": true
+  },
+  {
+   "claim": "LP excluded classes",
+   "printed": 918,
+   "computed": 918,
+   "ok": true
+  }
+ ],
+ "n": 54,
+ "n_bad": 0
+}
