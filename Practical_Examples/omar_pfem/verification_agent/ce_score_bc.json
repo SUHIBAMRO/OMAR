@@ -1,0 +1,38 @@
+{
+ "note": "post hoc variant CE-bc (labelled, not pre-registered): the same tests as CE1-CE4 applied to the certificate with the supports imposed; the pre-registered verdicts are in ce_score.json",
+ "summary": {
+  "n": 633,
+  "n_finite": 633,
+  "effectivity_median": 1.0006437545455171,
+  "effectivity_p5": 0.8958219491061458,
+  "effectivity_p95": 1.4296567767512687,
+  "within_0.5_2": 0.9684044233807267,
+  "spearman": 0.9727147978462825,
+  "cost_ratio_median": 0.07369125905887762,
+  "decisions": {
+   "0.01": {
+    "accepted": 20,
+    "false_accepts": 0,
+    "false_accepts_vs_original_prediction": 0,
+    "good": 25,
+    "good_rejected": 7
+   },
+   "0.03": {
+    "accepted": 156,
+    "false_accepts": 0,
+    "false_accepts_vs_original_prediction": 0,
+    "good": 161,
+    "good_rejected": 6
+   }
+  },
+  "support_violation_median": 0.016671528344600377,
+  "support_violation_max": 0.09732253571694242,
+  "bc_changes_true_error_median": 0.9994740718415973
+ },
+ "same_tests_as_preregistered": {
+  "CE1": "TRUE",
+  "CE2": "TRUE",
+  "CE3": "TRUE",
+  "CE4": "TRUE"
+ }
+}

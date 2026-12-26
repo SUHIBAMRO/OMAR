@@ -162,6 +162,47 @@ def ce():
     _save(fig, "ce", "certificate_vs_true_error")
     # sample field: prediction error, certificate field, corrected error on one mesh
     _ce_sample(plt, fin)
+    _ce_bc(plt)
+
+
+def _ce_bc(plt):
+    """Post hoc (round_ce_bc): the certificate with the supports imposed against the pre-registered one."""
+    f = os.path.join(HERE, "ce_result_bc.json")
+    if not os.path.exists(f):
+        return
+    A = json.load(open(os.path.join(HERE, "ce_result.json")))["rows"]
+    B = json.load(open(f))["rows"]
+    fig, ax = plt.subplots(1, 3, figsize=(12.5, 3.8))
+    for a_, R, err, title in ((ax[0], A, lambda r: r.get("true_rel_L2_after_repair", r["true_rel_L2"]), "pre-registered certificate"),
+                              (ax[1], B, lambda r: r.get("true_rel_L2_after_repair", r["true_rel_L2_bc"]), "supports imposed first (post hoc)")):
+        fin = [r for r in R if np.isfinite(r["eta"])]
+        h = np.array([r["class"] == "H_nh_beam_hole" for r in fin])
+        e = np.array([err(r) for r in fin])
+        eta = np.array([r["eta"] for r in fin])
+        a_.scatter(e[~h], eta[~h], s=7, color=BLUE, alpha=0.6, label="B, D, E, F, G")
+        a_.scatter(e[h], eta[h], s=9, color=RED, alpha=0.8, label="H (cantilever with hole)")
+        lim = [1e-3, 20]
+        a_.plot(lim, lim, "k-", lw=1)
+        a_.fill_between(lim, [l * 0.5 for l in lim], [l * 2 for l in lim], color=GREY, alpha=0.15)
+        for tau in (0.01, 0.03):
+            a_.add_patch(plt.Rectangle((tau, 1e-3), 20, 0.5 * tau - 1e-3, color=ORANGE, alpha=0.12, lw=0))
+        a_.set_xscale("log")
+        a_.set_yscale("log")
+        a_.set_xlim(1e-3, 1)
+        a_.set_ylim(1e-3, 20)
+        a_.set_xlabel("true relative L2 error")
+        a_.set_ylabel("certificate eta")
+        th = eta / e
+        a_.set_title(f"{title}\nwithin factor 2: {np.mean((th >= 0.5) & (th <= 2)):.1%}", fontsize=9)
+    ax[0].legend(fontsize=7, loc="upper left")
+    ax[0].text(0.3, 1.3e-3, "orange: false accepts\n(eta <= tau/2, error > tau)", fontsize=7, color=ORANGE)
+    sv = np.array([r["support_violation"] for r in B]) * 100
+    ax[2].hist(sv, bins=40, color=RED)
+    ax[2].set_xlabel("largest |prediction| on the supports (% of max |u|)")
+    ax[2].set_ylabel("predictions")
+    ax[2].set_title(f"support violation of the operators (median {np.median(sv):.1f}%)", fontsize=9)
+    fig.tight_layout()
+    _save(fig, "ce", "supports_imposed")
 
 
 def _ce_sample(plt, fin):
