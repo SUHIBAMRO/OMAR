@@ -27685,3 +27685,15 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   NEXT: in 1-2 h check that lp_runs grows; once ~20+ classes incl. some control classes (elements 185-188) exist,
   fetch them early and check the records locally (format, LP1 control reproduction) before the rest finishes.
   Worst case per LP element 1,000 min (5 classes x 200 min); nothing else to fetch yet (1 BSA, 2 VB, 1 NB new).
+
+- 2026-12-26 15:45 PROPOSALS (Omar: "search outside too, compare, propose step changes that surprise Professor
+  Rabczuk"): verification_workflow/2026-12-26_proposals_trustworthy_ai.md. Anchored on his own long-term programme
+  (point 6 of his email: A1 a-priori, A2 goal-oriented a-posteriori with adjoint, B active learning / multi-fidelity /
+  meta-learning / sequential decisions; three resolutions). Literature found incl. his own DWR-with-networks paper
+  (Chakraborty, Wick, Zhuang, Rabczuk, arXiv:2112.11360), Cao et al. JCP 2023 (Newton-step correction of operators =
+  our CE-bc step), UQNO / function-space conformal, conformal routing, AL4PDE, MRA-FNO, multi-fidelity DeepONet,
+  GAOT/GINOT/DIMON, McGreivy & Hakim NMI 2024, WINO (Zhu, Zhang, Rabczuk, arXiv:2605.24651). Nine proposals ranked:
+  QC goal-oriented certificate, TS certified trust-or-solve policy, NC Newton-corrected operator with complete
+  costs, MF label fidelity / multi-fidelity, AL certificate-driven active learning, AP a-priori operator predictor
+  (needs NB results), GG one operator for 400 geometries (GPU), paper framing table, WINO claims (only if Omar
+  chooses). Nothing started; Omar chooses.
