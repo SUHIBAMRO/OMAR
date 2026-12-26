@@ -1,0 +1,34 @@
+{
+ "round": "CF",
+ "frozen_utc": "2026-12-26T11:28:12Z",
+ "code_sha256": "01d9ad2505b89ebf1da07ebeda6619008a0479340eb476e7a58c378e2058a40b",
+ "protocol": "round_cf.py docstring. Round NB's 48,984 decisions (4,082 new classes x 4 QoIs x 3 targets), same order, held classes, calibration classes and predictions; conformal risk control per (QoI, target) and per decision at alpha = 0.10 and 0.05. Accuracy miss = a coarse level whose actual mean error exceeds the target; over-conservative = '>8' while a coarse level meets it.",
+ "seen_before_freezing": "Round NB's per-(QoI, target) miss rates of the improved memory (26 Dec): rel_L2 0.1% 46.2%, rel_H1 0.3% 67.4%, energy 0.1% 20.5%, loose targets 1.9-7.6%, overall 10.0% of 22,624 feasible decisions. No conformal pick was computed.",
+ "hypotheses": {
+  "CF1": {
+   "statement": "At alpha = 0.10 the conformal agent's accuracy-miss rate over all 48,984 decisions is <= 10%.",
+   "prediction": true,
+   "p": 0.85
+  },
+  "CF2": {
+   "statement": "At alpha = 0.10, in every (QoI, target) group with >= 100 decisions, the accuracy-miss rate is <= 12%.",
+   "prediction": true,
+   "p": 0.6
+  },
+  "CF3": {
+   "statement": "At alpha = 0.10, on rel_L2 0.1%, rel_H1 0.3% and energy 0.1% the accuracy-miss rate is lower than the improved memory's.",
+   "prediction": true,
+   "p": 0.85
+  },
+  "CF4": {
+   "statement": "At alpha = 0.10, '>8' is answered for at most 15% of the feasible decisions.",
+   "prediction": true,
+   "p": 0.5
+  },
+  "CF5": {
+   "statement": "At alpha = 0.05 the accuracy-miss rate over all decisions is <= 5%.",
+   "prediction": true,
+   "p": 0.75
+  }
+ }
+}

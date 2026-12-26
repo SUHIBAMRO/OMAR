@@ -1,0 +1,45 @@
+{
+ "round": "LP",
+ "frozen_utc": "2026-12-26T11:23:59Z",
+ "purpose": "Robust load path (robust_load_path.py) for the 918 generated classes excluded in round NB (705 'J <= 0', 113 'Newton not converged', 100 'no verified reference'); separate numerical failures (recovered by line search and adaptive increments) from loss of stability on the load path.",
+ "code": {
+  "robust_load_path.py_sha256": "4840520d57a49291276e857273acc96c4719f911b1e20d8b525861a6da8433a3",
+  "round_lp.py_sha256": "0f31fc9066303b2fc456496dd90d1f5568292d0ff52ee6eac138f0f6a56b0d31"
+ },
+ "sets": {
+  "excluded": "sorted keys of knowledge_experiment_nb.json['excluded'] (918)",
+  "control": "20 classes drawn with numpy default_rng(26) from the 4,082 verified NB classes"
+ },
+ "protocol": "round_lp.py docstring: the production pilot's 10 points and candidates; every point solved at n and 2n with the robust path and stability tracking (inertia of the condensed tangent after each converged increment); outcomes recovered / limited / no_reference / error.",
+ "seen_before_freezing": "One exploratory probe on X1171_generated (an excluded class): at graded level 16, 3 of its 10 pilot points reached an equilibrium with one negative tangent eigenvalue; on point 6 the path from zero collapsed near load fraction 0.80, with the smallest eigenvalue near 0 and the mode spread around the hole (not at the singular notch corner). No other class was run. X1171 stays in the scored set; its result is reported as seen.",
+ "probabilities": "each prediction carries the probability (0.5-1) that it is confirmed (round CB)",
+ "hypotheses": {
+  "LP1": {
+   "statement": "All 20 control classes are 'recovered' with the same reference (mesh, level) as their NB pilot.json, and at that candidate the worst rel_L2_vs_2n is within 1% (relative) of NB's.",
+   "prediction": true,
+   "p": 0.85
+  },
+  "LP2": {
+   "statement": "No control class is 'limited' (all solves of all candidates tried converge and stay stable).",
+   "prediction": true,
+   "p": 0.8
+  },
+  "LP3": {
+   "statement": "At least 40% of the 818 solver-failure classes ('J<=0' or 'newton') are 'recovered'.",
+   "prediction": false,
+   "p": 0.6
+  },
+  "LP4": {
+   "statement": "At least 50% of the 818 solver-failure classes are 'limited' with stability lost on BOTH meshes (n and 2n) at one point at least.",
+   "prediction": true,
+   "p": 0.55
+  },
+  "LP5": {
+   "statement": "At most 10% of the 100 'no verified reference' classes are 'recovered'.",
+   "prediction": true,
+   "p": 0.7
+  }
+ },
+ "scoring": "round_lp_score.py on lp_runs/*.json; counts must be 918 + 20 files, otherwise INCONCLUSIVE.",
+ "interim": "A local run of task 0 of 40 (the exact cluster entry point) is reported as interim only."
+}

@@ -1,0 +1,52 @@
+{
+ "preregistration_frozen": "2026-12-26T11:25:53Z",
+ "scores": {
+  "certain": {
+   "brier": 0.3669724770642202,
+   "log_loss": 1.6963328496643602
+  },
+  "half": {
+   "brier": 0.25,
+   "log_loss": 0.6931471805599454
+  },
+  "pooled": {
+   "brier": 0.24934478493849424,
+   "log_loss": 0.6993000698935025
+  },
+  "direction": {
+   "brier": 0.2491543614132484,
+   "log_loss": 0.6928871817840385
+  }
+ },
+ "n_scored": 109,
+ "hypotheses": {
+  "CB1": {
+   "statement": "The direction forecast has a lower Brier score than the certain one.",
+   "verdict": "TRUE",
+   "prediction": true,
+   "p": 0.95,
+   "prediction_confirmed": true
+  },
+  "CB2": {
+   "statement": "The direction forecast has a lower Brier score than p = 0.5.",
+   "verdict": "TRUE",
+   "prediction": true,
+   "p": 0.6,
+   "prediction_confirmed": true
+  },
+  "CB3": {
+   "statement": "The direction forecast has a lower Brier score than the pooled one.",
+   "verdict": "TRUE",
+   "prediction": true,
+   "p": 0.55,
+   "prediction_confirmed": true
+  },
+  "CB4": {
+   "statement": "The direction forecast has a lower log loss than p = 0.5.",
+   "verdict": "TRUE",
+   "prediction": true,
+   "p": 0.6,
+   "prediction_confirmed": true
+  }
+ }
+}

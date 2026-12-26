@@ -1,0 +1,30 @@
+{
+ "round": "ST",
+ "frozen_utc": "2026-12-26T11:35:19Z",
+ "code_sha256": "9e27980ff8d057eba519380d7ae5c8fb0b07262af928f7c4dc9a881c3c6dbff3",
+ "protocol": "round_st.py docstring: 12 classes (seed 27) of the NB classes where the memory answered '>8' for stress_L2 at 1%; first test sample; levels 8-48 and reference 64 on the class's mesh family; the memory's extended-ladder pick and time prediction.",
+ "seen_before_freezing": "Medians over the NB classes' coarse levels (26 Dec): stress_L2 2.66% at level 8, rate 6->8 1.22 (p10 0.76, p90 1.46); level 8 has about 1,600 dof. No level beyond 8 was solved.",
+ "hypotheses": {
+  "ST1": {
+   "statement": "For stress_L2 at 1%, the extended pick meets the target in >= 80% of the scorable decisions with a pick.",
+   "prediction": true,
+   "p": 0.6
+  },
+  "ST2": {
+   "statement": "Over all scorable decisions with a pick, the accuracy-miss rate is <= 20%.",
+   "prediction": true,
+   "p": 0.55
+  },
+  "ST3": {
+   "statement": "The predicted growth of the solve time from level 8 to the pick is within a factor 2 of the measured growth in >= 70% of the decisions with a pick.",
+   "prediction": true,
+   "p": 0.5
+  },
+  "ST4": {
+   "statement": "For stress_L2 at 1%, some level <= 48 meets the target in >= 75% of the classes.",
+   "prediction": true,
+   "p": 0.7
+  }
+ },
+ "amendment": "Re-frozen at 2026-12-26T11:35:34Z before any ST solve: ST3 compares the predicted growth of the solve time from level 8 with the measured growth in the same run, instead of absolute seconds (first frozen 2026-12-26T11:35:19Z), because the memory's seconds come from cluster nodes and this run from another machine."
+}

@@ -1,0 +1,34 @@
+{
+ "round": "CE",
+ "frozen_utc": "2026-12-26T11:31:38Z",
+ "code_sha256": "141adc17ebe1112981e4b4d81b2c33aa818452249618301f4bd62801d7883fd0",
+ "protocol": "round_ce.py docstring. Predictions: the stored DeepONet predictions of class G (33) and CPU-trained DeepONets of classes B, D, E, F, G, H at epochs 5, 20, 80, 200 (25 test samples each). Error measured on the field the certificate is applied to (the repaired prediction when repaired).",
+ "seen_before_freezing": "Nothing of this round (no certificate computed).",
+ "hypotheses": {
+  "CE1": {
+   "statement": "For at least 90% of the certified predictions the effectivity eta / true error lies in [0.5, 2].",
+   "prediction": true,
+   "p": 0.7
+  },
+  "CE2": {
+   "statement": "The Spearman rank correlation between eta and the true error is >= 0.9.",
+   "prediction": true,
+   "p": 0.8
+  },
+  "CE3": {
+   "statement": "The rule 'accept if eta <= tau/2' accepts no prediction whose true error exceeds tau, for tau = 1% and 3%.",
+   "prediction": true,
+   "p": 0.65
+  },
+  "CE4": {
+   "statement": "The median certificate cost (repair if needed + one Newton step) is <= 15% of the stored reference solve time of the same sample.",
+   "prediction": true,
+   "p": 0.75
+  },
+  "CE5": {
+   "statement": "Every stored reference passes its own certificate with eta <= 1e-6 (same discrete problem).",
+   "prediction": true,
+   "p": 0.9
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "round": "CB",
+ "frozen_utc": "2026-12-26T11:25:53Z",
+ "code_sha256": "b003336caee1abf187dfab17719b4e3bde05cef356524bb6f7a6c3673e7b139b",
+ "protocol": "round_cb.py docstring: time-ordered forecasts from earlier rounds only; Brier and log loss over every prediction except those of the first round (no history).",
+ "seen_before_freezing": "On 26 Dec, before this file: aggregate counts over the 88 hypotheses with 'prediction'/'prediction_confirmed' fields (predicted True: 39 confirmed of 68; predicted False: 16 of 20). The time-ordered forecasts and their scores were not computed. The data set here is larger (also 'predicted' and 'outcome' formats).",
+ "hypotheses": {
+  "CB1": {
+   "statement": "The direction forecast has a lower Brier score than the certain one.",
+   "prediction": true,
+   "p": 0.95
+  },
+  "CB2": {
+   "statement": "The direction forecast has a lower Brier score than p = 0.5.",
+   "prediction": true,
+   "p": 0.6
+  },
+  "CB3": {
+   "statement": "The direction forecast has a lower Brier score than the pooled one.",
+   "prediction": true,
+   "p": 0.55
+  },
+  "CB4": {
+   "statement": "The direction forecast has a lower log loss than p = 0.5.",
+   "prediction": true,
+   "p": 0.6
+  }
+ }
+}
