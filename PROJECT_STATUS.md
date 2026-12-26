@@ -27628,3 +27628,29 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   two)" stays true (E moves to 8); level-2 sentences hold -> no edit needed. Email drafts carry no such claim.
   Figures: verification_agent/figures/qa/old_vs_exact.png (full data), x2240_ladder.png - looked at.
   STILL RUNNING locally: round_cf (110/164 chunks), round_st_exact (X2240 n=48), round_ce run.
+
+- 2026-12-26 13:55 AGENT ROUNDS SCORED (all local ones). Numbers from agent_rounds_summary.json (script).
+  * CF (pre-registered, cf_score.json): CF1 TRUE (accuracy misses 8.9% <= 10% at alpha 0.10), CF2 TRUE, CF3 FALSE
+    (tight targets: conformal 9.5/9.0/9.7% vs improved memory 1.5/0.4/1.8%), CF4 TRUE ('>8' on 2.5% of feasible),
+    CF5 TRUE (4.6% at alpha 0.05): 4 of 5 confirmed. All 48,984 improved picks and oracles reproduce round NB.
+    On round NB's miss measure (accuracy miss + '>8' although feasible, over all decisions): improved 4.9%,
+    conformal 10.0% (0.10) / 6.8% (0.05). Conclusion: the guarantee holds, but the improved memory is already
+    better than the guarantee in practice; conformal trades accuracy misses for fewer '>8' answers.
+    Figures figures/cf/misses_by_target, margin_over_time (looked at).
+  * CE (pre-registered, ce_score.json, 633 predictions: 600 CPU DeepONets B,D,E,F,G,H x epochs 5/20/80/200 x 25
+    test samples + 33 stored paper predictions of G): CE1 TRUE (92.1% within [0.5,2]), CE2 TRUE (Spearman 0.912),
+    CE3 FALSE (3 false accepts at tau 3%: class H epoch 20, true 6.6-7.0%, eta 1.0-1.3%), CE4 TRUE (median cost
+    3.3% of the reference solve), CE5 TRUE (reference self-eta <= 2.1e-11): 4 of 5 confirmed.
+    Post hoc diagnosis (ce_diag_false_accepts.py, labelled): certify kept the supports at the prediction's values
+    (clamp violation up to 0.8% of max|u| on H); Newton from those predictions converges to a stable state 6-7% from
+    the reference = the equilibrium for the wrong (slipping) clamp. Post hoc variant CE-bc (round_ce_bc.py, labelled):
+    supports imposed first -> same tests all pass: 96.8% within [0.5,2], Spearman 0.973, 0 false accepts at 1% and
+    3%, median cost 7.4%; median effectivity 1.0006. Imposing the supports distorts adjacent elements (repair in
+    555 of 633, error change <= 1.4%). One Newton step then lowers the error 10x (median).
+    Figures figures/ce/certificate_vs_true_error, sample_fields, supports_imposed (looked at). ce_runs npz committed.
+  * ST post hoc (round_st_exact, st_score_exact.json): with the exact truth ST1 becomes TRUE (3/3 stress picks meet
+    1%), accuracy misses 3.1% (was 4.2%); ST2-ST4 TRUE. Pre-registered st_score.json unchanged (md5 ef321673...):
+    3 of 4. Stress at 1% stays scorable in only 3 of 12 classes (rule: level 48 vs 64 gap <= target/3).
+    Figure figures/st/old_vs_exact (12 classes, looked at).
+  * Totals pre-registered: CB 4/4, CF 4/5, CE 4/5, ST 3/4, QA 2/6 -> 17 of 24 predictions confirmed.
+  * LP: cluster bundle transfer/round_LP.tar.gz (md5 39abbf70...) + go.sh (6715c8a6) wait for Omar's OK.
