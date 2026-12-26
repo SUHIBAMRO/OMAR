@@ -1,6 +1,6 @@
 """Figures of rounds NC, QC, TS, AP, MF, AL, GG (26 Dec 2026), from the stored results (figures rule).
 
-    python -m omar_pfem.verification_agent.round_figures nc|qc|ts|ap|mf|al|gg
+    python -m omar_pfem.verification_agent.round_figures nc|qc|ts|ap|mf|al|gg|lpp|ncr
 
 Recomputed here (stated in the figure captions): the NC case-study fields (one prediction: supports imposed, repaired,
 one damped Newton step, exactly as round_ncqc.unit) and their von Mises stresses.
@@ -405,5 +405,32 @@ def lpp():
     RF._save(fig, "lp", "posthoc_levels"); plt.close(fig)
 
 
+def ncr():
+    """POST HOC (round_nc_reaction_check): errors after 1..6 Newton steps from the supports-imposed prediction."""
+    f = os.path.join(HERE, "nc_reaction_check.json")
+    if not os.path.exists(f):
+        return
+    plt = RF._plt()
+    R = json.load(open(f))
+    fig, axs = plt.subplots(1, 2, figsize=(11, 4.2))
+    for ax, m, lab in ((axs[0], "reaction", "relative reaction error"), (axs[1], "rel_L2", "displacement rel. $L^2$ error")):
+        for j, u in enumerate(R["units"]):
+            st = [s for s in u["steps"] if "errors" in s]
+            k = [s["step"] for s in st]
+            v = [max(s["errors"][m], 1e-16) for s in st]
+            ax.semilogy(k, v, "-o", ms=3, lw=1, color=plt.cm.tab20(j % 20),
+                        label=f"{SHORT.get(u['class'], u['class'])} {u['source'].replace('cpu_0_', '')} #{u['i']}")
+        ax.axhline(R["pass_threshold"], color="k", ls="--", lw=0.8)
+        ax.set_xlabel("Newton steps (0 = supports imposed, repaired)"); ax.set_ylabel(lab)
+        ax.set_xticks(range(0, R["max_steps"] + 1))
+    axs[0].set_title(f"Reaction error: {sum(u['passes'] for u in R['units'])} of {len(R['units'])} below "
+                     f"{R['pass_threshold']:g} after at most {R['max_steps']} steps")
+    axs[1].set_title("Displacement error along the same steps")
+    axs[1].legend(fontsize=6.5, ncol=2, loc="upper right")
+    fig.suptitle("Round NC, post hoc check: the evaluation converges to the reference with further Newton steps", y=1.02)
+    fig.tight_layout()
+    RF._save(fig, "nc", "reaction_check"); plt.close(fig)
+
+
 def main(what):
-    {"nc": nc, "qc": qc, "ts": ts, "ap": ap, "mf": mf, "al": al, "gg": gg, "lpp": lpp}[what]()
+    {"nc": nc, "qc": qc, "ts": ts, "ap": ap, "mf": mf, "al": al, "gg": gg, "lpp": lpp, "ncr": ncr}[what]()

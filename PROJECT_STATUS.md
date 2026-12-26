@@ -27797,3 +27797,16 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   the BS paragraph; predictions paragraph 184/125/55/4; 10 new table rows; open points: NB operator training still
   running (95 classes with DeepONet n=1000 at the last fetch), VB running. report_agent_rounds_check.py extended
   (LP, BSA, totals, open-points count): 94/94 agree.
+* 23:10 UTC, prepared while NC runs (nothing CPU-heavy started, so the NC timings stay clean):
+  - round_mf.py fixed BEFORE freezing: class E has 98 training samples (98 reference, 98 level-8), not 100; the plan
+    capped every label count at the stored number (n_labels), k = round(n_L8 * t8/tref), plus a STOP guard in train_one.
+  - Drafts mf_preregistration.json (MF1-MF5) and al_preregistration.json (AL1-AL4) with predictions and p; frozen_utc
+    null until the smoke tests (isolated tree scratchpad/mfal_iso: code copied, data linked read-only).
+  - round_nc_reaction_check.py (post hoc): from the supports-imposed prediction, up to 6 damped Newton steps, all
+    measures after each step; pass = reaction error < 1e-6. Figure: round_figures ncr -> figures/nc/reaction_check.
+    round_figures.py dispatch tuple extended by "ncr" only (no other path changed).
+  - Check-in trigger trig_01DBQxSJJzVKAwNJNMi4KqGH moved to 00:05 UTC; its prompt now restarts the NC run if the
+    container was paused (the run is resumable).
+  - Cluster command for Omar (tested on stand-in files): md5 of ~/results_latest.tar.gz (local
+    7b0fdfb74e839caadc597894a154e8db), tail of gg.3741916.out, the last lines of every vb.*.err with a Traceback, and the
+    FAILED lines of vb.*.out (go.sh status showed vb FAILED 2, Traceback 4).
