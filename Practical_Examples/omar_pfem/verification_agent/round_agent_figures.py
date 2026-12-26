@@ -283,5 +283,73 @@ def st():
         _save(fig, "st", "pick_prediction")
 
 
+# ------------------------------------------------------------------ QA ------------------------------------------
+def qa():
+    plt = _plt()
+    from omar_pfem.verification_agent import round_qa as RQ
+    H_, N_ = RQ.load("handmade"), RQ.load("nb")
+    if not (H_ or N_):
+        return
+    fig, ax = plt.subplots(1, 3, figsize=(12.5, 3.8))
+    for U, col, lab in ((H_, BLUE, "hand-made B-H (25 samples)"), (N_, RED, "round NB (40 classes, sample 0)")):
+        o = [r["old"]["stress_L2"] for u in U if "levels" in u for r in u["levels"] if "old" in r]
+        e = [r["exact"]["stress_L2"] for u in U if "levels" in u for r in u["levels"] if "old" in r]
+        ax[0].scatter(o, e, s=7, color=col, alpha=0.6, label=lab)
+        oh = [r["old"]["rel_H1"] for u in U if "levels" in u for r in u["levels"] if "old" in r]
+        eh = [r["exact"]["rel_H1"] for u in U if "levels" in u for r in u["levels"] if "old" in r]
+        ax[1].scatter(oh, eh, s=7, color=col, alpha=0.6, label=lab)
+    for a_, t in ((ax[0], "stress_L2"), (ax[1], "rel_H1")):
+        lo, hi = a_.get_xlim()[0], a_.get_xlim()[1]
+        lim = [min(a_.get_xlim()[0], a_.get_ylim()[0]), max(a_.get_xlim()[1], a_.get_ylim()[1])]
+        a_.plot(lim, lim, "k-", lw=1)
+        a_.plot(lim, [l / 2 for l in lim], color=GREY, ls="--", lw=1)
+        a_.set_xscale("log")
+        a_.set_yscale("log")
+        a_.set_xlabel(f"{t}, central differences (old)")
+        a_.set_ylabel(f"{t}, exact P2 gradients")
+        a_.set_title(f"{t} of coarse FEM levels 2-8")
+    ax[0].legend(fontsize=7, loc="upper left")
+    ax[0].text(0.97, 0.03, "dashed: half", transform=ax[0].transAxes, ha="right", fontsize=7, color=GREY)
+    # distance of the wrong difference points from the nearest singular corner
+    dist = []
+    for u in H_ + N_:
+        for r in u.get("levels", []):
+            for x in r.get("worst_points", []):
+                if u.get("corners"):
+                    dist.append(min(np.hypot(x[0] - cx, x[1] - cy) for cx, cy in u["corners"]) / u["a"])
+    if dist:
+        dist = np.maximum(np.array(dist), 1e-12)
+        ax[2].hist(np.log10(dist), bins=40, color=ORANGE)
+        ax[2].axvline(np.log10(1e-6), color="k", lw=1)
+        ax[2].text(np.log10(1e-6), ax[2].get_ylim()[1] * 0.9, " difference step 1e-6 a", fontsize=7)
+        ax[2].set_xlabel("log10 (distance to the nearest singular corner / a)")
+        ax[2].set_ylabel("quadrature points (50 worst per row)")
+        ax[2].set_title("Where the difference gradient is off by > 1e-3")
+    fig.tight_layout()
+    _save(fig, "qa", "old_vs_exact")
+    # ladder of the round-ST sample with both evaluations (stored test of qoi_exact)
+    f = os.path.join(HERE, "qa_x2240_ladder.json")
+    if os.path.exists(f):
+        d = json.load(open(f))
+        n = sorted(int(k) for k in d)
+        fig, ax = plt.subplots(1, 2, figsize=(9, 3.4))
+        ax[0].plot(n, [d[str(k)]["old"]["stress_L2"] for k in n], "o-", color=RED, label="central differences (old)")
+        ax[0].plot(n, [d[str(k)]["exact"]["stress_L2"] for k in n], "o-", color=BLUE, label="exact P2 gradients")
+        ax[1].plot(n, [d[str(k)]["old"]["rel_H1"] for k in n], "o-", color=RED, label="old")
+        ax[1].plot(n, [d[str(k)]["exact"]["rel_H1"] for k in n], "o--", color=BLUE, label="exact")
+        for a_, t in ((ax[0], "stress_L2"), (ax[1], "rel_H1")):
+            a_.set_xscale("log")
+            a_.set_yscale("log")
+            a_.set_xlabel("level")
+            a_.set_ylabel(f"{t} against level 64")
+            a_.set_xticks(n)
+            a_.set_xticklabels([str(k) for k in n])
+            a_.legend(fontsize=8)
+        ax[0].set_title("X2240 (round ST sample): stress error")
+        ax[1].set_title("X2240: displacement-gradient error")
+        fig.tight_layout()
+        _save(fig, "qa", "x2240_ladder")
+
+
 def main(what):
-    {"cb": cb, "cf": cf, "ce": ce, "lp": lp, "st": st}[what]()
+    {"cb": cb, "cf": cf, "ce": ce, "lp": lp, "st": st, "qa": qa}[what]()
