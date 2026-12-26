@@ -323,6 +323,9 @@ def main(argv):
         ws2()
     if what == "gpu":
         gpu(argv[1:])
+    if what in ("cb", "cf", "ce", "lp", "st"):              # 26 Dec: agent-improvement rounds
+        from omar_pfem.verification_agent import round_agent_figures as RG
+        RG.main(what)
 
 
 if __name__ == "__main__":

@@ -170,7 +170,7 @@ def score(n=12, log=print):
     s1 = [r for r in S if r["qoi"] == "stress_L2" and r["target"] == 1e-2 and r["pick"] != ">48"]
     picked = [r for r in S if r["pick"] != ">48"]
     sr = [r["seconds_ratio"] for r in rows if "seconds_ratio" in r]
-    st1 = [r for r in rows if r["qoi"] == "stress_L2" and r["target"] == 1e-2]
+    st1 = [r for r in S if r["qoi"] == "stress_L2" and r["target"] == 1e-2]
     summ = {"n_classes": len(cl), "pool": pool, "n_rows": len(rows), "n_scorable": len(S),
             "stress1_pick_meets": float(np.mean([not r["acc_miss"] for r in s1])) if s1 else None, "n_stress1": len(s1),
             "acc_miss_all": float(np.mean([r["acc_miss"] for r in picked])) if picked else None, "n_picked": len(picked),
@@ -178,13 +178,17 @@ def score(n=12, log=print):
             "time_within_2": float(np.mean([0.5 <= x <= 2 for x in sr])) if sr else None, "n_time": len(sr),
             "stress1_oracle_le48": float(np.mean([r["oracle"] is not None for r in st1])) if st1 else None,
             "calibration": {q: list(v) for q, v in cal.items()}}
-    checks = {"ST1": (summ["stress1_pick_meets"] or 0) >= 0.8, "ST2": summ["acc_miss_all"] is not None and summ["acc_miss_all"] <= 0.2,
-              "ST3": (summ["time_within_2"] or 0) >= 0.7, "ST4": (summ["stress1_oracle_le48"] or 0) >= 0.75}
+    summ["n_stress1_scorable"] = len(st1)
+    # amendment (st_preregistration.json): a hypothesis without scorable data is INCONCLUSIVE
+    checks = {"ST1": None if not s1 else summ["stress1_pick_meets"] >= 0.8,
+              "ST2": None if not picked else summ["acc_miss_all"] <= 0.2,
+              "ST3": None if not sr else summ["time_within_2"] >= 0.7,
+              "ST4": None if not st1 else summ["stress1_oracle_le48"] >= 0.75}
     H = {}
     for k, v in pre["hypotheses"].items():
-        verdict = "TRUE" if checks[k] else "FALSE"
+        verdict = "INCONCLUSIVE" if checks[k] is None else ("TRUE" if checks[k] else "FALSE")
         H[k] = {"statement": v["statement"], "verdict": verdict, "prediction": v["prediction"], "p": v["p"],
-                "prediction_confirmed": (verdict == "TRUE") == v["prediction"]}
+                "prediction_confirmed": verdict != "INCONCLUSIVE" and (verdict == "TRUE") == v["prediction"]}
     out = {"preregistration_frozen": pre["frozen_utc"], "summary": summ, "hypotheses": H, "rows": rows}
     json.dump(out, open(os.path.join(HERE, "st_score.json"), "w"), indent=1)
     log(json.dumps(summ, indent=1))

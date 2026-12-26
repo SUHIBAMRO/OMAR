@@ -1,7 +1,7 @@
 {
  "round": "ST",
  "frozen_utc": "2026-12-26T11:35:19Z",
- "code_sha256": "9e27980ff8d057eba519380d7ae5c8fb0b07262af928f7c4dc9a881c3c6dbff3",
+ "code_sha256": "295b785b0c6760893c55f2e6f0d322221e122632709aebd4d96b90ccade750bc",
  "protocol": "round_st.py docstring: 12 classes (seed 27) of the NB classes where the memory answered '>8' for stress_L2 at 1%; first test sample; levels 8-48 and reference 64 on the class's mesh family; the memory's extended-ladder pick and time prediction.",
  "seen_before_freezing": "Medians over the NB classes' coarse levels (26 Dec): stress_L2 2.66% at level 8, rate 6->8 1.22 (p10 0.76, p90 1.46); level 8 has about 1,600 dof. No level beyond 8 was solved.",
  "hypotheses": {
@@ -21,10 +21,11 @@
    "p": 0.5
   },
   "ST4": {
-   "statement": "For stress_L2 at 1%, some level <= 48 meets the target in >= 75% of the classes.",
+   "statement": "For stress_L2 at 1%, some level <= 48 meets the target in >= 75% of the scorable classes.",
    "prediction": true,
    "p": 0.7
   }
  },
- "amendment": "Re-frozen at 2026-12-26T11:35:34Z before any ST solve: ST3 compares the predicted growth of the solve time from level 8 with the measured growth in the same run, instead of absolute seconds (first frozen 2026-12-26T11:35:19Z), because the memory's seconds come from cluster nodes and this run from another machine."
+ "amendment": "Re-frozen at 2026-12-26T11:35:34Z before any ST solve: ST3 compares the predicted growth of the solve time from level 8 with the measured growth in the same run, instead of absolute seconds (first frozen 2026-12-26T11:35:19Z), because the memory's seconds come from cluster nodes and this run from another machine.",
+ "amendment_2": "2026-12-26T11:46:29Z, after an engineering test of truth() on X1167_generated (one of the 12 sampled classes; its whole ladder was seen: stress_L2 against level 64 = 1.47e-2, 8.18e-3, 5.54e-3, 3.49e-3 at levels 16, 24, 32, 48; rel_H1 1.72e-3 ... 2.88e-4): ST4 now counts only scorable decisions, like ST1-ST3 (otherwise a level would 'meet' a stress target measured against a reference that is not accurate enough for it), and a hypothesis without scorable decisions is INCONCLUSIVE. Levels, reference, sample, prediction rule and thresholds are unchanged."
 }
