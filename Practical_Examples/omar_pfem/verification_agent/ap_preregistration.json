@@ -1,0 +1,38 @@
+{
+ "round": "AP",
+ "frozen_utc": "2026-12-26T21:35:52Z",
+ "purpose": "Predict a neural operator's test error from quantities known before training (class grammar, pilot, coarse FEM), with intervals (Professor Rabczuk's direction A1).",
+ "code": {
+  "round_ap.py_sha256": "0b146409dd78f162120562b44ac17e5cd100c0301674e6b84e3299407e45ee76"
+ },
+ "protocol": "round_ap.py docstring; the final score needs at least 150 generated classes with a DeepONet n = 1000 result (round NB on the cluster, fetched); with fewer the score is an interim without verdicts.",
+ "seen_before_freezing": "The operator errors of the 61 classes fetched on 25 Dec were seen in round NB's interim scoring; their relation to these features was not examined. The feature values of one class (X017) and the class counts (59 DeepONet, 44 Transolver-FiLM at n = 1000) were printed to test the feature extraction; the scoring functions were tested on synthetic data only.",
+ "probabilities": "each prediction carries the probability (0.5-1) that it is confirmed (round CB)",
+ "hypotheses": {
+  "AP1": {
+   "statement": "Leave-one-class-out R^2 of the ridge model for log10 test rel_L2 of DeepONet (n = 1000) is at least 0.5.",
+   "prediction": true,
+   "p": 0.55
+  },
+  "AP2": {
+   "statement": "Leave-one-class-out Spearman correlation between predicted and true log10 rel_L2 of Transolver-FiLM (n = 1000) is at least 0.7.",
+   "prediction": true,
+   "p": 0.5
+  },
+  "AP3": {
+   "statement": "Jackknife+ 90% intervals (DeepONet n = 1000) cover at least 85% of the classes.",
+   "prediction": true,
+   "p": 0.7
+  },
+  "AP4": {
+   "statement": "The learning curve fitted on n = 100 and 250 predicts the DeepONet n = 1000 error within a factor 1.5 for at least 70% of the classes.",
+   "prediction": true,
+   "p": 0.55
+  },
+  "AP5": {
+   "statement": "The 13-feature model's LOO R^2 (DeepONet n = 1000) exceeds that of the FEM-level-2 error alone by at least 0.05.",
+   "prediction": false,
+   "p": 0.55
+  }
+ }
+}
