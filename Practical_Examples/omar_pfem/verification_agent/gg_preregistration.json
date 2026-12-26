@@ -1,0 +1,40 @@
+{
+ "round": "GG",
+ "frozen_utc": "2026-12-26T21:44:10Z",
+ "purpose": "One neural operator for many geometries: pooled training on generated classes, zero-shot and fine-tuned on unseen classes, against per-class operators.",
+ "code": {
+  "round_gg.py_sha256": "b72b739006adb91668f49ced77001d2e7e31671269e7bce93bbd49011fec7a28",
+  "gg_job.sh_sha256": "ac0cf00df793f980c4b22041534ec79a1ce721d793c3ff662582c7f44a681bc0"
+ },
+ "protocol": "round_gg.py docstring (class lists by random.Random(27) / (28) from nb_preregistration.json; CFG, N_PER = 60, EPOCHS_PRE = 30, N_FT = 100, EPOCHS_FT = 100, LR_FT = 3e-4); per-class baselines: round NB's transolver_film_n100 (test200 mean rel_L2, l2h1 loss, 400 epochs, batch 1) from nb_runs/final.",
+ "seen_before_freezing": "A local smoke test of the exact entry point on hand-made classes B-H (2 epochs, 8 samples; errors near 1, as expected for such budgets) and of resuming from the checkpoint; no NB data used; no cluster run.",
+ "probabilities": "each prediction carries the probability (0.5-1) that it is confirmed (round CB)",
+ "scoring": "round_gg.py score; requires every stage result; GG1, GG3, GG4 use the classes with an NB FiLM n = 100 result",
+ "hypotheses": {
+  "GG1": {
+   "statement": "Zero-shot: the median over the 50 held-out classes of the pooled model's mean test rel_L2 is at most twice the median of round NB's per-class Transolver-FiLM (n = 100) on the same classes.",
+   "prediction": false,
+   "p": 0.6
+  },
+  "GG2": {
+   "statement": "Fine-tuning the pooled model on 100 samples gives a lower test rel_L2 than training the same model from scratch on the same samples and epochs for at least 70% of the held-out classes.",
+   "prediction": true,
+   "p": 0.75
+  },
+  "GG3": {
+   "statement": "The fine-tuned model (100 samples) beats round NB's per-class Transolver-FiLM (n = 100) for at least 50% of the held-out classes.",
+   "prediction": true,
+   "p": 0.5
+  },
+  "GG4": {
+   "statement": "On the 50 seen classes, the pooled model (60 samples per class) beats round NB's per-class Transolver-FiLM (n = 100) for at least 50% of the classes with such a result.",
+   "prediction": false,
+   "p": 0.55
+  },
+  "GG5": {
+   "statement": "The zero-shot median error on held-out classes is at most 1.5 times the median error on seen classes.",
+   "prediction": true,
+   "p": 0.6
+  }
+ }
+}
