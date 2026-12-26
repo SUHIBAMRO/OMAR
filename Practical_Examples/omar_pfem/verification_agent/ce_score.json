@@ -1,0 +1,68 @@
+{
+ "preregistration_frozen": "2026-12-26T11:31:38Z",
+ "summary": {
+  "n": 633,
+  "n_finite": 633,
+  "inverted": 4,
+  "effectivity_median": 1.1027183169322041,
+  "effectivity_p5": 0.7197925263364264,
+  "effectivity_p95": 2.252686824101615,
+  "within_0.5_2": 0.9210110584518167,
+  "spearman": 0.9115739884744211,
+  "cost_ratio_median": 0.03300493528606919,
+  "cost_ratio_max": 0.1164022801784173,
+  "decisions": {
+   "0.01": {
+    "accepted": 19,
+    "false_accepts": 0,
+    "good_rejected": 11,
+    "good": 25
+   },
+   "0.03": {
+    "accepted": 148,
+    "false_accepts": 3,
+    "good_rejected": 19,
+    "good": 161
+   }
+  },
+  "reference_self_eta_max": 2.0972441810396646e-11,
+  "corrected_error_median": 0.025597621860301362
+ },
+ "hypotheses": {
+  "CE1": {
+   "statement": "For at least 90% of the certified predictions the effectivity eta / true error lies in [0.5, 2].",
+   "verdict": "TRUE",
+   "prediction": true,
+   "p": 0.7,
+   "prediction_confirmed": true
+  },
+  "CE2": {
+   "statement": "The Spearman rank correlation between eta and the true error is >= 0.9.",
+   "verdict": "TRUE",
+   "prediction": true,
+   "p": 0.8,
+   "prediction_confirmed": true
+  },
+  "CE3": {
+   "statement": "The rule 'accept if eta <= tau/2' accepts no prediction whose true error exceeds tau, for tau = 1% and 3%.",
+   "verdict": "FALSE",
+   "prediction": true,
+   "p": 0.65,
+   "prediction_confirmed": false
+  },
+  "CE4": {
+   "statement": "The median certificate cost (repair if needed + one Newton step) is <= 15% of the stored reference solve time of the same sample.",
+   "verdict": "TRUE",
+   "prediction": true,
+   "p": 0.75,
+   "prediction_confirmed": true
+  },
+  "CE5": {
+   "statement": "Every stored reference passes its own certificate with eta <= 1e-6 (same discrete problem).",
+   "verdict": "TRUE",
+   "prediction": true,
+   "p": 0.9,
+   "prediction_confirmed": true
+  }
+ }
+}
