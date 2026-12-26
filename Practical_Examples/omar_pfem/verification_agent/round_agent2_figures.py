@@ -1,0 +1,363 @@
+"""Figures of rounds NC, QC, TS, AP, MF, AL, GG (26 Dec 2026), from the stored results (figures rule).
+
+    python -m omar_pfem.verification_agent.round_figures nc|qc|ts|ap|mf|al|gg
+
+Recomputed here (stated in the figure captions): the NC case-study fields (one prediction: supports imposed, repaired,
+one damped Newton step, exactly as round_ncqc.unit) and their von Mises stresses.
+"""
+import glob
+import json
+import os
+
+import numpy as np
+
+from omar_pfem.verification_agent import round_figures as RF
+
+HERE = RF.HERE
+SRC_C = {"cpu_0_ep5": "#c7c7c7", "cpu_0_ep20": "#9ecae1", "cpu_0_ep80": "#4292c6", "cpu_0_ep200": "#08306b",
+         "paper_case": "#d1495b", "paper_movie_l2": "#f28e2b", "paper_movie_l2h1": "#59a14f"}
+SRC_ORDER = ("cpu_0_ep5", "cpu_0_ep20", "cpu_0_ep80", "cpu_0_ep200", "paper_case", "paper_movie_l2", "paper_movie_l2h1")
+SRC_NAME = {"cpu_0_ep5": "DeepONet, epoch 5", "cpu_0_ep20": "DeepONet, epoch 20", "cpu_0_ep80": "DeepONet, epoch 80",
+            "cpu_0_ep200": "DeepONet, epoch 200", "paper_case": "paper operators (case study)",
+            "paper_movie_l2": "paper Transolver ($L^2$)", "paper_movie_l2h1": "paper Transolver ($L^2$+$H^1$)"}
+CNAME = {"B_nh_cook": "B (Cook panel)", "D_nh_two_holes": "D (two holes)", "E_nh_square_hole": "E (square hole)",
+         "F_nh_notched_bar": "F (notched bar)", "G_nh_stepped_plate": "G (stepped plate)",
+         "H_nh_beam_hole": "H (cantilever with hole)"}
+CLS = ("B_nh_cook", "D_nh_two_holes", "E_nh_square_hole", "F_nh_notched_bar", "G_nh_stepped_plate", "H_nh_beam_hole")
+SHORT = {c: c[0] for c in CLS}
+
+
+def _loglog(ax):
+    """Both axes logarithmic with plain tick labels (0.05, 0.1, 0.2) instead of powers of ten."""
+    from matplotlib.ticker import FuncFormatter, LogLocator, NullFormatter
+    ax.set_xscale("log"); ax.set_yscale("log")
+    for a, lim in ((ax.xaxis, ax.get_xlim()), (ax.yaxis, ax.get_ylim())):
+        dec = np.log10(max(lim) / max(min(lim), 1e-300))
+        a.set_major_locator(LogLocator(base=10, subs=(1, 2, 5) if dec <= 2.5 else (1,)))
+        a.set_minor_formatter(NullFormatter())
+        a.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+
+
+def _src_color(s):
+    return SRC_C.get(s, "#d1495b")
+
+
+def _ncqc_rows():
+    from omar_pfem.verification_agent import round_ncqc as R
+    return R.load()
+
+
+# ------------------------------------------------------------------ NC ------------------------------------------
+def nc():
+    plt = RF._plt()
+    from omar_pfem.verification_agent import round_ncqc as R
+    from omar_pfem.verification_agent import round_ncqc_score as S
+    rows = [r for r in _ncqc_rows() if "corrected" in r]
+    # 1: raw vs corrected, stress and L2
+    fig, axs = plt.subplots(1, 2, figsize=(9, 4))
+    for ax, m, lab in zip(axs, ("rel_L2", "stress_L2"), ("relative $L^2$ displacement error", "relative $L^2$ stress error")):
+        present = {r["source"] for r in rows}
+        for s in [x for x in SRC_ORDER if x in present] + sorted(present - set(SRC_ORDER)):
+            R_ = [r for r in rows if r["source"] == s]
+            ax.scatter([r["raw"][m] for r in R_], [r["corrected"][m] for r in R_], s=8, color=_src_color(s),
+                       label=SRC_NAME.get(s, s), alpha=0.8)
+        lo = min(min(r["corrected"][m] for r in rows), min(r["raw"][m] for r in rows))
+        hi = max(max(r["corrected"][m] for r in rows), max(r["raw"][m] for r in rows))
+        ax.plot([lo, hi], [lo, hi], "k--", lw=0.8)
+        _loglog(ax)
+        ax.set_xlabel("operator prediction: " + lab); ax.set_ylabel("after one Newton step")
+    axs[1].legend(fontsize=7, loc="upper left")
+    fig.suptitle(f"Round NC: operator prediction vs one damped Newton step ({len(rows)} predictions)")
+    RF._save(fig, "nc", "raw_vs_corrected"); plt.close(fig)
+    # 2: ratio per measure, against the raw prediction and against the start of the step (supports imposed)
+    fig, ax = plt.subplots(figsize=(9, 3.8))
+    k = len(R.MEASURES)
+    for off, base, col, lab in ((-0.18, "raw", "#1f6fb4", "corrected / operator prediction"),
+                                (0.18, "pred_bc", "#d1495b", "corrected / prediction with supports imposed")):
+        data = [[r["corrected"][m] / r[base][m] for r in rows if r[base][m] > 0 and np.isfinite(r["corrected"][m])]
+                for m in R.MEASURES]
+        bp = ax.boxplot(data, positions=np.arange(1, k + 1) + off, widths=0.3, showfliers=False, patch_artist=True)
+        for b in bp["boxes"]:
+            b.set_facecolor(col); b.set_alpha(0.5)
+        ax.plot([], [], "s", color=col, alpha=0.5, label=lab)
+    ax.set_xticks(range(1, k + 1), R.MEASURES, rotation=20)
+    ax.axhline(1, color="k", lw=0.8, ls="--"); ax.set_yscale("log"); ax.set_ylabel("error ratio")
+    ax.legend(fontsize=7, loc="upper left")
+    ax.set_title("Round NC: error ratio after the Newton step, every platform measure (boxes: quartiles, whiskers 1.5 IQR)")
+    RF._save(fig, "nc", "ratio_by_measure"); plt.close(fig)
+    # 3: cost-accuracy per class (best operator), FEM levels vs NC
+    fx = S.fem_exact()
+    fig, axs = plt.subplots(2, 6, figsize=(15, 5.2), sharey="row")
+    for j, c in enumerate(CLS):
+        best = [r for r in rows if r["class"] == c and r["source"] == "cpu_0_ep200"]
+        for i, m in enumerate(("rel_L2", "stress_L2")):
+            ax = axs[i, j]
+            if not best:
+                ax.set_axis_off()
+                continue
+            t = [np.median([r["timing"][f"fem{n}_seconds"] for r in best]) for n in R.LEVELS]
+            e = [np.median([fx[(c, r["i"], n)][m] for r in best if (c, r["i"], n) in fx]) for n in R.LEVELS]
+            ax.plot(t, e, "o-", color="#555555", label="FEM levels 2-8")
+            for n, x, y in zip(R.LEVELS, t, e):
+                ax.annotate(str(n), (x, y), fontsize=7, xytext=(3, 3), textcoords="offset points")
+            ax.plot(np.median([r["nc_seconds"] for r in best]), np.median([r["corrected"][m] for r in best]), "s",
+                    color="#d1495b", ms=8, label="operator + Newton step")
+            ax.axhline(np.median([r["raw"][m] for r in best]), color="#1f6fb4", ls=":", label="operator alone")
+            _loglog(ax)
+            if i == 0:
+                ax.set_title(CNAME[c])
+        axs[0, 0].set_ylabel("displacement $L^2$"); axs[1, 0].set_ylabel("stress $L^2$")
+    axs[0, 0].legend(fontsize=7)
+    fig.supxlabel("seconds per sample (one CPU process, this machine)", fontsize=9)
+    fig.suptitle("Round NC: cost and accuracy, CPU DeepONet epoch 200 (medians over the test samples)")
+    RF._save(fig, "nc", "cost_accuracy"); plt.close(fig)
+    _nc_case(plt)
+
+
+def _nc_case(plt):
+    """One prediction of class D (epoch 80, test 0): reference, prediction, NC field; von Mises and error maps."""
+    import warnings
+    warnings.filterwarnings("ignore")
+    from matplotlib.tri import Triangulation
+    from omar_pfem.verification_agent import no_qoi as Q
+    from omar_pfem.verification_agent import round_ce as CE
+    from omar_pfem.verification_agent import round_ncqc as R
+    cls, src, i = "D_nh_two_holes", "cpu_0_ep80", 0
+    f = os.path.join(HERE, "ce_runs", cls, "deeponet_cpu_seed0_ep80_pred.npz")
+    if not os.path.exists(f):
+        return
+    Z = np.load(os.path.join(HERE, "no_runs", cls, "test.npz"))
+    nodes, elems, u_ref = Z[f"nodes_{i}"], Z[f"elements_{i}"], Z[f"u_{i}"]
+    prob, lev = CE.stored_level(cls, i, Z)
+    pred = np.load(f)[f"pred_{i}"]
+    u_bc = pred.copy(); u_bc[lev["fixed"]] = 0.0
+    c, (up, uc) = CE.certify(prob, lev, u_bc, nodes, elems)
+    q = R.QoI(cls, i, Z, up)
+    alpha = next((a for a in R.ALPHAS if R.min_det(q, up + a * (uc - up)) > 0), 0.0)
+    u_nc = up + alpha * (uc - up)
+    sr = q.sr
+
+    def vm_nodes(u):                      # element-mean von Mises from the quadrature points of the stored mesh
+        _, G = sr.fields(u)
+        _, vm = Q.cauchy(prob, G)
+        ne = len(elems)
+        return np.nanmean(vm.reshape(ne, -1), 1)
+    tri = Triangulation(nodes[:, 0], nodes[:, 1], elems[:, :3])
+    fields = (("reference", u_ref), ("operator", pred), (f"operator + Newton step (alpha {alpha:g})", u_nc))
+    vref = vm_nodes(u_ref)
+    vmax = np.nanpercentile(vref, 99.5)
+    fig, axs = plt.subplots(2, 3, figsize=(13, 5.5))
+    for j, (name, u) in enumerate(fields):
+        ax = axs[0, j]
+        t2 = Triangulation(nodes[:, 0] + u[:, 0], nodes[:, 1] + u[:, 1], elems[:, :3])
+        pc = ax.tripcolor(t2, facecolors=vm_nodes(u), cmap="viridis", vmin=0, vmax=vmax)
+        ax.set_title(f"{name}: von Mises (deformed)"); ax.set_aspect("equal"); ax.axis("off")
+        fig.colorbar(pc, ax=ax, shrink=0.7)
+        ax = axs[1, j]
+        if j == 0:
+            pc = ax.tripcolor(tri, facecolors=np.zeros(len(elems)), cmap="Greys")
+            ax.triplot(tri, lw=0.1, color="k"); ax.set_title(f"mesh ({len(nodes)} nodes, graded)")
+        else:
+            err = np.abs(vm_nodes(u) - vref) / vmax * 100
+            pc = ax.tripcolor(tri, facecolors=err, cmap="magma", vmin=0, vmax=max(5, np.nanpercentile(err, 99)))
+            ax.set_title("|von Mises error| (% of reference max)")
+            fig.colorbar(pc, ax=ax, shrink=0.7)
+        ax.set_aspect("equal"); ax.axis("off")
+    fig.suptitle(f"Round NC case study: class D (two holes), test sample {i}, CPU DeepONet epoch 80 (fields recomputed)")
+    RF._save(fig, "nc", "case_D_ep80_test0"); plt.close(fig)
+
+
+# ------------------------------------------------------------------ QC ------------------------------------------
+def qc():
+    plt = RF._plt()
+    rows = [r for r in _ncqc_rows() if r.get("qc")]
+    names = {"W": "strain energy W", "R": "reaction R", "pt": "point displacement", "vm": "local von Mises (disk)"}
+    fig, axs = plt.subplots(1, 4, figsize=(15, 4.1))
+    for ax, k in zip(axs, ("W", "R", "pt", "vm")):
+        allv = []
+        for est, col, lab in (("fullstar", "#d1495b", "full* (Newton step)"), ("H8", "#1f6fb4", "coarse adjoint (level 8)")):
+            e, x = [], []
+            for r in rows:
+                blk = r["qc"].get(est, {})
+                v = blk.get(k) if isinstance(blk, dict) else None
+                t = r["qc"]["true"][k]
+                if v is None or not np.isfinite(v) or t == 0 or v == 0:
+                    continue
+                e.append(abs(t)); x.append(abs(v))
+            if e:
+                ax.scatter(e, x, s=6, color=col, alpha=0.6, label=lab)
+                allv += e + x
+        if not allv:
+            continue
+        xs = np.array([min(allv), max(allv)])
+        ax.plot(xs, xs, "k--", lw=0.8); ax.plot(xs, 2 * xs, "k:", lw=0.6); ax.plot(xs, xs / 2, "k:", lw=0.6)
+        _loglog(ax); ax.set_title(names[k])
+        ax.set_xlabel("|true error| (needs the reference)")
+    axs[0].set_ylabel("|estimate| (no reference)"); axs[0].legend(fontsize=7)
+    fig.suptitle("Round QC: goal-oriented error estimates against the true QoI errors (dotted: factor 2)", y=1.02)
+    RF._save(fig, "qc", "estimate_vs_true"); plt.close(fig)
+    fig, ax = plt.subplots(figsize=(7, 3.6))
+    for k, col in zip(("W", "R", "pt", "vm"), ("#1b9e77", "#d95f02", "#7570b3", "#e7298a")):
+        th = [r["qc"]["fullstar"][k] / r["qc"]["true"][k] for r in rows
+              if r["qc"]["true"][k] != 0 and np.isfinite(r["qc"]["fullstar"][k])]
+        th = np.clip(th, 1e-2, 1e2)
+        ax.hist(np.log10(th), bins=60, histtype="step", color=col, label=names[k])
+    ax.axvspan(np.log10(0.5), np.log10(2), color="#999999", alpha=0.2)
+    ax.set_xlabel("log10 effectivity (estimate / true), full*"); ax.set_ylabel("predictions"); ax.legend(fontsize=7)
+    RF._save(fig, "qc", "effectivity_hist"); plt.close(fig)
+
+
+# ------------------------------------------------------------------ TS ------------------------------------------
+def ts():
+    plt = RF._plt()
+    from omar_pfem.verification_agent import round_ts as T
+    rows = _ncqc_rows()
+    tab = T.table(rows)
+    test = [t for t in tab if t["class"] in T.TEST]
+    cal = [t for t in tab if t["class"] in T.CAL]
+    fig, axs = plt.subplots(1, 4, figsize=(15, 3.6), sharey=True)
+    for ax, (m, tau) in zip(axs, T.CASES):
+        for S_, col, lab in ((cal, "#1f6fb4", "calibration B, D, E"), (test, "#d1495b", "test F, G, H")):
+            e = np.array([t["eta"] for t in S_]); x = np.array([t[f"nc_{m}"] for t in S_])
+            ax.plot(T.GRID, [np.mean((e <= g) & (x > tau)) for g in T.GRID], color=col, label=lab + ": risk")
+            ax.plot(T.GRID, [np.mean(e <= g) for g in T.GRID], color=col, ls=":", label=lab + ": accepted")
+        lam = T.ltt(np.array([t["eta"] for t in cal]), np.array([t[f"nc_{m}"] for t in cal]), tau)
+        if lam:
+            ax.axvline(lam, color="k", lw=0.8)
+        ax.axhline(T.ALPHA, color="#999999", ls="--", lw=0.8)
+        ax.set_xscale("log"); ax.set_title(f"{m} <= {tau:g}"); ax.set_xlabel("threshold on the certificate $\\eta$")
+    axs[0].set_ylabel("share of queries"); axs[0].legend(fontsize=6)
+    for ax in axs:
+        ax.xaxis.set_major_formatter(__import__("matplotlib.ticker", fromlist=["x"]).FuncFormatter(lambda v, _: f"{v:g}"))
+    fig.suptitle("Round TS: risk (accepted and above the tolerance) and acceptance against the threshold; "
+                 "vertical line: Learn-then-Test threshold from B, D, E; dashed: alpha", y=1.04)
+    RF._save(fig, "ts", "risk_vs_lambda"); plt.close(fig)
+    sc = os.path.join(HERE, "ts_score.json")
+    if os.path.exists(sc):
+        d = json.load(open(sc))["class_shift"]
+        fig, ax = plt.subplots(figsize=(7, 3.4))
+        k = list(d)
+        ax.bar(np.arange(len(k)) - 0.2, [d[x]["cost_over_reference"] for x in k], 0.4, label="policy / always reference")
+        ax.bar(np.arange(len(k)) + 0.2, [d[x]["oracle_fem_mean_s"] / d[x]["reference_mean_s"] for x in k], 0.4,
+               label="oracle FEM level / reference (not attainable)")
+        ax.set_xticks(range(len(k)), k); ax.set_ylabel("mean cost ratio"); ax.legend(fontsize=7)
+        RF._save(fig, "ts", "cost"); plt.close(fig)
+
+
+# ------------------------------------------------------------------ AP ------------------------------------------
+def ap():
+    plt = RF._plt()
+    from omar_pfem.verification_agent import round_ap as A
+    fig, axs = plt.subplots(1, 3, figsize=(13, 4))
+    for ax, arch in zip(axs[:2], ("deeponet", "transolver_film")):
+        X, y, _ = A.dataset(arch, 1000)
+        if len(y) < 10:
+            continue
+        L = A.loo(X, y)
+        ax.scatter(100 * 10 ** y, 100 * 10 ** L["pred"], s=10, color=RF.C[arch])
+        lo, hi = 100 * 10 ** min(y.min(), L["pred"].min()), 100 * 10 ** max(y.max(), L["pred"].max())
+        ax.plot([lo, hi], [lo, hi], "k--", lw=0.8)
+        _loglog(ax)
+        ax.set_title(f"{RF.NAME[arch]}, 1000 samples\nleave-one-out $R^2$ {L['r2']:.2f} ({len(y)} classes)")
+        ax.set_xlabel("true test error (rel. $L^2$, %)"); ax.set_ylabel("predicted before training (%)")
+    pts = []
+    for d in sorted(glob.glob(os.path.join(A.FINAL, "*_generated"))):
+        c = os.path.basename(d)
+        t = {n: A.target(c, "deeponet", n) for n in (100, 250, 1000)}
+        if None not in t.values():
+            b = (t[250] - t[100]) / (np.log10(250) - np.log10(100))
+            pts.append((100 * 10 ** t[1000], 100 * 10 ** (t[250] + b * (np.log10(1000) - np.log10(250)))))
+    if pts:
+        p = np.array(pts)
+        axs[2].scatter(p[:, 0], p[:, 1], s=10, color="#555555")
+        lo, hi = p.min(), p.max()
+        axs[2].plot([lo, hi], [lo, hi], "k--", lw=0.8)
+        _loglog(axs[2])
+        axs[2].set_title(f"DeepONet: 1000-sample error extrapolated\nfrom 100 and 250 samples ({len(p)} classes)")
+        axs[2].set_xlabel("true test error (%)"); axs[2].set_ylabel("extrapolated (%)")
+    note = "interim" if not os.path.exists(os.path.join(HERE, "ap_score.json")) else "final"
+    fig.suptitle(f"Round AP ({note}): operator accuracy predicted before training (ridge on class features)", y=1.04)
+    fig.tight_layout()
+    RF._save(fig, "ap", "predicted_vs_true"); plt.close(fig)
+
+
+# ------------------------------------------------------------------ MF ------------------------------------------
+def mf():
+    plt = RF._plt()
+    from omar_pfem.verification_agent import round_mf as M
+    T = {}
+    for c in M.CLASSES:
+        for cfg in M.CONFIGS:
+            R_ = [json.load(open(f)) for f in glob.glob(os.path.join(M.OUT, c, f"{cfg}_seed*.json"))]
+            if R_:
+                T[(c, cfg)] = {m: np.mean([r["qoi_summary"][m]["mean"] for r in R_]) for m in ("rel_L2", "stress_L2")}
+    if not T:
+        return
+    fig, axs = plt.subplots(1, 2, figsize=(14, 4))
+    w = 0.1
+    for ax, m in zip(axs, ("rel_L2", "stress_L2")):
+        for k, cfg in enumerate(M.CONFIGS):
+            ax.bar(np.arange(len(M.CLASSES)) + (k - 3.5) * w, [T.get((c, cfg), {}).get(m, np.nan) for c in M.CLASSES],
+                   w, label=cfg)
+        ax.set_xticks(range(len(M.CLASSES)), [c.split("_", 2)[2] for c in M.CLASSES], rotation=15)
+        ax.set_yscale("log"); ax.set_ylabel(f"mean test {m}")
+    axs[0].legend(fontsize=7, ncol=2)
+    fig.suptitle("Round MF: reference labels only (F), coarse level-8 labels (L8) and both (MF) at matched label cost")
+    RF._save(fig, "mf", "configs"); plt.close(fig)
+
+
+# ------------------------------------------------------------------ AL ------------------------------------------
+def al():
+    plt = RF._plt()
+    from omar_pfem.verification_agent import round_al as AL
+    fig, axs = plt.subplots(1, 6, figsize=(16, 3.4), sharey=False)
+    col = {"random": "#555555", "certificate": "#d1495b", "ensemble": "#1f6fb4"}
+    any_ = False
+    for ax, c in zip(axs, AL.CLASSES):
+        for s in AL.STRATEGIES:
+            H = [json.load(open(f))["history"] for f in glob.glob(os.path.join(AL.OUT, c, f"{s}_seed*.json"))]
+            if not H:
+                continue
+            any_ = True
+            n = [h["n_labels"] for h in H[0]]
+            ax.plot(n, np.mean([[h["test_rel_L2_mean"] for h in hh] for hh in H], 0), "o-", color=col[s], label=s, ms=3)
+        ax.set_yscale("log"); ax.set_title(c.split("_", 2)[2]); ax.set_xlabel("labels")
+    if not any_:
+        plt.close(fig)
+        return
+    axs[0].set_ylabel("mean test rel. L2"); axs[0].legend(fontsize=7)
+    fig.suptitle("Round AL: learning curves by acquisition strategy (mean of 2 seeds)")
+    RF._save(fig, "al", "learning_curves"); plt.close(fig)
+
+
+# ------------------------------------------------------------------ GG ------------------------------------------
+def gg():
+    plt = RF._plt()
+    from omar_pfem.verification_agent import round_gg as G
+    p = os.path.join(G.OUT, "pretrain.json")
+    if not os.path.exists(p):
+        return
+    pr = json.load(open(p))
+    h = np.array(pr["history"])
+    fig, axs = plt.subplots(1, 2, figsize=(11, 3.6))
+    axs[0].plot(h[:, 0], h[:, 1], "o-"); axs[0].set_yscale("log"); axs[0].set_xlabel("epoch")
+    axs[0].set_ylabel("training loss (rel. L2)"); axs[0].set_title(f"pretraining: {pr['n_samples']} samples")
+    axs[1].plot(np.cumsum(h[:, 2]) / 3600, h[:, 1], "o-"); axs[1].set_yscale("log"); axs[1].set_xlabel("hours")
+    RF._save(fig, "gg", "pretrain_curve"); plt.close(fig)
+    tc, hc, sc = G.class_lists()
+    J = lambda st, c: json.load(open(os.path.join(G.OUT, st, f"{c}.json")))["mean_rel_L2"] if \
+        os.path.exists(os.path.join(G.OUT, st, f"{c}.json")) else np.nan
+    fig, ax = plt.subplots(figsize=(8, 3.8))
+    data = [[J("seen", c) for c in sc], [J("zeroshot", c) for c in hc], [J("finetune", c) for c in hc],
+            [J("scratch", c) for c in hc]]
+    ax.boxplot([[x for x in d if np.isfinite(x)] or [np.nan] for d in data], showfliers=True)
+    ax.set_xticks(range(1, 5), ["seen classes", "unseen: zero-shot", "unseen: fine-tuned (100)", "unseen: scratch (100)"])
+    ax.set_yscale("log"); ax.set_ylabel("mean test rel. L2 per class")
+    RF._save(fig, "gg", "errors"); plt.close(fig)
+    csv = os.path.join(G.OUT, "nvidia_smi.csv")
+    if os.path.exists(csv):
+        RF.gpu([csv])
+
+
+def main(what):
+    {"nc": nc, "qc": qc, "ts": ts, "ap": ap, "mf": mf, "al": al, "gg": gg}[what]()
