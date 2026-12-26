@@ -69,6 +69,32 @@ Tested here in a stand-in home with a stand-in bsub, on four paths:
 - precheck passing: bsub is called in `~/OMAR_z/Practical_Examples` with the arguments above, and gg_job.sh on stdin;
 - go.sh changed: `STOP: md5 differs, nothing done`.
 
+## Second upload (27 Dec 23:04 local): precheck fix
+
+The first precheck on the cluster stopped with `problems 2`: `X108_generated/test200` and `X572_generated/test200` have
+199 samples. Both are training classes outside the seen-eval list, so GG never reads their test sets. The precheck
+now checks test sets only for the 100 evaluated classes, still requiring 200 there. This was added as an amendment to
+`gg_preregistration.json` before any run. Only the tarball changes; go.sh stays 73993a0e (already on the cluster).
+New commit 3605e4e063d42afca847e2d0af82fa38258bf352, tarball MD5 4817948121555F666CC142A8E7476246, file md5s
+`3ca3fdaa d026085b 47863f3a 415c9249 73993a0e`.
+
+Laptop (PowerShell):
+
+    cd $HOME\Downloads; $u='https://github.com/suhibamro/omar/raw/3605e4e063d42afca847e2d0af82fa38258bf352/transfer'; Invoke-WebRequest "$u/round_GG.tar.gz" -OutFile round_GG.tar.gz; $a=(Get-FileHash round_GG.tar.gz -Algorithm MD5).Hash; $a; if ($a -eq '4817948121555F666CC142A8E7476246') { scp -O round_GG.tar.gz gole3157@cslogin.tu-ilmenau.de:~/ } else { 'MD5 WRONG - nothing uploaded' }
+
+Cluster (check + submit in one line):
+
+    cd ~/OMAR_z && tar xzf ~/round_GG.tar.gz && cd Practical_Examples/omar_pfem/verification_agent && S=$(md5sum ../../gg_job.sh round_gg.py gg_preregistration.json nb_preregistration.json ~/go.sh | cut -c1-8 | tr "\n" " "); echo "$S"; if [ "$S" = "3ca3fdaa d026085b 47863f3a 415c9249 73993a0e " ]; then cd ~/OMAR_z/Practical_Examples && if ~/miniconda3/envs/omar/bin/python -m omar_pfem.verification_agent.round_gg precheck; then bsub -J gg -gpu "num=1:mode=exclusive_process" -q BatchGPU -Q "EXCLUDE(3)" -R "select[hname!=makalu85] span[hosts=1] rusage[mem=48000]" -n 4 -W 24:00 -o gg.%J.out -e gg.%J.err < gg_job.sh; else echo "STOP: precheck failed, nothing submitted"; fi; else echo "STOP: md5 differs, nothing done"; fi
+
+Tested here on the following paths:
+- precheck passes: bsub runs in `~/OMAR_z/Practical_Examples` with gg_job.sh on stdin;
+- the real precheck fails (no NB data here): `STOP: precheck failed, nothing submitted`;
+- go.sh changed: `STOP: md5 differs`;
+- the old tarball is still in `~/`: `STOP: md5 differs` (d0f5202f).
+
+On stand-in data, the new precheck passes when two training classes (and X108/X572 themselves) have 199 test
+samples, and stops when a seen-eval or held-out class has 199.
+
 ## Checks done here (26 Dec)
 
 All of these were run through the same entry points as the job:

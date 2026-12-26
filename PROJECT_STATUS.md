@@ -27738,3 +27738,9 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   only if both pass) in transfer/round_GG.md "Short form", tested here on the pass, precheck-fail and md5-fail paths
   (stand-in home + stand-in bsub). Omar runs: PowerShell download/md5/scp, then the cluster line. NEXT: job id, then
   `bash ~/go.sh status` (line gg) and the first lines of gg.<id>.out (CUDA ok, precheck, pretraining epoch lines).
+- 2026-12-26 22:04 GG first cluster precheck (Omar, makalu48): md5 OK, "problems 2": X108_generated and X572_generated
+  test200 have 199 samples -> STOP, nothing submitted. Both are training classes outside seen-eval: GG never reads
+  their test sets; the precheck was stricter than the run. Fixed (precheck checks test200 only for the 100 evaluated
+  classes, 200 still required there), amendment 22:06:58Z before any run, tested on stand-in data (4 cases) and the
+  combined line on 4 paths (incl. old tarball -> STOP). New bundle md5 48179481..., commit 3605e4e0; guide section
+  "Second upload". Median 7,214 nodes per sample (max 18,231), pooled set about 12.2 GB host memory (cluster precheck).
