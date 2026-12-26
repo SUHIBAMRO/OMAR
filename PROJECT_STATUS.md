@@ -27810,3 +27810,41 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   - Cluster command for Omar (tested on stand-in files): md5 of ~/results_latest.tar.gz (local
     7b0fdfb74e839caadc597894a154e8db), tail of gg.3741916.out, the last lines of every vb.*.err with a Traceback, and the
     FAILED lines of vb.*.out (go.sh status showed vb FAILED 2, Traceback 4).
+
+### 26 Dec 2026, 23:19-23:45 UTC — NC/QC finished, NC/QC/TS scored, figures, paper + report; MF smoke done
+* NC/QC run COMPLETE locally: 633/633 units + 150 _timing files (ncqc_runs committed 0161c4ed), no errors.
+* NC SCORED (nc_score.json): 4 of 5 confirmed. NC1 REFUTED (stress lower in 82.1%, predicted >= 90%); NC2 F ok (median
+  stress ratio 0.405); NC3 F ok (best operator below FEM8 stress in 36.7% of 150); NC4 T ok (cost/FEM8 median 0.90;
+  cost/reference 0.10); NC5 F ok (cheaper at matched accuracy in 117/385 = 30%; rel_L2 59 vs 45, stress 10 vs 85;
+  no FEM level reaches the NC error in 215 pairs). Median corrected/raw: L2 0.18, H1 0.17, energy 0.08, stress 0.40,
+  peak vm 0.19, reaction 4.33 (vs supports-imposed prediction 0.39). alpha: 1: 396, 1/2: 138, 1/4: 62, 1/8: 21, none 16.
+* POST HOC reaction explanation + check: by translation invariance R(u) - R(ref) = -(sum of the free residual) for dead
+  loads; imposing the supports leaves a residual one damped step removes only in part. round_nc_reaction_check.py
+  (--max-steps 25, nc_reaction_check.json; first 6-step run kept as nc_reaction_check_6steps.json): of the 12 units with
+  the largest corrected reaction error, the 6 that admit a damped step converge (reaction 1e-11 to 1e-15 within 6-16
+  steps); the other 6 (all epoch-5 operators) admit no step down to alpha 1/8 that keeps det F > 0.
+* QC SCORED (qc_score.json): 5 of 6. QC1 T (full* W/R/pt 84.9% of 1898), QC2 T (vm 85.3% of 633), QC3 T (lin R/pt
+  93.1%), QC4 T (H8 pt 83.5%), QC5 REFUTED (H8 cost / step 0.38 > 1/3), QC6 T (conformal coverage 89.7% of 998; qhat
+  W 1.02, R 1.15, pt 1.51). POST HOC: lin_R = true change of R by the same identity (J'(u_p)d = sum_free r(u_p)), so
+  QC3's R part is no evidence; on pt alone 86.4% >= 80% (QC3 still holds).
+* TS SCORED (ts_score.json): 3 of 5. TS1 T (class shift 3%: risk 0.066, 71% accepted, cost 0.40), TS2 REFUTED (1%:
+  risk 0.111), TS3 T (random splits 95.5%), TS4 REFUTED (cost 0.54 > 0.5), TS5 F ok (stress 5%: 28% accepted, risk
+  0.13). Oracle cheapest FEM level (hindsight): 0.32 s at 1%, 0.19 s at 3% vs policy 3.6 / 2.7 s, reference 6.7 s
+  (factor 11-14).
+* Figures (looked at): figures/nc/{raw_vs_corrected, ratio_by_measure, cost_accuracy, case_D_ep80_test0 (two-line
+  titles, one error scale), reaction_check}; figures/qc/{estimate_vs_true, effectivity_hist (title)}; figures/ts/
+  {risk_vs_lambda, cost (labels, risk per bar)}. Commits 7de503ec, d55d79f9.
+* Paper (25915d4e): paragraphs NC, QC (post hoc identity), TS (oracle comparison) after WS2; figures fig:nc, fig:qc,
+  fig:ts; references Cao et al. JCP 486 (2023) 112104, Becker & Rannacher Acta Numer. 10 (2001), Chakraborty, Wick,
+  Zhuang, Rabczuk arXiv:2112.11360, Angelopoulos et al. arXiv:2110.01052 (searched); discussion sentence; table rows
+  NC 5/4/1/0, QC 6/5/1/0, TS 5/3/2/0; totals 176/120/52/4 (30% refuted). audit_numbers.py nc_qc_ts -> 238/238. PDF 49
+  pages, 0 errors.
+* Report (Claude Doc fc97ff9f, rev 190): NC, QC, TS items; header "Nine rounds ... 45 ... 33"; summary bullet (rounds
+  ... LP, NC, QC, TS; 33 of 45); predictions 200/137/59/4; 16 table rows. report_agent_rounds_check.py -> 155/155
+  (b5e43620).
+* MF smoke (isolated tree, class E, 200 steps, 3 workers): 16/16 runs in 412 s, resumable (second run 0 s); score on
+  partial data -> "STOP: 80 of 96 runs missing". Train time per run at 200 steps: fine arms 13-22 s, MF 8-13 s, L8 1.6 s
+  (fine labels on the reference mesh). The iso tree's figures/ was a symlink to the real tree: the smoke figure
+  figures/mf/configs.* was deleted from the real tree and the iso tree got its own figures/ (no other real file written).
+* AL smoke running (class E, 200 steps). NEXT: freeze MF + AL (frozen_utc, code sha256, smoke numbers), run locally
+  (resumable), score + figures; GG/NB/VB from Omar's cluster command.
