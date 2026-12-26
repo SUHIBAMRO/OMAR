@@ -1,0 +1,41 @@
+{
+ "round": "TS",
+ "frozen_utc": "2026-12-26T21:30:20Z",
+ "purpose": "A trust-or-solve policy with a distribution-free guarantee on the delivered error: accept the Newton-corrected operator field when the reference-free certificate is small, else solve.",
+ "code": {
+  "round_ts.py_sha256": "beebeb6c7616e7d53c73147b1ea8bf99f74f5746ff3c04ce71bc7a32a37525e1",
+  "round_ncqc.py_sha256": "dde5af8f2baee52e0dcf8bfc32a3096d69b5b38e795b660ef4a4e3db961ff61e",
+  "round_ncqc_score.py_sha256": "233a2545d4c60b4740271fd7428ecd3fed4d5993db4ad4977d72cde7251363d8"
+ },
+ "protocol": "round_ts.py docstring; data = the 633 unit files of round NC/QC (ncqc_runs); alpha = delta = 0.1; grid of 81 geometric lambda values 1e-4 to 1; cases rel_L2 1% and 3%, stress_L2 5% and 10%.",
+ "seen_before_freezing": "The 7 smoke-test predictions of round NC/QC (see nc_preregistration.json); the full NC/QC run had started but none of its results had been read.",
+ "probabilities": "each prediction carries the probability (0.5-1) that it is confirmed (round CB)",
+ "scoring": "round_ts.py score; requires 633 unit files, otherwise STOP",
+ "hypotheses": {
+  "TS1": {
+   "statement": "Class-shift split (calibrate B, D, E; test F, G, H), tau = 3% rel_L2: the test risk of the policy is at most alpha = 0.1.",
+   "prediction": true,
+   "p": 0.8
+  },
+  "TS2": {
+   "statement": "Class-shift split, tau = 1% rel_L2: the test risk is at most 0.1.",
+   "prediction": true,
+   "p": 0.7
+  },
+  "TS3": {
+   "statement": "Random 50/50 splits, tau = 1% rel_L2: the test risk is at most 0.1 in at least 85% of the 200 splits.",
+   "prediction": true,
+   "p": 0.7
+  },
+  "TS4": {
+   "statement": "Class-shift split, tau = 1% rel_L2: the policy's mean cost is at most half the mean cost of always solving with the reference discretization.",
+   "prediction": true,
+   "p": 0.6
+  },
+  "TS5": {
+   "statement": "Class-shift split, tau = 5% stress_L2: the policy accepts at least 50% of the test queries with test risk at most 0.1.",
+   "prediction": false,
+   "p": 0.6
+  }
+ }
+}
