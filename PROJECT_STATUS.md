@@ -28023,3 +28023,11 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   classes 350, held-out 50, seen-eval 50, problems 0; nodes per sample median 7214, max 18231; pooled set ~12.2 GB;
   ALL PRESENT; loss check on 20 real samples: H1 term vs no_zoo.fe_ops 4.7e-14, vs order-6 3.0e-5; GGH precheck ok.
   Nothing submitted yet; bsub line given to Omar.
+- 2026-12-27 16:05 UTC AL2 AMENDMENT (execution only, before any result): the container was reclaimed while idle after
+  ~14:30 UTC and killed all 60 AL2 runs (none had finished, al2_runs never created; 24 Dec lesson again). round_al2.one
+  now writes <run>.json.partial.json after every acquisition round (labels, history, both random-generator states,
+  seconds) and resumes from it; removed on completion. Test (class G, 40 steps): certsub seed 2 and random90 seed 3
+  killed with kill -9 after 2 rounds and resumed = histories identical to uninterrupted runs (labels, errors, eta).
+  Recorded in al2_preregistration.json "amendments" (new sha256 f7c0e60e670b...). Restarted detached 16:05 UTC (log
+  scratchpad/al2_run2.log). Hourly keep-alive check restarts it after any reclaim; progress now survives restarts.
+- 2026-12-27 15:54 UTC 3-hour cluster check: status command sent to Omar (GGH bsub line also pending on his side).

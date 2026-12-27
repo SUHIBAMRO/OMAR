@@ -94,8 +94,20 @@ def one(cls, strategy, seed, steps=None):
     rsub = np.random.default_rng(2000 + seed)         # candidate subsample (certsub only)
     lab = list(rng.choice(len(tr["u"]), START, replace=False))
     hist = []
-    t0 = time.perf_counter()
-    for rnd in range(ROUNDS[strategy] + 1):
+    # AMENDMENT 27 Dec 16:00 UTC (execution only, before any result): the container is reclaimed when idle, which
+    # killed all 60 runs (none had finished). The state after every acquisition round (labels, history, both random
+    # generators, elapsed seconds) is written to <run>.partial.json; a restart continues from it. Each training reseeds
+    # itself (round_al._train), so a resumed run gives the same labels and errors as an uninterrupted one (tested).
+    part = path + ".partial.json"
+    t_prev = 0.0
+    if os.path.exists(part):
+        P = json.load(open(part))
+        if P["steps"] != AL.STEPS or P["strategy"] != strategy or P["seed"] != seed or P["class"] != cls:
+            raise SystemExit(f"STOP: {part} belongs to another run configuration")
+        lab, hist, t_prev = [int(i) for i in P["lab"]], P["history"], float(P["seconds"])
+        rng.bit_generator.state, rsub.bit_generator.state = P["rng"], P["rsub"]
+    t0 = time.perf_counter() - t_prev
+    for rnd in range(len(hist), ROUNDS[strategy] + 1):
         tt = time.perf_counter()
         model = AL._train(tr, np.array(lab), seed, ctx)
         tsec = time.perf_counter() - tt
@@ -122,11 +134,18 @@ def one(cls, strategy, seed, steps=None):
             new = [cand[j] for j in np.argsort(sc)[::-1][:BATCH]]
         hist.append(h)
         lab += [int(i) for i in new]
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        json.dump({"class": cls, "strategy": strategy, "seed": seed, "steps": AL.STEPS, "lab": [int(i) for i in lab],
+                   "history": hist, "rng": rng.bit_generator.state, "rsub": rsub.bit_generator.state,
+                   "seconds": time.perf_counter() - t0}, open(part + ".tmp", "w"), default=float)
+        os.replace(part + ".tmp", part)
     r = {"class": cls, "strategy": strategy, "seed": seed, "steps": AL.STEPS, "k_sub": K_SUB, "history": hist,
          "seconds": time.perf_counter() - t0, "host": os.uname().nodename}
     os.makedirs(os.path.dirname(path), exist_ok=True)
     json.dump(r, open(path + ".tmp", "w"), indent=0, default=float)
     os.replace(path + ".tmp", path)
+    if os.path.exists(part):
+        os.remove(part)
     return r
 
 

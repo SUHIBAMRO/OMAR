@@ -40,5 +40,14 @@
    "p": 0.55
   }
  },
- "amendments": []
+ "amendments": [
+  {
+   "utc": "2026-12-27T16:04:32Z",
+   "kind": "execution only, before any result",
+   "change": "per-acquisition-round checkpoint (<run>.json.partial.json: labels, history, both random generator states, elapsed seconds) and resume in round_al2.one; removed when the run completes",
+   "reason": "the cloud container is reclaimed when idle; it killed all 60 runs of the first start (13:32 UTC), none of which had finished (no result exists or was seen)",
+   "equivalence_test": "class G, steps 40: certsub seed 2 and random90 seed 3 killed with kill -9 after 2 saved rounds and resumed give histories identical to uninterrupted runs (labels, errors, eta), timing fields aside; the hypotheses, scoring and cost basis are unchanged. Note: 'seconds' of a resumed run sums only the time of its completed rounds plus the resumed part (time lost in a killed round is not counted); the primary cost basis is the separate calibration, not 'seconds'",
+   "round_al2_sha256": "f7c0e60e670b6d45c3f98fd12a344aa751035a1e80936ce091c9a4a2357f5360"
+  }
+ ]
 }
