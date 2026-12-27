@@ -27890,3 +27890,8 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   command (expected md5 7b0fdfb7...).
 * 27 Dec ~03:15-08:51 UTC: container restart stopped AL at 17/36 runs (all 17 complete, atomic writes). Resumed 08:52 UTC
   as a harness background task (19 runs, ~1.1 h; log scratchpad/al_run2.log); check-in 10:44 UTC.
+* 26 Dec ~23:28 UTC (cluster clock 00:28, message received 27 Dec 08:55 UTC) STATUS (Omar): ~/results_latest.tar.gz md5
+  7b0fdfb7... = the upload already processed (no newer fetch). GG 3741916: pretrain epoch 14/30, 207 s per epoch (bound
+  was ~10 min) -> pretraining should have ended ~00:25 UTC. VB: FAILED 2 (MS_B_smooth FiLM seed 0, l2/l2h1 t1 1000) and
+  2 KeyboardInterrupt Tracebacks (vb.3734905.4/.8) = the known 24 Dec items (libGLU on makalu95; bkill), both tasks rerun
+  in 3735877 -> no new failures. NEXT: Omar runs go.sh status + tail gg + go.sh fetch, uploads the new tarball.
