@@ -28031,3 +28031,9 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   Recorded in al2_preregistration.json "amendments" (new sha256 f7c0e60e670b...). Restarted detached 16:05 UTC (log
   scratchpad/al2_run2.log). Hourly keep-alive check restarts it after any reclaim; progress now survives restarts.
 - 2026-12-27 15:54 UTC 3-hour cluster check: status command sent to Omar (GGH bsub line also pending on his side).
+- 2026-12-27 19:03 UTC GGH SUBMITTED by Omar: job 3743403 (BatchGPU, excludes makalu85 + makalu94, 24 h, 48 GB).
+  Expected 6-9 h once running (worst ~12 h). Check: go.sh status line ggh; ggh.3743403.out (pretrain load line, loss
+  check, one line per epoch with L2/H1 terms and seconds). Then fetch -> round_ggh score, probe, round_figures ggh.
+- 2026-12-27 18:56 UTC container restarted again (reclaimed within ~10 min after the 16:06 turn ended: not even one
+  AL2 round was saved). Lesson: local background runs only progress while a turn is active. AL2 restarted 18:58 UTC
+  with checkpoints; this turn stays active while it runs; hourly keep-alive trig_018SzFt3dEAmSCvMayiVxULt restarts it.
