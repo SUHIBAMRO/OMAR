@@ -27848,3 +27848,20 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   figures/mf/configs.* was deleted from the real tree and the iso tree got its own figures/ (no other real file written).
 * AL smoke running (class E, 200 steps). NEXT: freeze MF + AL (frozen_utc, code sha256, smoke numbers), run locally
   (resumable), score + figures; GG/NB/VB from Omar's cluster command.
+
+### 27 Dec 2026, 00:00-00:15 UTC — AL smoke done; MF and AL FROZEN; full local run started
+* AL smoke (isolated tree, class E, 200 steps, 3 workers): 6/6 runs in 1931 s (random 88-89 s, ensemble 157-215 s,
+  certificate 1577-1756 s, of which 213-400 s per acquisition for the certificates of 88-90 pool samples); resumable
+  (second run 0.24 s); score on partial data -> "STOP: 30 runs missing"; figure tested in the iso tree.
+* MF pre-registration FROZEN 2026-12-26T23:55:24Z (round_mf.py sha256 7a114578...; seen_before_freezing = smoke numbers,
+  marked unconverged and unused), commit c20f9a3f. AL FROZEN 2026-12-27T00:06:05Z (round_al.py 5da4e5f4..., round_ce.py
+  141adc17...), commit 44871331. Freezing script checks that the real code equals the smoke-tested code.
+* Figures reworked before any real result: figures/mf/configs = per class, the pre-registered comparisons side by side
+  (F25/F25k/MF25, F50/F50k/MF50, Fk/L8), percent, k in the title; figures/al/learning_curves = only classes with data,
+  percent, seed range band, legend with the strategy definitions.
+* Full run: MF first pass started 23:56 UTC as a harness task (4 workers on 4 cores; ~10 min per 7 runs -> ~2.3 h).
+  Harness shells stop after 2 h, so a detached pipeline (scratchpad/mfal_pipeline.sh, status scratchpad/mfal_status.txt)
+  waits for that pass, runs round_mf run again (does only missing runs) and then round_al run --workers 4 (estimate ~3-4 h).
+  A harness watcher and a check-in at 02:40 UTC re-arm/relaunch if needed.
+* NEXT: when MF completes: round_mf score + round_figures mf (look) + commit; same for AL; then paper (audit), report doc
+  (+ check script), PROJECT_STATUS. GG/NB/VB/AP from Omar's cluster command (expected md5 7b0fdfb7...).
