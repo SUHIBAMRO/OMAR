@@ -31,5 +31,8 @@
    "prediction": false,
    "p": 0.6
   }
- }
+ },
+ "amendments": [
+  "2026-12-27T10:18:08Z: after all 36 runs, before any verdict or comparison was seen: score() stopped in json.dump because the four counts were numpy int64 (sums of numpy booleans); they are now converted with int(). The smoke test had stopped at the missing-runs check, so this line was not exercised. No change to the runs, the curves, any threshold or hypothesis; run code unchanged. round_al.py sha256 now 8de7c7e1a368fc611e38b5f06c4d960a4cd8318188735c982c8a68f51c40fae5"
+ ]
 }

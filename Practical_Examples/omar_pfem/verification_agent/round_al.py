@@ -164,10 +164,10 @@ def score(log=print):
             curve[(c, s)] = np.mean([[h["test_rel_L2_mean"] for h in hh] for hh in H], 0)   # sizes 10..50
     at50 = lambda c, s: curve[(c, s)][-1]
     auc = lambda c, s: float(np.mean(np.log10(curve[(c, s)][1:])))
-    summ = {"cert_vs_random_at50": sum(at50(c, "certificate") < at50(c, "random") for c in CLASSES),
-            "cert_vs_random_auc": sum(auc(c, "certificate") < auc(c, "random") for c in CLASSES),
-            "cert_vs_ensemble_at50": sum(at50(c, "certificate") < at50(c, "ensemble") for c in CLASSES),
-            "cert30_le_random50": sum(curve[(c, "certificate")][2] <= at50(c, "random") for c in CLASSES),
+    summ = {"cert_vs_random_at50": int(sum(at50(c, "certificate") < at50(c, "random") for c in CLASSES)),
+            "cert_vs_random_auc": int(sum(auc(c, "certificate") < auc(c, "random") for c in CLASSES)),
+            "cert_vs_ensemble_at50": int(sum(at50(c, "certificate") < at50(c, "ensemble") for c in CLASSES)),
+            "cert30_le_random50": int(sum(curve[(c, "certificate")][2] <= at50(c, "random") for c in CLASSES)),
             "curves": {f"{c}|{s}": [float(x) for x in v] for (c, s), v in curve.items()}}
     pre = json.load(open(os.path.join(HERE, "al_preregistration.json")))
     H = pre["hypotheses"]

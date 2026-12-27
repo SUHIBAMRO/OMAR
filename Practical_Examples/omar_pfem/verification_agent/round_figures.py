@@ -279,25 +279,73 @@ def ws2():
 
 # ------------------------------------------------------------------ GPU utilisation logs ----------------------
 def gpu(csvs):
-    """nvidia-smi --query-gpu=timestamp,utilization.gpu,memory.used,power.draw --format=csv,noheader,nounits -l 10"""
+    """nvidia-smi --query-gpu=timestamp,utilization.gpu,memory.used,power.draw --format=csv,noheader,nounits -l 10
+
+    A node with several GPUs writes one line per GPU at each sampling instant (27 Dec 2026: round GG's log on makalu91
+    held two A100s, one busy with another user's job). Lines within 1 s form one instant; with k lines per instant the
+    k GPUs are drawn as separate series (slot = position within the instant, the nvidia-smi index order). The job's GPU
+    is marked only if the evidence agrees: a '# CUDA_VISIBLE_DEVICES=<i>' line (gpu_log_snippet.sh) and/or the only GPU
+    idle (memory < 1 GiB) at the first instant. One line per instant: unchanged single-series figure."""
     plt = _plt()
     import datetime
     for f in csvs:
         t, ut, mem, pw = [], [], [], []
+        cvd = None
         for line in open(f):
+            if line.startswith("# CUDA_VISIBLE_DEVICES="):
+                cvd = line.split("=", 1)[1].split()[0].strip() if line.split("=", 1)[1].strip() else None
+                continue
             p = [x.strip() for x in line.split(",")]
             if len(p) < 4 or not p[1].replace(".", "").isdigit():
                 continue
             t.append(datetime.datetime.strptime(p[0].split(".")[0], "%Y/%m/%d %H:%M:%S"))
             ut.append(float(p[1])); mem.append(float(p[2]) / 1024); pw.append(float(p[3]))
+            t[-1] = (t[-1], p[0])
         if not t:
             continue
-        m = np.array([(x - t[0]).total_seconds() / 60 for x in t])
-        fig, axs = plt.subplots(3, 1, figsize=(7, 5.5), sharex=True)
-        for ax, y, yl in zip(axs, (ut, mem, pw), ("GPU utilisation (%)", "GPU memory used (GiB)", "power (W)")):
-            ax.plot(m, y, color="#1f6fb4", lw=1); ax.set_ylabel(yl)
+        stamp = [datetime.datetime.strptime(x[1], "%Y/%m/%d %H:%M:%S.%f") if "." in x[1] else x[0] for x in t]
+        t = [x[0] for x in t]
+        groups, cur = [], [0]
+        for i in range(1, len(t)):
+            if (stamp[i] - stamp[cur[-1]]).total_seconds() < 1:
+                cur.append(i)
+            else:
+                groups.append(cur); cur = [i]
+        groups.append(cur)
+        k = max(set(len(g) for g in groups), key=[len(g) for g in groups].count)
+        if k == 1:
+            m = np.array([(x - t[0]).total_seconds() / 60 for x in t])
+            fig, axs = plt.subplots(3, 1, figsize=(7, 5.5), sharex=True)
+            for ax, y, yl in zip(axs, (ut, mem, pw), ("GPU utilisation (%)", "GPU memory used (GiB)", "power (W)")):
+                ax.plot(m, y, color="#1f6fb4", lw=1); ax.set_ylabel(yl)
+            axs[-1].set_xlabel("minutes since job start")
+            fig.suptitle(os.path.basename(f))
+            _save(fig, "gpu", os.path.splitext(os.path.basename(f))[0])
+            plt.close(fig)
+            continue
+        G = [g for g in groups if len(g) == k]
+        idle = [j for j in range(k) if mem[G[0][j]] < 1.0]
+        job = None
+        c = int(cvd) if cvd is not None and cvd.isdigit() and int(cvd) < k else None
+        if c is not None and (not idle or idle == [c]):
+            job = c
+        elif c is None and len(idle) == 1:
+            job = idle[0]
+        m = np.array([(t[g[0]] - t[G[0][0]]).total_seconds() / 60 for g in G])
+        fig, axs = plt.subplots(3, 1, figsize=(7.5, 6.0), sharex=True)
+        for j in range(k):
+            lab = (f"GPU {j}: this job" if j == job else f"GPU {j}: " + ("other work on the node" if job is not None
+                                                                       else "not identified"))
+            st = dict(color="#1f6fb4", lw=1, zorder=3) if j == job else dict(color="#aaaaaa", lw=0.8, zorder=2)
+            for ax, y in zip(axs, (ut, mem, pw)):
+                ax.plot(m, [y[g[j]] for g in G], label=lab, **st)
+        for ax, yl in zip(axs, ("GPU utilisation (%)", "GPU memory used (GiB)", "power (W)")):
+            ax.set_ylabel(yl)
+        axs[0].legend(fontsize=7, loc="lower right", bbox_to_anchor=(1.0, 1.0), ncol=k, frameon=False)
         axs[-1].set_xlabel("minutes since job start")
-        fig.suptitle(os.path.basename(f))
+        how = ("job's GPU: idle at the job start" + (" and CUDA_VISIBLE_DEVICES" if c is not None else "")
+               if job is not None else "job's GPU not identified")
+        fig.suptitle(f"{os.path.basename(f)}: node with {k} GPUs ({how})", fontsize=10)
         _save(fig, "gpu", os.path.splitext(os.path.basename(f))[0])
         plt.close(fig)
 

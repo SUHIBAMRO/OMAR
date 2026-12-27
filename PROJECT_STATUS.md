@@ -27895,3 +27895,31 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   was ~10 min) -> pretraining should have ended ~00:25 UTC. VB: FAILED 2 (MS_B_smooth FiLM seed 0, l2/l2h1 t1 1000) and
   2 KeyboardInterrupt Tracebacks (vb.3734905.4/.8) = the known 24 Dec items (libGLU on makalu95; bkill), both tasks rerun
   in 3735877 -> no new failures. NEXT: Omar runs go.sh status + tail gg + go.sh fetch, uploads the new tarball.
+- 2026-12-27 10:10-11:00 FETCH 3c3c8d42 (Omar; first upload was the old file, second scp renamed results_27dec.tar.gz):
+  new files only (md5 file-by-file against the tree): gg_runs 202 (+ final nvidia_smi.csv), nb_runs 81, vb_runs 18; nothing
+  else changed. Cluster at 10:18 CET: vb 3735877 3 RUN; nb 3735878 8 RUN + 141 PEND; GG and LP finished (gg ok=1, lp 188/188).
+  * GG SCORED (round_gg score, frozen code): GG1 FALSE (pred F, confirmed), GG2 TRUE (pred T, confirmed), GG3 FALSE (pred T,
+    REFUTED), GG4 FALSE (pred F, confirmed), GG5 FALSE (pred T, REFUTED) -> 3 of 5. GG1/GG3/GG4 are INTERIM: they use only
+    held-out classes with an NB FiLM n=100 result (18/50 held, 5/50 seen; NB still running) -> re-score when NB is complete;
+    GG2/GG5 final. Numbers: zero-shot median 1.34 %, seen 0.86 % (ratio 1.55 > 1.5), fine-tuned 0.41 %, scratch 3.0 %,
+    NB FiLM n100 0.16 % on the 18 classes; fine-tune beats scratch 50/50, beats NB 2/18. Fine-tune 72 s per class against
+    NB FiLM ~990 s (pretraining once 1.73 h on makalu91 A100, 21,000 samples of 350 classes, peak 6.3 GiB allocated).
+  * GG POST HOC (round_gg_posthoc.py, labelled): H1 error is 28-43 % (stage medians) against NB FiLM 0.55 %. Local probe:
+    9 samples of 3 held-out classes solved locally at the NB reference level, zero-shot with gg_runs/pretrained_model.pt:
+    reproduces the cluster errors; round_gg.fe_err == no_zoo.fe_errors exactly (no evaluation bug). Removing node-to-node
+    noise (midside + 5 vertex sweeps) leaves L2 within 10 % and halves H1 (median 31 % -> 16 %); the smallest quarter of the
+    elements (graded corners, <= 5 % of the area) carries 28-65 % of the squared H1 error but <= 11 % of the squared L2
+    error: the area-weighted L2 loss hardly sees them (NB used L2 + H1). gg_posthoc.json, gg_posthoc/*.npz.
+  * GPU LOG FIX (shared round_figures.gpu): nvidia-smi logs every GPU of the node; GG's log on makalu91 interleaved our A100
+    with another user's (12.9 GB, 98 % constant). gpu() now splits instants and marks the job's GPU only on agreeing evidence
+    (idle at start and/or '# CUDA_VISIBLE_DEVICES=' line); single-GPU output proven byte-identical (md5 50eaab06 before and
+    after). gpu_log_snippet.sh writes the CUDA_VISIBLE_DEVICES line. No committed GPU figure was affected (only GG used it).
+  * AL COMPLETE 36/36 (local) and SCORED: scoring stopped in json.dump (numpy int64 counts; the smoke test had stopped at the
+    missing-runs check, so the line was never run) -> int() fix recorded as amendment BEFORE any verdict was seen (round_al.py
+    sha256 8de7c7e1...). AL1 TRUE (cert<random at 50 in 6/6), AL2 TRUE (AUC 6/6), AL3 TRUE (cert<ensemble 6/6), AL4 FALSE
+    (2/6, predicted F) -> 4 of 4 confirmed. Effect modest: cert/random at 50 labels 0.74-0.96 (median 0.91); per-seed sign
+    11/12; in D and H 30 certificate labels beat 50 random ones.
+  * FIGURES (looked at): figures/al/{learning_curves, learning_curves_grid}; figures/gg/{pretrain_curve, errors,
+    errors_l2_h1, paired_vs_nb, training, gpu_utilisation, posthoc_h1_noise, posthoc_maps}.
+  * .git/info/exclude lines for mf_runs/al_runs removed (both committed). NEXT: paper + audit + report doc for AL and GG
+    (GG marked interim), then reply to Omar.

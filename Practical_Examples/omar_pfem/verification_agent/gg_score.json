@@ -1,0 +1,224 @@
+{
+ "preregistration_frozen": "2026-12-26T21:44:10Z",
+ "summary": {
+  "n_held": 50,
+  "n_held_with_nb": 18,
+  "n_seen_with_nb": 5,
+  "zeroshot_median": 0.01340487796076945,
+  "seen_median": 0.008630059941582361,
+  "finetune_median": 0.004086643612638247,
+  "scratch_median": 0.030004966025205713,
+  "nb_film_n100_median_held": 0.0015563452235073782,
+  "finetune_beats_scratch_share": 1.0,
+  "finetune_beats_nb_film_share": 0.1111111111111111,
+  "seen_beats_nb_film_share": 0.0,
+  "pretrain": {
+   "n_per": 60,
+   "n_samples": 21000,
+   "epochs": 30,
+   "cfg": {
+    "lr": 0.001,
+    "wd": 1e-05,
+    "batch": 8,
+    "width": 64,
+    "layers": 5,
+    "slices": 32,
+    "mlp_ratio": 2
+   },
+   "history": [
+    [
+     1,
+     0.42389696367014024,
+     208.87088133092038
+    ],
+    [
+     2,
+     0.22187691888638905,
+     208.01420484506525
+    ],
+    [
+     3,
+     0.1382839208869707,
+     208.3387571121566
+    ],
+    [
+     4,
+     0.10340160561459405,
+     208.2879545991309
+    ],
+    [
+     5,
+     0.08551872804902849,
+     208.22834009910002
+    ],
+    [
+     6,
+     0.0703937802634069,
+     207.0168225739617
+    ],
+    [
+     7,
+     0.06291798969038895,
+     207.70680594304577
+    ],
+    [
+     8,
+     0.057557027367608884,
+     207.96155668306164
+    ],
+    [
+     9,
+     0.05225191718056088,
+     207.39195846486837
+    ],
+    [
+     10,
+     0.04601898166537285,
+     207.96684416988865
+    ],
+    [
+     11,
+     0.043609601522485414,
+     207.55569382407703
+    ],
+    [
+     12,
+     0.03942781360305491,
+     207.20980566204526
+    ],
+    [
+     13,
+     0.03646616671447243,
+     207.6147847219836
+    ],
+    [
+     14,
+     0.03329178746789694,
+     207.3096931388136
+    ],
+    [
+     15,
+     0.03023039493319534,
+     207.4083300549537
+    ],
+    [
+     16,
+     0.02791856000501485,
+     207.36599697102793
+    ],
+    [
+     17,
+     0.0259987683147192,
+     207.78293150500394
+    ],
+    [
+     18,
+     0.023561944501031013,
+     206.67625015391968
+    ],
+    [
+     19,
+     0.021297367450382028,
+     206.9666062660981
+    ],
+    [
+     20,
+     0.019248737646355516,
+     206.98351683001965
+    ],
+    [
+     21,
+     0.01748952070694594,
+     206.61830901098438
+    ],
+    [
+     22,
+     0.015940220561233304,
+     207.1430357079953
+    ],
+    [
+     23,
+     0.014763027146103835,
+     206.914718138054
+    ],
+    [
+     24,
+     0.013538881148078613,
+     206.87733089202084
+    ],
+    [
+     25,
+     0.012700431660172486,
+     206.75608925521374
+    ],
+    [
+     26,
+     0.011967613654122466,
+     206.57267515803687
+    ],
+    [
+     27,
+     0.01141860050317787,
+     206.9554377840832
+    ],
+    [
+     28,
+     0.011061769162437746,
+     206.2826924228575
+    ],
+    [
+     29,
+     0.010869725998313654,
+     206.95195212191902
+    ],
+    [
+     30,
+     0.010774024972603435,
+     206.9572199289687
+    ]
+   ],
+   "load_seconds": 132.97724149096757,
+   "train_seconds": 6220.687195369275,
+   "peak_gpu_mb": 6411.84521484375,
+   "n_param": 223690,
+   "host": "makalu91.rz.tu-ilmenau.de"
+  }
+ },
+ "hypotheses": {
+  "GG1": {
+   "statement": "Zero-shot: the median over the 50 held-out classes of the pooled model's mean test rel_L2 is at most twice the median of round NB's per-class Transolver-FiLM (n = 100) on the same classes.",
+   "prediction": false,
+   "p": 0.6,
+   "verdict": "FALSE",
+   "prediction_confirmed": true
+  },
+  "GG2": {
+   "statement": "Fine-tuning the pooled model on 100 samples gives a lower test rel_L2 than training the same model from scratch on the same samples and epochs for at least 70% of the held-out classes.",
+   "prediction": true,
+   "p": 0.75,
+   "verdict": "TRUE",
+   "prediction_confirmed": true
+  },
+  "GG3": {
+   "statement": "The fine-tuned model (100 samples) beats round NB's per-class Transolver-FiLM (n = 100) for at least 50% of the held-out classes.",
+   "prediction": true,
+   "p": 0.5,
+   "verdict": "FALSE",
+   "prediction_confirmed": false
+  },
+  "GG4": {
+   "statement": "On the 50 seen classes, the pooled model (60 samples per class) beats round NB's per-class Transolver-FiLM (n = 100) for at least 50% of the classes with such a result.",
+   "prediction": false,
+   "p": 0.55,
+   "verdict": "FALSE",
+   "prediction_confirmed": true
+  },
+  "GG5": {
+   "statement": "The zero-shot median error on held-out classes is at most 1.5 times the median error on seen classes.",
+   "prediction": true,
+   "p": 0.6,
+   "verdict": "FALSE",
+   "prediction_confirmed": false
+  }
+ }
+}

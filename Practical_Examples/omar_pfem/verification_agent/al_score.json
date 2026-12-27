@@ -1,0 +1,167 @@
+{
+ "preregistration_frozen": "2026-12-27T00:06:05Z",
+ "summary": {
+  "cert_vs_random_at50": 6,
+  "cert_vs_random_auc": 6,
+  "cert_vs_ensemble_at50": 6,
+  "cert30_le_random50": 2,
+  "curves": {
+   "B_nh_cook|random": [
+    0.09584590944501505,
+    0.04195118456947673,
+    0.03394428939256979,
+    0.03232036753404503,
+    0.03271902153617557
+   ],
+   "B_nh_cook|certificate": [
+    0.09584590944501505,
+    0.04063898793776644,
+    0.03394458839133193,
+    0.030111478319570013,
+    0.029061135729233946
+   ],
+   "B_nh_cook|ensemble": [
+    0.09584590944501505,
+    0.0424125126490041,
+    0.03640966218792163,
+    0.03463894847044584,
+    0.03222673455660037
+   ],
+   "D_nh_two_holes|random": [
+    0.0833295554103711,
+    0.06126145207477851,
+    0.054535411529353206,
+    0.05558790617887956,
+    0.06031089371569803
+   ],
+   "D_nh_two_holes|certificate": [
+    0.0833295554103711,
+    0.05752826595783486,
+    0.05244558201128361,
+    0.052314435183173885,
+    0.05491238444870253
+   ],
+   "D_nh_two_holes|ensemble": [
+    0.0833295554103711,
+    0.059586977290533236,
+    0.062150036019978976,
+    0.057703612627401896,
+    0.06041152798015656
+   ],
+   "E_nh_square_hole|random": [
+    0.06716239458628087,
+    0.03620062533434845,
+    0.026996086787730342,
+    0.024659573539043383,
+    0.02504331975381917
+   ],
+   "E_nh_square_hole|certificate": [
+    0.06716239458628087,
+    0.03039001544296207,
+    0.02668323496252291,
+    0.0234220955528089,
+    0.024077723470889746
+   ],
+   "E_nh_square_hole|ensemble": [
+    0.06716239458628087,
+    0.02982213839355357,
+    0.029478345692159943,
+    0.026778485231781966,
+    0.02796052107816889
+   ],
+   "F_nh_notched_bar|random": [
+    0.04778397842339621,
+    0.025265528425784733,
+    0.022081145897821564,
+    0.01961802086414262,
+    0.019502424860363105
+   ],
+   "F_nh_notched_bar|certificate": [
+    0.04778397842339621,
+    0.024967518006973402,
+    0.020252260241262622,
+    0.01963270876670761,
+    0.01784005138138252
+   ],
+   "F_nh_notched_bar|ensemble": [
+    0.04778397842339621,
+    0.023324115841378515,
+    0.020752198035401917,
+    0.020052923213476754,
+    0.019052219743079267
+   ],
+   "G_nh_stepped_plate|random": [
+    0.09079589927618273,
+    0.03898288368691045,
+    0.03582326272858469,
+    0.033916247645434536,
+    0.033405240926304786
+   ],
+   "G_nh_stepped_plate|certificate": [
+    0.09079589927618273,
+    0.040264046079717286,
+    0.03486299109180879,
+    0.03226875789559336,
+    0.03040044589450887
+   ],
+   "G_nh_stepped_plate|ensemble": [
+    0.09079589927618273,
+    0.04840773896023137,
+    0.03792276246887201,
+    0.036185744048042506,
+    0.03683036168510618
+   ],
+   "H_nh_beam_hole|random": [
+    0.03597994888296717,
+    0.02070847738933116,
+    0.01833938427054889,
+    0.017327161680631937,
+    0.014669326601035884
+   ],
+   "H_nh_beam_hole|certificate": [
+    0.03597994888296717,
+    0.01480772407992106,
+    0.013317660375823841,
+    0.013053564514407813,
+    0.010840897368355747
+   ],
+   "H_nh_beam_hole|ensemble": [
+    0.03597994888296717,
+    0.023153357611254914,
+    0.020673450458575795,
+    0.01806855916134408,
+    0.021054135729719495
+   ]
+  }
+ },
+ "hypotheses": {
+  "AL1": {
+   "statement": "At 50 labels, certificate acquisition has a lower test rel_L2 than random acquisition in at least 4 of the 6 classes.",
+   "prediction": true,
+   "p": 0.55,
+   "verdict": "TRUE",
+   "prediction_confirmed": true
+  },
+  "AL2": {
+   "statement": "Over the curve (mean log10 test rel_L2 at 20, 30, 40, 50 labels) certificate acquisition is lower than random in at least 4 of the 6 classes.",
+   "prediction": true,
+   "p": 0.55,
+   "verdict": "TRUE",
+   "prediction_confirmed": true
+  },
+  "AL3": {
+   "statement": "At 50 labels, certificate acquisition has a lower test rel_L2 than ensemble-disagreement acquisition in at least 4 of the 6 classes.",
+   "prediction": true,
+   "p": 0.5,
+   "verdict": "TRUE",
+   "prediction_confirmed": true
+  },
+  "AL4": {
+   "statement": "Certificate acquisition with 30 labels is at least as accurate as random acquisition with 50 labels in at least 3 of the 6 classes.",
+   "prediction": false,
+   "p": 0.6,
+   "verdict": "FALSE",
+   "prediction_confirmed": true
+  }
+ }
+}

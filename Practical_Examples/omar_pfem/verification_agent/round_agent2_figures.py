@@ -404,8 +404,7 @@ def al():
     cls = [c for c in AL.CLASSES if any((c, s) in D for s in AL.STRATEGIES)]
     if not cls:
         return
-    fig, axs = plt.subplots(1, len(cls), figsize=(2.9 * len(cls) + 1.2, 3.8), squeeze=False)
-    for ax, c in zip(axs[0], cls):
+    def panel(ax, c):
         for s in AL.STRATEGIES:
             if (c, s) not in D:
                 continue
@@ -415,8 +414,13 @@ def al():
             ax.plot(n, Y.mean(0), "o-", color=col[s], label=f"{lab[s]} ({len(H)} seeds)", ms=4)
             if len(H) > 1:   # the spread of the seeds, not a confidence interval
                 ax.fill_between(n, Y.min(0), Y.max(0), color=col[s], alpha=0.12, lw=0)
+            ax.set_xticks(n)
         ax.set_title(f"{SHORT.get(c, c)} ({c.split('_', 2)[2].replace('_', ' ')})", fontsize=9)
-        ax.set_xlabel("labelled training samples"); ax.set_xticks(n)
+
+    fig, axs = plt.subplots(1, len(cls), figsize=(2.9 * len(cls) + 1.2, 3.8), squeeze=False)
+    for ax, c in zip(axs[0], cls):
+        panel(ax, c)
+        ax.set_xlabel("labelled training samples")
     axs[0, 0].set_ylabel("mean test displacement $L^2$ error (%)")
     h_, l_ = axs[0, 0].get_legend_handles_labels()
     fig.legend(h_, l_, loc="lower center", ncol=3, fontsize=8, frameon=False)
@@ -424,6 +428,18 @@ def al():
                  "(line: mean of the seeds; band: their range)", fontsize=10)
     fig.tight_layout(rect=(0, 0.08, 1, 1))
     RF._save(fig, "al", "learning_curves"); plt.close(fig)
+    if len(cls) == 6:                                   # the paper version: 2 x 3, larger type
+        fig, axs = plt.subplots(2, 3, figsize=(9.2, 6.0))
+        for ax, c in zip(axs.ravel(), cls):
+            panel(ax, c)
+        for ax in axs[1]:
+            ax.set_xlabel("labelled training samples")
+        for ax in axs[:, 0]:
+            ax.set_ylabel("test $L^2$ error (%)")
+        h_, l_ = axs[0, 0].get_legend_handles_labels()
+        fig.legend(h_, l_, loc="lower center", ncol=3, fontsize=8, frameon=False)
+        fig.tight_layout(rect=(0, 0.06, 1, 1))
+        RF._save(fig, "al", "learning_curves_grid"); plt.close(fig)
 
 
 # ------------------------------------------------------------------ GG ------------------------------------------
@@ -439,10 +455,11 @@ def gg():
     axs[0].plot(h[:, 0], h[:, 1], "o-"); axs[0].set_yscale("log"); axs[0].set_xlabel("epoch")
     axs[0].set_ylabel("training loss (rel. L2)"); axs[0].set_title(f"pretraining: {pr['n_samples']} samples")
     axs[1].plot(np.cumsum(h[:, 2]) / 3600, h[:, 1], "o-"); axs[1].set_yscale("log"); axs[1].set_xlabel("hours")
+    axs[1].set_title(f"{pr['host'].split('.')[0]}, peak GPU memory {pr['peak_gpu_mb'] / 1024:.1f} GiB")
     RF._save(fig, "gg", "pretrain_curve"); plt.close(fig)
     tc, hc, sc = G.class_lists()
-    J = lambda st, c: json.load(open(os.path.join(G.OUT, st, f"{c}.json")))["mean_rel_L2"] if \
-        os.path.exists(os.path.join(G.OUT, st, f"{c}.json")) else np.nan
+    path = lambda st, c: os.path.join(G.OUT, st, f"{c}.json")
+    J = lambda st, c, k="mean_rel_L2": json.load(open(path(st, c)))[k] if os.path.exists(path(st, c)) else np.nan
     fig, ax = plt.subplots(figsize=(8, 3.8))
     data = [[J("seen", c) for c in sc], [J("zeroshot", c) for c in hc], [J("finetune", c) for c in hc],
             [J("scratch", c) for c in hc]]
@@ -450,9 +467,140 @@ def gg():
     ax.set_xticks(range(1, 5), ["seen classes", "unseen: zero-shot", "unseen: fine-tuned (100)", "unseen: scratch (100)"])
     ax.set_yscale("log"); ax.set_ylabel("mean test rel. L2 per class")
     RF._save(fig, "gg", "errors"); plt.close(fig)
+    if not all(os.path.exists(path(st, c)) for st, cl in (("seen", sc), ("zeroshot", hc), ("finetune", hc),
+                                                          ("scratch", hc)) for c in cl):
+        return
+    nbp = lambda c, a: os.path.join(HERE, "nb_runs", "final", c, f"{a}_n100.json")
+    nbv = lambda c, a, k: json.load(open(nbp(c, a)))["other_meshes"]["test200"][k]
+    have = [c for c in hc if os.path.exists(nbp(c, "transolver_film"))]
+    hdon = [c for c in hc if os.path.exists(nbp(c, "deeponet"))]
+    # (1) L2 and H1 per stage, with round NB's per-class operators (n = 100) on the held-out classes that have them
+    fig, axs = plt.subplots(1, 2, figsize=(12, 4.2))
+    labels = ["GG seen\n(50)", "GG zero-shot\n(50)", "GG fine-tuned\n(50)", "GG scratch\n(50)",
+              f"NB FiLM\n({len(have)})", f"NB DeepONet\n({len(hdon)})"]
+    for ax, k, nm in zip(axs, ("mean_rel_L2", "mean_rel_H1"), ("relative $L^2$ error", "relative $H^1$-seminorm error")):
+        D = [[J("seen", c, k) for c in sc], [J("zeroshot", c, k) for c in hc], [J("finetune", c, k) for c in hc],
+             [J("scratch", c, k) for c in hc], [nbv(c, "transolver_film", k) for c in have],
+             [nbv(c, "deeponet", k) for c in hdon]]
+        bp = ax.boxplot([np.array(d) * 100 for d in D], showfliers=True, patch_artist=True, widths=0.6)
+        for patch, cc in zip(bp["boxes"], ["#9ecae1"] * 4 + ["#fdae6b"] * 2):
+            patch.set_facecolor(cc)
+        ax.set_xticks(range(1, 7), labels, fontsize=8); ax.set_yscale("log"); ax.set_ylabel(nm + " per class (%)")
+    axs[0].set_title("displacement")
+    axs[1].set_title("displacement gradient (GG trained with an $L^2$ loss, NB with $L^2+H^1$)")
+    fig.suptitle("Round GG: one Transolver-FiLM for 350 geometries (blue) against per-class operators of round NB "
+                 "(orange, held-out classes with a result)", fontsize=10)
+    fig.tight_layout()
+    RF._save(fig, "gg", "errors_l2_h1"); plt.close(fig)
+    # (2) paired: GG against NB FiLM on the same held-out classes
+    if have:
+        fig, ax = plt.subplots(figsize=(5.2, 4.6))
+        x = np.array([nbv(c, "transolver_film", "mean_rel_L2") for c in have]) * 100
+        for st, cc, mk in (("zeroshot", "#9ecae1", "s"), ("finetune", "#1f6fb4", "o")):
+            y = np.array([J(st, c) for c in have]) * 100
+            ax.scatter(x, y, s=22, color=cc, marker=mk, label=f"GG {st.replace('zeroshot', 'zero-shot').replace('finetune', 'fine-tuned (100)')}")
+        ys = np.array([J(st, c) for st in ("zeroshot", "finetune") for c in have]) * 100
+        xl, yl = (0.7 * x.min(), 1.4 * x.max()), (0.7 * min(ys.min(), x.min()), 1.4 * ys.max())
+        t = np.geomspace(xl[0], xl[1], 10)
+        ax.plot(t, t, "k-", lw=0.8, label="equal"); ax.plot(t, 2 * t, "k--", lw=0.8, label="twice NB")
+        ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlim(*xl); ax.set_ylim(*yl)
+        ax.set_xlabel("NB per-class FiLM, n = 100: test $L^2$ error (%)"); ax.set_ylabel("GG: test $L^2$ error (%)")
+        ax.set_title(f"same {len(have)} held-out classes", fontsize=9); ax.legend(fontsize=8)
+        fig.tight_layout(); RF._save(fig, "gg", "paired_vs_nb"); plt.close(fig)
+    # (3) training: fine-tune against scratch (loss against epoch), time per class against NB FiLM
+    fig, axs = plt.subplots(1, 2, figsize=(11, 3.8))
+    for st, cc in (("finetune", "#1f6fb4"), ("scratch", "#555555")):
+        H = np.array([json.load(open(path(st, c)))["history"] for c in hc])        # (classes, epochs, 3)
+        ep = H[0, :, 0]
+        q = np.percentile(H[:, :, 1], [25, 50, 75], axis=0)
+        axs[0].plot(ep, q[1], color=cc, label=f"{st.replace('finetune', 'fine-tuned from the pooled model')} "
+                    "(median of 50 classes)")
+        axs[0].fill_between(ep, q[0], q[2], color=cc, alpha=0.15, lw=0)
+    axs[0].set_yscale("log"); axs[0].set_xlabel("epoch"); axs[0].set_ylabel("training loss (rel. $L^2$)")
+    axs[0].legend(fontsize=8); axs[0].set_title("100 samples per held-out class; band: quartiles", fontsize=9)
+    T = [[J("finetune", c, "train_seconds") for c in hc], [J("scratch", c, "train_seconds") for c in hc]]
+    lab = ["GG fine-tune\n(100 ep., batch 8)", "GG scratch\n(100 ep., batch 8)"]
+    if have:
+        T.append([json.load(open(nbp(c, "transolver_film")))["train_seconds"] for c in have])
+        lab.append(f"NB FiLM\n(400 ep., batch 1; {len(have)})")
+    axs[1].boxplot(T, widths=0.5); axs[1].set_xticks(range(1, len(T) + 1), lab, fontsize=8)
+    axs[1].set_yscale("log"); axs[1].set_ylabel("training time per class (s, GPU)")
+    axs[1].set_title("pretraining once: %.1f h on %s" % (pr["train_seconds"] / 3600, pr["host"].split(".")[0]),
+                     fontsize=9)
+    fig.tight_layout(); RF._save(fig, "gg", "training"); plt.close(fig)
     csv = os.path.join(G.OUT, "nvidia_smi.csv")
-    if os.path.exists(csv):
+    if os.path.exists(csv):                             # RF.gpu names the figure after the csv: keep it in gg/
         RF.gpu([csv])
+        for ext in ("png", "pdf"):
+            src = os.path.join(HERE, "figures", "gpu", f"nvidia_smi.{ext}")
+            if os.path.exists(src):
+                os.replace(src, os.path.join(HERE, "figures", "gg", f"gpu_utilisation.{ext}"))
+        g = os.path.join(HERE, "figures", "gpu")
+        if os.path.isdir(g) and not os.listdir(g):
+            os.rmdir(g)
+    gg_posthoc_maps(plt)
+
+
+def gg_posthoc_maps(plt):
+    """POST HOC (round_gg_posthoc): zero-shot predictions of locally solved samples of held-out classes."""
+    from matplotlib.tri import Triangulation
+    from omar_pfem.verification_agent import no_zoo as NZ
+    from omar_pfem.verification_agent import round_gg_posthoc as GP
+    jp = os.path.join(HERE, "gg_posthoc.json")
+    if not os.path.exists(jp):
+        return
+    R = json.load(open(jp))
+    rows = R["probe"]
+    # noise decomposition per probe sample
+    fig, ax = plt.subplots(figsize=(9, 3.6))
+    xs = np.arange(len(rows))
+    for k, (key, cc, nm) in enumerate((("raw", "#555555", "as predicted"),
+                                       ("midside_removed", "#9ecae1", "midside noise removed"),
+                                       ("vertex_smoothed", "#1f6fb4", "and vertex noise smoothed"))):
+        ax.bar(xs + (k - 1) * 0.27, [100 * r[key]["rel_H1"] for r in rows], 0.27, color=cc, label=f"$H^1$: {nm}")
+    ax.plot(xs, [100 * r["raw"]["rel_L2"] for r in rows], "rv", label="$L^2$ as predicted (changes < %.0f%%)"
+            % (100 * R["probe_summary"]["L2_change_max_rel"] + 0.5))
+    ax.set_xticks(xs, [r["file"][:-4].replace("_generated", "") for r in rows], fontsize=8, rotation=30)
+    ax.set_ylabel("relative error (%)"); ax.set_yscale("log"); ax.legend(fontsize=8, ncol=2)
+    ax.set_title("POST HOC: zero-shot GG on locally solved samples of three held-out classes (lowest, median, highest "
+                 "zero-shot error): node-to-node noise in the $H^1$ error", fontsize=9)
+    fig.tight_layout(); RF._save(fig, "gg", "posthoc_h1_noise"); plt.close(fig)
+    # maps: one sample of each probe class
+    cls = sorted({r["class"] for r in rows}, key=lambda c: [r["class"] for r in rows].index(c))
+    fig, axs = plt.subplots(len(cls), 4, figsize=(16, 2.9 * len(cls)), squeeze=False)
+    for i, c in enumerate(cls):
+        Z = np.load(os.path.join(GP.OUT, f"{c}_1.npz"))
+        x, e, u, pd, us = Z["x"], Z["e"], Z["u"], Z["pred"], float(Z["us"])
+        d = pd - u
+        tri = Triangulation(x[:, 0], x[:, 1], e[:, :3])
+        L = float(np.ptp(x, 0).max())
+        mag = max(1.0, 0.05 * L / (np.abs(u).max() * us))
+        dt = Triangulation(x[:, 0] + mag * us * u[:, 0], x[:, 1] + mag * us * u[:, 1], e[:, :3])
+        ax = axs[i, 0]; ax.triplot(tri, lw=0.15, color="#555555"); ax.set_title(f"{c}: mesh ({len(x)} nodes, P2)",
+                                                                               fontsize=8)
+        ax = axs[i, 1]; m = ax.tripcolor(dt, np.linalg.norm(u, axis=1) * us, shading="gouraud", cmap="viridis")
+        fig.colorbar(m, ax=ax, shrink=0.8); ax.set_title(f"reference |u| on the deformed shape (x{mag:.0f})", fontsize=8)
+        ax = axs[i, 2]; m = ax.tripcolor(tri, 100 * np.linalg.norm(d, axis=1) / np.abs(u).max(), shading="gouraud",
+                                         cmap="magma")
+        l2, h1 = GP._errs(d, u, NZ.fe_ops(x, e))
+        fig.colorbar(m, ax=ax, shrink=0.8); ax.set_title(f"zero-shot |error| / max|u| (%); rel. L2 {100 * l2:.2f} %",
+                                                         fontsize=8)
+        o = NZ.fe_ops(x, e)
+        nq = o["Gx"].shape[0] // len(e)
+        g2 = ((o["Gx"] @ d) ** 2 + (o["Gy"] @ d) ** 2).sum(1)
+        u2 = ((o["Gx"] @ u) ** 2 + (o["Gy"] @ u) ** 2).sum(1)
+        w = o["w"]
+        el = np.sqrt((g2 * w).reshape(-1, nq).sum(1) / w.reshape(-1, nq).sum(1)) / np.sqrt((u2 * w).sum() / w.sum())
+        from matplotlib.colors import LogNorm
+        ax = axs[i, 3]; m = ax.tripcolor(tri, facecolors=100 * el, cmap="magma",
+                                         norm=LogNorm(vmin=max(np.percentile(100 * el, 1), 1e-3), vmax=(100 * el).max()))
+        fig.colorbar(m, ax=ax, shrink=0.8)
+        ax.set_title(f"gradient error per element / RMS |grad u| (%, log); rel. H1 {100 * h1:.1f} %", fontsize=8)
+        for ax in axs[i]:
+            ax.set_aspect("equal"); ax.axis("off")
+    fig.suptitle("POST HOC: zero-shot predictions of the pooled GG model on held-out classes (samples solved locally "
+                 "at the NB reference level)", fontsize=10)
+    fig.tight_layout(); RF._save(fig, "gg", "posthoc_maps"); plt.close(fig)
 
 
 # ------------------------------------------------------------------ LP post hoc -----------------------------------
