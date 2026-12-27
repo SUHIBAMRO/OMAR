@@ -27865,3 +27865,5 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   A harness watcher and a check-in at 02:40 UTC re-arm/relaunch if needed.
 * NEXT: when MF completes: round_mf score + round_figures mf (look) + commit; same for AL; then paper (audit), report doc
   (+ check script), PROJECT_STATUS. GG/NB/VB/AP from Omar's cluster command (expected md5 7b0fdfb7...).
+* NOTE: while the runs write files, mf_runs/ and al_runs/ are listed in .git/info/exclude (local only); when complete,
+  commit them with `git add -f .../mf_runs .../al_runs` and remove the three lines from .git/info/exclude.
