@@ -27995,3 +27995,24 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   steps" per run; for E it is 292 -> fix wording when AL2 goes into the paper). New files: round_al2.py,
   round_agent3_figures.py (round_figures al2; round_figures.py gained one dispatch branch, AL figures byte-identical).
   NEXT: run (detached, log scratchpad/al2_run.log) -> calibrate -> score -> round_figures al2 -> paper/report/checks.
+- 2026-12-27 14:17 UTC ROUND GGH PRE-REGISTERED + BUNDLE READY (ggh_preregistration.json; round_ggh.py sha256
+  b627984911d0...): round GG's pooled Transolver-FiLM (350 NB classes x 60 samples) retrained with ONE change: loss =
+  relative L2 (GG's nodal weights) + relative H1 seminorm (order-2 P2 gradients formed per batch, no stored operators)
+  in every stage. Same classes / samples / model / epochs / seeds / evaluation as GG (round_gg imported unchanged,
+  cluster copy md5 d026085b identical). Added: the 3 GG post-hoc probe classes (X748, X107, X992) keep their GGH
+  fine-tuned models, and GG's fine-tuning is repeated for them (models + GPU reproducibility record); locally after the
+  fetch, `round_ggh probe` predicts the 9 locally solved probe samples with all 4 models (L2, H1, von Mises error,
+  inverted elements) and `round_figures ggh` draws pretraining curves (L2 and H1 terms), errors per stage GG vs GGH vs
+  NB, paired per class, fine-tune curves + times, GPU utilisation, von Mises and gradient-error maps.
+  Hypotheses GGH1 fine-tuned H1 <= 0.5 x GG (T 0.85), GGH2 zero-shot H1 <= 0.5 x GG (T 0.7), GGH3 fine-tuned L2
+  <= 1.2 x GG (T 0.8), GGH4 fine-tune beats scratch >= 70 % (T 0.9), GGH5 GGH still > 5x NB per-class H1 (T 0.6).
+  Tested: smoke via `python -m` (GG then GGH + probe stage), kill/resume, H1 term vs fe_ops 1.1e-12, probe step on the
+  real probe samples (GG zero-shot reproduced exactly; GG zero-shot gives 5-52 inverted elements per probe sample),
+  score + figures on fake complete data (figures looked at; map colour limits at the 1st/99th percentile because the
+  singular corners reach 1e5 %), job script exit 3 without CUDA, go.sh status/fetch in a fake home, the exact cluster
+  command in an isolated copy. GGH is not bitwise reproducible (gather backward): smoke runs differ by up to 1.1e-7.
+  Expected job 6-9 h (GG measured 4.3 h), worst case ~12 h. Bundle transfer/round_GGH.tar.gz md5 6fa08e0a, go.sh
+  7952ace4 (adds ggh); guide transfer/round_GGH.md. NEXT: Omar uploads + precheck, then submits after OK (bsub line in
+  the guide, excludes makalu85 + makalu94).
+- 2026-12-27 14:20 UTC AL2 running (60 runs, 4 workers, started 13:32); no run finished yet, as expected: the first 4
+  are class E random90 (9 trainings x ~7 min). Estimated end ~19:00 UTC from round AL's timings.
