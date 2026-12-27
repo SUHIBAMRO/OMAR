@@ -348,23 +348,37 @@ def mf():
 def al():
     plt = RF._plt()
     from omar_pfem.verification_agent import round_al as AL
-    fig, axs = plt.subplots(1, 6, figsize=(16, 3.4), sharey=False)
     col = {"random": "#555555", "certificate": "#d1495b", "ensemble": "#1f6fb4"}
-    any_ = False
-    for ax, c in zip(axs, AL.CLASSES):
+    lab = {"random": "random", "certificate": "largest certificate eta (round CE)",
+           "ensemble": "largest disagreement of two models"}
+    D = {}
+    for c in AL.CLASSES:
         for s in AL.STRATEGIES:
-            H = [json.load(open(f))["history"] for f in glob.glob(os.path.join(AL.OUT, c, f"{s}_seed*.json"))]
-            if not H:
-                continue
-            any_ = True
-            n = [h["n_labels"] for h in H[0]]
-            ax.plot(n, np.mean([[h["test_rel_L2_mean"] for h in hh] for hh in H], 0), "o-", color=col[s], label=s, ms=3)
-        ax.set_yscale("log"); ax.set_title(c.split("_", 2)[2]); ax.set_xlabel("labels")
-    if not any_:
-        plt.close(fig)
+            H = [json.load(open(f))["history"] for f in sorted(glob.glob(os.path.join(AL.OUT, c, f"{s}_seed*.json")))]
+            if H:
+                D[(c, s)] = H
+    cls = [c for c in AL.CLASSES if any((c, s) in D for s in AL.STRATEGIES)]
+    if not cls:
         return
-    axs[0].set_ylabel("mean test rel. L2"); axs[0].legend(fontsize=7)
-    fig.suptitle("Round AL: learning curves by acquisition strategy (mean of 2 seeds)")
+    fig, axs = plt.subplots(1, len(cls), figsize=(2.9 * len(cls) + 1.2, 3.8), squeeze=False)
+    for ax, c in zip(axs[0], cls):
+        for s in AL.STRATEGIES:
+            if (c, s) not in D:
+                continue
+            H = D[(c, s)]
+            n = [h["n_labels"] for h in H[0]]
+            Y = np.array([[h["test_rel_L2_mean"] for h in hh] for hh in H]) * 100
+            ax.plot(n, Y.mean(0), "o-", color=col[s], label=f"{lab[s]} ({len(H)} seeds)", ms=4)
+            if len(H) > 1:   # the spread of the seeds, not a confidence interval
+                ax.fill_between(n, Y.min(0), Y.max(0), color=col[s], alpha=0.12, lw=0)
+        ax.set_title(f"{SHORT.get(c, c)} ({c.split('_', 2)[2].replace('_', ' ')})", fontsize=9)
+        ax.set_xlabel("labelled training samples"); ax.set_xticks(n)
+    axs[0, 0].set_ylabel("mean test displacement $L^2$ error (%)")
+    h_, l_ = axs[0, 0].get_legend_handles_labels()
+    fig.legend(h_, l_, loc="lower center", ncol=3, fontsize=8, frameon=False)
+    fig.suptitle("Round AL: test error against the number of labels for three ways to choose the next 10 labels "
+                 "(line: mean of the seeds; band: their range)", fontsize=10)
+    fig.tight_layout(rect=(0, 0.08, 1, 1))
     RF._save(fig, "al", "learning_curves"); plt.close(fig)
 
 

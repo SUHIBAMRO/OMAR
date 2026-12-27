@@ -1,10 +1,13 @@
 {
  "round": "AL",
- "frozen_utc": null,
+ "frozen_utc": "2026-12-27T00:06:05Z",
  "purpose": "Certificate-driven active learning: does choosing the next reference labels by the reference-free certificate of round CE give a more accurate operator for the same number of labels than random or ensemble-disagreement choice?",
- "code": {},
+ "code": {
+  "round_al.py_sha256": "5da4e5f42642176b044ab842353349d4c627e639e14d25cb9540b3203c62e414",
+  "round_ce.py_sha256": "141adc17ebe1112981e4b4d81b2c33aa818452249618301f4bd62801d7883fd0"
+ },
  "protocol": "round_al.py docstring; classes B, D, E, F, G, H; pool = the stored training samples (100; class E 98), test = the 25 test samples; start 10 random labels, 4 acquisitions of 10 (up to 50); CPU DeepONet of round CE retrained from scratch after each acquisition (4000 steps); seeds 0 and 1; the curve of a (class, strategy) is the mean of the two seeds' mean test rel_L2.",
- "seen_before_freezing": null,
+ "seen_before_freezing": "Smoke test through the exact entry point (python -m omar_pfem.verification_agent.round_al run --workers 3 --classes E_nh_square_hole --steps 200) in an isolated copy of the tree (code copied, data linked read-only), 26 Dec 23:24 - 27 Dec 00:00 UTC: 6/6 runs of class E in 1931 s (random 88-89 s, ensemble 157-215 s, certificate 1577-1756 s, of which 213-400 s per acquisition for the certificates of the 88-90 pool samples, with 3 processes sharing 4 cores); a second run did no work (resumable, 0.24 s); score on the partial data stops with 'STOP: 30 runs missing'; figure code tested on the smoke runs (not kept). At 200 steps, not the protocol's 4000, the mean test rel_L2 after 10/20/30/40/50 labels was random 0.204/0.106/0.114/0.093/0.099 and 0.185/0.127/0.104/0.110/0.115, ensemble 0.204/0.159/0.100/0.106/0.098 and 0.185/0.108/0.161/0.140/0.143, certificate 0.204/0.145/0.109/0.101/0.132 and 0.185/0.112/0.104/0.096/0.146 (seeds 0 and 1); these unconverged numbers are not used and no other class was run. No prediction or threshold was changed after the smoke test.",
  "probabilities": "each prediction carries the probability (0.5-1) that it is confirmed (round CB)",
  "scoring": "round_al.py score; requires all 36 runs (6 classes x 3 strategies x 2 seeds), otherwise STOP",
  "hypotheses": {
