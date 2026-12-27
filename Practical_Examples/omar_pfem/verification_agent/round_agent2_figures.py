@@ -342,6 +342,25 @@ def mf():
                  "(k = reference labels that cost as much as the level-8 labels)", fontsize=10)
     fig.tight_layout(rect=(0, 0.05, 1, 1))
     RF._save(fig, "mf", "configs"); plt.close(fig)
+    # paper version: displacement only, 2 x 3 classes, readable at text width
+    fig, axs = plt.subplots(2, 3, figsize=(10, 6.2), squeeze=False)
+    for ax, c in zip(axs.ravel(), cls):
+        for cfg, xp in x:
+            v = T.get((c, cfg), {}).get("rel_L2", np.nan) * 100
+            ax.bar(xp, v, 0.8, color=col[cfg])
+            ax.text(xp, v, cfg, rotation=90, ha="center", va="bottom", fontsize=7)
+        ax.set_xticks([]); ax.margins(y=0.22)
+        ax.set_title(f"{SHORT.get(c, c)} ({c.split('_', 2)[2].replace('_', ' ')}), k = {K.get(c)}", fontsize=10)
+    for ax in axs[:, 0]:
+        ax.set_ylabel("displacement $L^2$ error (%)")
+    for ax in axs.ravel()[len(cls):]:
+        ax.set_visible(False)
+    fig.legend(handles=[Patch(color="#b0b0b0", label="reference labels (25 or 50)"),
+                        Patch(color="#1f6fb4", label="reference labels at the cost of the level-8 labels (+k, or k)"),
+                        Patch(color="#d1495b", label="with the level-8 labels (MF: pretrain + fine-tune; L8: only)")],
+               loc="lower center", ncol=2, fontsize=8.5, frameon=False)
+    fig.tight_layout(rect=(0, 0.08, 1, 1))
+    RF._save(fig, "mf", "configs_displacement"); plt.close(fig)
     ph = os.path.join(M.HERE, "mf_posthoc.json")
     if not os.path.exists(ph):
         return

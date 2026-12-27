@@ -901,25 +901,25 @@
  },
  {
   "id": "app.pred.total",
-  "expected_text": "Total & 176 & 120 & 52 & 4 \\\\",
+  "expected_text": "Total & 181 & 121 & 56 & 4 \\\\",
   "ok": true,
-  "note": "32 rows"
+  "note": "33 rows"
  },
  {
   "id": "app.pred.text",
-  "expected_text": "summarises the 176 predictions scored so far",
+  "expected_text": "summarises the 181 predictions scored so far",
   "ok": true,
   "note": ""
  },
  {
   "id": "intro.pred",
-  "expected_text": "Of 176 predictions scored so far, 120 were confirmed, 52 refuted\nand 4 are inconclusive",
+  "expected_text": "Of 181 predictions scored so far, 121 were confirmed, 56 refuted\nand 4 are inconclusive",
   "ok": true,
   "note": ""
  },
  {
   "id": "abs.pred",
-  "expected_text": "all 176 pre-registered predictions scored so far are reported",
+  "expected_text": "all 181 pre-registered predictions scored so far are reported",
   "ok": true,
   "note": ""
  },
@@ -1374,6 +1374,54 @@
   "note": ""
  },
  {
+  "id": "mf.cost",
+  "expected_text": "A graded level-8 solve costs 7 to 36\\% of a reference solve on these\nclasses, so 100 level-8 labels cost as much as $k=7$ to 36 reference labels",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "mf.pred",
+  "expected_text": "One of five predictions was confirmed: the level-8 labels alone beat the $k$\nreference labels of the same cost in all six classes (displacement error 1.0--2.6\\% against 3.0--12.6\\%)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "mf.mf",
+  "expected_text": "lost to the cost-matched reference labels in\nall six classes at 25 and at 50 labels (displacement), lost on stress in four classes, and beat 25 reference labels\nalone in only four",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "mf.posthoc",
+  "expected_text": "Post hoc, the level-8 labels alone were better than either fine-tuned model in all six classes\nand better than $50+k$ reference labels in four",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "mf.label",
+  "expected_text": "the level-8\nlabels have displacement errors of 0.04--0.25\\% and stress errors of 1.2--3.4\\%, while the operator trained on them\nhas 4.5 to 49 times larger displacement errors and 15 to 26 times larger stress errors",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "mf.disc",
+  "expected_text": "100 level-8 labels, at 7 to 36\\% of the cost, trained the operator better than the reference labels of the\nsame cost in every class, because the operator's own error is 4.5 to 49 times the label error (round MF)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "mf.stress",
+  "expected_text": "The stress\nerrors (30--58\\%) differ little between the configurations",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "app.pred.mf",
+  "expected_text": "Coarse labels and multi-fidelity training (round MF) & 5 & 1 & 4 & 0 \\\\",
+  "ok": true,
+  "note": ""
+ },
+ {
   "id": "ws2.pfem",
   "expected_text": "Newton iterations of 4.90 against 1.34 (neo-Hookean beam) and 8.38 against 1.55 (Cook's membrane)",
   "ok": true,
@@ -1423,8 +1471,8 @@
  },
  {
   "id": "disc.refuted",
-  "expected_text": "30\\% of all\npredictions were refuted",
+  "expected_text": "31\\% of all\npredictions were refuted",
   "ok": true,
-  "note": "['Total ', ' 176 ', ' 120 ', ' 52 ', ' 4 ']"
+  "note": "['Total ', ' 181 ', ' 121 ', ' 56 ', ' 4 ']"
  }
 ]

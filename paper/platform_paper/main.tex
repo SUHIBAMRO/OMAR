@@ -67,7 +67,7 @@ to $7\times10^{-6}$--$2\times10^{-4}$ in 2D, while the operators do not generali
 samples when the solution family has seven to eleven parameters. Physics-informed training remains far slower:
 the fastest Kolmogorov-Arnold-informed network was 370 to 42,000 times slower than the finite-element solver at
 every accuracy it reached. The evaluation follows the group standard for neural-operator papers; its status is
-reported item by item, and all 176 pre-registered predictions scored so far are reported with their outcome.
+reported item by item, and all 181 pre-registered predictions scored so far are reported with their outcome.
 \end{abstract}
 
 \begin{keyword}
@@ -112,7 +112,7 @@ geometry (Section~\ref{sec:res-mms});
 \item an item-by-item assessment against the group standard (Section~\ref{sec:res-standard}).
 \end{enumerate}
 All predictions were registered with a time stamp before the data of the corresponding study existed; changes
-after a result was seen are labelled post hoc. Of 176 predictions scored so far, 120 were confirmed, 52 refuted
+after a result was seen are labelled post hoc. Of 181 predictions scored so far, 121 were confirmed, 56 refuted
 and 4 are inconclusive (\ref{app:predictions}).
 
 %% ============================================================================================
@@ -940,6 +940,39 @@ level 2--8 meeting the tolerance, known in hindsight for every sample, cost 0.32
 that level exactly, but the factor of 11 to 14 shows that on these classes the cheap answer to beat is a coarse
 finite-element solve, not the operator.
 
+\paragraph{Coarse labels for training (round MF)} A graded level-8 solve costs 7 to 36\% of a reference solve on these
+classes, so 100 level-8 labels cost as much as $k=7$ to 36 reference labels. Multi-fidelity operators combine many such
+cheap labels with a few exact ones \cite{lu2022multifidelity,howard2023multifidelity}. The CPU DeepONet of round CE was
+trained for 8000 steps (two seeds, classes B and D--H) on the first 25 or 50 reference labels, on the same plus $k$
+(equal cost), on the 100 level-8 labels followed by fine-tuning on 25 or 50 reference labels (4000 steps each), on the
+100 level-8 labels alone, and on $k$ reference labels alone; every model was tested against the reference on the 25
+test samples (Fig.~\ref{fig:mf}). One of five predictions was confirmed: the level-8 labels alone beat the $k$
+reference labels of the same cost in all six classes (displacement error 1.0--2.6\% against 3.0--12.6\%).
+Pre-training on the level-8 labels and fine-tuning on reference labels lost to the cost-matched reference labels in
+all six classes at 25 and at 50 labels (displacement), lost on stress in four classes, and beat 25 reference labels
+alone in only four. Post hoc, the level-8 labels alone were better than either fine-tuned model in all six classes
+and better than $50+k$ reference labels in four. The label errors explain this: against the reference, the level-8
+labels have displacement errors of 0.04--0.25\% and stress errors of 1.2--3.4\%, while the operator trained on them
+has 4.5 to 49 times larger displacement errors and 15 to 26 times larger stress errors (Fig.~\ref{fig:mflabel}). At
+this data size the operator, not the label, sets the error, and more samples are worth more than more exact ones.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/mf_configs.pdf}
+\caption{Round MF: mean test displacement error of the CPU DeepONet trained on reference labels only (grey), on
+reference labels at the cost of the 100 level-8 labels (blue, $+k$ or $k$) and with the level-8 labels (red:
+pre-training and fine-tuning, MF, or level-8 labels only, L8); mean of two seeds, 25 test samples per class. The stress
+errors (30--58\%) differ little between the configurations (supplementary figure).}\label{fig:mf}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/mf_label_error.pdf}
+\caption{Round MF, post hoc: error of the level-8 labels themselves against the reference (25 test samples per class)
+and test error of the operators trained on the 100 level-8 labels (L8) and on $50+k$ reference labels
+(F50k).}\label{fig:mflabel}
+\end{figure}
+
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/nc_cost_accuracy.pdf}
@@ -1146,11 +1179,13 @@ for the architecture ranking was how the parameters enter the network, not the b
 discretization after the operator lowers the median errors 2.5 to 12 times, depending on the measure, and yields
 estimates of quantities of interest within a factor of 2 in 85\% of the cases (rounds NC and QC); at matched accuracy,
 however, it is cheaper than a coarse finite-element solve in only 30\% of the cases, and a certified trust-or-solve
-policy costs 11 to 14 times more than the right coarse level (round TS).
+policy costs 11 to 14 times more than the right coarse level (round TS). Training labels need not come from the
+reference: 100 level-8 labels, at 7 to 36\% of the cost, trained the operator better than the reference labels of the
+same cost in every class, because the operator's own error is 4.5 to 49 times the label error (round MF).
 
 \paragraph{Verification at scale} Manufactured solutions were essential to establish the accuracy of the references
 and found two solver problems that refinement studies had not exposed. The memory became reliable only after it
-learned to recognise infeasible targets, which the pre-registered protocol exposed rather than hid: 30\% of all
+learned to recognise infeasible targets, which the pre-registered protocol exposed rather than hid: 31\% of all
 predictions were refuted and are reported.
 
 \paragraph{Limitations} The 2D classes are plane strain with one load type per class; operators are trained per
@@ -1167,7 +1202,7 @@ repository; the finite-element data are packed for public release \pending{repos
 
 \appendix
 \section{Pre-registered predictions}\label{app:predictions}
-Table~\ref{tab:pred} summarises the 176 predictions scored so far by study; the full list with the registration
+Table~\ref{tab:pred} summarises the 181 predictions scored so far by study; the full list with the registration
 times is in the supplementary material. \pending{NB operators (6).}
 
 \begin{table}[h]
@@ -1210,8 +1245,9 @@ The same under the PFEM conditions (round WS2) & 5 & 4 & 1 & 0 \\
 One Newton step after the operator (round NC) & 5 & 4 & 1 & 0 \\
 Error estimates for quantities of interest (round QC) & 6 & 5 & 1 & 0 \\
 Certified trust or solve (round TS) & 5 & 3 & 2 & 0 \\
+Coarse labels and multi-fidelity training (round MF) & 5 & 1 & 4 & 0 \\
 \midrule
-Total & 176 & 120 & 52 & 4 \\
+Total & 181 & 121 & 56 & 4 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -1278,6 +1314,12 @@ finite element methods, Acta Numerica 10 (2001) 1--102.
 dual-weighted-residual error estimation using deep neural networks, arXiv:2112.11360 (2021).
 \bibitem{angelopoulos2021ltt} A.~N.~Angelopoulos, S.~Bates, E.~J.~Cand\`es, M.~I.~Jordan, L.~Lei, Learn then test:
 calibrating predictive algorithms to achieve risk control, arXiv:2110.01052 (2021).
+\bibitem{lu2022multifidelity} L.~Lu, R.~Pestourie, S.~G.~Johnson, G.~Romano, Multifidelity deep neural operators for
+efficient learning of partial differential equations with application to fast inverse design of nanoscale heat
+transport, Physical Review Research 4 (2022) 023210.
+\bibitem{howard2023multifidelity} A.~A.~Howard, M.~Perego, G.~E.~Karniadakis, P.~Stinis, Multifidelity deep operator
+networks for data-driven and physics-informed problems, Journal of Computational Physics 493 (2023) 112462,
+doi:10.1016/j.jcp.2023.112462.
 \end{thebibliography}
 
 \end{document}

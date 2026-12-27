@@ -899,7 +899,51 @@ def nc_qc_ts():
     check("disc.nc2", f"it is cheaper than a coarse finite-element solve in only {m['share'] * 100:.0f}\\% of the cases, and a certified trust-or-solve\npolicy costs {f1:.0f} to {f3:.0f} times more than the right coarse level")
 
 
-for f in (memory, ng, memory_table, platform, fe_counts, fem, solvers, kinn, no_hand, no_more, mms, v4, bs, abstract_rest, ph2, ar, ar2, ws, lp_bsa, nc_qc_ts, ws2):
+def mf():
+    """Round MF (mf_score.json) and its post hoc analysis (mf_posthoc.json), added 27 Dec."""
+    import numpy as np
+    S, P = J("mf_score.json"), J("mf_posthoc.json")
+    sm, T = S["summary"], S["summary"]["table"]
+    C = sorted(sm["k"])
+    assert len(C) == 6 and [c[0] for c in C] == list("BDEFGH")
+    def row(hyp):
+        n = len(hyp); c = sum(bool(v.get("prediction_confirmed")) for v in hyp.values())
+        inc = sum(v.get("verdict") == "INCONCLUSIVE" for v in hyp.values())
+        return n, c, n - c - inc, inc
+    hm = row(S["hypotheses"])
+    kr = [sm["k_ratio"][c] for c in C]; k = [sm["k"][c] for c in C]
+    check("mf.cost", f"A graded level-8 solve costs {min(kr) * 100:.0f} to {max(kr) * 100:.0f}\\% of a reference solve on these\nclasses, "
+          f"so 100 level-8 labels cost as much as $k={min(k)}$ to {max(k)} reference labels")
+    words = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five']
+    l8 = [T[f"{c}|L8"]["rel_L2"] * 100 for c in C]; fk = [T[f"{c}|Fk"]["rel_L2"] * 100 for c in C]
+    assert sm["L8_vs_Fk_L2"] == 6 and S["hypotheses"]["MF3"]["verdict"] == "TRUE"
+    check("mf.pred", f"{words[hm[1]]} of five predictions was confirmed: the level-8 labels alone beat the $k$\nreference labels of the same cost in all six classes "
+          f"(displacement error {min(l8):.1f}--{max(l8):.1f}\\% against {min(fk):.1f}--{max(fk):.1f}\\%)")
+    # ties would make "lost" wrong: check strictness
+    assert all(T[f"{c}|MF25"]["rel_L2"] > T[f"{c}|F25k"]["rel_L2"] and T[f"{c}|MF50"]["rel_L2"] > T[f"{c}|F50k"]["rel_L2"] for c in C)
+    assert sm["MF25_vs_F25k_L2"] == 0 and sm["MF50_vs_F50k_L2"] == 0
+    lost_s = sum(T[f"{c}|MF25"]["stress_L2"] > T[f"{c}|F25k"]["stress_L2"] for c in C)
+    assert lost_s == 6 - sm["MF25_vs_F25k_stress"]
+    check("mf.mf", f"lost to the cost-matched reference labels in\nall six classes at 25 and at 50 labels (displacement), lost on stress in {['no', 'one', 'two', 'three', 'four', 'five', 'six'][lost_s]} classes, and beat 25 reference labels\n"
+          f"alone in only {['no', 'one', 'two', 'three', 'four', 'five', 'six'][sm['MF25_vs_F25_L2']]}")
+    cr = P["counts_rel_L2"]
+    assert cr["L8<MF25"] == cr["L8<MF50"] == 6
+    check("mf.posthoc", f"Post hoc, the level-8 labels alone were better than either fine-tuned model in all six classes\nand better than $50+k$ reference labels in "
+          f"{['no', 'one', 'two', 'three', 'four', 'five', 'six'][cr['L8<F50k']]}")
+    le = P["level8_label_error"]; R = P["operator_over_label_error"]
+    ld = [le[c]["rel_L2_mean"] * 100 for c in C]; ls = [le[c]["stress_L2_mean"] * 100 for c in C]
+    rd = [R[c]["operator_L8_over_label_rel_L2"] for c in C]; rs = [R[c]["operator_L8_over_label_stress_L2"] for c in C]
+    assert all(le[c]["n"] == 25 for c in C)
+    check("mf.label", f"the level-8\nlabels have displacement errors of {min(ld):.2f}--{max(ld):.2f}\\% and stress errors of {min(ls):.1f}--{max(ls):.1f}\\%, while the operator trained on them\n"
+          f"has {min(rd):.1f} to {max(rd):.0f} times larger displacement errors and {min(rs):.0f} to {max(rs):.0f} times larger stress errors")
+    check("mf.disc", f"100 level-8 labels, at {min(kr) * 100:.0f} to {max(kr) * 100:.0f}\\% of the cost, trained the operator better than the reference labels of the\n"
+          f"same cost in every class, because the operator's own error is {min(rd):.1f} to {max(rd):.0f} times the label error (round MF)")
+    sv = [v["stress_L2"] * 100 for v in T.values()]
+    check("mf.stress", f"The stress\nerrors ({min(sv):.0f}--{max(sv):.0f}\\%) differ little between the configurations")
+    check("app.pred.mf", "Coarse labels and multi-fidelity training (round MF) & %d & %d & %d & %d \\\\" % hm)
+
+
+for f in (memory, ng, memory_table, platform, fe_counts, fem, solvers, kinn, no_hand, no_more, mms, v4, bs, abstract_rest, ph2, ar, ar2, ws, lp_bsa, nc_qc_ts, mf, ws2):
     f()
 
 if __name__ == "__main__":
