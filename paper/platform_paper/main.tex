@@ -67,7 +67,7 @@ to $7\times10^{-6}$--$2\times10^{-4}$ in 2D, while the operators do not generali
 samples when the solution family has seven to eleven parameters. Physics-informed training remains far slower:
 the fastest Kolmogorov-Arnold-informed network was 370 to 42,000 times slower than the finite-element solver at
 every accuracy it reached. The evaluation follows the group standard for neural-operator papers; its status is
-reported item by item, and all 181 pre-registered predictions scored so far are reported with their outcome.
+reported item by item, and all 190 pre-registered predictions scored so far are reported with their outcome.
 \end{abstract}
 
 \begin{keyword}
@@ -112,8 +112,8 @@ geometry (Section~\ref{sec:res-mms});
 \item an item-by-item assessment against the group standard (Section~\ref{sec:res-standard}).
 \end{enumerate}
 All predictions were registered with a time stamp before the data of the corresponding study existed; changes
-after a result was seen are labelled post hoc. Of 181 predictions scored so far, 121 were confirmed, 56 refuted
-and 4 are inconclusive (\ref{app:predictions}).
+after a result was seen are labelled post hoc. Of 190 predictions scored so far, 128 were confirmed, 58 refuted
+and 4 are inconclusive (\ref{app:predictions}); three verdicts of round GG are interim.
 
 %% ============================================================================================
 \section{Related work}\label{sec:related}
@@ -956,6 +956,59 @@ labels have displacement errors of 0.04--0.25\% and stress errors of 1.2--3.4\%,
 has 4.5 to 49 times larger displacement errors and 15 to 26 times larger stress errors (Fig.~\ref{fig:mflabel}). At
 this data size the operator, not the label, sets the error, and more samples are worth more than more exact ones.
 
+\paragraph{Choosing the samples to label (round AL)} Because $\eta$ needs no reference, it can also choose which
+training samples to label: those where the current operator is least trustworthy. For classes B and D--H, the CPU
+DeepONet of round CE started from 10 reference labels drawn at random and acquired four times 10 more from the remaining
+90 training samples, retrained from scratch after each acquisition (4000 steps): at random, by the largest $\eta$ of the
+current prediction, or by the largest disagreement of two models trained with different seeds; two seeds each, tested
+on the 25 test samples (Fig.~\ref{fig:al}). All four predictions were confirmed. With 50 labels the certificate gave a
+lower error than random selection in all six classes, also averaged over the whole curve, and a lower error than the
+disagreement of two models in all six; the disagreement was worse than random in four classes. The gain is modest:
+4 to 26\% lower error at 50 labels (median 9\%; the two seeds agree in 11 of 12 class pairs), and 30 labels chosen by
+the certificate beat 50 random ones in two classes (fewer than three predicted). Post hoc, the selection is not free:
+the 300 Newton steps that score the candidates of a run took 59 to 518\,s, as long as 9 to 64 labels at the median
+solve time of the class, or 0.2 to 1.6 times the 40 labels acquired. The random curves change by $-15$ to $+8\%$
+between 40 and 50 labels, so these runs cannot show whether the certificate also wins at equal total cost; scoring a
+subsample of the pool, or on a coarse level, would cut that cost.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/al_curves.pdf}
+\caption{Round AL: mean test displacement error of the CPU DeepONet against the number of reference labels when the
+next 10 labels are chosen at random (grey), by the largest certificate $\eta$ of the current prediction (red) or by
+the largest disagreement of two models (blue); line: mean of two seeds, band: their range; 25 test samples per
+class.}\label{fig:al}
+\end{figure}
+
+\paragraph{One operator for many geometries (round GG)} All operators so far were trained for one class. One
+Transolver-FiLM of the NB size was trained on 60 samples of each of 350 generated classes (21,000 samples, 30 epochs,
+1.7\,h on one A100), with inputs that every class provides: the node coordinates scaled by the size of the domain,
+boundary flags, and six global numbers that condition the FiLM layers (Poisson ratio, load magnitude relative to the
+modulus, load direction, aspect ratios of the domain). On 50 held-out classes its median error without further
+training (zero-shot) was 1.34\%, against 0.86\% on 50 of its training classes. Fine-tuned on 100 samples of each
+held-out class (100 epochs, 72\,s), it reached 0.41\%, against 3.0\% for the same model trained from scratch on the
+same samples, which it beat in 50 of 50 classes. Round NB's per-class FiLM, trained on the same 100 samples for 400
+epochs (about 990\,s), remained better: 0.16\% median on the 18 held-out classes with a result so far, better than the
+fine-tuned model in 16 of them (Fig.~\ref{fig:gg}). Three of five predictions were confirmed; refuted were a zero-shot
+error within 1.5 times the error on training classes (1.55) and a fine-tuned model that beats the per-class operator in
+at least half of the classes. The three verdicts that use NB results are interim until all 50 classes have one. The
+weakness is the gradient: the medians of the $H^1$ error are 28 to 43\% across the four evaluations, against 0.55\% for
+the per-class FiLM, which was trained with an $L^2+H^1$ loss. Post hoc, on 9 samples of three held-out classes solved
+again locally (the zero-shot errors matched those of the cluster), removing node-to-node noise from the error halved
+the median $H^1$ error while changing the $L^2$ error by less than 10\%, and the smallest quarter of the elements (the
+graded corners, at most 5\% of the area) carried 28 to 65\% of the squared $H^1$ error but at most 11\% of the squared
+$L^2$ error: an area-weighted $L^2$ loss hardly sees them. A pooled operator needs a gradient term in its loss before
+its strains and stresses can be used.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/gg_errors.pdf}
+\caption{Round GG: displacement (left) and gradient (right) error per class of the pooled Transolver-FiLM on 50 of
+its training classes (seen), on 50 held-out classes without training (zero-shot), after fine-tuning on 100 samples, and
+trained from scratch on the same samples (blue), and of round NB's per-class operators trained on 100 samples, on the
+held-out classes with a result so far (orange).}\label{fig:gg}
+\end{figure}
+
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/mf_configs.pdf}
@@ -1181,7 +1234,10 @@ estimates of quantities of interest within a factor of 2 in 85\% of the cases (r
 however, it is cheaper than a coarse finite-element solve in only 30\% of the cases, and a certified trust-or-solve
 policy costs 11 to 14 times more than the right coarse level (round TS). Training labels need not come from the
 reference: 100 level-8 labels, at 7 to 36\% of the cost, trained the operator better than the reference labels of the
-same cost in every class, because the operator's own error is 4.5 to 49 times the label error (round MF).
+same cost in every class, because the operator's own error is 4.5 to 49 times the label error (round MF). The certificate also chose
+training samples better than random selection in every class, but by a median 9\% and at a scoring cost comparable
+to the labels (round AL). One operator trained on 350 geometries adapts to a new one in 72\,s of fine-tuning, yet
+remains 2.6 times less accurate than per-class operators and has large gradient errors (round GG, interim).
 
 \paragraph{Verification at scale} Manufactured solutions were essential to establish the accuracy of the references
 and found two solver problems that refinement studies had not exposed. The memory became reliable only after it
@@ -1189,7 +1245,7 @@ learned to recognise infeasible targets, which the pre-registered protocol expos
 predictions were refuted and are reported.
 
 \paragraph{Limitations} The 2D classes are plane strain with one load type per class; operators are trained per
-class; the 3D references reach 0.4--2.8\% in $H^1$; the coarsest level of the manufactured families still shows
+class, except the pooled operator of round GG; the 3D references reach 0.4--2.8\% in $H^1$; the coarsest level of the manufactured families still shows
 isolated convergence to another equilibrium; Mooney-Rivlin and Arruda-Boyce classes at large loads often fail the
 reference criterion. Problems with millions of unknowns are the next step \pending{large-scale study}.
 
@@ -1202,7 +1258,7 @@ repository; the finite-element data are packed for public release \pending{repos
 
 \appendix
 \section{Pre-registered predictions}\label{app:predictions}
-Table~\ref{tab:pred} summarises the 181 predictions scored so far by study; the full list with the registration
+Table~\ref{tab:pred} summarises the 190 predictions scored so far by study; the full list with the registration
 times is in the supplementary material. \pending{NB operators (6).}
 
 \begin{table}[h]
@@ -1246,11 +1302,15 @@ One Newton step after the operator (round NC) & 5 & 4 & 1 & 0 \\
 Error estimates for quantities of interest (round QC) & 6 & 5 & 1 & 0 \\
 Certified trust or solve (round TS) & 5 & 3 & 2 & 0 \\
 Coarse labels and multi-fidelity training (round MF) & 5 & 1 & 4 & 0 \\
+Certificate-driven active learning (round AL) & 4 & 4 & 0 & 0 \\
+One operator for many geometries (round GG)$^{*}$ & 5 & 3 & 2 & 0 \\
 \midrule
-Total & 181 & 121 & 56 & 4 \\
+Total & 190 & 128 & 58 & 4 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
+\par\smallskip{\footnotesize $^{*}$ GG1, GG3 and GG4 are interim: they use round NB's per-class results, available for 18 of
+the 50 held-out classes so far.}
 \end{table}
 
 \clearpage

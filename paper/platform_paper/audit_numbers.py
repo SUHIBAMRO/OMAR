@@ -943,7 +943,80 @@ def mf():
     check("app.pred.mf", "Coarse labels and multi-fidelity training (round MF) & %d & %d & %d & %d \\\\" % hm)
 
 
-for f in (memory, ng, memory_table, platform, fe_counts, fem, solvers, kinn, no_hand, no_more, mms, v4, bs, abstract_rest, ph2, ar, ar2, ws, lp_bsa, nc_qc_ts, mf, ws2):
+def al():
+    """Round AL (al_score.json, al_runs/), added 27 Dec; the cost comparison is post hoc."""
+    import numpy as np
+    S = J("al_score.json"); sm = S["summary"]; cv = sm["curves"]
+    C = ("B_nh_cook", "D_nh_two_holes", "E_nh_square_hole", "F_nh_notched_bar", "G_nh_stepped_plate", "H_nh_beam_hole")
+    words = ['no', 'one', 'two', 'three', 'four', 'five', 'six']
+    hm = _pred_row("al_score.json")
+    assert hm == (4, 4, 0, 0) and sm["cert_vs_random_at50"] == sm["cert_vs_random_auc"] == sm["cert_vs_ensemble_at50"] == 6
+    check("al.pred", "All four predictions were confirmed. With 50 labels the certificate gave a\nlower error than random selection in all six classes, "
+          "also averaged over the whole curve, and a lower error than the\ndisagreement of two models in all six")
+    ew = sum(cv[f"{c}|ensemble"][-1] > cv[f"{c}|random"][-1] for c in C)
+    check("al.ens", f"the disagreement was worse than random in {words[ew]} classes")
+    rat = [cv[f"{c}|certificate"][-1] / cv[f"{c}|random"][-1] for c in C]
+    seeds = 0
+    for c in C:
+        for sd in (0, 1):
+            h = lambda st: json.load(open(os.path.join(VA, "al_runs", c, f"{st}_seed{sd}.json")))["history"][-1]["test_rel_L2_mean"]
+            seeds += h("certificate") < h("random")
+    check("al.gain", f"{(1 - max(rat)) * 100:.0f} to {(1 - min(rat)) * 100:.0f}\\% lower error at 50 labels (median {(1 - np.median(rat)) * 100:.0f}\\%; "
+          f"the two seeds agree in {seeds} of 12 class pairs), and 30 labels chosen by\nthe certificate beat 50 random ones in {words[sm['cert30_le_random50']]} classes")
+    cs, eq = [], []
+    for c in C:
+        H = [json.load(open(os.path.join(VA, "al_runs", c, f"certificate_seed{sd}.json")))["history"] for sd in (0, 1)]
+        assert all(len(h) == 5 for h in H)
+        x = np.mean([sum(e.get("certificate_seconds", 0) for e in h) for h in H])
+        lab = float(np.median(np.load(os.path.join(VA, "no_runs", c, "train.npz"))["seconds"]))
+        cs.append(x); eq.append(x / lab)
+    check("al.cost", f"the 300 Newton steps that score the candidates of a run took {min(cs):.0f} to {max(cs):.0f}\\,s, as long as {min(eq):.0f} to {max(eq):.0f} labels at the median\n"
+          f"solve time of the class, or {min(eq) / 40:.1f} to {max(eq) / 40:.1f} times the 40 labels acquired")
+    rc = [cv[f"{c}|random"][-1] / cv[f"{c}|random"][-2] - 1 for c in C]
+    check("al.flat", f"The random curves change by ${min(rc) * 100:.0f}$ to $+{max(rc) * 100:.0f}\\%$\nbetween 40 and 50 labels")
+    check("al.disc", f"but by a median {(1 - np.median(rat)) * 100:.0f}\\% and at a scoring cost comparable\nto the labels (round AL)")
+    check("app.pred.al", "Certificate-driven active learning (round AL) & %d & %d & %d & %d \\\\" % hm)
+
+
+def gg():
+    """Round GG (gg_score.json, gg_runs/, interim for GG1/3/4) and its post hoc analysis (gg_posthoc.json), 27 Dec."""
+    import numpy as np
+    S, P = J("gg_score.json"), J("gg_posthoc.json"); sm = S["summary"]; pre = sm["pretrain"]
+    hm = _pred_row("gg_score.json")
+    check("app.pred.gg", "One operator for many geometries (round GG)$^{*}$ & %d & %d & %d & %d \\\\" % hm)
+    assert pre["n_samples"] == 350 * pre["n_per"] == 21000 and pre["epochs"] == 30 and sm["n_held"] == 50
+    check("gg.pre", f"trained on {pre['n_per']} samples of each of 350 generated classes ({thou(pre['n_samples'])} samples, {pre['epochs']} epochs,\n"
+          f"{pre['train_seconds'] / 3600:.1f}\\,h on one A100)", pre["host"])
+    check("gg.zs", f"its median error without further\ntraining (zero-shot) was {sm['zeroshot_median'] * 100:.2f}\\%, against {sm['seen_median'] * 100:.2f}\\% on 50 of its training classes")
+    st = P["stages"]
+    nfb = round(sm["finetune_beats_scratch_share"] * 50)
+    check("gg.ft", f"it reached {sm['finetune_median'] * 100:.2f}\\%, against {sm['scratch_median'] * 100:.1f}\\% for the same model trained from scratch on the\nsame samples, "
+          f"which it beat in {nfb} of 50 classes")
+    check("gg.ftime", f"(100 epochs, {st['finetune']['median_train_seconds']:.0f}\\,s)")
+    nb = P["nb_same_held_classes"]["transolver_film"]
+    n = sm["n_held_with_nb"]; nbb = n - round(sm["finetune_beats_nb_film_share"] * n)
+    check("gg.nb", f"(about {r3(nb['median_train_seconds']):.0f}\\,s), remained better: {sm['nb_film_n100_median_held'] * 100:.2f}\\% median on the {n} held-out classes with a result so far, better than the\n"
+          f"fine-tuned model in {nbb} of them")
+    words = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five']
+    check("gg.pred", f"{words[hm[1]]} of five predictions were confirmed; refuted were a zero-shot\nerror within 1.5 times the error on training classes "
+          f"({sm['zeroshot_median'] / sm['seen_median']:.2f})")
+    assert not S["hypotheses"]["GG5"]["prediction_confirmed"] and not S["hypotheses"]["GG3"]["prediction_confirmed"]
+    h1 = [st[k]["median_rel_H1"] * 100 for k in ("seen", "zeroshot", "finetune", "scratch")]
+    check("gg.h1", f"the medians of the $H^1$ error are {min(h1):.0f} to {max(h1):.0f}\\% across the four evaluations, against {nb['median_rel_H1'] * 100:.2f}\\% for\nthe per-class FiLM")
+    ps = P["probe_summary"]; rows = P["probe"]
+    assert ps["samples"] == 9 and all(abs(r["raw"]["rel_L2"] / r["cluster_class_mean_L2"] - 1) < 0.6 for r in rows)
+    drop = ps["H1_drop_factor_median"]; assert 1.8 < drop < 2.3     # "halved"
+    lo, hi = ps["smallest_quarter_H1sq_share_range"]
+    check("gg.post", f"on {ps['samples']} samples of three held-out classes solved\nagain locally")
+    check("gg.post2", f"while changing the $L^2$ error by less than {np.ceil(ps['L2_change_max_rel'] * 10) * 10:.0f}\\%, and the smallest quarter of the elements (the\n"
+          f"graded corners, at most {np.ceil(ps['smallest_quarter_area_share_max'] * 100):.0f}\\% of the area) carried {lo * 100:.0f} to {hi * 100:.0f}\\% of the squared $H^1$ error but at most {np.ceil(ps['smallest_quarter_L2sq_share_max'] * 100):.0f}\\% of the squared\n$L^2$ error")
+    same = P["gg_on_classes_with_nb"]
+    check("gg.disc", f"remains {same['finetune_median_rel_L2'] / sm['nb_film_n100_median_held']:.1f} times less accurate than per-class operators")
+    check("gg.disc2", f"adapts to a new one in {st['finetune']['median_train_seconds']:.0f}\\,s of fine-tuning")
+    check("gg.note", f"available for {n} of\nthe 50 held-out classes so far")
+
+
+for f in (memory, ng, memory_table, platform, fe_counts, fem, solvers, kinn, no_hand, no_more, mms, v4, bs, abstract_rest, ph2, ar, ar2, ws, lp_bsa, nc_qc_ts, mf, al, gg, ws2):
     f()
 
 if __name__ == "__main__":

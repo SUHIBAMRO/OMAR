@@ -901,25 +901,25 @@
  },
  {
   "id": "app.pred.total",
-  "expected_text": "Total & 181 & 121 & 56 & 4 \\\\",
+  "expected_text": "Total & 190 & 128 & 58 & 4 \\\\",
   "ok": true,
-  "note": "33 rows"
+  "note": "35 rows"
  },
  {
   "id": "app.pred.text",
-  "expected_text": "summarises the 181 predictions scored so far",
+  "expected_text": "summarises the 190 predictions scored so far",
   "ok": true,
   "note": ""
  },
  {
   "id": "intro.pred",
-  "expected_text": "Of 181 predictions scored so far, 121 were confirmed, 56 refuted\nand 4 are inconclusive",
+  "expected_text": "Of 190 predictions scored so far, 128 were confirmed, 58 refuted\nand 4 are inconclusive",
   "ok": true,
   "note": ""
  },
  {
   "id": "abs.pred",
-  "expected_text": "all 181 pre-registered predictions scored so far are reported",
+  "expected_text": "all 190 pre-registered predictions scored so far are reported",
   "ok": true,
   "note": ""
  },
@@ -1422,6 +1422,126 @@
   "note": ""
  },
  {
+  "id": "al.pred",
+  "expected_text": "All four predictions were confirmed. With 50 labels the certificate gave a\nlower error than random selection in all six classes, also averaged over the whole curve, and a lower error than the\ndisagreement of two models in all six",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "al.ens",
+  "expected_text": "the disagreement was worse than random in four classes",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "al.gain",
+  "expected_text": "4 to 26\\% lower error at 50 labels (median 9\\%; the two seeds agree in 11 of 12 class pairs), and 30 labels chosen by\nthe certificate beat 50 random ones in two classes",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "al.cost",
+  "expected_text": "the 300 Newton steps that score the candidates of a run took 59 to 518\\,s, as long as 9 to 64 labels at the median\nsolve time of the class, or 0.2 to 1.6 times the 40 labels acquired",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "al.flat",
+  "expected_text": "The random curves change by $-15$ to $+8\\%$\nbetween 40 and 50 labels",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "al.disc",
+  "expected_text": "but by a median 9\\% and at a scoring cost comparable\nto the labels (round AL)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "app.pred.al",
+  "expected_text": "Certificate-driven active learning (round AL) & 4 & 4 & 0 & 0 \\\\",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "app.pred.gg",
+  "expected_text": "One operator for many geometries (round GG)$^{*}$ & 5 & 3 & 2 & 0 \\\\",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "gg.pre",
+  "expected_text": "trained on 60 samples of each of 350 generated classes (21,000 samples, 30 epochs,\n1.7\\,h on one A100)",
+  "ok": true,
+  "note": "makalu91.rz.tu-ilmenau.de"
+ },
+ {
+  "id": "gg.zs",
+  "expected_text": "its median error without further\ntraining (zero-shot) was 1.34\\%, against 0.86\\% on 50 of its training classes",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "gg.ft",
+  "expected_text": "it reached 0.41\\%, against 3.0\\% for the same model trained from scratch on the\nsame samples, which it beat in 50 of 50 classes",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "gg.ftime",
+  "expected_text": "(100 epochs, 72\\,s)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "gg.nb",
+  "expected_text": "(about 990\\,s), remained better: 0.16\\% median on the 18 held-out classes with a result so far, better than the\nfine-tuned model in 16 of them",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "gg.pred",
+  "expected_text": "Three of five predictions were confirmed; refuted were a zero-shot\nerror within 1.5 times the error on training classes (1.55)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "gg.h1",
+  "expected_text": "the medians of the $H^1$ error are 28 to 43\\% across the four evaluations, against 0.55\\% for\nthe per-class FiLM",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "gg.post",
+  "expected_text": "on 9 samples of three held-out classes solved\nagain locally",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "gg.post2",
+  "expected_text": "while changing the $L^2$ error by less than 10\\%, and the smallest quarter of the elements (the\ngraded corners, at most 5\\% of the area) carried 28 to 65\\% of the squared $H^1$ error but at most 11\\% of the squared\n$L^2$ error",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "gg.disc",
+  "expected_text": "remains 2.6 times less accurate than per-class operators",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "gg.disc2",
+  "expected_text": "adapts to a new one in 72\\,s of fine-tuning",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "gg.note",
+  "expected_text": "available for 18 of\nthe 50 held-out classes so far",
+  "ok": true,
+  "note": ""
+ },
+ {
   "id": "ws2.pfem",
   "expected_text": "Newton iterations of 4.90 against 1.34 (neo-Hookean beam) and 8.38 against 1.55 (Cook's membrane)",
   "ok": true,
@@ -1473,6 +1593,6 @@
   "id": "disc.refuted",
   "expected_text": "31\\% of all\npredictions were refuted",
   "ok": true,
-  "note": "['Total ', ' 181 ', ' 121 ', ' 56 ', ' 4 ']"
+  "note": "['Total ', ' 190 ', ' 128 ', ' 58 ', ' 4 ']"
  }
 ]

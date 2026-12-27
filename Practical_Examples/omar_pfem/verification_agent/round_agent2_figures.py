@@ -492,6 +492,19 @@ def gg():
                  "(orange, held-out classes with a result)", fontsize=10)
     fig.tight_layout()
     RF._save(fig, "gg", "errors_l2_h1"); plt.close(fig)
+    fig, axs = plt.subplots(1, 2, figsize=(9.0, 3.9))     # the paper version: no title, larger type
+    short = ["seen", "zero-\nshot", "fine-\ntuned", "scratch", f"NB FiLM\n({len(have)})", f"NB Deep-\nONet ({len(hdon)})"]
+    for ax, k, nm in zip(axs, ("mean_rel_L2", "mean_rel_H1"), ("$L^2$ error per class (%)", "$H^1$ error per class (%)")):
+        D = [[J("seen", c, k) for c in sc], [J("zeroshot", c, k) for c in hc], [J("finetune", c, k) for c in hc],
+             [J("scratch", c, k) for c in hc], [nbv(c, "transolver_film", k) for c in have],
+             [nbv(c, "deeponet", k) for c in hdon]]
+        bp = ax.boxplot([np.array(d) * 100 for d in D], showfliers=True, patch_artist=True, widths=0.6)
+        for patch, cc in zip(bp["boxes"], ["#9ecae1"] * 4 + ["#fdae6b"] * 2):
+            patch.set_facecolor(cc)
+        ax.set_xticks(range(1, 7), short, fontsize=9); ax.set_yscale("log"); ax.set_ylabel(nm, fontsize=10)
+    axs[0].set_title("displacement", fontsize=10); axs[1].set_title("displacement gradient", fontsize=10)
+    fig.tight_layout()
+    RF._save(fig, "gg", "errors_l2_h1_paper"); plt.close(fig)
     # (2) paired: GG against NB FiLM on the same held-out classes
     if have:
         fig, ax = plt.subplots(figsize=(5.2, 4.6))
