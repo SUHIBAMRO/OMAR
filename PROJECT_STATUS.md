@@ -28019,3 +28019,7 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
 - 2026-12-27 14:25 UTC Omar approved submitting GGH now (not waiting for NB). Given to him: the laptop upload command and
   ONE cluster command (go.sh install + unpack + 7 md5s + precheck, and bsub only if all pass; tested on all three
   branches in a fake home with a stand-in bsub). Waiting for his output (job id).
+- 2026-12-27 14:26 UTC GGH CLUSTER PRECHECK OK (Omar ran the check-only command on makalu47): 7 md5s right; train
+  classes 350, held-out 50, seen-eval 50, problems 0; nodes per sample median 7214, max 18231; pooled set ~12.2 GB;
+  ALL PRESENT; loss check on 20 real samples: H1 term vs no_zoo.fe_ops 4.7e-14, vs order-6 3.0e-5; GGH precheck ok.
+  Nothing submitted yet; bsub line given to Omar.
