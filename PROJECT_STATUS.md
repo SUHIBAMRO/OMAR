@@ -27973,3 +27973,10 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   modified): mem is unique (48000), so the a100 or the hname!=makalu85 check failed. Likely (not proven): nb 3735878 was
   resubmitted 24 Dec without a100 (original NB -R "span[hosts=1] rusage[mem=48000]"), so the guard rightly refused to add
   a100. Next: read-only look at the requirement lines, then the exact bmod.
+- 2026-12-27 13:40 READ-ONLY (Omar): nb 3735878 was submitted 24 Dec 16:53 with -R "select[hname!=makalu85] span[hosts=1]
+  rusage[mem=48000]" (NO a100; the guard was right to stop). Combined: select[((hname != makalu85) && (type == any)) &&
+  (ngpus>0)]. Note: bjobs -l continuation lines here are indented 26 spaces, not 21, so unwrap by deleting all spaces and
+  newlines (tr -d ' \n') instead. New guarded command (requires exactly that one Requested Resources string, else STOP):
+  bmod -R "select[hname!=makalu85 && hname!=makalu94] span[hosts=1] rusage[mem=48000]" 3735878, then after 10 s counts
+  'hname!=makalu94' in bjobs -l (must be > 0). Dry-run with stubs on output shaped like the real one (26-space wraps):
+  ok -> bmod with the right string; two different strings -> STOP; works under set -H; re-running is harmless (same string).
