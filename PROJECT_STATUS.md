@@ -27969,3 +27969,7 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   hname!=makalu94] span[hosts=1] rusage[mem=<same>]" 3735878). Dry-run with stub bjobs/bmod on 4 fake outputs (wrapped mem
   value; mixed 48000/32000 -> STOP; no exclusion -> STOP; no mem -> STOP) and under bash history expansion (set -H): all as
   intended. Running elements are not touched; VB has no pending elements.
+- 2026-12-27 13:04 guarded bmod for makalu94 printed "found: rusage[mem=48000" then "STOP: nothing changed" (nothing
+  modified): mem is unique (48000), so the a100 or the hname!=makalu85 check failed. Likely (not proven): nb 3735878 was
+  resubmitted 24 Dec without a100 (original NB -R "span[hosts=1] rusage[mem=48000]"), so the guard rightly refused to add
+  a100. Next: read-only look at the requirement lines, then the exact bmod.
