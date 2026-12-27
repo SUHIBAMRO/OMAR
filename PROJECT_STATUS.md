@@ -27954,3 +27954,11 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   with exit 3 and that host excluded for them (EXCLUDE(3)). No result is affected. Hypothesis (not proven): the GPUs that
   were free at 11:47 (makalu80:1, makalu81:1, makalu94:2, makalu100:4) are free because jobs fail there. Next: read-only
   grep of the 'PRECHECK FAILED on <host>' lines; if one host, propose bmod -R adding hname!=<host> (Omar's decision).
+- 2026-12-27 12:10 READ-ONLY (Omar): all 44 nb precheck failures are on makalu94 ("AssertionError: no CUDA device"), none
+  elsewhere. Reading: makalu94 GPU 2 (free at 11:47 while GPUs 0,1,3 ran jobs) is broken; LSF keeps offering it, the
+  precheck stops each element in seconds, exit 3 requeues it and EXCLUDE(3) bars makalu94 for that element. So it is
+  self-limiting: each of the ~138 pending elements fails there at most once (44 done), then the churn stops; no result is
+  affected. Decision: NO bmod (the exact current -R of 3735878 is not recorded here: original bsub had rusage[mem=48000],
+  the 24 Dec bmod added select[a100 && hname!=makalu85]; a wrong -R would need another round). EXPECT in later status
+  lines: nb PRECHECK_FAILED and Traceback (from .err) rising to at most about 140, all makalu94; this is not a failure.
+  Optional for Omar: tell the cluster admins that makalu94 GPU 2 shows no CUDA device (his decision; draft on request).
