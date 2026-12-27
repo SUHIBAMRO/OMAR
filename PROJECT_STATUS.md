@@ -27941,3 +27941,7 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   for our array, harmless). On 26 Dec nb ran only 4-5 elements under %8 because the GPUs were full, so the limit is not the
   only brake. Recommendation to Omar: %12 now (uses the ~3 free GPUs), not more (would only add waiting elements and take
   from other users). Command (his decision): bmod -J "%12" 3735878 && bjobs -A -w 3735878
+- 2026-12-27 ~11:55 Omar decided: raise NB above 12 ("I want my work to run"). Checked before proposing: every nb task writes
+  only its own classes' directories (nb_runs/<cls>, nb_runs/final/<cls>; 2 classes per task), so more concurrent tasks cannot
+  collide; per-user queue limit JL/U 288; disk 19 TB free. Proposed %30 (149 elements left; only ~3 suitable GPUs free now,
+  the rest start as GPUs free up). Command for Omar: bmod -J "%30" 3735878 && bjobs -A -w 3735878 (expect nb[18-200]%30).
