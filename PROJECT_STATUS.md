@@ -27948,3 +27948,9 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
 - 2026-12-27 11:55 DONE (Omar): bmod -J "%30" 3735878 accepted; bjobs -A -w: nb[18-200]%30, NJOBS 150 = 141 PEND + 8 RUN
   + 1 DONE (elements finished earlier are no longer listed by LSF; 141 + 8 = 149 left, consistent with ok=51 of 200).
   Next status check: how many RUN (expected to rise above 8 only as GPUs free up).
+- 2026-12-27 12:01 STATUS (Omar), 6 min after %30: nb RUN 8 -> 11, PEND 141 -> 138, ok 51. nb files 60 -> 80 and
+  PRECHECK_FAILED 1 -> 18 = Traceback 1 -> 18 (the tracebacks are the precheck's own assert, counted from .err): 17
+  elements were dispatched to a host where gmsh or CUDA is not usable, stopped by the precheck before any work, requeued
+  with exit 3 and that host excluded for them (EXCLUDE(3)). No result is affected. Hypothesis (not proven): the GPUs that
+  were free at 11:47 (makalu80:1, makalu81:1, makalu94:2, makalu100:4) are free because jobs fail there. Next: read-only
+  grep of the 'PRECHECK FAILED on <host>' lines; if one host, propose bmod -R adding hname!=<host> (Omar's decision).
