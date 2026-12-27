@@ -27962,3 +27962,10 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   the 24 Dec bmod added select[a100 && hname!=makalu85]; a wrong -R would need another round). EXPECT in later status
   lines: nb PRECHECK_FAILED and Traceback (from .err) rising to at most about 140, all makalu94; this is not a failure.
   Optional for Omar: tell the cluster admins that makalu94 GPU 2 shows no CUDA device (his decision; draft on request).
+- 2026-12-27 ~12:20 Omar: no contact with the admins; exclude the broken host. RULE extended: every new bsub/bmod excludes
+  BOTH makalu85 and makalu94 (select[... && hname!=makalu85 && hname!=makalu94]). Guarded one-line command for nb 3735878
+  (reads bjobs -l, unwraps the 21-space continuation lines, requires exactly one rusage[mem=48000|32000] value, the existing
+  hname!=makalu85 and a100, else prints "STOP: nothing changed"; then bmod -R "select[a100 && hname!=makalu85 &&
+  hname!=makalu94] span[hosts=1] rusage[mem=<same>]" 3735878). Dry-run with stub bjobs/bmod on 4 fake outputs (wrapped mem
+  value; mixed 48000/32000 -> STOP; no exclusion -> STOP; no mem -> STOP) and under bash history expansion (set -H): all as
+  intended. Running elements are not touched; VB has no pending elements.
