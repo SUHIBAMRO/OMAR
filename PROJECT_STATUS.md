@@ -27923,3 +27923,14 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
     errors_l2_h1, paired_vs_nb, training, gpu_utilisation, posthoc_h1_noise, posthoc_maps}.
   * .git/info/exclude lines for mf_runs/al_runs removed (both committed). NEXT: paper + audit + report doc for AL and GG
     (GG marked interim), then reply to Omar.
+- 2026-12-27 ~11:00 PAPER + REPORT for AL and GG (commit c4d820aa + this one):
+  * Paper: paragraphs "Choosing the samples to label (round AL)" and "One operator for many geometries (round GG)" after MF,
+    fig:al (figures/al_curves.pdf = al/learning_curves_grid) and fig:gg (figures/gg_errors.pdf = gg/errors_l2_h1_paper),
+    discussion sentences, limitations ("except the pooled operator of round GG"), table rows AL 4/4/0/0 and GG* 5/3/2/0 with
+    the note "GG1, GG3 and GG4 are interim", totals 190/128/58/4 (31 % refuted unchanged). POST HOC in the paper: AL
+    selection cost (300 Newton steps per run = 9-64 labels, 0.2-1.6x the 40 labels; random curves -15..+8 % from 40 to 50
+    labels, so no claim at equal total cost) and GG H1 analysis. 53 pages, 0 errors; audit_numbers.py 266/266.
+  * Report doc rev 201: AL and GG items after MF, heading "(..., MF, AL, GG)", "Twelve rounds ... 59 ...; 41", summary
+    sentences + "41 of 59", totals "214 ... 145 ... 65", NB status 107 classes, 9 table rows (GG rows marked interim).
+    report_agent_rounds_check.py 217/217 (AL, GG, totals, NB 107 via ap_score_interim.json regenerated: 107 < 150, no verdicts).
+  * TO DO when NB finishes: re-score GG (round_gg score), update GG1/GG3/GG4 in paper/report (remove "interim"), AP final.

@@ -61,9 +61,16 @@ def claims():
     nb_, cb_ = len(bsa["hypotheses"]), sum(v["prediction_confirmed"] for v in bsa["hypotheses"].values())
     inc = sum(v["verdict"] == "INCONCLUSIVE" for f in [lp, bsa, mfs] + nqt for v in f["hypotheses"].values())
     add("LP/BSA/NC/QC/TS/MF inconclusive", 0, inc)
-    add("report total registered (150 + new)", 205, 150 + n10 + nb_)
-    add("report total confirmed (100 + new)", 138, 100 + c10 + cb_)
-    add("report total refuted (46 + new)", 63, 46 + (n10 - c10) + (nb_ - cb_))
+    # 27 Dec, 11:00 UTC: rounds AL and GG (GG1, GG3, GG4 interim) added to the same list (twelve rounds)
+    als, ggs = J("al_score.json"), J("gg_score.json")
+    n12 = n10 + len(als["hypotheses"]) + len(ggs["hypotheses"])
+    c12 = c10 + sum(v["prediction_confirmed"] for f in (als, ggs) for v in f["hypotheses"].values())
+    add("twelve rounds: predictions registered", 59, n12)
+    add("twelve rounds: predictions confirmed", 41, c12)
+    add("AL/GG inconclusive", 0, sum(v["verdict"] == "INCONCLUSIVE" for f in (als, ggs) for v in f["hypotheses"].values()))
+    add("report total registered (150 + new)", 214, 150 + n12 + nb_)
+    add("report total confirmed (100 + new)", 145, 100 + c12 + cb_)
+    add("report total refuted (46 + new)", 65, 46 + (n12 - c12) + (nb_ - cb_))
     # CB
     add("CB scored predictions", 109, cb["n_scored"])
     add("CB Brier certain", 0.367, cb["scores"]["certain"]["brier"], 3)
@@ -287,8 +294,56 @@ def claims():
     add("MF label error low (%)", 0.04, min(le), 2, True); add("MF label error high (%)", 0.25, max(le), 2, True)
     r = [P["operator_over_label_error"][c]["operator_L8_over_label_rel_L2"] for c in C]
     add("MF operator/label low", 4.5, min(r), 1); add("MF operator/label high", 49, max(r), 0)
+    # AL (item, summary bullet, table rows); the cost comparison is post hoc
+    import os as _os
+    AC = ("B_nh_cook", "D_nh_two_holes", "E_nh_square_hole", "F_nh_notched_bar", "G_nh_stepped_plate", "H_nh_beam_hole")
+    am, cv = als["summary"], als["summary"]["curves"]
+    add("AL confirmed", 4, sum(v["prediction_confirmed"] for v in als["hypotheses"].values()))
+    add("AL cert < random at 50 (classes) = table AL1", 6, am["cert_vs_random_at50"])
+    add("AL cert < random over the curve (classes) = table AL2", 6, am["cert_vs_random_auc"])
+    add("AL cert < ensemble at 50 (classes) = table AL3", 6, am["cert_vs_ensemble_at50"])
+    add("AL cert@30 <= random@50 (classes) = table AL4", 2, am["cert30_le_random50"])
+    rat = [cv[f"{c}|certificate"][-1] / cv[f"{c}|random"][-1] for c in AC]
+    add("AL gain low (%)", 4, 1 - max(rat), 0, True); add("AL gain high (%)", 26, 1 - min(rat), 0, True)
+    add("AL gain median (%) (item and summary)", 9, 1 - float(np.median(rat)), 0, True)
+    eq = []
+    for c in AC:
+        x = np.mean([sum(e.get("certificate_seconds", 0) for e in J(_os.path.join("al_runs", c, f"certificate_seed{sd}.json"))["history"])
+                     for sd in (0, 1)])
+        eq.append(x / float(np.median(np.load(_os.path.join(HERE, "no_runs", c, "train.npz"))["seconds"])))
+    add("AL scoring = labels low", 9, min(eq), 0); add("AL scoring = labels high", 64, max(eq), 0)
+    add("AL scoring / 40 labels low", 0.2, min(eq) / 40, 1); add("AL scoring / 40 labels high", 1.6, max(eq) / 40, 1)
+    # GG (item, summary bullet, table rows); GG1, GG3, GG4 interim
+    gm, gp = ggs["summary"], J("gg_posthoc.json")
+    add("GG confirmed", 3, sum(v["prediction_confirmed"] for v in ggs["hypotheses"].values()))
+    from omar_pfem.verification_agent import round_gg as _G
+    add("GG classes trained on", 350, len(_G.class_lists()[0]))
+    add("GG samples", 21000, gm["pretrain"]["n_samples"])
+    add("GG pretraining hours", 1.7, gm["pretrain"]["train_seconds"] / 3600, 1)
+    add("GG zero-shot median (%)", 1.34, gm["zeroshot_median"], 2, True)
+    add("GG fine-tuned median (%)", 0.41, gm["finetune_median"], 2, True)
+    add("GG scratch median (%)", 3.0, gm["scratch_median"], 1, True)
+    add("GG fine-tune seconds", 72, gp["stages"]["finetune"]["median_train_seconds"], 0)
+    add("GG fine-tune beats scratch (of 50) = table GG2", 50, round(gm["finetune_beats_scratch_share"] * 50))
+    add("GG NB FiLM training seconds (about)", 990, round(gp["nb_same_held_classes"]["transolver_film"]["median_train_seconds"], -1))
+    add("GG NB FiLM median on held-out (%)", 0.16, gm["nb_film_n100_median_held"], 2, True)
+    add("GG held-out classes with NB", 18, gm["n_held_with_nb"])
+    add("GG fine-tuned beats NB (classes) = table GG3", 2, round(gm["finetune_beats_nb_film_share"] * gm["n_held_with_nb"]))
+    add("GG seen beats NB (classes) = table GG4", 0, round(gm["seen_beats_nb_film_share"] * gm["n_seen_with_nb"]))
+    add("GG seen classes with NB = table GG4", 5, gm["n_seen_with_nb"])
+    add("GG zero-shot / seen = table GG5", 1.55, gm["zeroshot_median"] / gm["seen_median"], 2)
+    h1 = [gp["stages"][k]["median_rel_H1"] for k in ("seen", "zeroshot", "finetune", "scratch")]
+    add("GG H1 low (%)", 28, min(h1), 0, True); add("GG H1 high (%)", 43, max(h1), 0, True)
+    add("GG NB FiLM H1 (%)", 0.55, gp["nb_same_held_classes"]["transolver_film"]["median_rel_H1"], 2, True)
+    ps = gp["probe_summary"]
+    add("GG noise removal halves H1 (factor 1.8-2.3 -> printed 2)", 2, ps["H1_drop_factor_median"], 0)
+    add("GG smallest quarter area at most (%)", 5, ps["smallest_quarter_area_share_max"], upper=True, pct=True)
+    add("GG smallest quarter H1^2 share low (%)", 28, ps["smallest_quarter_H1sq_share_range"][0], 0, True)
+    add("GG smallest quarter H1^2 share high (%)", 65, ps["smallest_quarter_H1sq_share_range"][1], 0, True)
+    add("GG fine-tuned / NB on the same classes (summary)", 2.6,
+        gp["gg_on_classes_with_nb"]["finetune_median_rel_L2"] / gm["nb_film_n100_median_held"], 1)
     # open points (27 Dec): NB operator training progress at the last fetch
-    add("NB DeepONet n=1000 classes at the last fetch", 95, J("ap_score_interim.json")["results"]["deeponet_n1000"]["n_classes"])
+    add("NB DeepONet n=1000 classes at the last fetch", 107, J("ap_score_interim.json")["results"]["deeponet_n1000"]["n_classes"])
     return [x for x in out if x]
 
 
