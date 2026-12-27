@@ -1,0 +1,61 @@
+{
+ "round": "GGH",
+ "frozen_utc": "2026-12-27T14:17:13Z",
+ "question": "Does an H1 term in the training loss make round GG's pooled operator (one Transolver-FiLM for 350 generated geometries) accurate in the displacement gradient, without losing displacement accuracy?",
+ "design": {
+  "identical_to_round_GG": "classes (350 train, 50 held-out, 50 seen; round_gg.class_lists), samples (60 per class for pretraining, 100 for fine-tuning / scratch, 200 test), model and configuration (round_gg.CFG), optimiser, schedule, epochs (30 / 100), learning rates (1e-3 / fine-tune 3e-4), seeds, batch order (round_gg.perm_slice), evaluation (round_gg.evaluate: exact relative L2 and H1, order-6 quadrature)",
+  "only_change": "training loss of every stage = relative L2 with round GG's nodal area weights + relative H1 seminorm (order-2 quadrature, isoparametric P2 gradients of no_zoo.fe_ops, formed per batch); round NB's per-class operators use the same sum (no_zoo loss l2h1)",
+  "added": "the three held-out probe classes of round_gg_posthoc (X748, X107, X992: lowest, median, highest GG zero-shot L2): their GGH fine-tuned models are stored, and GG's fine-tuning is repeated for them with round GG's own code (models stored; reproducibility against gg_runs/finetune recorded, not a hypothesis). Locally after the fetch (round_ggh probe): the probe samples predicted by the four models, L2, H1 and von Mises error.",
+  "loss_check": "precheck and run STOP unless the loss's H1 term equals no_zoo.fe_ops at the same order to 1e-6 and the order-6 evaluation to 5 % on real samples (smoke: 1.1e-12 and 3.9e-5)",
+  "reproducibility": "GG is bitwise reproducible on the CPU; GGH is not (the backward pass of the element gather accumulates in varying order): identical CPU smoke runs differ by up to 1.1e-7 relative in the test errors (four runs); on the GPU the GG fine-tune repeat of the probe stage records the size of such differences"
+ },
+ "reference_numbers_round_GG": {
+  "finetune_median_rel_H1": 0.27657218493328617,
+  "zeroshot_median_rel_H1": 0.3761432774306524,
+  "finetune_median_rel_L2": 0.004086643612638247,
+  "seen_median_rel_H1": 0.3838344205140341,
+  "nb_film_n100_median_rel_H1_held": 0.005521762794232927,
+  "nb_film_n_held_classes": 18,
+  "source": "gg_posthoc.json (stages) and round GG's result files"
+ },
+ "hypotheses": {
+  "GGH1": {
+   "statement": "median fine-tuned H1 error of GGH (50 held-out classes) <= 0.5 x round GG's",
+   "prediction": true,
+   "p": 0.85
+  },
+  "GGH2": {
+   "statement": "median zero-shot H1 error of GGH (50 held-out classes) <= 0.5 x round GG's",
+   "prediction": true,
+   "p": 0.7
+  },
+  "GGH3": {
+   "statement": "median fine-tuned L2 error of GGH <= 1.2 x round GG's (no loss of displacement accuracy)",
+   "prediction": true,
+   "p": 0.8
+  },
+  "GGH4": {
+   "statement": "fine-tuning beats training from scratch (L2) in >= 70 % of the 50 held-out classes",
+   "prediction": true,
+   "p": 0.9
+  },
+  "GGH5": {
+   "statement": "on the held-out classes with a round-NB result at scoring time, the median fine-tuned H1 error of GGH is > 5 x the median H1 error of round NB's per-class Transolver-FiLM (n = 100, L2 + H1 loss, 400 epochs): the per-class operators stay clearly better in the gradient",
+   "prediction": true,
+   "p": 0.6
+  }
+ },
+ "scoring": "python -m omar_pfem.verification_agent.round_ggh score; STOP if any stage result of GGH or GG is missing, the probe stage is missing, or the pretraining differs from GG's in samples, epochs or configuration. GGH5 is interim while round NB is incomplete (number of classes recorded), as GG1/GG3/GG4.",
+ "expectations": "per-class operators with L2 + H1 against L2 only (round PH, 4 classes B, D, F, G): Transolver-FiLM H1 lower 8.6-16.4x and L2 lower 1.4-2.3x; DeepONet H1 lower 3.2-6.4x, L2 lower 1.3-1.5x. GG fine-tuned H1 0.28 against NB FiLM 0.0055 (50x): a 10x reduction would leave GGH about 5x above NB (GGH5 near its threshold, hence p 0.6). Cost: the H1 term adds about 1-6 ms CPU per sample per step (operators); expected pretraining 2-4 h against GG's 1.7 h.",
+ "seen_before_freezing": [
+  "all round GG results and gg_posthoc.json (H1 error = node-to-node noise on the smallest elements)",
+  "round PH and V4 L2 against L2 + H1 results",
+  "GGH smoke runs on the hand-made classes B-H (tiny budgets, CPU)",
+  "the probe step on the real probe samples with GG's weights standing in for GGH's (GG zero-shot reproduced exactly)"
+ ],
+ "code_sha256": {
+  "round_ggh.py": "b627984911d0101aae6f28be13cd23e768db912735ec9307c10a002a76fe2af0",
+  "round_gg.py": "47101999144eef941830c6a10c49a0858beb231c9427aeb95b19742e188dcedb",
+  "ggh_job.sh": "f1ef5052462a55463841566a3d2ce638c478190c7fb898d40ab441cde3d05032"
+ }
+}
