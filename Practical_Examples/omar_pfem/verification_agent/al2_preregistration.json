@@ -1,0 +1,44 @@
+{
+ "round": "AL2",
+ "frozen_utc": "2026-12-27T13:31:46Z",
+ "purpose": "Follow-up of round AL: does certificate-driven active learning pay at equal total cost (labels plus candidate scoring), and does scoring only 20 random candidates per acquisition keep the gain at a fraction of the cost? Also: the label/candidate time ratio above which the selection pays.",
+ "code": {
+  "round_al2.py_sha256": "544305731ab14a49a186adb416ba52a8a00a58b1f0366db6360251d5871880d3",
+  "round_al.py_sha256": "8de7c7e1a368fc611e38b5f06c4d960a4cd8318188735c982c8a68f51c40fae5",
+  "round_ce.py_sha256": "141adc17ebe1112981e4b4d81b2c33aa818452249618301f4bd62801d7883fd0",
+  "round_ncqc.py_sha256": "dde5af8f2baee52e0dcf8bfc32a3096d69b5b38e795b660ef4a4e3db961ff61e"
+ },
+ "protocol": "round_al2.py docstring. Classes B, D, E, F, G, H (round AL); pool = the stored training samples (100; E 98), test = 25 test samples; CPU DeepONet of round CE, 4000 steps per training, retrained from scratch after each acquisition; start 10 random labels (same draws as round AL); seeds 0-3. random90: 8 acquisitions of 10 (to 90 labels). certificate: whole pool, 4 acquisitions (seeds 0, 1 = round AL's stored runs; 2, 3 new). certsub: 20 random candidates per acquisition scored, the 10 largest eta taken (80 certificates per run). Curves = mean over the 4 seeds of the mean test rel_L2. Costs (primary): calibrate, 1 process, idle machine (load average <= 1.5), 8 training samples per class: label = reference re-solve on the stored level, candidate = certificate of the seed-0 10-label model's prediction; medians. n_eq = 50 + N_candidates x t_cand / t_label; random error at n_eq by log-log interpolation, capped at 90 labels (favours the certificate). Secondary (reported only): in-run certificate time (4 processes) with round NC/QC's label times.",
+ "seen_before_freezing": "Round AL's results and post-hoc cost (paper): certificate < random at 50 labels in 6/6 (median 9 %), scoring 300 candidates = 59-518 s per run; local re-timed reference solves of round NC/QC (median 1.8-21.8 s per class). Determinism: one training of class G seed 0 (10 labels, 4000 steps) reproduced round AL's first point exactly (rel diff 0); round AL's three strategies share the first point in 12/12 (class, seed). Smoke test through the exact entry point in an isolated copy of the tree (python -m omar_pfem.verification_agent.round_al2 run --workers 4 --classes G_nh_stepped_plate D_nh_two_holes --steps 40), 27 Dec 13:04-13:21 UTC: 20/20 runs in 1007 s; first points identical across strategies for seeds 2, 3; certsub scored 20 candidates per acquisition, certificate 90/80/70/60; in-run certificate time of class D 258 s per run (0.86 s per candidate, 4 processes) against 166 s in round AL, which is why the primary cost basis is a single-process calibration; a second run did no work. calibrate on class G in the copy (4000-step model): label 1.97 s, candidate 0.26 s (median of 8), re-solve equal to the stored label (max rel diff 7.5e-16). score on the partial data stops ('STOP: 40 runs missing'); on FAKE complete data (synthetic curves) it ran through every line including json.dump, the steps guard and the paired-start guard stop as intended, and round_figures al2 drew all three figures. No real AL2 result had been produced before freezing (smoke runs used 40 steps and were discarded).",
+ "expectations_not_scored": "With label/candidate time ratios of about 4-13 (round AL in-run times and NC/QC labels), n_eq is about 74-136 labels for the whole pool and 56-73 for 20 candidates.",
+ "probabilities": "each prediction carries the probability (0.5-1) that it is confirmed (round CB)",
+ "scoring": "round_al2.py score; requires the 60 new runs (random90 and certsub, seeds 0-3; certificate seeds 2, 3) plus round AL's 12 stored certificate runs (seeds 0, 1), and the calibration of all 6 classes; otherwise STOP. Also stops if a run was not trained with 4000 steps or if the three strategies of a seed do not share the start labels and first model.",
+ "hypotheses": {
+  "AL5": {
+   "statement": "With four seeds, whole-pool certificate acquisition has a lower test rel_L2 at 50 labels than random acquisition in at least 4 of the 6 classes.",
+   "prediction": true,
+   "p": 0.85
+  },
+  "AL6": {
+   "statement": "Certificate acquisition that scores only 20 random candidates per acquisition has a lower test rel_L2 at 50 labels than random acquisition in at least 4 of the 6 classes.",
+   "prediction": true,
+   "p": 0.6
+  },
+  "AL7": {
+   "statement": "At equal total cost (labels plus candidate scoring, calibrated single-process times), whole-pool certificate acquisition with 50 labels is at least as accurate as random acquisition in at least 3 of the 6 classes.",
+   "prediction": false,
+   "p": 0.7
+  },
+  "AL8": {
+   "statement": "At equal total cost, certificate acquisition with 20 candidates per acquisition and 50 labels is at least as accurate as random acquisition in at least 3 of the 6 classes.",
+   "prediction": false,
+   "p": 0.6
+  },
+  "AL9": {
+   "statement": "Scoring 20 candidates instead of the whole pool costs at most 5 % accuracy: at 50 labels its error is at most 1.05 times that of whole-pool certificate acquisition in at least 4 of the 6 classes.",
+   "prediction": true,
+   "p": 0.55
+  }
+ },
+ "amendments": []
+}

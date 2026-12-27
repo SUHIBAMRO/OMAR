@@ -6,6 +6,7 @@
     python -m omar_pfem.verification_agent.round_figures ar      # admissibility repair: before/after
     python -m omar_pfem.verification_agent.round_figures gpu <csv> ...   # GPU utilisation logs (nvidia-smi)
     python -m omar_pfem.verification_agent.round_figures nc|qc|ts|ap|mf|al|gg   # 26 Dec (round_agent2_figures)
+    python -m omar_pfem.verification_agent.round_figures al2                    # 27 Dec (round_agent3_figures)
     python -m omar_pfem.verification_agent.round_figures all
 
 Output: figures/<round>/<name>.png (150 dpi) and .pdf. Nothing is recomputed except where a docstring says so.
@@ -378,6 +379,9 @@ def main(argv):
     if what in ("nc", "qc", "ts", "ap", "mf", "al", "gg", "lpp", "ncr"):  # 26 Dec: second set (round_agent2_figures)
         from omar_pfem.verification_agent import round_agent2_figures as RG2
         RG2.main(what)
+    if what in ("al2",):                                            # 27 Dec: third set (round_agent3_figures)
+        from omar_pfem.verification_agent import round_agent3_figures as RG3
+        RG3.main(what)
 
 
 if __name__ == "__main__":

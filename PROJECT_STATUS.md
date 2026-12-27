@@ -27985,3 +27985,13 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   Combined). nb now: limit %30, makalu85 and makalu94 excluded. nb PRECHECK_FAILED should stop rising (stays at the count
   reached before 13:45). RULE: every new bsub/bmod excludes makalu85 AND makalu94.
 - 2026-12-27 12:53 UTC: reminder set for the 3-hour cluster check (scheduled task trig_01G1wrZBWR9TnKatE4b1CEBA, fires 15:54 UTC = 16:54 cluster time).
+- 2026-12-27 13:31 UTC ROUND AL2 PRE-REGISTERED (al2_preregistration.json, round_al2.py sha256 544305731ab1...): active
+  learning at equal total cost. random90 (to 90 labels), certsub (20 random candidates scored per acquisition), certificate
+  seeds 2, 3 (seeds 0, 1 reused from al_runs); seeds 0-3; 60 new runs, ~4-5 h with 4 workers. Primary cost basis = single-
+  process calibration on an idle machine (python -m ... round_al2 calibrate, AFTER the runs: 8 label re-solves + 8
+  certificates per class). Hypotheses AL5-AL9 (T 0.85, T 0.6, F 0.7, F 0.6, T 0.55). Smoke (isolated copy, 40 steps,
+  G+D, 20/20 runs), resumability, calibration on G, score + figures on FAKE complete data, steps guard and paired-start guard
+  all exercised before freezing. Found on the way: class E has 98 training samples (paper's AL text says "the 300 Newton
+  steps" per run; for E it is 292 -> fix wording when AL2 goes into the paper). New files: round_al2.py,
+  round_agent3_figures.py (round_figures al2; round_figures.py gained one dispatch branch, AL figures byte-identical).
+  NEXT: run (detached, log scratchpad/al2_run.log) -> calibrate -> score -> round_figures al2 -> paper/report/checks.
