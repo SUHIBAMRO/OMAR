@@ -27984,3 +27984,4 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   3735878 accepted; check 274 occurrences of hname!=makalu94 in bjobs -l (about 2 per pending element: changes-to line and
   Combined). nb now: limit %30, makalu85 and makalu94 excluded. nb PRECHECK_FAILED should stop rising (stays at the count
   reached before 13:45). RULE: every new bsub/bmod excludes makalu85 AND makalu94.
+- 2026-12-27 12:53 UTC: reminder set for the 3-hour cluster check (scheduled task trig_01G1wrZBWR9TnKatE4b1CEBA, fires 15:54 UTC = 16:54 cluster time).
