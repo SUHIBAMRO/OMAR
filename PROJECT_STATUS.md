@@ -28016,3 +28016,6 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   the guide, excludes makalu85 + makalu94).
 - 2026-12-27 14:20 UTC AL2 running (60 runs, 4 workers, started 13:32); no run finished yet, as expected: the first 4
   are class E random90 (9 trainings x ~7 min). Estimated end ~19:00 UTC from round AL's timings.
+- 2026-12-27 14:25 UTC Omar approved submitting GGH now (not waiting for NB). Given to him: the laptop upload command and
+  ONE cluster command (go.sh install + unpack + 7 md5s + precheck, and bsub only if all pass; tested on all three
+  branches in a fake home with a stand-in bsub). Waiting for his output (job id).
