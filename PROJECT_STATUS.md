@@ -27934,3 +27934,10 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
     sentences + "41 of 59", totals "214 ... 145 ... 65", NB status 107 classes, 9 table rows (GG rows marked interim).
     report_agent_rounds_check.py 217/217 (AL, GG, totals, NB 107 via ap_score_interim.json regenerated: 107 < 150, no verdicts).
   * TO DO when NB finishes: re-score GG (round_gg score), update GG1/GG3/GG4 in paper/report (remove "interim"), AP final.
+- 2026-12-27 11:47 READ-ONLY GPU CHECK (Omar: "can we go above 12?"): BatchGPU 1160 jobs, 952 PEND, 208 RUN; JL/U = 288
+  (per-user limit, not binding). Large GPU hosts (makalu80-100, 52 GPUs; makalu86 4 free but closed by the admins): only
+  makalu80:1, makalu81:1, makalu94:2 free (+ makalu100:4, other type). We hold 11 (nb 8 + vb 3), about a quarter of the usable
+  large GPUs. makalu87 GPU 0 shows NJOBS 142 = 1 RUN + 141 RSV (= exactly nb's 141 pending elements; probably LSF reserving
+  for our array, harmless). On 26 Dec nb ran only 4-5 elements under %8 because the GPUs were full, so the limit is not the
+  only brake. Recommendation to Omar: %12 now (uses the ~3 free GPUs), not more (would only add waiting elements and take
+  from other users). Command (his decision): bmod -J "%12" 3735878 && bjobs -A -w 3735878
