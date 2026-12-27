@@ -1,4 +1,4 @@
-"""Check of every number in the report section "Checks of the agent's own methods" (26 Dec 2026; LP and BSA 27 Dec; NC, QC, TS 27 Dec).
+"""Check of every number in the report section "Checks of the agent's own methods" (26 Dec 2026; LP and BSA 27 Dec; NC, QC, TS 27 Dec; MF 27 Dec).
 
 The report (Claude Doc for Professor Rabczuk, Section 4, the summary bullet and the predictions table) prints the
 numbers below. Each is recomputed here from the stored score and result files and compared with the printed value
@@ -52,14 +52,18 @@ def claims():
     nqt = [J(f) for f in ("nc_score.json", "qc_score.json", "ts_score.json")]
     n9 = n6 + sum(len(f["hypotheses"]) for f in nqt)
     c9 = c6 + sum(v["prediction_confirmed"] for f in nqt for v in f["hypotheses"].values())
-    add("nine rounds: predictions registered", 45, n9)
-    add("nine rounds: predictions confirmed", 33, c9)
+    # 27 Dec, 01:30 UTC: round MF added to the same list (ten rounds)
+    mfs = J("mf_score.json")
+    n10 = n9 + len(mfs["hypotheses"])
+    c10 = c9 + sum(v["prediction_confirmed"] for v in mfs["hypotheses"].values())
+    add("ten rounds: predictions registered", 50, n10)
+    add("ten rounds: predictions confirmed", 34, c10)
     nb_, cb_ = len(bsa["hypotheses"]), sum(v["prediction_confirmed"] for v in bsa["hypotheses"].values())
-    inc = sum(v["verdict"] == "INCONCLUSIVE" for f in [lp, bsa] + nqt for v in f["hypotheses"].values())
-    add("LP/BSA/NC/QC/TS inconclusive", 0, inc)
-    add("report total registered (150 + new)", 200, 150 + n9 + nb_)
-    add("report total confirmed (100 + new)", 137, 100 + c9 + cb_)
-    add("report total refuted (46 + new)", 59, 46 + (n9 - c9) + (nb_ - cb_))
+    inc = sum(v["verdict"] == "INCONCLUSIVE" for f in [lp, bsa, mfs] + nqt for v in f["hypotheses"].values())
+    add("LP/BSA/NC/QC/TS/MF inconclusive", 0, inc)
+    add("report total registered (150 + new)", 205, 150 + n10 + nb_)
+    add("report total confirmed (100 + new)", 138, 100 + c10 + cb_)
+    add("report total refuted (46 + new)", 63, 46 + (n10 - c10) + (nb_ - cb_))
     # CB
     add("CB scored predictions", 109, cb["n_scored"])
     add("CB Brier certain", 0.367, cb["scores"]["certain"]["brier"], 3)
@@ -262,6 +266,27 @@ def claims():
     add("summary QC within factor 2 (%)", 85, w, 0, True)
     add("summary TS factor low", 11, c1["cost_mean_s"] / c1["oracle_fem_mean_s"], 0)
     add("summary TS factor high", 14, c3["cost_mean_s"] / c3["oracle_fem_mean_s"], 0)
+    # MF (item, summary bullet, table rows)
+    ms, P = mfs["summary"], J("mf_posthoc.json"); T = ms["table"]; C = sorted(ms["k"])
+    kr = [ms["k_ratio"][c] for c in C]; k = [ms["k"][c] for c in C]
+    add("MF level-8 cost low (%)", 7, min(kr), 0, True); add("MF level-8 cost high (%)", 36, max(kr), 0, True)
+    add("MF k low", 7, min(k)); add("MF k high", 36, max(k))
+    add("MF summary cost low (%)", 7, min(kr), 0, True); add("MF summary cost high (%)", 36, max(kr), 0, True)
+    l8 = [T[f"{c}|L8"]["rel_L2"] for c in C]; fk = [T[f"{c}|Fk"]["rel_L2"] for c in C]
+    add("MF L8 displacement low (%)", 1.0, min(l8), 1, True); add("MF L8 displacement high (%)", 2.6, max(l8), 1, True)
+    add("MF Fk displacement low (%)", 3.0, min(fk), 1, True); add("MF Fk displacement high (%)", 12.6, max(fk), 1, True)
+    add("MF L8 beats Fk (classes) = table MF3", 6, ms["L8_vs_Fk_L2"])
+    add("MF fine-tuned lost to cost-matched at 25 (classes won)", 0, ms["MF25_vs_F25k_L2"])
+    add("MF fine-tuned lost to cost-matched at 50 (classes won)", 0, ms["MF50_vs_F50k_L2"])
+    add("MF stress MF25 < F25k (classes) = table MF4", 2, ms["MF25_vs_F25k_stress"])
+    add("MF MF25 < F25 (classes) = table MF5", 4, ms["MF25_vs_F25_L2"])
+    add("MF confirmed", 1, sum(v["prediction_confirmed"] for v in mfs["hypotheses"].values()))
+    add("MF post hoc L8 < MF25", 6, P["counts_rel_L2"]["L8<MF25"]); add("MF post hoc L8 < MF50", 6, P["counts_rel_L2"]["L8<MF50"])
+    add("MF post hoc L8 < F50k", 4, P["counts_rel_L2"]["L8<F50k"])
+    le = [P["level8_label_error"][c]["rel_L2_mean"] for c in C]
+    add("MF label error low (%)", 0.04, min(le), 2, True); add("MF label error high (%)", 0.25, max(le), 2, True)
+    r = [P["operator_over_label_error"][c]["operator_L8_over_label_rel_L2"] for c in C]
+    add("MF operator/label low", 4.5, min(r), 1); add("MF operator/label high", 49, max(r), 0)
     # open points (27 Dec): NB operator training progress at the last fetch
     add("NB DeepONet n=1000 classes at the last fetch", 95, J("ap_score_interim.json")["results"]["deeponet_n1000"]["n_classes"])
     return [x for x in out if x]

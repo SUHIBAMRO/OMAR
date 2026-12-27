@@ -27867,3 +27867,24 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   (+ check script), PROJECT_STATUS. GG/NB/VB/AP from Omar's cluster command (expected md5 7b0fdfb7...).
 * NOTE: while the runs write files, mf_runs/ and al_runs/ are listed in .git/info/exclude (local only); when complete,
   commit them with `git add -f .../mf_runs .../al_runs` and remove the three lines from .git/info/exclude.
+
+### 27 Dec 2026, 01:28-01:40 UTC — MF complete and scored; paper + report; AL running
+* MF run COMPLETE locally: 96/96 runs in 5560 s (first pass); the pipeline's second pass found nothing missing; AL started
+  01:28 UTC (pipeline status scratchpad/mfal_status.txt). mf_runs committed with git add -f (96 json + 96 pred npz, 122 MB).
+* MF SCORED (mf_score.json): 1 of 5 confirmed. MF3 TRUE (L8 beats Fk in 6/6: displacement 1.0-2.6% vs 3.0-12.6%);
+  MF1 REFUTED (MF25 < F25k in 0/6), MF2 REFUTED (MF50 < F50k 0/6), MF4 REFUTED (stress 2/6), MF5 REFUTED (MF25 < F25 4/6).
+  k = 12/29/7/9/36/10 (B/D/E/F/G/H), level-8 solve = 7-36% of a reference solve.
+* POST HOC (round_mf_posthoc.py -> mf_posthoc.json, written after the score): L8 < MF25 and < MF50 in 6/6, L8 < F25k 5/6,
+  < F50 5/6, < F50k 4/6. Level-8 label error vs reference (25 test samples, qoi_fem_coarse_exact.json): displacement
+  0.04-0.25%, stress 1.2-3.4%; the L8 operator's error is 4.5-49x (displacement) and 15-26x (stress) larger, i.e. the
+  operator, not the label, sets the error. Final training losses are close to the test errors (optimisation-limited).
+* Figures (looked at): figures/mf/configs (6 classes x 2 measures), configs_displacement (paper, 2x3), 
+  label_vs_operator_error (post hoc; title ratios computed from the json).
+* Paper (f4c8d036): MF paragraph after TS, fig:mf + fig:mflabel, discussion sentence, table row MF 5/1/4/0, totals
+  181/121/56/4 (31% refuted), refs Lu et al. PRR 4 (2022) 023210 + Howard et al. JCP 493 (2023) 112462 (searched).
+  audit_numbers.py mf() -> 246/246. 50 pages, 0 errors.
+* Report (Claude Doc fc97ff9f, rev 195): MF list item after TS; header "Ten rounds ... 50 ... 34"; summary bullet ", MF"
+  + sentence + "34 of 50"; predictions 205/138/63/4; 5 table rows. report_agent_rounds_check.py -> 178/178.
+* NEXT: AL finishes (~2-2.5 h; 1/36 after 466 s) -> round_al score + round_figures al (look) + paper/report/checks.
+  mf_runs/al_runs still in .git/info/exclude (remove the lines after AL is committed). GG/NB/VB/AP from Omar's cluster
+  command (expected md5 7b0fdfb7...).
