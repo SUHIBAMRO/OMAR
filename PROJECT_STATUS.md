@@ -27945,3 +27945,6 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   only its own classes' directories (nb_runs/<cls>, nb_runs/final/<cls>; 2 classes per task), so more concurrent tasks cannot
   collide; per-user queue limit JL/U 288; disk 19 TB free. Proposed %30 (149 elements left; only ~3 suitable GPUs free now,
   the rest start as GPUs free up). Command for Omar: bmod -J "%30" 3735878 && bjobs -A -w 3735878 (expect nb[18-200]%30).
+- 2026-12-27 11:55 DONE (Omar): bmod -J "%30" 3735878 accepted; bjobs -A -w: nb[18-200]%30, NJOBS 150 = 141 PEND + 8 RUN
+  + 1 DONE (elements finished earlier are no longer listed by LSF; 141 + 8 = 149 left, consistent with ok=51 of 200).
+  Next status check: how many RUN (expected to rise above 8 only as GPUs free up).
