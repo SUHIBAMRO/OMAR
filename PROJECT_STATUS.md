@@ -27980,3 +27980,7 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   bmod -R "select[hname!=makalu85 && hname!=makalu94] span[hosts=1] rusage[mem=48000]" 3735878, then after 10 s counts
   'hname!=makalu94' in bjobs -l (must be > 0). Dry-run with stubs on output shaped like the real one (26-space wraps):
   ok -> bmod with the right string; two different strings -> STOP; works under set -H; re-running is harmless (same string).
+- 2026-12-27 13:45 DONE (Omar): bmod -R "select[hname!=makalu85 && hname!=makalu94] span[hosts=1] rusage[mem=48000]"
+  3735878 accepted; check 274 occurrences of hname!=makalu94 in bjobs -l (about 2 per pending element: changes-to line and
+  Combined). nb now: limit %30, makalu85 and makalu94 excluded. nb PRECHECK_FAILED should stop rising (stays at the count
+  reached before 13:45). RULE: every new bsub/bmod excludes makalu85 AND makalu94.
