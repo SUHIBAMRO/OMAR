@@ -1,0 +1,343 @@
+{
+ "post_hoc": true,
+ "written_after": "mf_score.json",
+ "counts_rel_L2": {
+  "L8<Fk": 6,
+  "L8<F25": 6,
+  "L8<F25k": 5,
+  "L8<F50": 5,
+  "L8<F50k": 4,
+  "L8<MF25": 6,
+  "L8<MF50": 6,
+  "MF25<F25": 4,
+  "MF50<F50": 1
+ },
+ "classes_rel_L2": {
+  "L8<Fk": [
+   "B_nh_cook",
+   "D_nh_two_holes",
+   "E_nh_square_hole",
+   "F_nh_notched_bar",
+   "G_nh_stepped_plate",
+   "H_nh_beam_hole"
+  ],
+  "L8<F25": [
+   "B_nh_cook",
+   "D_nh_two_holes",
+   "E_nh_square_hole",
+   "F_nh_notched_bar",
+   "G_nh_stepped_plate",
+   "H_nh_beam_hole"
+  ],
+  "L8<F25k": [
+   "D_nh_two_holes",
+   "E_nh_square_hole",
+   "F_nh_notched_bar",
+   "G_nh_stepped_plate",
+   "H_nh_beam_hole"
+  ],
+  "L8<F50": [
+   "D_nh_two_holes",
+   "E_nh_square_hole",
+   "F_nh_notched_bar",
+   "G_nh_stepped_plate",
+   "H_nh_beam_hole"
+  ],
+  "L8<F50k": [
+   "D_nh_two_holes",
+   "E_nh_square_hole",
+   "F_nh_notched_bar",
+   "H_nh_beam_hole"
+  ],
+  "L8<MF25": [
+   "B_nh_cook",
+   "D_nh_two_holes",
+   "E_nh_square_hole",
+   "F_nh_notched_bar",
+   "G_nh_stepped_plate",
+   "H_nh_beam_hole"
+  ],
+  "L8<MF50": [
+   "B_nh_cook",
+   "D_nh_two_holes",
+   "E_nh_square_hole",
+   "F_nh_notched_bar",
+   "G_nh_stepped_plate",
+   "H_nh_beam_hole"
+  ],
+  "MF25<F25": [
+   "D_nh_two_holes",
+   "F_nh_notched_bar",
+   "G_nh_stepped_plate",
+   "H_nh_beam_hole"
+  ],
+  "MF50<F50": [
+   "G_nh_stepped_plate"
+  ]
+ },
+ "counts_stress_L2": {
+  "L8<Fk": 4,
+  "L8<F50k": 3,
+  "L8<MF25": 3
+ },
+ "level8_label_error": {
+  "B_nh_cook": {
+   "n": 25,
+   "rel_L2_mean": 0.000627729114778416,
+   "stress_L2_mean": 0.03361290676445595
+  },
+  "D_nh_two_holes": {
+   "n": 25,
+   "rel_L2_mean": 0.0005307128219086004,
+   "stress_L2_mean": 0.02010869605330517
+  },
+  "E_nh_square_hole": {
+   "n": 25,
+   "rel_L2_mean": 0.0006350297460353333,
+   "stress_L2_mean": 0.019390504367528053
+  },
+  "F_nh_notched_bar": {
+   "n": 25,
+   "rel_L2_mean": 0.0025358788544519516,
+   "stress_L2_mean": 0.030609591783036592
+  },
+  "G_nh_stepped_plate": {
+   "n": 25,
+   "rel_L2_mean": 0.0004445250519861331,
+   "stress_L2_mean": 0.011693659325533774
+  },
+  "H_nh_beam_hole": {
+   "n": 25,
+   "rel_L2_mean": 0.0008590829420187176,
+   "stress_L2_mean": 0.028040747868960502
+  }
+ },
+ "operator_over_label_error": {
+  "B_nh_cook": {
+   "operator_L8_over_label_rel_L2": 35.592582107642116,
+   "operator_L8_over_label_stress_L2": 17.319179455035542
+  },
+  "D_nh_two_holes": {
+   "operator_L8_over_label_rel_L2": 48.76133691435402,
+   "operator_L8_over_label_stress_L2": 16.384555572513346
+  },
+  "E_nh_square_hole": {
+   "operator_L8_over_label_rel_L2": 29.556453699761725,
+   "operator_L8_over_label_stress_L2": 16.809458340375222
+  },
+  "F_nh_notched_bar": {
+   "operator_L8_over_label_rel_L2": 4.547981229912923,
+   "operator_L8_over_label_stress_L2": 17.566737541701748
+  },
+  "G_nh_stepped_plate": {
+   "operator_L8_over_label_rel_L2": 48.44518474003148,
+   "operator_L8_over_label_stress_L2": 25.865739559367675
+  },
+  "H_nh_beam_hole": {
+   "operator_L8_over_label_rel_L2": 12.119455709289449,
+   "operator_L8_over_label_stress_L2": 14.802898438989477
+  }
+ },
+ "fit": {
+  "B_nh_cook|MF25": {
+   "final_train_loss_by_stage": [
+    0.023473691972903908,
+    0.015344033990986645
+   ],
+   "test_rel_L2": 0.026166452290440803
+  },
+  "B_nh_cook|MF50": {
+   "final_train_loss_by_stage": [
+    0.023473691972903908,
+    0.0161175059620291
+   ],
+   "test_rel_L2": 0.02440303128294318
+  },
+  "B_nh_cook|F25": {
+   "final_train_loss_by_stage": [
+    0.013544668960385024
+   ],
+   "test_rel_L2": 0.023381111560157535
+  },
+  "B_nh_cook|F50": {
+   "final_train_loss_by_stage": [
+    0.014159898874349892
+   ],
+   "test_rel_L2": 0.021925445430436962
+  },
+  "B_nh_cook|L8": {
+   "final_train_loss_by_stage": [
+    0.015454292022623122
+   ],
+   "test_rel_L2": 0.022342500059108275
+  },
+  "D_nh_two_holes|MF25": {
+   "final_train_loss_by_stage": [
+    0.07583524212241172,
+    0.027587620234116914
+   ],
+   "test_rel_L2": 0.034509084011599286
+  },
+  "D_nh_two_holes|MF50": {
+   "final_train_loss_by_stage": [
+    0.07583524212241172,
+    0.029969246620312334
+   ],
+   "test_rel_L2": 0.030908806443693062
+  },
+  "D_nh_two_holes|F25": {
+   "final_train_loss_by_stage": [
+    0.02489956964738667
+   ],
+   "test_rel_L2": 0.035519179292943744
+  },
+  "D_nh_two_holes|F50": {
+   "final_train_loss_by_stage": [
+    0.02809300131164491
+   ],
+   "test_rel_L2": 0.029648926889580395
+  },
+  "D_nh_two_holes|L8": {
+   "final_train_loss_by_stage": [
+    0.029508337769657375
+   ],
+   "test_rel_L2": 0.025878266713852828
+  },
+  "E_nh_square_hole|MF25": {
+   "final_train_loss_by_stage": [
+    0.034883423913270234,
+    0.02203306847251952
+   ],
+   "test_rel_L2": 0.02636252656615913
+  },
+  "E_nh_square_hole|MF50": {
+   "final_train_loss_by_stage": [
+    0.034883423913270234,
+    0.02240408290643245
+   ],
+   "test_rel_L2": 0.020734673072314504
+  },
+  "E_nh_square_hole|F25": {
+   "final_train_loss_by_stage": [
+    0.02060342226643115
+   ],
+   "test_rel_L2": 0.025534708117854743
+  },
+  "E_nh_square_hole|F50": {
+   "final_train_loss_by_stage": [
+    0.02108028791844845
+   ],
+   "test_rel_L2": 0.020100266226458587
+  },
+  "E_nh_square_hole|L8": {
+   "final_train_loss_by_stage": [
+    0.02857040354050696
+   ],
+   "test_rel_L2": 0.018769227286664775
+  },
+  "F_nh_notched_bar|MF25": {
+   "final_train_loss_by_stage": [
+    0.035309870941564445,
+    0.023107166863046584
+   ],
+   "test_rel_L2": 0.017834607206091833
+  },
+  "F_nh_notched_bar|MF50": {
+   "final_train_loss_by_stage": [
+    0.035309870941564445,
+    0.022568619013763967
+   ],
+   "test_rel_L2": 0.013771184376348552
+  },
+  "F_nh_notched_bar|F25": {
+   "final_train_loss_by_stage": [
+    0.022565146237611772
+   ],
+   "test_rel_L2": 0.018270790058911718
+  },
+  "F_nh_notched_bar|F50": {
+   "final_train_loss_by_stage": [
+    0.022013096427544954
+   ],
+   "test_rel_L2": 0.0134294286177771
+  },
+  "F_nh_notched_bar|L8": {
+   "final_train_loss_by_stage": [
+    0.023672308437526227
+   ],
+   "test_rel_L2": 0.011533129431380563
+  },
+  "G_nh_stepped_plate|MF25": {
+   "final_train_loss_by_stage": [
+    0.04389541927725077,
+    0.029733782820403575
+   ],
+   "test_rel_L2": 0.03402407045898473
+  },
+  "G_nh_stepped_plate|MF50": {
+   "final_train_loss_by_stage": [
+    0.04389541927725077,
+    0.03099735385738313
+   ],
+   "test_rel_L2": 0.025785589193024774
+  },
+  "G_nh_stepped_plate|F25": {
+   "final_train_loss_by_stage": [
+    0.02954502511769533
+   ],
+   "test_rel_L2": 0.03645697660852463
+  },
+  "G_nh_stepped_plate|F50": {
+   "final_train_loss_by_stage": [
+    0.030294379806146028
+   ],
+   "test_rel_L2": 0.0266081244278277
+  },
+  "G_nh_stepped_plate|L8": {
+   "final_train_loss_by_stage": [
+    0.03275822157971561
+   ],
+   "test_rel_L2": 0.021535098265040315
+  },
+  "H_nh_beam_hole|MF25": {
+   "final_train_loss_by_stage": [
+    0.01446730097872205,
+    0.01165406002663076
+   ],
+   "test_rel_L2": 0.016633303094718124
+  },
+  "H_nh_beam_hole|MF50": {
+   "final_train_loss_by_stage": [
+    0.01446730097872205,
+    0.011700448783813044
+   ],
+   "test_rel_L2": 0.013824625326249
+  },
+  "H_nh_beam_hole|F25": {
+   "final_train_loss_by_stage": [
+    0.010842688713455572
+   ],
+   "test_rel_L2": 0.020181484273930864
+  },
+  "H_nh_beam_hole|F50": {
+   "final_train_loss_by_stage": [
+    0.011073269210755824
+   ],
+   "test_rel_L2": 0.013071140620952283
+  },
+  "H_nh_beam_hole|L8": {
+   "final_train_loss_by_stage": [
+    0.011505180834792555
+   ],
+   "test_rel_L2": 0.010411617666401925
+  }
+ },
+ "k": {
+  "B_nh_cook": 12,
+  "D_nh_two_holes": 29,
+  "E_nh_square_hole": 7,
+  "F_nh_notched_bar": 9,
+  "G_nh_stepped_plate": 36,
+  "H_nh_beam_hole": 10
+ }
+}

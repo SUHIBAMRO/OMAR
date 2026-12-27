@@ -342,6 +342,31 @@ def mf():
                  "(k = reference labels that cost as much as the level-8 labels)", fontsize=10)
     fig.tight_layout(rect=(0, 0.05, 1, 1))
     RF._save(fig, "mf", "configs"); plt.close(fig)
+    ph = os.path.join(M.HERE, "mf_posthoc.json")
+    if not os.path.exists(ph):
+        return
+    P = json.load(open(ph))      # POST HOC (round_mf_posthoc): error of the level-8 labels vs the operators' errors
+    fig, axs = plt.subplots(1, 2, figsize=(12, 4.2))
+    xs = np.arange(len(M.CLASSES))
+    bars = (("level-8 labels themselves (FEM level 8 vs reference, 25 test samples)", "#b0b0b0",
+             lambda c, m: P["level8_label_error"][c][m + "_mean"]),
+            ("operator trained on the 100 level-8 labels (L8)", "#d1495b", lambda c, m: T[(c, "L8")][m]),
+            ("operator trained on 50 + k reference labels (F50k)", "#1f6fb4", lambda c, m: T[(c, "F50k")][m]))
+    for ax, m, nm in zip(axs, ("rel_L2", "stress_L2"), ("displacement", "stress")):
+        for j, (lb, cl, f) in enumerate(bars):
+            ax.bar(xs + (j - 1) * 0.27, [100 * f(c, m) for c in M.CLASSES], 0.27, color=cl, label=lb)
+        ax.set_yscale("log"); ax.set_ylabel(f"mean {nm} $L^2$ error (%)")
+        ax.set_xticks(xs, [f"{SHORT.get(c, c)}\nk = {K.get(c)}" for c in M.CLASSES])
+        ax.set_title(f"{nm}", fontsize=10)
+    h_, l_ = axs[0].get_legend_handles_labels()
+    fig.legend(h_, l_, loc="lower center", ncol=3, fontsize=8, frameon=False)
+    rd = [v["operator_L8_over_label_rel_L2"] for v in P["operator_over_label_error"].values()]
+    rs = [v["operator_L8_over_label_stress_L2"] for v in P["operator_over_label_error"].values()]
+    fig.suptitle(f"Round MF, post hoc: the operator trained on the level-8 labels (L8) has a {min(rd):.1f} to {max(rd):.0f} "
+                 f"times larger displacement error\nand a {min(rs):.0f} to {max(rs):.0f} times larger stress error than "
+                 "the labels themselves: the operator, not the label, sets the test error", fontsize=10)
+    fig.tight_layout(rect=(0, 0.07, 1, 1))
+    RF._save(fig, "mf", "label_vs_operator_error"); plt.close(fig)
 
 
 # ------------------------------------------------------------------ AL ------------------------------------------
