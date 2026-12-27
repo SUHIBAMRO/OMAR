@@ -27888,3 +27888,5 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
 * NEXT: AL finishes (~2-2.5 h; 1/36 after 466 s) -> round_al score + round_figures al (look) + paper/report/checks.
   mf_runs/al_runs still in .git/info/exclude (remove the lines after AL is committed). GG/NB/VB/AP from Omar's cluster
   command (expected md5 7b0fdfb7...).
+* 27 Dec ~03:15-08:51 UTC: container restart stopped AL at 17/36 runs (all 17 complete, atomic writes). Resumed 08:52 UTC
+  as a harness background task (19 runs, ~1.1 h; log scratchpad/al_run2.log); check-in 10:44 UTC.
