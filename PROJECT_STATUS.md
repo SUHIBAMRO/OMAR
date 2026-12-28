@@ -28085,3 +28085,4 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   proxy (envoy "upstream connect error ... connection timeout"; http://www.tu-ilmenau.de also 503), not of the portal. So
   the cloud session cannot tell whether the portal works; only Omar's computer can. Omar's only failed try was ~02:00 UTC.
   The 3-hourly re-check from here is useless and was not re-armed; Omar was asked to try again in German daytime.
+* 28 Dec ~14:25 UTC: the VIS portal OPENS on Omar's computer. Next: log in (gole3157), Desktop Session, Terminal, status command.
