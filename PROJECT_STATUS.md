@@ -28152,3 +28152,7 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   truncated JSON -> STOP, md5 of nb_job.sh differs (expected 4b40dd9c) -> STOP, ok -> READY, works under set -H): prints per
   class bench yes/no and units done/expected, lists unparseable JSON. Then (Omar's approval) bsub -J
   "nb[58,59,61-63,84,121,166,170,188]" with the same options as 3735878.
+* 28 Dec ~21:20 UTC Omar: first find a way for Claude to open the cluster and work alone, then continue. Route found:
+  Claude Code Remote Control started in ~/OMAR_z on the portal desktop's interactive node (outbound HTTPS only; Pro/Max/
+  Team plans). Guide transfer/CLUSTER_REMOTE_CONTROL.md (plan, untested): 1 connectivity check, 2 user-level install,
+  3 /login, 4 claude remote-control, 5 request the folder from this session. NB resubmission precheck on hold meanwhile.
