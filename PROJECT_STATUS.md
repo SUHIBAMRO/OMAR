@@ -28175,3 +28175,11 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
 * 28 Dec 2026 (UTC) Omar dropped the screen-control route for now ("won't work"); back to copy-paste into the DCV terminal.
   Next step given: the read-only NB resubmission precheck (re-tested in an isolated fake tree today: ok -> READY,
   truncated JSON -> BAD + STOP, wrong nb_job.sh md5 -> STOP; class folders are X..._generated). Then bsub after his OK.
+* 28 Dec 23:13 cluster time (Omar, makalu54) NB precheck: READY, BAD: none (no truncated JSON). The 10 killed tasks hold
+  20 classes: 11 have bench.json, 39 of 102 operator units done, 63 to do (e.g. 58: X087 6/6, X566 5/6; 188: X342 bench
+  0/4, X964 nobench 0/6). Tally checked by script. Prepared (awaiting Omar's OK), guarded by the nb_job.sh md5:
+  bsub -J "nb[58,59,61-63,84,121,166,170,188]" -gpu "num=1:mode=exclusive_process" -q BatchGPU -Q "EXCLUDE(3)"
+  -R "select[hname!=makalu85 && hname!=makalu94] span[hosts=1] rusage[mem=48000]" -n 4 -W 24:00 -o nb.%J.%I.out
+  -e nb.%J.%I.err < nb_job.sh. Tested with a stub bsub in interactive bash (history expansion on): arguments arrive
+  intact, stdin md5 4b40dd9c; wrong md5 -> "STOP: nothing submitted". Wall time: each task now has at most its original
+  work, and none of the 130 finished nb elements hit the 24 h limit. Memory unchanged (decision of 28 Dec 21:03).
