@@ -28252,3 +28252,11 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   shapes (VB saves no predictions; test fields not fetched) and GPU utilisation (vb job predates the nvidia-smi log).
   GPU type per host from stored device names: makalu81 A100 80GB PCIe, 84 A100 SXM4 40GB, 91 A100 PCIe 40GB, 94 A100
   SXM4 80GB; makalu80/92 not recorded.
+* PAPER (main.tex + PDF): paragraph "Ten times the training data (round VB)" after the V4 paragraph with Figs. vb
+  (vb_samples.pdf = figures/vb/samples_effect) and vbres (vb_resolution.pdf = figures/vb/resolution); paragraph "Accuracy
+  predicted before training (round AP)" after GG with Fig. ap (ap_predicted.pdf = figures/ap/predicted_vs_true); new
+  reference barber2021jackknife (jackknife+, Ann. Statist. 49 (2021) 486-507, DOI 10.1214/20-AOS1965, checked on
+  Crossref); table rows VB 8/7/1/0 and AP 5/2/3/0; totals 208/139/65/4 (31% refuted unchanged); discussion sentences
+  (VB: 5 to 9 times lower median error; AP: R2 0.75, 91% coverage). audit_numbers.py new vb_ap() (18 checks) -> 297/297.
+  PDF 58 pages, 0 errors, 0 undefined refs, 5 overfull boxes (pre-existing). New figure pages looked at.
+  Note: *.pdf is in .gitignore; paper figure PDFs must be added with git add -f.
