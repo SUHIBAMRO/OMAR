@@ -28170,3 +28170,5 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   there (ToolSearch: none), and list_computer_folders still shows "sohaipamro" folders as not_available. Nothing was typed
   into the cluster, no output read. The test must be started as a LOCAL session in the Claude desktop app on his Windows PC
   (same prompt). Fallback unchanged: NICE DCV native Windows client (ask Omar before installing).
+* 28 Dec 2026 (UTC) Omar opened a LOCAL desktop-app session for the DCV typing test; ready-to-paste prompt given to him
+  (read-only command only, no passwords, no bsub/bkill/bmod/btop/rm, report output verbatim). Result to be reported back.
