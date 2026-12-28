@@ -28161,3 +28161,8 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   Remaining route for autonomy: computer use in the Claude desktop app on Omar's PC (Settings > System > Computer use, or
   Settings > Capabilities > Computer use). Browsers are read-only for computer use, so the cluster desktop must be opened
   in the NICE DCV native Windows client (full tier) instead of Chrome. No computer-use tools in this session yet.
+* 28 Dec ~23:35 UTC: Omar turned on Computer use in the Claude desktop app (Settings > Capabilities; preferred browser Chrome
+  with Claude in Chrome). This cloud session still has no computer-use or browser tools. Proposed a LOCAL desktop-app
+  session (card task_13255a2a, "Cluster test: type a command in the DCV terminal") to test whether a session on his PC can
+  type into the DCV web terminal via Claude in Chrome, running only the read-only go.sh status + bjobs. Rules in its prompt:
+  no bsub/bkill/bmod/btop/rm without Omar's OK, no passwords, no invented output. Fallback: NICE DCV native Windows client.
