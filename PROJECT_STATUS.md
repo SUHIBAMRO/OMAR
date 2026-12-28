@@ -28217,3 +28217,6 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
 * 28 Dec 23:48 cluster time (Omar): /etc/dcv/dcv.conf on makalu54 has "#storage-root" commented out (DCV file storage is
   off unless the portal sets a root when it creates the session); no ~/Storage folder; ~/results_latest.tar.gz present.
   Omar's file window does not show the file. Next (read-only): dcv list-sessions + describe-session (storage root).
+* 29 Dec 00:01 cluster time (Omar): dcv describe-session tmp2048681992101135651 (virtual, display :3) lists no storage
+  root -> DCV file transfer is OFF in portal sessions (global storage-root unset too). Remaining download route: the
+  portal's HPC Workspace (EnginFrame) file browser. Next: Omar opens HPC Workspace, looks for Files, home, the tarball.
