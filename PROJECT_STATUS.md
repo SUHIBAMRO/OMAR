@@ -28097,3 +28097,8 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   closed/locked by the admin (7 + 2), the rest CPU-only hosts. Our own NB array 3735878 (earlier submission, same queue)
   takes freed GPUs first. Proposed to Omar: btop 3743403 (reorders only his own jobs, as done for PH2/BSA on 25 Dec);
   needs a terminal -> portal Virtual Desktop. Waiting for his OK.
+* 28 Dec ~20:30 UTC NB array 3735878 (portal job page): total 145, done 75, running 17 (hosts makalu80-84, 90-92, 97),
+  pending 43, EXITED WITH ERRORS 10. Example: nb[188] ran 7 min on makalu92 (27 Dec, browser time 14:51-14:58) and is
+  listed as Exit, not requeued -> not the exit-3 precheck path (that requeues); cause unknown -> read nb.3735878.188.out/.err
+  (portal Files or a terminal). The 10 failed elements' classes will need a resubmission later (job is resumable).
+  Elements take ~9-10.5 h ([197-199]); 43 pending at 17 parallel = ~25 h of NB ahead of GGH unless btop.
