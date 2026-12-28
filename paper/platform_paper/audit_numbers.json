@@ -901,25 +901,25 @@
  },
  {
   "id": "app.pred.total",
-  "expected_text": "Total & 190 & 128 & 58 & 4 \\\\",
+  "expected_text": "Total & 195 & 130 & 61 & 4 \\\\",
   "ok": true,
-  "note": "35 rows"
+  "note": "36 rows"
  },
  {
   "id": "app.pred.text",
-  "expected_text": "summarises the 190 predictions scored so far",
+  "expected_text": "summarises the 195 predictions scored so far",
   "ok": true,
   "note": ""
  },
  {
   "id": "intro.pred",
-  "expected_text": "Of 190 predictions scored so far, 128 were confirmed, 58 refuted\nand 4 are inconclusive",
+  "expected_text": "Of 195 predictions scored so far, 130 were confirmed, 61 refuted\nand 4 are inconclusive",
   "ok": true,
   "note": ""
  },
  {
   "id": "abs.pred",
-  "expected_text": "all 190 pre-registered predictions scored so far are reported",
+  "expected_text": "all 195 pre-registered predictions scored so far are reported",
   "ok": true,
   "note": ""
  },
@@ -1440,8 +1440,14 @@
   "note": ""
  },
  {
+  "id": "al.ncand",
+  "expected_text": "the 292 to 300 Newton steps that score the candidates of a run (one per candidate; class E has 98 training samples) took",
+  "ok": true,
+  "note": ""
+ },
+ {
   "id": "al.cost",
-  "expected_text": "the 300 Newton steps that score the candidates of a run took 59 to 518\\,s, as long as 9 to 64 labels at the median\nsolve time of the class, or 0.2 to 1.6 times the 40 labels acquired",
+  "expected_text": "candidate; class E has 98 training samples) took 59 to 518\\,s, as long as 9 to 64 labels at the median\nsolve time of the class, or 0.2 to 1.6 times the 40 labels acquired",
   "ok": true,
   "note": ""
  },
@@ -1460,6 +1466,78 @@
  {
   "id": "app.pred.al",
   "expected_text": "Certificate-driven active learning (round AL) & 4 & 4 & 0 & 0 \\\\",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "app.pred.al2",
+  "expected_text": "Active learning at equal cost (round AL2) & 5 & 2 & 3 & 0 \\\\",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "al2.pred",
+  "expected_text": "Two of five predictions were confirmed",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "al2.design",
+  "expected_text": "(80 scores per run instead of 292 to 300)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "al2.ratio",
+  "expected_text": "a label costs 4.8 to 13.1 times\na candidate",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "al2.neq",
+  "expected_text": "costs as much as 72 to 113 random labels when it scores the\nwhole pool and 56 to 67 when it scores 20 candidates",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "al2.wins",
+  "expected_text": "(whole pool in six classes, 20 candidates in five) and, against\nour prediction, it also won at equal total cost, in six and five classes",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "al2.flat",
+  "expected_text": "between 50\nand 90 labels it improves by only 1 to 18\\%",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "al2.margin",
+  "expected_text": "at equal cost the error with whole-pool scoring is 1 to 10\\% lower than with random\nselection, and with 20 candidates between 9\\% lower and 1\\% higher",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "al2.cap",
+  "expected_text": "In classes B and G equal cost lies beyond 90\nlabels",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "al2.cap2",
+  "expected_text": "without these two classes the\nwhole pool still wins in four of four",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "al2.sub",
+  "expected_text": "Scoring 20 candidates stayed within 5\\% of the whole pool in only three classes",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "al2.disc",
+  "expected_text": "counting that cost, it still won in every class, by 1 to 10\\%",
   "ok": true,
   "note": ""
  },
@@ -1593,6 +1671,6 @@
   "id": "disc.refuted",
   "expected_text": "31\\% of all\npredictions were refuted",
   "ok": true,
-  "note": "['Total ', ' 190 ', ' 128 ', ' 58 ', ' 4 ']"
+  "note": "['Total ', ' 195 ', ' 130 ', ' 61 ', ' 4 ']"
  }
 ]

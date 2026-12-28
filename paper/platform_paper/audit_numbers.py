@@ -970,12 +970,57 @@ def al():
         x = np.mean([sum(e.get("certificate_seconds", 0) for e in h) for h in H])
         lab = float(np.median(np.load(os.path.join(VA, "no_runs", c, "train.npz"))["seconds"]))
         cs.append(x); eq.append(x / lab)
-    check("al.cost", f"the 300 Newton steps that score the candidates of a run took {min(cs):.0f} to {max(cs):.0f}\\,s, as long as {min(eq):.0f} to {max(eq):.0f} labels at the median\n"
+    nc = sorted({sum(len(np.load(os.path.join(VA, "no_runs", c, "train.npz"))["seconds"]) - n for n in (10, 20, 30, 40)) for c in C})
+    check("al.ncand", f"the {nc[0]} to {nc[-1]} Newton steps that score the candidates of a run (one per candidate; class E has "
+          f"{len(np.load(os.path.join(VA, 'no_runs', 'E_nh_square_hole', 'train.npz'))['seconds'])} training samples) took")
+    check("al.cost", f"candidate; class E has 98 training samples) took {min(cs):.0f} to {max(cs):.0f}\\,s, as long as {min(eq):.0f} to {max(eq):.0f} labels at the median\n"
           f"solve time of the class, or {min(eq) / 40:.1f} to {max(eq) / 40:.1f} times the 40 labels acquired")
     rc = [cv[f"{c}|random"][-1] / cv[f"{c}|random"][-2] - 1 for c in C]
     check("al.flat", f"The random curves change by ${min(rc) * 100:.0f}$ to $+{max(rc) * 100:.0f}\\%$\nbetween 40 and 50 labels")
     check("al.disc", f"but by a median {(1 - np.median(rat)) * 100:.0f}\\% and at a scoring cost comparable\nto the labels (round AL)")
     check("app.pred.al", "Certificate-driven active learning (round AL) & %d & %d & %d & %d \\\\" % hm)
+
+
+def al2():
+    """Round AL2 (al2_score.json, al2_calibration.json, al2_runs/), scored 28 Dec; the reading of the margin is post hoc."""
+    import numpy as np
+    S = J("al2_score.json"); sm = S["summary"]; P = S["per_class"]
+    C = ("B_nh_cook", "D_nh_two_holes", "E_nh_square_hole", "F_nh_notched_bar", "G_nh_stepped_plate", "H_nh_beam_hole")
+    assert list(P) == list(C) and sm["random_reproduces_round_al"]
+    words = ['no', 'one', 'two', 'three', 'four', 'five', 'six']
+    hm = _pred_row("al2_score.json")
+    check("app.pred.al2", "Active learning at equal cost (round AL2) & %d & %d & %d & %d \\\\" % hm)
+    Words = [w.capitalize() for w in words]
+    check("al2.pred", f"{Words[hm[1]]} of five predictions were confirmed")
+    nsub = {P[c]["certsub"]["candidates_scored"] for c in C}; nwp = sorted({P[c]["certificate"]["candidates_scored"] for c in C})
+    assert len(nsub) == 1
+    check("al2.design", f"(80 scores per run instead of {nwp[0]:.0f} to {nwp[-1]:.0f})".replace("80", f"{nsub.pop():.0f}", 1))
+    r = [P[c]["label_seconds"] / P[c]["candidate_seconds"] for c in C]
+    check("al2.ratio", f"a label costs {min(r):.1f} to {max(r):.1f} times\na candidate")
+    ne = lambda s: [P[c][s]["n_eq"] for c in C]
+    check("al2.neq", f"costs as much as {min(ne('certificate')):.0f} to {max(ne('certificate')):.0f} random labels when it scores the\n"
+          f"whole pool and {min(ne('certsub')):.0f} to {max(ne('certsub')):.0f} when it scores 20 candidates")
+    assert sm["cert_le_random_equal_cost_in_run_basis"] == sm["cert_le_random_equal_cost"] and \
+        sm["certsub_le_random_equal_cost_in_run_basis"] == sm["certsub_le_random_equal_cost"]
+    check("al2.wins", f"(whole pool in {words[sm['cert_lt_random_at50']]} classes, 20 candidates in {words[sm['certsub_lt_random_at50']]}) and, against\n"
+          f"our prediction, it also won at equal total cost, in {words[sm['cert_le_random_equal_cost']]} and {words[sm['certsub_le_random_equal_cost']]} classes")
+    H = S["hypotheses"]
+    assert H["AL7"]["prediction"] is False and H["AL8"]["prediction"] is False and H["AL7"]["verdict"] == H["AL8"]["verdict"] == "TRUE"
+    imp = [1 - P[c]["random_curve"][8] / P[c]["random_curve"][4] for c in C]
+    check("al2.flat", f"between 50\nand 90 labels it improves by only {min(imp) * 100:.0f} to {max(imp) * 100:.0f}\\%")
+    q = lambda s: [P[c][s]["error_at_50"] / P[c][s]["random_at_n_eq"] for c in C]
+    qc, qs = q("certificate"), q("certsub")
+    assert max(qc) < 1 and min(qs) < 1 < max(qs)
+    check("al2.margin", f"at equal cost the error with whole-pool scoring is {(1 - max(qc)) * 100:.0f} to {(1 - min(qc)) * 100:.0f}\\% lower than with random\n"
+          f"selection, and with 20 candidates between {(1 - min(qs)) * 100:.0f}\\% lower and {(max(qs) - 1) * 100:.0f}\\% higher")
+    cap = [c[0] for c in C if P[c]["certificate"]["n_eq_capped"]]
+    rest = [c for c in C if not P[c]["certificate"]["n_eq_capped"]]
+    w = sum(P[c]["certificate"]["error_at_50"] <= P[c]["certificate"]["random_at_n_eq"] for c in rest)
+    check("al2.cap", f"In classes {cap[0]} and {cap[1]} equal cost lies beyond 90\nlabels" if len(cap) == 2 else "MISMATCH")
+    check("al2.cap2", f"without these two classes the\nwhole pool still wins in {words[w]} of {words[len(rest)]}")
+    check("al2.sub", f"Scoring 20 candidates stayed within 5\\% of the whole pool in only {words[sm['certsub_within_5pct_of_cert']]} classes")
+    assert sm["cert_le_random_equal_cost"] == 6
+    check("al2.disc", f"counting that cost, it still won in every class, by {(1 - max(qc)) * 100:.0f} to {(1 - min(qc)) * 100:.0f}\\%")
 
 
 def gg():
@@ -1016,7 +1061,7 @@ def gg():
     check("gg.note", f"available for {n} of\nthe 50 held-out classes so far")
 
 
-for f in (memory, ng, memory_table, platform, fe_counts, fem, solvers, kinn, no_hand, no_more, mms, v4, bs, abstract_rest, ph2, ar, ar2, ws, lp_bsa, nc_qc_ts, mf, al, gg, ws2):
+for f in (memory, ng, memory_table, platform, fe_counts, fem, solvers, kinn, no_hand, no_more, mms, v4, bs, abstract_rest, ph2, ar, ar2, ws, lp_bsa, nc_qc_ts, mf, al, al2, gg, ws2):
     f()
 
 if __name__ == "__main__":

@@ -67,7 +67,7 @@ to $7\times10^{-6}$--$2\times10^{-4}$ in 2D, while the operators do not generali
 samples when the solution family has seven to eleven parameters. Physics-informed training remains far slower:
 the fastest Kolmogorov-Arnold-informed network was 370 to 42,000 times slower than the finite-element solver at
 every accuracy it reached. The evaluation follows the group standard for neural-operator papers; its status is
-reported item by item, and all 190 pre-registered predictions scored so far are reported with their outcome.
+reported item by item, and all 195 pre-registered predictions scored so far are reported with their outcome.
 \end{abstract}
 
 \begin{keyword}
@@ -112,7 +112,7 @@ geometry (Section~\ref{sec:res-mms});
 \item an item-by-item assessment against the group standard (Section~\ref{sec:res-standard}).
 \end{enumerate}
 All predictions were registered with a time stamp before the data of the corresponding study existed; changes
-after a result was seen are labelled post hoc. Of 190 predictions scored so far, 128 were confirmed, 58 refuted
+after a result was seen are labelled post hoc. Of 195 predictions scored so far, 130 were confirmed, 61 refuted
 and 4 are inconclusive (\ref{app:predictions}); three verdicts of round GG are interim.
 
 %% ============================================================================================
@@ -966,10 +966,10 @@ lower error than random selection in all six classes, also averaged over the who
 disagreement of two models in all six; the disagreement was worse than random in four classes. The gain is modest:
 4 to 26\% lower error at 50 labels (median 9\%; the two seeds agree in 11 of 12 class pairs), and 30 labels chosen by
 the certificate beat 50 random ones in two classes (fewer than three predicted). Post hoc, the selection is not free:
-the 300 Newton steps that score the candidates of a run took 59 to 518\,s, as long as 9 to 64 labels at the median
+the 292 to 300 Newton steps that score the candidates of a run (one per candidate; class E has 98 training samples) took 59 to 518\,s, as long as 9 to 64 labels at the median
 solve time of the class, or 0.2 to 1.6 times the 40 labels acquired. The random curves change by $-15$ to $+8\%$
-between 40 and 50 labels, so these runs cannot show whether the certificate also wins at equal total cost; scoring a
-subsample of the pool, or on a coarse level, would cut that cost.
+between 40 and 50 labels, so these runs cannot show whether the certificate also wins at equal total cost; round AL2
+answers this.
 
 \begin{figure}[t]
 \centering
@@ -978,6 +978,32 @@ subsample of the pool, or on a coarse level, would cut that cost.
 next 10 labels are chosen at random (grey), by the largest certificate $\eta$ of the current prediction (red) or by
 the largest disagreement of two models (blue); line: mean of two seeds, band: their range; 25 test samples per
 class.}\label{fig:al}
+\end{figure}
+
+\paragraph{Active learning at equal cost (round AL2)} Round AL2 put the open question to a direct test. Random selection
+was extended to 90 labels, every selection ran with four seeds, and a cheaper variant scored only 20 candidates drawn
+at random from the pool at each acquisition (80 scores per run instead of 292 to 300). The time of one label and of
+one candidate score were measured again in one process on an otherwise idle machine: a label costs 4.8 to 13.1 times
+a candidate. A certificate run to 50 labels therefore costs as much as 72 to 113 random labels when it scores the
+whole pool and 56 to 67 when it scores 20 candidates (Fig.~\ref{fig:al2}). Two of five predictions were confirmed. The
+certificate again beat random selection at 50 labels (whole pool in six classes, 20 candidates in five) and, against
+our prediction, it also won at equal total cost, in six and five classes. The reason is the random curve: between 50
+and 90 labels it improves by only 1 to 18\%, so the labels that the scoring time would buy are worth little. The
+margin is small accordingly: at equal cost the error with whole-pool scoring is 1 to 10\% lower than with random
+selection, and with 20 candidates between 9\% lower and 1\% higher. In classes B and G equal cost lies beyond 90
+labels, where the random error at 90 labels is used, which favours the certificate; without these two classes the
+whole pool still wins in four of four. Scoring 20 candidates stayed within 5\% of the whole pool in only three classes
+(four predicted). For this operator, whose error stops improving at about 50 labels, the certificate pays; whether it
+pays for an operator that keeps learning from more data remains open.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/al2_equal_cost.pdf}
+\caption{Round AL2: mean test displacement error against the number of reference labels for random selection (grey,
+to 90 labels), certificate selection scoring the whole pool (red) and scoring 20 random candidates per acquisition
+(orange); mean of four seeds, 25 test samples per class. Dotted lines: number of random labels with the same total
+cost as the 50-label certificate run (labels plus scoring, single-process timings); circles: random error there
+(at 90 labels where equal cost lies beyond).}\label{fig:al2}
 \end{figure}
 
 \paragraph{One operator for many geometries (round GG)} All operators so far were trained for one class. One
@@ -1236,7 +1262,8 @@ policy costs 11 to 14 times more than the right coarse level (round TS). Trainin
 reference: 100 level-8 labels, at 7 to 36\% of the cost, trained the operator better than the reference labels of the
 same cost in every class, because the operator's own error is 4.5 to 49 times the label error (round MF). The certificate also chose
 training samples better than random selection in every class, but by a median 9\% and at a scoring cost comparable
-to the labels (round AL). One operator trained on 350 geometries adapts to a new one in 72\,s of fine-tuning, yet
+to the labels (round AL); counting that cost, it still won in every class, by 1 to 10\%, because random selection
+improved little beyond 50 labels (round AL2). One operator trained on 350 geometries adapts to a new one in 72\,s of fine-tuning, yet
 remains 2.6 times less accurate than per-class operators and has large gradient errors (round GG, interim).
 
 \paragraph{Verification at scale} Manufactured solutions were essential to establish the accuracy of the references
@@ -1258,7 +1285,7 @@ repository; the finite-element data are packed for public release \pending{repos
 
 \appendix
 \section{Pre-registered predictions}\label{app:predictions}
-Table~\ref{tab:pred} summarises the 190 predictions scored so far by study; the full list with the registration
+Table~\ref{tab:pred} summarises the 195 predictions scored so far by study; the full list with the registration
 times is in the supplementary material. \pending{NB operators (6).}
 
 \begin{table}[h]
@@ -1303,9 +1330,10 @@ Error estimates for quantities of interest (round QC) & 6 & 5 & 1 & 0 \\
 Certified trust or solve (round TS) & 5 & 3 & 2 & 0 \\
 Coarse labels and multi-fidelity training (round MF) & 5 & 1 & 4 & 0 \\
 Certificate-driven active learning (round AL) & 4 & 4 & 0 & 0 \\
+Active learning at equal cost (round AL2) & 5 & 2 & 3 & 0 \\
 One operator for many geometries (round GG)$^{*}$ & 5 & 3 & 2 & 0 \\
 \midrule
-Total & 190 & 128 & 58 & 4 \\
+Total & 195 & 130 & 61 & 4 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
