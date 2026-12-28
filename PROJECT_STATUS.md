@@ -28224,3 +28224,6 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   (places: Home, scratch, archive), has Upload / Create Folder / Refresh buttons and a per-row "Actions" menu. Folders are
   listed before files. So BOTH directions work through the portal file browser: results download (Actions > Download)
   and bundle upload (Upload button) - replaces scp. Guides of new rounds should use this.
+* 29 Dec ~00:10 cluster time: Omar could not find the tarball in the long Files list (frustrated). Simplification given:
+  mkdir -p ~/0_download && cp ~/results_latest.tar.gz ~/0_download/ (new folder, sorts to the top by date; holds only the
+  tarball), then Files > Refresh > 0_download > Actions > Download. No rm, no job touched.
