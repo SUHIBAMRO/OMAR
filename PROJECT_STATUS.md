@@ -28202,3 +28202,6 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   (2.6-32 pt, all in older paragraphs/floats, none in AL2). audit_numbers.py 279/279. Fig. 35 (AL2) looked at on p. 44.
   Known, pre-existing layout point: Figs. 32-44 float to pp. 41-48, 5-9 pages after their first citation (pp. 30-37);
   not changed (cosmetic; decide before submission whether to place floats closer or move all figures to the end).
+* 28 Dec 23:40 cluster time (Omar) go.sh fetch: ~/results_latest.tar.gz 53,233,876 bytes, md5 4995096b81a841e16090d61164ae59e2
+  (previous fetch 3c3c8d42, 27 Dec). Next: download it through the portal (HPC Workspace file browser, or the DCV web
+  client's file transfer), check the size on the laptop, upload to the chat; here: md5 must match 4995096b...
