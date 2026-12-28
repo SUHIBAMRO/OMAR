@@ -28077,3 +28077,7 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   (outside access) instead of scp from the laptop - to be tested; (2) results (go.sh fetch -> ~/results_latest.tar.gz) must
   be downloaded through DCV/EnginFrame, then uploaded to the chat as before; (3) all guides that use ssh/scp need a VIS
   variant. Omar does not want to contact the admins: work only with what the portal offers.
+* 28 Dec: ssh to cslogin no longer works (Omar). The VIS portal does not open for Omar, nor from this session (01:40 UTC
+  HTTP 503; 01:50 and 11:14 UTC connection reset on https, HTTP 503 on port 80); the HPC wiki opens. So the portal server is
+  down/not ready. Guide written: transfer/VIS_access.md (DCV client, Desktop Session, Terminal, same commands; file transfer
+  ways untested). Re-check scheduled; until then no cluster access (jobs keep running).
