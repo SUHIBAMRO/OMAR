@@ -28190,3 +28190,9 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   first in Omar's queue).
 * 28 Dec 23:35 cluster time (Omar) bjobs -A -w 3921364: NJOBS 10, PEND 10, DONE/RUN/EXIT 0 -> accepted as intended.
   Next: wait for free GPUs; bash ~/go.sh status in a few hours.
+* 28 Dec ~23:45 cluster time, while NB/GGH wait: NEXT for Omar = first results fetch through the portal (never tested
+  since SSH closed): bash ~/go.sh fetch in the DCV terminal, then download ~/results_latest.tar.gz through the browser
+  (DCV web client file transfer if enabled, else the portal's HPC Workspace file browser) and upload it to the chat.
+  Gains: VB complete (3735877 finished) -> VB score; NB ~130 of 200 -> AP interim/final (needs >= 150 classes with
+  DeepONet n=1000) and GG re-score (still interim). Locally: installing LaTeX to rebuild paper/platform_paper/main.pdf
+  (last built 27 Dec, before the AL2 paragraph).
