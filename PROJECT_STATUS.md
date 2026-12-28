@@ -28092,3 +28092,8 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
 * 28 Dec (portal "Jobs" page, Omar's screenshot): GGH 3743403 still PENDING (BatchGPU, submitted 27 Dec 20:03 CET, shown as
   22:03 in Omar's browser time zone); NB array 3735878 running on 9 hosts (mixed done/run/pend bar); VB 3735877 no longer
   listed (finished). Queue panel: BatchGPU 124 jobs. Next: open 3743403 for the pending reason.
+* 28 Dec ~20:20 UTC GGH 3743403 pending reasons (portal job page): GPU hosts busy ("available GPU resources cannot meet the
+  job's requirements" 8 hosts, "reserving resource (ngpus_physical) not satisfied" 3, slot limit 3, requeued 1), GPU hosts
+  closed/locked by the admin (7 + 2), the rest CPU-only hosts. Our own NB array 3735878 (earlier submission, same queue)
+  takes freed GPUs first. Proposed to Omar: btop 3743403 (reorders only his own jobs, as done for PH2/BSA on 25 Dec);
+  needs a terminal -> portal Virtual Desktop. Waiting for his OK.
