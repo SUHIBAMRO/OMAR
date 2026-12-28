@@ -28133,3 +28133,10 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   kills are clustered in time (a transient cluster-side event on 27 Dec), not ongoing. Next (read-only): termination times
   and the number of successful elements started after 27 Dec 13:00. If no kill after ~13:00 on 27 Dec: no change to the
   pending 43, resubmit the 10 at the end (resumable); otherwise raise rusage mem.
+* 28 Dec 21:03 UTC (Omar) ALL 10 memlimit kills happened in the same second: 27 Dec 12:58:05-06 cluster time, on 6 hosts,
+  run times 398 s to 21441 s, sampled RSS 6.5-20.6 GB (far below the 48000 MB reservation and the 768 GB job MEMLIMIT).
+  67 elements started after 27 Dec 13:00 finished OK since, none killed. CONCLUSION: a one-off cluster-side LSF event, not
+  our code and not ongoing. Our own commands at that time were read-only (guarded bmod typed between 12:10 and 13:04 only
+  ran bjobs -l and printed STOP; the %30 bmod was 11:55, the -R bmod 13:45). DECISION: no change to the pending 43;
+  resubmit the 10 elements (58,59,61-63,84,121,166,170,188; resumable, finished units skipped) - with a JSON-validity check
+  of their 20 classes first (a kill during json.dump would leave a truncated file). Next step now: btop 3743403.
