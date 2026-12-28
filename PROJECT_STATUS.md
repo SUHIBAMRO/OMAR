@@ -28037,3 +28037,22 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
 - 2026-12-27 18:56 UTC container restarted again (reclaimed within ~10 min after the 16:06 turn ended: not even one
   AL2 round was saved). Lesson: local background runs only progress while a turn is active. AL2 restarted 18:58 UTC
   with checkpoints; this turn stays active while it runs; hourly keep-alive trig_018SzFt3dEAmSCvMayiVxULt restarts it.
+
+### 28 Dec 2026, ~00:50 UTC — AL2 SCORED (active learning at equal cost)
+* 60/60 runs finished 23:21 UTC (all in one uninterrupted start at 18:58; the checkpoint amendment was not exercised:
+  no run was resumed). Committed (al2_runs). Random seeds 0/1 reproduce round AL's random runs exactly (rel diff 0).
+* Calibration (one process, idle machine, load at start 0.16-1.34 < 1.5; 8 samples per class; re-solves match the
+  stored references to <= 1.6e-15): label/candidate time B 5.84/1.220 s (4.8x), D 4.30/0.473 (9.1x), E 21.39/1.635
+  (13.1x), F 9.96/0.839 (11.9x), G 1.69/0.259 (6.5x), H 6.77/0.693 (9.8x). al2_calibration.json md5 2da4e26f.
+* Verdicts (al2_score.json md5 c5e3a84a): AL5 TRUE (whole-pool certificate < random at 50 labels in 6/6; predicted
+  TRUE), AL6 TRUE (20-candidate certificate 5/6; predicted TRUE), AL7 TRUE (whole pool at least as accurate as random
+  at equal total cost in 6/6; PREDICTED FALSE), AL8 TRUE (20 candidates 5/6; PREDICTED FALSE), AL9 FALSE (20
+  candidates within 5% of whole pool in 3/6, needed 4; predicted TRUE). In-run cost basis gives the same counts (6, 5).
+* Reading (post hoc, not scored): the certificate wins at equal cost because the random learning curve of this CPU
+  DeepONet (4000 steps) nearly stops improving after ~40-50 labels (error at 90 / at 50 = 0.82-0.99). The margin is
+  small: certificate error at 50 labels / random error at equal cost = 0.90-0.99 (whole pool), 0.90-1.01 (20
+  candidates). In 5/6 classes the 50-label certificate error is below the random error at 90 labels. Equal cost exceeds
+  90 labels for the whole pool in B (113) and G (96) (cap flagged, favours the certificate); without these two AL7
+  still holds (D, E, F, H = 4 >= 3). Seed-wise: whole pool beats random at 50 in 21/24 (class, seed) pairs.
+* Figures (looked at): figures/al2/learning_curves_equal_cost, breakeven_ratio, cost_per_run (PNG+PDF).
+* Next: paper paragraph (+ fix "300 Newton steps" -> 292-300 for class E), audit_numbers, report doc + rounds check.

@@ -1,0 +1,443 @@
+{
+ "preregistration_frozen": "2026-12-27T13:31:46Z",
+ "summary": {
+  "cert_lt_random_at50": 6,
+  "certsub_lt_random_at50": 5,
+  "cert_le_random_equal_cost": 6,
+  "certsub_le_random_equal_cost": 5,
+  "certsub_within_5pct_of_cert": 3,
+  "cert_le_random_equal_cost_in_run_basis": 6,
+  "certsub_le_random_equal_cost_in_run_basis": 5,
+  "random_reproduces_round_al_max_rel_diff": 0.0,
+  "random_reproduces_round_al": true
+ },
+ "per_class": {
+  "B_nh_cook": {
+   "label_seconds": 5.839841559,
+   "candidate_seconds": 1.2204775070000125,
+   "label_seconds_ncqc": 5.547633730999905,
+   "n_timings_ncqc": 25,
+   "random_curve": [
+    0.09428462979282402,
+    0.040719059216964615,
+    0.03485653128506498,
+    0.032152333102394307,
+    0.03153591127879042,
+    0.03083693556434637,
+    0.030280023508931393,
+    0.030260601317049916,
+    0.031126239766484164
+   ],
+   "certificate_curve": [
+    0.09428462979282402,
+    0.03936156156394841,
+    0.03498252168039024,
+    0.030743289702580966,
+    0.029611789096428018
+   ],
+   "certsub_curve": [
+    0.09428462979282402,
+    0.03790142535012294,
+    0.03260505519945786,
+    0.03022709940738601,
+    0.029633677816103758
+   ],
+   "certificate": {
+    "selection_seconds": 366.14325210000374,
+    "selection_seconds_in_run": 469.2019964527526,
+    "candidates_scored": 300.0,
+    "n_eq": 112.69746334739622,
+    "n_eq_capped": true,
+    "error_at_50": 0.029611789096428018,
+    "random_at_50": 0.03153591127879042,
+    "random_at_n_eq": 0.03112623976648417,
+    "n_eq_in_run": 134.576960052513,
+    "random_at_n_eq_in_run": 0.03112623976648417,
+    "random_labels_to_match": null,
+    "label_gain": null,
+    "breakeven_label_over_candidate_time": "< 7.5",
+    "actual_label_over_candidate_time": 4.784882577110813,
+    "intermediate_training_seconds": 300.0920841874995
+   },
+   "certsub": {
+    "selection_seconds": 97.638200560001,
+    "selection_seconds_in_run": 114.02664917975562,
+    "candidates_scored": 80.0,
+    "n_eq": 66.71932355930566,
+    "n_eq_capped": false,
+    "error_at_50": 0.029633677816103758,
+    "random_at_50": 0.03153591127879042,
+    "random_at_n_eq": 0.030452352137604062,
+    "n_eq_in_run": 70.55410553558724,
+    "random_at_n_eq_in_run": 0.03027887634058893,
+    "random_labels_to_match": null,
+    "label_gain": null,
+    "breakeven_label_over_candidate_time": "< 2",
+    "actual_label_over_candidate_time": 4.784882577110813,
+    "intermediate_training_seconds": 292.22959799925
+   }
+  },
+  "D_nh_two_holes": {
+   "label_seconds": 4.30328715600001,
+   "candidate_seconds": 0.47333442249998825,
+   "label_seconds_ncqc": 4.338091629999781,
+   "n_timings_ncqc": 25,
+   "random_curve": [
+    0.08899903006064955,
+    0.06696910161319572,
+    0.059839488711255204,
+    0.058184183431169115,
+    0.06109504461879742,
+    0.061030499812652364,
+    0.05933796296263378,
+    0.05959948463083701,
+    0.059206055439346275
+   ],
+   "certificate_curve": [
+    0.08899903006064955,
+    0.05428778230341903,
+    0.05466560511989395,
+    0.055968651042661716,
+    0.05355535971614073
+   ],
+   "certsub_curve": [
+    0.08899903006064955,
+    0.05940953625204714,
+    0.057340691512994854,
+    0.056115883433955516,
+    0.05677378316274791
+   ],
+   "certificate": {
+    "selection_seconds": 142.00032674999647,
+    "selection_seconds_in_run": 157.88960718251474,
+    "candidates_scored": 300.0,
+    "n_eq": 82.99810623885685,
+    "n_eq_capped": false,
+    "error_at_50": 0.05355535971614073,
+    "random_at_50": 0.06109504461879742,
+    "random_at_n_eq": 0.05947631163332591,
+    "n_eq_in_run": 86.39609778886177,
+    "random_at_n_eq_in_run": 0.059342268395026265,
+    "random_labels_to_match": null,
+    "label_gain": null,
+    "breakeven_label_over_candidate_time": "< 7.5",
+    "actual_label_over_candidate_time": 9.09143081813391,
+    "intermediate_training_seconds": 293.20782779099954
+   },
+   "certsub": {
+    "selection_seconds": 37.86675379999906,
+    "selection_seconds_in_run": 40.76885271124593,
+    "candidates_scored": 80.0,
+    "n_eq": 58.79949499702849,
+    "n_eq_capped": false,
+    "error_at_50": 0.05677378316274791,
+    "random_at_50": 0.06109504461879742,
+    "random_at_n_eq": 0.0610376515792754,
+    "n_eq_in_run": 59.39787726688659,
+    "random_at_n_eq_in_run": 0.06103406866453461,
+    "random_labels_to_match": null,
+    "label_gain": null,
+    "breakeven_label_over_candidate_time": "< 2",
+    "actual_label_over_candidate_time": 9.09143081813391,
+    "intermediate_training_seconds": 280.32924050400015
+   }
+  },
+  "E_nh_square_hole": {
+   "label_seconds": 21.39175228649998,
+   "candidate_seconds": 1.6350944354999797,
+   "label_seconds_ncqc": 21.78868458199986,
+   "n_timings_ncqc": 25,
+   "random_curve": [
+    0.058464935769585336,
+    0.03598350188876602,
+    0.030181215476309278,
+    0.02587173484360994,
+    0.025295770720659996,
+    0.025370466348166146,
+    0.024703058694077906,
+    0.024354660841612384,
+    0.02385153710517908
+   ],
+   "certificate_curve": [
+    0.058464935769585336,
+    0.03146288985614834,
+    0.025954713407083357,
+    0.023985494361049114,
+    0.024136587414579393
+   ],
+   "certsub_curve": [
+    0.058464935769585336,
+    0.03100135906495495,
+    0.02739948224870204,
+    0.025919685912691413,
+    0.025538666757916013
+   ],
+   "certificate": {
+    "selection_seconds": 477.44757516599407,
+    "selection_seconds_in_run": 521.5267442855005,
+    "candidates_scored": 292.0,
+    "n_eq": 72.319236347333,
+    "n_eq_capped": false,
+    "error_at_50": 0.024136587414579393,
+    "random_at_50": 0.025295770720659996,
+    "random_at_n_eq": 0.02461755793963163,
+    "n_eq_in_run": 73.9356691002974,
+    "random_at_n_eq_in_run": 0.02455974149360143,
+    "random_labels_to_match": 84.1648005415025,
+    "label_gain": 34.1648005415025,
+    "breakeven_label_over_candidate_time": 8.546808275531598,
+    "actual_label_over_candidate_time": 13.082884891574354,
+    "intermediate_training_seconds": 1383.9992365385
+   },
+   "certsub": {
+    "selection_seconds": 130.80755483999837,
+    "selection_seconds_in_run": 140.85088962349903,
+    "candidates_scored": 80.0,
+    "n_eq": 56.11485927324192,
+    "n_eq_capped": false,
+    "error_at_50": 0.025538666757916013,
+    "random_at_50": 0.025295770720659996,
+    "random_at_n_eq": 0.025343014391899624,
+    "n_eq_in_run": 56.464405370292944,
+    "random_at_n_eq_in_run": 0.0253455596178209,
+    "random_labels_to_match": 50.0,
+    "label_gain": 0.0,
+    "breakeven_label_over_candidate_time": "never",
+    "actual_label_over_candidate_time": 13.082884891574354,
+    "intermediate_training_seconds": 1224.7748498260003
+   }
+  },
+  "F_nh_notched_bar": {
+   "label_seconds": 9.957172898500005,
+   "candidate_seconds": 0.8387820199999965,
+   "label_seconds_ncqc": 9.139582462000135,
+   "n_timings_ncqc": 25,
+   "random_curve": [
+    0.0545535806969939,
+    0.02752058659827969,
+    0.02341031093689503,
+    0.020303975977482326,
+    0.020796609420117223,
+    0.021228925374334663,
+    0.019908953105735,
+    0.019642338512835665,
+    0.019932981861928094
+   ],
+   "certificate_curve": [
+    0.0545535806969939,
+    0.02922179562230196,
+    0.021648737546278912,
+    0.020527161358463202,
+    0.018920038372220765
+   ],
+   "certsub_curve": [
+    0.0545535806969939,
+    0.02341368128661664,
+    0.02081262481359831,
+    0.019759164792502823,
+    0.0195968036537616
+   ],
+   "certificate": {
+    "selection_seconds": 251.63460599999894,
+    "selection_seconds_in_run": 231.6519326772481,
+    "candidates_scored": 300.0,
+    "n_eq": 75.27169193154278,
+    "n_eq_capped": false,
+    "error_at_50": 0.018920038372220765,
+    "random_at_50": 0.020796609420117223,
+    "random_at_n_eq": 0.01976353325742074,
+    "n_eq_in_run": 75.34600827120856,
+    "random_at_n_eq_in_run": 0.019761564202975597,
+    "random_labels_to_match": null,
+    "label_gain": null,
+    "breakeven_label_over_candidate_time": "< 7.5",
+    "actual_label_over_candidate_time": 11.870989912850119,
+    "intermediate_training_seconds": 448.6824646749992
+   },
+   "certsub": {
+    "selection_seconds": 67.10256159999972,
+    "selection_seconds_in_run": 66.59867325624964,
+    "candidates_scored": 80.0,
+    "n_eq": 56.739117848411404,
+    "n_eq_capped": false,
+    "error_at_50": 0.0195968036537616,
+    "random_at_50": 0.020796609420117223,
+    "random_at_n_eq": 0.02109547604871212,
+    "n_eq_in_run": 57.28683980183433,
+    "random_at_n_eq_in_run": 0.021118358884015375,
+    "random_labels_to_match": null,
+    "label_gain": null,
+    "breakeven_label_over_candidate_time": "< 2",
+    "actual_label_over_candidate_time": 11.870989912850119,
+    "intermediate_training_seconds": 444.70778012899973
+   }
+  },
+  "G_nh_stepped_plate": {
+   "label_seconds": 1.6918334195000853,
+   "candidate_seconds": 0.2590473219999012,
+   "label_seconds_ncqc": 1.8119011839999075,
+   "n_timings_ncqc": 25,
+   "random_curve": [
+    0.086992224142761,
+    0.04335690292856133,
+    0.036517155569200196,
+    0.03299238971459234,
+    0.032561014576360126,
+    0.03237848940376199,
+    0.03121511137895369,
+    0.03114254069232575,
+    0.03184306747773128
+   ],
+   "certificate_curve": [
+    0.086992224142761,
+    0.03987822231260088,
+    0.03485746103616757,
+    0.032598287380186775,
+    0.031457544643534924
+   ],
+   "certsub_curve": [
+    0.086992224142761,
+    0.03812934788061227,
+    0.03453675219829125,
+    0.032488260562081525,
+    0.03207973731968346
+   ],
+   "certificate": {
+    "selection_seconds": 77.71419659997036,
+    "selection_seconds_in_run": 64.14932551625509,
+    "candidates_scored": 300.0,
+    "n_eq": 95.93489861604336,
+    "n_eq_capped": true,
+    "error_at_50": 0.031457544643534924,
+    "random_at_50": 0.032561014576360126,
+    "random_at_n_eq": 0.031843067477731274,
+    "n_eq_in_run": 85.40442827827985,
+    "random_at_n_eq_in_run": 0.03152941828695563,
+    "random_labels_to_match": 67.75536408359466,
+    "label_gain": 17.755364083594657,
+    "breakeven_label_over_candidate_time": 16.896302356153296,
+    "actual_label_over_candidate_time": 6.530982086356911,
+    "intermediate_training_seconds": 142.265577520001
+   },
+   "certsub": {
+    "selection_seconds": 20.723785759992097,
+    "selection_seconds_in_run": 18.179804443995636,
+    "candidates_scored": 80.0,
+    "n_eq": 62.24930629761156,
+    "n_eq_capped": false,
+    "error_at_50": 0.03207973731968346,
+    "random_at_50": 0.032561014576360126,
+    "random_at_n_eq": 0.03209685702741613,
+    "n_eq_in_run": 60.03355183192847,
+    "random_at_n_eq_in_run": 0.032374192933590576,
+    "random_labels_to_match": 62.38937202969417,
+    "label_gain": 12.389372029694172,
+    "breakeven_label_over_candidate_time": 6.457147287873862,
+    "actual_label_over_candidate_time": 6.530982086356911,
+    "intermediate_training_seconds": 141.4828214819995
+   }
+  },
+  "H_nh_beam_hole": {
+   "label_seconds": 6.769155805000082,
+   "candidate_seconds": 0.6926411689998986,
+   "label_seconds_ncqc": 7.229575421999925,
+   "n_timings_ncqc": 25,
+   "random_curve": [
+    0.04537233958887614,
+    0.023842938377592597,
+    0.019702977492611573,
+    0.016686093358856503,
+    0.015982691632679392,
+    0.015689851030539947,
+    0.014415790444681297,
+    0.013328531989773093,
+    0.013116708369297472
+   ],
+   "certificate_curve": [
+    0.04537233958887614,
+    0.017127617638642532,
+    0.01374912908788124,
+    0.01305682701551175,
+    0.01255947826808998
+   ],
+   "certsub_curve": [
+    0.04537233958887614,
+    0.01793918274815666,
+    0.019392734562499788,
+    0.016105471433770325,
+    0.014249320786056395
+   ],
+   "certificate": {
+    "selection_seconds": 207.79235069996957,
+    "selection_seconds_in_run": 243.71065213374777,
+    "candidates_scored": 300.0,
+    "n_eq": 80.69693720840084,
+    "n_eq_capped": false,
+    "error_at_50": 0.01255947826808998,
+    "random_at_50": 0.015982691632679392,
+    "random_at_n_eq": 0.01331281648494622,
+    "n_eq_in_run": 83.71023025669325,
+    "random_at_n_eq_in_run": 0.013246599365044865,
+    "random_labels_to_match": null,
+    "label_gain": null,
+    "breakeven_label_over_candidate_time": "< 7.5",
+    "actual_label_over_candidate_time": 9.772961972176784,
+    "intermediate_training_seconds": 430.0714959115003
+   },
+   "certsub": {
+    "selection_seconds": 55.41129351999189,
+    "selection_seconds_in_run": 65.17162551500178,
+    "candidates_scored": 80.0,
+    "n_eq": 58.18584992224022,
+    "n_eq_capped": false,
+    "error_at_50": 0.014249320786056395,
+    "random_at_50": 0.015982691632679392,
+    "random_at_n_eq": 0.0157387860484579,
+    "n_eq_in_run": 59.01458546468463,
+    "random_at_n_eq_in_run": 0.015716226184581662,
+    "random_labels_to_match": 71.39826181246735,
+    "label_gain": 21.398261812467354,
+    "breakeven_label_over_candidate_time": 3.7386214217357265,
+    "actual_label_over_candidate_time": 9.772961972176784,
+    "intermediate_training_seconds": 413.74619218849966
+   }
+  }
+ },
+ "hypotheses": {
+  "AL5": {
+   "statement": "With four seeds, whole-pool certificate acquisition has a lower test rel_L2 at 50 labels than random acquisition in at least 4 of the 6 classes.",
+   "prediction": true,
+   "p": 0.85,
+   "verdict": "TRUE",
+   "prediction_confirmed": true
+  },
+  "AL6": {
+   "statement": "Certificate acquisition that scores only 20 random candidates per acquisition has a lower test rel_L2 at 50 labels than random acquisition in at least 4 of the 6 classes.",
+   "prediction": true,
+   "p": 0.6,
+   "verdict": "TRUE",
+   "prediction_confirmed": true
+  },
+  "AL7": {
+   "statement": "At equal total cost (labels plus candidate scoring, calibrated single-process times), whole-pool certificate acquisition with 50 labels is at least as accurate as random acquisition in at least 3 of the 6 classes.",
+   "prediction": false,
+   "p": 0.7,
+   "verdict": "TRUE",
+   "prediction_confirmed": false
+  },
+  "AL8": {
+   "statement": "At equal total cost, certificate acquisition with 20 candidates per acquisition and 50 labels is at least as accurate as random acquisition in at least 3 of the 6 classes.",
+   "prediction": false,
+   "p": 0.6,
+   "verdict": "TRUE",
+   "prediction_confirmed": false
+  },
+  "AL9": {
+   "statement": "Scoring 20 candidates instead of the whole pool costs at most 5 % accuracy: at 50 labels its error is at most 1.05 times that of whole-pool certificate acquisition in at least 4 of the 6 classes.",
+   "prediction": true,
+   "p": 0.55,
+   "verdict": "FALSE",
+   "prediction_confirmed": false
+  }
+ }
+}
