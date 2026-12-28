@@ -28111,3 +28111,12 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   the unit they were in, and gg's Max Memory (GGH also has rusage[mem=48000]: risk of the same kill). Plan after that:
   propose bmod -R rusage[mem=96000] for the pending nb elements and a resubmission of the 10 (resumable: finished units
   are skipped) - Omar's decision.
+* 28 Dec 20:50 UTC (Omar): the 10 TERM_MEMLIMIT nb elements: 121, 166, 170, 188, 58, 59, 61, 62, 63, 84; LSF Max Memory only
+  6.5-20.6 GB (killed jobs), while successful elements peaked at 31.8-38.1 GB without a kill, gg used 11.6 GB. So the kill was
+  NOT a slow growth past 48 GB: likely a sudden allocation spike between LSF samples (cgroup kill), at the start of or during
+  the unit after the last logged one (188: right after "FEM level 8 done" -> deeponet n=100; 58/59/63 after film n=100;
+  121/84 after deeponet n=500; 166/170 after deeponet n=250; 61/62 after deeponet n=1000). Cause not yet known. Next
+  (read-only): LSF summary + .err of 188, bhist MEMLIMIT, queue MEMLIMIT. TERM_OWNER = nb.3733284.11 (old array, 23 Dec).
+  Omar asked whether Claude can now work on the cluster alone: no - this session cannot reach tu-ilmenau.de; his computer
+  "sohaipamro" lists Remote Control folder "omar_cluter" but does not offer it to cloud sessions (Windows Claude app update
+  or setting needed), and even then SSH is closed, so the cluster is reachable only through the browser portal.
