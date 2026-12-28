@@ -28086,3 +28086,6 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   the cloud session cannot tell whether the portal works; only Omar's computer can. Omar's only failed try was ~02:00 UTC.
   The 3-hourly re-check from here is useless and was not re-armed; Omar was asked to try again in German daytime.
 * 28 Dec ~14:25 UTC: the VIS portal OPENS on Omar's computer. Next: log in (gole3157), Desktop Session, Terminal, status command.
+* 28 Dec: Omar is in the portal (EnginFrame start page makalu10.rz.tu-ilmenau.de/enginframe/demo/index.html): tiles "HPC
+  Workspace" (submit, monitor and manage HPC jobs, remote desktops and files) and "Virtual Desktop" (remote Windows/Linux
+  desktop sessions). Next: open HPC Workspace (file manager for transfers, job view), then a terminal for go.sh.
