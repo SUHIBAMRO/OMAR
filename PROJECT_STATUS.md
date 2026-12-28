@@ -28246,3 +28246,9 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   pred T -> REFUTED), AP5 TRUE (0.753 vs FEM-level-2 alone 0.392; pred F -> REFUTED) -> 2 of 5 confirmed.
   Figure figures/ap/predicted_vs_true redrawn (final; looked at): the 100/250 extrapolation over-predicts the 1,000 error.
 * NB: 298 classes with results, 289 DeepONet n=1000, 149 FiLM n=1000 (of 400/200). GG re-score waits for NB complete.
+* VB FIGURES (new round_vb_figures.py; round_figures.py gained one "vb" dispatch branch + docstring line; vb PNGs
+  identical through both entry points, ap PNG unchanged): figures/vb/{samples_effect, resolution, seed_spread, ood,
+  training, train_time} (PNG+PDF, looked at). Not possible from stored data (stated in the module): error maps/deformed
+  shapes (VB saves no predictions; test fields not fetched) and GPU utilisation (vb job predates the nvidia-smi log).
+  GPU type per host from stored device names: makalu81 A100 80GB PCIe, 84 A100 SXM4 40GB, 91 A100 PCIe 40GB, 94 A100
+  SXM4 80GB; makalu80/92 not recorded.
