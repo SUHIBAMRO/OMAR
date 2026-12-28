@@ -28166,3 +28166,7 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   session (card task_13255a2a, "Cluster test: type a command in the DCV terminal") to test whether a session on his PC can
   type into the DCV web terminal via Claude in Chrome, running only the read-only go.sh status + bjobs. Rules in its prompt:
   no bsub/bkill/bmod/btop/rm without Omar's OK, no passwords, no invented output. Fallback: NICE DCV native Windows client.
+* 28 Dec 2026 (UTC) card task_13255a2a ran in a CLOUD session, not on Omar's PC: no Claude-in-Chrome or computer-use tools
+  there (ToolSearch: none), and list_computer_folders still shows "sohaipamro" folders as not_available. Nothing was typed
+  into the cluster, no output read. The test must be started as a LOCAL session in the Claude desktop app on his Windows PC
+  (same prompt). Fallback unchanged: NICE DCV native Windows client (ask Omar before installing).
