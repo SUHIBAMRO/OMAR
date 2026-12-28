@@ -28156,3 +28156,8 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   Claude Code Remote Control started in ~/OMAR_z on the portal desktop's interactive node (outbound HTTPS only; Pro/Max/
   Team plans). Guide transfer/CLUSTER_REMOTE_CONTROL.md (plan, untested): 1 connectivity check, 2 user-level install,
   3 /login, 4 claude remote-control, 5 request the folder from this session. NB resubmission precheck on hold meanwhile.
+* 28 Dec 21:30 UTC (Omar, desktop node makalu59): claude.ai and api.anthropic.com port 443 "Connection refused" -> Remote
+  Control on the cluster is BLOCKED (no proxy documented in the HPC wiki). Rocky Linux 8.10, glibc 2.28, tmux, 19 TB free.
+  Remaining route for autonomy: computer use in the Claude desktop app on Omar's PC (Settings > System > Computer use, or
+  Settings > Capabilities > Computer use). Browsers are read-only for computer use, so the cluster desktop must be opened
+  in the NICE DCV native Windows client (full tier) instead of Chrome. No computer-use tools in this session yet.

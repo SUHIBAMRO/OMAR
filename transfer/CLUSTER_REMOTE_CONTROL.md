@@ -1,6 +1,13 @@
 # Letting Claude work directly on the cluster (Remote Control from the portal desktop)
 
-Status: PLAN, not yet tested (28 Dec 2026). SSH is closed; the portal desktop (Virtual Desktop > Desktop Session,
+Status: ROUTE BLOCKED (tested 28 Dec 2026 21:30 UTC on makalu59): claude.ai:443 and api.anthropic.com:443 give
+"Connection refused" (curl code 000); no proxy is documented in the HPC wiki (pages rem_vis, rem_vis_faq, hints,
+filesystem; hints says only "You have only access from an interactive session to outside"). Node: Rocky Linux 8.10,
+glibc 2.28, tmux present, /home 19 TB free. Kept for reference in case the centre opens outbound HTTPS.
+Alternative now: computer use from the Claude desktop app on Omar's PC, typing into the NICE DCV native client
+(browsers are read-only for computer use; a native app is full tier).
+
+Original plan (28 Dec 2026): SSH is closed; the portal desktop (Virtual Desktop > Desktop Session,
 runs in the browser on an interactive node such as makalu55) has a terminal, LSF commands and, per the HPC wiki,
 outbound internet. Claude Code's Remote Control runs a Claude session ON the machine where it is started and
 connects outward over HTTPS only (no inbound ports). Started in ~/OMAR_z on the interactive node, it lets a Claude
