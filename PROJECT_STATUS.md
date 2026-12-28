@@ -28220,3 +28220,7 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
 * 29 Dec 00:01 cluster time (Omar): dcv describe-session tmp2048681992101135651 (virtual, display :3) lists no storage
   root -> DCV file transfer is OFF in portal sessions (global storage-root unset too). Remaining download route: the
   portal's HPC Workspace (EnginFrame) file browser. Next: Omar opens HPC Workspace, looks for Files, home, the tarball.
+* 29 Dec ~00:03 cluster time (Omar's screenshot): portal HPC Workspace > Data > Files works: browses /home/gole3157
+  (places: Home, scratch, archive), has Upload / Create Folder / Refresh buttons and a per-row "Actions" menu. Folders are
+  listed before files. So BOTH directions work through the portal file browser: results download (Actions > Download)
+  and bundle upload (Upload button) - replaces scp. Guides of new rounds should use this.
