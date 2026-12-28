@@ -28102,3 +28102,5 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   listed as Exit, not requeued -> not the exit-3 precheck path (that requeues); cause unknown -> read nb.3735878.188.out/.err
   (portal Files or a terminal). The 10 failed elements' classes will need a resubmission later (job is resumable).
   Elements take ~9-10.5 h ([197-199]); 43 pending at 17 parallel = ~25 h of NB ahead of GGH unless btop.
+* 28 Dec 20:42 UTC: Virtual Desktop works IN THE BROWSER (DCV web client, makalu55.rz.tu-ilmenau.de:8443, GNOME desktop);
+  no DCV client install needed. Path: portal start page > Virtual Desktop > Services > Desktop Session. Next: Terminal.
