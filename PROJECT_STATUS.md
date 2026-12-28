@@ -28081,3 +28081,7 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   HTTP 503; 01:50 and 11:14 UTC connection reset on https, HTTP 503 on port 80); the HPC wiki opens. So the portal server is
   down/not ready. Guide written: transfer/VIS_access.md (DCV client, Desktop Session, Terminal, same commands; file transfer
   ways untested). Re-check scheduled; until then no cluster access (jobs keep running).
+* CORRECTION 28 Dec 14:18 UTC: the "503 / connection reset" seen from this session were errors of the session's own egress
+  proxy (envoy "upstream connect error ... connection timeout"; http://www.tu-ilmenau.de also 503), not of the portal. So
+  the cloud session cannot tell whether the portal works; only Omar's computer can. Omar's only failed try was ~02:00 UTC.
+  The 3-hourly re-check from here is useless and was not re-armed; Omar was asked to try again in German daytime.

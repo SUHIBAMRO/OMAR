@@ -4,9 +4,9 @@ The TU Ilmenau HPC closed SSH login and the data-transfer nodes on 28 Dec 2026. 
 LSF are not affected. Access is now through the web portal `www.tu-ilmenau.de/vis`, an EnginFrame "VDI" portal on
 `makalu10.rz.tu-ilmenau.de` that starts a remote desktop shown in the NICE DCV client.
 
-Status on 28 Dec: the portal did not answer (HTTP 503 at 01:40 UTC, connection reset at 01:50 and 11:14 UTC, port 80
-HTTP 503 at 11:14 UTC; from this session and from Omar's computer). The HPC wiki answered normally, so the fault is on
-the portal server.
+Status on 28 Dec: the portal did not open on Omar's computer (about 02:00 UTC). Checks from the cloud session say
+nothing about the portal: its network proxy cannot connect to makalu10 ("upstream connect error ... connection
+timeout", 14:17 UTC; even http://www.tu-ilmenau.de gives the proxy's 503). Only a test from Omar's computer counts.
 
 ## Steps (from the HPC wiki pages rem_vis and rem_vis_faq)
 
