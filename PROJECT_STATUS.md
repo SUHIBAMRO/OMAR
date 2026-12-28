@@ -28104,3 +28104,10 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   Elements take ~9-10.5 h ([197-199]); 43 pending at 17 parallel = ~25 h of NB ahead of GGH unless btop.
 * 28 Dec 20:42 UTC: Virtual Desktop works IN THE BROWSER (DCV web client, makalu55.rz.tu-ilmenau.de:8443, GNOME desktop);
   no DCV client install needed. Path: portal start page > Virtual Desktop > Services > Desktop Session. Next: Terminal.
+* 28 Dec 20:48 UTC (Omar, portal desktop terminal on makalu55; works, Ctrl+Shift+V pastes): go.sh status: nb ok=130 of 201
+  files, 17 RUN, 43 PEND; ggh 1 PEND; PRECHECK_FAILED 134, all makalu94 (known, harmless). The 10 "exited with errors" nb
+  elements: all TERM_MEMLIMIT (killed by LSF at the memory limit; nb was submitted with rusage[mem=48000]) + 1 TERM_OWNER
+  (an earlier bkill). None reached "JOB nb ... DONE" (killed before). Next (read-only): which elements, their Max Memory,
+  the unit they were in, and gg's Max Memory (GGH also has rusage[mem=48000]: risk of the same kill). Plan after that:
+  propose bmod -R rusage[mem=96000] for the pending nb elements and a resubmission of the 10 (resumable: finished units
+  are skipped) - Omar's decision.
