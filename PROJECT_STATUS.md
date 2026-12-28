@@ -28140,3 +28140,6 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   ran bjobs -l and printed STOP; the %30 bmod was 11:55, the -R bmod 13:45). DECISION: no change to the pending 43;
   resubmit the 10 elements (58,59,61-63,84,121,166,170,188; resumable, finished units skipped) - with a JSON-validity check
   of their 20 classes first (a kill during json.dump would leave a truncated file). Next step now: btop 3743403.
+* 28 Dec ~21:10 UTC Omar asked again whether Claude can work alone from the portal: no (the portal needs his browser login;
+  this cloud session cannot reach tu-ilmenau.de). Only real route: a Claude session running ON his computer (Claude Desktop
+  app, with computer use) that drives the browser terminal while he watches; he logs in himself. Pending: btop 3743403.
