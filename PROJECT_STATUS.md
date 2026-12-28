@@ -28260,3 +28260,18 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   (VB: 5 to 9 times lower median error; AP: R2 0.75, 91% coverage). audit_numbers.py new vb_ap() (18 checks) -> 297/297.
   PDF 58 pages, 0 errors, 0 undefined refs, 5 overfull boxes (pre-existing). New figure pages looked at.
   Note: *.pdf is in .gitignore; paper figure PDFs must be added with git add -f.
+* REPORT (Claude Doc fc97ff9f, rev 207 -> 222, edited directly, no suggestions pending): title/summary dates 16-29 Dec, as-of
+  chip 2026-12-29; Section 2 new paragraph pair "Ten times the training data (round VB, 29 December)" after the V4 list;
+  Section 4 intro "Fourteen rounds ... 69 ... 45" and new item "Accuracy predicted before training (round AP, final on
+  29 December)" after GG; summary: new VB bullet after V4, checks bullet header + AP sentence + "45 of 69", Running bullet
+  (NB 289/400 DeepONet n=1000, 149/200 FiLM, 10 tasks resubmitted 28 Dec; GGH); Section 6 totals 232/156/72/4 and 13 new
+  table rows (VB1-8, AP1-5); Section 7: NB open point 289/149 + AP final, VB item finished, intro "V4, PH, BS and VB have
+  also finished, round NB is still running". Checked: table on the doc = 232 rows = 156 confirmed / 72 refuted / 4
+  inconclusive (script on the read); no "Timon".
+* report_agent_rounds_check.py: new vb_ap_claims() (VB paragraph/summary/table, AP item/summary/table, fourteen-round
+  totals 69/45, report totals 232/156/72, NB progress 289/400 and 149/200 from nb_runs/final) -> 327/327 agree. The old
+  "107 at the last fetch" claim is kept, relabelled as the interim AP record of 27 Dec.
+* NEXT: optional report figures for VB and AP (upload figures/vb/samples_effect.png and figures/ap/predicted_vs_true.png
+  as doc images); then wait for GGH (ends ~05:00-07:30 cluster time 29 Dec) and NB (43 pending + 10 resubmitted) ->
+  fetch the same way (go.sh fetch; cp to ~/0_download; portal Files > Download; chat upload) -> round_ggh score/probe,
+  round_figures ggh; GG re-score when NB is complete; email draft after that (Omar sends).

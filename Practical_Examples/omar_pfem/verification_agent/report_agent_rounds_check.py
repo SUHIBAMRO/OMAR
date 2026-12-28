@@ -383,9 +383,106 @@ def claims():
     add("GG smallest quarter H1^2 share high (%)", 65, ps["smallest_quarter_H1sq_share_range"][1], 0, True)
     add("GG fine-tuned / NB on the same classes (summary)", 2.6,
         gp["gg_on_classes_with_nb"]["finetune_median_rel_L2"] / gm["nb_film_n100_median_held"], 1)
-    # open points (27 Dec): NB operator training progress at the last fetch
-    add("NB DeepONet n=1000 classes at the last fetch", 107, J("ap_score_interim.json")["results"]["deeponet_n1000"]["n_classes"])
+    # open points (27 Dec): NB operator training progress at the fetch of 27 Dec (replaced in the report on 29 Dec,
+    # kept here as the record of the interim AP score)
+    add("NB DeepONet n=1000 classes at the fetch of 27 Dec (interim AP)", 107,
+        J("ap_score_interim.json")["results"]["deeponet_n1000"]["n_classes"])
+    out += vb_ap_claims(n13, c13, nb_, cb_)
     return [x for x in out if x]
+
+
+def vb_ap_claims(n13, c13, nb_, cb_):
+    """29 Dec 2026 (first portal fetch): round VB (Section 2 paragraph, summary bullet, 8 table rows, open point) and
+    round AP final (Section 4 item, summary bullet, 5 table rows), the new totals and the NB progress."""
+    from omar_pfem.verification_agent import round_vb as VB
+    from omar_pfem.verification_agent import round_ap as A
+    from omar_pfem.verification_agent import round_nb as NBR
+    out = []
+
+    def add(label, printed, value, digits=None, pct=False):
+        v = 100 * value if pct else value
+        ok = (round(v, digits) == printed) if digits is not None else (v == printed)
+        out.append({"claim": label, "printed": printed, "computed": v, "ok": bool(ok)})
+
+    S, H = J("vb_score.json"), J("vb_score.json")["hypotheses"]
+    P = J("ap_score.json"); R, HP = P["results"], P["hypotheses"]
+    assert P["note"] == "final", "round AP is not final"
+    nv, cv = len(H), sum(v["prediction_confirmed"] for v in H.values())
+    na, ca = len(HP), sum(v["prediction_confirmed"] for v in HP.values())
+    add("VB registered (Section 2)", 8, nv); add("VB confirmed (Section 2, summary)", 7, cv)
+    add("VB/AP inconclusive", 0, sum(v["verdict"] == "INCONCLUSIVE" for v in list(H.values()) + list(HP.values())))
+    keys = [(c, a, lo, lv, s) for c in VB.FAMILIES for a in VB.ARCHS for lo in VB.LOSSES for lv in VB.LEVELS for s in VB.SEEDS]
+    big = {k: VB._big(*k) for k in keys}
+    div = [k for k in keys if big[k] is None]
+    add("VB models with 1,000 samples", 144, len(keys)); add("VB diverged", 1, len(div))
+    assert div == [("MS_B_steep", "transolver_film", "l2h1", "t1", 0)], div
+    c1, c2 = H["VB1_data_smooth"]["count"].split("/"), H["VB2_data_steep"]["count"].split("/")
+    add("VB halved, all pairs (n of n)", 143, int(c1[0]) + int(c2[0])); add("VB pairs", 143, int(c1[1]) + int(c2[1]))
+    add("VB halved on the steep families (n of n)", 71, int(c2[0])); add("VB steep pairs", 71, int(c2[1]))
+    m = S["median_ratio_1000_over_100"]
+    d = sorted([m["smooth_deeponet"], m["steep_deeponet"]]); f = sorted([m["smooth_transolver_film"], m["steep_transolver_film"]])
+    add("VB median ratio DeepONet low", 0.17, d[0], 2); add("VB median ratio DeepONet high", 0.18, d[1], 2)
+    add("VB median ratio FiLM low", 0.12, f[0], 2); add("VB median ratio FiLM high", 0.19, f[1], 2)
+    add("VB median error lowered from (times, summary)", 5, 1 / max(d + f), 0)
+    add("VB median error lowered to (times, summary)", 9, 1 / min(d + f), 0)
+    e = {a: [100 * VB._err(r) for k, r in big.items() if r and k[1] == a] for a in VB.ARCHS}
+    add("VB FiLM error low (%)", 1.8, min(e["transolver_film"]), 1); add("VB FiLM error high (%)", 4.2, max(e["transolver_film"]), 1)
+    add("VB DeepONet error low (%)", 2.6, min(e["deeponet"]), 1); add("VB DeepONet error high (%)", 7.2, max(e["deeponet"]), 1)
+    for h, a, b in (("VB3_seed_spread", 37, 47), ("VB4_film_better", 35, 35), ("VB5_sobolev_H1", 71, 71),
+                    ("VB6_coarser", 15, 143), ("VB7_ood_strain", 61, 72), ("VB8_es_accuracy", 127, 143)):
+        x, y = H[h]["count"].split("/")
+        add(f"{h} count (paragraph and table)", a, int(x)); add(f"{h} of", b, int(y))
+    rb = [r for r in big.values() if r]
+    fr = [r["exact"]["ood_freq"]["rel_L2"] / VB._err(r) for r in rb if r["train"] == "t2"]
+    add("VB wavenumber factor low", 2.0, min(fr), 1); add("VB wavenumber factor high", 36, max(fr), 0)
+    add("VB GPU hours", 199, S["train_hours_1000"], 0)
+    hh = {a: [r["train_seconds"] / 3600 for r in rb if r["arch"] == a] for a in VB.ARCHS}
+    add("VB DeepONet hours low", 0.26, min(hh["deeponet"]), 2); add("VB DeepONet hours high", 0.49, max(hh["deeponet"]), 2)
+    add("VB FiLM hours low", 2.1, min(hh["transolver_film"]), 1); add("VB FiLM hours high", 3.0, max(hh["transolver_film"]), 1)
+    # table: VB1..VB8 verdict words (confirmed / refuted) in the order of the rows
+    for k, want in zip(sorted(H), (1, 0, 1, 1, 1, 1, 1, 1)):
+        add(f"VB table {k} confirmed (1) / refuted (0)", want, int(bool(H[k]["prediction_confirmed"])))
+    # AP final
+    add("AP registered", 5, na); add("AP confirmed (item)", 2, ca)
+    add("AP features", 13, len(A.FEATURES))
+    add("AP minimum classes (pre-registered)", 150, A.MIN_CLASSES)
+    dn, fl = R["deeponet_n1000"], R["transolver_film_n1000"]
+    add("AP DeepONet classes", 289, dn["n_classes"]); add("AP DeepONet R2", 0.75, dn["loo_r2"], 2)
+    add("AP DeepONet Spearman", 0.87, dn["loo_spearman"], 2); add("AP FEM-2 alone R2", 0.39, dn["loo_r2_fem2_only"], 2)
+    add("AP coverage (%)", 91, dn["jackknife_plus_coverage"], 0, True)
+    add("AP median width (decades)", 0.46, dn["jackknife_plus_median_width_decades"], 2)
+    add("AP FiLM classes", 149, fl["n_classes"]); add("AP FiLM Spearman", 0.64, fl["loo_spearman"], 2)
+    add("AP FiLM R2", 0.41, fl["loo_r2"], 2)
+    add("AP curve within 1.5 (%)", 23, R["curve_within_1.5"], 0, True)
+    pts = []
+    for dd in sorted(os.listdir(A.FINAL)):
+        if dd.endswith("_generated"):
+            t = {k: A.target(dd, "deeponet", k) for k in (100, 250, 1000)}
+            if None not in t.values():
+                b = (t[250] - t[100]) / (np.log10(250) - np.log10(100))
+                pts.append((t[250] + b * (np.log10(1000) - np.log10(250)), t[1000]))
+    pp = np.array(pts)
+    assert len(pp) == R["curve_n_classes"]
+    add("AP curve overestimates (%)", 91, float(np.mean(pp[:, 0] > pp[:, 1])), 0, True)
+    add("AP curve median overestimate factor", 2.2, float(10 ** np.median(pp[:, 0] - pp[:, 1])), 1)
+    for k, want in zip(("AP1", "AP2", "AP3", "AP4", "AP5"), (1, 0, 1, 0, 0)):
+        add(f"AP table {k} confirmed (1) / refuted (0)", want, int(bool(HP[k]["prediction_confirmed"])))
+    # totals: fourteen rounds in Section 4 (thirteen + AP); report total adds VB and AP
+    add("fourteen rounds: registered (section + summary)", 69, n13 + na)
+    add("fourteen rounds: confirmed (section + summary)", 45, c13 + ca)
+    add("report total registered", 232, 150 + n13 + nb_ + nv + na)
+    add("report total confirmed", 156, 100 + c13 + cb_ + cv + ca)
+    add("report total refuted", 72, 46 + (n13 - c13) + (nb_ - cb_) + (nv - cv) + (na - ca))
+    # open points / running: NB operator progress at the fetch of 28 Dec (23:20 UTC)
+    don, film = NBR.lists()
+    F = os.path.join(NBR.OUT, "final")
+    hv = lambda c, a, n: os.path.exists(os.path.join(F, c, f"{a}_n{n}.json"))
+    add("NB DeepONet n=1000 classes finished", 289, sum(hv(c, "deeponet", 1000) for c in don))
+    add("NB classes for DeepONet", 400, len(don))
+    add("NB Transolver-FiLM n=1000 classes finished", 149, sum(hv(c, "transolver_film", 1000) for c in film))
+    add("NB classes for Transolver-FiLM", 200, len(film))
+    add("NB DeepONet n=1000 = AP classes", 289, dn["n_classes"])
+    return out
 
 
 def main():
