@@ -901,25 +901,25 @@
  },
  {
   "id": "app.pred.total",
-  "expected_text": "Total & 195 & 130 & 61 & 4 \\\\",
+  "expected_text": "Total & 208 & 139 & 65 & 4 \\\\",
   "ok": true,
-  "note": "36 rows"
+  "note": "38 rows"
  },
  {
   "id": "app.pred.text",
-  "expected_text": "summarises the 195 predictions scored so far",
+  "expected_text": "summarises the 208 predictions scored so far",
   "ok": true,
   "note": ""
  },
  {
   "id": "intro.pred",
-  "expected_text": "Of 195 predictions scored so far, 130 were confirmed, 61 refuted\nand 4 are inconclusive",
+  "expected_text": "Of 208 predictions scored so far, 139 were confirmed, 65 refuted\nand 4 are inconclusive",
   "ok": true,
   "note": ""
  },
  {
   "id": "abs.pred",
-  "expected_text": "all 195 pre-registered predictions scored so far are reported",
+  "expected_text": "all 208 pre-registered predictions scored so far are reported",
   "ok": true,
   "note": ""
  },
@@ -1671,6 +1671,114 @@
   "id": "disc.refuted",
   "expected_text": "31\\% of all\npredictions were refuted",
   "ok": true,
-  "note": "['Total ', ' 195 ', ' 130 ', ' 61 ', ' 4 ']"
+  "note": "['Total ', ' 208 ', ' 139 ', ' 65 ', ' 4 ']"
+ },
+ {
+  "id": "app.pred.vb",
+  "expected_text": "Ten times the training data (round VB) & 8 & 7 & 1 & 0 \\\\",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "vb.pred",
+  "expected_text": "8 predictions were registered and 7\nconfirmed",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "vb.div",
+  "expected_text": "Of the 144 models trained on 1,000 samples, one diverged (Transolver-FiLM, $H^1$ loss, steep family B,\ncoarser training level, one seed)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "vb.halved",
+  "expected_text": "at least\nhalved the error at the training level in 143 of 143\npairs, on the steep families as well (71 of 71, where we had predicted no halving)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "vb.ratio",
+  "expected_text": "the median error fell to\n0.17--0.18 of the 100-sample error for DeepONet and to 0.12--0.19 for Transolver-FiLM, which reached 1.8--4.2\\%\nagainst 2.6--7.2\\% for DeepONet",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "vb.film",
+  "expected_text": "more accurate than DeepONet in 35 of 35\npairs with the $H^1$ loss, the $H^1$ loss lowered the $H^1$ error in 71 of 71 pairs",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "vb.seed",
+  "expected_text": "1.25 times over the three seeds in 37 of 47 configurations",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "vb.coarse",
+  "expected_text": "doubled the error in only 15 of 143 models",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "vb.ood",
+  "expected_text": "larger strains at least doubled the error in 61 of 72 models\n(round V4: 1 of 24) and higher wavenumbers raised it 2.0 to 36 times",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "vb.es",
+  "expected_text": "stayed within 5\\% of the full-budget $H^1$ error in 127 of 143 models",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "vb.time",
+  "expected_text": "took 199 GPU hours, 0.26--0.49\\,h per DeepONet and 2.1--3.0\\,h per\nTransolver-FiLM model",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "vb.disc",
+  "expected_text": "ten times the\ndata lowered the median error 5 to 9 times (round VB)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "app.pred.ap",
+  "expected_text": "Accuracy predicted before training (round AP) & 5 & 2 & 3 & 0 \\\\",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ap.pred",
+  "expected_text": "5 predictions were\nregistered and 2 confirmed",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ap.d",
+  "expected_text": "For DeepONet with 1,000 samples (289 classes) the leave-one-out $R^2$ was 0.75 (Spearman\n0.87), against 0.39 for the level-2 finite-element error alone, and the 90\\% intervals covered 91\\% of the classes\nwith a median width of 0.46 decades",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ap.f",
+  "expected_text": "For Transolver-FiLM (149 classes) the Spearman correlation was 0.64 ($R^2$ 0.41)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ap.curve",
+  "expected_text": "within a\nfactor of 1.5 in only 23\\% of the classes; it overestimated the error in 91\\% of them, by a median factor of 2.2",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ap.disc",
+  "expected_text": "with a leave-one-out $R^2$ of 0.75 and 90\\% intervals that cover 91\\% of the classes",
+  "ok": true,
+  "note": ""
  }
 ]

@@ -67,7 +67,7 @@ to $7\times10^{-6}$--$2\times10^{-4}$ in 2D, while the operators do not generali
 samples when the solution family has seven to eleven parameters. Physics-informed training remains far slower:
 the fastest Kolmogorov-Arnold-informed network was 370 to 42,000 times slower than the finite-element solver at
 every accuracy it reached. The evaluation follows the group standard for neural-operator papers; its status is
-reported item by item, and all 195 pre-registered predictions scored so far are reported with their outcome.
+reported item by item, and all 208 pre-registered predictions scored so far are reported with their outcome.
 \end{abstract}
 
 \begin{keyword}
@@ -112,7 +112,7 @@ geometry (Section~\ref{sec:res-mms});
 \item an item-by-item assessment against the group standard (Section~\ref{sec:res-standard}).
 \end{enumerate}
 All predictions were registered with a time stamp before the data of the corresponding study existed; changes
-after a result was seen are labelled post hoc. Of 195 predictions scored so far, 130 were confirmed, 61 refuted
+after a result was seen are labelled post hoc. Of 208 predictions scored so far, 139 were confirmed, 65 refuted
 and 4 are inconclusive (\ref{app:predictions}); three verdicts of round GG are interim.
 
 %% ============================================================================================
@@ -1026,6 +1026,20 @@ graded corners, at most 5\% of the area) carried 28 to 65\% of the squared $H^1$
 $L^2$ error: an area-weighted $L^2$ loss hardly sees them. A pooled operator needs a gradient term in its loss before
 its strains and stresses can be used.
 
+\paragraph{Accuracy predicted before training (round AP)} Round AP asked whether an operator's test error can be
+predicted before the operator is trained, from 13 quantities known in advance: the class definition (number of
+parameters, aspect ratio, number of holes, smallest hole radius, load type, largest Poisson ratio, ratio of the
+largest to the smallest load), the pilot check, the reference level and its cost, and three errors of a coarse
+finite-element solve. A ridge regression for the logarithm of the test $L^2$ error was evaluated leave-one-class-out
+on the generated classes of round NB, with jackknife+ intervals \cite{barber2021jackknife}; 5 predictions were
+registered and 2 confirmed. For DeepONet with 1,000 samples (289 classes) the leave-one-out $R^2$ was 0.75 (Spearman
+0.87), against 0.39 for the level-2 finite-element error alone, and the 90\% intervals covered 91\% of the classes
+with a median width of 0.46 decades. For Transolver-FiLM (149 classes) the Spearman correlation was 0.64 ($R^2$ 0.41),
+below the registered 0.7. A learning curve fitted on 100 and 250 samples predicted the 1,000-sample error within a
+factor of 1.5 in only 23\% of the classes; it overestimated the error in 91\% of them, by a median factor of 2.2
+(Fig.~\ref{fig:ap}). Refuted were the Transolver-FiLM correlation, the learning-curve extrapolation and our
+prediction that the full feature set would add less than 0.05 to the $R^2$ of the coarse finite-element error.
+
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/gg_errors.pdf}
@@ -1033,6 +1047,15 @@ its strains and stresses can be used.
 its training classes (seen), on 50 held-out classes without training (zero-shot), after fine-tuning on 100 samples, and
 trained from scratch on the same samples (blue), and of round NB's per-class operators trained on 100 samples, on the
 held-out classes with a result so far (orange).}\label{fig:gg}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/ap_predicted.pdf}
+\caption{Round AP: test displacement error predicted before training (ridge regression on 13 class features,
+leave-one-class-out) against the true error for DeepONet (289 classes) and Transolver-FiLM (149 classes) with 1,000
+samples (left, centre), and the DeepONet error at 1,000 samples extrapolated from 100 and 250 samples (right); dashed:
+equality.}\label{fig:ap}
 \end{figure}
 
 \begin{figure}[t]
@@ -1156,6 +1179,37 @@ had a higher throughput than the solver (6--29 samples per second at level 32) i
 DeepONet's prediction by at most $8.3\times10^{-4}$ but Transolver-FiLM's by $1.4$--$2.2\times10^{-3}$ at level 32,
 and gave non-finite values at level 64.
 
+\paragraph{Ten times the training data (round VB)} Round VB repeated round V4 with 1,000 instead of 100 training
+samples, solved independently at both training levels, and with three seeds; 8 predictions were registered and 7
+confirmed. Of the 144 models trained on 1,000 samples, one diverged (Transolver-FiLM, $H^1$ loss, steep family B,
+coarser training level, one seed). The larger set at least halved the error at the training level in 143 of 143
+pairs, on the steep families as well (71 of 71, where we had predicted no halving): the median error fell to
+0.17--0.18 of the 100-sample error for DeepONet and to 0.12--0.19 for Transolver-FiLM, which reached 1.8--4.2\%
+against 2.6--7.2\% for DeepONet (Fig.~\ref{fig:vb}). Transolver-FiLM was more accurate than DeepONet in 35 of 35
+pairs with the $H^1$ loss, the $H^1$ loss lowered the $H^1$ error in 71 of 71 pairs, and the error varied by at most
+1.25 times over the three seeds in 37 of 47 configurations. The operator error still exceeded the discretisation
+error: a four times coarser inference mesh doubled the error in only 15 of 143 models (Fig.~\ref{fig:vbres}).
+Measured against the now smaller in-distribution error, larger strains at least doubled the error in 61 of 72 models
+(round V4: 1 of 24) and higher wavenumbers raised it 2.0 to 36 times (round V4: 1.3 to 6.5). Early stopping with a
+patience of 50 epochs stayed within 5\% of the full-budget $H^1$ error in 127 of 143 models (round V4: 46 of 72).
+Training the 1,000-sample models took 199 GPU hours, 0.26--0.49\,h per DeepONet and 2.1--3.0\,h per
+Transolver-FiLM model.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.55\textwidth]{figures/vb_samples.pdf}
+\caption{Round VB: test displacement error at the training level with 1,000 against 100 training samples, for every
+family, architecture, loss, training level and seed (143 pairs); solid line: same error, dashed: half the error.}\label{fig:vb}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/vb_resolution.pdf}
+\caption{Round VB: test displacement error against the inference level (exact field) for the 1,000-sample models with
+the $H^1$ loss, trained at the coarser (dashed) or finer (solid) training level; line: mean of three seeds, band:
+smallest to largest seed; grey lines: training levels.}\label{fig:vbres}
+\end{figure}
+
 \paragraph{Training batch size at an equal budget (round BS)} The standard asks for training batch sizes compared at
 an equal optimisation budget. On classes G (3,200--3,800 degrees of freedom per sample) and E (26,000--31,000), DeepONet and Transolver-FiLM ($H^1$ loss,
 the first 96 training samples, seeds 0 and 1) were trained with batches 1 to 16, once with the number of optimiser
@@ -1253,7 +1307,8 @@ reported (\ref{app:predictions}) \\
 displacement errors of 0.12--0.34\% and, with a Sobolev loss, stress errors that finite elements match only at level 6
 or finer (23 of 24 random classes). But
 its advantage requires tens to hundreds of thousands of queries per class, the attention-based architectures are tied
-to their training mesh, and with seven to eleven solution parameters 100 samples are not enough. The deciding factor
+to their training mesh, and with seven to eleven solution parameters 100 samples are not enough; on the manufactured families, ten times the
+data lowered the median error 5 to 9 times (round VB). The deciding factor
 for the architecture ranking was how the parameters enter the network, not the backbone. One Newton step of the reference
 discretization after the operator lowers the median errors 2.5 to 12 times, depending on the measure, and yields
 estimates of quantities of interest within a factor of 2 in 85\% of the cases (rounds NC and QC); at matched accuracy,
@@ -1264,7 +1319,10 @@ same cost in every class, because the operator's own error is 4.5 to 49 times th
 training samples better than random selection in every class, but by a median 9\% and at a scoring cost comparable
 to the labels (round AL); counting that cost, it still won in every class, by 1 to 10\%, because random selection
 improved little beyond 50 labels (round AL2). One operator trained on 350 geometries adapts to a new one in 72\,s of fine-tuning, yet
-remains 2.6 times less accurate than per-class operators and has large gradient errors (round GG, interim).
+remains 2.6 times less accurate than per-class operators and has large gradient errors (round GG, interim). Before
+training, the error of a per-class DeepONet can be predicted from the class definition and a coarse finite-element
+solve with a leave-one-out $R^2$ of 0.75 and 90\% intervals that cover 91\% of the classes; that of Transolver-FiLM
+much less well (round AP).
 
 \paragraph{Verification at scale} Manufactured solutions were essential to establish the accuracy of the references
 and found two solver problems that refinement studies had not exposed. The memory became reliable only after it
@@ -1285,7 +1343,7 @@ repository; the finite-element data are packed for public release \pending{repos
 
 \appendix
 \section{Pre-registered predictions}\label{app:predictions}
-Table~\ref{tab:pred} summarises the 195 predictions scored so far by study; the full list with the registration
+Table~\ref{tab:pred} summarises the 208 predictions scored so far by study; the full list with the registration
 times is in the supplementary material. \pending{NB operators (6).}
 
 \begin{table}[h]
@@ -1314,6 +1372,7 @@ GPU timing and cuDSS claim & 6 & 5 & 1 & 0 \\
 Manufactured solutions, 2D & 5 & 3 & 2 & 0 \\
 Manufactured solutions, 3D & 5 & 2 & 3 & 0 \\
 Group standard (round V4) & 13 & 6 & 7 & 0 \\
+Ten times the training data (round VB) & 8 & 7 & 1 & 0 \\
 Physics-informed training (round PH) & 4 & 2 & 2 & 0 \\
 Penalty against inversion, three seeds (round PH2) & 8 & 4 & 4 & 0 \\
 Training batch size (round BS) & 5 & 3 & 2 & 0 \\
@@ -1332,8 +1391,9 @@ Coarse labels and multi-fidelity training (round MF) & 5 & 1 & 4 & 0 \\
 Certificate-driven active learning (round AL) & 4 & 4 & 0 & 0 \\
 Active learning at equal cost (round AL2) & 5 & 2 & 3 & 0 \\
 One operator for many geometries (round GG)$^{*}$ & 5 & 3 & 2 & 0 \\
+Accuracy predicted before training (round AP) & 5 & 2 & 3 & 0 \\
 \midrule
-Total & 195 & 130 & 61 & 4 \\
+Total & 208 & 139 & 65 & 4 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -1408,6 +1468,8 @@ transport, Physical Review Research 4 (2022) 023210.
 \bibitem{howard2023multifidelity} A.~A.~Howard, M.~Perego, G.~E.~Karniadakis, P.~Stinis, Multifidelity deep operator
 networks for data-driven and physics-informed problems, Journal of Computational Physics 493 (2023) 112462,
 doi:10.1016/j.jcp.2023.112462.
+\bibitem{barber2021jackknife} R.~F.~Barber, E.~J.~Cand\`es, A.~Ramdas, R.~J.~Tibshirani, Predictive inference with
+the jackknife+, The Annals of Statistics 49 (2021) 486--507, doi:10.1214/20-AOS1965.
 \end{thebibliography}
 
 \end{document}

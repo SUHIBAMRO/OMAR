@@ -1061,7 +1061,71 @@ def gg():
     check("gg.note", f"available for {n} of\nthe 50 held-out classes so far")
 
 
-for f in (memory, ng, memory_table, platform, fe_counts, fem, solvers, kinn, no_hand, no_more, mms, v4, bs, abstract_rest, ph2, ar, ar2, ws, lp_bsa, nc_qc_ts, mf, al, al2, gg, ws2):
+def vb_ap():
+    """Round VB (vb_score.json + vb_runs, scored 29 Dec) and round AP final (ap_score.json, 289 classes)."""
+    import sys
+    import numpy as np
+    sys.path.insert(0, os.path.join(VA, "..", ".."))
+    from omar_pfem.verification_agent import round_vb as VB
+    from omar_pfem.verification_agent import round_ap as A
+    S = J("vb_score.json"); H = S["hypotheses"]
+    hm = _pred_row("vb_score.json")
+    check("app.pred.vb", "Ten times the training data (round VB) & %d & %d & %d & %d \\\\" % hm)
+    check("vb.pred", f"{hm[0]} predictions were registered and {hm[1]}\nconfirmed")
+    keys = [(c, a, lo, lv, s) for c in VB.FAMILIES for a in VB.ARCHS for lo in VB.LOSSES for lv in VB.LEVELS for s in VB.SEEDS]
+    big = {k: VB._big(*k) for k in keys}; small = {k: VB._small(*k) for k in keys}
+    div = [k for k in keys if big[k] is None]
+    assert len(keys) == 144 and S["models_1000"] == 143 and div == [("MS_B_steep", "transolver_film", "l2h1", "t1", 0)]
+    check("vb.div", f"Of the {len(keys)} models trained on 1,000 samples, one diverged (Transolver-FiLM, $H^1$ loss, steep family B,\ncoarser training level, one seed)")
+    c1, c2 = H["VB1_data_smooth"]["count"].split("/"), H["VB2_data_steep"]["count"].split("/")
+    assert c1[0] == c1[1] and c2[0] == c2[1] and H["VB2_data_steep"]["prediction"] is False
+    n = int(c1[1]) + int(c2[1])
+    check("vb.halved", f"at least\nhalved the error at the training level in {n} of {n}\npairs, on the steep families as well ({c2[0]} of {c2[1]}, where we had predicted no halving)")
+    m = S["median_ratio_1000_over_100"]
+    d = sorted([m["smooth_deeponet"], m["steep_deeponet"]]); f = sorted([m["smooth_transolver_film"], m["steep_transolver_film"]])
+    e = {a: [100 * VB._err(r) for k, r in big.items() if r and k[1] == a] for a in VB.ARCHS}
+    check("vb.ratio", f"the median error fell to\n{d[0]:.2f}--{d[1]:.2f} of the 100-sample error for DeepONet and to {f[0]:.2f}--{f[1]:.2f} for Transolver-FiLM, which reached "
+          f"{min(e['transolver_film']):.1f}--{max(e['transolver_film']):.1f}\\%\nagainst {min(e['deeponet']):.1f}--{max(e['deeponet']):.1f}\\% for DeepONet")
+    cnt = lambda h: H[h]["count"].replace("/", " of ")
+    check("vb.film", f"more accurate than DeepONet in {cnt('VB4_film_better')}\npairs with the $H^1$ loss, the $H^1$ loss lowered the $H^1$ error in {cnt('VB5_sobolev_H1')} pairs")
+    check("vb.seed", f"1.25 times over the three seeds in {cnt('VB3_seed_spread')} configurations")
+    check("vb.coarse", f"doubled the error in only {cnt('VB6_coarser')} models")
+    rb = [r for r in big.values() if r]
+    fr = [r["exact"]["ood_freq"]["rel_L2"] / VB._err(r) for r in rb if r["train"] == "t2"]
+    check("vb.ood", f"larger strains at least doubled the error in {cnt('VB7_ood_strain')} models\n(round V4: 1 of 24) and higher wavenumbers raised it {min(fr):.1f} to {r3(max(fr)):.0f} times")
+    check("vb.es", f"stayed within 5\\% of the full-budget $H^1$ error in {cnt('VB8_es_accuracy')} models")
+    h = {a: [r["train_seconds"] / 3600 for r in rb if r["arch"] == a] for a in VB.ARCHS}
+    check("vb.time", f"took {S['train_hours_1000']:.0f} GPU hours, {min(h['deeponet']):.2f}--{max(h['deeponet']):.2f}\\,h per DeepONet and "
+          f"{min(h['transolver_film']):.1f}--{max(h['transolver_film']):.1f}\\,h per\nTransolver-FiLM model")
+    lo, hi = 1 / max(max(d), max(f)), 1 / min(min(d), min(f))
+    check("vb.disc", f"ten times the\ndata lowered the median error {lo:.0f} to {hi:.0f} times (round VB)")
+    # ---------------- AP final
+    P = J("ap_score.json"); R = P["results"]; HP = P["hypotheses"]
+    assert P["note"] == "final"
+    hm = _pred_row("ap_score.json")
+    check("app.pred.ap", "Accuracy predicted before training (round AP) & %d & %d & %d & %d \\\\" % hm)
+    check("ap.pred", f"{hm[0]} predictions were\nregistered and {hm[1]} confirmed")
+    assert len(A.FEATURES) == 13
+    dn, fl = R["deeponet_n1000"], R["transolver_film_n1000"]
+    check("ap.d", f"For DeepONet with 1,000 samples ({dn['n_classes']} classes) the leave-one-out $R^2$ was {dn['loo_r2']:.2f} (Spearman\n"
+          f"{dn['loo_spearman']:.2f}), against {dn['loo_r2_fem2_only']:.2f} for the level-2 finite-element error alone, and the 90\\% intervals covered "
+          f"{dn['jackknife_plus_coverage'] * 100:.0f}\\% of the classes\nwith a median width of {dn['jackknife_plus_median_width_decades']:.2f} decades")
+    check("ap.f", f"For Transolver-FiLM ({fl['n_classes']} classes) the Spearman correlation was {fl['loo_spearman']:.2f} ($R^2$ {fl['loo_r2']:.2f})")
+    pts = []
+    for dd in sorted(glob.glob(os.path.join(A.FINAL, "*_generated"))):
+        c = os.path.basename(dd); t = {k: A.target(c, "deeponet", k) for k in (100, 250, 1000)}
+        if None not in t.values():
+            b = (t[250] - t[100]) / (np.log10(250) - np.log10(100))
+            pts.append((t[250] + b * (np.log10(1000) - np.log10(250)), t[1000]))
+    pp = np.array(pts)
+    assert len(pp) == R["curve_n_classes"] and abs(np.mean(np.abs(pp[:, 0] - pp[:, 1]) <= np.log10(1.5)) - R["curve_within_1.5"]) < 1e-12
+    check("ap.curve", f"within a\nfactor of 1.5 in only {R['curve_within_1.5'] * 100:.0f}\\% of the classes; it overestimated the error in "
+          f"{np.mean(pp[:, 0] > pp[:, 1]) * 100:.0f}\\% of them, by a median factor of {10 ** np.median(pp[:, 0] - pp[:, 1]):.1f}")
+    assert [HP[k]["prediction_confirmed"] for k in ("AP1", "AP2", "AP3", "AP4", "AP5")] == [True, False, True, False, False]
+    check("ap.disc", f"with a leave-one-out $R^2$ of {dn['loo_r2']:.2f} and 90\\% intervals that cover {dn['jackknife_plus_coverage'] * 100:.0f}\\% of the classes")
+
+
+for f in (memory, ng, memory_table, platform, fe_counts, fem, solvers, kinn, no_hand, no_more, mms, v4, bs, abstract_rest, ph2, ar, ar2, ws, lp_bsa, nc_qc_ts, mf, al, al2, gg, ws2, vb_ap):
     f()
 
 if __name__ == "__main__":
