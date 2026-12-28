@@ -28210,3 +28210,7 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   (claude.ai/api.anthropic.com were refused there), (2) a write credential WITHOUT a password: an SSH deploy key made on
   the cluster for this one repo (added by Omar or, with his OK, via the API). Step 1 given (read-only): curl github.com
   + TCP test of github.com:22 and ssh.github.com:443.
+* 28 Dec 23:44 cluster time (Omar, makalu54): github.com 443 "Connection refused", github.com:22 and ssh.github.com:443
+  closed -> the desktop node has NO route to GitHub (same as claude.ai/anthropic). Direct cluster->GitHub route is dead;
+  the wiki's "interactive sessions reach the outside" does not hold for these hosts. Results must go through the browser:
+  DCV web client Storage button (if enabled) or the portal's HPC Workspace file browser. Tarball md5 4995096b... waiting.
