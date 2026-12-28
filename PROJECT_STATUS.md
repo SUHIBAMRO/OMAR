@@ -28172,3 +28172,6 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   (same prompt). Fallback unchanged: NICE DCV native Windows client (ask Omar before installing).
 * 28 Dec 2026 (UTC) Omar opened a LOCAL desktop-app session for the DCV typing test; ready-to-paste prompt given to him
   (read-only command only, no passwords, no bsub/bkill/bmod/btop/rm, report output verbatim). Result to be reported back.
+* 28 Dec 2026 (UTC) Omar dropped the screen-control route for now ("won't work"); back to copy-paste into the DCV terminal.
+  Next step given: the read-only NB resubmission precheck (re-tested in an isolated fake tree today: ok -> READY,
+  truncated JSON -> BAD + STOP, wrong nb_job.sh md5 -> STOP; class folders are X..._generated). Then bsub after his OK.
