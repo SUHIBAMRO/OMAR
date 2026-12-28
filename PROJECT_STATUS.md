@@ -28056,3 +28056,10 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   still holds (D, E, F, H = 4 >= 3). Seed-wise: whole pool beats random at 50 in 21/24 (class, seed) pairs.
 * Figures (looked at): figures/al2/learning_curves_equal_cost, breakeven_ratio, cost_per_run (PNG+PDF).
 * Next: paper paragraph (+ fix "300 Newton steps" -> 292-300 for class E), audit_numbers, report doc + rounds check.
+* 28 Dec ~01:25 UTC AL2 written up: paper (paragraph "Active learning at equal cost (round AL2)" + Fig. al2_equal_cost =
+  figures/al2/learning_curves_equal_cost.pdf; prediction table row 5/2/3/0, totals 195/130/61/4; AL paragraph now says
+  "the 292 to 300 Newton steps (one per candidate; class E has 98 training samples)"; discussion sentence); audit_numbers
+  279/279 (new al2() checks; it caught my "10%" that is 9.5% -> 9%). Report doc rev 207: AL2 item after the AL item,
+  summary bullet (AL2 + equal-cost sentence, 43 of 64), section intro "Thirteen rounds ... 64 ... 43", totals 219/147/68/4,
+  five table rows; report_agent_rounds_check 250/250 agree. LaTeX not installed here: the PDF is not rebuilt.
+* AL2 keep-alive scheduled task trig_018SzFt3dEAmSCvMayiVxULt DISABLED (delete needs an approval click; harmless).

@@ -1,4 +1,4 @@
-"""Check of every number in the report section "Checks of the agent's own methods" (26 Dec 2026; LP and BSA 27 Dec; NC, QC, TS 27 Dec; MF 27 Dec).
+"""Check of every number in the report section "Checks of the agent's own methods" (26 Dec 2026; LP and BSA 27 Dec; NC, QC, TS 27 Dec; MF 27 Dec; AL, GG 27 Dec; AL2 28 Dec).
 
 The report (Claude Doc for Professor Rabczuk, Section 4, the summary bullet and the predictions table) prints the
 numbers below. Each is recomputed here from the stored score and result files and compared with the printed value
@@ -65,12 +65,17 @@ def claims():
     als, ggs = J("al_score.json"), J("gg_score.json")
     n12 = n10 + len(als["hypotheses"]) + len(ggs["hypotheses"])
     c12 = c10 + sum(v["prediction_confirmed"] for f in (als, ggs) for v in f["hypotheses"].values())
-    add("twelve rounds: predictions registered", 59, n12)
-    add("twelve rounds: predictions confirmed", 41, c12)
     add("AL/GG inconclusive", 0, sum(v["verdict"] == "INCONCLUSIVE" for f in (als, ggs) for v in f["hypotheses"].values()))
-    add("report total registered (150 + new)", 214, 150 + n12 + nb_)
-    add("report total confirmed (100 + new)", 145, 100 + c12 + cb_)
-    add("report total refuted (46 + new)", 65, 46 + (n12 - c12) + (nb_ - cb_))
+    # 28 Dec, 01:00 UTC: round AL2 added to the same list (thirteen rounds)
+    a2 = J("al2_score.json")
+    n13 = n12 + len(a2["hypotheses"])
+    c13 = c12 + sum(v["prediction_confirmed"] for v in a2["hypotheses"].values())
+    add("thirteen rounds: predictions registered (section + summary)", 64, n13)
+    add("thirteen rounds: predictions confirmed (section + summary)", 43, c13)
+    add("AL2 inconclusive", 0, sum(v["verdict"] == "INCONCLUSIVE" for v in a2["hypotheses"].values()))
+    add("report total registered (150 + new)", 219, 150 + n13 + nb_)
+    add("report total confirmed (100 + new)", 147, 100 + c13 + cb_)
+    add("report total refuted (46 + new)", 68, 46 + (n13 - c13) + (nb_ - cb_))
     # CB
     add("CB scored predictions", 109, cb["n_scored"])
     add("CB Brier certain", 0.367, cb["scores"]["certain"]["brier"], 3)
@@ -313,6 +318,42 @@ def claims():
         eq.append(x / float(np.median(np.load(_os.path.join(HERE, "no_runs", c, "train.npz"))["seconds"])))
     add("AL scoring = labels low", 9, min(eq), 0); add("AL scoring = labels high", 64, max(eq), 0)
     add("AL scoring / 40 labels low", 0.2, min(eq) / 40, 1); add("AL scoring / 40 labels high", 1.6, max(eq) / 40, 1)
+    # AL2 (item, summary bullet, five table rows); the reading of the margin is post hoc
+    P2, m2 = a2["per_class"], a2["summary"]
+    assert list(P2) == list(AC) and m2["random_reproduces_round_al"]
+    add("AL2 confirmed", 2, sum(v["prediction_confirmed"] for v in a2["hypotheses"].values()))
+    add("AL2 certsub scores per run", 80, {P2[c]["certsub"]["candidates_scored"] for c in AC}.pop())
+    nw = [P2[c]["certificate"]["candidates_scored"] for c in AC]
+    add("AL2 whole-pool scores per run low", 292, min(nw)); add("AL2 whole-pool scores per run high", 300, max(nw))
+    rr = [P2[c]["label_seconds"] / P2[c]["candidate_seconds"] for c in AC]
+    add("AL2 label/candidate low", 4.8, min(rr), 1); add("AL2 label/candidate high", 13.1, max(rr), 1)
+    for s_, lo, hi in (("certificate", 72, 113), ("certsub", 56, 67)):
+        ne = [P2[c][s_]["n_eq"] for c in AC]
+        add(f"AL2 {s_} equal-cost labels low", lo, min(ne), 0); add(f"AL2 {s_} equal-cost labels high", hi, max(ne), 0)
+    add("AL2 whole pool < random at 50 (classes) = table row 1", 6, m2["cert_lt_random_at50"])
+    add("AL2 20 candidates < random at 50 (classes) = table row 2", 5, m2["certsub_lt_random_at50"])
+    add("AL2 whole pool <= random at equal cost (classes) = table row 3", 6, m2["cert_le_random_equal_cost"])
+    add("AL2 20 candidates <= random at equal cost (classes) = table row 4", 5, m2["certsub_le_random_equal_cost"])
+    add("AL2 20 candidates within 5% of whole pool (classes) = table row 5", 3, m2["certsub_within_5pct_of_cert"])
+    H2 = a2["hypotheses"]
+    for k, want in zip(("AL5", "AL6", "AL7", "AL8", "AL9"), (1, 1, 0, 0, 0)):   # table: confirmed, confirmed, refuted x3
+        add(f"AL2 table {k} confirmed (1) / refuted (0)", want, int(bool(H2[k]["prediction_confirmed"])))
+    imp = [1 - P2[c]["random_curve"][8] / P2[c]["random_curve"][4] for c in AC]
+    add("AL2 random 50->90 improvement low (%)", 1, min(imp), 0, True); add("AL2 random 50->90 improvement high (%)", 18, max(imp), 0, True)
+    qc = [P2[c]["certificate"]["error_at_50"] / P2[c]["certificate"]["random_at_n_eq"] for c in AC]
+    qs = [P2[c]["certsub"]["error_at_50"] / P2[c]["certsub"]["random_at_n_eq"] for c in AC]
+    add("AL2 equal-cost margin whole pool low (%) (item + summary)", 1, 1 - max(qc), 0, True)
+    add("AL2 equal-cost margin whole pool high (%) (item + summary)", 10, 1 - min(qc), 0, True)
+    add("AL2 equal-cost margin 20 candidates lower (%)", 9, 1 - min(qs), 0, True)
+    add("AL2 equal-cost margin 20 candidates higher (%)", 1, max(qs) - 1, 0, True)
+    add("AL2 capped classes (B and G)", 2, sum(P2[c]["certificate"]["n_eq_capped"] for c in AC))
+    add("AL2 capped: B", 1, int(P2["B_nh_cook"]["certificate"]["n_eq_capped"]))
+    add("AL2 capped: G", 1, int(P2["G_nh_stepped_plate"]["certificate"]["n_eq_capped"]))
+    rest = [c for c in AC if not P2[c]["certificate"]["n_eq_capped"]]
+    add("AL2 uncapped classes", 4, len(rest))
+    add("AL2 whole pool wins in the uncapped classes", 4,
+        sum(P2[c]["certificate"]["error_at_50"] <= P2[c]["certificate"]["random_at_n_eq"] for c in rest))
+    add("AL2 whole pool wins in every class at equal cost (summary)", 6, m2["cert_le_random_equal_cost"])
     # GG (item, summary bullet, table rows); GG1, GG3, GG4 interim
     gm, gp = ggs["summary"], J("gg_posthoc.json")
     add("GG confirmed", 3, sum(v["prediction_confirmed"] for v in ggs["hypotheses"].values()))
