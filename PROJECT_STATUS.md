@@ -28089,3 +28089,6 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
 * 28 Dec: Omar is in the portal (EnginFrame start page makalu10.rz.tu-ilmenau.de/enginframe/demo/index.html): tiles "HPC
   Workspace" (submit, monitor and manage HPC jobs, remote desktops and files) and "Virtual Desktop" (remote Windows/Linux
   desktop sessions). Next: open HPC Workspace (file manager for transfers, job view), then a terminal for go.sh.
+* 28 Dec (portal "Jobs" page, Omar's screenshot): GGH 3743403 still PENDING (BatchGPU, submitted 27 Dec 20:03 CET, shown as
+  22:03 in Omar's browser time zone); NB array 3735878 running on 9 hosts (mixed done/run/pend bar); VB 3735877 no longer
+  listed (finished). Queue panel: BatchGPU 124 jobs. Next: open 3743403 for the pending reason.
