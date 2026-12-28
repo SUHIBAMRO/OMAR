@@ -28183,3 +28183,8 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   -e nb.%J.%I.err < nb_job.sh. Tested with a stub bsub in interactive bash (history expansion on): arguments arrive
   intact, stdin md5 4b40dd9c; wrong md5 -> "STOP: nothing submitted". Wall time: each task now has at most its original
   work, and none of the 130 finished nb elements hit the 24 h limit. Memory unchanged (decision of 28 Dec 21:03).
+* 28 Dec 23:34 cluster time DONE (Omar ran it): NB resubmission = job 3921364, nb[58,59,61-63,84,121,166,170,188],
+  BatchGPU, same options as 3735878 plus the makalu85/94 exclusion. go.sh status counts its nb.3921364.*.out with the
+  other nb files (no change needed). Next (read-only): bjobs -A -w 3921364 (expect NJOBS 10); later go.sh status; the 10
+  elements should end with "JOB nb <i> DONE rc=0". Running now: NB 3735878 (rest of 200), NB 3921364, GGH 3743403 (PEND,
+  first in Omar's queue).
