@@ -28227,3 +28227,22 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
 * 29 Dec ~00:10 cluster time: Omar could not find the tarball in the long Files list (frustrated). Simplification given:
   mkdir -p ~/0_download && cp ~/results_latest.tar.gz ~/0_download/ (new folder, sorts to the top by date; holds only the
   tarball), then Files > Refresh > 0_download > Actions > Download. No rm, no job touched.
+
+### 29 Dec 2026, ~00:20 cluster time (23:20 UTC 28 Dec) — FIRST PORTAL FETCH; VB COMPLETE AND SCORED; AP FINAL
+* Fetch through the portal (HPC Workspace > Files > ~/0_download > Actions > Download, then chat upload): results_latest
+  .tar.gz 53,233,876 bytes, md5 4995096b81a841e16090d61164ae59e2 = cluster md5, gzip ok. 23,761 files: 22,664 identical to
+  the tree, 1,097 new (nb_runs 1086, vb_runs 10 = MS_G_steep, ggh_runs 1), 0 changed. Copied without overwriting.
+* GGH 3743403 IS RUNNING: ggh_runs/nvidia_smi.csv starts 28 Dec 22:22:57 cluster time (CUDA_VISIBLE_DEVICES=1), last
+  line 23:38:48. Expected 6-9 h -> ends ~05:00-07:30 cluster time on 29 Dec (worst ~12 h).
+* VB COMPLETE (6 families x 24 models at 1,000 samples, 96 extra 100-sample models; 1 diverged: MS_B_steep
+  transolver_film l2h1 t1 n1000 seed0) and SCORED with the frozen round_vb score (vb_score.json md5 fe89176a): 143 models
+  at 1,000 (min 96), VB1 TRUE 72/72 (pred T), VB2 TRUE 71/71 (pred F -> REFUTED), VB3 TRUE 37/47 (T), VB4 TRUE 35/35 (T),
+  VB5 TRUE 71/71 (T), VB6 FALSE 15/143 (pred F), VB7 TRUE 61/72 (T), VB8 TRUE 127/143 (T) -> 7 of 8 confirmed. Median
+  error ratio 1,000/100 samples: smooth DeepONet 0.180, smooth FiLM 0.188, steep DeepONet 0.170, steep FiLM 0.116.
+  Training 199.3 GPU hours at 1,000 samples. Figures: none yet for VB (round_figures has no vb branch) -> to write.
+* AP FINAL (protocol: final once >= 150 classes with DeepONet n=1000; now 289; round_ap.py sha256 0b146409 = frozen):
+  ap_score.json. AP1 TRUE (LOO R2 0.753 >= 0.5; pred T, p 0.55), AP2 FALSE (FiLM n=1000 Spearman 0.640 < 0.7, 149
+  classes; pred T -> REFUTED), AP3 TRUE (jackknife+ coverage 0.913; T), AP4 FALSE (curve within 1.5x in 23% of 289;
+  pred T -> REFUTED), AP5 TRUE (0.753 vs FEM-level-2 alone 0.392; pred F -> REFUTED) -> 2 of 5 confirmed.
+  Figure figures/ap/predicted_vs_true redrawn (final; looked at): the 100/250 extrapolation over-predicts the 1,000 error.
+* NB: 298 classes with results, 289 DeepONet n=1000, 149 FiLM n=1000 (of 400/200). GG re-score waits for NB complete.

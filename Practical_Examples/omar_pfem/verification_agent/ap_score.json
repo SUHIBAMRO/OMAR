@@ -1,0 +1,81 @@
+{
+ "preregistration_frozen": "2026-12-26T21:35:52Z",
+ "note": "final",
+ "results": {
+  "deeponet_n100": {
+   "n_classes": 298,
+   "loo_r2": 0.6515191437942045,
+   "loo_spearman": 0.800183151802644,
+   "loo_r2_fem2_only": 0.5036258989615644,
+   "jackknife_plus_coverage": 0.912751677852349,
+   "jackknife_plus_median_width_decades": 0.3144934723094608,
+   "loo_abs_error_median_decades": 0.06774152134551281
+  },
+  "deeponet_n1000": {
+   "n_classes": 289,
+   "loo_r2": 0.7529102850596607,
+   "loo_spearman": 0.8708189158016149,
+   "loo_r2_fem2_only": 0.3915435908021062,
+   "jackknife_plus_coverage": 0.9134948096885813,
+   "jackknife_plus_median_width_decades": 0.4566951546036613,
+   "loo_abs_error_median_decades": 0.09264765637644512
+  },
+  "transolver_film_n100": {
+   "n_classes": 157,
+   "loo_r2": 0.2065854046831188,
+   "loo_spearman": 0.47941875104658305,
+   "loo_r2_fem2_only": 0.15595842798654325,
+   "jackknife_plus_coverage": 0.9299363057324841,
+   "jackknife_plus_median_width_decades": 0.37659588442647207,
+   "loo_abs_error_median_decades": 0.08054711921298496
+  },
+  "transolver_film_n1000": {
+   "n_classes": 149,
+   "loo_r2": 0.409823561634061,
+   "loo_spearman": 0.6397895882459641,
+   "loo_r2_fem2_only": 0.4022808205963252,
+   "jackknife_plus_coverage": 0.9328859060402684,
+   "jackknife_plus_median_width_decades": 0.6082114413226671,
+   "loo_abs_error_median_decades": 0.12041066975932058
+  },
+  "curve_within_1.5": 0.23183391003460208,
+  "curve_n_classes": 289
+ },
+ "hypotheses": {
+  "AP1": {
+   "statement": "Leave-one-class-out R^2 of the ridge model for log10 test rel_L2 of DeepONet (n = 1000) is at least 0.5.",
+   "prediction": true,
+   "p": 0.55,
+   "verdict": "TRUE",
+   "prediction_confirmed": true
+  },
+  "AP2": {
+   "statement": "Leave-one-class-out Spearman correlation between predicted and true log10 rel_L2 of Transolver-FiLM (n = 1000) is at least 0.7.",
+   "prediction": true,
+   "p": 0.5,
+   "verdict": "FALSE",
+   "prediction_confirmed": false
+  },
+  "AP3": {
+   "statement": "Jackknife+ 90% intervals (DeepONet n = 1000) cover at least 85% of the classes.",
+   "prediction": true,
+   "p": 0.7,
+   "verdict": "TRUE",
+   "prediction_confirmed": true
+  },
+  "AP4": {
+   "statement": "The learning curve fitted on n = 100 and 250 predicts the DeepONet n = 1000 error within a factor 1.5 for at least 70% of the classes.",
+   "prediction": true,
+   "p": 0.55,
+   "verdict": "FALSE",
+   "prediction_confirmed": false
+  },
+  "AP5": {
+   "statement": "The 13-feature model's LOO R^2 (DeepONet n = 1000) exceeds that of the FEM-level-2 error alone by at least 0.05.",
+   "prediction": false,
+   "p": 0.55,
+   "verdict": "TRUE",
+   "prediction_confirmed": false
+  }
+ }
+}

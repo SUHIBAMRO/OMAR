@@ -1,0 +1,70 @@
+{
+ "preregistration_frozen": "2026-12-23T10:26:57",
+ "models_1000": 143,
+ "models_100": 144,
+ "hypotheses": {
+  "VB1_data_smooth": {
+   "count": "72/72",
+   "threshold": ">= 2/3",
+   "verdict": "TRUE",
+   "prediction": true,
+   "prediction_confirmed": true
+  },
+  "VB2_data_steep": {
+   "count": "71/71",
+   "threshold": ">= 2/3",
+   "verdict": "TRUE",
+   "prediction": false,
+   "prediction_confirmed": false
+  },
+  "VB3_seed_spread": {
+   "count": "37/47",
+   "threshold": ">= 2/3",
+   "verdict": "TRUE",
+   "prediction": true,
+   "prediction_confirmed": true
+  },
+  "VB4_film_better": {
+   "count": "35/35",
+   "threshold": ">= 2/3",
+   "verdict": "TRUE",
+   "prediction": true,
+   "prediction_confirmed": true
+  },
+  "VB5_sobolev_H1": {
+   "count": "71/71",
+   "threshold": ">= 2/3",
+   "verdict": "TRUE",
+   "prediction": true,
+   "prediction_confirmed": true
+  },
+  "VB6_coarser": {
+   "count": "15/143",
+   "threshold": ">= 2/3",
+   "verdict": "FALSE",
+   "prediction": false,
+   "prediction_confirmed": true
+  },
+  "VB7_ood_strain": {
+   "count": "61/72",
+   "threshold": ">= 2/3",
+   "verdict": "TRUE",
+   "prediction": true,
+   "prediction_confirmed": true
+  },
+  "VB8_es_accuracy": {
+   "count": "127/143",
+   "threshold": ">= 2/3",
+   "verdict": "TRUE",
+   "prediction": true,
+   "prediction_confirmed": true
+  }
+ },
+ "median_ratio_1000_over_100": {
+  "smooth_deeponet": 0.1798943676948182,
+  "smooth_transolver_film": 0.1876499176735238,
+  "steep_deeponet": 0.17015017640135505,
+  "steep_transolver_film": 0.11551708506615223
+ },
+ "train_hours_1000": 199.29884502703513
+}

@@ -1,0 +1,228 @@
+{
+"class": "X169_generated",
+"device": "cuda",
+"rows": [
+{
+"impl": "fast_p2_cpu",
+"n": 2,
+"batch": 1,
+"seconds_per_sample": 0.016249197845657665,
+"max_rel_diff": 9.185927101847169e-12,
+"solved": 10,
+"n_dof_mean": 306.0,
+"fallbacks": 0
+},
+{
+"impl": "fast_p2_cudss",
+"n": 2,
+"batch": 1,
+"seconds_per_sample": 0.02085227221250534,
+"max_rel_diff": 9.185227081785501e-12,
+"solved": 10,
+"n_dof_mean": 303.2,
+"fallbacks": 0,
+"failures": []
+},
+{
+"impl": "fast_p2_cudss",
+"n": 2,
+"batch": 5,
+"seconds_per_sample": 0.012399606918916107,
+"max_rel_diff": 1.3363953418630484e-11,
+"solved": 10,
+"n_dof_mean": 303.2,
+"fallbacks": 0,
+"failures": []
+},
+{
+"impl": "fast_p2_cudss",
+"n": 2,
+"batch": 10,
+"seconds_per_sample": 0.012152020540088414,
+"max_rel_diff": 1.3363221931714257e-11,
+"solved": 10,
+"n_dof_mean": 303.2,
+"fallbacks": 0,
+"failures": []
+},
+{
+"impl": "fast_p2_cpu",
+"n": 3,
+"batch": 1,
+"seconds_per_sample": 0.02127815607107348,
+"max_rel_diff": 9.23708859159982e-12,
+"solved": 10,
+"n_dof_mean": 512.0,
+"fallbacks": 0
+},
+{
+"impl": "fast_p2_cudss",
+"n": 3,
+"batch": 1,
+"seconds_per_sample": 0.02180428272113204,
+"max_rel_diff": 9.236456957787562e-12,
+"solved": 10,
+"n_dof_mean": 503.4,
+"fallbacks": 0,
+"failures": []
+},
+{
+"impl": "fast_p2_cudss",
+"n": 3,
+"batch": 5,
+"seconds_per_sample": 0.01322107408195734,
+"max_rel_diff": 2.2004713459908755e-11,
+"solved": 10,
+"n_dof_mean": 503.4,
+"fallbacks": 0,
+"failures": []
+},
+{
+"impl": "fast_p2_cudss",
+"n": 3,
+"batch": 10,
+"seconds_per_sample": 0.012765705399215222,
+"max_rel_diff": 2.200493859986522e-11,
+"solved": 10,
+"n_dof_mean": 503.4,
+"fallbacks": 0,
+"failures": []
+},
+{
+"impl": "fast_p2_cpu",
+"n": 4,
+"batch": 1,
+"seconds_per_sample": 0.03111453116354015,
+"max_rel_diff": 5.37560333705691e-11,
+"solved": 10,
+"n_dof_mean": 808.0,
+"fallbacks": 0
+},
+{
+"impl": "fast_p2_cudss",
+"n": 4,
+"batch": 1,
+"seconds_per_sample": 0.023518549744039774,
+"max_rel_diff": 5.37555442050564e-11,
+"solved": 10,
+"n_dof_mean": 792.6,
+"fallbacks": 0,
+"failures": []
+},
+{
+"impl": "fast_p2_cudss",
+"n": 4,
+"batch": 5,
+"seconds_per_sample": 0.014177475403994323,
+"max_rel_diff": 6.987756023153893e-12,
+"solved": 10,
+"n_dof_mean": 792.6,
+"fallbacks": 0,
+"failures": []
+},
+{
+"impl": "fast_p2_cudss",
+"n": 4,
+"batch": 10,
+"seconds_per_sample": 0.013769393507391214,
+"max_rel_diff": 2.3579768653791012e-11,
+"solved": 10,
+"n_dof_mean": 792.6,
+"fallbacks": 0,
+"failures": []
+},
+{
+"impl": "fast_p2_cpu",
+"n": 6,
+"batch": 1,
+"seconds_per_sample": 0.06449802918359637,
+"max_rel_diff": 2.468365728456244e-11,
+"solved": 10,
+"n_dof_mean": 1568.0,
+"fallbacks": 0
+},
+{
+"impl": "fast_p2_cudss",
+"n": 6,
+"batch": 1,
+"seconds_per_sample": 0.027822272665798665,
+"max_rel_diff": 2.4682871542390078e-11,
+"solved": 10,
+"n_dof_mean": 1535.6,
+"fallbacks": 0,
+"failures": []
+},
+{
+"impl": "fast_p2_cudss",
+"n": 6,
+"batch": 5,
+"seconds_per_sample": 0.018738616723567247,
+"max_rel_diff": 2.846380706831598e-13,
+"solved": 10,
+"n_dof_mean": 1535.6,
+"fallbacks": 0,
+"failures": []
+},
+{
+"impl": "fast_p2_cudss",
+"n": 6,
+"batch": 10,
+"seconds_per_sample": 0.017841090494766832,
+"max_rel_diff": 2.843919467216628e-13,
+"solved": 10,
+"n_dof_mean": 1535.6,
+"fallbacks": 0,
+"failures": []
+},
+{
+"impl": "fast_p2_cpu",
+"n": 8,
+"batch": 1,
+"seconds_per_sample": 0.12013998819101188,
+"max_rel_diff": 4.810037992161948e-13,
+"solved": 10,
+"n_dof_mean": 2500.0,
+"fallbacks": 0
+},
+{
+"impl": "fast_p2_cudss",
+"n": 8,
+"batch": 1,
+"seconds_per_sample": 0.047720792191103104,
+"max_rel_diff": 4.810406356140137e-13,
+"solved": 10,
+"n_dof_mean": 2417.4,
+"fallbacks": 1,
+"failures": [
+"1 steps: RuntimeError: Newton not converged in load step 1/1"
+]
+},
+{
+"impl": "fast_p2_cudss",
+"n": 8,
+"batch": 5,
+"seconds_per_sample": 0.06590106035582721,
+"max_rel_diff": 4.80144677200391e-13,
+"solved": 10,
+"n_dof_mean": 2417.4,
+"fallbacks": 2,
+"failures": [
+"1 steps: RuntimeError: Newton not converged in load step 1/1"
+]
+},
+{
+"impl": "fast_p2_cudss",
+"n": 8,
+"batch": 10,
+"seconds_per_sample": 0.09873377159237862,
+"max_rel_diff": 4.804097519694812e-13,
+"solved": 10,
+"n_dof_mean": 2417.4,
+"fallbacks": 2,
+"failures": [
+"1 steps: RuntimeError: Newton not converged in load step 1/1"
+]
+}
+],
+"gpu": "NVIDIA L40S"
+}
