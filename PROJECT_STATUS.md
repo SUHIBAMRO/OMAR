@@ -28196,3 +28196,9 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   Gains: VB complete (3735877 finished) -> VB score; NB ~130 of 200 -> AP interim/final (needs >= 150 classes with
   DeepONet n=1000) and GG re-score (still interim). Locally: installing LaTeX to rebuild paper/platform_paper/main.pdf
   (last built 27 Dec, before the AL2 paragraph).
+* 28 Dec ~23:15 UTC PAPER PDF REBUILT (paper/platform_paper/main.pdf, now includes the AL2 paragraph + Fig. 35): TeX Live
+  installed in the container (plus texlive-publishers for elsarticle; scipy + scikit-fem via pip for the audit). Built in
+  an isolated copy with latexmk: 54 pages (was 53), 0 errors, 0 undefined references/citations, 5 overfull boxes
+  (2.6-32 pt, all in older paragraphs/floats, none in AL2). audit_numbers.py 279/279. Fig. 35 (AL2) looked at on p. 44.
+  Known, pre-existing layout point: Figs. 32-44 float to pp. 41-48, 5-9 pages after their first citation (pp. 30-37);
+  not changed (cosmetic; decide before submission whether to place floats closer or move all figures to the end).
