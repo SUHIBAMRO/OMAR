@@ -28188,3 +28188,5 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   other nb files (no change needed). Next (read-only): bjobs -A -w 3921364 (expect NJOBS 10); later go.sh status; the 10
   elements should end with "JOB nb <i> DONE rc=0". Running now: NB 3735878 (rest of 200), NB 3921364, GGH 3743403 (PEND,
   first in Omar's queue).
+* 28 Dec 23:35 cluster time (Omar) bjobs -A -w 3921364: NJOBS 10, PEND 10, DONE/RUN/EXIT 0 -> accepted as intended.
+  Next: wait for free GPUs; bash ~/go.sh status in a few hours.
