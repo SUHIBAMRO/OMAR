@@ -28205,3 +28205,8 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
 * 28 Dec 23:40 cluster time (Omar) go.sh fetch: ~/results_latest.tar.gz 53,233,876 bytes, md5 4995096b81a841e16090d61164ae59e2
   (previous fetch 3c3c8d42, 27 Dec). Next: download it through the portal (HPC Workspace file browser, or the DCV web
   client's file transfer), check the size on the laptop, upload to the chat; here: md5 must match 4995096b...
+* 28 Dec (Omar: "can't it go straight from the cluster?"): idea = the desktop node pushes the tarball to GitHub, which
+  this session can read (it cannot reach tu-ilmenau.de). Needs (1) outbound reach to GitHub from the desktop node
+  (claude.ai/api.anthropic.com were refused there), (2) a write credential WITHOUT a password: an SSH deploy key made on
+  the cluster for this one repo (added by Omar or, with his OK, via the API). Step 1 given (read-only): curl github.com
+  + TCP test of github.com:22 and ssh.github.com:443.
