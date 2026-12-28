@@ -28143,3 +28143,12 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
 * 28 Dec ~21:10 UTC Omar asked again whether Claude can work alone from the portal: no (the portal needs his browser login;
   this cloud session cannot reach tu-ilmenau.de). Only real route: a Claude session running ON his computer (Claude Desktop
   app, with computer use) that drives the browser terminal while he watches; he logs in himself. Pending: btop 3743403.
+* 28 Dec 21:09 UTC DONE (Omar): btop 3743403 -> "moved to position 1 from top"; GGH still PEND, now first of his jobs for
+  the next free GPU (same request as nb: 1 GPU exclusive, 4 cores, 48 GB). His computer "sohaipamro" still not offered to
+  cloud sessions (list_computer_folders: not_available; likely Windows Claude app update needed); no computer-use tool here.
+* Resubmission of the 10 killed nb elements prepared. Task -> classes (round_nb.lists, don[t-1::200]): 58 X087/X566,
+  59 X088/X568, 61 X091/X571, 62 X092/X572, 63 X093/X578, 84 X1039/X646, 121 X1124/X761, 166 X266/X903, 170 X278/X911,
+  188 X342/X964 (matches the last log lines on the cluster). Read-only precheck (one line, tested in an isolated fake tree:
+  truncated JSON -> STOP, md5 of nb_job.sh differs (expected 4b40dd9c) -> STOP, ok -> READY, works under set -H): prints per
+  class bench yes/no and units done/expected, lists unparseable JSON. Then (Omar's approval) bsub -J
+  "nb[58,59,61-63,84,121,166,170,188]" with the same options as 3735878.
