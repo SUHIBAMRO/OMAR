@@ -28214,3 +28214,6 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   closed -> the desktop node has NO route to GitHub (same as claude.ai/anthropic). Direct cluster->GitHub route is dead;
   the wiki's "interactive sessions reach the outside" does not hold for these hosts. Results must go through the browser:
   DCV web client Storage button (if enabled) or the portal's HPC Workspace file browser. Tarball md5 4995096b... waiting.
+* 28 Dec 23:48 cluster time (Omar): /etc/dcv/dcv.conf on makalu54 has "#storage-root" commented out (DCV file storage is
+  off unless the portal sets a root when it creates the session); no ~/Storage folder; ~/results_latest.tar.gz present.
+  Omar's file window does not show the file. Next (read-only): dcv list-sessions + describe-session (storage root).
