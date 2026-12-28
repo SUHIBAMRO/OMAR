@@ -28120,3 +28120,9 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   Omar asked whether Claude can now work on the cluster alone: no - this session cannot reach tu-ilmenau.de; his computer
   "sohaipamro" lists Remote Control folder "omar_cluter" but does not offer it to cloud sessions (Windows Claude app update
   or setting needed), and even then SSH is closed, so the cluster is reachable only through the browser portal.
+* 28 Dec 20:55 UTC (Omar) nb[188] LSF summary: exit 130 (= SIGINT, LSF's own memlimit kill sequence SIGINT/TERM/KILL, not
+  a kernel OOM kill which gives 137), Max Memory 7598 MB, Average 4799 MB, Total Requested 48000 MB, run 398 s; .err tail
+  empty; bhist job MEMLIMIT 768000000 K (768 GB, cannot have been reached with 7.6 GB sampled). Reading (not proven): LSF
+  enforces the 48000 MB reservation with a measure that is not the sampled RSS (e.g. cgroup usage incl. page cache from
+  reading/writing the npz files, or a short spike between samples). Next (read-only): host of each killed element vs hosts
+  of successful ones (one bad host -> exclude it; spread -> raise rusage mem to 96000 for the pending 43 + resubmit the 10).
