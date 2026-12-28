@@ -28126,3 +28126,10 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   enforces the 48000 MB reservation with a measure that is not the sampled RSS (e.g. cgroup usage incl. page cache from
   reading/writing the npz files, or a short spike between samples). Next (read-only): host of each killed element vs hosts
   of successful ones (one bad host -> exclude it; spread -> raise rusage mem to 96000 for the pending 43 + resubmit the 10).
+* 28 Dec 20:59 UTC (Omar) hosts of the 10 memlimit-killed nb elements: makalu80 (121, 61), 81 (166, 62), 82 (63), 84 (170,
+  58, 84), 91 (59), 92 (188): spread over 6 hosts, all of which also ran successful elements (ok per host: 80:20, 81:19,
+  82:8, 84:27, 91:6, 92:5, 94:5, 96:6, 97:17) -> not one bad host. All 10 STARTED on 27 Dec 07:00-12:51 (cluster time);
+  61/62/63 started together at 11:55:27, right after the %30 bmod. ok rose 51 -> 130 since 27 Dec 12:01. Hypothesis: the
+  kills are clustered in time (a transient cluster-side event on 27 Dec), not ongoing. Next (read-only): termination times
+  and the number of successful elements started after 27 Dec 13:00. If no kill after ~13:00 on 27 Dec: no change to the
+  pending 43, resubmit the 10 at the end (resumable); otherwise raise rusage mem.
