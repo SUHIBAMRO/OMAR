@@ -28063,3 +28063,17 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   summary bullet (AL2 + equal-cost sentence, 43 of 64), section intro "Thirteen rounds ... 64 ... 43", totals 219/147/68/4,
   five table rows; report_agent_rounds_check 250/250 agree. LaTeX not installed here: the PDF is not rebuilt.
 * AL2 keep-alive scheduled task trig_018SzFt3dEAmSCvMayiVxULt DISABLED (delete needs an approval click; harmless).
+
+### 28 Dec 2026, ~01:45 UTC — CLUSTER ACCESS CHANGE (HPC mail forwarded by Omar)
+* TU Ilmenau HPC closes SSH login and the data-transfer nodes from 28 Dec 2026 (mail names csdata.tu-ilmenau.de; Omar uses
+  cslogin.tu-ilmenau.de, probably affected too). New access: www.tu-ilmenau.de/vis = EnginFrame VDI on
+  makalu10.rz.tu-ilmenau.de (redirect seen; it returned HTTP 503 at 01:40 UTC). HPC wiki (rem_vis, rem_vis_faq): install the
+  NICE DCV client once (amazondcv.com/latest.html), log in at /vis, click "Desktop Session"; Terminal under Applications >
+  System Tools > Terminal; one interactive session per user, up to 12 days; interactive sessions DO reach the outside
+  (hints page), compute/GPU nodes do not. LSF commands (bsub, bjobs, bkill) are listed for use. File transfer: not documented
+  on the pages read (DCV client file transfer or the EnginFrame file browser are the likely ways; to be checked live).
+* Running jobs (GGH 3743403, NB 3735878, VB 3735877) are LSF jobs and are not affected by the login change.
+* Consequences for our workflow: (1) bundles can be fetched inside the DCV terminal with curl from the GitHub raw URL
+  (outside access) instead of scp from the laptop - to be tested; (2) results (go.sh fetch -> ~/results_latest.tar.gz) must
+  be downloaded through DCV/EnginFrame, then uploaded to the chat as before; (3) all guides that use ssh/scp need a VIS
+  variant. Omar does not want to contact the admins: work only with what the portal offers.
