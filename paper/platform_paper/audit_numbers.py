@@ -1247,8 +1247,20 @@ def methods5():
         check(f"app.pred.{r_}", label + " & %d & %d & %d & %d \\\\" % _pred_row(f"{r_}_score.json"))
 
 
+def conclusions():
+    r"""Every number in the Conclusions (outside \pending) must occur in the expected text of a passing check of
+    another section, so the summary cannot drift from the audited sentences (added 30 Dec)."""
+    i = TEX.index("\\section{Conclusions}"); j = TEX.index("\\section*{Data availability}")
+    s = re.sub(r"\\pending\{[^}]*\}", "", TEX[i:j])
+    backed = " ".join(re.sub(r"\s+", " ", c["expected_text"]) for c in CHECKS if c["ok"])
+    nums = sorted(set(re.findall(r"\d+(?:[.,]\d+)*", s)), key=lambda x: -len(x))
+    missing = [n for n in nums if n not in backed]
+    check("concl.numbers", "" if not missing else "MISMATCH " + ",".join(missing), f"{len(nums)} numbers: {' '.join(nums)}")
+
+
 for f in (memory, ng, memory_table, platform, fe_counts, fem, solvers, kinn, no_hand, no_more, mms, v4, bs, abstract_rest, ph2, ar, ar2, ws, lp_bsa, nc_qc_ts, mf, al, al2, gg, ws2, vb_ap, ggh, methods5):
     f()
+conclusions()
 
 if __name__ == "__main__":
     json.dump(CHECKS, open(os.path.join(HERE, "audit_numbers.json"), "w"), indent=1)

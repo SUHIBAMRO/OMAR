@@ -1444,7 +1444,26 @@ isolated convergence to another equilibrium; Mooney-Rivlin and Arruda-Boyce clas
 reference criterion. Problems with millions of unknowns are the next step \pending{large-scale study}.
 
 \section{Conclusions}\label{sec:conclusions}
-\pending{to be written after rounds NB, V4 and PH.}
+An autonomous agent was built that generates classes of finite-strain hyperelastic problems from a geometric
+grammar, verifies a reference discretisation for each class by graded refinement, chooses finite-element levels from
+its own record, and tests neural operators against an optimised finite-element solver on the same hardware, with
+every study pre-registered. Four conclusions are drawn.
+
+First, verified references can be produced at scale: 6,156 generated classes have been through the agentic loop and
+4,992 have a verified reference, and manufactured solutions show the 2D references to be accurate to
+$7\times10^{-6}$--$2\times10^{-4}$. Second, the memory chooses the finite-element level reliably once it recognises
+infeasible targets: on 48,984 decisions for 4,082 unseen classes it missed the target in 4.9\% of the decisions,
+against 59.3\% for the original rule, and a conformal rule did not improve on it. Third, against an optimised solver
+the best operator pays off only after 41,000 to 106,000 queries per class with complete costs. One Newton step
+estimates the error of a prediction without the reference (within a factor of 2 for 92.1\% of the predictions) and
+corrects it, but at matched accuracy it is cheaper than a coarse finite-element solve in only 30\% of the cases.
+\pending{NB: what 100 to 1,000 training samples change on 400 classes (rounds NB1--NB6).} Fourth, pre-registration
+changes what is reported: 73 of 237 predictions were refuted, and each is reported with its outcome.
+
+The contribution is therefore a reproducible procedure, not a single benchmark: classes, references, solver and
+operators are produced, verified and costed by one loop that keeps and reports its whole record. Future work should address problems
+with millions of unknowns, operators that are not tied to their training mesh, and classes with several load types
+and 3D geometries in the memory.
 
 \section*{Data availability}
 Code, class specifications, pre-registrations, scores and the command that reproduces each score are in the project
