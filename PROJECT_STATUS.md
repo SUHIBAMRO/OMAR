@@ -28303,3 +28303,30 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   matching Traceback line (Traceback 177 = precheck 134 + 43) and go.sh FAILED=0 -> not a failed unit in round_nb.gpu
   (that would log FAILED + a traceback). Asked Omar for a read-only locate command; after the fetch check locally that
   every finished class has its bench JSON and all units, and the bench rows of that element.
+
+### 29 Dec 2026, ~10:20 cluster time — SECOND PORTAL FETCH; GGH SCORED (interim), PROBE, FIGURES
+* Fetch (portal Files download, chat upload): results_latest (2).tar.gz 61,287,349 bytes, md5 980066095f94260e41cbe5e81d6ffd0c,
+  gzip ok. 24,371 files: 23,760 identical, 610 new (nb_runs 399, ggh_runs 211), 1 changed = ggh_runs/nvidia_smi.csv
+  (grew; old file is a prefix of the new one). Copied without overwriting, nvidia_smi.csv replaced.
+* NB now: DeepONet n=1000 on 356 of 400 classes, Transolver-FiLM n=1000 on 174 of 200; 345 classes with all units.
+* OOM located (Omar, read-only): nb.3735878.182.err, torch.OutOfMemoryError on an A100-SXM4-40GB (39.47 GiB in use, 37.2
+  GiB by PyTorch). Element 182 finished; its class X957 (reference level 32) LACKS deeponet_n1000 (n100/250/500 ok; the
+  other class X323 complete). Not a size problem: 69 level-32 classes finished DeepONet n=1000 on the same 40 GB type.
+  Cause unknown (memory growth over the units of one process is possible). TODO at the end of NB: list every missing
+  unit of finished elements and resubmit those elements (resumable) with a >= 48 GB GPU requirement (gmem) and the
+  makalu85/94/95 exclusion - Omar's OK needed.
+* GGH SCORED with the frozen round_ggh score (interim: GGH5 on 46 of 50 held-out classes with an NB FiLM n=100 result):
+  GGH1 TRUE (fine-tuned H1 median 1.99% vs GG 27.7%), GGH2 TRUE (zero-shot H1 5.33% vs 37.6%), GGH3 TRUE (fine-tuned
+  L2 0.21% vs GG 0.41%), GGH4 TRUE (fine-tune beats scratch in 50/50), GGH5 FALSE (GGH fine-tuned H1 1.99% = 3.0 x NB
+  per-class 0.66%, predicted > 5x -> REFUTED) -> 4 of 5 confirmed. Fine-tuned H1 lower than GG in 50/50 classes, L2 in
+  49/50. Pretraining 2.2 h on makalu97 (GG 1.7 h on makalu91), peak 6.3 GiB allocated; fine-tune 64 s median.
+  GG fine-tune repeated in the GGH job for the 3 probe classes: L2 error within 0.18% / 0.08% / 5.0% (X992) of GG's
+  stored value (not bitwise reproducible, as noted at freezing).
+* PROBE (local CPU, torch 2.16.0+cpu installed in this container): 9 samples, all checks passed (rebuilt sample =
+  stored; GG zero-shot = stored post-hoc prediction). Medians: H1 GG zero-shot 31.2% -> GGH 8.0%; fine-tuned 25.9% ->
+  3.3%; von Mises rel. L1 fine-tuned 6.8% -> 1.07%, zero-shot 17.6% -> 5.35%. GGH predictions invert no element in the
+  shown samples (GG: 1-52). ggh_probe/ (npz force-added).
+* FIGURES round_figures ggh (looked at): figures/ggh/{pretrain_curve, errors_l2_h1, paired_gg_vs_ggh, training,
+  gpu_utilisation, maps_von_mises, maps_gradient_error} PNG+PDF. GPU log: job GPU 1 of a 2-GPU node, 19-23 GiB
+  reserved, 60-90% utilisation; job ran ~270 min in all.
+* NEXT: paper + report for GGH (interim) with audit/report checks; then wait for NB (19 RUN + 14 PEND at 09:56).

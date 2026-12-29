@@ -1,0 +1,106 @@
+{
+ "preregistration_frozen": "2026-12-27T14:17:13Z",
+ "interim": true,
+ "summary": {
+  "stages": {
+   "ggh": {
+    "seen": {
+     "median_rel_L2": 0.005075856448414483,
+     "median_rel_H1": 0.03924313004475008
+    },
+    "zeroshot": {
+     "median_rel_L2": 0.008881907913919317,
+     "median_rel_H1": 0.053258883534277664
+    },
+    "finetune": {
+     "median_rel_L2": 0.002101573002468682,
+     "median_rel_H1": 0.019901998510976855,
+     "median_train_seconds": 63.694611995946616
+    },
+    "scratch": {
+     "median_rel_L2": 0.019326982041691067,
+     "median_rel_H1": 0.12910110471979752,
+     "median_train_seconds": 62.912060026079416
+    }
+   },
+   "gg": {
+    "seen": {
+     "median_rel_L2": 0.008630059941582361,
+     "median_rel_H1": 0.3838344205140341
+    },
+    "zeroshot": {
+     "median_rel_L2": 0.01340487796076945,
+     "median_rel_H1": 0.3761432774306524
+    },
+    "finetune": {
+     "median_rel_L2": 0.004086643612638247,
+     "median_rel_H1": 0.27657218493328617,
+     "median_train_seconds": 71.805030627409
+    },
+    "scratch": {
+     "median_rel_L2": 0.030004966025205713,
+     "median_rel_H1": 0.4332820853859579,
+     "median_train_seconds": 71.78598118864466
+    }
+   }
+  },
+  "n_held_with_nb": 46,
+  "finetune_beats_scratch_share": 1.0,
+  "finetune_h1_lower_than_gg_share": 1.0,
+  "finetune_l2_lower_than_gg_share": 0.98,
+  "nb_film_n100_median_rel_H1_held": 0.006640286357142031,
+  "ggh_finetune_median_rel_H1_on_nb_classes": 0.019901998510976855,
+  "pretrain_seconds": {
+   "ggh": 7976.833185819909,
+   "gg": 6220.687195369275,
+   "ggh_host": "makalu97.rz.tu-ilmenau.de",
+   "gg_host": "makalu91.rz.tu-ilmenau.de"
+  },
+  "peak_gpu_mb": {
+   "ggh": 6411.85302734375,
+   "gg": 6411.84521484375
+  },
+  "probe_gg_finetune_repro_rel_diff_L2": {
+   "X748_generated": 0.0017635435705756937,
+   "X107_generated": 0.0007762231745748128,
+   "X992_generated": 0.04994037152162729
+  }
+ },
+ "hypotheses": {
+  "GGH1": {
+   "statement": "median fine-tuned H1 error of GGH (50 held-out classes) <= 0.5 x round GG's",
+   "prediction": true,
+   "p": 0.85,
+   "verdict": "TRUE",
+   "prediction_confirmed": true
+  },
+  "GGH2": {
+   "statement": "median zero-shot H1 error of GGH (50 held-out classes) <= 0.5 x round GG's",
+   "prediction": true,
+   "p": 0.7,
+   "verdict": "TRUE",
+   "prediction_confirmed": true
+  },
+  "GGH3": {
+   "statement": "median fine-tuned L2 error of GGH <= 1.2 x round GG's (no loss of displacement accuracy)",
+   "prediction": true,
+   "p": 0.8,
+   "verdict": "TRUE",
+   "prediction_confirmed": true
+  },
+  "GGH4": {
+   "statement": "fine-tuning beats training from scratch (L2) in >= 70 % of the 50 held-out classes",
+   "prediction": true,
+   "p": 0.9,
+   "verdict": "TRUE",
+   "prediction_confirmed": true
+  },
+  "GGH5": {
+   "statement": "on the held-out classes with a round-NB result at scoring time, the median fine-tuned H1 error of GGH is > 5 x the median H1 error of round NB's per-class Transolver-FiLM (n = 100, L2 + H1 loss, 400 epochs): the per-class operators stay clearly better in the gradient",
+   "prediction": true,
+   "p": 0.6,
+   "verdict": "FALSE",
+   "prediction_confirmed": false
+  }
+ }
+}
