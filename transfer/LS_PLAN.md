@@ -9,7 +9,31 @@ generated classes at most ~36,000 (17,979 nodes, the largest NB test mesh). "Mil
 Over-refining a small class would be artificial: the coarse levels already meet the targets there. The study needs
 classes that NEED millions of unknowns.
 
-## Design choice (Omar decides)
+## DECISIONS (Omar, 30 Dec ~02:30): B = 3D bodies; the paper WAITS for round LS.
+
+## 3D starting point (survey, 30 Dec)
+- The six 3D classes of round Z3 (no_zoo3d.CLASSES3D: T1 plate with hole, C2 cube with cavity, C3 twisted cuboid,
+  C4 hollow sphere, C5 grooved shaft, C6 L-bracket at a bolt hole) are trained at 4,851-10,097 nodes, and their FE
+  level is NOT verified to the 2D criterion: the code says "a 1e-4 reference as in 2D is not affordable in 3D"
+  (energy change to the next coarser level 6e-5 to 1.1e-2). Round LS makes it affordable: this is its first result.
+- general3d.verify already has the 3D loop stages (singular edges -> graded meshes, MMS code check, five-level
+  solution check on two mesh families); levels above MAX_DOF_3D were "left for the cluster".
+- Nodes grow as ~41 n^3 for C5 (level 8: 17,942 nodes; level 20: 207,929); 1 M unknowns ~ level 24, 4 M ~ level 38.
+
+## Solver probe (phase 0b, local, 4 CPUs; ls_probe.py -> ls_probe_C5_grooved_shaft.json; linear tangent of C5)
+level  unknowns  assemble  direct(SuperLU)  AMG setup  AMG solve  CG iterations (rtol 1e-10)
+  8      52,569     3.5 s     19.5 s           1.1 s      3.7 s     44
+ 12     151,959    12.3 s       -              3.8 s     20.5 s     40
+ 16     332,082    31.4 s       -              9.3 s    143.9 s     41   (time per iteration 3x the others: machine noise, to recheck)
+ 20     617,409    70.1 s       -             19.3 s     66.4 s     61
+Peak memory 7.5 GB at 617,409 unknowns. Smoothed-aggregation AMG (pyamg, rigid-body modes) keeps 40-61 CG
+iterations: usable at millions of unknowns on the CPU; a direct CPU solve is not (fill 26 already at 52,569).
+Consequence: verification (n/2n, up to ~10 M unknowns) by AMG on CPU; data at the verified level by cuDSS on the GPU
+if it fits (pilot) else AMG. Estimate (extrapolated, to be measured): ~2-3 min per linear solve at 1 M unknowns,
+~20 solves per Newton solve -> ~1 h per sample on the CPU; GPU cuDSS unknown at this size.
+pyamg must be installed in the cluster env (login node: pip install pyamg; it has network, as for pypardiso).
+
+## Design choice (decided above: B)
 A. 2D classes with many features: plates with many holes (grid or random, e.g. 10x10 to 30x30 holes), the
    grammar's existing hole primitives, graded at every corner. 1-4 million unknowns arise from resolving all
    features. Direct solver (cuDSS) is usable in 2D at this size (fill ~ N log N); the n/2n verification needs 4x
