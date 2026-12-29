@@ -1165,7 +1165,89 @@ def ggh():
     check("ggh.fig", f"of round NB's per-class FiLM on the {k} held-out classes with a result (orange)")
 
 
-for f in (memory, ng, memory_table, platform, fe_counts, fem, solvers, kinn, no_hand, no_more, mms, v4, bs, abstract_rest, ph2, ar, ar2, ws, lp_bsa, nc_qc_ts, mf, al, al2, gg, ws2, vb_ap, ggh):
+def methods5():
+    """Rounds CB, CF, ST (Section 4.2), QA (Section 4.5) and CE (Section 4.10), added to the paper 30 Dec; the same
+    numbers as the report (report_agent_rounds_check.py)."""
+    import sys
+    from collections import defaultdict
+    import numpy as np
+    pc = lambda v, d=1: f"{v * 100:.{d}f}"
+    # CF
+    cf, summ = J("cf_score.json"), J("agent_rounds_summary.json")["CF"]
+    S = cf["summary"]
+    g = max(v["acc_miss"] for k, v in S["conformal_0.1"].items() if k != "all" and v and v["n"] >= 100)
+    nbm = summ["miss_all_nb_definition"]
+    check("cf.main", f"On the {S['conformal_0.1']['all']['n']:,}\ndecisions of round NB the bound held: {pc(S['conformal_0.1']['all']['acc_miss'])}\\% of the decisions missed at $\\alpha=0.10$ "
+          f"and {pc(S['conformal_0.05']['all']['acc_miss'])}\\% at $\\alpha=0.05$\n(at most {pc(g)}\\% for one quantity and target)")
+    check("cf.memory", f"the improved rule of the memory missed only {pc(S['improved']['all']['acc_miss'])}\\%")
+    check("cf.nbmeasure", f"it remained the best rule with {pc(nbm['improved'])}\\%, against {pc(nbm['conformal_0.1'])}\\% and\n{pc(nbm['conformal_0.05'])}\\% for the conformal rule")
+    check("cf.pred", "Four of five predictions were confirmed; the conformal rule did not miss less than the\nmemory on the three tightest targets"
+          if _pred_row("cf_score.json") == (5, 4, 1, 0) and cf["hypotheses"]["CF3"]["prediction_confirmed"] is False else "MISMATCH")
+    # ST
+    st = J("st_score.json")["summary"]
+    se = J("st_score_exact.json")["hypotheses"]["ST1"]
+    check("st.main", f"On the first test sample of {st['n_classes']} generated classes, solved up to level 48\nagainst level 64, the pick missed the target in "
+          f"{pc(st['acc_miss_all'])}\\% of {st['n_picked']} scorable decisions, and the growth of the solve time was\npredicted within a factor of 2 in {pc(st['time_within_2'])}\\% of the decisions")
+    k = round(st["stress1_pick_meets"] * st["n_stress1"])
+    check("st.pred", f"Three of four predictions were confirmed; the stress\ntarget of 1\\% was met in {k} of {st['n_stress1']} scorable decisions (3 of 3 with the exact stress evaluation of round QA, post hoc)"
+          if _pred_row("st_score.json") == (4, 3, 1, 0) and se["prediction_confirmed"] else "MISMATCH")
+    # CB
+    cb = J("cb_score.json"); sc = cb["scores"]
+    check("cb.main", f"scored {cb['n_scored']}\npredictions: read as certain, they have a Brier score of {sc['certain']['brier']:.3f}; the record-based probabilities have "
+          f"{sc['direction']['brier']:.3f}, hardly\nbetter than a constant probability of one half ({sc['half']['brier']:.3f})")
+    check("cb.pred", "All four predictions of the round were confirmed" if _pred_row("cb_score.json") == (4, 4, 0, 0) else "MISMATCH")
+    # QA
+    sys.path.insert(0, os.path.join(VA, "..", ".."))
+    from omar_pfem.verification_agent import round_qa as RQ
+    qc = J("qa_consequences.json"); q = J("qa_score.json")["summary"]
+    ch = {}
+    for s_ in ("handmade", "nb"):
+        o, e = defaultdict(list), defaultdict(list)
+        for u in RQ.load(s_):
+            for r in u.get("levels", []):
+                if r["n"] == 8 and "old" in r:
+                    o[u["class"]].append(r["old"]["stress_L2"]); e[u["class"]].append(r["exact"]["stress_L2"])
+        ch[s_] = {c: np.mean(e[c]) / np.mean(o[c]) - 1 for c in o}
+    hm = ch["handmade"]
+    oth = max(abs(v) for c, v in hm.items() if c not in ("E_nh_square_hole", "B_nh_cook"))
+    nbmax = max(abs(v) for v in ch["nb"].values())
+    assert oth <= 0.014 and nbmax <= 0.02 and len(ch["nb"]) == q["nb_units_matching_stored"]
+    check("qa.main", f"the level-8 stress error fell by\n{-hm['E_nh_square_hole'] * 100:.0f}\\% for the square hole, {-hm['B_nh_cook'] * 100:.0f}\\% for the Cook panel and at most 1.4\\% for the other hand-made classes, and changed by at\n"
+          f"most 2\\% on the {len(ch['nb'])} generated classes checked")
+    m = qc["matched_levels_transolver_film_l2h1_seed0"]
+    moved = [(c, k_) for c, v in m.items() for k_, w in v.items() if w["level_old"] != w["level_exact"]]
+    w = m["E_nh_square_hole"]["stress_L2"]
+    ok = moved == [("E_nh_square_hole", "stress_L2")] and w["level_old"] == ">8" and w["level_exact"] == 8 and not qc["breakeven_changes"] and qc["level2_claim"]["worse_all"]
+    n2 = qc["level2_claim"]["models"] - len(qc["level2_claim"]["not_worse"])
+    check("qa.moves", f"In the comparison with the operators only the square hole moves, from\nbeyond level 8 to level 8 (Fig.~\\ref{{fig:femvsno}}); none of the {int(qc['breakeven_rows_checked'])} break-even values changes, and finite-element\n"
+          f"level 2 remains more accurate in stress than all {n2} operators trained with the $L^2$ loss" if ok else "MISMATCH")
+    check("qa.pred", "The effect was smaller\nthan predicted (2 of 6 predictions confirmed)" if _pred_row("qa_score.json") == (6, 2, 4, 0) else "MISMATCH")
+    # CE
+    ce, cb_ = J("ce_score.json")["summary"], J("ce_score_bc.json")["summary"]
+    rows, rb = J("ce_result.json")["rows"], J("ce_result_bc.json")["rows"]
+    fa = [r for r in rows if r["eta"] <= 0.015 and r["true_rel_L2"] > 0.03]
+    fe = sorted(r["true_rel_L2"] for r in fa)
+    assert len(fa) == ce["decisions"]["0.03"]["false_accepts"] and all(r["class"].startswith("H") for r in fa)
+    fk = {(r["class"], r["source"], r["i"]) for r in fa}
+    sv = max(r["support_violation"] for r in rb if (r["class"], r["source"], r["i"]) in fk)
+    assert sv <= 0.008
+    nums = {1: "one", 2: "two", 3: "three", 4: "four"}
+    check("ce.main", f"The estimate was within a factor of 2 of the true error for\n{pc(ce['within_0.5_2'])}\\% of the predictions (rank correlation {ce['spearman']:.2f}), at a median "
+          f"{pc(ce['cost_ratio_median'])}\\% of the reference solve time; every reference\npassed its own certificate ($\\eta\\le{ce['reference_self_eta_max']:.1e}".replace("e-11", "\\times10^{-11}") + "$)")
+    check("ce.fa", f"accepted {nums[len(fa)]} predictions of class H with errors of {fe[0] * 100:.1f}--{fe[-1] * 100:.1f}\\% at a tolerance of 3\\% (refuted; four of five\npredictions confirmed)"
+          if _pred_row("ce_score.json") == (5, 4, 1, 0) and ce["decisions"]["0.01"]["false_accepts"] == 0 else "MISMATCH")
+    f10 = 1 / np.median([r["true_rel_L2_corrected"] / r["true_rel_L2_bc"] for r in rb])
+    assert 9.5 <= f10 <= 10.5
+    check("ce.bc", f"With the supports imposed first,\n{pc(cb_['within_0.5_2'])}\\% of the estimates are within a factor of 2 (rank correlation {cb_['spearman']:.2f}), no prediction is falsely accepted at a\n"
+          f"tolerance of 1\\% or 3\\%, the cost is {pc(cb_['cost_ratio_median'])}\\% of the reference solve, and the step itself lowers the error about ten\ntimes (median)"
+          if cb_["decisions"]["0.01"]["false_accepts"] + cb_["decisions"]["0.03"]["false_accepts"] == 0 else "MISMATCH")
+    check("ce.n", f"The {ce['n']} predictions are 33 stored predictions of the operators of the PFEM case study")
+    for r_, label in (("cb", "Calibrated forecasts (round CB)"), ("cf", "Conformal choice of the level (round CF)"), ("ce", "Error certificate (round CE)"),
+                      ("st", "Levels beyond 8 (round ST)"), ("qa", "Stress evaluation of coarse solutions (round QA)")):
+        check(f"app.pred.{r_}", label + " & %d & %d & %d & %d \\\\" % _pred_row(f"{r_}_score.json"))
+
+
+for f in (memory, ng, memory_table, platform, fe_counts, fem, solvers, kinn, no_hand, no_more, mms, v4, bs, abstract_rest, ph2, ar, ar2, ws, lp_bsa, nc_qc_ts, mf, al, al2, gg, ws2, vb_ap, ggh, methods5):
     f()
 
 if __name__ == "__main__":

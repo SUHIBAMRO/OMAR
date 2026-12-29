@@ -901,25 +901,25 @@
  },
  {
   "id": "app.pred.total",
-  "expected_text": "Total & 213 & 143 & 66 & 4 \\\\",
+  "expected_text": "Total & 237 & 160 & 73 & 4 \\\\",
   "ok": true,
-  "note": "39 rows"
+  "note": "44 rows"
  },
  {
   "id": "app.pred.text",
-  "expected_text": "summarises the 213 predictions scored so far",
+  "expected_text": "summarises the 237 predictions scored so far",
   "ok": true,
   "note": ""
  },
  {
   "id": "intro.pred",
-  "expected_text": "Of 213 predictions scored so far, 143 were confirmed, 66 refuted\nand 4 are inconclusive",
+  "expected_text": "Of 237 predictions scored so far, 160 were confirmed, 73 refuted\nand 4 are inconclusive",
   "ok": true,
   "note": ""
  },
  {
   "id": "abs.pred",
-  "expected_text": "all 213 pre-registered predictions scored so far are reported",
+  "expected_text": "all 237 pre-registered predictions scored so far are reported",
   "ok": true,
   "note": ""
  },
@@ -1671,7 +1671,7 @@
   "id": "disc.refuted",
   "expected_text": "31\\% of all\npredictions were refuted",
   "ok": true,
-  "note": "['Total ', ' 213 ', ' 143 ', ' 66 ', ' 4 ']"
+  "note": "['Total ', ' 237 ', ' 160 ', ' 73 ', ' 4 ']"
  },
  {
   "id": "app.pred.vb",
@@ -1844,6 +1844,126 @@
  {
   "id": "ggh.fig",
   "expected_text": "of round NB's per-class FiLM on the 46 held-out classes with a result (orange)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "cf.main",
+  "expected_text": "On the 48,984\ndecisions of round NB the bound held: 8.9\\% of the decisions missed at $\\alpha=0.10$ and 4.6\\% at $\\alpha=0.05$\n(at most 10.2\\% for one quantity and target)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "cf.memory",
+  "expected_text": "the improved rule of the memory missed only 1.4\\%",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "cf.nbmeasure",
+  "expected_text": "it remained the best rule with 4.9\\%, against 10.0\\% and\n6.8\\% for the conformal rule",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "cf.pred",
+  "expected_text": "Four of five predictions were confirmed; the conformal rule did not miss less than the\nmemory on the three tightest targets",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "st.main",
+  "expected_text": "On the first test sample of 12 generated classes, solved up to level 48\nagainst level 64, the pick missed the target in 4.2\\% of 96 scorable decisions, and the growth of the solve time was\npredicted within a factor of 2 in 82.7\\% of the decisions",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "st.pred",
+  "expected_text": "Three of four predictions were confirmed; the stress\ntarget of 1\\% was met in 2 of 3 scorable decisions (3 of 3 with the exact stress evaluation of round QA, post hoc)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "cb.main",
+  "expected_text": "scored 109\npredictions: read as certain, they have a Brier score of 0.367; the record-based probabilities have 0.249, hardly\nbetter than a constant probability of one half (0.250)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "cb.pred",
+  "expected_text": "All four predictions of the round were confirmed",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "qa.main",
+  "expected_text": "the level-8 stress error fell by\n20\\% for the square hole, 7\\% for the Cook panel and at most 1.4\\% for the other hand-made classes, and changed by at\nmost 2\\% on the 40 generated classes checked",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "qa.moves",
+  "expected_text": "In the comparison with the operators only the square hole moves, from\nbeyond level 8 to level 8 (Fig.~\\ref{fig:femvsno}); none of the 134 break-even values changes, and finite-element\nlevel 2 remains more accurate in stress than all 128 operators trained with the $L^2$ loss",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "qa.pred",
+  "expected_text": "The effect was smaller\nthan predicted (2 of 6 predictions confirmed)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ce.main",
+  "expected_text": "The estimate was within a factor of 2 of the true error for\n92.1\\% of the predictions (rank correlation 0.91), at a median 3.3\\% of the reference solve time; every reference\npassed its own certificate ($\\eta\\le2.1\\times10^{-11}$)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ce.fa",
+  "expected_text": "accepted three predictions of class H with errors of 6.6--7.0\\% at a tolerance of 3\\% (refuted; four of five\npredictions confirmed)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ce.bc",
+  "expected_text": "With the supports imposed first,\n96.8\\% of the estimates are within a factor of 2 (rank correlation 0.97), no prediction is falsely accepted at a\ntolerance of 1\\% or 3\\%, the cost is 7.4\\% of the reference solve, and the step itself lowers the error about ten\ntimes (median)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ce.n",
+  "expected_text": "The 633 predictions are 33 stored predictions of the operators of the PFEM case study",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "app.pred.cb",
+  "expected_text": "Calibrated forecasts (round CB) & 4 & 4 & 0 & 0 \\\\",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "app.pred.cf",
+  "expected_text": "Conformal choice of the level (round CF) & 5 & 4 & 1 & 0 \\\\",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "app.pred.ce",
+  "expected_text": "Error certificate (round CE) & 5 & 4 & 1 & 0 \\\\",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "app.pred.st",
+  "expected_text": "Levels beyond 8 (round ST) & 4 & 3 & 1 & 0 \\\\",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "app.pred.qa",
+  "expected_text": "Stress evaluation of coarse solutions (round QA) & 6 & 2 & 4 & 0 \\\\",
   "ok": true,
   "note": ""
  }
