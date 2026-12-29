@@ -28379,3 +28379,10 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   bjobs -A -w 4023003 (expect NJOBS 1); when it has ended, the step-1 check of transfer/NB_RERUN.md (nb[182] must no longer
   be listed) and the host in the header of nb.4023003.182.out.
 * 29 Dec 10:49 cluster time (Omar) bjobs -A -w 4023003: NJOBS 1, PEND 1 -> accepted as intended. Next: go.sh status in a few hours.
+* 29 Dec 10:50 cluster time FULL CHECK (Omar, go.sh status + NB missing-unit check), all consistent:
+  nb ok 167 -> 173; 173 + 3735878 RUN 17 + PEND 2 + 3921364 PEND 8 = 200. PRECHECK_FAILED still 177 (no new bounce since
+  09:56), Traceback 178 = 177 prechecks + the one OOM, FAILED 1 = the OOM unit. 4023003 nb[182] PEND. NB check: done
+  157 (+2: elements 173, 187), 43 not done = 16 old elements without "rc=" + 27 running/pending (= 17 + 2 + 8), units
+  missing 196 -> 188, CORRUPT none, RERUN LIST 182 (the pending rerun). 3921364 = elements 61,62,63,84,121,166,170,188
+  (58, 59 finished). Other rounds unchanged (ph FAILED 8 and vb FAILED 2 / Traceback 4 = the known old ones; files > ok
+  in bs, knb, ph2, bsa = old killed attempts). Disk 19 T free of 51 T.
