@@ -32,6 +32,15 @@ Tested locally (29 Dec): the python line on an isolated tree with all 200 elemen
 file -> the truncated file was listed as CORRUPT, the missing units as expected; it runs under `bash -H` (history
 expansion on: the line contains no "!"). `lshosts -gpu` could not be tested here (no LSF); it only reads.
 
+## Step 1 result, 29 Dec 10:38 cluster time (Omar, makalu54)
+`DONE BUT INCOMPLETE nb[182]: X957:deeponet_n1000`; units missing in elements not done yet: 196; elements done 155 of
+200, not done 45; CORRUPT FILES: none; RERUN LIST: 182.
+Of the 45 "not done", elements 1-10 and 12-17 (16) are COMPLETE in the data fetched at 09:56 (0 missing units) but no
+nb.*.*.out holds their "JOB nb <i> DONE rc=0" line (cause unknown; go.sh counted 167 "Successfully completed" at
+09:56, 12 more than 155). Harmless: they need nothing. The other 29 are still running or pending (196 missing units on
+the cluster against 217 in the fetch: 21 finished since). Because the DONE line can be missing, the FINAL rerun list
+is taken by units, not by DONE lines: when `bjobs -A` shows no nb job left, every element with a missing unit.
+
 ## Step 2 (needs Omar's OK; command finalised from the step-1 output)
 Same job script (md5 of nb_job.sh 4b40dd9c, guarded), same options as 3735878/3921364, makalu85/94/95 excluded and the
 40 GB hosts excluded by name (`<40GB hosts>` from `lshosts -gpu`). The job is resumable: finished units are skipped,

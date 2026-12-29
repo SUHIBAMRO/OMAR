@@ -28359,3 +28359,8 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   A100-SXM4-40GB 84, L40S 51, H100 NVL 34, A100-PCIE-40GB 28, A100-SXM4-80GB 12, A40 8.
 * NEXT for Omar: step 1 now (both commands, read-only), later bash ~/go.sh status; when NB ends: fetch, NB score, GG and
   GGH final re-score, rerun of the missing units.
+* 29 Dec 10:38 cluster time (Omar) NB missing-unit check: RERUN LIST 182 only (X957 deeponet_n1000), CORRUPT none,
+  196 units missing in the 29 elements still running/pending (fetch: 217). Elements 1-10, 12-17 are complete in the
+  fetched data but their logs hold no "JOB nb <i> DONE rc=0" line (cause unknown, harmless); final rerun list therefore
+  by units once no nb job is left (transfer/NB_RERUN.md). OOM line confirmed: "GPU 0 has a total capacity of 39.49 GiB
+  of which 13.31 MiB is free". Next (read-only): lshosts -gpu (GPU model per host) + why element 1 has no DONE line.
