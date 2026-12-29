@@ -28275,3 +28275,9 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   as doc images); then wait for GGH (ends ~05:00-07:30 cluster time 29 Dec) and NB (43 pending + 10 resubmitted) ->
   fetch the same way (go.sh fetch; cp to ~/0_download; portal Files > Download; chat upload) -> round_ggh score/probe,
   round_figures ggh; GG re-score when NB is complete; email draft after that (Omar sends).
+* 29 Dec 08:50 UTC REPORT FIGURES (doc rev 223): uploaded figures/vb/samples_effect.png (asset 2f3b3659, blob c441a896)
+  and figures/ap/predicted_vs_true.png (asset 8e26be20, blob 78d86df1); inserted as captioned figure blocks after the
+  second VB paragraph (Section 2) and after the Section 4 checks list (below the AP item). Looked at both PNGs first.
+  The upload approval took ~9 h (session idle meanwhile). Omar attached a file at ~08:52 UTC, but it did not reach the
+  container (worker restart; /mnt/user-data/uploads holds only the 28 Dec tarball) -> asked him to send it again.
+  GGH should have finished by now (expected end 05:00-07:30 cluster time): next fetch = go.sh status, then go.sh fetch.
