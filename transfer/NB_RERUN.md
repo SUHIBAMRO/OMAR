@@ -41,12 +41,37 @@ nb.*.*.out holds their "JOB nb <i> DONE rc=0" line (cause unknown; go.sh counted
 the cluster against 217 in the fetch: 21 finished since). Because the DONE line can be missing, the FINAL rerun list
 is taken by units, not by DONE lines: when `bjobs -A` shows no nb job left, every element with a missing unit.
 
-## Step 2 (needs Omar's OK; command finalised from the step-1 output)
-Same job script (md5 of nb_job.sh 4b40dd9c, guarded), same options as 3735878/3921364, makalu85/94/95 excluded and the
-40 GB hosts excluded by name (`<40GB hosts>` from `lshosts -gpu`). The job is resumable: finished units are skipped,
-so nb[182] runs only X957 DeepONet n=1000 (DeepONet n=500 took 1,117 s on this class; n=1000 well under the 24 h limit).
+## lshosts -gpu, 29 Dec 10:40 (Omar): gpu_model is "--" on every compute host; gpu_factor = compute capability
+* 8.0 (A100, 40 or 80 GB): makalu80 (2), 81 (2), 82 (1), 83 (4), 84 (4), 85 (3), 86 (4), 87 (4), 90 GPU 0, 91 (2), 92 (2),
+  94 (4). Known: 81 = A100 80GB PCIe, 84 = A100 SXM4 40GB, 91 = A100 PCIe 40GB, 94 = A100 SXM4 80GB (no CUDA, excluded).
+* 8.6: makalu48, 57 (1 each), 90 GPU 1 (A40 48 GB seen 8 times in NB; which host unknown).
+* 8.9: makalu97 (2) = L40S 48 GB (the only 8.9 host; NB saw L40S 51 times; GGH pretrained there).
+* 9.0: makalu95 (2, libGLU missing: excluded), 96, 98, 99 (2 each) = H100 NVL 94 GB (NB saw it 34 times).
+* 10.0: makalu100 (8 GPUs, B200 class): never used by NB, torch kernels for it untested -> not used.
+* 12.0: makalu52, 53 (1 each), and Quadro cards on the DCV desktop nodes 49-62: never used by NB.
+* gmem does not filter by physical GPU memory here (24 Dec, bhosts -gpu MRSV), so the only safe filter is by host.
+* Element 1's log: nb.3733284.1.out (the first NB submission) ends with "JOB nb 1 DONE" without "rc=" (older script) and
+  "Successfully completed." -> elements 1-10, 12-17 ran in job 3733284; nothing is missing.
 
-    cd ~/OMAR_z/Practical_Examples && [ "$(md5sum nb_job.sh | cut -c1-8)" = "4b40dd9c" ] && bsub -J "nb[<RERUN LIST>]" -gpu "num=1:mode=exclusive_process" -q BatchGPU -Q "EXCLUDE(3)" -R "select[hname!=makalu85 && hname!=makalu94 && hname!=makalu95 && <hname!=each 40GB host>] span[hosts=1] rusage[mem=48000]" -n 4 -W 24:00 -o nb.%J.%I.out -e nb.%J.%I.err < nb_job.sh || echo "STOP: nothing submitted"
+## Step 2 for nb[182] (needs Omar's OK)
+Only hosts with certainly >= 80 GB: makalu81 (A100 80GB) and makalu96/98/99 (H100 NVL), 7 GPUs. The HPC centre asked
+not to name hosts; this names four, for one job element, because no other filter is reliable. Guards: md5 of nb_job.sh
+and `bhosts` must list exactly these 4 hosts, else "STOP: nothing submitted".
 
-Units missing for another reason than GPU memory (see the element's nb.<job>.<i>.err) are judged before they are
-added to the list.
+    cd ~/OMAR_z/Practical_Examples && [ "$(md5sum nb_job.sh | cut -c1-8)" = "4b40dd9c" ] && [ "$(bhosts -w -R "select[hname==makalu81 || hname==makalu96 || hname==makalu98 || hname==makalu99]" 2>/dev/null | tail -n +2 | wc -l)" = "4" ] && bsub -J "nb[182]" -gpu "num=1:mode=exclusive_process" -q BatchGPU -Q "EXCLUDE(3)" -R "select[hname==makalu81 || hname==makalu96 || hname==makalu98 || hname==makalu99] span[hosts=1] rusage[mem=48000]" -n 4 -W 24:00 -o nb.%J.%I.out -e nb.%J.%I.err < nb_job.sh || echo "STOP: nothing submitted"
+
+Expected: `Job <id> is submitted to queue <BatchGPU>.` Dry run (29 Dec, stub bsub/bhosts, bash -H): arguments intact, stdin
+md5 4b40dd9c; one host missing -> STOP; changed nb_job.sh -> STOP.
+What the element does: bench(X323), bench(X957) recompute their reference solves (minutes) but write nothing (all rows
+exist, round_ng.bench dumps only new rows, so the FEM timings of the first run stay); the 9 finished units load their
+JSON and are skipped; X957 DeepONet n=1000 trains (n=500 took 1,117 s on an A100 40GB). Wall well under 24 h.
+After it ends: step 1 again (expect RERUN LIST none for 182) and the .out header names the host.
+
+## Later, when no nb job is left: other elements with missing units
+Run step 1 again; take every element with a missing unit (by units, not DONE lines) and read its nb.<job>.<i>.err:
+* GPU out of memory -> the four-host command above with the new index list;
+* killed / node failure (no Python error) -> the original options with the makalu85/94/95 exclusion:
+
+    cd ~/OMAR_z/Practical_Examples && [ "$(md5sum nb_job.sh | cut -c1-8)" = "4b40dd9c" ] && bsub -J "nb[<LIST>]" -gpu "num=1:mode=exclusive_process" -q BatchGPU -Q "EXCLUDE(3)" -R "select[hname!=makalu85 && hname!=makalu94 && hname!=makalu95] span[hosts=1] rusage[mem=48000]" -n 4 -W 24:00 -o nb.%J.%I.out -e nb.%J.%I.err < nb_job.sh || echo "STOP: nothing submitted"
+
+* any other Python error -> diagnosed first, not resubmitted blindly.

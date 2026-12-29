@@ -1135,8 +1135,12 @@ def ggh():
     check("ggh.pred", f"{hm[0]} predictions were registered and {hm[1]} confirmed")
     assert S["interim"] and [S["hypotheses"][k]["prediction_confirmed"] for k in ("GGH1", "GGH2", "GGH3", "GGH4", "GGH5")] == [True] * 4 + [False]
     ps = sm["pretrain_seconds"]
-    assert ps["gg_host"].startswith("makalu91")          # A100 PCIe 40GB (round_vb_figures.GPU_SEEN); makalu97 not recorded
-    check("ggh.pre", f"Pretraining took\n{ps['ggh'] / 3600:.1f}\\,h on one GPU of a type not recorded (round GG: {ps['gg'] / 3600:.1f}\\,h on an A100)")
+    # GG: makalu91 = A100 PCIe 40GB (round_vb_figures.GPU_SEEN). GGH: makalu97 = L40S, inferred 29 Dec: `lshosts -gpu` lists
+    # makalu97 as the only host with compute capability 8.9, and the L40S is the only 8.9 card in NB's bench.json files.
+    assert ps["gg_host"].startswith("makalu91") and ps["ggh_host"].startswith("makalu97")
+    bench_gpus = {json.load(open(f)).get("gpu") for f in glob.glob(os.path.join(VA, "nb_runs", "*", "bench.json"))}
+    assert "NVIDIA L40S" in bench_gpus and not any("Ada" in str(g) or "L40 " in str(g) or str(g).endswith("L4") for g in bench_gpus)
+    check("ggh.pre", f"Pretraining took\n{ps['ggh'] / 3600:.1f}\\,h on one L40S (round GG: {ps['gg'] / 3600:.1f}\\,h on an A100), so the two times are not directly comparable")
     pc = lambda v, d=1: f"{v * 100:.{d}f}"
     n = 50
     check("ggh.h1", f"the median $H^1$ error fell from {pc(b['zeroshot']['median_rel_H1'])}\\% to {pc(a['zeroshot']['median_rel_H1'])}\\%\nwithout further training and from "

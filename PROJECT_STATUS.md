@@ -28364,3 +28364,13 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   fetched data but their logs hold no "JOB nb <i> DONE rc=0" line (cause unknown, harmless); final rerun list therefore
   by units once no nb job is left (transfer/NB_RERUN.md). OOM line confirmed: "GPU 0 has a total capacity of 39.49 GiB
   of which 13.31 MiB is free". Next (read-only): lshosts -gpu (GPU model per host) + why element 1 has no DONE line.
+* 29 Dec 10:40 cluster time (Omar) lshosts -gpu: model "--" everywhere, compute capability only (table in
+  transfer/NB_RERUN.md). makalu97 = the only cc-8.9 host = L40S (NB saw L40S 51 times) -> GGH pretrained on an L40S, GG on
+  an A100: paper ("2.2 h on one L40S (round GG: 1.7 h on an A100), so the two times are not directly comparable", audit
+  308/308, PDF rebuilt) and report (rev 231) corrected. Element 1 ran in the first job 3733284, whose script printed
+  "JOB nb 1 DONE" without rc= -> elements 1-10, 12-17 explained, nothing missing.
+* nb[182] RERUN READY (awaiting Omar's OK): bsub -J "nb[182]" restricted to makalu81 (A100 80GB) and makalu96/98/99 (H100
+  NVL), the only hosts with certainly >= 80 GB (gmem does not filter by physical memory here); guards: nb_job.sh md5
+  4b40dd9c and bhosts must list exactly those 4 hosts. Dry run with stub bsub/bhosts under bash -H: ok / STOP / STOP.
+  Names four hosts (centre prefers not) because no other filter is reliable. bench() on rerun writes nothing (all rows
+  exist); only X957 DeepONet n=1000 trains.

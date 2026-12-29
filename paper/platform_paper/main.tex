@@ -1030,7 +1030,7 @@ its strains and stresses can be used.
 \paragraph{A gradient term in the pooled loss (round GGH)} Round GGH repeated round GG with the same classes,
 samples, epochs, configuration and fine-tuning budget, adding to the $L^2$ loss the relative $H^1$ error computed with
 the finite-element gradient operators of each mesh; 5 predictions were registered and 4 confirmed. Pretraining took
-2.2\,h on one GPU of a type not recorded (round GG: 1.7\,h on an A100). On the 50 held-out classes the median $H^1$ error fell from 37.6\% to 5.3\%
+2.2\,h on one L40S (round GG: 1.7\,h on an A100), so the two times are not directly comparable. On the 50 held-out classes the median $H^1$ error fell from 37.6\% to 5.3\%
 without further training and from 27.7\% to 2.0\% after fine-tuning (64\,s), lower than that of round GG in 50 of 50
 classes, and the $L^2$ error fell as well: to 0.89\% zero-shot and 0.21\% fine-tuned, against 1.34\% and 0.41\%
 (Fig.~\ref{fig:ggh}). Fine-tuning again beat training from scratch in 50 of 50 classes. The per-class operator remains
