@@ -4,6 +4,7 @@
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{adjustbox}
+\usepackage{rotating}
 \usepackage[section]{placeins}
 \renewcommand{\topfraction}{0.95}
 \renewcommand{\bottomfraction}{0.9}
@@ -67,7 +68,7 @@ to $7\times10^{-6}$--$2\times10^{-4}$ in 2D, while the operators do not generali
 samples when the solution family has seven to eleven parameters. Physics-informed training remains far slower:
 the fastest Kolmogorov-Arnold-informed network was 370 to 42,000 times slower than the finite-element solver at
 every accuracy it reached. The evaluation follows the group standard for neural-operator papers; its status is
-reported item by item, and all 208 pre-registered predictions scored so far are reported with their outcome.
+reported item by item, and all 213 pre-registered predictions scored so far are reported with their outcome.
 \end{abstract}
 
 \begin{keyword}
@@ -112,8 +113,8 @@ geometry (Section~\ref{sec:res-mms});
 \item an item-by-item assessment against the group standard (Section~\ref{sec:res-standard}).
 \end{enumerate}
 All predictions were registered with a time stamp before the data of the corresponding study existed; changes
-after a result was seen are labelled post hoc. Of 208 predictions scored so far, 139 were confirmed, 65 refuted
-and 4 are inconclusive (\ref{app:predictions}); three verdicts of round GG are interim.
+after a result was seen are labelled post hoc. Of 213 predictions scored so far, 143 were confirmed, 66 refuted
+and 4 are inconclusive (\ref{app:predictions}); three verdicts of round GG and one of round GGH are interim.
 
 %% ============================================================================================
 \section{Related work}\label{sec:related}
@@ -1026,6 +1027,19 @@ graded corners, at most 5\% of the area) carried 28 to 65\% of the squared $H^1$
 $L^2$ error: an area-weighted $L^2$ loss hardly sees them. A pooled operator needs a gradient term in its loss before
 its strains and stresses can be used.
 
+\paragraph{A gradient term in the pooled loss (round GGH)} Round GGH repeated round GG with the same classes,
+samples, epochs, configuration and fine-tuning budget, adding to the $L^2$ loss the relative $H^1$ error computed with
+the finite-element gradient operators of each mesh; 5 predictions were registered and 4 confirmed. Pretraining took
+2.2\,h on one GPU of a type not recorded (round GG: 1.7\,h on an A100). On the 50 held-out classes the median $H^1$ error fell from 37.6\% to 5.3\%
+without further training and from 27.7\% to 2.0\% after fine-tuning (64\,s), lower than that of round GG in 50 of 50
+classes, and the $L^2$ error fell as well: to 0.89\% zero-shot and 0.21\% fine-tuned, against 1.34\% and 0.41\%
+(Fig.~\ref{fig:ggh}). Fine-tuning again beat training from scratch in 50 of 50 classes. The per-class operator remains
+more accurate, but by less than we had predicted: on the 46 held-out classes with a round-NB result, the fine-tuned
+$H^1$ error is 3.0 times that of round NB's per-class FiLM (median 0.66\%), not more than 5 times; this verdict is
+interim until round NB is complete. On the 9 probe samples solved locally, the median relative $L^1$ error of the von
+Mises stress of the fine-tuned model fell from 6.8\% to 1.1\%, and inverted quadrature points remained in 2 of the 9
+samples (3 and 4 points) against 9 of 9 for round GG (Fig.~\ref{fig:gghmaps}).
+
 \paragraph{Accuracy predicted before training (round AP)} Round AP asked whether an operator's test error can be
 predicted before the operator is trained, from 13 quantities known in advance: the class definition (number of
 parameters, aspect ratio, number of holes, smallest hole radius, load type, largest Poisson ratio, ratio of the
@@ -1048,6 +1062,24 @@ its training classes (seen), on 50 held-out classes without training (zero-shot)
 trained from scratch on the same samples (blue), and of round NB's per-class operators trained on 100 samples, on the
 held-out classes with a result so far (orange).}\label{fig:gg}
 \end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/ggh_errors.pdf}
+\caption{Round GGH: displacement (left) and gradient (right) error per class of the pooled Transolver-FiLM trained with
+the $L^2$ loss (round GG, light) and with the $L^2+H^1$ loss (round GGH, dark): on 50 training classes (seen), on 50
+held-out classes without training (zero-shot), after fine-tuning on 100 samples, and trained from scratch on them; and
+of round NB's per-class FiLM on the 46 held-out classes with a result (orange).}\label{fig:ggh}
+\end{figure}
+
+\begin{sidewaysfigure}
+\centering
+\includegraphics[width=\textheight]{figures/ggh_maps.pdf}
+\caption{Round GGH: reference von Mises stress (left) and the error of the stress computed from the predicted
+displacement, in \% of the 99.5th percentile of the reference stress (log scale), for one locally solved sample of
+each of three held-out classes; rounds GG and GGH, zero-shot and fine-tuned. Green circles mark inverted
+elements.}\label{fig:gghmaps}
+\end{sidewaysfigure}
 
 \begin{figure}[t]
 \centering
@@ -1319,7 +1351,9 @@ same cost in every class, because the operator's own error is 4.5 to 49 times th
 training samples better than random selection in every class, but by a median 9\% and at a scoring cost comparable
 to the labels (round AL); counting that cost, it still won in every class, by 1 to 10\%, because random selection
 improved little beyond 50 labels (round AL2). One operator trained on 350 geometries adapts to a new one in 72\,s of fine-tuning, yet
-remains 2.6 times less accurate than per-class operators and has large gradient errors (round GG, interim). Before
+remains 2.6 times less accurate than per-class operators and has large gradient errors (round GG, interim); a gradient
+term in its loss lowers its fine-tuned gradient error 14 times, to 3.0 times that of the per-class operators (round
+GGH, interim). Before
 training, the error of a per-class DeepONet can be predicted from the class definition and a coarse finite-element
 solve with a leave-one-out $R^2$ of 0.75 and 90\% intervals that cover 91\% of the classes; that of Transolver-FiLM
 much less well (round AP).
@@ -1330,7 +1364,7 @@ learned to recognise infeasible targets, which the pre-registered protocol expos
 predictions were refuted and are reported.
 
 \paragraph{Limitations} The 2D classes are plane strain with one load type per class; operators are trained per
-class, except the pooled operator of round GG; the 3D references reach 0.4--2.8\% in $H^1$; the coarsest level of the manufactured families still shows
+class, except the pooled operators of rounds GG and GGH; the 3D references reach 0.4--2.8\% in $H^1$; the coarsest level of the manufactured families still shows
 isolated convergence to another equilibrium; Mooney-Rivlin and Arruda-Boyce classes at large loads often fail the
 reference criterion. Problems with millions of unknowns are the next step \pending{large-scale study}.
 
@@ -1343,7 +1377,7 @@ repository; the finite-element data are packed for public release \pending{repos
 
 \appendix
 \section{Pre-registered predictions}\label{app:predictions}
-Table~\ref{tab:pred} summarises the 208 predictions scored so far by study; the full list with the registration
+Table~\ref{tab:pred} summarises the 213 predictions scored so far by study; the full list with the registration
 times is in the supplementary material. \pending{NB operators (6).}
 
 \begin{table}[h]
@@ -1391,14 +1425,15 @@ Coarse labels and multi-fidelity training (round MF) & 5 & 1 & 4 & 0 \\
 Certificate-driven active learning (round AL) & 4 & 4 & 0 & 0 \\
 Active learning at equal cost (round AL2) & 5 & 2 & 3 & 0 \\
 One operator for many geometries (round GG)$^{*}$ & 5 & 3 & 2 & 0 \\
+A gradient term in the pooled loss (round GGH)$^{*}$ & 5 & 4 & 1 & 0 \\
 Accuracy predicted before training (round AP) & 5 & 2 & 3 & 0 \\
 \midrule
-Total & 208 & 139 & 65 & 4 \\
+Total & 213 & 143 & 66 & 4 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \par\smallskip{\footnotesize $^{*}$ GG1, GG3 and GG4 are interim: they use round NB's per-class results, available for 18 of
-the 50 held-out classes so far.}
+the 50 held-out classes so far; GGH5 uses 46 of the 50.}
 \end{table}
 
 \clearpage

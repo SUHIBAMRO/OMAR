@@ -1112,9 +1112,10 @@ def vb_ap():
           f"{dn['jackknife_plus_coverage'] * 100:.0f}\\% of the classes\nwith a median width of {dn['jackknife_plus_median_width_decades']:.2f} decades")
     check("ap.f", f"For Transolver-FiLM ({fl['n_classes']} classes) the Spearman correlation was {fl['loo_spearman']:.2f} ($R^2$ {fl['loo_r2']:.2f})")
     pts = []
+    snap = set(J("ap_score_files.json")["files"])          # the NB files present when AP was scored final (later NB results not added)
     for dd in sorted(glob.glob(os.path.join(A.FINAL, "*_generated"))):
         c = os.path.basename(dd); t = {k: A.target(c, "deeponet", k) for k in (100, 250, 1000)}
-        if None not in t.values():
+        if None not in t.values() and all(f"{c}/deeponet_n{k}.json" in snap for k in (100, 250, 1000)):
             b = (t[250] - t[100]) / (np.log10(250) - np.log10(100))
             pts.append((t[250] + b * (np.log10(1000) - np.log10(250)), t[1000]))
     pp = np.array(pts)
@@ -1125,7 +1126,42 @@ def vb_ap():
     check("ap.disc", f"with a leave-one-out $R^2$ of {dn['loo_r2']:.2f} and 90\\% intervals that cover {dn['jackknife_plus_coverage'] * 100:.0f}\\% of the classes")
 
 
-for f in (memory, ng, memory_table, platform, fe_counts, fem, solvers, kinn, no_hand, no_more, mms, v4, bs, abstract_rest, ph2, ar, ar2, ws, lp_bsa, nc_qc_ts, mf, al, al2, gg, ws2, vb_ap):
+def ggh():
+    """Round GGH (ggh_score.json, interim for GGH5; ggh_probe/probe.json), scored 29 Dec after the second portal fetch."""
+    S = J("ggh_score.json"); sm = S["summary"]; a, b = sm["stages"]["ggh"], sm["stages"]["gg"]
+    P = J(os.path.join("ggh_probe", "probe.json")); rows = P["rows"]
+    hm = _pred_row("ggh_score.json")
+    check("app.pred.ggh", "A gradient term in the pooled loss (round GGH)$^{*}$ & %d & %d & %d & %d \\\\" % hm)
+    check("ggh.pred", f"{hm[0]} predictions were registered and {hm[1]} confirmed")
+    assert S["interim"] and [S["hypotheses"][k]["prediction_confirmed"] for k in ("GGH1", "GGH2", "GGH3", "GGH4", "GGH5")] == [True] * 4 + [False]
+    ps = sm["pretrain_seconds"]
+    assert ps["gg_host"].startswith("makalu91")          # A100 PCIe 40GB (round_vb_figures.GPU_SEEN); makalu97 not recorded
+    check("ggh.pre", f"Pretraining took\n{ps['ggh'] / 3600:.1f}\\,h on one GPU of a type not recorded (round GG: {ps['gg'] / 3600:.1f}\\,h on an A100)")
+    pc = lambda v, d=1: f"{v * 100:.{d}f}"
+    n = 50
+    check("ggh.h1", f"the median $H^1$ error fell from {pc(b['zeroshot']['median_rel_H1'])}\\% to {pc(a['zeroshot']['median_rel_H1'])}\\%\nwithout further training and from "
+          f"{pc(b['finetune']['median_rel_H1'])}\\% to {pc(a['finetune']['median_rel_H1'])}\\% after fine-tuning ({a['finetune']['median_train_seconds']:.0f}\\,s), lower than that of round GG in "
+          f"{round(sm['finetune_h1_lower_than_gg_share'] * n)} of 50")
+    check("ggh.l2", f"to {pc(a['zeroshot']['median_rel_L2'], 2)}\\% zero-shot and {pc(a['finetune']['median_rel_L2'], 2)}\\% fine-tuned, against "
+          f"{pc(b['zeroshot']['median_rel_L2'], 2)}\\% and {pc(b['finetune']['median_rel_L2'], 2)}\\%")
+    check("ggh.scratch", f"Fine-tuning again beat training from scratch in {round(sm['finetune_beats_scratch_share'] * n)} of 50 classes")
+    k = sm["n_held_with_nb"]
+    r = sm["ggh_finetune_median_rel_H1_on_nb_classes"] / sm["nb_film_n100_median_rel_H1_held"]
+    check("ggh.nb", f"on the {k} held-out classes with a round-NB result, the fine-tuned\n$H^1$ error is {r:.1f} times that of round NB's per-class FiLM (median "
+          f"{pc(sm['nb_film_n100_median_rel_H1_held'], 2)}\\%), not more than 5 times")
+    med = P["median"]
+    inv = lambda m: [r_[m]["inverted_qp"] for r_ in rows if r_[m]["inverted_qp"] > 0]
+    ih, ig = inv("ggh_finetune"), inv("gg_finetune")
+    check("ggh.probe", f"On the {len(rows)} probe samples solved locally, the median relative $L^1$ error of the von\nMises stress of the fine-tuned model fell from "
+          f"{pc(med['gg_finetune']['rel_vm_L1'])}\\% to {pc(med['ggh_finetune']['rel_vm_L1'])}\\%, and inverted quadrature points remained in {len(ih)} of the {len(rows)}\n"
+          f"samples ({min(ih)} and {max(ih)} points) against {len(ig)} of {len(rows)} for round GG")
+    assert len(ih) == 2
+    check("ggh.disc", f"lowers its fine-tuned gradient error {b['finetune']['median_rel_H1'] / a['finetune']['median_rel_H1']:.0f} times, to {r:.1f} times that of the per-class operators")
+    check("ggh.note", f"GGH5 uses {k} of the 50")
+    check("ggh.fig", f"of round NB's per-class FiLM on the {k} held-out classes with a result (orange)")
+
+
+for f in (memory, ng, memory_table, platform, fe_counts, fem, solvers, kinn, no_hand, no_more, mms, v4, bs, abstract_rest, ph2, ar, ar2, ws, lp_bsa, nc_qc_ts, mf, al, al2, gg, ws2, vb_ap, ggh):
     f()
 
 if __name__ == "__main__":

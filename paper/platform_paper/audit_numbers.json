@@ -901,25 +901,25 @@
  },
  {
   "id": "app.pred.total",
-  "expected_text": "Total & 208 & 139 & 65 & 4 \\\\",
+  "expected_text": "Total & 213 & 143 & 66 & 4 \\\\",
   "ok": true,
-  "note": "38 rows"
+  "note": "39 rows"
  },
  {
   "id": "app.pred.text",
-  "expected_text": "summarises the 208 predictions scored so far",
+  "expected_text": "summarises the 213 predictions scored so far",
   "ok": true,
   "note": ""
  },
  {
   "id": "intro.pred",
-  "expected_text": "Of 208 predictions scored so far, 139 were confirmed, 65 refuted\nand 4 are inconclusive",
+  "expected_text": "Of 213 predictions scored so far, 143 were confirmed, 66 refuted\nand 4 are inconclusive",
   "ok": true,
   "note": ""
  },
  {
   "id": "abs.pred",
-  "expected_text": "all 208 pre-registered predictions scored so far are reported",
+  "expected_text": "all 213 pre-registered predictions scored so far are reported",
   "ok": true,
   "note": ""
  },
@@ -1671,7 +1671,7 @@
   "id": "disc.refuted",
   "expected_text": "31\\% of all\npredictions were refuted",
   "ok": true,
-  "note": "['Total ', ' 208 ', ' 139 ', ' 65 ', ' 4 ']"
+  "note": "['Total ', ' 213 ', ' 143 ', ' 66 ', ' 4 ']"
  },
  {
   "id": "app.pred.vb",
@@ -1778,6 +1778,72 @@
  {
   "id": "ap.disc",
   "expected_text": "with a leave-one-out $R^2$ of 0.75 and 90\\% intervals that cover 91\\% of the classes",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "app.pred.ggh",
+  "expected_text": "A gradient term in the pooled loss (round GGH)$^{*}$ & 5 & 4 & 1 & 0 \\\\",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ggh.pred",
+  "expected_text": "5 predictions were registered and 4 confirmed",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ggh.pre",
+  "expected_text": "Pretraining took\n2.2\\,h on one GPU of a type not recorded (round GG: 1.7\\,h on an A100)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ggh.h1",
+  "expected_text": "the median $H^1$ error fell from 37.6\\% to 5.3\\%\nwithout further training and from 27.7\\% to 2.0\\% after fine-tuning (64\\,s), lower than that of round GG in 50 of 50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ggh.l2",
+  "expected_text": "to 0.89\\% zero-shot and 0.21\\% fine-tuned, against 1.34\\% and 0.41\\%",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ggh.scratch",
+  "expected_text": "Fine-tuning again beat training from scratch in 50 of 50 classes",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ggh.nb",
+  "expected_text": "on the 46 held-out classes with a round-NB result, the fine-tuned\n$H^1$ error is 3.0 times that of round NB's per-class FiLM (median 0.66\\%), not more than 5 times",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ggh.probe",
+  "expected_text": "On the 9 probe samples solved locally, the median relative $L^1$ error of the von\nMises stress of the fine-tuned model fell from 6.8\\% to 1.1\\%, and inverted quadrature points remained in 2 of the 9\nsamples (3 and 4 points) against 9 of 9 for round GG",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ggh.disc",
+  "expected_text": "lowers its fine-tuned gradient error 14 times, to 3.0 times that of the per-class operators",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ggh.note",
+  "expected_text": "GGH5 uses 46 of the 50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ggh.fig",
+  "expected_text": "of round NB's per-class FiLM on the 46 held-out classes with a result (orange)",
   "ok": true,
   "note": ""
  }

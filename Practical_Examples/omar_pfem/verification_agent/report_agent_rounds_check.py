@@ -455,10 +455,11 @@ def vb_ap_claims(n13, c13, nb_, cb_):
     add("AP FiLM R2", 0.41, fl["loo_r2"], 2)
     add("AP curve within 1.5 (%)", 23, R["curve_within_1.5"], 0, True)
     pts = []
+    snap = set(J("ap_score_files.json")["files"])          # NB files present when AP was scored final
     for dd in sorted(os.listdir(A.FINAL)):
         if dd.endswith("_generated"):
             t = {k: A.target(dd, "deeponet", k) for k in (100, 250, 1000)}
-            if None not in t.values():
+            if None not in t.values() and all(f"{dd}/deeponet_n{k}.json" in snap for k in (100, 250, 1000)):
                 b = (t[250] - t[100]) / (np.log10(250) - np.log10(100))
                 pts.append((t[250] + b * (np.log10(1000) - np.log10(250)), t[1000]))
     pp = np.array(pts)
