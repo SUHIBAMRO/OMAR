@@ -1933,36 +1933,270 @@
    "ok": true
   },
   {
-   "claim": "NB DeepONet n=1000 classes finished",
+   "claim": "NB DeepONet n=1000 = AP classes",
    "printed": 289,
    "computed": 289,
+   "ok": true
+  },
+  {
+   "claim": "AP classes = DeepONet n=1000 files of the first fetch (ap_score_files.json)",
+   "printed": 289,
+   "computed": 289,
+   "ok": true
+  },
+  {
+   "claim": "GGH registered",
+   "printed": 5,
+   "computed": 5.0,
+   "ok": true
+  },
+  {
+   "claim": "GGH confirmed",
+   "printed": 4,
+   "computed": 4.0,
+   "ok": true
+  },
+  {
+   "claim": "GGH table GGH1 confirmed (1) / refuted (0)",
+   "printed": 1,
+   "computed": 1.0,
+   "ok": true
+  },
+  {
+   "claim": "GGH table GGH2 confirmed (1) / refuted (0)",
+   "printed": 1,
+   "computed": 1.0,
+   "ok": true
+  },
+  {
+   "claim": "GGH table GGH3 confirmed (1) / refuted (0)",
+   "printed": 1,
+   "computed": 1.0,
+   "ok": true
+  },
+  {
+   "claim": "GGH table GGH4 confirmed (1) / refuted (0)",
+   "printed": 1,
+   "computed": 1.0,
+   "ok": true
+  },
+  {
+   "claim": "GGH table GGH5 confirmed (1) / refuted (0)",
+   "printed": 0,
+   "computed": 0.0,
+   "ok": true
+  },
+  {
+   "claim": "GGH pretraining hours",
+   "printed": 2.2,
+   "computed": 2.2157869960610856,
+   "ok": true
+  },
+  {
+   "claim": "GG pretraining hours (GGH item)",
+   "printed": 1.7,
+   "computed": 1.7279686653803543,
+   "ok": true
+  },
+  {
+   "claim": "GG zero-shot H1 (%)",
+   "printed": 37.6,
+   "computed": 37.61432774306524,
+   "ok": true
+  },
+  {
+   "claim": "GGH zero-shot H1 (%) = table GGH2",
+   "printed": 5.3,
+   "computed": 5.325888353427766,
+   "ok": true
+  },
+  {
+   "claim": "GG fine-tuned H1 (%) = table GGH1",
+   "printed": 27.7,
+   "computed": 27.657218493328617,
+   "ok": true
+  },
+  {
+   "claim": "GGH fine-tuned H1 (%) = table GGH1, summary",
+   "printed": 2.0,
+   "computed": 1.9901998510976855,
+   "ok": true
+  },
+  {
+   "claim": "GGH fine-tune seconds",
+   "printed": 64,
+   "computed": 63.694611995946616,
+   "ok": true
+  },
+  {
+   "claim": "GGH H1 lower than GG (of 50)",
+   "printed": 50,
+   "computed": 50.0,
+   "ok": true
+  },
+  {
+   "claim": "GGH zero-shot L2 (%)",
+   "printed": 0.89,
+   "computed": 0.8881907913919317,
+   "ok": true
+  },
+  {
+   "claim": "GGH fine-tuned L2 (%) = table GGH3",
+   "printed": 0.21,
+   "computed": 0.2101573002468682,
+   "ok": true
+  },
+  {
+   "claim": "GG zero-shot L2 (%)",
+   "printed": 1.34,
+   "computed": 1.340487796076945,
+   "ok": true
+  },
+  {
+   "claim": "GG fine-tuned L2 (%) = table GGH3",
+   "printed": 0.41,
+   "computed": 0.40866436126382466,
+   "ok": true
+  },
+  {
+   "claim": "GGH fine-tune beats scratch (of 50) = table GGH4",
+   "printed": 50,
+   "computed": 50.0,
+   "ok": true
+  },
+  {
+   "claim": "GGH held-out classes with NB = table GGH5",
+   "printed": 46,
+   "computed": 46.0,
+   "ok": true
+  },
+  {
+   "claim": "GGH / NB FiLM H1 = table GGH5, summary",
+   "printed": 3.0,
+   "computed": 2.997159676641211,
+   "ok": true
+  },
+  {
+   "claim": "NB FiLM H1 on held-out (%)",
+   "printed": 0.66,
+   "computed": 0.6640286357142031,
+   "ok": true
+  },
+  {
+   "claim": "summary: fine-tuned H1 fell (times)",
+   "printed": 14,
+   "computed": 13.896704131534532,
+   "ok": true
+  },
+  {
+   "claim": "probe samples",
+   "printed": 9,
+   "computed": 9.0,
+   "ok": true
+  },
+  {
+   "claim": "probe vM fine-tuned GG (%)",
+   "printed": 6.8,
+   "computed": 6.7957458471902825,
+   "ok": true
+  },
+  {
+   "claim": "probe vM fine-tuned GGH (%)",
+   "printed": 1.1,
+   "computed": 1.0716329209328979,
+   "ok": true
+  },
+  {
+   "claim": "probe vM zero-shot GG (%)",
+   "printed": 17.6,
+   "computed": 17.649190126973277,
+   "ok": true
+  },
+  {
+   "claim": "probe vM zero-shot GGH (%)",
+   "printed": 5.3,
+   "computed": 5.346758880323499,
+   "ok": true
+  },
+  {
+   "claim": "probe GGH fine-tuned samples with inverted points",
+   "printed": 2,
+   "computed": 2.0,
+   "ok": true
+  },
+  {
+   "claim": "probe GGH inverted points (low)",
+   "printed": 3,
+   "computed": 3.0,
+   "ok": true
+  },
+  {
+   "claim": "probe GGH inverted points (high)",
+   "printed": 4,
+   "computed": 4.0,
+   "ok": true
+  },
+  {
+   "claim": "probe GG fine-tuned samples with inverted points",
+   "printed": 9,
+   "computed": 9.0,
+   "ok": true
+  },
+  {
+   "claim": "fifteen rounds: registered",
+   "printed": 74,
+   "computed": 74.0,
+   "ok": true
+  },
+  {
+   "claim": "fifteen rounds: confirmed",
+   "printed": 49,
+   "computed": 49.0,
+   "ok": true
+  },
+  {
+   "claim": "report total registered",
+   "printed": 237,
+   "computed": 237.0,
+   "ok": true
+  },
+  {
+   "claim": "report total confirmed",
+   "printed": 160,
+   "computed": 160.0,
+   "ok": true
+  },
+  {
+   "claim": "report total refuted",
+   "printed": 73,
+   "computed": 73.0,
+   "ok": true
+  },
+  {
+   "claim": "NB DeepONet n=1000 classes finished",
+   "printed": 356,
+   "computed": 356.0,
    "ok": true
   },
   {
    "claim": "NB classes for DeepONet",
    "printed": 400,
-   "computed": 400,
+   "computed": 400.0,
    "ok": true
   },
   {
    "claim": "NB Transolver-FiLM n=1000 classes finished",
-   "printed": 149,
-   "computed": 149,
+   "printed": 174,
+   "computed": 174.0,
    "ok": true
   },
   {
    "claim": "NB classes for Transolver-FiLM",
    "printed": 200,
-   "computed": 200,
-   "ok": true
-  },
-  {
-   "claim": "NB DeepONet n=1000 = AP classes",
-   "printed": 289,
-   "computed": 289,
+   "computed": 200.0,
    "ok": true
   }
  ],
- "n": 327,
+ "n": 366,
  "n_bad": 0
 }

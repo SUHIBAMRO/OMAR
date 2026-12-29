@@ -388,6 +388,7 @@ def claims():
     add("NB DeepONet n=1000 classes at the fetch of 27 Dec (interim AP)", 107,
         J("ap_score_interim.json")["results"]["deeponet_n1000"]["n_classes"])
     out += vb_ap_claims(n13, c13, nb_, cb_)
+    out += ggh_claims()
     return [x for x in out if x]
 
 
@@ -474,15 +475,69 @@ def vb_ap_claims(n13, c13, nb_, cb_):
     add("report total registered", 232, 150 + n13 + nb_ + nv + na)
     add("report total confirmed", 156, 100 + c13 + cb_ + cv + ca)
     add("report total refuted", 72, 46 + (n13 - c13) + (nb_ - cb_) + (nv - cv) + (na - ca))
-    # open points / running: NB operator progress at the fetch of 28 Dec (23:20 UTC)
+    # NB progress: printed since 29 Dec after the second portal fetch (see ggh_claims); AP stays at its 289 classes
+    add("NB DeepONet n=1000 = AP classes", 289, dn["n_classes"])
+    add("AP classes = DeepONet n=1000 files of the first fetch (ap_score_files.json)", 289,
+        sum(f.endswith("/deeponet_n1000.json") for f in J("ap_score_files.json")["files"]))
+    return out
+
+
+def ggh_claims():
+    """29 Dec 2026 (second portal fetch): round GGH (Section 4 item, summary sentence, 5 table rows; GGH5 interim),
+    the new totals (fifteen rounds 74/49; report 237/160/73) and the NB progress (Running bullet, open point)."""
+    from omar_pfem.verification_agent import round_nb as NBR
+    out = []
+    def add(claim, printed, computed, nd=None, pct=False, upper=False):
+        c = computed * 100 if pct else computed
+        ok = (c <= printed + 1e-12) if upper else (round(c, nd) == printed if nd is not None else c == printed)
+        out.append({"claim": claim, "printed": printed, "computed": float(c), "ok": bool(ok)})
+    S = J("ggh_score.json"); sm = S["summary"]; a, b = sm["stages"]["ggh"], sm["stages"]["gg"]
+    H = S["hypotheses"]; P = J(os.path.join("ggh_probe", "probe.json")); rows = P["rows"]; md = P["median"]
+    assert S["interim"] is True
+    add("GGH registered", 5, len(H)); add("GGH confirmed", 4, sum(bool(v["prediction_confirmed"]) for v in H.values()))
+    for k, want in zip(("GGH1", "GGH2", "GGH3", "GGH4", "GGH5"), (1, 1, 1, 1, 0)):
+        add(f"GGH table {k} confirmed (1) / refuted (0)", want, int(bool(H[k]["prediction_confirmed"])))
+    add("GGH pretraining hours", 2.2, sm["pretrain_seconds"]["ggh"] / 3600, 1)
+    add("GG pretraining hours (GGH item)", 1.7, sm["pretrain_seconds"]["gg"] / 3600, 1)
+    add("GG zero-shot H1 (%)", 37.6, b["zeroshot"]["median_rel_H1"] * 100, 1)
+    add("GGH zero-shot H1 (%) = table GGH2", 5.3, a["zeroshot"]["median_rel_H1"] * 100, 1)
+    add("GG fine-tuned H1 (%) = table GGH1", 27.7, b["finetune"]["median_rel_H1"] * 100, 1)
+    add("GGH fine-tuned H1 (%) = table GGH1, summary", 2.0, a["finetune"]["median_rel_H1"] * 100, 1)
+    add("GGH fine-tune seconds", 64, a["finetune"]["median_train_seconds"], 0)
+    add("GGH H1 lower than GG (of 50)", 50, round(sm["finetune_h1_lower_than_gg_share"] * 50))
+    add("GGH zero-shot L2 (%)", 0.89, a["zeroshot"]["median_rel_L2"] * 100, 2)
+    add("GGH fine-tuned L2 (%) = table GGH3", 0.21, a["finetune"]["median_rel_L2"] * 100, 2)
+    add("GG zero-shot L2 (%)", 1.34, b["zeroshot"]["median_rel_L2"] * 100, 2)
+    add("GG fine-tuned L2 (%) = table GGH3", 0.41, b["finetune"]["median_rel_L2"] * 100, 2)
+    add("GGH fine-tune beats scratch (of 50) = table GGH4", 50, round(sm["finetune_beats_scratch_share"] * 50))
+    add("GGH held-out classes with NB = table GGH5", 46, sm["n_held_with_nb"])
+    r = sm["ggh_finetune_median_rel_H1_on_nb_classes"] / sm["nb_film_n100_median_rel_H1_held"]
+    add("GGH / NB FiLM H1 = table GGH5, summary", 3.0, r, 1)
+    add("NB FiLM H1 on held-out (%)", 0.66, sm["nb_film_n100_median_rel_H1_held"] * 100, 2)
+    add("summary: fine-tuned H1 fell (times)", 14, b["finetune"]["median_rel_H1"] / a["finetune"]["median_rel_H1"], 0)
+    add("probe samples", 9, len(rows))
+    add("probe vM fine-tuned GG (%)", 6.8, md["gg_finetune"]["rel_vm_L1"] * 100, 1)
+    add("probe vM fine-tuned GGH (%)", 1.1, md["ggh_finetune"]["rel_vm_L1"] * 100, 1)
+    add("probe vM zero-shot GG (%)", 17.6, md["gg_zeroshot"]["rel_vm_L1"] * 100, 1)
+    add("probe vM zero-shot GGH (%)", 5.3, md["ggh_zeroshot"]["rel_vm_L1"] * 100, 1)
+    ih = sorted(x["ggh_finetune"]["inverted_qp"] for x in rows if x["ggh_finetune"]["inverted_qp"] > 0)
+    add("probe GGH fine-tuned samples with inverted points", 2, len(ih))
+    add("probe GGH inverted points (low)", 3, ih[0]); add("probe GGH inverted points (high)", 4, ih[-1])
+    add("probe GG fine-tuned samples with inverted points", 9, sum(x["gg_finetune"]["inverted_qp"] > 0 for x in rows))
+    # totals: fifteen rounds (fourteen + GGH) and the report total
+    add("fifteen rounds: registered", 74, 69 + len(H))
+    add("fifteen rounds: confirmed", 49, 45 + sum(bool(v["prediction_confirmed"]) for v in H.values()))
+    add("report total registered", 237, 232 + len(H))
+    add("report total confirmed", 160, 156 + sum(bool(v["prediction_confirmed"]) for v in H.values()))
+    add("report total refuted", 73, 72 + sum(v["verdict"] != "INCONCLUSIVE" and not v["prediction_confirmed"] for v in H.values()))
+    # NB progress at the second fetch of 29 Dec (Running bullet, open point)
     don, film = NBR.lists()
     F = os.path.join(NBR.OUT, "final")
-    hv = lambda c, a, n: os.path.exists(os.path.join(F, c, f"{a}_n{n}.json"))
-    add("NB DeepONet n=1000 classes finished", 289, sum(hv(c, "deeponet", 1000) for c in don))
+    hv = lambda c, a_, n: os.path.exists(os.path.join(F, c, f"{a_}_n{n}.json"))
+    add("NB DeepONet n=1000 classes finished", 356, sum(hv(c, "deeponet", 1000) for c in don))
     add("NB classes for DeepONet", 400, len(don))
-    add("NB Transolver-FiLM n=1000 classes finished", 149, sum(hv(c, "transolver_film", 1000) for c in film))
+    add("NB Transolver-FiLM n=1000 classes finished", 174, sum(hv(c, "transolver_film", 1000) for c in film))
     add("NB classes for Transolver-FiLM", 200, len(film))
-    add("NB DeepONet n=1000 = AP classes", 289, dn["n_classes"])
     return out
 
 

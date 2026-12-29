@@ -28330,3 +28330,20 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   gpu_utilisation, maps_von_mises, maps_gradient_error} PNG+PDF. GPU log: job GPU 1 of a 2-GPU node, 19-23 GiB
   reserved, 60-90% utilisation; job ran ~270 min in all.
 * NEXT: paper + report for GGH (interim) with audit/report checks; then wait for NB (19 RUN + 14 PEND at 09:56).
+
+### 29 Dec 2026 — GGH WRITTEN UP (paper + report); AP pinned to its scored files
+* PAPER (commit 5a5b9b5b): paragraph "A gradient term in the pooled loss (round GGH)", Fig. ggh (figures/ggh_errors.pdf =
+  verification_agent/figures/ggh/errors_l2_h1) and Fig. gghmaps (figures/ggh_maps.pdf = maps_von_mises, landscape page via
+  the rotating package), table row GGH 5/4/1/0, totals 213/143/66/4, discussion and limitations; audit_numbers.ggh;
+  audit 308/308; PDF 61 pages, no undefined references. GPU of makalu97 is NOT recorded (the GGH job requested no A100),
+  so the text says "one GPU of a type not recorded".
+* AP FROZEN TO ITS DATA: the second fetch added NB classes, which broke the AP learning-curve checks (they read
+  nb_runs/final live). ap_score_files.json lists the 1,481 NB result files present when AP was scored final (from git
+  27275c9a); re-running the frozen round_ap score on exactly these files reproduced ap_score.json BYTE FOR BYTE. The
+  paper audit and the report check now restrict AP's checks to that list. AP is NOT re-scored (no re-scoring after
+  the result was seen).
+* REPORT DOC (rev 223 -> 230, direct edit): summary checks bullet ", GGH" + one sentence, 49 of 74; Running bullet NB
+  356/400, 174/200, one unit lost to a GPU memory error (to be rerun); Section 4 "Fifteen rounds ... 74 ... 49" and a
+  GGH item after GG; Section 6 "237 ... 160 ... 73" + 5 GGH rows (read back by script: 237 rows = 160/73/4); Section 7
+  NB open point 356/174, AP final with the 289 classes of the first fetch. No "Timon". No GGH figure in the report yet.
+* report_agent_rounds_check.py: ggh_claims() (40 numbers) and the NB progress moved to the second fetch: 366/366 agree.
