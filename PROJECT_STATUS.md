@@ -28386,3 +28386,10 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   missing 196 -> 188, CORRUPT none, RERUN LIST 182 (the pending rerun). 3921364 = elements 61,62,63,84,121,166,170,188
   (58, 59 finished). Other rounds unchanged (ph FAILED 8 and vb FAILED 2 / Traceback 4 = the known old ones; files > ok
   in bs, knb, ph2, bsa = old killed attempts). Disk 19 T free of 51 T.
+* 29 Dec ~11:00 ESTIMATE of the NB end (asked by Omar), from measured train_seconds of finished units (median / p90 per
+  unit: DeepONet n100 2.7/3.2, n250 6.8/8.0, n500 13.6/15.9, n1000 27.3/31.9 min; FiLM n100 17/22 min, n1000 168/225 min)
+  applied to the units still missing at the 09:56 fetch: the longest remaining elements need ~8-10 h of training (p90;
+  nb[42] 10.2 h, nb[121] 9.8 h, nb[61] 9.2 h; max-based up to 15 h); FEM bench time and evaluation overhead are not
+  recorded (extra). If the 10 waiting elements get GPUs as ours free up (first after ~2 h), NB ends ~12-16 h after
+  10:50, i.e. around midnight to early morning of 30 Dec (cluster time); later if the queue is busy. X957 rerun: ~0.5 h
+  once it starts.
