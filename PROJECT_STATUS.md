@@ -28378,3 +28378,4 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   (guards passed: nb_job.sh md5, bhosts listed the 4 hosts). Only X957 DeepONet n=1000 trains. Next (read-only):
   bjobs -A -w 4023003 (expect NJOBS 1); when it has ended, the step-1 check of transfer/NB_RERUN.md (nb[182] must no longer
   be listed) and the host in the header of nb.4023003.182.out.
+* 29 Dec 10:49 cluster time (Omar) bjobs -A -w 4023003: NJOBS 1, PEND 1 -> accepted as intended. Next: go.sh status in a few hours.
