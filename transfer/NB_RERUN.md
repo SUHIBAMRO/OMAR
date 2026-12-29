@@ -75,3 +75,19 @@ Run step 1 again; take every element with a missing unit (by units, not DONE lin
     cd ~/OMAR_z/Practical_Examples && [ "$(md5sum nb_job.sh | cut -c1-8)" = "4b40dd9c" ] && bsub -J "nb[<LIST>]" -gpu "num=1:mode=exclusive_process" -q BatchGPU -Q "EXCLUDE(3)" -R "select[hname!=makalu85 && hname!=makalu94 && hname!=makalu95] span[hosts=1] rusage[mem=48000]" -n 4 -W 24:00 -o nb.%J.%I.out -e nb.%J.%I.err < nb_job.sh || echo "STOP: nothing submitted"
 
 * any other Python error -> diagnosed first, not resubmitted blindly.
+
+## 30 Dec ~00:06 cluster time: four ghost elements on one host (42, 43, 46, 47)
+`bjobs -o "jobindex stat exec_host start_time run_time cpu_used mem" 3735878` (Omar): all four RUN on 4*makalu83 since
+26 Dec 11:42-12:22, run time ~303,800 s = 84 h (limit 24 h is not enforced), CPU_USED "-", MEM 0.7 MB or "-": LSF cannot
+reach the host. Not one unit written in 3.5 days (step 1: their 50 units = all of them missing). Their 8 classes are small:
+level-8 FEM nodes 680-1,177 (X069 686, X517 766, X071 680, X520 1,010, X074 897, X527 699, X075 875 (ref level 16),
+X531 1,177 (ref level 16)) against X213 1,240 (largest that finished DeepONet n=1000 on a 40 GB card) and X957 1,393 ->
+any NB GPU fits. Expected wall: nb[42] ~10 h (two FiLM classes, p90), the others ~5-6 h; < 24 h.
+Commands (Omar's OK; each on its own):
+1. `bkill "3735878[42,43,46,47]"`
+2. `bjobs -o "jobindex stat" 3735878` -> expect EXIT/DONE or "not found". If they still show RUN, ZOMBI or UNKWN after
+   2 minutes (host unreachable): `bkill -r "3735878[42,43,46,47]"` (removes them from LSF without the host).
+3. `[ "$(md5sum nb_job.sh | cut -c1-8)" = "4b40dd9c" ] && bsub -J "nb[42,43,46,47]" -gpu "num=1:mode=exclusive_process" -q BatchGPU -Q "EXCLUDE(3)" -R "select[hname!=makalu83 && hname!=makalu85 && hname!=makalu94 && hname!=makalu95] span[hosts=1] rusage[mem=48000]" -n 4 -W 24:00 -o nb.%J.%I.out -e nb.%J.%I.err < nb_job.sh || echo "STOP: nothing submitted"`
+   Dry run (stub bsub, bash -i -H): arguments intact, stdin md5 4b40dd9c; changed nb_job.sh -> STOP.
+4. `bjobs -A -w <new id>` -> NJOBS 4. After they end: step 1 again (expect not done = only the 16 old ones, RERUN LIST none),
+   then go.sh fetch.
