@@ -6,6 +6,7 @@
 \usepackage{adjustbox}
 \usepackage{rotating}
 \usepackage[section]{placeins}
+\usepackage{flafter}% a float never appears before the place in the text where it is defined
 \renewcommand{\topfraction}{0.95}
 \renewcommand{\bottomfraction}{0.9}
 \renewcommand{\textfraction}{0.05}
@@ -107,10 +108,14 @@ published solver claims (Section~\ref{sec:res-fem});
 (Section~\ref{sec:res-kinn});
 \item a comparison of twelve neural-operator architectures with full quantities of interest and break-even
 against the optimised solver, on hand-made and randomly drawn classes in 2D and on six 3D bodies
-(Section~\ref{sec:res-no});
+(Sections~\ref{sec:res-no} and \ref{sec:res-random});
 \item a verification of references and operators against exact manufactured solutions on every platform
 geometry (Section~\ref{sec:res-mms});
-\item an item-by-item assessment against the group standard (Section~\ref{sec:res-standard}).
+\item an item-by-item assessment against the group standard (Section~\ref{sec:res-standard});
+\item further studies of physics-informed training, the repair of inverted predictions, a Newton step that corrects
+a prediction and estimates its error, coarse training labels and active learning, one operator for many
+geometries, and the prediction of an operator's accuracy before training
+(Sections~\ref{sec:res-ph}--\ref{sec:res-ap}).
 \end{enumerate}
 All predictions were registered with a time stamp before the data of the corresponding study existed; changes
 after a result was seen are labelled post hoc. Of 213 predictions scored so far, 143 were confirmed, 66 refuted
@@ -179,7 +184,7 @@ graded mesh with node positions $x_i=(i/n)^g$ near the corner restores the optim
 $g>p/\lambda$ \cite{babuska1992hp}. The agent computes $\lambda$ for every corner from the Williams eigenproblem
 and grades at the corners with $\lambda<p$.
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/grading.pdf}
 \caption{Verified reference mesh of the L-bracket (class C): whole mesh and two zooms on its most refined corner
@@ -201,14 +206,21 @@ The four parameters are a hole-size factor $s\in[0.7,1.3]$, a notch-depth or sec
 Poisson's ratio $\nu\in[0.2,0.45]$ and the load magnitude. Samples are drawn by Latin hypercube sampling with
 fixed seeds (training 0, test 1). Figure~\ref{fig:gallery} shows 24 generated classes.
 
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/gallery.pdf}
+\caption{Twenty-four generated classes (largest hole and notch factors): clamped edge (black) and load at the right
+edge in tension or end shear (arrow).}\label{fig:gallery}
+\end{figure}
 
-
-Figures~\ref{fig:samplesA}--\ref{fig:samplesH} show each hand-made class separately: four test samples taken
+Figure~\ref{fig:samplesA} shows class A, and Figs.~\ref{fig:samplesB}--\ref{fig:samplesH} in \ref{app:classes} show the
+other seven hand-made classes in the same way: four test samples taken
 unchanged from the stored test sets (smallest, largest and two intermediate load magnitudes), with the parameters of
 each sample above it, the deformed configuration at true scale over the undeformed boundary, and the von Mises stress
 (Cauchy stress at the centroid of each P2 element, plane strain, logarithmic scale). The singular corners of the
 L-bracket, the notched bar and the stepped plate, and the holes and notches, concentrate the stress, which is why these
 classes need graded meshes. Figure~\ref{fig:samplesgen} shows one stored test sample of twelve generated classes.
+
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/samples_A.pdf}
@@ -216,57 +228,13 @@ classes need graded meshes. Figure~\ref{fig:samplesgen} shows one stored test sa
 configuration coloured by the displacement magnitude, undeformed boundary in grey; bottom (or right): von Mises stress
 on the deformed configuration. One colour scale per quantity across the four samples.}\label{fig:samplesA}
 \end{figure}
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{figures/samples_B.pdf}
-\caption{Class B (Cook panel): four stored test samples, ordered by load (layout as in Fig.~\ref{fig:samplesA}).}\label{fig:samplesB}
-\end{figure}
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{figures/samples_C.pdf}
-\caption{Class C (L-bracket): four stored test samples, ordered by load (layout as in Fig.~\ref{fig:samplesA}).}\label{fig:samplesC}
-\end{figure}
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{figures/samples_D.pdf}
-\caption{Class D (two holes): four stored test samples, ordered by load (layout as in Fig.~\ref{fig:samplesA}).}\label{fig:samplesD}
-\end{figure}
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{figures/samples_E.pdf}
-\caption{Class E (square hole): four stored test samples, ordered by load (layout as in Fig.~\ref{fig:samplesA}).}\label{fig:samplesE}
-\end{figure}
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{figures/samples_F.pdf}
-\caption{Class F (notched bar): four stored test samples, ordered by load (layout as in Fig.~\ref{fig:samplesA}).}\label{fig:samplesF}
-\end{figure}
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{figures/samples_G.pdf}
-\caption{Class G (stepped plate): four stored test samples, ordered by load (layout as in Fig.~\ref{fig:samplesA}).}\label{fig:samplesG}
-\end{figure}
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{figures/samples_H.pdf}
-\caption{Class H (cantilever with hole): four stored test samples, ordered by load (layout as in Fig.~\ref{fig:samplesA}).}\label{fig:samplesH}
-\end{figure}
 
-
-
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/samples_generated.pdf}
 \caption{One stored test sample (the first) of each of the twelve generated classes whose test sets are in the
 repository: displacement magnitude on the deformed configuration (true scale), undeformed boundary in grey, level
 of the verified reference mesh in the title.}\label{fig:samplesgen}
-\end{figure}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/gallery.pdf}
-\caption{Twenty-four generated classes (largest hole and notch factors): clamped edge (black) and load at the right
-edge in tension or end shear (arrow).}\label{fig:gallery}
 \end{figure}
 
 \subsection{Verified references}\label{sec:pilot}
@@ -284,7 +252,7 @@ evaluated against the reference on its quadrature points.
 
 \subsection{The agentic loop}\label{sec:agent}
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \begin{tikzpicture}[node distance=5mm and 7mm, every node/.style={font=\footnotesize, align=center},
  box/.style={draw, rounded corners, minimum width=26mm, minimum height=9mm, fill=blue!5},
@@ -382,7 +350,7 @@ parameter box, where the solution inverts elements at a singular corner even wit
 the criterion. Of 40 classes with Mooney-Rivlin or Arruda-Boyce material at three to eight times larger loads, 17
 received a reference.
 
-\begin{table}[t]
+\begin{table}[tbp]
 \centering\small
 \caption{Scale of the platform.}\label{tab:scale}
 \begin{adjustbox}{max width=\textwidth}
@@ -412,19 +380,7 @@ reference (81.6\%). On their 48,984 decisions the improved rule with a growing m
 first quarter of the sequence, 4.8\% on the last), the frozen memory 5.5\%, the original rule 59.3\% and level 8
 53.8\%; all five predictions of this test were confirmed.
 
-\paragraph{The excluded classes (round LP)} The 918 classes without a verified reference were run again with a robust
-load path (load-step bisection, a line search that keeps $\det F>0$, and the sign of the lowest tangent eigenvalue to
-tell a loss of stability from a solver failure), together with 20 verified classes as controls. All 20 controls were
-recovered with the same reference. Of the 818 classes excluded for an inverted element or a Newton failure, 1 was
-recovered; in 817 the load path loses stability at the first candidate mesh (a negative tangent eigenvalue or a
-limit point). None of the 100 classes without an adequate reference gained one (4 of 5 predictions confirmed). Post
-hoc: all 817 have a singular corner; 626 lose stability only on the finer of the two meshes and 191 on both, none
-only on the coarser; where both do, the finer mesh loses it at a lower load in 97\% of the points (median load
-fraction 0.24 against 0.69). The loss of stability therefore depends on the mesh, as expected where the resolved
-strain at a sharp corner grows with refinement: these classes have no mesh-converged solution of the sharp-corner
-model at their loads, and their exclusion is a property of the model, not of the solver.
-
-\begin{table}[t]
+\begin{table}[tbp]
 \centering\small
 \caption{Missed decisions of the agents (targets $10^{-2}$, $3\times10^{-3}$, $10^{-3}$ for displacement $L^2$,
 $H^1$, strain energy and stress).}\label{tab:memory}
@@ -444,11 +400,23 @@ Mean cost regret, improved rule (growing) & -- & 1.24 & 1.22 & 1.21 \\
 \end{adjustbox}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=0.6\textwidth]{figures/memory.pdf}
 \caption{Missed decisions along the 1,000-class run (deciles of the drawn sequence).}\label{fig:memory}
 \end{figure}
+
+\paragraph{The excluded classes (round LP)} The 918 classes without a verified reference were run again with a robust
+load path (load-step bisection, a line search that keeps $\det F>0$, and the sign of the lowest tangent eigenvalue to
+tell a loss of stability from a solver failure), together with 20 verified classes as controls. All 20 controls were
+recovered with the same reference. Of the 818 classes excluded for an inverted element or a Newton failure, 1 was
+recovered; in 817 the load path loses stability at the first candidate mesh (a negative tangent eigenvalue or a
+limit point). None of the 100 classes without an adequate reference gained one (4 of 5 predictions confirmed). Post
+hoc: all 817 have a singular corner; 626 lose stability only on the finer of the two meshes and 191 on both, none
+only on the coarser; where both do, the finer mesh loses it at a lower load in 97\% of the points (median load
+fraction 0.24 against 0.69). The loss of stability therefore depends on the mesh, as expected where the resolved
+strain at a sharp corner grows with refinement: these classes have no mesh-converged solution of the sharp-corner
+model at their loads, and their exclusion is a property of the model, not of the solver.
 
 \subsection{Optimised finite-element baseline}\label{sec:res-fem}
 A survey of GPU finite-element implementations (torch-fem, TensorMesh, JAX-FEM, NVIDIA Warp, MFEM/libCEED, deal.II,
@@ -462,7 +430,7 @@ pays off on the GPU at every level (Fig.~\ref{fig:gpubatch}): at the small level
 slower than the CPU up to level 4, a batch of 5 or 10 is faster at every level (medians over the 24 randomly drawn
 classes).
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/gpu_reference.pdf}
 \caption{Seconds per sample at the verified reference level: the original reference solver (CPU), the optimised
@@ -471,7 +439,7 @@ number of unknowns; (b) all 32 classes with a reference-level timing against unk
 reference circles, optimised CPU triangles, optimised GPU squares).}\label{fig:gpuref}
 \end{figure}
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=0.55\textwidth]{figures/gpu_batch.pdf}
 \caption{Seconds per sample of the optimised solver against the mesh level on the 24 randomly drawn generated
@@ -479,7 +447,7 @@ classes (10 samples per class and level): CPU, and GPU with 1, 5 or 10 samples s
 the classes; bands: 25--75\%. The second tick row gives the median number of unknowns.}\label{fig:gpubatch}
 \end{figure}
 
-\begin{table}[t]
+\begin{table}[tbp]
 \centering\small
 \caption{Time per sample at levels 2--8 on the test samples of every hand-made class.}\label{tab:fem}
 \begin{adjustbox}{max width=\textwidth}
@@ -505,7 +473,7 @@ at levels 4--128 (380 to 417,000 unknowns, Table~\ref{tab:solvers}). Direct GPU 
 and starts to win against cuDSS only at the largest sizes. Every converged iterative solve agreed with cuDSS to
 $5.4\times10^{-12}$.
 
-\begin{table}[t]
+\begin{table}[tbp]
 \centering\small
 \caption{Fastest linear solver per level (classes out of 8).}\label{tab:solvers}
 \begin{adjustbox}{max width=\textwidth}
@@ -531,7 +499,7 @@ classes at 125,000--417,000 unknowns (7.8), the solve speed-up (151) was not (24
 shows both solvers over the whole range: the GPU advantage grows with the size of the system, and it disappears when
 the symbolic analysis is repeated for every solve, which is why the optimised solver reuses it.
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/gpu_solver.pdf}
 \caption{One linear solve with the tangent matrix of the hand-made classes at levels 32, 64 and 128 (22 of 24
@@ -545,15 +513,14 @@ $h$-refinement converged at the singular rate for P1--P4 (slopes $-0.267$ to $-0
 refinement at the optimal rate for P1--P3 ($-0.43$, $-0.91$, $-1.36$ against $-0.5$, $-1$, $-1.5$), $p$-refinement at
 $-0.49$ and $hp$-refinement on geometric meshes exponentially. For P4 the optimal grading puts the smallest element
 below $10^{-11}$ of the domain size and the error rises again; grading must be capped or replaced by $hp$ layers.
+Figure~\ref{fig:hp} shows the four strategies.
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=0.55\textwidth]{figures/hp.pdf}
 \caption{Relative energy error against unknowns at the re-entrant corner of the L-shape with the exact Williams
 solution: uniform, graded, $p$ and $hp$ refinement.}\label{fig:hp}
 \end{figure}
-
-Figure~\ref{fig:hp} shows the four strategies.
 
 \subsection{Physics-informed networks}\label{sec:res-kinn}
 The Kolmogorov-Arnold-informed network \cite{wang2025kinn} was accelerated by varying one factor at a time from the
@@ -564,7 +531,7 @@ points) was both faster and as accurate; random-Fourier-feature networks reached
 neo-Hookean error, $4.2\times10^{-5}$, came from the published network with a quarter of the points (one of two seeds). Still, the finite-element solver was 370 to 5,340 times faster on the
 neo-Hookean plate and 10,000 to 42,000 times on the linear plate at every accuracy reached.
 
-\begin{table}[t]
+\begin{table}[tbp]
 \centering\small
 \caption{Neo-Hookean plate with a hole: training time to a target displacement error (mean of two seeds; a setting
 counts only when both seeds reach the target).}\label{tab:kinn}
@@ -582,7 +549,7 @@ $10^{-4}$ & not reached & 487~s (random Fourier features) & 0.091~s & 5,340 \\
 \end{adjustbox}
 \end{table}
 
-\subsection{Neural operators}\label{sec:res-no}
+\subsection{Neural operators on the hand-made classes}\label{sec:res-no}
 
 \paragraph{Fair tuning} Table~\ref{tab:no} lists the mean displacement errors of the first seven architectures. Once
 tuned equally and fed the same inputs, DeepONet's earlier lead disappeared: FiLM conditioning made the Transolver
@@ -591,24 +558,7 @@ CRASHTRAL baselines was more than 10\% more accurate than it on any class (geome
 against 5.11--7.59), they needed on average 1.6 to 2.2 times its training time, and doubling or quadrupling its width helped on
 3 and 1 of 8 classes (seed 0).
 
-Figure~\ref{fig:errdist} shows the per-sample errors behind these means. On class A all architectures improve with
-data at log-log slopes between $-0.84$ (Transolver-FiLM) and $-1.20$ (MeshGraphNet-Transformer)
-(Fig.~\ref{fig:learning}).
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/errdist.pdf}
-\caption{Per-sample relative $L^2$ errors (25 test samples, seed 0) on the eight hand-made classes for DeepONet and
-Transolver-FiLM trained with the $L^2$ and the $H^1$ loss.}\label{fig:errdist}
-\end{figure}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.55\textwidth]{figures/learning.pdf}
-\caption{Learning curves on class A (seed 0).}\label{fig:learning}
-\end{figure}
-
-\begin{table}[t]
+\begin{table}[tbp]
 \centering\small
 \caption{Mean relative $L^2$ displacement error ($\times10^{-3}$), 100 training samples, two seeds.}\label{tab:no}
 \begin{adjustbox}{max width=\textwidth}
@@ -630,6 +580,23 @@ H cantilever with hole & 9.40 & 6.79 & 6.02 & 3.81 & 5.77 & 4.29 & 8.54 \\
 \end{adjustbox}
 \end{table}
 
+Figure~\ref{fig:errdist} shows the per-sample errors behind these means. On class A all architectures improve with
+data at log-log slopes between $-0.84$ (Transolver-FiLM) and $-1.20$ (MeshGraphNet-Transformer)
+(Fig.~\ref{fig:learning}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/errdist.pdf}
+\caption{Per-sample relative $L^2$ errors (25 test samples, seed 0) on the eight hand-made classes for DeepONet and
+Transolver-FiLM trained with the $L^2$ and the $H^1$ loss.}\label{fig:errdist}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.55\textwidth]{figures/learning.pdf}
+\caption{Learning curves on class A (seed 0).}\label{fig:learning}
+\end{figure}
+
 \paragraph{Derivative quantities} Trained on the displacement $L^2$ error alone, every operator gave larger stress and
 local von Mises errors than finite-element level 2 on every class, and 0.005--2.3\% of the quadrature points (mean over the test samples) had
 $J\le0$ on 7 of 8 classes. Adding the $H^1$ seminorm to the loss lowered Transolver-FiLM's stress error 15 to 1,572 times and
@@ -638,57 +605,24 @@ $2.1$--$4.8\times10^{-3}$. Its worst local displacement error was then below 2\%
 level 4), while the worst local von Mises error remained 224\% and 2,400\% on two classes where elements still
 invert near a corner.
 
-Figures~\ref{fig:predA}--\ref{fig:predH} compare the stored predictions of the final runs (drawn from the prediction
+Figure~\ref{fig:predA} (class A) and Figs.~\ref{fig:predB}--\ref{fig:predH} in \ref{app:classes} (classes B--H) compare the
+stored predictions of the final runs (drawn from the prediction
 files written on the cluster; nothing was retrained or re-solved) with the reference, field by field, for the median
 and the worst test sample of Transolver-FiLM in every hand-made class. Both operators reproduce the
 stress concentrations at the holes, notches and re-entrant corners. The displacement error of Transolver-FiLM stays
 below 2\% of the largest reference displacement at every node of every test sample of the eight classes (largest:
 1.98\%, L-bracket; 0.67--1.98\% per class).
+
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/pred_A.pdf}
 \caption{Class A (plate with hole): stored predictions of the final runs (seed 0, $H^1$ loss) for the median and the worst test sample of Transolver-FiLM. Von Mises stress of the reference, of Transolver-FiLM and of DeepONet on their own deformed configurations (one logarithmic scale per sample, from the reference; values above its 99.5th percentile at the top colour), and the pointwise displacement error of Transolver-FiLM in \% of the largest reference displacement. Percentages in the titles: relative $L^2$ displacement error of the sample.}\label{fig:predA}
 \end{figure}
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{figures/pred_B.pdf}
-\caption{Class B (Cook panel): stored predictions of the final runs, median and worst test sample (layout as in Fig.~\ref{fig:predA}).}\label{fig:predB}
-\end{figure}
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{figures/pred_C.pdf}
-\caption{Class C (L-bracket): stored predictions of the final runs, median and worst test sample (layout as in Fig.~\ref{fig:predA}).}\label{fig:predC}
-\end{figure}
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{figures/pred_D.pdf}
-\caption{Class D (two holes): stored predictions of the final runs, median and worst test sample (layout as in Fig.~\ref{fig:predA}).}\label{fig:predD}
-\end{figure}
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{figures/pred_E.pdf}
-\caption{Class E (square hole): stored predictions of the final runs, median and worst test sample (layout as in Fig.~\ref{fig:predA}).}\label{fig:predE}
-\end{figure}
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{figures/pred_F.pdf}
-\caption{Class F (notched bar): stored predictions of the final runs, median and worst test sample (layout as in Fig.~\ref{fig:predA}).}\label{fig:predF}
-\end{figure}
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{figures/pred_G.pdf}
-\caption{Class G (stepped plate): stored predictions of the final runs, median and worst test sample (layout as in Fig.~\ref{fig:predA}).}\label{fig:predG}
-\end{figure}
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{figures/pred_H.pdf}
-\caption{Class H (cantilever with hole): stored predictions of the final runs, median and worst test sample (layout as in Fig.~\ref{fig:predA}).}\label{fig:predH}
-\end{figure}
 
 Figure~\ref{fig:femvsno} places the operator's errors among the finite-element levels: in displacement it matches
 levels 3 to 8 depending on the class, in stress between level 2 (L-bracket) and beyond level 8 (Cook panel, two holes).
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fem_vs_no.pdf}
 \caption{One panel per hand-made class: mean relative error of finite-element levels 2--8 against the verified
@@ -703,16 +637,15 @@ the square hole by 24\% and of the Cook panel by 8\%).}\label{fig:femvsno}
 LNO changed their error by less than 10\% on 7 or 8 of 8 classes (median about 1\%), every Transolver variant by
 36--344\% (median). With training data from half the reference level DeepONet stays within 10\% on 8 of 8 classes;
 Transolver-FiLM loses 225\% (median).
+Figure~\ref{fig:meshdep} shows this split between the point-wise and the attention-based architectures.
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=0.55\textwidth]{figures/meshdep.pdf}
 \caption{Zero-shot inference on independent meshes at half and twice the reference resolution: test error on the
 new mesh divided by the test error on the training mesh, median over the eight hand-made classes (1 = unchanged;
 green band: within 10\%).}\label{fig:meshdep}
 \end{figure}
-
-Figure~\ref{fig:meshdep} shows this split between the point-wise and the attention-based architectures.
 
 \paragraph{Complete costs} With the training data generated by the reference solver, each quantity matched
 separately and the three costs timed in separate jobs, the most accurate operator (Transolver-FiLM, $H^1$ loss) pays off only after 46,000 to 630,000 queries
@@ -722,14 +655,16 @@ so the operator never pays off. On 5 of 8 classes its strain energy and reaction
 samples (2--100\%; inverted elements), so these two quantities cannot be matched. Generating the data with the optimised solver lowers DeepONet's
 break-even 3.3 to 17 times but Transolver-FiLM's only 1.3 to 4.0 times, because its training dominates its fixed cost.
 
-\paragraph{Randomly drawn classes} On 24 classes drawn at random from the verified generated classes, Transolver-FiLM
+\subsection{Randomly drawn classes and 3D bodies}\label{sec:res-random}
+
+On 24 classes drawn at random from the verified generated classes, Transolver-FiLM
 had the lower $H^1$ error than DeepONet on all 24, displacement errors of 0.12--0.34\%, and a break-even of
 41,000--106,000 queries against the optimised solver on the same GPU (an upper bound on 3 of 24 classes, where
 even level 8 did not reach the operator's displacement error) (Fig.~\ref{fig:breakeven}); finite elements
 matched its stress error only at level 6 or finer on 23 of 24 classes, and it inverted elements on only 3 of 24
 classes. DeepONet, about six times cheaper to train, pays off earlier.
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/breakeven.pdf}
 \caption{Twenty-four randomly drawn generated classes, 100 training samples each: test $H^1$ error (left) and
@@ -742,15 +677,7 @@ The best displacement error was below 0.4\% on every body and Transolver-FiLM's 
 architectures reached up to 1.1\% (DeepONet, cube), and LNO failed on the hollow sphere (38\%). At the singular edges
 of the clamped bolt hole the stress error reached 22\% for Transolver-FiLM and 56\% for DeepONet. Figure~\ref{fig:bodies3d} shows the six bodies.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/bodies3d.pdf}
-\caption{The six 3D bodies: displacement magnitude on the deformed boundary
-surface (P2 tetrahedra at the levels used for the operators, true scale), first stored test sample of each
-body; colour scaled per body from zero to its largest displacement, given above each body.}\label{fig:bodies3d}
-\end{figure}
-
-\begin{table}[t]
+\begin{table}[tbp]
 \centering\small
 \caption{Operators on six 3D bodies (two seeds).}\label{tab:3d}
 \begin{adjustbox}{max width=\textwidth}
@@ -769,8 +696,174 @@ L-bracket & $2.5\times10^{-3}$ (DeepONet-FF) & $2.6\times10^{-3}$ & 22\% / 56\% 
 \end{adjustbox}
 \end{table}
 
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/bodies3d.pdf}
+\caption{The six 3D bodies: displacement magnitude on the deformed boundary
+surface (P2 tetrahedra at the levels used for the operators, true scale), first stored test sample of each
+body; colour scaled per body from zero to its largest displacement, given above each body.}\label{fig:bodies3d}
+\end{figure}
+
 \paragraph{More data} \pending{NB: learning curves with 100, 250, 500 and 1,000 samples on 400 classes (DeepONet)
 and 200 classes (Transolver-FiLM), break-even versus samples (NB1--NB6).}
+
+\subsection{Verification against manufactured solutions}\label{sec:res-mms}
+On every platform geometry (12 in 2D, with Mooney-Rivlin and Arruda-Boyce on two of them, and 6 bodies in 3D) a
+smooth and a steep (boundary-layer) family of exact fields with seven or eight (smooth) and ten or eleven (steep) parameters was defined, with body
+forces and tractions computed exactly; 100 training and 20 test samples per family were solved at the class's
+reference level. Two numerical problems found in the first run were fixed and all 44 families rerun: an absolute
+tolerance in the inverse isoparametric mapping that failed on the smallest graded corner elements, and load
+stepping from the undeformed state that occasionally ended on a different discrete equilibrium (the solver now
+starts Newton at full load from the interpolant of the exact field). The first-run scores remain the registered
+result; Table~\ref{tab:mms} gives both.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Manufactured-solution comparison: first run (registered) and corrected rerun (post hoc).}\label{tab:mms}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcc}
+\toprule
+ & First run & Rerun \\
+\midrule
+Usable families, 2D / 3D & 28 / 12 & 32 / 12 \\
+Excluded samples, 2D / 3D & 817 of 3,840 / 110 of 1,440 & 8 / 2 \\
+Reference vs exact, 2D, rel.\ $L^2$ & $2.5\times10^{-6}$--$1.9\times10^{-4}$ & $7.4\times10^{-6}$--$1.9\times10^{-4}$ \\
+Reference vs exact, 3D, rel.\ $H^1$ & $1.1\times10^{-2}$--$0.30$ & $4.1\times10^{-3}$--$2.8\times10^{-2}$ \\
+Transolver-FiLM vs exact, 2D (median) & 8--69\% (21\%) & 8--33\% (17\%) \\
+DeepONet vs exact, 2D (median) & 17--100\% (29\%) & 17--40\% (27\%) \\
+Transolver-FiLM vs exact, 3D (median) & 10--32\% (11.5\%) & 10--22\% (11\%) \\
+Break-even in 3D, queries & 790--35,000 & 2,900--26,000 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+The refined references are adequate ground truth: the operators' errors measured against them agree with those
+against the exact field in all 128 2D cases (within 5\%) and, after the rerun, in all 48 3D cases (within 10\%).
+Figure~\ref{fig:mms} compares, on the smooth 2D families, the errors of finite-element levels 2--8, of the
+reference and of the two operators against the exact field. With
+100 samples the operators do not generalise over families with seven to eleven parameters (final training loss about
+1.7\% for Transolver-FiLM and 5\% for DeepONet), whereas on the 24 random platform classes, whose solutions depend
+smoothly on four parameters, Transolver-FiLM reaches 0.12--0.34\%. The platform's own data were checked for the load-path problem: 175 of 175 stored test samples are
+reproduced to $2\times10^{-11}$ with 16 instead of 4 load steps.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.55\textwidth]{figures/mms.pdf}
+\caption{Smooth manufactured families in 2D (rerun): finite-element error against the exact field over levels 2--8
+(lines), the reference finite-element solution, and the two operators trained on 100 samples.}\label{fig:mms}
+\end{figure}
+
+\subsection{Assessment against the group standard}\label{sec:res-standard}
+Table~\ref{tab:v4} reports the status of the 14 items of the minimum bar, checked automatically from the stored
+results. Round V4 closed most of the open items with 72 models (DeepONet and Transolver-FiLM, $L^2$ and $H^1$ loss,
+trained at two levels and on both) on six manufactured families, evaluated against the exact field at six levels from
+a quarter to four times the training level and on two out-of-distribution sets; 13 predictions were registered and
+6 confirmed. DeepONet's error was the same at every inference level (24 of 24 models within 10\%), Transolver-FiLM's within 10\% in
+15 of 24. Because the operators' own error on these families (11--39\% at the training level) is far larger than the
+discretisation error, a four times coarser inference mesh did not double the error in any of 48 models (predicted to
+double), and training on both levels was never better than the best single level (0 of 24). The $H^1$ loss lowered
+the $H^1$ error in 36 of 36 pairs. Early stopping on the validation $H^1$ error (patience 50 epochs) stopped by
+epoch 300 in 42 of 72 models but stayed within 5\% of the full-budget error in only 46 of 72; the median stopping epoch
+was 80, 260 and 400 for a patience of 20, 50 and 100. Out of distribution, larger strains raised the error 1.1 to 2.2
+times (at least twice in 1 of 24 models) and higher wavenumbers 1.3 to 6.5 times (at least twice in 12 of 24); the reference
+solver itself stayed within twice its in-distribution error in only 5 of 12 (family, set) cases. On an A100 (classes
+B, C and F, levels 32 and 64) the throughput-optimal batch of the operators shrank at the finer level in 5 of 6 cases;
+at batches that fit in the finite-element solver's peak memory (3.4--5.8~GiB at its largest batch, 32) both operators
+had a higher throughput than the solver (6--29 samples per second at level 32) in 6 of 6 cases. Half precision changed
+DeepONet's prediction by at most $8.3\times10^{-4}$ but Transolver-FiLM's by $1.4$--$2.2\times10^{-3}$ at level 32,
+and gave non-finite values at level 64.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Status against the minimum bar of the group standard (24 Dec 2026, after rounds V4, PH and BS).}\label{tab:v4}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{p{6.2cm}p{1.4cm}p{6.6cm}}
+\toprule
+Item & Status & Evidence \\
+\midrule
+1 Problem family: varying vs fixed, ranges, sampling & met & Section~\ref{sec:platform} \\
+2 Parameterised MMS family, solver verified first & met & Section~\ref{sec:res-mms} \\
+3 Data-driven resolution study, $L^2$ and Sobolev & met & round V4: independent solves at two levels, $L^2$ and $H^1$ \\
+4 2 training $\times$ 5 inference resolutions & met & round V4: six inference levels against the exact field \\
+5 Decoupling of model size and resolutions & n/a & no resolution-independence claim \\
+6 Data-only, Sobolev, physics-only, hybrid on one backbone & met & round PH: 32 runs, DeepONet and Transolver-FiLM \\
+7 $L^2$, $H^1$, energy, global and local QoIs & met & Section~\ref{sec:no-methods} \\
+8 Full computational cost & met & times of every stage; peak GPU memory (round V4) \\
+9 Optimised baseline on the same hardware & met & Section~\ref{sec:res-fem} \\
+10 Optimise both sides & met & tuned operators and solver; half precision (round V4); training batch 1--16 at equal steps and equal samples (round BS) \\
+11 Batching and memory scaling & met & round V4: batch sweeps of both sides, equal memory budget \\
+12 Validated early stopping & met & round V4: validation-only $H^1$, best checkpoint, patience 20/50/100 \\
+13 Break-even including data generation & met & Section~\ref{sec:cost} \\
+14 ID / interpolation / OOD; V\&V record & met & round V4: strain and wavenumber OOD sets; pre-registrations and release \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\paragraph{Ten times the training data (round VB)} Round VB repeated round V4 with 1,000 instead of 100 training
+samples, solved independently at both training levels, and with three seeds; 8 predictions were registered and 7
+confirmed. Of the 144 models trained on 1,000 samples, one diverged (Transolver-FiLM, $H^1$ loss, steep family B,
+coarser training level, one seed). The larger set at least halved the error at the training level in 143 of 143
+pairs, on the steep families as well (71 of 71, where we had predicted no halving): the median error fell to
+0.17--0.18 of the 100-sample error for DeepONet and to 0.12--0.19 for Transolver-FiLM, which reached 1.8--4.2\%
+against 2.6--7.2\% for DeepONet (Fig.~\ref{fig:vb}). Transolver-FiLM was more accurate than DeepONet in 35 of 35
+pairs with the $H^1$ loss, the $H^1$ loss lowered the $H^1$ error in 71 of 71 pairs, and the error varied by at most
+1.25 times over the three seeds in 37 of 47 configurations. The operator error still exceeded the discretisation
+error: a four times coarser inference mesh doubled the error in only 15 of 143 models (Fig.~\ref{fig:vbres}).
+Measured against the now smaller in-distribution error, larger strains at least doubled the error in 61 of 72 models
+(round V4: 1 of 24) and higher wavenumbers raised it 2.0 to 36 times (round V4: 1.3 to 6.5). Early stopping with a
+patience of 50 epochs stayed within 5\% of the full-budget $H^1$ error in 127 of 143 models (round V4: 46 of 72).
+Training the 1,000-sample models took 199 GPU hours, 0.26--0.49\,h per DeepONet and 2.1--3.0\,h per
+Transolver-FiLM model.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.55\textwidth]{figures/vb_samples.pdf}
+\caption{Round VB: test displacement error at the training level with 1,000 against 100 training samples, for every
+family, architecture, loss, training level and seed (143 pairs); solid line: same error, dashed: half the error.}\label{fig:vb}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/vb_resolution.pdf}
+\caption{Round VB: test displacement error against the inference level (exact field) for the 1,000-sample models with
+the $H^1$ loss, trained at the coarser (dashed) or finer (solid) training level; line: mean of three seeds, band:
+smallest to largest seed; grey lines: training levels.}\label{fig:vbres}
+\end{figure}
+
+\paragraph{Training batch size at an equal budget (round BS)} The standard asks for training batch sizes compared at
+an equal optimisation budget. On classes G (3,200--3,800 degrees of freedom per sample) and E (26,000--31,000), DeepONet and Transolver-FiLM ($H^1$ loss,
+the first 96 training samples, seeds 0 and 1) were trained with batches 1 to 16, once with the number of optimiser
+steps of the default configuration and once with its number of processed samples (400 epochs). With all 72
+models finished, the defaults (DeepONet batch 4, Transolver-FiLM batch 1) are not the
+most accurate at equal steps (Table~\ref{tab:bs}): DeepONet improves up to batch 16 (2.6 and 4.4 times lower error
+than batch 1), Transolver-FiLM is best at batch 4 on G and batch 8 on E (both seeds), so the best batch depends on the class for
+Transolver-FiLM but not for DeepONet. At equal processed samples batch 16 was worse than the default
+in 8 of 8 cases. All runs used the same GPU type (H100) except the two of class G, DeepONet, batch 8, seed 1, which were repeated on
+an A100 after a node failure; on the H100, batch 16 processed 2.2 to 2.4 times more samples per
+second than batch 1 for DeepONet and 2.9 to 6.4 times for Transolver-FiLM; the peak training memory was 10.4~GiB
+(Transolver-FiLM, class E, batch 16). Repeated on A100 GPUs (round BSA, 72 models), the most accurate batch at equal steps was the
+same as on the H100 in 6 of 8 cases and the two batch findings above held in 8 of 8 cases each, but only 58 of the
+72 errors were within 10\% of the H100 run of the same model (ratio 0.83--1.21, median 0.98; 4 of 5 predictions
+confirmed).
+
+\begin{table}[tbp]
+\centering\small
+\caption{Mean test $L^2$ error (\%) at an equal number of optimiser steps (mean of two seeds).}\label{tab:bs}
+\begin{tabular}{llccccc}
+\toprule
+Class & Operator & Batch 1 & 2 & 4 & 8 & 16 \\
+\midrule
+G & DeepONet & 1.33 & 0.89 & 0.67 & 0.56 & 0.51 \\
+G & Transolver-FiLM & 0.31 & 0.22 & 0.21 & 0.22 & 0.22 \\
+E & DeepONet & 1.66 & 0.65 & 0.54 & 0.44 & 0.37 \\
+E & Transolver-FiLM & 0.28 & 0.20 & 0.17 & 0.15 & 0.19 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Physics-informed training and admissible predictions}\label{sec:res-ph}
 
 \paragraph{Physics-informed training on the same backbones} Round PH trained DeepONet and Transolver-FiLM on four
 hand-made classes (B, D, F, G) with the data $L^2$ loss, the $H^1$ loss, the discrete potential energy alone (no
@@ -808,7 +901,7 @@ Mises error fell from 700\% to 96\% (medians) and the strain energy became finit
 Fig.~\ref{fig:ar}). A repair took 0.32~s (median; at most 3.2~s) on a 2.1~GHz Xeon, 1.9\% (at most 22\%) of the
 stored reference solve on the cluster.
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=0.9\textwidth]{figures/ar_inverted.pdf}\\[2mm]
 \includegraphics[width=0.9\textwidth]{figures/ar_sample.pdf}
@@ -838,7 +931,7 @@ four rings where the first repair used two and reached another equilibrium of th
 $1.3\times10^{-3}$ of the largest displacement, the same stress error to three digits), which refuted the prediction
 that both repairs agree everywhere.
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=0.9\textwidth]{figures/ar2_success.pdf}\\[2mm]
 \includegraphics[width=0.85\textwidth]{figures/ar2_sample.pdf}
@@ -867,6 +960,13 @@ solve per Newton iteration and about five iterations from zero, there is little 
 warm start on elliptical domains, comparing four load increments from zero with a single solve from the operator's
 output and restarted GMRES in each Newton iteration; here the cold start itself needs a single load step.
 
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/ws.pdf}
+\caption{Exact solve started from zero (cold) and from the repaired operator prediction (warm), round WS: Newton
+iterations and wall time per test sample.}\label{fig:ws}
+\end{figure}
+
 \paragraph{The same test under the conditions of the PFEM paper (round WS2)} The PFEM paper \cite{pfem2026} reports
 Newton iterations of 4.90 against 1.34 (neo-Hookean beam) and 8.38 against 1.55 (Cook's membrane) from zero and from
 its physics-informed Transolver, with one load step, a tolerance of $10^{-3}$, uniform meshes of $50\times50$ linear and
@@ -882,6 +982,16 @@ from 129 of 160 DeepONet and 61 of 160 Transolver-FiLM predictions. The differen
 the tolerance: on the graded meshes that give our references their accuracy, the operator's errors in the smallest
 corner elements produce large residuals or inverted elements, which uniform meshes do not have. Note that the PFEM
 tolerance is stated as a relative error, ours as a residual relative to $\|f\|$.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/ws2.pdf}
+\caption{Round WS2. Left: residual of Newton's method from zero and from the repaired predictions (median and
+quartiles over 160 test samples). Right: iteration ratio (cold/warm) at three tolerances, with the two hyperelastic
+results of the PFEM paper \cite{pfem2026} at $10^{-3}$.}\label{fig:ws2}
+\end{figure}
+
+\subsection{Correcting and certifying predictions with one Newton step}\label{sec:res-nc}
 
 \paragraph{One Newton step after the operator (round NC)} Round WS used the prediction only as a starting point.
 Round NC asked whether the prediction followed by one Newton step of the reference discretization
@@ -910,6 +1020,14 @@ corrected reaction error (at most two per class), continuing Newton's method wit
 reaction error to at most $2\times10^{-11}$ within 6 to 16 steps in the 6 cases that admitted a damped step; for the
 other 6, all from operators after 5 epochs, no step down to $\alpha=\frac18$ kept $\det F>0$.
 
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/nc_cost_accuracy.pdf}
+\caption{Round NC, CPU DeepONet after 200 epochs: displacement (top) and stress (bottom) error against cost per
+sample for finite-element levels 2--8, the operator alone (dotted) and the operator followed by one damped Newton step
+(square); medians over the 25 test samples of each class, all timed in the same process.}\label{fig:nc}
+\end{figure}
+
 \paragraph{Error estimates for quantities of interest without the reference (round QC)} The same step gives
 goal-oriented estimates \cite{becker2001optimal,chakraborty2021multigoal} for four quantities: the strain energy $W$,
 the reaction resultant $R$, the displacement of a point (pt) and the mean von Mises stress on a disk around the stress
@@ -924,6 +1042,14 @@ predictions were confirmed, but one is weaker than it looks, which we noticed on
 resultant the linearised estimate equals the true error by the identity above ($J'(u_p)\,d=\sum_\mathrm{free}r(u_p)$,
 since $Kd=-r$ at the free degrees of freedom), so its 99.8\% within a factor of 2 is no evidence; on the point
 displacement alone the prediction still holds (86.4\%).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/qc_estimates.pdf}
+\caption{Round QC: estimated against true error of four quantities of interest for 633 predictions; full$^*$ uses
+the Newton step of round NC, H8 an adjoint solved on finite-element level 8 (dashed: equality; dotted: factor of
+2).}\label{fig:qc}
+\end{figure}
 
 \paragraph{Trust or solve with a guarantee (round TS)} The size of the step, $\eta=\|d\|_{L^2}/\|u_p+d\|_{L^2}$, can
 decide each query: deliver the corrected field if $\eta\le\lambda$, otherwise solve with the reference
@@ -941,6 +1067,16 @@ level 2--8 meeting the tolerance, known in hindsight for every sample, cost 0.32
 that level exactly, but the factor of 11 to 14 shows that on these classes the cheap answer to beat is a coarse
 finite-element solve, not the operator.
 
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/ts_cost.pdf}
+\caption{Round TS: mean cost of the certified trust-or-solve policy and of the cheapest finite-element level that
+meets the tolerance (known only in hindsight), both relative to always solving with the reference discretization;
+test classes F, G and H, risk and share of accepted queries on the bars.}\label{fig:ts}
+\end{figure}
+
+\subsection{Training labels: coarse solutions and active learning}\label{sec:res-labels}
+
 \paragraph{Coarse labels for training (round MF)} A graded level-8 solve costs 7 to 36\% of a reference solve on these
 classes, so 100 level-8 labels cost as much as $k=7$ to 36 reference labels. Multi-fidelity operators combine many such
 cheap labels with a few exact ones \cite{lu2022multifidelity,howard2023multifidelity}. The CPU DeepONet of round CE was
@@ -957,6 +1093,23 @@ labels have displacement errors of 0.04--0.25\% and stress errors of 1.2--3.4\%,
 has 4.5 to 49 times larger displacement errors and 15 to 26 times larger stress errors (Fig.~\ref{fig:mflabel}). At
 this data size the operator, not the label, sets the error, and more samples are worth more than more exact ones.
 
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/mf_configs.pdf}
+\caption{Round MF: mean test displacement error of the CPU DeepONet trained on reference labels only (grey), on
+reference labels at the cost of the 100 level-8 labels (blue, $+k$ or $k$) and with the level-8 labels (red:
+pre-training and fine-tuning, MF, or level-8 labels only, L8); mean of two seeds, 25 test samples per class. The stress
+errors (30--58\%) differ little between the configurations (supplementary figure).}\label{fig:mf}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/mf_label_error.pdf}
+\caption{Round MF, post hoc: error of the level-8 labels themselves against the reference (25 test samples per class)
+and test error of the operators trained on the 100 level-8 labels (L8) and on $50+k$ reference labels
+(F50k).}\label{fig:mflabel}
+\end{figure}
+
 \paragraph{Choosing the samples to label (round AL)} Because $\eta$ needs no reference, it can also choose which
 training samples to label: those where the current operator is least trustworthy. For classes B and D--H, the CPU
 DeepONet of round CE started from 10 reference labels drawn at random and acquired four times 10 more from the remaining
@@ -972,7 +1125,7 @@ solve time of the class, or 0.2 to 1.6 times the 40 labels acquired. The random 
 between 40 and 50 labels, so these runs cannot show whether the certificate also wins at equal total cost; round AL2
 answers this.
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=0.92\textwidth]{figures/al_curves.pdf}
 \caption{Round AL: mean test displacement error of the CPU DeepONet against the number of reference labels when the
@@ -997,7 +1150,7 @@ whole pool still wins in four of four. Scoring 20 candidates stayed within 5\% o
 (four predicted). For this operator, whose error stops improving at about 50 labels, the certificate pays; whether it
 pays for an operator that keeps learning from more data remains open.
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=0.92\textwidth]{figures/al2_equal_cost.pdf}
 \caption{Round AL2: mean test displacement error against the number of reference labels for random selection (grey,
@@ -1007,7 +1160,9 @@ cost as the 50-label certificate run (labels plus scoring, single-process timing
 (at 90 labels where equal cost lies beyond).}\label{fig:al2}
 \end{figure}
 
-\paragraph{One operator for many geometries (round GG)} All operators so far were trained for one class. One
+\subsection{One operator for many geometries}\label{sec:res-gg}
+
+\paragraph{Pooled training (round GG)} All operators so far were trained for one class. One
 Transolver-FiLM of the NB size was trained on 60 samples of each of 350 generated classes (21,000 samples, 30 epochs,
 1.7\,h on one A100), with inputs that every class provides: the node coordinates scaled by the size of the domain,
 boundary flags, and six global numbers that condition the FiLM layers (Poisson ratio, load magnitude relative to the
@@ -1027,6 +1182,15 @@ graded corners, at most 5\% of the area) carried 28 to 65\% of the squared $H^1$
 $L^2$ error: an area-weighted $L^2$ loss hardly sees them. A pooled operator needs a gradient term in its loss before
 its strains and stresses can be used.
 
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/gg_errors.pdf}
+\caption{Round GG: displacement (left) and gradient (right) error per class of the pooled Transolver-FiLM on 50 of
+its training classes (seen), on 50 held-out classes without training (zero-shot), after fine-tuning on 100 samples, and
+trained from scratch on the same samples (blue), and of round NB's per-class operators trained on 100 samples, on the
+held-out classes with a result so far (orange).}\label{fig:gg}
+\end{figure}
+
 \paragraph{A gradient term in the pooled loss (round GGH)} Round GGH repeated round GG with the same classes,
 samples, epochs, configuration and fine-tuning budget, adding to the $L^2$ loss the relative $H^1$ error computed with
 the finite-element gradient operators of each mesh; 5 predictions were registered and 4 confirmed. Pretraining took
@@ -1040,30 +1204,7 @@ interim until round NB is complete. On the 9 probe samples solved locally, the m
 Mises stress of the fine-tuned model fell from 6.8\% to 1.1\%, and inverted quadrature points remained in 2 of the 9
 samples (3 and 4 points) against 9 of 9 for round GG (Fig.~\ref{fig:gghmaps}).
 
-\paragraph{Accuracy predicted before training (round AP)} Round AP asked whether an operator's test error can be
-predicted before the operator is trained, from 13 quantities known in advance: the class definition (number of
-parameters, aspect ratio, number of holes, smallest hole radius, load type, largest Poisson ratio, ratio of the
-largest to the smallest load), the pilot check, the reference level and its cost, and three errors of a coarse
-finite-element solve. A ridge regression for the logarithm of the test $L^2$ error was evaluated leave-one-class-out
-on the generated classes of round NB, with jackknife+ intervals \cite{barber2021jackknife}; 5 predictions were
-registered and 2 confirmed. For DeepONet with 1,000 samples (289 classes) the leave-one-out $R^2$ was 0.75 (Spearman
-0.87), against 0.39 for the level-2 finite-element error alone, and the 90\% intervals covered 91\% of the classes
-with a median width of 0.46 decades. For Transolver-FiLM (149 classes) the Spearman correlation was 0.64 ($R^2$ 0.41),
-below the registered 0.7. A learning curve fitted on 100 and 250 samples predicted the 1,000-sample error within a
-factor of 1.5 in only 23\% of the classes; it overestimated the error in 91\% of them, by a median factor of 2.2
-(Fig.~\ref{fig:ap}). Refuted were the Transolver-FiLM correlation, the learning-curve extrapolation and our
-prediction that the full feature set would add less than 0.05 to the $R^2$ of the coarse finite-element error.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/gg_errors.pdf}
-\caption{Round GG: displacement (left) and gradient (right) error per class of the pooled Transolver-FiLM on 50 of
-its training classes (seen), on 50 held-out classes without training (zero-shot), after fine-tuning on 100 samples, and
-trained from scratch on the same samples (blue), and of round NB's per-class operators trained on 100 samples, on the
-held-out classes with a result so far (orange).}\label{fig:gg}
-\end{figure}
-
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/ggh_errors.pdf}
 \caption{Round GGH: displacement (left) and gradient (right) error per class of the pooled Transolver-FiLM trained with
@@ -1081,7 +1222,23 @@ each of three held-out classes; rounds GG and GGH, zero-shot and fine-tuned. Gre
 elements.}\label{fig:gghmaps}
 \end{sidewaysfigure}
 
-\begin{figure}[t]
+\subsection{Accuracy predicted before training}\label{sec:res-ap}
+
+Round AP asked whether an operator's test error can be
+predicted before the operator is trained, from 13 quantities known in advance: the class definition (number of
+parameters, aspect ratio, number of holes, smallest hole radius, load type, largest Poisson ratio, ratio of the
+largest to the smallest load), the pilot check, the reference level and its cost, and three errors of a coarse
+finite-element solve. A ridge regression for the logarithm of the test $L^2$ error was evaluated leave-one-class-out
+on the generated classes of round NB, with jackknife+ intervals \cite{barber2021jackknife}; 5 predictions were
+registered and 2 confirmed. For DeepONet with 1,000 samples (289 classes) the leave-one-out $R^2$ was 0.75 (Spearman
+0.87), against 0.39 for the level-2 finite-element error alone, and the 90\% intervals covered 91\% of the classes
+with a median width of 0.46 decades. For Transolver-FiLM (149 classes) the Spearman correlation was 0.64 ($R^2$ 0.41),
+below the registered 0.7. A learning curve fitted on 100 and 250 samples predicted the 1,000-sample error within a
+factor of 1.5 in only 23\% of the classes; it overestimated the error in 91\% of them, by a median factor of 2.2
+(Fig.~\ref{fig:ap}). Refuted were the Transolver-FiLM correlation, the learning-curve extrapolation and our
+prediction that the full feature set would add less than 0.05 to the $R^2$ of the coarse finite-element error.
+
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/ap_predicted.pdf}
 \caption{Round AP: test displacement error predicted before training (ridge regression on 13 class features,
@@ -1089,216 +1246,6 @@ leave-one-class-out) against the true error for DeepONet (289 classes) and Trans
 samples (left, centre), and the DeepONet error at 1,000 samples extrapolated from 100 and 250 samples (right); dashed:
 equality.}\label{fig:ap}
 \end{figure}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/mf_configs.pdf}
-\caption{Round MF: mean test displacement error of the CPU DeepONet trained on reference labels only (grey), on
-reference labels at the cost of the 100 level-8 labels (blue, $+k$ or $k$) and with the level-8 labels (red:
-pre-training and fine-tuning, MF, or level-8 labels only, L8); mean of two seeds, 25 test samples per class. The stress
-errors (30--58\%) differ little between the configurations (supplementary figure).}\label{fig:mf}
-\end{figure}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/mf_label_error.pdf}
-\caption{Round MF, post hoc: error of the level-8 labels themselves against the reference (25 test samples per class)
-and test error of the operators trained on the 100 level-8 labels (L8) and on $50+k$ reference labels
-(F50k).}\label{fig:mflabel}
-\end{figure}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/nc_cost_accuracy.pdf}
-\caption{Round NC, CPU DeepONet after 200 epochs: displacement (top) and stress (bottom) error against cost per
-sample for finite-element levels 2--8, the operator alone (dotted) and the operator followed by one damped Newton step
-(square); medians over the 25 test samples of each class, all timed in the same process.}\label{fig:nc}
-\end{figure}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/qc_estimates.pdf}
-\caption{Round QC: estimated against true error of four quantities of interest for 633 predictions; full$^*$ uses
-the Newton step of round NC, H8 an adjoint solved on finite-element level 8 (dashed: equality; dotted: factor of
-2).}\label{fig:qc}
-\end{figure}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.8\textwidth]{figures/ts_cost.pdf}
-\caption{Round TS: mean cost of the certified trust-or-solve policy and of the cheapest finite-element level that
-meets the tolerance (known only in hindsight), both relative to always solving with the reference discretization;
-test classes F, G and H, risk and share of accepted queries on the bars.}\label{fig:ts}
-\end{figure}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.95\textwidth]{figures/ws2.pdf}
-\caption{Round WS2. Left: residual of Newton's method from zero and from the repaired predictions (median and
-quartiles over 160 test samples). Right: iteration ratio (cold/warm) at three tolerances, with the two hyperelastic
-results of the PFEM paper \cite{pfem2026} at $10^{-3}$.}\label{fig:ws2}
-\end{figure}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.95\textwidth]{figures/ws.pdf}
-\caption{Exact solve started from zero (cold) and from the repaired operator prediction (warm), round WS: Newton
-iterations and wall time per test sample.}\label{fig:ws}
-\end{figure}
-
-\subsection{Verification against manufactured solutions}\label{sec:res-mms}
-On every platform geometry (12 in 2D, with Mooney-Rivlin and Arruda-Boyce on two of them, and 6 bodies in 3D) a
-smooth and a steep (boundary-layer) family of exact fields with seven or eight (smooth) and ten or eleven (steep) parameters was defined, with body
-forces and tractions computed exactly; 100 training and 20 test samples per family were solved at the class's
-reference level. Two numerical problems found in the first run were fixed and all 44 families rerun: an absolute
-tolerance in the inverse isoparametric mapping that failed on the smallest graded corner elements, and load
-stepping from the undeformed state that occasionally ended on a different discrete equilibrium (the solver now
-starts Newton at full load from the interpolant of the exact field). The first-run scores remain the registered
-result; Table~\ref{tab:mms} gives both.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.55\textwidth]{figures/mms.pdf}
-\caption{Smooth manufactured families in 2D (rerun): finite-element error against the exact field over levels 2--8
-(lines), the reference finite-element solution, and the two operators trained on 100 samples.}\label{fig:mms}
-\end{figure}
-
-\begin{table}[t]
-\centering\small
-\caption{Manufactured-solution comparison: first run (registered) and corrected rerun (post hoc).}\label{tab:mms}
-\begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{lcc}
-\toprule
- & First run & Rerun \\
-\midrule
-Usable families, 2D / 3D & 28 / 12 & 32 / 12 \\
-Excluded samples, 2D / 3D & 817 of 3,840 / 110 of 1,440 & 8 / 2 \\
-Reference vs exact, 2D, rel.\ $L^2$ & $2.5\times10^{-6}$--$1.9\times10^{-4}$ & $7.4\times10^{-6}$--$1.9\times10^{-4}$ \\
-Reference vs exact, 3D, rel.\ $H^1$ & $1.1\times10^{-2}$--$0.30$ & $4.1\times10^{-3}$--$2.8\times10^{-2}$ \\
-Transolver-FiLM vs exact, 2D (median) & 8--69\% (21\%) & 8--33\% (17\%) \\
-DeepONet vs exact, 2D (median) & 17--100\% (29\%) & 17--40\% (27\%) \\
-Transolver-FiLM vs exact, 3D (median) & 10--32\% (11.5\%) & 10--22\% (11\%) \\
-Break-even in 3D, queries & 790--35,000 & 2,900--26,000 \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table}
-
-The refined references are adequate ground truth: the operators' errors measured against them agree with those
-against the exact field in all 128 2D cases (within 5\%) and, after the rerun, in all 48 3D cases (within 10\%). With
-100 samples the operators do not generalise over families with seven to eleven parameters (final training loss about
-1.7\% for Transolver-FiLM and 5\% for DeepONet), whereas on the 24 random platform classes, whose solutions depend
-smoothly on four parameters, Transolver-FiLM reaches 0.12--0.34\%. The platform's own data were checked for the load-path problem: 175 of 175 stored test samples are
-reproduced to $2\times10^{-11}$ with 16 instead of 4 load steps.
-
-\subsection{Assessment against the group standard}\label{sec:res-standard}
-Table~\ref{tab:v4} reports the status of the 14 items of the minimum bar, checked automatically from the stored
-results. Round V4 closed most of the open items with 72 models (DeepONet and Transolver-FiLM, $L^2$ and $H^1$ loss,
-trained at two levels and on both) on six manufactured families, evaluated against the exact field at six levels from
-a quarter to four times the training level and on two out-of-distribution sets; 13 predictions were registered and
-6 confirmed. DeepONet's error was the same at every inference level (24 of 24 models within 10\%), Transolver-FiLM's within 10\% in
-15 of 24. Because the operators' own error on these families (11--39\% at the training level) is far larger than the
-discretisation error, a four times coarser inference mesh did not double the error in any of 48 models (predicted to
-double), and training on both levels was never better than the best single level (0 of 24). The $H^1$ loss lowered
-the $H^1$ error in 36 of 36 pairs. Early stopping on the validation $H^1$ error (patience 50 epochs) stopped by
-epoch 300 in 42 of 72 models but stayed within 5\% of the full-budget error in only 46 of 72; the median stopping epoch
-was 80, 260 and 400 for a patience of 20, 50 and 100. Out of distribution, larger strains raised the error 1.1 to 2.2
-times (at least twice in 1 of 24 models) and higher wavenumbers 1.3 to 6.5 times (at least twice in 12 of 24); the reference
-solver itself stayed within twice its in-distribution error in only 5 of 12 (family, set) cases. On an A100 (classes
-B, C and F, levels 32 and 64) the throughput-optimal batch of the operators shrank at the finer level in 5 of 6 cases;
-at batches that fit in the finite-element solver's peak memory (3.4--5.8~GiB at its largest batch, 32) both operators
-had a higher throughput than the solver (6--29 samples per second at level 32) in 6 of 6 cases. Half precision changed
-DeepONet's prediction by at most $8.3\times10^{-4}$ but Transolver-FiLM's by $1.4$--$2.2\times10^{-3}$ at level 32,
-and gave non-finite values at level 64.
-
-\paragraph{Ten times the training data (round VB)} Round VB repeated round V4 with 1,000 instead of 100 training
-samples, solved independently at both training levels, and with three seeds; 8 predictions were registered and 7
-confirmed. Of the 144 models trained on 1,000 samples, one diverged (Transolver-FiLM, $H^1$ loss, steep family B,
-coarser training level, one seed). The larger set at least halved the error at the training level in 143 of 143
-pairs, on the steep families as well (71 of 71, where we had predicted no halving): the median error fell to
-0.17--0.18 of the 100-sample error for DeepONet and to 0.12--0.19 for Transolver-FiLM, which reached 1.8--4.2\%
-against 2.6--7.2\% for DeepONet (Fig.~\ref{fig:vb}). Transolver-FiLM was more accurate than DeepONet in 35 of 35
-pairs with the $H^1$ loss, the $H^1$ loss lowered the $H^1$ error in 71 of 71 pairs, and the error varied by at most
-1.25 times over the three seeds in 37 of 47 configurations. The operator error still exceeded the discretisation
-error: a four times coarser inference mesh doubled the error in only 15 of 143 models (Fig.~\ref{fig:vbres}).
-Measured against the now smaller in-distribution error, larger strains at least doubled the error in 61 of 72 models
-(round V4: 1 of 24) and higher wavenumbers raised it 2.0 to 36 times (round V4: 1.3 to 6.5). Early stopping with a
-patience of 50 epochs stayed within 5\% of the full-budget $H^1$ error in 127 of 143 models (round V4: 46 of 72).
-Training the 1,000-sample models took 199 GPU hours, 0.26--0.49\,h per DeepONet and 2.1--3.0\,h per
-Transolver-FiLM model.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.55\textwidth]{figures/vb_samples.pdf}
-\caption{Round VB: test displacement error at the training level with 1,000 against 100 training samples, for every
-family, architecture, loss, training level and seed (143 pairs); solid line: same error, dashed: half the error.}\label{fig:vb}
-\end{figure}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/vb_resolution.pdf}
-\caption{Round VB: test displacement error against the inference level (exact field) for the 1,000-sample models with
-the $H^1$ loss, trained at the coarser (dashed) or finer (solid) training level; line: mean of three seeds, band:
-smallest to largest seed; grey lines: training levels.}\label{fig:vbres}
-\end{figure}
-
-\paragraph{Training batch size at an equal budget (round BS)} The standard asks for training batch sizes compared at
-an equal optimisation budget. On classes G (3,200--3,800 degrees of freedom per sample) and E (26,000--31,000), DeepONet and Transolver-FiLM ($H^1$ loss,
-the first 96 training samples, seeds 0 and 1) were trained with batches 1 to 16, once with the number of optimiser
-steps of the default configuration and once with its number of processed samples (400 epochs). With all 72
-models finished, the defaults (DeepONet batch 4, Transolver-FiLM batch 1) are not the
-most accurate at equal steps (Table~\ref{tab:bs}): DeepONet improves up to batch 16 (2.6 and 4.4 times lower error
-than batch 1), Transolver-FiLM is best at batch 4 on G and batch 8 on E (both seeds), so the best batch depends on the class for
-Transolver-FiLM but not for DeepONet. At equal processed samples batch 16 was worse than the default
-in 8 of 8 cases. All runs used the same GPU type (H100) except the two of class G, DeepONet, batch 8, seed 1, which were repeated on
-an A100 after a node failure; on the H100, batch 16 processed 2.2 to 2.4 times more samples per
-second than batch 1 for DeepONet and 2.9 to 6.4 times for Transolver-FiLM; the peak training memory was 10.4~GiB
-(Transolver-FiLM, class E, batch 16). Repeated on A100 GPUs (round BSA, 72 models), the most accurate batch at equal steps was the
-same as on the H100 in 6 of 8 cases and the two batch findings above held in 8 of 8 cases each, but only 58 of the
-72 errors were within 10\% of the H100 run of the same model (ratio 0.83--1.21, median 0.98; 4 of 5 predictions
-confirmed).
-
-\begin{table}[t]
-\centering\small
-\caption{Mean test $L^2$ error (\%) at an equal number of optimiser steps (mean of two seeds).}\label{tab:bs}
-\begin{tabular}{llccccc}
-\toprule
-Class & Operator & Batch 1 & 2 & 4 & 8 & 16 \\
-\midrule
-G & DeepONet & 1.33 & 0.89 & 0.67 & 0.56 & 0.51 \\
-G & Transolver-FiLM & 0.31 & 0.22 & 0.21 & 0.22 & 0.22 \\
-E & DeepONet & 1.66 & 0.65 & 0.54 & 0.44 & 0.37 \\
-E & Transolver-FiLM & 0.28 & 0.20 & 0.17 & 0.15 & 0.19 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{table}[t]
-\centering\small
-\caption{Status against the minimum bar of the group standard (24 Dec 2026, after rounds V4, PH and BS).}\label{tab:v4}
-\begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{p{6.2cm}p{1.4cm}p{6.6cm}}
-\toprule
-Item & Status & Evidence \\
-\midrule
-1 Problem family: varying vs fixed, ranges, sampling & met & Section~\ref{sec:platform} \\
-2 Parameterised MMS family, solver verified first & met & Section~\ref{sec:res-mms} \\
-3 Data-driven resolution study, $L^2$ and Sobolev & met & round V4: independent solves at two levels, $L^2$ and $H^1$ \\
-4 2 training $\times$ 5 inference resolutions & met & round V4: six inference levels against the exact field \\
-5 Decoupling of model size and resolutions & n/a & no resolution-independence claim \\
-6 Data-only, Sobolev, physics-only, hybrid on one backbone & met & round PH: 32 runs, DeepONet and Transolver-FiLM \\
-7 $L^2$, $H^1$, energy, global and local QoIs & met & Section~\ref{sec:no-methods} \\
-8 Full computational cost & met & times of every stage; peak GPU memory (round V4) \\
-9 Optimised baseline on the same hardware & met & Section~\ref{sec:res-fem} \\
-10 Optimise both sides & met & tuned operators and solver; half precision (round V4); training batch 1--16 at equal steps and equal samples (round BS) \\
-11 Batching and memory scaling & met & round V4: batch sweeps of both sides, equal memory budget \\
-12 Validated early stopping & met & round V4: validation-only $H^1$, best checkpoint, patience 20/50/100 \\
-13 Break-even including data generation & met & Section~\ref{sec:cost} \\
-14 ID / interpolation / OOD; V\&V record & met & round V4: strain and wavenumber OOD sets; pre-registrations and release \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table}
 
 %% ============================================================================================
 \section{Discussion}\label{sec:discussion}
@@ -1308,7 +1255,7 @@ improvement: against it, the break-even of the best operators of the first round
 with it lowers DeepONet's break-even 3 to 17 times. At the sizes of operator training data the per-call overhead,
 not the arithmetic, dominates, which favours a direct GPU solver with a reused analysis phase.
 
-\begin{table}[t]
+\begin{table}[tbp]
 \centering\small
 \caption{The rules and recommendations of \cite{mcgreivy2024} for comparing machine-learned solvers with numerical
 methods, and where this study meets them.}\label{tab:fair}
@@ -1377,6 +1324,7 @@ repository; the finite-element data are packed for public release \pending{repos
 
 \appendix
 \section{Pre-registered predictions}\label{app:predictions}
+\setcounter{table}{0}\renewcommand{\theHtable}{app\thetable}
 Table~\ref{tab:pred} summarises the 213 predictions scored so far by study; the full list with the registration
 times is in the supplementary material. \pending{NB operators (6).}
 
@@ -1435,6 +1383,84 @@ Total & 213 & 143 & 66 & 4 \\
 \par\smallskip{\footnotesize $^{*}$ GG1, GG3 and GG4 are interim: they use round NB's per-class results, available for 18 of
 the 50 held-out classes so far; GGH5 uses 46 of the 50.}
 \end{table}
+
+\section{Test samples and predictions of the hand-made classes B--H}\label{app:classes}
+\setcounter{figure}{0}\renewcommand{\theHfigure}{app\thefigure}
+Figures~\ref{fig:samplesB}--\ref{fig:samplesH} show four stored test samples of each of the hand-made classes
+B--H in the layout of Fig.~\ref{fig:samplesA}, and Figs.~\ref{fig:predB}--\ref{fig:predH} the stored predictions of
+the final runs for the median and the worst test sample of Transolver-FiLM in the layout of Fig.~\ref{fig:predA}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/samples_B.pdf}
+\caption{Class B (Cook panel): four stored test samples, ordered by load (layout as in Fig.~\ref{fig:samplesA}).}\label{fig:samplesB}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/samples_C.pdf}
+\caption{Class C (L-bracket): four stored test samples, ordered by load (layout as in Fig.~\ref{fig:samplesA}).}\label{fig:samplesC}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/samples_D.pdf}
+\caption{Class D (two holes): four stored test samples, ordered by load (layout as in Fig.~\ref{fig:samplesA}).}\label{fig:samplesD}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/samples_E.pdf}
+\caption{Class E (square hole): four stored test samples, ordered by load (layout as in Fig.~\ref{fig:samplesA}).}\label{fig:samplesE}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/samples_F.pdf}
+\caption{Class F (notched bar): four stored test samples, ordered by load (layout as in Fig.~\ref{fig:samplesA}).}\label{fig:samplesF}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/samples_G.pdf}
+\caption{Class G (stepped plate): four stored test samples, ordered by load (layout as in Fig.~\ref{fig:samplesA}).}\label{fig:samplesG}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/samples_H.pdf}
+\caption{Class H (cantilever with hole): four stored test samples, ordered by load (layout as in Fig.~\ref{fig:samplesA}).}\label{fig:samplesH}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/pred_B.pdf}
+\caption{Class B (Cook panel): stored predictions of the final runs, median and worst test sample (layout as in Fig.~\ref{fig:predA}).}\label{fig:predB}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/pred_C.pdf}
+\caption{Class C (L-bracket): stored predictions of the final runs, median and worst test sample (layout as in Fig.~\ref{fig:predA}).}\label{fig:predC}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/pred_D.pdf}
+\caption{Class D (two holes): stored predictions of the final runs, median and worst test sample (layout as in Fig.~\ref{fig:predA}).}\label{fig:predD}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/pred_E.pdf}
+\caption{Class E (square hole): stored predictions of the final runs, median and worst test sample (layout as in Fig.~\ref{fig:predA}).}\label{fig:predE}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/pred_F.pdf}
+\caption{Class F (notched bar): stored predictions of the final runs, median and worst test sample (layout as in Fig.~\ref{fig:predA}).}\label{fig:predF}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/pred_G.pdf}
+\caption{Class G (stepped plate): stored predictions of the final runs, median and worst test sample (layout as in Fig.~\ref{fig:predA}).}\label{fig:predG}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/pred_H.pdf}
+\caption{Class H (cantilever with hole): stored predictions of the final runs, median and worst test sample (layout as in Fig.~\ref{fig:predA}).}\label{fig:predH}
+\end{figure}
 
 \clearpage
 
