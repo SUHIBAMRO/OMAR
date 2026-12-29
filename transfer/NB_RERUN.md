@@ -89,5 +89,5 @@ Commands (Omar's OK; each on its own):
    2 minutes (host unreachable): `bkill -r "3735878[42,43,46,47]"` (removes them from LSF without the host).
 3. `[ "$(md5sum nb_job.sh | cut -c1-8)" = "4b40dd9c" ] && bsub -J "nb[42,43,46,47]" -gpu "num=1:mode=exclusive_process" -q BatchGPU -Q "EXCLUDE(3)" -R "select[hname!=makalu83 && hname!=makalu85 && hname!=makalu94 && hname!=makalu95] span[hosts=1] rusage[mem=48000]" -n 4 -W 24:00 -o nb.%J.%I.out -e nb.%J.%I.err < nb_job.sh || echo "STOP: nothing submitted"`
    Dry run (stub bsub, bash -i -H): arguments intact, stdin md5 4b40dd9c; changed nb_job.sh -> STOP.
-4. `bjobs -A -w <new id>` -> NJOBS 4. After they end: step 1 again (expect not done = only the 16 old ones, RERUN LIST none),
+4. `bjobs -A -w <new id>` -> NJOBS 4. DONE 30 Dec 00:05-00:14: killed (EXIT, no -r needed), resubmitted as job 4099339. After they end: step 1 again (expect not done = only the 16 old ones, RERUN LIST none),
    then go.sh fetch.
