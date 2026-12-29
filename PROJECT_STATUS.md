@@ -28281,3 +28281,15 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   The upload approval took ~9 h (session idle meanwhile). Omar attached a file at ~08:52 UTC, but it did not reach the
   container (worker restart; /mnt/user-data/uploads holds only the 28 Dec tarball) -> asked him to send it again.
   GGH should have finished by now (expected end 05:00-07:30 cluster time): next fetch = go.sh status, then go.sh fetch.
+
+### 29 Dec 2026, 09:56 cluster time — GGH FINISHED; NB 167/200
+* (Omar) go.sh status: ggh ok=1 files=1 (GGH 3743403 finished, no longer in bjobs); nb ok=167 of 211 files; 3735878 RUN 19
+  + PEND 6; 3921364 PEND 8 (so 2 of the 10 resubmitted elements already finished: 167+19+6+8 = 200); 3921305 = his
+  desktop session. Other rounds unchanged.
+* nb PRECHECK_FAILED 134 (28 Dec 20:48) -> 177 and Traceback = 177. makalu94 has been excluded on 3735878 since 27 Dec
+  13:45 and on 3921364, so ~43 new precheck failures may come from ANOTHER host (or makalu94 still offered to
+  requeued elements). Harmless for results (exit 3 requeues, EXCLUDE(3) bars the host for that element), but to know:
+  read-only per-host count asked from Omar.
+* NEXT: Omar runs go.sh fetch + cp to ~/0_download, downloads via portal Files, uploads in chat -> local: round_ggh score
+  (GGH5 interim while NB incomplete), round_ggh probe (needs torch CPU: pip install here; not installed yet),
+  round_figures ggh, then paper/report.
