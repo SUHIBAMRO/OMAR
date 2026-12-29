@@ -28374,3 +28374,7 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   4b40dd9c and bhosts must list exactly those 4 hosts. Dry run with stub bsub/bhosts under bash -H: ok / STOP / STOP.
   Names four hosts (centre prefers not) because no other filter is reliable. bench() on rerun writes nothing (all rows
   exist); only X957 DeepONet n=1000 trains.
+* 29 Dec 10:48 cluster time DONE (Omar ran it): nb[182] rerun = job 4023003, BatchGPU, hosts makalu81/96/98/99 only
+  (guards passed: nb_job.sh md5, bhosts listed the 4 hosts). Only X957 DeepONet n=1000 trains. Next (read-only):
+  bjobs -A -w 4023003 (expect NJOBS 1); when it has ended, the step-1 check of transfer/NB_RERUN.md (nb[182] must no longer
+  be listed) and the host in the header of nb.4023003.182.out.

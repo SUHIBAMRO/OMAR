@@ -53,7 +53,7 @@ is taken by units, not by DONE lines: when `bjobs -A` shows no nb job left, ever
 * Element 1's log: nb.3733284.1.out (the first NB submission) ends with "JOB nb 1 DONE" without "rc=" (older script) and
   "Successfully completed." -> elements 1-10, 12-17 ran in job 3733284; nothing is missing.
 
-## Step 2 for nb[182] (needs Omar's OK)
+## Step 2 for nb[182]: SUBMITTED 29 Dec 10:48 as job 4023003 (Omar)
 Only hosts with certainly >= 80 GB: makalu81 (A100 80GB) and makalu96/98/99 (H100 NVL), 7 GPUs. The HPC centre asked
 not to name hosts; this names four, for one job element, because no other filter is reliable. Guards: md5 of nb_job.sh
 and `bhosts` must list exactly these 4 hosts, else "STOP: nothing submitted".
