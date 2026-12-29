@@ -28347,3 +28347,15 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   GGH item after GG; Section 6 "237 ... 160 ... 73" + 5 GGH rows (read back by script: 237 rows = 160/73/4); Section 7
   NB open point 356/174, AP final with the 289 classes of the first fetch. No "Timon". No GGH figure in the report yet.
 * report_agent_rounds_check.py: ggh_claims() (40 numbers) and the NB progress moved to the second fetch: 366/366 agree.
+* CORRECTION (29 Dec): X957 IS a size outlier. Measured test-mesh size 15,583 nodes = 2nd largest of 363 NB classes;
+  the only larger one (X104, 17,979) ran on an A100 80GB; the largest that finished DeepONet n=1000 on a 40 GB card had
+  14,781 nodes (X213); X738 (15,358) finished on an L40S 48 GB. The earlier line "not a size problem (69 level-32
+  classes...)" judged from the reference level only and was wrong. The rerun of nb[182] needs a > 40 GB card.
+  Only X646 (task 84) of the unfinished classes could be as large (predicted 8,700-16,500 nodes from the level-8 FEM size).
+* NB RERUN PREPARED: transfer/NB_RERUN.md. Step 1 (read-only, one line, tested on an isolated tree incl. a truncated
+  file -> CORRUPT; runs under bash -H): lists per finished element the missing units, corrupt files and the RERUN LIST;
+  plus `lshosts -gpu` for the GPU model of every host. Step 2 (Omar's OK): bsub of the RERUN LIST with nb_job.sh (md5
+  4b40dd9c guard), makalu85/94/95 and the 40 GB hosts excluded by name. GPU models seen by NB: A100 80GB PCIe 152,
+  A100-SXM4-40GB 84, L40S 51, H100 NVL 34, A100-PCIE-40GB 28, A100-SXM4-80GB 12, A40 8.
+* NEXT for Omar: step 1 now (both commands, read-only), later bash ~/go.sh status; when NB ends: fetch, NB score, GG and
+  GGH final re-score, rerun of the missing units.
