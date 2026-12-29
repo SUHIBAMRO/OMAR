@@ -28293,3 +28293,13 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
 * NEXT: Omar runs go.sh fetch + cp to ~/0_download, downloads via portal Files, uploads in chat -> local: round_ggh score
   (GGH5 interim while NB incomplete), round_ggh probe (needs torch CPU: pip install here; not installed yet),
   round_figures ggh, then paper/report.
+* 29 Dec 10:02 (Omar, read-only) nb precheck failures per host: makalu94 134 ("AssertionError: no CUDA device", all
+  before the 27 Dec 13:45 exclusion) and makalu95 43 ("OSError: libGLU.so.1: cannot open shared object file" = gmsh
+  cannot load there; same as round W on 20 Dec and vb[4] on 24 Dec; makalu95 = H100 NVL). Harmless: exit 3 requeues the
+  element and EXCLUDE(3) bars makalu95 for it, so each of the 14 still pending elements can bounce there at most once.
+  Decision: no bmod of running arrays. RULE EXTENDED: every new bsub/bmod of a job that imports gmsh excludes makalu85,
+  makalu94 AND makalu95 (select[hname!=makalu85 && hname!=makalu94 && hname!=makalu95]).
+* Also 1 line "torch.OutOfMemoryError: CUDA out of memory" (A100 40 GB, 39.47 GiB in use) in an nb .err WITHOUT a
+  matching Traceback line (Traceback 177 = precheck 134 + 43) and go.sh FAILED=0 -> not a failed unit in round_nb.gpu
+  (that would log FAILED + a traceback). Asked Omar for a read-only locate command; after the fetch check locally that
+  every finished class has its bench JSON and all units, and the bench rows of that element.
