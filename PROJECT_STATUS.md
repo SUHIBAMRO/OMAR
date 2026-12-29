@@ -28393,3 +28393,4 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   recorded (extra). If the 10 waiting elements get GPUs as ours free up (first after ~2 h), NB ends ~12-16 h after
   10:50, i.e. around midnight to early morning of 30 Dec (cluster time); later if the queue is busy. X957 rerun: ~0.5 h
   once it starts.
+* 29 Dec (Omar asked): the two GGH figures added to the report (rev 232) after the Section 4 list, before the AP figure: figures/ggh/errors_l2_h1.png (blob 725c89cb-de20) and maps_von_mises.png (blob 3213a5b8-63fd), captions as in the paper.
