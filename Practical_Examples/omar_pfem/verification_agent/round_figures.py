@@ -9,6 +9,7 @@
     python -m omar_pfem.verification_agent.round_figures al2                    # 27 Dec (round_agent3_figures)
     python -m omar_pfem.verification_agent.round_figures ggh                    # 27 Dec (round_agent3_figures)
     python -m omar_pfem.verification_agent.round_figures vb                     # 29 Dec (round_vb_figures)
+    python -m omar_pfem.verification_agent.round_figures nb                     # 30 Dec (round_nb_figures, operators)
     python -m omar_pfem.verification_agent.round_figures all
 
 Output: figures/<round>/<name>.png (150 dpi) and .pdf. Nothing is recomputed except where a docstring says so.
@@ -387,6 +388,9 @@ def main(argv):
     if what == "vb":                                                      # 29 Dec: round VB (round_vb_figures)
         from omar_pfem.verification_agent import round_vb_figures as RVB
         RVB.main()
+    if what == "nb":                                                      # 30 Dec: round NB operators (round_nb_figures)
+        from omar_pfem.verification_agent import round_nb_figures as RNB
+        RNB.main()
 
 
 if __name__ == "__main__":
