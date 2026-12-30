@@ -28836,6 +28836,8 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
     superseded solve is shown; files closed (no ResourceWarnings). Only the 7 GPU-log PNGs changed. Email: GPU did not
     converge on C3 at level 24; wall-clock sizing labelled as chosen after the score (93/93 numbers). WORK_QUEUE item 5:
     "test of the early CPU slow-down (cause unknown)" instead of "CPU-noise fix".
+  - 30 Dec 21:50 UTC: Omar PAUSED the 10-minute reminder loop ("stop the reminders until I tell you"); the pending
+    reminder was deleted, none is armed. Do NOT re-arm it until Omar asks.
   - NEXT: verifier round 3 on this last delta (round_ls_figures.gpu_logs, the 7 GPU PNGs, two email sentences).
     Tester's non-blocking notes still open: audit_numbers exits 0 on a failed check; concl.numbers matches numbers as
     substrings ("76" in "1,176"); levels 4-64, 1e-4, 10^5 and N^1.3 in sec:res-ls not pinned to the prereg;
