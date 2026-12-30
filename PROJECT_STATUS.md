@@ -28666,3 +28666,38 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
     - WORK_QUEUE.md: ordered items tagged [auto] / [Omar];
     - CLAUDE.md: short "Autopilot" section.
   - The scheduled task itself is NOT created yet: it waits for Omar's OK and his choice of how often it runs.
+- 30 Dec 2026: CONTINUOUS WORK LOOP running (Omar: every 10 minutes, without asking him, around the clock).
+  - A chain of one-shot reminders (send_later), each re-armed for 10 minutes later; exactly one is pending at a time;
+    it stops when Omar says stop, at the latest on 29 Jan 2027. The steps are in AUTOPILOT.md, "Continuous loop in the
+    working session".
+  - Each wake: read the dashboard's stored check (data/users/<id>/check; still empty, nobody has opened the page), then
+    either wait for a running review-team agent or take the next WORK_QUEUE item (S and R items in turn).
+- 30 Dec 2026: INTERFACES RESEARCH R1-R4 done (verification_agent/interfaces_research.md, primary sources read):
+  - R1 FE agents (FEABench, FeaGPT, constrained FEniCS); R2 verification standards (ASME VVUQ, grid convergence index);
+    R3 model and simulation cards; R4 WCAG 2.2 (5 Oct 2023; 2.5.8 target size 24 px, 2.4.11 focus not obscured) and the
+    UK Government chart checklist (no colour-only legends; a text alternative right after each chart).
+  - They added sprint items S10-S19 to WORK_QUEUE.md.
+- 30 Dec 2026: INTERFACES S1 DONE, the first full review-team round (commit 19718d40).
+  - Reviewer: 16 defects. Fixer A (app) and fixer B (dashboard) fixed them. Testers: app and dashboard; the app tester
+    found 2 more (nu = 0.49 gave no warning; a memory file cut at a line ending got through the build), both fixed.
+  - Verifier: 15 of 16 CONFIRMED with its own scripts; the 16th (the viewer's stored check) cannot be observed from here,
+    so INTERFACES.md now only says what the data-artifact type documents.
+  - Main changes:
+    - agent_app_data.py: no NameError; guards (5 levels for each of the 5,000 classes, 4,082 round NB classes); both
+      files written to temporary names, then renamed; memory.json and reference.json rebuild byte-identical
+      (27767075..., ea00cd87...).
+    - corner_table.json: 858 rows, every 5 degrees from 5 to 360, double roots added (clamped/clamped 360 = 0.5;
+      symmetry/symmetry 270 = 1/3 and 360 = 1/2); all 162 old rows kept, only those 6 (null before) changed. The
+      verifier re-derived all 858 rows from its own Williams determinant. No memory class has such a corner (checked
+      at the centre of every class and at 105,000 sampled parameter points).
+    - App: strict tool validation (one error listing every problem), 180 degrees with one condition is not a corner,
+      nu >= 0.49 warns, plain decimals only, results cleared for an unknown class, RULES match knowledge.py and
+      geometry2d, aria-valuetext / aria-live / hidden table, conversation counter, lambda slider from 0.02.
+    - test_chat.js asserts and exits 1: 10 reversions and 16 mutations each make it fail.
+    - Dashboard: data tables under the memory, learning and break-even charts; FiLM colour on the break-even chart;
+      break-even sentence with the upper bounds, as in the paper; values shown as in the paper (0.070).
+    - dashboard_data.py reads the numbers from main.tex (abstract, body, conclusions, Appendix A); 15 changes to a copy
+      of the paper each make it exit 1. The 5 CSVs are unchanged.
+  - Artifacts updated: app v 1798646581-e418 (index.html, corner_table.json); dashboard document files/index.html v4.
+  - NOT tested here: the real Claude call in "In words", a real screen reader, the dashboard inside the real viewer.
+

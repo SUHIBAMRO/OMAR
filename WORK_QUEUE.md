@@ -13,11 +13,12 @@ Scope: the dashboard, the Ask the agent app and its "In words" chat mode only. T
 the review team, update the artifact, commit and push. When the list is done, review again from the top; when nothing
 useful is left, say so and do nothing.
 
-- [ ] S1 Review team over all interface code and pages (dashboard_data.py, agent_app_data.py, agent_core.js, both
-      index.html, tests); fix what the verifier confirms.
+- [x] S1 (done 30 Dec, commit 19718d40) Review team over all interface code and pages (dashboard_data.py,
+      agent_app_data.py, agent_core.js, both index.html, tests); fix what the verifier confirms.
 - [ ] S2 Chat: answer in the language the engineer writes in (Arabic included); keep numbers and level names exact.
 - [ ] S3 Chat: harden the tools: unknown edge words, angles outside 0-360, nu far from 0.3/0.45, missing fields, a
-      second decide_level call; a test for each in test_chat.js.
+      second decide_level call; a test for each in test_chat.js. (All but the second decide_level call were done and
+      tested in S1.)
 - [ ] S4 App: states when something fails (memory.json does not load, slow network, sample refused) and keyboard use
       (focus order, visible focus, Enter in the class box); test.
 - [ ] S5 App: phone layout at 360-400 px and dark colours, looked at in the checker.
@@ -29,7 +30,8 @@ useful is left, say so and do nothing.
 - [ ] S10 "What Claude understood" panel in the In words mode (features, quantity, target, corner look-ups, assumptions;
       button to edit them in By features). Source: R1 (FEABench; Upadhyay and Reinhart 2026).
 - [ ] S11 Validator in decide_level (out-of-range or inconsistent features go back to Claude once with the reason;
-      warning for Poisson's ratio > 0.49). Source: R1 (Upadhyay and Reinhart 2026).
+      warning for Poisson's ratio > 0.49). Source: R1 (Upadhyay and Reinhart 2026). (Validation, one error listing all
+      problems, and the nu >= 0.49 warning were done in S1; left: limit Claude to one retry and test it.)
 - [ ] S13 From memory: convergence view (measured error vs unknowns, log-log; observed order between levels; agent's
       prediction beside it). Source: R2 (ASME VVUQ introduction; NASA NPARC).
 - [ ] S14 ASME terms used consistently (code verification, solution verification, discretization error, reference
