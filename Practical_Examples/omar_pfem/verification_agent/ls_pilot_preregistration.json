@@ -1,0 +1,64 @@
+{
+ "round": "LS pilot (large-scale study, 3D, finite elements only)",
+ "frozen_utc": "2026-12-30T00:22:45Z",
+ "frozen_before": "any LS pilot result: no level of the pilot ladder has been solved on the cluster; locally only the linear probe of C5 (ls_probe_C5_grooved_shaft.json) and the nonlinear C5 timings at levels 8 and 12 (ls_nonlinear_timing_local.jsonl) exist; no mesh-to-mesh difference of any body has been computed. The local dry run of round_ls (levels <= 8) is run AFTER this file is frozen.",
+ "design": {
+  "bodies": "the six Z3 bodies (no_zoo3d.CLASSES3D), one sample each at the large-load corner (every parameter at its upper bound, Poisson's ratio at its lower bound)",
+  "ladder": [
+   4,
+   6,
+   8,
+   12,
+   16,
+   24,
+   32,
+   48,
+   64
+  ],
+  "grading": "g = 2.5 toward the singular edges found by general3d (C3, C5, C6); C2, C4 and the extruded T1 uniform",
+  "cpu_solver": "Newton with smoothed-aggregation AMG (rigid-body modes) preconditioned CG, inexact forcing min(1e-2, |R|/|R0|), tolerance |R| <= 1e-10 |R0|, load steps 1, 2, 4, 8, 16 (ls_solver)",
+  "gpu_solver": "Newton with cuDSS and analysis reuse (fem_fast3d.newton), tangent in element chunks; must agree with the CPU solution to 1e-6 (relative, full DOF vector)",
+  "difference": "relative L2 difference of level m to level n on the quadrature of the finer mesh (ls_compare); the platform criterion d(n/2, n) <= 1e-4",
+  "budget": "one LSF job per body, 22 h of solving (LS_HOURS), memory limit LS_MEM_GB below the job's rusage; a level is not started when the predicted time (t ~ N^1.2 from the previous level) or memory (growth above the baseline x N, x 1.15) exceeds what is left"
+ },
+ "hypotheses_and_predictions": {
+  "LSP1_newton_amg_converges": {
+   "statement": "Newton-AMG converges on all six bodies at every level attempted",
+   "prediction": true
+  },
+  "LSP2_cg_iterations": {
+   "statement": "no Newton step needs more than 100 CG iterations (AMG stays effective)",
+   "prediction": true
+  },
+  "LSP3_million": {
+   "statement": "at least four of the six bodies are solved at >= 1,000,000 unknowns",
+   "prediction": true
+  },
+  "LSP4_gpu_million": {
+   "statement": "the GPU direct solve fits and agrees at >= 1,000,000 unknowns for at least three bodies",
+   "prediction": false,
+   "reason": "fill of a 3D sparse direct factorisation grows like N^(4/3); at 52,569 unknowns the CPU factor had fill 26, which extrapolates to tens of GB at 1,000,000"
+  },
+  "LSP5_gpu_agrees": {
+   "statement": "every GPU solution that finishes agrees with the CPU one to 1e-6",
+   "prediction": true
+  },
+  "LSP6_smooth_pass": {
+   "statement": "C2 and C4 (no singular edges) reach d(n/2, n) <= 1e-4 within the ladder",
+   "prediction": true
+  },
+  "LSP7_bolt_fails": {
+   "statement": "C6 (clamped bolt hole, graded singular edges) does NOT reach d(n/2, n) <= 1e-4 within the ladder",
+   "prediction": true
+  },
+  "LSP8_time_exponent": {
+   "statement": "the CPU Newton time grows at most like N^1.3 (least-squares exponent over the levels with >= 100,000 unknowns, pooled over bodies)",
+   "prediction": true
+  },
+  "LSP9_memory": {
+   "statement": "peak memory at the largest level of each body is at most 30 kB per unknown",
+   "prediction": true
+  }
+ },
+ "what_follows": "the levels that pass d(n/2, n) <= 1e-4 (or, where none passes, the finest level with its measured d) and the measured time per sample at that level fix the size of the LS data set (samples per body), pre-registered separately before any LS data are generated"
+}
