@@ -25,7 +25,10 @@ useful is left, say so and do nothing.
       second decide_level call; a test for each in test_chat.js. (All but the second decide_level call were done and
       tested in S1.)
 - [ ] S4 App: states when something fails (memory.json does not load, slow network, sample refused) and keyboard use
-      (focus order, visible focus, Enter in the class box); test.
+      (focus order, visible focus, Enter in the class box); test. Found by the S10 tester: after New conversation
+      during a running answer, Ask stays disabled until the old Claude call returns (a hung call blocks the new
+      conversation), and Ctrl+Enter in that window is ignored without a word; at 360-400 px the two result tables of
+      the page are cut at the right inside their scroll box (check that the scroll is visible).
 - [ ] S5 App: phone layout at 360-400 px and dark colours, looked at in the checker.
 - [ ] S6 Dashboard: read data/users/<id>/check and runs every iteration; fix any fault the page reports.
 - [ ] S7 Dashboard: wording pass for a reader outside the project (plain words, every number with its unit and base).
