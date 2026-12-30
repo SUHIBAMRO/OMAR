@@ -27,6 +27,28 @@ useful is left, say so and do nothing.
       PASS/FAIL line each.
 - [ ] S9 INTERFACES.md matches the pages and tests exactly.
 
+Research (Omar, 30 Dec: "keep searching the internet, research and other agents; find updates and improvements, add them,
+keep it world-class and organised"). One R item per iteration, alternating with the S items.
+
+Rules for the research:
+- Use the built-in web search (no paid services) with generic queries, never Omar's name, project or data.
+- Write every finding with its source link and date into `verification_agent/interfaces_research.md`.
+- Turn a finding into a new S item only if it clearly helps a reader of these pages, and cite the source.
+- Build it only through the review team. Never copy another product's look or text.
+
+- [ ] R1 LLM agents for finite-element and simulation work (papers and tools, 2024-2026): what they show the user, and
+      how they explain their decisions and their limits.
+- [ ] R2 Solution verification standards and how they are reported: ASME V&V 10/20, grid convergence index, Richardson
+      extrapolation. Does the app need a convergence or uncertainty view?
+- [ ] R3 Model cards and datasheets for surrogate models and neural operators: what the dashboard should state about
+      the training data, the validity range and the failure cases.
+- [ ] R4 Accessibility and data-visualisation standards (WCAG 2.2, colour-blind-safe palettes, tables beside charts):
+      an audit of both pages.
+- [ ] R5 Chat-with-tools patterns: showing the tool calls and their results in the chat, and citing the tool output in
+      the answer. Should the "In words" mode show its tool calls?
+- [ ] R6 When R1-R5 are done: search again for anything new each day (new papers, tools, standards), and add only what
+      passes the rules above.
+
 ## Next
 
 1. `[auto]` **Review team on the agent interfaces.** Covers `dashboard_data.py`, `agent_app_data.py`,
