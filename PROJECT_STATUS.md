@@ -28729,3 +28729,9 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
     shinychat tool cards, LangChain tool-call states. Result: the In words mode should show one collapsed card per tool
     call with running / finished / error states and an "Edit in By features" button: S10, the next build item.
 
+* 30 Dec 20:58 cluster time (Omar, go.sh status): bjobs only 3921305 RUN 1 (his desktop session) -> the LS pilot jobs
+  4100175 and 4100244 are finished, earlier than the 07:00-08:00 worst case. ls: ok=7 files=8, FAILED 0, Traceback 0
+  (8 files = 4100175[1..6] + 4100244[1,5]; the 8th without "ok" is the killed ghost 4100175[5]). nb: ok 197 -> 201,
+  files 212 -> 216 = job 4099339 (nb[42,43,46,47]) finished; FAILED 1 / Traceback 178 / PRECHECK_FAILED 177 unchanged ->
+  no new failure, NB complete. Disk 19T free of 51T. NEXT: Omar: bash ~/go.sh ls -> cp ~/ls_latest.tar.gz ~/0_download/
+  -> download -> upload here; then md5, round_ls score, round_figures ls, paper/report/email/dashboard.
