@@ -164,8 +164,24 @@ def error_maps(B):
         plt.close(fig)
 
 
+def _logx(ax):
+    """Log x axis with the same tick rule as _loglog."""
+    from matplotlib.ticker import LogFormatterSciNotation, LogLocator, NullFormatter
+    ax.set_xscale("log")
+    ax.xaxis.set_major_locator(LogLocator(base=10, subs=(1.0, 2.0, 5.0)))
+    ax.xaxis.set_major_formatter(LogFormatterSciNotation(labelOnlyBase=False))
+    ax.xaxis.set_minor_formatter(NullFormatter())
+
+
 def _loglog(ax):
+    """Log-log axes; majors at 1, 2 and 5 times powers of ten, minor ticks unlabelled (a short x range had crowded
+    minor labels in the dry run)."""
+    from matplotlib.ticker import LogFormatterSciNotation, LogLocator, NullFormatter
     ax.set_xscale("log"); ax.set_yscale("log")
+    for a in (ax.xaxis, ax.yaxis):
+        a.set_major_locator(LogLocator(base=10, subs=(1.0, 2.0, 5.0)))
+        a.set_major_formatter(LogFormatterSciNotation(labelOnlyBase=False))
+        a.set_minor_formatter(NullFormatter())
 
 
 def convergence(B):
@@ -192,15 +208,17 @@ def convergence(B):
         axs[2].plot(*zip(*ex), "o-", color=COL["C4_hollow_sphere_pressure"], ms=4, label="exact error e(n)")
     if est:
         axs[2].plot(*zip(*est), "s--", color="k", ms=4, mfc="white", label="estimate d(n, 2n)")
-    axs[2].legend(fontsize=7)
     for ax, t in zip(axs, ("d(n/2, n): the platform's reference criterion", "d(previous level, n)",
                            "C4: the estimate d(n, 2n) and the exact error of level n")):
         _loglog(ax)
         ax.axhline(1e-4, color="k", ls="--", lw=0.8)
-        ax.text(ax.get_xlim()[0] * 1.1 if ax.get_xlim()[0] > 0 else 1, 1.15e-4, "1e-4", fontsize=7)
+        lo, hi = ax.get_ylim(); ax.set_ylim(min(lo, 5e-5), hi)                    # the criterion line is always shown
+        ax.text(0.98, 1.15e-4, "criterion 1e-4", fontsize=7, ha="right", va="bottom", transform=ax.get_yaxis_transform())
         ax.set_xlabel("unknowns of level n" if ax is axs[2] else "unknowns of the finer level n")
         ax.set_ylabel("relative L2 error" if ax is axs[2] else "relative L2 difference"); ax.set_title(t, fontsize=9)
-    axs[0].legend(fontsize=7)
+    h, l = axs[0].get_legend_handles_labels()                                  # body legend below the panels: never on a curve
+    fig.legend(h, l, loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=max(len(l), 1), fontsize=8, frameon=False)
+    axs[2].legend(fontsize=7, loc="upper right")
     _save(fig, RND, "ls_convergence")
     plt.close(fig)
 
@@ -232,14 +250,16 @@ def time_memory(B):
             ax.plot([a for a, _, _ in g], [s for _, s, _ in g], "s--", color=COL[b], ms=4, mfc="white", label=f"{SHORT[b]} GPU")
             gi = [(a, s / i) for a, s, i in g if i > 0]
             if gi:
-                ax2.plot([a for a, _ in gi], [s for _, s in gi], "s--", color=COL[b], ms=4, mfc="white")
+                ax2.plot([a for a, _ in gi], [s for _, s in gi], "s--", color=COL[b], ms=4, mfc="white", label=f"{SHORT[b]} GPU")
     a = _fit(allx, ally)
     for A, t in ((ax, "solve time (Newton, all load steps)"), (ax2, "time per Newton iteration")):
         _loglog(A)
         A.set_xlabel("unknowns"); A.set_ylabel("seconds"); A.set_title(t, fontsize=9)
     if a is not None:
-        ax.text(0.03, 0.95, f"CPU: t ~ N^{a:.2f} (fit over levels >= 100,000 unknowns)", transform=ax.transAxes, fontsize=8, va="top")
-    ax.legend(fontsize=6, ncol=2)
+        ax.text(0.97, 0.03, f"CPU: t ~ N^{a:.2f} (fit over levels >= 100,000 unknowns)", transform=ax.transAxes, fontsize=8,
+                ha="right", va="bottom")
+    for A in (ax, ax2):                                                         # legend below the axes: never on a curve
+        A.legend(fontsize=7, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.16), frameon=False)
     _save(fig, RND, "ls_time")
     _save(fig2, RND, "ls_time_per_newton")
     plt.close(fig); plt.close(fig2)
@@ -263,11 +283,11 @@ def time_memory(B):
         if sp:
             axs[0].plot(*zip(*sp), "o-", color=COL[b], ms=4, label=SHORT[b])
         axs[1].plot([r["n_dof"] for r in R], [max(r["cpu"]["krylov_iters"]) for r in R], "o-", color=COL[b], ms=4, label=SHORT[b])
-    axs[0].set_xscale("log"); axs[0].axhline(1, color="k", lw=0.8)
+    _logx(axs[0]); axs[0].axhline(1, color="k", lw=0.8)
     axs[0].set_xlabel("unknowns"); axs[0].set_ylabel("CPU time / GPU time"); axs[0].set_title("GPU speed-up (whole solve)", fontsize=9)
-    axs[1].set_xscale("log"); axs[1].set_xlabel("unknowns"); axs[1].set_ylabel("CG iterations")
+    _logx(axs[1]); axs[1].set_xlabel("unknowns"); axs[1].set_ylabel("CG iterations")
     axs[1].set_title("largest CG iteration count of a Newton step (AMG)", fontsize=9)
-    axs[1].legend(fontsize=7)
+    axs[1].legend(fontsize=7, loc="best")
     _save(fig, RND, "ls_speedup_cg")
     plt.close(fig)
 

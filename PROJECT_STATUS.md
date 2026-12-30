@@ -28583,3 +28583,13 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
 * NEXT: LS pilot ends ~07:00-08:00 cluster time 31 Dec -> Omar: bash ~/go.sh ls -> ~/ls_latest.tar.gz -> 0_download -> upload;
   then round_ls score + round_figures ls (fix crowded minor ticks / legend over the 1e-4 label), paper \pending{large-scale study},
   report, and (if Omar waits) one paragraph in the email.
+* 30 Dec ~14:30 UTC DECISION (Omar): the email waits for the LS pilot results (31 Dec); then one LS paragraph is added
+  (point 7) and the report PDF re-exported.
+* round_ls_figures.py (figures only, LS-specific): log axes with majors at 1/2/5 x 10^k and unlabelled minors (crowded
+  labels fixed), "criterion 1e-4" label at the right end, the body legend below the convergence panels, the time legends
+  below the axes, the fit text in the lower-right corner, GPU lines labelled in ls_time_per_newton, log-x ticks for the
+  speed-up/CG panels. Tested in an isolated copy on the partial fetch-3 ls_runs through `round_figures ls` (rc 0, 13 figure
+  files); ls_convergence, ls_speedup_cg, ls_time, ls_time_per_newton looked at.
+  TO DISCUSS AT SCORING: in the partial data the CPU time per Newton iteration DROPS at the finest stored level of C3 and C4
+  (C3 ~63 -> ~25 s, C4 ~130 -> ~58 s per iteration), so the CPU fit t ~ N^1.01 over >= 100,000 unknowns is not trustworthy;
+  check node/host and load-step data (LSP8) before writing any CPU scaling number.
