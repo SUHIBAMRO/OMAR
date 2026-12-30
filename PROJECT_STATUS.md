@@ -28458,3 +28458,7 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
 * 30 Dec 10:53 cluster time (Omar, with his OK): `ls_setup.sh install` -> 5 files copied, go.sh replaced (old kept as
   ~/go.sh.before_ls), pyamg 5.4.0 (pre-installed), precheck on makalu54 (cluster env): CPU-AMG vs PARDISO 5.8e-14 OK; ls_job.sh
   md5 f9cdafaf. NEXT: Omar's OK -> bsub line of transfer/LS_PILOT.md step 3 (ls[1-6], 200 GB, 1 GPU, -W 24:00).
+* 30 Dec 10:57 cluster time (Omar, with his OK): LS PILOT SUBMITTED, md5 guard passed: job 4100175 = ls[1-6] (BatchGPU, 1 GPU
+  exclusive, 200 GB, -n 8, -W 24:00, makalu85/94/95 excluded). Logs ls.4100175.<i>.out/err in ~/OMAR_z/Practical_Examples;
+  results ls_runs/pilot. Monitor: `bash ~/go.sh status` (ls line); at the end `bash ~/go.sh ls` -> ~/ls_latest.tar.gz.
+  NB job 4099339 (nb[42,43,46,47], submitted 00:14) status asked for at the same time.
