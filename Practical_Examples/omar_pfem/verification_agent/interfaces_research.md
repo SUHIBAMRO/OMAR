@@ -243,3 +243,75 @@ The paper makes 16 recommendations. Those relevant here:
   - Show the range of each of the eight features over the 5,000 classes, computed from memory.json.
   - Show a clear warning when a problem lies outside them; the app already counts classes per value.
   - Sources: Jakeman et al. 2025 (recommendation 2); Mitchell et al. 2019 (out-of-scope uses).
+
+## R4: Accessibility and data-visualisation standards (read 30 Dec 2026)
+
+### What's New in WCAG 2.2
+
+W3C WAI, "What's New in WCAG 2.2," page updated 5 Oct 2023.
+https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/
+
+- WCAG 2.2 "was published as a 'W3C Recommendation' web standard on 5 October 2023."
+- It adds 9 success criteria, among them 2.4.11 Focus Not Obscured (Minimum) (AA), 2.5.7 Dragging Movements (AA) and
+  2.5.8 Target Size (Minimum) (AA).
+- "4.1.1 Parsing is obsolete and removed from WCAG 2.2."
+- 2.4.11: "When a user interface component receives keyboard focus, the component is not entirely hidden due to
+  author-created content."
+
+### Understanding 2.5.8 Target Size (Minimum)
+
+W3C WAI, "Understanding Success Criterion 2.5.8: Target Size (Minimum)," updated 16 Nov 2026.
+https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+
+- "The size of the target for pointer inputs is at least 24 by 24 CSS pixels, except when" one of these applies:
+  - spacing (a 24 px circle around each small target meets no other);
+  - an equivalent control exists;
+  - the target is inline in text;
+  - the size is set by the user agent;
+  - the presentation is essential.
+
+### Charts: a checklist
+
+UK Government Analysis Function, "Charts: a checklist," 2 May 2023.
+https://analysisfunction.civilservice.gov.uk/policy-store/charts-a-checklist/
+
+Legends and colour:
+- Legends that rely on colour alone fail WCAG 1.4.1 Use of Colour.
+- "Avoid legends – label lines directly."
+- "Only use colours that have the required level contrast with the background."
+
+Text alternatives:
+- "Provide a text alternative": it "may be a data table, a text description of the message the chart is presenting, or
+  both."
+- It should come "immediately after the chart itself."
+- A description starts with the chart type ("a line chart showing ...").
+
+Publishing:
+- Titles and sources go in the body text.
+- Every chart has a title stating the data and its scope.
+- Data downloads are provided for each chart.
+
+### Meaning for us
+
+Already met:
+- data tables for every chart on the dashboard (S1 round);
+- the app's corrected errors in a hidden table;
+- buttons at least 44 px high in the app.
+
+Open, by the checklist:
+- The dashboard's memory chart tells its three agents apart by colour alone, and the predictions chart by colour per
+  segment. → S17.
+- Not every chart is followed by a sentence that states its message. → S18.
+- Small targets (details summaries, links in text, the range-slider thumbs, the tooltip dots) and focus that a sticky
+  element could hide are unchecked against 2.5.8 and 2.4.11. → S19.
+
+## New S items from R4
+
+- S17: the memory chart (and any other chart where colour alone separates series) also uses marker shape or direct
+  labels, with the legend showing the shapes. Source: UK Charts checklist (legends relying on colour alone fail WCAG
+  1.4.1).
+- S18: one sentence right after each chart that states its message, starting with the chart type, and with numbers
+  taken from the data only. Source: UK Charts checklist (text alternative immediately after the chart).
+- S19: target size and focus. Every pointer target on both pages is at least 24 by 24 CSS pixels or meets the spacing
+  exception, and focused elements are never hidden. Measure in Chromium at 1200 and 400 px. Source: WCAG 2.2, 2.5.8
+  and 2.4.11.

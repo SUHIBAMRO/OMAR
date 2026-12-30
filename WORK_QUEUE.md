@@ -38,6 +38,11 @@ useful is left, say so and do nothing.
       uncertainty, caveats; every number asserted). Source: R3 (Mitchell 2019; SMRS 2025; Jakeman et al. 2025).
 - [ ] S16 App: "Application domain of the memory" panel (feature ranges over the 5,000 classes; warning outside them).
       Source: R3 (Jakeman et al. 2025, rec. 2).
+- [ ] S17 Charts: series told apart by shape or direct labels, not colour alone (memory chart first). Source: R4 (UK
+      Charts checklist; WCAG 1.4.1).
+- [ ] S18 One sentence after each chart stating its message (chart type first; numbers from the data). Source: R4.
+- [ ] S19 Target size >= 24x24 CSS px or spacing exception, focus never hidden, measured at 1200 and 400 px. Source: R4
+      (WCAG 2.2: 2.5.8, 2.4.11).
 - [ ] S12 Dashboard sentence: reference-checked accuracy and a published miss rate, against the run-success checks of
       FE agents (FeaGPT, FEABench); wording checked by the verifier. Source: R1.
 
@@ -56,7 +61,7 @@ Rules for the research:
       extrapolation. Does the app need a convergence or uncertainty view?
 - [x] R3 (done 30 Dec, interfaces_research.md) Model cards and datasheets for surrogate models and neural operators: what the dashboard should state about
       the training data, the validity range and the failure cases.
-- [ ] R4 Accessibility and data-visualisation standards (WCAG 2.2, colour-blind-safe palettes, tables beside charts):
+- [x] R4 (done 30 Dec, interfaces_research.md) Accessibility and data-visualisation standards (WCAG 2.2, colour-blind-safe palettes, tables beside charts):
       an audit of both pages.
 - [ ] R5 Chat-with-tools patterns: showing the tool calls and their results in the chat, and citing the tool output in
       the answer. Should the "In words" mode show its tool calls?
