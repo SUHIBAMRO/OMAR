@@ -43,10 +43,20 @@ const check = (ok, what, got) => { if (!ok) fails.push(what + (got === undefined
       const T = Object.fromEntries(opts.tools.map((t) => [t.name, t]));
       const R0 = msgs[0].content, q = msgs[msgs.length - 1].content, rec = {n: msgs.length, first: R0.slice(0, 40), q,
         lang: R0.includes('Answer in the language the engineer writes in'),
-        latest: R0.includes("The answer's language is the language of the engineer's latest message, judged by its sentences, not by its technical terms."),
-        nums: R0.includes("Copy every number from the tool results or from the engineer's message with the digits 0-9; do not round it or change its digits."),
+        latest: R0.includes("The answer's language is the language of the engineer's latest message, judged by its sentences, not by its technical terms;"),
+        nums: R0.includes("Copy every number from the tool results or from the engineer's message with the digits 0-9 and a decimal point, also when the engineer used other digits or a decimal comma (such as ٠٫٣ or 0,3, written 0.3); do not round it or change its value."),
+        any: R0.includes('1. The engineer may write in any language'),
+        fallback: R0.includes("if that message has no full sentence, use the language of its other words (not technical terms, names or numbers); if it has none, use the language of their latest earlier message that has such words, or English if there is none."),
+        askLang: R0.includes('Ask any question of your own in the same language.'),
+        percent: R0.indexOf("Give targets and errors in percent, as the tool results do (target_percent, the corrected errors in percent), not as fractions; an engineer's target given as a fraction is converted (0.005 is 0.5%).") > R0.indexOf('5. Answer'),
+        stricter: R0.includes('else the nearest stricter one (0.001 if theirs is stricter than all three), and say so.'),
+        // the length rule exactly as written, with all six items, and no other sentence limit anywhere in the rules: the rules
+        // (without the engineer's words) contain the word "sentence" exactly 4 times (latest message judged by its sentences;
+        // no full sentence; at most six short sentences; warnings in one sentence)
+        six: R0.includes("Answer in plain text, no markdown, in at most six short sentences: the level the agent chose; why (the nearest classes and the corrected errors against the target, from the tool result); the target you used, if it differs from the engineer's; any assumption you made; all warnings and notes in the results in one sentence (rare features, unreliable neighbours, a clamped value, a Poisson's ratio far from the table's); and the agent's record for this quantity and target, from the result.") &&
+          (R0.split('\n\nThe engineer says:\n')[0].match(/sentence/gi) || []).length === 4,
         level: R0.includes('Give the level as the tool returned it, translating only the words (level, finer than) and never the number.'),
-        other: R0.includes('Quote no other number.'),
+        other: R0.includes('Quote no other number; counts (two corners, three nearest classes) may be written as words.'),
         // the rules must not contradict themselves: no older wording that allows only tool numbers or a word-count majority
         conflict: R0.includes('Quote only numbers that the tools returned') || R0.includes('most of the words')};
       window.__calls.push(rec);
@@ -218,7 +228,7 @@ const check = (ok, what, got) => { if (!ok) fails.push(what + (got === undefined
   // S2: the answer comes in the engineer's language; direction and lang follow the share of right-to-left words
   check(after.lang === true, 'the rules ask Claude to answer in the language the engineer writes in', after.lang);
   check(after.latest === true, "the rules: the answer's language is that of the engineer's latest message, judged by its sentences", after.latest);
-  check(after.nums === true, 'the rules: copy every number with the digits 0-9, do not round it or change its digits', after.nums);
+  check(after.nums === true, 'the rules: copy every number with the digits 0-9 and a decimal point (also from other digits or a decimal comma), do not round it or change its value', after.nums);
   check(after.level === true, 'the rules: give the level as the tool returned it, translating only the words', after.level);
   const bubbles = () => p.evaluate(() => [...document.querySelectorAll('#chat .msg')].map((m) => ({cls: m.className, dir: m.dir,
     lang: m.getAttribute('lang'), rtl: m.matches(':dir(rtl)'), text: m.textContent,
@@ -266,9 +276,16 @@ const check = (ok, what, got) => { if (!ok) fails.push(what + (got === undefined
   check(h.partial.threw === false && h.partial.text === '' && h.partial.dir === 'auto' && h.partial.lang === null, '(h) onText({}) without text: no exception, an empty bubble', h.partial);
   check(ah.cls === 'msg bot' && ah.text === 'The agent chose level 8.', '(h) the final answer still arrives after onText({})', ah);
   check(h.other === true && h.conflict === false, 'the rules say to quote no other number and keep no contradicting older wording', h);
+  check(h.any && h.fallback && h.askLang && h.percent && h.stricter && h.six, 'the rules cover any language, a message without sentences (its own words first), the language of a question, percent (fractions converted), a target stricter than all three, and six listed sentences', h);
   const qi = await question('לוח מלבני עם חור עגול, קבוע משמאל ונמשך מימין', 16);
   check(qi.dir === 'rtl' && qi.lang === '' && qi.rtl, '(i) a Hebrew question: right to left, lang "" (unknown)', qi);
-  await ask('ANSLONG question', 17);
+  const qj = await question('ایک مستطیل پلیٹ جس میں ایک گول سوراخ ہے', 17);
+  check(qj.dir === 'rtl' && qj.lang === '' && qj.rtl, '(j) an Urdu question: right to left, lang "" (unknown, not ar)', qj);
+  const qk = await question('صفيحة مستطيلة فيها ثقب دائري לוח', 18);
+  check(qk.dir === 'rtl' && qk.lang === '' && qk.rtl, '(k) Arabic with one Hebrew word: right to left, lang "" (not every word is Arabic)', qk);
+  const ql = await question('بڑا سوراخ ہے', 19);
+  check(ql.dir === 'rtl' && ql.lang === '' && ql.rtl, '(l) Urdu with only Urdu-specific letters (ڑ ہ ے): right to left, lang ""', ql);
+  await ask('ANSLONG question', 20);
   const sc = await p.evaluate(() => { const c = document.getElementById('chat'); return {top: c.scrollTop, client: c.clientHeight, height: c.scrollHeight}; });
   check(sc.height > sc.client && sc.top + sc.client >= sc.height - 1, 'after a long final answer the chat is scrolled to its end', sc);
 

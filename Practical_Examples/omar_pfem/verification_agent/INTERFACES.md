@@ -74,15 +74,28 @@ private claude.ai artifacts owned by Omar. Nobody else can open them unless he s
     9.97418245481); the level is still decided from the unrounded values;
   - the rules sent to Claude ask for the answer in the language of the engineer's latest message (judged by its
     sentences, not its technical terms), every number copied with the digits 0-9 and not rounded, and the level as the
-    tool returned it, with only its words translated; they say to quote no other number and keep no older wording that
-    contradicts this;
+    tool returned it, with only its words translated. The test also checks that:
+    - rule 1 says the engineer may write in any language;
+    - a message without a full sentence is judged by its own other words first, then by the latest earlier message
+      that has such words, then English;
+    - Claude's own questions are in the same language;
+    - numbers are copied with the digits 0-9 and a decimal point (also from Arabic-Indic digits or a decimal comma),
+      not rounded;
+    - targets and errors are given in percent, and a target given as a fraction is converted (0.005 is 0.5%);
+    - a target stricter than all three becomes 0.001;
+    - no other number is quoted (counts may be words);
+    - the answer has at most six short sentences, with the six items listed word for word, and the rules contain no
+      other sentence limit;
+    - the two older wordings that contradicted these ("quote only numbers that the tools returned" and a word-count
+      majority) are gone;
   - each chat message's direction and `lang` follow the share of its words written in a right-to-left script (Arabic,
     Hebrew, Syriac, Thaana): at least half gives `dir="rtl"`, otherwise `dir="ltr"`, no words `dir="auto"`. A
     right-to-left message in Arabic script without Persian or Urdu letters gets `lang="ar"`, any other right-to-left
     message `lang=""` (unknown), a left-to-right one no `lang`. Cases: an Arabic question and answer; Arabic text that
     starts with `rel_L2`, with a class name (`B_nh_cook`) or with a digit; an Arabic question with a few English
     technical words; exactly half Arabic words; a mostly English sentence with one Arabic word (left to right); a
-    Persian question and a Hebrew question (`lang=""`); Arabic partial text followed by an English answer or an English error (left to right,
+    Persian question, two Urdu questions (one with only Urdu-specific letters), a Hebrew question, and Arabic with
+    one Hebrew word (`lang=""`); Arabic partial text followed by an English answer or an English error (left to right,
     `lang` removed); streamed text that has no `text` field (no error, an empty bubble, the answer still arrives);
   - after a long final answer the chat is scrolled to its end;
   - the answer's 3 px bar sits at the start of the line: on the left of a left-to-right answer, on the right of a
@@ -92,6 +105,10 @@ private claude.ai artifacts owned by Omar. Nobody else can open them unless he s
   declared as English (it inherits the page's `lang="en"`). Hebrew text, and Persian or Urdu text that contains one of
   their own letters (پ چ ژ گ ک ی ٹ ڈ ڑ ں ھ ہ ے), is declared unknown (`lang=""`), not as its own language; a short
   Persian or Urdu text without any of these letters is declared Arabic.
+- Known limits of the rule checks in test_chat.js (they read the rules' text, not Claude's answers):
+  - the length check counts the English word "sentence" in the rules, so a limit worded otherwise (lines, words, a
+    paragraph, another language) or placed outside the rules (a tool description) would not be caught;
+  - the check for the older contradicting wordings is case-sensitive and looks for those exact phrases.
 - Other known limits of the direction rule (found by the verifier; none affects the agent's decision):
   - Arabic in which half or more of the words are Latin names (for example a list of class names) is shown left to
     right; a short sentence, or the start of a streamed answer, can therefore flip.

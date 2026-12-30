@@ -28714,4 +28714,18 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
     test_core.js unchanged (4998/4998, 60000/60000, 60/60, 720/720, NBK2 2412/48984).
   - Open points of the rules are queued as S2b in WORK_QUEUE.md. NOT tested here: a real Arabic answer from Claude, a
     screen reader switching voice.
+- 30 Dec 2026: INTERFACES S2b DONE (chat rules, open points of the S2 verifier) and RESEARCH R5 DONE.
+  - Rule 5 now: a message without a full sentence is judged by its own other words first (an Arabic note gets an Arabic
+    answer), then by the latest earlier message, then English; Claude's own questions in the same language; numbers with
+    digits 0-9 and a decimal point (also from Arabic-Indic digits or a decimal comma); targets and errors in percent, a
+    fraction converted (0.005 is 0.5%); counts may be words; at most six short sentences with the six items listed.
+    Rule 2: a target stricter than all three becomes 0.001.
+  - Tests: every rule sentence checked word for word inside its rule; Urdu-only letters, mixed Arabic/Hebrew; the
+    length rule and no other sentence limit. Reviewer 10 findings (1 important: the first fallback sent Arabic notes to
+    English); verifier ALL CONFIRMED after one more round; 25 + 12 mutants each fail the test. Only the RULES text
+    changed in the page (everything outside it identical to the previous commit). Known limits of the rule checks are
+    in INTERFACES.md.
+  - R5 (interfaces_research.md): Amershi et al. CHI 2019 (18 guidelines; G9 correction, G11 explanation), Posit
+    shinychat tool cards, LangChain tool-call states. Result: the In words mode should show one collapsed card per tool
+    call with running / finished / error states and an "Edit in By features" button: S10, the next build item.
 

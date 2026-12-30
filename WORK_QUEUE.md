@@ -17,7 +17,7 @@ useful is left, say so and do nothing.
       agent_app_data.py, agent_core.js, both index.html, tests); fix what the verifier confirms.
 - [x] S2 (done 30 Dec) Chat: answer in the language the engineer writes in (Arabic included); keep numbers and level
       names exact.
-- [ ] S2b Chat rules, open points from the S2 verifier: fallback language when the latest message has no sentences;
+- [x] S2b (done 30 Dec) Chat rules, open points from the S2 verifier: fallback language when the latest message has no sentences;
       language of a clarifying question; targets quoted as percent (target_percent) not as fractions; number words and
       Arabic-Indic digits; "five short sentences" against six required items. Tests: an Urdu case and a mixed
       Hebrew/Arabic case; rule 1's "any language" sentence.
