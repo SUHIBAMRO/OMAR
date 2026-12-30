@@ -72,6 +72,18 @@ td.n,th.n{text-align:right}
 .msg.me{background:var(--bg);border:1px solid var(--line);justify-self:end;max-width:90%}
 .msg.bot{background:var(--bg);border-inline-start:3px solid var(--cobalt)}
 .msg.sys{font-size:13px;color:var(--mute)}
+.tool{font-size:13px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:6px 10px}
+.tool[data-state=error]{border-color:var(--bad)}
+.tool summary{font-size:13px;color:var(--ink);overflow-wrap:anywhere}
+.tool summary b{font-weight:600}
+.tool[data-state=error] summary b{color:var(--bad)}
+.tool table{margin-top:6px;font-size:13px;font-variant-numeric:normal}
+.tool th,.tool td{white-space:normal;overflow-wrap:anywhere;padding:3px 6px;vertical-align:top}
+.tool td.k{overflow-wrap:normal;color:var(--mute)}
+.tool td.k.long{overflow-wrap:anywhere}
+.tool td.v{white-space:pre-line}
+.tool .btn{margin-top:6px;font-size:13px;padding:4px 10px;min-height:32px}
+.tool summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 textarea{width:100%;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);resize:vertical}
 .btn.primary{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
 .btn:disabled{opacity:.55;cursor:default}
@@ -102,7 +114,7 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
       <label for="say">Describe the problem</label>
       <textarea id="say" rows="4" dir="auto" placeholder="A plate three times as long as it is high, clamped on the left edge and pulled on the right, with one circular hole. I need the stress within 1%."></textarea>
       <div class="seg"><button type="button" class="btn primary" id="send">Ask</button><button type="button" class="btn" id="clear">New conversation</button></div>
-      <p class="note">Claude turns your words into the features below and explains the answer, in the language you write in; the level itself comes from the agent's rule, never from Claude. It runs on your own Claude account.</p>
+      <p class="note">Claude turns your words into the features below and explains the answer, in the language you write in. Each look-up and decision it asks for is shown as a card you can open; the level itself comes from the agent's rule, never from Claude. It runs on your own Claude account.</p>
     </div>
 
     <div id="cls-box" hidden>
@@ -488,10 +500,88 @@ Steps:
   };
   function bubble(cls, text) { const d = document.createElement('div'); d.className = 'msg ' + cls; setText(d, text); $('chat').appendChild(d); $('chat').scrollTop = $('chat').scrollHeight; return d; }
 
+  // ---------- one card per tool call: what Claude asked the tools and what they returned ----------
+  // Collapsed to one line (state, tool, short result); opened, a table of the inputs and the result, never raw JSON.
+  // After the agent's decision, a button puts that call's values back into the form in the By features mode.
+  const TOOL_NAME = {corner_exponent: 'Corner look-up', decide_level: "Agent's decision"};
+  const STATE = {running: 'Running', finished: 'Done', error: 'Rejected'};
+  const FORM_IDS = ['f-ch', 'f-ph', 'f-ov', 'f-ns', 'f-sy', 'f-be', 'f-lm', 'f-as', 'q', 't'];
+  // list items one per line (the value cell keeps line breaks), an object's fields as name: value on one line
+  const fmtVal = (v) => (v === null || v === undefined ? '—' : Array.isArray(v) ? (v.length ? v.map(fmtVal).join('\n') : '—')
+    : typeof v === 'object' ? Object.entries(v).map(([k, x]) => `${k}: ${fmtVal(x)}`).join('; ') : String(v));
+  // a text longer than n characters is cut after its last whole word within n, and … marks the cut
+  const cut = (t, n) => (t.length <= n ? t : t.slice(0, n + 1).replace(/\s+\S*$/, '').slice(0, n) + '…');
+  function callLine(name, inp, res) {
+    if (name === 'corner_exponent') {
+      const asked = `${fmtVal(inp.angle_deg)}°, ${fmtVal(inp.edge_a)}/${fmtVal(inp.edge_b)}`;
+      if (!res) return asked;
+      return `${res.angle_deg_used}°, ${inp.edge_a}/${inp.edge_b} → ` + (res.exponent !== null ? 'exponent ' + res.exponent
+        : res.note === 'not a corner' ? 'not a corner' : 'no singular exponent below 2');
+    }
+    if (name === 'decide_level') return res ? `${res.quantity} within ${res.target_percent}% → ${res.level_chosen_by_agent}`
+      : `${fmtVal(inp.qoi)}, target ${fmtVal(inp.target)}`;
+    return '';
+  }
+  // a name such as classes_in_memory_with_this_value breaks after an underscore (<wbr>) rather than inside a word
+  const breaksAtUnderscores = (el, s) => s.split('_').forEach((w, i, all) => {
+    el.append(w + (i < all.length - 1 ? '_' : '')); if (i < all.length - 1) el.appendChild(document.createElement('wbr'));
+  });
+  function toolCard(name, inp, before) {
+    const wrap = document.createElement('div'), d = document.createElement('details'), s = document.createElement('summary'),
+      tbl = document.createElement('table');
+    wrap.className = 'tool'; wrap.dir = 'ltr'; d.append(s, tbl); wrap.appendChild(d);
+    $('chat').insertBefore(wrap, before);
+    const rows = (title, obj) => {
+      const out = [], h = document.createElement('tr'), th = document.createElement('th');
+      th.colSpan = 2; th.textContent = title; h.appendChild(th); out.push(h);
+      for (const [k, v] of Object.entries(obj)) {
+        const tr = document.createElement('tr'), a = document.createElement('td'), b = document.createElement('td');
+        // a field name breaks only after an underscore (<wbr>), never inside a word; a run of more than 24 characters
+        // without an underscore may break anywhere, so that the card never gets wider than the chat
+        a.className = k.split('_').some((w) => w.length > 24) ? 'k long' : 'k'; breaksAtUnderscores(a, k);
+        b.className = 'v'; breaksAtUnderscores(b, fmtVal(v)); tr.append(a, b); out.push(tr);
+      }
+      return out;
+    };
+    const set = (state, line, result) => {
+      wrap.dataset.state = state;
+      const st = document.createElement('b'); st.textContent = STATE[state];
+      s.replaceChildren(st, ` · ${TOOL_NAME[name] || name}: ${line}`);
+      tbl.replaceChildren(...rows('Asked', inp), ...(result ? rows(state === 'error' ? 'Error' : 'Returned', result) : []));
+    };
+    // the card's own code failed: the card says so (once); what the tool returns or throws is not affected
+    const broken = (e) => {
+      if (wrap.querySelector('p.note')) return;
+      const n = document.createElement('p'); n.className = 'note';
+      n.textContent = `This card could not be drawn in full (${e && e.message ? e.message : e}); the tool call itself is not affected.`;
+      wrap.appendChild(n);
+    };
+    try { set('running', callLine(name, inp, null), null); } catch (e) { broken(e); }
+    return {
+      done(res) {
+        set('finished', callLine(name, inp, res), res);
+        if (name === 'decide_level') {
+          const saved = FORM_IDS.map((id) => [id, $(id).value]), btn = document.createElement('button');
+          btn.type = 'button'; btn.className = 'btn'; btn.textContent = 'Open in By features';
+          btn.setAttribute('aria-label', 'Open in By features: ' + callLine(name, inp, res));
+          btn.disabled = busy;                                       // usable once the answer is complete (see ask)
+          btn.addEventListener('click', () => { for (const [id, v] of saved) $(id).value = v; setMode('new'); $('f-ch').focus(); });
+          wrap.appendChild(btn);
+        }
+      },
+      fail(e) {
+        const msg = String(e && e.message ? e.message : e);
+        set('error', cut(msg.replace(/^(corner_exponent|decide_level): /, ''), 160), {message: msg});   // the card already names the tool
+      },
+      broken
+    };
+  }
+
   async function ask() {
     const q = $('say').value.trim();
     if (!q || busy || !ix) return;
     busy = true; $('send').disabled = true;
+    for (const x of $('chat').querySelectorAll('.tool button')) x.disabled = true;   // no card changes the form while an answer runs
     bubble('me', q); $('say').value = '';
     const out = bubble('bot', 'Thinking…'), my = convo;          // my: the conversation this question belongs to
     try {
@@ -502,7 +592,15 @@ Steps:
       const msgs = [...history, {role: 'user', content: q}];
       msgs[0] = {role: 'user', content: RULES + '\n\nThe engineer says:\n' + msgs[0].content};
       // the tools of a conversation that has since been cleared must not change the page
-      const tools = TOOLS.map((t) => ({...t, execute: (inp) => { if (my !== convo) throw new Error('the engineer started a new conversation; this one is closed'); return t.execute(inp); }}));
+      const tools = TOOLS.map((t) => ({...t, execute: (inp) => {
+        if (my !== convo) throw new Error('the engineer started a new conversation; this one is closed');
+        // the card's code runs apart from the tool's: if it fails, the card says so and the tool's result or error is unchanged
+        let card = null;
+        const draw = (f) => { try { f(); } catch (ce) { try { if (card) card.broken(ce); } catch (_) { /* the card cannot say more */ } } };
+        draw(() => { card = toolCard(t.name, inp && typeof inp === 'object' ? inp : {input: inp}, out); });   // shown above the answer
+        try { const r = t.execute(inp); draw(() => card && card.done(r)); return r; } catch (e) { draw(() => card && card.fail(e)); throw e; }
+        finally { draw(() => { $('chat').scrollTop = $('chat').scrollHeight; }); }      // the newest card and "Thinking…" in view
+      }}));
       const res = await sample(msgs, {tools, modelTier: 'default', cache: false, onText: ({text}) => { setText(out, text); $('chat').scrollTop = $('chat').scrollHeight; }});
       if (my !== convo) return;                                    // an answer of an old conversation: not shown, not kept
       setText(out, res.text || '(no answer)'); $('chat').scrollTop = $('chat').scrollHeight;   // the end of a long answer in view
@@ -511,7 +609,7 @@ Steps:
       if (my !== convo) return;
       out.className = 'msg sys';
       setText(out, e && e.code === 'not_granted' ? 'Permission to ask Claude was not given.' : e && e.code === 'rate_limited' ? 'Too many questions just now; try again in a minute.' : 'The question could not be answered (' + (e && e.message ? e.message : 'unknown error') + ').');
-    } finally { busy = false; $('send').disabled = false; }
+    } finally { busy = false; $('send').disabled = false; for (const x of $('chat').querySelectorAll('.tool button')) x.disabled = false; }
   }
 
   let recAll = null, recGrid = {};

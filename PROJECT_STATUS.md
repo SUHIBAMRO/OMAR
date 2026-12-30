@@ -28737,3 +28737,13 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   -> download -> upload here; then md5, round_ls score, round_figures ls, paper/report/email/dashboard.
 * 30 Dec 20:59 cluster time (Omar, go.sh ls): "49 level files, 48 surfaces, 8 job logs"; ~/ls_latest.tar.gz 27,057,346 bytes,
   md5 1cbf75a1c15df88e2b2f36820c89577f. NEXT: cp to ~/0_download/, download, upload; check size + md5 + gzip here.
+- 30 Dec 2026: INTERFACES S10 DONE (tool-call cards in the In words chat, R5 design: Amershi G11, shinychat, LangChain).
+  - One card per tool call between the question and the answer: state (Done / Rejected, red), tool, one-line result;
+    opened: a table of every input and the whole result or the full message, no raw JSON, list items one per line, names
+    break only at underscores. Accepted decision cards: "Open in By features" restores that call's ten values and level
+    (disabled while an answer runs, aria-label names the decision). Chat scrolls after each card. Card code is isolated:
+    tools return and throw exactly as before (verified on 35 inputs, page state identical with and without cards).
+  - Review team: reviewer 0 important / 5 minor / 7 nits, fixer, tester (360/400/1200 px, light and dark, keyboard,
+    New conversation during an answer), verifier three rounds -> ALL CONFIRMED; 43 mutants each fail test_chat.js.
+    RULES, TOOLS, agent_core.js and the data files unchanged.
+

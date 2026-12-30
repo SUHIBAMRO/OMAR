@@ -35,10 +35,14 @@ useful is left, say so and do nothing.
 - [ ] S8 Tests in one command: a script that runs dashboard_data.py, test_core.js and test_chat.js and prints one
       PASS/FAIL line each.
 - [ ] S9 INTERFACES.md matches the pages and tests exactly.
-- [ ] S10 "What Claude understood": one collapsed card per tool call in the chat (corner look-up or decision, a
+- [x] S10 (done 30 Dec) "What Claude understood": one collapsed card per tool call in the chat (corner look-up or decision, a
       one-line summary, states running / finished / error, expand for an inputs-and-result table, no raw JSON), and a
       button "Edit in By features" that fills the form. Sources: R1 (FEABench; Upadhyay and Reinhart 2026); R5
       (Amershi et al. CHI 2019 G9, G11; Posit shinychat tool UI; LangChain tool-calling states).
+      Built: one card per tool call between the question and the answer (Done or Rejected; the running state is
+      never visible because the tools run synchronously), a table of inputs and the whole result, the button is called
+      "Open in By features" (disabled while an answer runs). Reviewer 12 findings, fixer, tester, verifier ALL CONFIRMED
+      after three rounds (43 mutants each fail).
 - [ ] S11 Validator in decide_level (out-of-range or inconsistent features go back to Claude once with the reason;
       warning for Poisson's ratio > 0.49). Source: R1 (Upadhyay and Reinhart 2026). (Validation, one error listing all
       problems, and the nu >= 0.49 warning were done in S1; left: limit Claude to one retry and test it.)

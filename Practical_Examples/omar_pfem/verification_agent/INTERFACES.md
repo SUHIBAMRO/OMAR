@@ -7,7 +7,7 @@ private claude.ai artifacts owned by Omar. Nobody else can open them unless he s
 |---|---|---|---|
 | Dashboard | https://claude.ai/artifact/3D6Qhhxbt274qUgzgd1jPv | All 243 pre-registered predictions by study; round NB's choice of mesh level from memory; round NB's operator learning curves, break-even numbers and 11 predictions; a von Mises error map; the running large-scale pilot | `dashboard/index.html`, data from `dashboard_data.py` |
 | Ask the agent: by features or from memory | https://claude.ai/artifact/9Sz7CfgnpLwTYCQaad4Jdt | The coarsest mesh level the agent trusts for a problem and a target error, with its nearest classes, corrected errors per level, its round NB record and, for a class from memory, whether the choice was right | `agent_app/index.html`, `agent_app/agent_core.js`, data from `agent_app_data.py` |
-| Ask the agent: in words | the same page, mode "In words" | Claude turns a description into the eight features (corner exponents come from a table) and explains the answer. The level always comes from `agent_core.js` | `agent_app/index.html`, `agent_app/corner_table.json` |
+| Ask the agent: in words | the same page, mode "In words" | Claude turns a description into the eight features (corner exponents come from a table) and explains the answer; every tool call is shown as a card you can open. The level always comes from `agent_core.js` | `agent_app/index.html`, `agent_app/corner_table.json` |
 
 ## How the numbers get there
 
@@ -98,6 +98,30 @@ private claude.ai artifacts owned by Omar. Nobody else can open them unless he s
     one Hebrew word (`lang=""`); Arabic partial text followed by an English answer or an English error (left to right,
     `lang` removed); streamed text that has no `text` field (no error, an empty bubble, the answer still arrives);
   - after a long final answer the chat is scrolled to its end;
+  - each tool call Claude makes shows as a card between the question and the answer (in the plate scenario two corner
+    look-ups and one decision per turn; turn 2 then makes one more decision, which changes all ten form fields).
+    Collapsed, the card shows the state (Done or Rejected), the tool and a one-line result: "Corner look-up: 90°,
+    clamped/free → exponent 0.7112", or "Agent's decision: rel_L2 within 0.3% → level 8". Only an opened card shows its
+    table: the inputs as asked and the result as returned, with no raw JSON in any card (the tool's error message is
+    shown as the tool wrote it). List items (nearest classes, notes, rare features) stand on their own lines; a field
+    name breaks only at its underscores (`n_stress_singular` has two break points, and in every opened card no part between
+    underscores is split), but one with more than 24 characters
+    in a row without an underscore may break anywhere, so the chat gets no wider; an input that is not an object is
+    shown as `input`. A rejected call gets a card whose border and state word have the page's red (`--bad`), one for
+    each rejected call; its one-line result is the tool's message without the tool name, cut after a whole word and
+    marked "…" when it is longer than 160 characters, and the table has the full message. The tools return and throw
+    exactly what they did without the cards: the results have the same keys, and the error keeps its tool prefix. If the
+    card's own code fails, the card shows a note and the tool's result or error is unchanged. Only an accepted decision
+    card has the button "Open in By features"; its accessible name names the decision ("Open in By features: rel_L2
+    within 0.3% → level 8"). The button puts that call's values back into the form, switches to By features and moves
+    the focus to the first field: all ten of turn 1's values, and level 8, after turn 2's last decision changed every
+    one of them. These buttons are disabled while an answer is running (an earlier card's button and the new one) and
+    enabled when it is complete. After each card, the chat scrolls to its end, so the newest card and "Thinking…" stay
+    in view. A tool call of a cleared conversation adds no card. A turn of eleven calls (both tools, valid and rejected,
+    an input that is not an object, a warning, a clamped value) checks every card: its table equals every input and
+    the whole result (or the full message), the chat is at its end after it, and each accepted decision's button reads
+    "Open in By features" with a name that gives that decision's quantity, target and level; it ends with a decision at
+    rel_L2 0.3%, the state the From memory checks after it are written for;
   - the answer's 3 px bar sits at the start of the line: on the left of a left-to-right answer, on the right of a
     right-to-left one;
   - the page throws no errors.

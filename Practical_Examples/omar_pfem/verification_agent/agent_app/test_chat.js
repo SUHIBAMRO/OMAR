@@ -30,12 +30,17 @@ const check = (ok, what, got) => { if (!ok) fails.push(what + (got === undefined
     const attempt = (fn) => { try { return {threw: false, value: fn()}; } catch (e) { return {threw: true, msg: String(e && e.message)}; } };
     // a rectangle 3:1 clamped on the left and loaded on the right, one circular hole: two clamped-free right angles and
     // two free-free right angles; tension (bending 0) or an end load across it (bending 1)
+    // S10, read during the turn: right after its first card, how far the chat is scrolled and whether the bottom of the
+    // answer bubble ("Thinking…") is inside the chat's visible box; after its decision, which card buttons are disabled
     const plate = async (T, bending) => {
       const c1 = T.corner_exponent.execute({angle_deg: 90, edge_a: 'clamped', edge_b: 'free'});
+      const ch = $('chat'), m = [...ch.querySelectorAll('.msg')].pop(), cr = ch.getBoundingClientRect(), mr = m.getBoundingClientRect();
+      const view = {top: ch.scrollTop, text: m.textContent, bottomIn: mr.bottom >= cr.top && mr.bottom <= cr.bottom + 1};
       const c2 = T.corner_exponent.execute({angle_deg: 90, edge_a: 'free', edge_b: 'free'});
       const ex = [c1, c1, c2, c2].map((c) => c.exponent).filter((x) => x !== null);
-      return {c1, c2, d: await decide(T, {circle_holes: 1, polygon_holes: 0, outer_vertices: 4, lambda_min: Math.min(...ex, 2),
-        n_stress_singular: ex.filter((x) => x < 1).length, aspect: 3, symmetry_bc: 0, bending, qoi: 'rel_L2', target: 0.003})};
+      return {c1, c2, view, d: await decide(T, {circle_holes: 1, polygon_holes: 0, outer_vertices: 4, lambda_min: Math.min(...ex, 2),
+        n_stress_singular: ex.filter((x) => x < 1).length, aspect: 3, symmetry_bc: 0, bending, qoi: 'rel_L2', target: 0.003}),
+        btnOff: [...document.querySelectorAll('#chat .tool button')].map((x) => x.disabled)};
     };
     const V = {circle_holes: 1, polygon_holes: 0, outer_vertices: 4, lambda_min: 0.7112, n_stress_singular: 2, aspect: 3, symmetry_bc: 0,
                bending: 0, qoi: 'rel_L2', target: 0.01};
@@ -64,7 +69,12 @@ const check = (ok, what, got) => { if (!ok) fails.push(what + (got === undefined
       const last = () => { const m = [...document.querySelectorAll('#chat .msg')].pop(); return {dir: m.dir, lang: m.getAttribute('lang'), text: m.textContent}; };
       const stream = (text) => { opts.onText({text}); return last(); };
       if (q.includes('TURN1')) Object.assign(rec, await plate(T, 0));
-      else if (q.includes('TURN2')) Object.assign(rec, await plate(T, 1));
+      else if (q.includes('TURN2')) {
+        Object.assign(rec, await plate(T, 1));
+        // then one decision that differs from turn 1 in all ten form fields (aspect and lambda_min are clamped)
+        rec.odd = await decide(T, {circle_holes: 3, polygon_holes: 1, outer_vertices: 5, lambda_min: 0.01, n_stress_singular: 5, aspect: 25,
+          symmetry_bc: 1, bending: 1, qoi: 'energy', target: 0.001}, {aspect: Math.exp(2.3), lambda_min: 0.02});
+      }
       else if (q.includes('ERRORS')) {
         const C = (inp) => attempt(() => T.corner_exponent.execute(inp));
         rec.corner = {
@@ -118,6 +128,32 @@ const check = (ok, what, got) => { if (!ok) fails.push(what + (got === undefined
         rec.afterClear = attempt(() => T.decide_level.execute(V));
         rec.formAfterClear = form();
         return {text: 'STALE ANSWER OF THE OLD CONVERSATION', truncated: false};
+      } else if (q.includes('PROBE')) {
+        // S10, every card: after each call, its table, its button and the chat's scroll position (valid and rejected
+        // calls of both tools, an input that is not an object, a clamped value, a corner that is not a corner)
+        const V = {circle_holes: 1, polygon_holes: 0, outer_vertices: 4, lambda_min: 0.7112, n_stress_singular: 2, aspect: 3, symmetry_bc: 0, bending: 0, qoi: 'rel_L2', target: 0.003};
+        const calls = [['corner_exponent', {angle_deg: 90, edge_a: 'clamped', edge_b: 'free'}], ['corner_exponent', {angle_deg: 2, edge_a: 'free', edge_b: 'clamped', nu: 0.495}],
+          ['corner_exponent', {angle_deg: -1, edge_a: 'x', edge_b: 'free', nu: 0.7}], ['decide_level', 'decide'], ['decide_level', {...V}], ['decide_level', {...V, aspect: 25}],
+          ['decide_level', {circle_holes: 3, polygon_holes: 1, outer_vertices: 5, lambda_min: 0.01, n_stress_singular: 5, aspect: 25, symmetry_bc: 1, bending: 1, qoi: 'energy', target: 0.001}],
+          ['decide_level', {...V, n_stress_singular: 1, lambda_min: 2}], ['corner_exponent', {angle_deg: 180, edge_a: 'free', edge_b: 'free'}],
+          ['decide_level', {...V, qoi: 'stress_L2', target: 0.01, bending: 1}],
+          ['decide_level', {...V}]];   // last: back to rel_L2 at 0.3%, the state the From memory checks below are written for
+        const ch = document.getElementById('chat');
+        rec.probe = calls.map(([name, inp]) => {
+          const r = attempt(() => T[name].execute(inp)), w = [...ch.querySelectorAll('.tool')].pop();
+          return {name, inp, ...r, state: w.dataset.state, sum: w.querySelector('summary').textContent,
+            rows: [...w.querySelectorAll('tr')].map((x) => [...x.children].map((c) => c.textContent)),
+            btn: [...w.querySelectorAll('button')].map((x) => [x.textContent, x.getAttribute('aria-label')]),
+            scroll: {top: ch.scrollTop, client: ch.clientHeight, height: ch.scrollHeight}};
+        });
+      } else if (q.includes('AFTER')) {
+        // S10: an input that is not an object, a field name of 51 letters without an underscore, and two calls whose card
+        // cannot be drawn (their inputs refuse to list their keys): the tool must return and throw as without a card
+        const noKeys = (o) => new Proxy(o, {ownKeys: () => { throw new Error('no keys'); }});
+        rec.nonObj = attempt(() => T.corner_exponent.execute('angle 90'));
+        rec.longKey = attempt(() => T.corner_exponent.execute({angle_deg: 90, edge_a: 'clamped', edge_b: 'free', averyveryverylongfieldnamethathasnounderscoresatall: 1}));
+        rec.cardOk = attempt(() => T.corner_exponent.execute(noKeys({angle_deg: 90, edge_a: 'clamped', edge_b: 'free'})));
+        rec.cardErr = attempt(() => T.corner_exponent.execute(noKeys({angle_deg: 0, edge_a: 'free', edge_b: 'free'})));
       }
       opts.onText({text: 'partial'});
       return {text: 'answer to ' + q.slice(0, 12), truncated: false};
@@ -160,10 +196,112 @@ const check = (ok, what, got) => { if (!ok) fails.push(what + (got === undefined
   seen(t2.d, 'turn 2');
   check(t1.d.direct.level === 8 && t2.d.direct.level === 6, 'discriminating scenario: tension level 8, load across level 6', [t1.d.direct.level, t2.d.direct.level]);
 
+  // S10: one card per tool call, above the answer; collapsed: state, tool and short result; opened: a table of the
+  // inputs and the result (no raw JSON); after a decision, a button puts that call's values back into By features
+  const cards = () => p.evaluate(() => [...document.querySelectorAll('#chat .tool')].map((w) => ({state: w.dataset.state, dir: w.dir,
+    open: w.querySelector('details').open, sum: w.querySelector('summary').textContent,
+    rows: [...w.querySelectorAll('tr')].map((r) => [...r.children].map((c) => c.textContent)), btn: w.querySelectorAll('button').length})));
+  const k2 = await cards();
+  const order = await p.evaluate(() => [...document.getElementById('chat').children].map((c) => c.className));
+  check(JSON.stringify(order) === JSON.stringify(['msg me', 'tool', 'tool', 'tool', 'msg bot', 'msg me', 'tool', 'tool', 'tool', 'tool', 'msg bot']),
+    'cards: one per call (two corner look-ups and one decision per turn, then the all-fields decision of turn 2), between the question and the answer', order);
+  check(k2.every((c) => c.state === 'finished' && c.dir === 'ltr' && !c.open), 'cards: all done, left to right, collapsed', k2.map((c) => [c.state, c.dir, c.open]));
+  check(k2[0].sum === 'Done · Corner look-up: 90°, clamped/free → exponent 0.7112', 'card: clamped-free corner summary', k2[0].sum);
+  check(k2[1].sum === 'Done · Corner look-up: 90°, free/free → no singular exponent below 2', 'card: free-free corner summary', k2[1].sum);
+  check(k2[2].sum === "Done · Agent's decision: rel_L2 within 0.3% → level 8" && k2[5].sum === "Done · Agent's decision: rel_L2 within 0.3% → level 6",
+    'card: decision summaries give the quantity, the target in percent and the level of each turn', [k2[2].sum, k2[5].sum]);
+  const r2 = k2[2].rows, cell = (rows, k) => (rows.find((r) => r[0] === k) || [])[1];
+  check(r2[0][0] === 'Asked' && cell(r2, 'bending') === '0' && cell(r2, 'qoi') === 'rel_L2' && cell(r2, 'target') === '0.003' &&
+    r2.some((r) => r[0] === 'Returned') && cell(r2, 'level_chosen_by_agent') === 'level 8' &&
+    cell(r2, 'nearest_classes') === t1.d.r.nearest_classes.join('\n') && cell(r2, 'features_used').includes('aspect: 3') &&
+    /^2: [\d.]+; 3: [\d.]+; 4: [\d.]+; 6: [\d.]+; 8: [\d.]+$/.test(cell(r2, 'corrected_predicted_error_percent_by_level')) && cell(r2, 'rare_features') === '—',
+    'card table: the inputs as asked, then the result as returned (level, neighbours, features as name: value, errors by level, an empty list as —)', r2);
+  check(JSON.stringify(k2.map((c) => c.btn)) === '[0,0,1,0,0,1,1]', 'only decision cards have the Open in By features button', k2.map((c) => c.btn));
+  // list items stand on their own lines: the notes and rare features of the all-fields decision
+  const rO = k2[6].rows, oR = t2.odd.r, oRare = oR.rare_features.map((x) => Object.entries(x).map(([k, v]) => `${k}: ${v}`).join('; ')).join('\n');
+  check(oR.notes.length === 2 && oR.rare_features.length >= 2 && cell(rO, 'notes') === oR.notes.join('\n') && cell(rO, 'rare_features') === oRare,
+    'card table: notes and rare features one per line', [cell(rO, 'notes'), cell(rO, 'rare_features'), oR.notes, oR.rare_features]);
+  const look = await p.evaluate(() => {
+    // (a closed <details> keeps its content laid out but not rendered, so visibility is read with checkVisibility())
+    const w = [...document.querySelectorAll('#chat .tool')], d = w.map((x) => x.querySelector('details')), tb = (k) => w[k].querySelector('table');
+    const closed = {vis: tb(0).checkVisibility(), card: d[0].offsetHeight};
+    d[0].open = true; const open = {vis: tb(0).checkVisibility(), h: tb(0).offsetHeight, card: d[0].offsetHeight}; d[0].open = false;
+    const rare = [...w[6].querySelectorAll('td.k')].find((td) => td.textContent === 'rare_features').nextElementSibling;
+    const sm = w[0].querySelector('summary'); sm.focus({focusVisible: true}); const ring = getComputedStyle(sm); const focusRing = [ring.outlineStyle, ring.outlineWidth];
+    return {closed, open, other: tb(1).checkVisibility(), ws: getComputedStyle(document.querySelector('#chat .tool td.v')).whiteSpace,
+      rareWbr: rare.querySelectorAll('wbr').length, rareUnderscores: (rare.textContent.match(/_/g) || []).length,
+      digits: getComputedStyle(document.querySelector('#chat .tool table')).fontVariantNumeric, focusRing,
+      aria: [...document.querySelectorAll('#chat .tool button')].map((x) => x.getAttribute('aria-label')),
+      off: [...document.querySelectorAll('#chat .tool button')].map((x) => x.disabled)};
+  });
+  check(!look.closed.vis && !look.other && look.open.vis && look.open.h > 0 && look.open.card >= look.closed.card + look.open.h, 'a closed card hides its table, an opened one shows it', look);
+  check(look.ws === 'pre-line', 'the value cell keeps line breaks (white-space: pre-line)', look.ws);
+  check(look.rareUnderscores > 0 && look.rareWbr === look.rareUnderscores, 'a value cell breaks after each underscore too (one <wbr> per underscore)', [look.rareWbr, look.rareUnderscores]);
+  check(look.digits === 'normal', 'card tables use normal figures (tabular figures widen the hyphen in stress-singular)', look.digits);
+  check(look.focusRing[0] === 'solid' && look.focusRing[1] === '3px', 'a focused card summary has the page focus ring (3px solid)', look.focusRing);
+  check(look.aria[0] === 'Open in By features: rel_L2 within 0.3% → level 8' && look.aria[1] === 'Open in By features: rel_L2 within 0.3% → level 6',
+    'the button names its decision (aria-label)', look.aria);
+  // the newest card and "Thinking…" stay in view; card buttons are disabled while an answer runs, enabled after it
+  check(t2.view.top > 0 && t2.view.bottomIn && t2.view.text === 'Thinking…', 'after the first card of turn 2 the chat is scrolled to its end ("Thinking…" in view)', t2.view);
+  check(JSON.stringify(t1.btnOff) === '[true]' && JSON.stringify(t2.btnOff) === '[true,true]' && JSON.stringify(look.off) === '[false,false,false]',
+    'card buttons: disabled while an answer runs (a new one and an earlier one), enabled when it is complete', [t1.btnOff, t2.btnOff, look.off]);
+  // the turn-1 button restores all ten of turn 1's values, although the last decision of turn 2 changed every one of them
+  const F = ['ch', 'ph', 'ov', 'ns', 'lm', 'as', 'sy', 'be', 'q', 't'];
+  check(F.every((k) => t2.odd.form[k] !== t1.d.form[k]) && t2.odd.form.lvl !== t1.d.form.lvl, 'the all-fields decision changed all ten fields and the level', [t2.odd.form, t1.d.form]);
+  await p.evaluate(() => document.querySelectorAll('#chat .tool')[2].querySelector('button').click());
+  const afterBtn = await p.evaluate(() => { const $ = (id) => document.getElementById(id);
+    return {form: {ch: $('f-ch').value, ph: $('f-ph').value, ov: $('f-ov').value, ns: $('f-ns').value, lm: $('f-lm').value, as: $('f-as').value,
+      sy: $('f-sy').value, be: $('f-be').value, q: $('q').value, t: $('t').value, lvl: $('lvl').textContent},
+      mode: $('m-new').getAttribute('aria-pressed'), focus: document.activeElement && document.activeElement.id}; });
+  check(JSON.stringify(afterBtn.form) === JSON.stringify(t1.d.form) && afterBtn.form.lvl === 'Level 8' && afterBtn.mode === 'true' && afterBtn.focus === 'f-ch',
+    'Open in By features: all ten of turn 1 values back in the form, level 8, By features mode, focus on the first field', [afterBtn, t1.d.form]);
+  await p.click('#m-say');
+
   // tool errors (F3, F4) and the edge cases of the lookup
   const e = await ask('ERRORS', 3);
   const C = e.corner, D = e.decide;
-  const thrown = (x, what, ...parts) => check(x.threw && parts.every((s) => x.msg.includes(s)), `${what} throws with ${JSON.stringify(parts)}`, x);
+  // every rejected call has its own red card with the error; every accepted one a done card
+  const kE = (await cards()).slice(k2.length);
+  const nThrown = Object.values(C).filter((x) => x.threw).length + Object.values(D).filter((x) => x.threw).length;
+  const nCalls = Object.keys(C).length + Object.keys(D).length + 3;          // + strings, wide, sharp: three valid decisions
+  check(kE.length === nCalls && kE.filter((c) => c.state === 'error').length === nThrown && nThrown > 20,
+    'errors turn: one card per call, a Rejected card for each rejected call', [kE.length, nCalls, kE.filter((c) => c.state === 'error').length, nThrown]);
+  check(kE.filter((c) => c.state === 'error').every((c) => c.sum.startsWith('Rejected · ') && !/: (corner_exponent|decide_level): /.test(c.sum) &&
+    c.rows.some((r) => r[0] === 'Error') && c.rows.some((r) => r[0] === 'message' && /^(corner_exponent|decide_level): /.test(r[1])) && c.btn === 0),
+    'Rejected cards: state word, the message without the repeated tool name (in full in the table), no button', kE.filter((c) => c.state === 'error').slice(0, 2));
+  // a Rejected one-liner is the whole message, or its start cut after a whole word (at most 160 characters) and marked …
+  const lines = kE.filter((c) => c.state === 'error').map((c) => [c.sum.replace(/^Rejected · [^:]+: /, ''), cell(c.rows, 'message').replace(/^(corner_exponent|decide_level): /, '')]);
+  const cutOk = ([l, m]) => (l === m && m.length <= 160) || (m.length > 160 && l.endsWith('…') && l.length <= 161 && m.startsWith(l.slice(0, -1)) && /\S$/.test(l.slice(0, -1)) && /\s/.test(m[l.length - 1]));
+  check(lines.every(cutOk) && lines.some(([l]) => l.endsWith('…')), 'Rejected summaries: cut after a whole word with … when longer than 160 characters', lines.filter((x) => !cutOk(x)));
+  check([...k2, ...kE].every((c) => c.rows.every((r) => r[0] === 'message' || !/[{}"]/.test(r.join(' ')))), 'card tables show no raw JSON (every card; an error message as the tool wrote it)',
+    [...k2, ...kE].flatMap((c) => c.rows).filter((r) => r[0] !== 'message' && /[{}"]/.test(r.join(' '))));
+  // a Rejected card is red (border and state word, the page's --bad colour); a field name breaks only at its underscores
+  const red = await p.evaluate(() => { const w = document.querySelector('#chat .tool[data-state=error]'), probe = document.createElement('span');
+    probe.style.color = 'var(--bad)'; document.body.appendChild(probe); const bad = getComputedStyle(probe).color; probe.remove();
+    return {border: getComputedStyle(w).borderTopColor, label: getComputedStyle(w.querySelector('summary b')).color, bad}; });
+  check(red.border === red.bad && red.label === red.bad, 'a Rejected card is red (border and state word)', red);
+  const wb = await p.evaluate(() => [...document.querySelectorAll('#chat .tool td.k')].find((td) => td.textContent === 'n_stress_singular').querySelectorAll('wbr').length);
+  check(wb === 2, 'a field name breaks only at its underscores (n_stress_singular has two <wbr>)', wb);
+  // and nowhere else: in an opened card at the chat's width, no piece of a field name between two underscores runs over
+  // two lines (a piece split inside a word has two line boxes), and the cells keep word-break normal
+  const splitCheck = () => p.evaluate(() => {
+    const out = [], ws = [];
+    for (const w of document.querySelectorAll('#chat .tool')) {
+      const d = w.querySelector('details'), was = d.open; d.open = true;
+      for (const td of w.querySelectorAll('td.k:not(.long)')) {
+        ws.push(getComputedStyle(td).wordBreak);
+        for (const n of td.childNodes) if (n.nodeType === 3) { const r = document.createRange(); r.selectNodeContents(n); const k = r.getClientRects().length; if (k !== 1) out.push([n.textContent, k]); }   // 0: not shown, 2+: split
+      }
+      d.open = was;
+    }
+    return {out, n: ws.length, ws: [...new Set(ws)]};
+  });
+  const split = await splitCheck();
+  check(split.n > 100 && split.out.length === 0 && JSON.stringify(split.ws) === '["normal"]', 'no part of a field name is split inside a word (only at underscores) and every part is shown, in every opened card', split);
+  // what Claude gets is what the tools give: the thrown message keeps its tool prefix, the results keep exactly their keys
+  const thrown = (x, what, ...parts) => check(x.threw && /^(corner_exponent|decide_level): /.test(x.msg) && parts.every((s) => x.msg.includes(s)), `${what} throws with ${JSON.stringify(parts)}`, x);
+  check(Object.keys(t1.d.r).join() === 'level_chosen_by_agent,quantity,target_percent,features_used,nearest_classes,corrected_predicted_error_percent_by_level,correction_factor,bias,safety,memory_classes,rare_features,unreliable_neighbours,record_in_round_NB,notes' &&
+    Object.keys(t1.c1).join() === 'angle_deg_used,nu_used,exponent,note', 'tool results keep exactly their keys', [Object.keys(t1.d.r), Object.keys(t1.c1)]);
   for (const k of ['a0', 'a365', 'aNaN', 'aInf', 'aWord']) thrown(C[k], 'corner_exponent ' + k, 'angle_deg must be a number in (0, 360]');
   thrown(C.roller, 'corner_exponent roller', 'edge_a must be "free", "clamped" or "symmetry"');
   for (const k of ['nu05', 'nuNeg', 'nuBool']) thrown(C[k], 'corner_exponent ' + k, 'nu must be a number in [0, 0.5)');
@@ -220,8 +358,23 @@ const check = (ok, what, got) => { if (!ok) fails.push(what + (got === undefined
   check(slow.formAfterClear.lm + '|' + slow.formAfterClear.lvl === formBefore, 'a tool of the cleared conversation does not change the page', [slow.formAfterClear, formBefore]);
   const chat1 = await p.evaluate(() => [...document.querySelectorAll('#chat .msg')].map((m) => m.textContent));
   check(chat1.length === 0, 'the cleared chat stays empty', chat1);
+  check(await p.evaluate(() => document.querySelectorAll('#chat .tool').length) === 0, 'a tool call of the cleared conversation adds no card', null);
   const after = await ask('AFTER the reset, a new question', 5);
   check(after.n === 1, 'the new conversation starts without the old history (1 message)', after.n);
+  // S10: an input that is not an object, a long field name without underscores, a card whose own code fails
+  const kA = await cards();
+  check(kA.length === 4 && JSON.stringify(kA[0].rows.slice(0, 2)) === '[["Asked"],["input","angle 90"]]', 'an input that is not an object is shown as input in the Asked table', kA.map((c) => c.rows.slice(0, 2)));
+  check(!after.longKey.threw && JSON.stringify(after.cardOk) === JSON.stringify({threw: false, value: t1.c1}) && after.cardErr.threw && after.cardErr.msg === C.a0.msg,
+    'a card whose own code fails changes neither the result nor the error of the tool call', [after.longKey, after.cardOk, after.cardErr]);
+  const noteA = await p.evaluate(() => [...document.querySelectorAll('#chat .tool')].map((w) => [w.dataset.state, (w.querySelector('p.note') || {}).textContent || '']));
+  check(noteA.length === 4 && noteA[0][1] === '' && noteA[1][1] === '' && noteA[2][0] === 'finished' && noteA[3][0] === 'error' &&
+    noteA.slice(2).every(([, n]) => n === 'This card could not be drawn in full (no keys); the tool call itself is not affected.'), 'a card whose own code fails says so in a note', noteA);
+  const wideA = await p.evaluate(() => {
+    const c = document.getElementById('chat'), d = c.querySelectorAll('details'); d.forEach((x) => (x.open = true));
+    const td = [...c.querySelectorAll('.tool td.k')], ow = (t) => getComputedStyle(td.find((x) => x.textContent === t)).overflowWrap;
+    const r = {sw: c.scrollWidth, cw: c.clientWidth, long: ow('averyveryverylongfieldnamethathasnounderscoresatall'), normal: ow('angle_deg')};
+    d.forEach((x) => (x.open = false)); return r; });
+  check(wideA.sw <= wideA.cw && wideA.long === 'anywhere' && wideA.normal === 'normal', 'a field name of more than 24 letters without an underscore may break anywhere: the chat gets no wider', wideA);
   const chat2 = await p.evaluate(() => [...document.querySelectorAll('#chat .msg')].map((m) => m.className + ': ' + m.textContent));
   check(chat2.length === 2 && !chat2.join(' ').includes('STALE'), 'the new chat has only the new question and its answer', chat2);
 
@@ -289,6 +442,26 @@ const check = (ok, what, got) => { if (!ok) fails.push(what + (got === undefined
   const sc = await p.evaluate(() => { const c = document.getElementById('chat'); return {top: c.scrollTop, client: c.clientHeight, height: c.scrollHeight}; });
   check(sc.height > sc.client && sc.top + sc.client >= sc.height - 1, 'after a long final answer the chat is scrolled to its end', sc);
 
+  // S10, every card of eleven calls: the table is every input as asked and the whole result as returned (or the tool's full
+  // message), the chat is at its end after each card, and every accepted decision has the button with its own label
+  const pr = (await ask('PROBE every card', 21)).probe;
+  const fmtV = (v) => (v === null || v === undefined ? '—' : Array.isArray(v) ? (v.length ? v.map(fmtV).join('\n') : '—')
+    : typeof v === 'object' ? Object.entries(v).map(([k, x]) => `${k}: ${fmtV(x)}`).join('; ') : String(v));
+  const wantRows = (r) => [['Asked'], ...Object.entries(r.inp && typeof r.inp === 'object' ? r.inp : {input: r.inp}).map(([k, v]) => [k, fmtV(v)]),
+    ...(r.threw ? [['Error'], ['message', r.msg]] : [['Returned'], ...Object.entries(r.value).map(([k, v]) => [k, fmtV(v)])])];
+  check(JSON.stringify(pr.map((r) => r.threw)) === '[false,false,true,true,false,false,false,true,false,false,false]', 'probe: eleven calls, three rejected (a bad angle, an input that is not an object, an inconsistent corner count)', pr.map((r) => [r.name, r.threw]));
+  check(!pr[1].threw && pr[1].value.warning && !pr[5].threw && pr[5].value.notes.length === 1, 'probe: a corner call with a warning and a decision with a clamped value are among the accepted', [pr[1].value, pr[5].value && pr[5].value.notes]);
+  pr.forEach((r, i) => {
+    check(JSON.stringify(r.rows) === JSON.stringify(wantRows(r)), `probe call ${i}: the table is every input as asked and the whole result as returned, or the full message`, [r.rows, wantRows(r)]);
+    check(r.scroll.height <= r.scroll.client || r.scroll.top + r.scroll.client >= r.scroll.height - 1, `probe call ${i}: the chat is at its end after the card`, r.scroll);
+    if (r.name === 'decide_level' && !r.threw) check(r.btn.length === 1 && r.btn[0][0] === 'Open in By features' && r.btn[0][1] === 'Open in By features: ' + r.sum.replace(/^Done · Agent's decision: /, '') &&
+      r.btn[0][1].includes(`${r.value.quantity} within ${r.value.target_percent}% → ${r.value.level_chosen_by_agent}`), `probe call ${i}: the button reads Open in By features and its label names this decision`, [r.btn, r.sum]);
+    else check(r.btn.length === 0, `probe call ${i}: no button on a corner card or a rejected call`, r.btn);
+  });
+
+  const split2 = await splitCheck();
+  check(split2.n > 100 && split2.out.length === 0 && JSON.stringify(split2.ws) === '["normal"]', 'the same for every card of the later turns (an input that is not an object, a long name, the probe)', split2);
+
   // F6, F8: from memory with an empty or unknown name clears the answer; accessible texts
   await p.click('#m-cls');
   const shown = () => p.evaluate(() => ({lvl: document.getElementById('lvl').textContent, why: document.getElementById('why').textContent,
@@ -304,7 +477,9 @@ const check = (ok, what, got) => { if (!ok) fails.push(what + (got === undefined
   }
   await p.fill('#cls', 'B_nh_cook');
   const cook = await shown();
-  check(cook.bars === 5 && cook.sr === 5 && cook.near === 3 && cook.verdict === false && cook.srChosen <= 1, 'B_nh_cook is shown again', cook);
+  check(cook.bars === 5 && cook.sr === 5 && cook.near === 3 && cook.verdict === false && cook.srChosen === 1, 'B_nh_cook is shown again, with its chosen level marked once', cook);
+  check(JSON.stringify(await p.evaluate(() => [document.getElementById('q').value, document.getElementById('t').value])) === '["rel_L2","0.003"]',
+    'the From memory checks run at rel_L2 0.3% (the probe turn ends with that decision)', null);
   const a11y = await p.evaluate(() => ({lm: document.getElementById('f-lm').getAttribute('aria-valuetext'), vlm: document.getElementById('v-lm').textContent,
     as: document.getElementById('f-as').getAttribute('aria-valuetext'), vas: document.getElementById('v-as').textContent,
     live: document.getElementById('lvl').parentElement.getAttribute('aria-live'), role: document.getElementById('bars').getAttribute('role'),
