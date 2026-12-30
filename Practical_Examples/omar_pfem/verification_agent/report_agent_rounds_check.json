@@ -1405,27 +1405,33 @@
    "ok": true
   },
   {
-   "claim": "GG NB FiLM training seconds (about)",
-   "printed": 990,
-   "computed": 990.0,
+   "claim": "GG NB FiLM training seconds (about 1,000)",
+   "printed": 1000,
+   "computed": 1000.0,
    "ok": true
   },
   {
    "claim": "GG NB FiLM median on held-out (%)",
    "printed": 0.16,
-   "computed": 0.15563452235073783,
+   "computed": 0.15915667722583748,
    "ok": true
   },
   {
-   "claim": "GG held-out classes with NB",
-   "printed": 18,
-   "computed": 18,
+   "claim": "GG held-out classes with NB (all 50)",
+   "printed": 50,
+   "computed": 50,
    "ok": true
   },
   {
    "claim": "GG fine-tuned beats NB (classes) = table GG3",
-   "printed": 2,
-   "computed": 2,
+   "printed": 4,
+   "computed": 4,
+   "ok": true
+  },
+  {
+   "claim": "GG NB better than fine-tuned (classes)",
+   "printed": 46,
+   "computed": 46,
    "ok": true
   },
   {
@@ -1436,8 +1442,8 @@
   },
   {
    "claim": "GG seen classes with NB = table GG4",
-   "printed": 5,
-   "computed": 5,
+   "printed": 21,
+   "computed": 21,
    "ok": true
   },
   {
@@ -1460,8 +1466,20 @@
   },
   {
    "claim": "GG NB FiLM H1 (%)",
-   "printed": 0.55,
-   "computed": 0.5521762794232927,
+   "printed": 0.65,
+   "computed": 0.6511853971751407,
+   "ok": true
+  },
+  {
+   "claim": "GG interim held-out classes with NB",
+   "printed": 18,
+   "computed": 18,
+   "ok": true
+  },
+  {
+   "claim": "GG verdicts unchanged from the interim score (1 = yes)",
+   "printed": 1,
+   "computed": 1,
    "ok": true
   },
   {
@@ -1491,7 +1509,7 @@
   {
    "claim": "GG fine-tuned / NB on the same classes (summary)",
    "printed": 2.6,
-   "computed": 2.6257950684158557,
+   "computed": 2.5676859330503925,
    "ok": true
   },
   {
@@ -2066,20 +2084,20 @@
   },
   {
    "claim": "GGH held-out classes with NB = table GGH5",
-   "printed": 46,
-   "computed": 46.0,
+   "printed": 50,
+   "computed": 50.0,
    "ok": true
   },
   {
    "claim": "GGH / NB FiLM H1 = table GGH5, summary",
-   "printed": 3.0,
-   "computed": 2.997159676641211,
+   "printed": 3.1,
+   "computed": 3.0562722378776073,
    "ok": true
   },
   {
    "claim": "NB FiLM H1 on held-out (%)",
-   "printed": 0.66,
-   "computed": 0.6640286357142031,
+   "printed": 0.65,
+   "computed": 0.6511853971751407,
    "ok": true
   },
   {
@@ -2155,48 +2173,246 @@
    "ok": true
   },
   {
-   "claim": "report total registered",
-   "printed": 237,
-   "computed": 237.0,
-   "ok": true
-  },
-  {
-   "claim": "report total confirmed",
-   "printed": 160,
-   "computed": 160.0,
-   "ok": true
-  },
-  {
-   "claim": "report total refuted",
-   "printed": 73,
-   "computed": 73.0,
-   "ok": true
-  },
-  {
-   "claim": "NB DeepONet n=1000 classes finished",
-   "printed": 356,
-   "computed": 356.0,
-   "ok": true
-  },
-  {
-   "claim": "NB classes for DeepONet",
+   "claim": "NB DeepONet classes, all four sizes finished",
    "printed": 400,
    "computed": 400.0,
    "ok": true
   },
   {
-   "claim": "NB Transolver-FiLM n=1000 classes finished",
-   "printed": 174,
-   "computed": 174.0,
-   "ok": true
-  },
-  {
-   "claim": "NB classes for Transolver-FiLM",
+   "claim": "NB Transolver-FiLM classes, both sizes finished",
    "printed": 200,
    "computed": 200.0,
    "ok": true
+  },
+  {
+   "claim": "NB usable DeepONet / FiLM classes",
+   "printed": 600,
+   "computed": 600.0,
+   "ok": true
+  },
+  {
+   "claim": "NB diverged runs",
+   "printed": 0,
+   "computed": 0.0,
+   "ok": true
+  },
+  {
+   "claim": "NB DeepONet median L2 n=100 (%)",
+   "printed": 0.22,
+   "computed": 0.22405447010532953,
+   "ok": true
+  },
+  {
+   "claim": "NB DeepONet median L2 n=250 (%)",
+   "printed": 0.12,
+   "computed": 0.1217576936032856,
+   "ok": true
+  },
+  {
+   "claim": "NB DeepONet median L2 n=500 (%)",
+   "printed": 0.07,
+   "computed": 0.0699569823264028,
+   "ok": true
+  },
+  {
+   "claim": "NB DeepONet median L2 n=1000 (%)",
+   "printed": 0.038,
+   "computed": 0.03783417124122934,
+   "ok": true
+  },
+  {
+   "claim": "NB DeepONet median H1 n=100 (%)",
+   "printed": 3.1,
+   "computed": 3.1108169048093255,
+   "ok": true
+  },
+  {
+   "claim": "NB DeepONet median H1 n=1000 (%)",
+   "printed": 0.62,
+   "computed": 0.6228614813298918,
+   "ok": true
+  },
+  {
+   "claim": "NB median factor DeepONet = table NB2",
+   "printed": 0.2,
+   "computed": 0.19596593128815754,
+   "ok": true
+  },
+  {
+   "claim": "NB median factor FiLM = table NB3",
+   "printed": 0.22,
+   "computed": 0.22412186564341224,
+   "ok": true
+  },
+  {
+   "claim": "NB FiLM median L2 n=1000 (%)",
+   "printed": 0.037,
+   "computed": 0.03682802274579444,
+   "ok": true
+  },
+  {
+   "claim": "NB FiLM median H1 n=1000 (%)",
+   "printed": 0.18,
+   "computed": 0.18294073571451008,
+   "ok": true
+  },
+  {
+   "claim": "NB FiLM L2 <= 0.1% (classes) = table NB6",
+   "printed": 200,
+   "computed": 200.0,
+   "ok": true
+  },
+  {
+   "claim": "NB FiLM H1 below DeepONet (classes) = table NB5",
+   "printed": 200,
+   "computed": 200.0,
+   "ok": true
+  },
+  {
+   "claim": "NB DeepONet error falls at every step (classes) = table NB1",
+   "printed": 400,
+   "computed": 400.0,
+   "ok": true
+  },
+  {
+   "claim": "NB DeepONet halved (classes) = table NB2",
+   "printed": 400,
+   "computed": 400.0,
+   "ok": true
+  },
+  {
+   "claim": "NB FiLM halved (classes) = table NB3",
+   "printed": 200,
+   "computed": 200.0,
+   "ok": true
+  },
+  {
+   "claim": "NB FiLM n=1000 median training (h)",
+   "printed": 2.8,
+   "computed": 2.8129223409284734,
+   "ok": true
+  },
+  {
+   "claim": "NB FiLM n=1000 longest training (h)",
+   "printed": 5.6,
+   "computed": 5.615946732511381,
+   "ok": true
+  },
+  {
+   "claim": "NB FiLM n=1000 median data generation (h)",
+   "printed": 3.1,
+   "computed": 3.1024739386815217,
+   "ok": true
+  },
+  {
+   "claim": "NB break-even median n=100 (queries)",
+   "printed": 94764,
+   "computed": 94764.0,
+   "ok": true
+  },
+  {
+   "claim": "NB break-even median n=1000 (queries)",
+   "printed": 909293,
+   "computed": 909293.0,
+   "ok": true
+  },
+  {
+   "claim": "NB break-even grew (classes) = table NB4",
+   "printed": 200,
+   "computed": 200.0,
+   "ok": true
+  },
+  {
+   "claim": "NB break-even upper bounds at n=1000 (classes)",
+   "printed": 163,
+   "computed": 163.0,
+   "ok": true
+  },
+  {
+   "claim": "NB 'about five times smaller' (1 = DeepONet and FiLM factors 4.5-5.5)",
+   "printed": 1,
+   "computed": 1.0,
+   "ok": true
+  },
+  {
+   "claim": "NB 'about ten times larger' break-even (rounded median ratio)",
+   "printed": 10,
+   "computed": 9.939307644160053,
+   "ok": true
+  },
+  {
+   "claim": "NB operator predictions registered",
+   "printed": 6,
+   "computed": 6.0,
+   "ok": true
+  },
+  {
+   "claim": "NB operator predictions confirmed",
+   "printed": 5,
+   "computed": 5.0,
+   "ok": true
+  },
+  {
+   "claim": "NB table NB1_deeponet_monotone confirmed (1) / refuted (0)",
+   "printed": 1,
+   "computed": 1.0,
+   "ok": true
+  },
+  {
+   "claim": "NB table NB2_deeponet_gain confirmed (1) / refuted (0)",
+   "printed": 1,
+   "computed": 1.0,
+   "ok": true
+  },
+  {
+   "claim": "NB table NB3_film_gain confirmed (1) / refuted (0)",
+   "printed": 1,
+   "computed": 1.0,
+   "ok": true
+  },
+  {
+   "claim": "NB table NB4_film_breakeven_grows confirmed (1) / refuted (0)",
+   "printed": 1,
+   "computed": 1.0,
+   "ok": true
+  },
+  {
+   "claim": "NB table NB5_film_vs_deeponet_H1 confirmed (1) / refuted (0)",
+   "printed": 1,
+   "computed": 1.0,
+   "ok": true
+  },
+  {
+   "claim": "NB table NB6_film_L2_1e-3 confirmed (1) / refuted (0)",
+   "printed": 0,
+   "computed": 0.0,
+   "ok": true
+  },
+  {
+   "claim": "NB memory predictions confirmed (open point)",
+   "printed": 5,
+   "computed": 5.0,
+   "ok": true
+  },
+  {
+   "claim": "report total registered",
+   "printed": 243,
+   "computed": 243.0,
+   "ok": true
+  },
+  {
+   "claim": "report total confirmed",
+   "printed": 165,
+   "computed": 165.0,
+   "ok": true
+  },
+  {
+   "claim": "report total refuted",
+   "printed": 74,
+   "computed": 74.0,
+   "ok": true
   }
  ],
- "n": 366,
+ "n": 402,
  "n_bad": 0
 }

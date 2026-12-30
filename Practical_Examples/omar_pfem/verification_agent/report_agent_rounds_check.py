@@ -354,7 +354,7 @@ def claims():
     add("AL2 whole pool wins in the uncapped classes", 4,
         sum(P2[c]["certificate"]["error_at_50"] <= P2[c]["certificate"]["random_at_n_eq"] for c in rest))
     add("AL2 whole pool wins in every class at equal cost (summary)", 6, m2["cert_le_random_equal_cost"])
-    # GG (item, summary bullet, table rows); GG1, GG3, GG4 interim
+    # GG (item, summary bullet, table rows); GG1, GG3, GG4 final on 30 Dec (all 50 held-out classes have an NB result)
     gm, gp = ggs["summary"], J("gg_posthoc.json")
     add("GG confirmed", 3, sum(v["prediction_confirmed"] for v in ggs["hypotheses"].values()))
     from omar_pfem.verification_agent import round_gg as _G
@@ -366,16 +366,24 @@ def claims():
     add("GG scratch median (%)", 3.0, gm["scratch_median"], 1, True)
     add("GG fine-tune seconds", 72, gp["stages"]["finetune"]["median_train_seconds"], 0)
     add("GG fine-tune beats scratch (of 50) = table GG2", 50, round(gm["finetune_beats_scratch_share"] * 50))
-    add("GG NB FiLM training seconds (about)", 990, round(gp["nb_same_held_classes"]["transolver_film"]["median_train_seconds"], -1))
+    add("GG NB FiLM training seconds (about 1,000)", 1000, round(gp["nb_same_held_classes"]["transolver_film"]["median_train_seconds"], -2))
     add("GG NB FiLM median on held-out (%)", 0.16, gm["nb_film_n100_median_held"], 2, True)
-    add("GG held-out classes with NB", 18, gm["n_held_with_nb"])
-    add("GG fine-tuned beats NB (classes) = table GG3", 2, round(gm["finetune_beats_nb_film_share"] * gm["n_held_with_nb"]))
+    add("GG held-out classes with NB (all 50)", 50, gm["n_held_with_nb"])
+    add("GG fine-tuned beats NB (classes) = table GG3", 4, round(gm["finetune_beats_nb_film_share"] * gm["n_held_with_nb"]))
+    add("GG NB better than fine-tuned (classes)", 46, gm["n_held_with_nb"] - round(gm["finetune_beats_nb_film_share"] * gm["n_held_with_nb"]))
     add("GG seen beats NB (classes) = table GG4", 0, round(gm["seen_beats_nb_film_share"] * gm["n_seen_with_nb"]))
-    add("GG seen classes with NB = table GG4", 5, gm["n_seen_with_nb"])
+    add("GG seen classes with NB = table GG4", 21, gm["n_seen_with_nb"])
     add("GG zero-shot / seen = table GG5", 1.55, gm["zeroshot_median"] / gm["seen_median"], 2)
     h1 = [gp["stages"][k]["median_rel_H1"] for k in ("seen", "zeroshot", "finetune", "scratch")]
     add("GG H1 low (%)", 28, min(h1), 0, True); add("GG H1 high (%)", 43, max(h1), 0, True)
-    add("GG NB FiLM H1 (%)", 0.55, gp["nb_same_held_classes"]["transolver_film"]["median_rel_H1"], 2, True)
+    add("GG NB FiLM H1 (%)", 0.65, gp["nb_same_held_classes"]["transolver_film"]["median_rel_H1"], 2, True)
+    # the interim score (git 2efbc103, 18 held-out classes with NB) had the same verdicts as the final one
+    import subprocess
+    old = json.loads(subprocess.run(["git", "-C", HERE, "show", "2efbc103:Practical_Examples/omar_pfem/verification_agent/gg_score.json"],
+                                    capture_output=True, text=True, check=True).stdout)
+    add("GG interim held-out classes with NB", 18, old["summary"]["n_held_with_nb"])
+    add("GG verdicts unchanged from the interim score (1 = yes)", 1,
+        int(all(old["hypotheses"][h]["verdict"] == ggs["hypotheses"][h]["verdict"] for h in ggs["hypotheses"])))
     ps = gp["probe_summary"]
     add("GG noise removal halves H1 (factor 1.8-2.3 -> printed 2)", 2, ps["H1_drop_factor_median"], 0)
     add("GG smallest quarter area at most (%)", 5, ps["smallest_quarter_area_share_max"], upper=True, pct=True)
@@ -483,8 +491,8 @@ def vb_ap_claims(n13, c13, nb_, cb_):
 
 
 def ggh_claims():
-    """29 Dec 2026 (second portal fetch): round GGH (Section 4 item, summary sentence, 5 table rows; GGH5 interim),
-    the new totals (fifteen rounds 74/49; report 237/160/73) and the NB progress (Running bullet, open point)."""
+    """29 Dec 2026 (second portal fetch): round GGH (Section 5.4 item, summary sentence, 5 table rows); GGH5 final
+    on 30 Dec with all 50 held-out classes; the fifteen-round totals (74/49). The report totals and NB: nb_claims()."""
     from omar_pfem.verification_agent import round_nb as NBR
     out = []
     def add(claim, printed, computed, nd=None, pct=False, upper=False):
@@ -493,7 +501,7 @@ def ggh_claims():
         out.append({"claim": claim, "printed": printed, "computed": float(c), "ok": bool(ok)})
     S = J("ggh_score.json"); sm = S["summary"]; a, b = sm["stages"]["ggh"], sm["stages"]["gg"]
     H = S["hypotheses"]; P = J(os.path.join("ggh_probe", "probe.json")); rows = P["rows"]; md = P["median"]
-    assert S["interim"] is True
+    assert S["interim"] is False
     add("GGH registered", 5, len(H)); add("GGH confirmed", 4, sum(bool(v["prediction_confirmed"]) for v in H.values()))
     for k, want in zip(("GGH1", "GGH2", "GGH3", "GGH4", "GGH5"), (1, 1, 1, 1, 0)):
         add(f"GGH table {k} confirmed (1) / refuted (0)", want, int(bool(H[k]["prediction_confirmed"])))
@@ -510,10 +518,10 @@ def ggh_claims():
     add("GG zero-shot L2 (%)", 1.34, b["zeroshot"]["median_rel_L2"] * 100, 2)
     add("GG fine-tuned L2 (%) = table GGH3", 0.41, b["finetune"]["median_rel_L2"] * 100, 2)
     add("GGH fine-tune beats scratch (of 50) = table GGH4", 50, round(sm["finetune_beats_scratch_share"] * 50))
-    add("GGH held-out classes with NB = table GGH5", 46, sm["n_held_with_nb"])
+    add("GGH held-out classes with NB = table GGH5", 50, sm["n_held_with_nb"])
     r = sm["ggh_finetune_median_rel_H1_on_nb_classes"] / sm["nb_film_n100_median_rel_H1_held"]
-    add("GGH / NB FiLM H1 = table GGH5, summary", 3.0, r, 1)
-    add("NB FiLM H1 on held-out (%)", 0.66, sm["nb_film_n100_median_rel_H1_held"] * 100, 2)
+    add("GGH / NB FiLM H1 = table GGH5, summary", 3.1, r, 1)
+    add("NB FiLM H1 on held-out (%)", 0.65, sm["nb_film_n100_median_rel_H1_held"] * 100, 2)
     add("summary: fine-tuned H1 fell (times)", 14, b["finetune"]["median_rel_H1"] / a["finetune"]["median_rel_H1"], 0)
     add("probe samples", 9, len(rows))
     add("probe vM fine-tuned GG (%)", 6.8, md["gg_finetune"]["rel_vm_L1"] * 100, 1)
@@ -527,17 +535,70 @@ def ggh_claims():
     # totals: fifteen rounds (fourteen + GGH) and the report total
     add("fifteen rounds: registered", 74, 69 + len(H))
     add("fifteen rounds: confirmed", 49, 45 + sum(bool(v["prediction_confirmed"]) for v in H.values()))
-    add("report total registered", 237, 232 + len(H))
-    add("report total confirmed", 160, 156 + sum(bool(v["prediction_confirmed"]) for v in H.values()))
-    add("report total refuted", 73, 72 + sum(v["verdict"] != "INCONCLUSIVE" and not v["prediction_confirmed"] for v in H.values()))
-    # NB progress at the second fetch of 29 Dec (Running bullet, open point)
-    don, film = NBR.lists()
+    out += nb_claims(232 + len(H), 156 + sum(bool(v["prediction_confirmed"]) for v in H.values()),
+                     72 + sum(v["verdict"] != "INCONCLUSIVE" and not v["prediction_confirmed"] for v in H.values()))
+    return out
+
+
+def nb_claims(reg0, conf0, ref0):
+    """30 Dec 2026 (third portal fetch): round NB operators final (Section 2.4 paragraph and Figure 7, summary bullet,
+    6 table rows, open point, Section 7 totals). reg0/conf0/ref0 = report totals before NB1-NB6 (237/160/73)."""
+    import statistics as st
+    from omar_pfem.verification_agent import round_nb as NBR
+    out = []
+    def add(claim, printed, computed, nd=None):
+        ok = round(computed, nd) == printed if nd is not None else computed == printed
+        out.append({"claim": claim, "printed": printed, "computed": float(computed), "ok": bool(ok)})
+    S = J("nb_score.json"); H = {k: v for k, v in S["hypotheses"].items() if not k.startswith("NBK")}; C = S["per_class"]
+    don, film = NBR.lists(); film_s = [c for c in C if "transolver_film" in C[c]]
     F = os.path.join(NBR.OUT, "final")
     hv = lambda c, a_, n: os.path.exists(os.path.join(F, c, f"{a_}_n{n}.json"))
-    add("NB DeepONet n=1000 classes finished", 356, sum(hv(c, "deeponet", 1000) for c in don))
-    add("NB classes for DeepONet", 400, len(don))
-    add("NB Transolver-FiLM n=1000 classes finished", 174, sum(hv(c, "transolver_film", 1000) for c in film))
-    add("NB classes for Transolver-FiLM", 200, len(film))
+    add("NB DeepONet classes, all four sizes finished", 400, sum(all(hv(c, "deeponet", n) for n in (100, 250, 500, 1000)) for c in don))
+    add("NB Transolver-FiLM classes, both sizes finished", 200, sum(all(hv(c, "transolver_film", n) for n in (100, 1000)) for c in film))
+    add("NB usable DeepONet / FiLM classes", 600, S["usable"]["deeponet"] + S["usable"]["transolver_film"])
+    raw = lambda c, a_, n: json.load(open(os.path.join(F, c, f"{a_}_n{n}.json")))
+    add("NB diverged runs", 0, sum(bool(raw(c, "deeponet", n).get("diverged")) for c in don for n in (100, 250, 500, 1000))
+        + sum(bool(raw(c, "transolver_film", n).get("diverged")) for c in film for n in (100, 1000)))
+    L = lambda a_, n, k="test200_L2": [C[c][a_][str(n)][k] for c in (list(C) if a_ == "deeponet" else film_s)]
+    med = lambda a_, n, k="test200_L2": st.median(L(a_, n, k)) * 100
+    for n, want, nd in ((100, 0.22, 2), (250, 0.12, 2), (500, 0.070, 3), (1000, 0.038, 3)):
+        add(f"NB DeepONet median L2 n={n} (%)", want, med("deeponet", n), nd)
+    add("NB DeepONet median H1 n=100 (%)", 3.1, med("deeponet", 100, "test200_H1"), 1)
+    add("NB DeepONet median H1 n=1000 (%)", 0.62, med("deeponet", 1000, "test200_H1"), 2)
+    rd = st.median(a / b for a, b in zip(L("deeponet", 1000), L("deeponet", 100)))
+    rf = st.median(a / b for a, b in zip(L("transolver_film", 1000), L("transolver_film", 100)))
+    add("NB median factor DeepONet = table NB2", 0.20, rd, 2); add("NB median factor FiLM = table NB3", 0.22, rf, 2)
+    add("NB FiLM median L2 n=1000 (%)", 0.037, med("transolver_film", 1000), 3)
+    add("NB FiLM median H1 n=1000 (%)", 0.18, med("transolver_film", 1000, "test200_H1"), 2)
+    add("NB FiLM L2 <= 0.1% (classes) = table NB6", 200, sum(x <= 1e-3 for x in L("transolver_film", 1000)))
+    hd = {c: C[c]["deeponet"]["1000"]["test200_H1"] for c in film_s}
+    add("NB FiLM H1 below DeepONet (classes) = table NB5", 200, sum(C[c]["transolver_film"]["1000"]["test200_H1"] < hd[c] for c in film_s))
+    mono = sum(all(C[c]["deeponet"][str(a)]["test200_L2"] > C[c]["deeponet"][str(b)]["test200_L2"]
+                   for a, b in ((100, 250), (250, 500), (500, 1000))) for c in C)
+    add("NB DeepONet error falls at every step (classes) = table NB1", 400, mono)
+    add("NB DeepONet halved (classes) = table NB2", 400, sum(a <= 0.5 * b for a, b in zip(L("deeponet", 1000), L("deeponet", 100))))
+    add("NB FiLM halved (classes) = table NB3", 200, sum(a <= 0.5 * b for a, b in zip(L("transolver_film", 1000), L("transolver_film", 100))))
+    tr = L("transolver_film", 1000, "train_s"); ge = L("transolver_film", 1000, "generation_s")
+    add("NB FiLM n=1000 median training (h)", 2.8, st.median(tr) / 3600, 1)
+    add("NB FiLM n=1000 longest training (h)", 5.6, max(tr) / 3600, 1)
+    add("NB FiLM n=1000 median data generation (h)", 3.1, st.median(ge) / 3600, 1)
+    be = lambda n: [C[c]["transolver_film"][str(n)]["qoi"]["rel_L2"] for c in film_s]
+    b1, b2 = [st.median(q["break_even_batch1"] for q in be(n)) for n in (100, 1000)]
+    add("NB break-even median n=100 (queries)", 94764, round(b1)); add("NB break-even median n=1000 (queries)", 909293, round(b2))
+    add("NB break-even grew (classes) = table NB4", 200, sum(q2["break_even_batch1"] > q1["break_even_batch1"] for q1, q2 in zip(be(100), be(1000))))
+    add("NB break-even upper bounds at n=1000 (classes)", 163, sum(bool(q.get("upper_bound")) for q in be(1000)))
+    rb = st.median(q2["break_even_batch1"] / q1["break_even_batch1"] for q1, q2 in zip(be(100), be(1000)))
+    add("NB 'about five times smaller' (1 = DeepONet and FiLM factors 4.5-5.5)", 1, int(4.4 <= 1 / rf <= 5.5 and 4.5 <= 1 / rd <= 5.5))
+    add("NB 'about ten times larger' break-even (rounded median ratio)", 10, rb, 0)
+    nconf = sum(bool(v["prediction_confirmed"]) for v in H.values())
+    add("NB operator predictions registered", 6, len(H)); add("NB operator predictions confirmed", 5, nconf)
+    for k, want in (("NB1_deeponet_monotone", 1), ("NB2_deeponet_gain", 1), ("NB3_film_gain", 1),
+                    ("NB4_film_breakeven_grows", 1), ("NB5_film_vs_deeponet_H1", 1), ("NB6_film_L2_1e-3", 0)):
+        add(f"NB table {k} confirmed (1) / refuted (0)", want, int(bool(H[k]["prediction_confirmed"])))
+    add("NB memory predictions confirmed (open point)", 5, sum(bool(v["prediction_confirmed"]) for k, v in S["hypotheses"].items() if k.startswith("NBK")))
+    add("report total registered", 243, reg0 + len(H))
+    add("report total confirmed", 165, conf0 + nconf)
+    add("report total refuted", 74, ref0 + sum(v["verdict"] != "INCONCLUSIVE" and not v["prediction_confirmed"] for v in H.values()))
     return out
 
 

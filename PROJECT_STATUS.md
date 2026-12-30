@@ -28559,3 +28559,18 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
     verdicts with the interim score from git 2efbc103), table check -> 340/340 pass (concl.numbers included). 66 pages, 0 LaTeX
     errors, 0 undefined refs; Figs. 32/33 two pages after their first citation (pages 32/33 -> 34/35). Pending left: large-scale
     study (round LS running) and repository/licence (Omar).
+* 30 Dec ~13:30 UTC REPORT (Claude Doc fc97ff9f, rev 287 -> 341, direct edits) with the final NB/GG/GGH:
+  - Title/intro/byline 16-30 December, date chip 2026-12-30. Summary: "(interim)" removed, GGH 3.1 times; the "Running" bullet
+    replaced by "More training data (round NB)" (0.038 % / 0.037 %, about five times lower, break-even 94,764 -> 909,293, 5 of 6)
+    and a new "Running" bullet on round LS (pre-registered pilot, 64 per edge where 150 GB / 20 h allow, results 31 Dec, the
+    stale-level bug fixed post hoc and T1 rerun; no host names).
+  - Section 2.4: new paragraph "Ten times the training data on generated classes (round NB, 30 December)" + NEW Figure 7
+    (figures/nb/learning_curves.png, blob a768b05f-9011); all later figures renumbered 7-22 -> 8-23 (captions and citations).
+  - Section 5.4: GG about 1,000 s, 50 classes, better than fine-tuned in 46, "verdicts first scored on 18 did not change", 0.65 %;
+    GGH 50 classes, 3.1 times, 0.65 %, interim removed; Figure 21 picture replaced by the final figures/ggh/errors_l2_h1.png
+    (blob e83c8968-4f43), caption "50 held-out classes".
+  - Section 6 requirement 13 note (NB sample dependence, Section 2.4). Section 7: 243 / 165 / 74 / 4, LS frozen; table GG rows final
+    (0.16 %, 4 of 50, 0 of 21), GGH5 "3.1 times on 50 classes", 6 NB rows appended. Section 8: NB finished.
+  - report_agent_rounds_check.py: GG/GGH final values, gg interim comparison with git 2efbc103, new nb_claims() (NB operators +
+    totals 243/165/74) -> 402/402 agree. PDF export (75 pages) checked by script: 23 captions in order, each cited before it;
+    pages 1, 20-21 and 46 looked at.
