@@ -28532,3 +28532,16 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
     C2 24: 613 s. AMG setup times scale smoothly (C4 11 / 37 / 83 s). Likely contention on shared nodes (no core binding;
     the Krylov phase is single-threaded). LSP8 (time exponent) may be decided by noise: to discuss at scoring; future rounds
     should also record process CPU time and load average per level.
+* 30 Dec ~11:40 UTC NB FINAL SCORE (round_nb score on the complete fetch; usable DeepONet 400/400, FiLM 200/200; no missing or
+  diverged unit). NB1 monotone 400/400 TRUE, NB2 DeepONet gain 400/400 TRUE, NB3 FiLM gain 200/200 TRUE, NB4 break-even grows
+  200/200 TRUE (median 94,764 -> 909,293 queries), NB5 FiLM H1 < DeepONet H1 at 1000 200/200 TRUE, NB6 FiLM L2 <= 1e-3 200/200
+  TRUE (prediction False -> NOT confirmed); NBK1-5 TRUE (unchanged: 4,082 complete / 918 no verified reference of 5,000,
+  reliability 0.816, misses 4.9 %, original 59.3 %). Predictions confirmed 10/11. Independent check from the raw JSON
+  (scratchpad/tools/nb_indep.py): same counts; medians L2 DeepONet 0.224 / 0.122 / 0.070 / 0.038 %, FiLM 0.161 / 0.037 %;
+  H1 DeepONet 3.11 / 1.51 / 0.95 / 0.62 %, FiLM 0.58 / 0.18 %; ratio L2(1000)/L2(100) median 0.196 (DeepONet), 0.224 (FiLM);
+  training time median 1,640 s (DeepONet 1000), 10,127 s (FiLM 1000), max 20,217 s.
+  GG/GGH RE-SCORED (frozen scores): all verdicts unchanged (GG 1 of 5 TRUE as before; GGH 4 of 5). GGH now final (interim
+  false): held-out classes with NB 46 -> 50; NB FiLM n100 median H1 0.664 % -> 0.651 %; GGH fine-tuned 1.990 % -> ratio 3.06
+  (was 3.0; GGH5 FALSE). GG: held with NB 18 -> 50, seen 5 -> 21, NB FiLM n100 median L2 held 0.156 % -> 0.159 %, fine-tune
+  beats NB FiLM 11.1 % -> 8.0 %. NB figures regenerated from the complete data (final titles 400 / 200 classes), looked at:
+  learning_curves, breakeven (200 of 200 grow), film_vs_deeponet (200 of 200), train_time, gpu_models (sum 400).
