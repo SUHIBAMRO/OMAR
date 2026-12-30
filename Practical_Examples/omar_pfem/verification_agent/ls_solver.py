@@ -10,7 +10,10 @@ free DOFs and loads; built from the 3D solver's own setup), so only the linear s
     iterations are cheap and the final ones accurate; the nonlinear criterion is that of fem_fast3d,
     |R| <= tol |R0| per load step (tol = 1e-10) or |R| < 1e-14;
   * a step that makes J <= 0 at a quadrature point, or a non-finite residual, is halved up to 5 times; if that fails
-    the load step fails and the caller retries with more load steps (1, 2, 4, 8, 16, as fem_fast3d does up to 8).
+    the load step fails and the caller retries with more load steps (1, 2, 4, 8, 16, as fem_fast3d does up to 8);
+  * (30 Dec, after the pilot dry run: C3's imposed 60-degree twist inverted the graded elements next to the twisted
+    face, needing 8 load steps at level 8 and more on finer meshes) a predictor: each load step starts from the
+    linearised step that carries the imposed displacement increment into the body (predictor_rhs).
 
 No shared module is changed. Check against the 3D solver on small levels: python -m ...ls_solver check
 """
@@ -40,50 +43,180 @@ def _rbm(D, S):
     return B
 
 
+def tangent_values_chunked(D, uf, fr, chunk=8000):
+    """D.tangent_values(uf, fr) computed over chunks of elements (the same expressions, in the same order), so that
+    the einsum intermediates of one chunk, not of the whole mesh, are in memory; check() proves equality."""
+    import torch
+    ue_all = D.full(uf, fr)[D.dofs].view(-1, 10, 3)
+    I = torch.eye(3, dtype=uf.dtype, device=uf.device)
+    II = torch.einsum("ik,JL->iJkL", I, I)[None, None]
+    keep = D.keep.view(-1, 900)
+    out = torch.empty(int(D.keep.sum()), dtype=uf.dtype, device=uf.device)      # filled chunk by chunk (no cat copy)
+    pos = 0
+    for s in range(0, ue_all.shape[0], chunk):
+        ue, G, w = ue_all[s:s + chunk], D.G[s:s + chunk], D.w[s:s + chunk]
+        F = torch.einsum("eai,eqaj->eqij", ue, G) + I
+        J = torch.linalg.det(F)
+        Fit = torch.linalg.inv(F).transpose(-1, -2)
+        lnJ = torch.log(J)
+        A = (D.mu * II
+             + (D.mu - D.lam * lnJ)[..., None, None, None, None] * torch.einsum("eqiL,eqkJ->eqiJkL", Fit, Fit)
+             + D.lam * torch.einsum("eqiJ,eqkL->eqiJkL", Fit, Fit))
+        Ke = torch.einsum("eqaJ,eqiJkL,eqbL,eq->eaibk", G, A, G, w).reshape(-1, 900)
+        v = Ke[keep[s:s + chunk]]
+        out[pos:pos + v.numel()] = v
+        pos += v.numel()
+    assert pos == out.numel()
+    return out
+
+
+def _internal_free(D, u_full):
+    """Internal force at the free DOFs of a full DOF vector (the expressions of Discretisation3D.residual)."""
+    import torch
+    ue = u_full[D.dofs].view(-1, 10, 3)
+    F = torch.einsum("eai,eqaj->eqij", ue, D.G) + torch.eye(3, dtype=u_full.dtype, device=u_full.device)
+    J = torch.linalg.det(F)
+    Fit = torch.linalg.inv(F).transpose(-1, -2)
+    P = D.mu * (F - Fit) + D.lam * torch.log(J)[..., None, None] * Fit
+    re = torch.einsum("eqij,eqaj,eq->eai", P, D.G, D.w).reshape(-1)
+    r = torch.zeros(D.N, dtype=u_full.dtype, device=u_full.device).index_add(0, D.dofs.reshape(-1), re)
+    return r[D.free_t]
+
+
+def predictor_rhs(D, uf, fr_old, fr_new):
+    """Right-hand side -K_fD (uD_new - uD_old) + (f_new - f_old) of the linearised step from the converged state
+    (uf, fr_old) to the load fraction fr_new; K_fD (tangent block free x Dirichlet) applied by forward-mode
+    differentiation of the internal force. Its solution with K_ff extends the imposed displacement increment
+    smoothly into the body, instead of a jump at the Dirichlet faces that can invert the elements next to them."""
+    import torch
+    uD0, f0 = D.load(fr_old)
+    uD1, f1 = D.load(fr_new)
+
+    def R_of(uD):
+        u = torch.zeros(D.N, dtype=uf.dtype, device=uf.device).index_copy(0, D.free_t, uf).index_copy(0, D.D_t, uD)
+        return _internal_free(D, u)
+    _, jv = torch.func.jvp(R_of, (uD0,), (uD1 - uD0,))
+    return -jv + (f1 - f0)
+
+
 def _min_J(D, uf, fr):
     _, J, _ = D._kin(uf, fr)
     return float(J.min())
 
 
-def newton_amg(D, S, nsteps=1, tol=1e-10, max_iter=30, log=None):
-    """Newton with AMG-preconditioned Krylov solves on the CPU. Returns (free-DOF solution, statistics)."""
+def _amg_solve(K, B, b, tol, st):
     import pyamg
+    t0 = time.perf_counter()
+    ml = pyamg.smoothed_aggregation_solver(K, B=B, symmetry="symmetric", max_coarse=2000)
+    st["setup_s"] += time.perf_counter() - t0
+    t0 = time.perf_counter()
+    res = []
+    x = ml.solve(b, tol=tol, accel="cg", maxiter=1000, residuals=res)
+    if not np.isfinite(x).all() or np.linalg.norm(b - K @ x) > 10 * tol * np.linalg.norm(b):
+        st["gmres_fallbacks"] += 1
+        res = []
+        x = ml.solve(b, tol=tol, accel="gmres", maxiter=1000, residuals=res)
+    st["solve_s"] += time.perf_counter() - t0
+    return x, len(res) - 1
+
+
+class Pattern:
+    """The CSR structure of the free-free tangent, computed once per discretisation: indptr, indices and, for every
+    raw element entry (D.row, D.col), its slot in the CSR data, so that every Newton iteration fills the matrix with
+    one bincount instead of a COO-to-CSR conversion (which sorts and copies all raw entries each time). The raw COO
+    indices are then released (free_coo): they are not used again on the CPU path. check_pattern() proves that the
+    matrix equals scipy's COO-to-CSR one."""
+
+    def __init__(self, D, free_coo=True):
+        m = D.m
+        key = D.row.numpy().astype(np.int64) * m + D.col.numpy()
+        uniq, inv = np.unique(key, return_inverse=True)
+        del key
+        self.nnz, self.m = len(uniq), m
+        idt = np.int32 if self.nnz < 2 ** 31 - 1 else np.int64
+        self.scatter = inv.astype(idt)
+        del inv
+        rows = uniq // m
+        self.indices = (uniq - rows * m).astype(np.int32 if m < 2 ** 31 - 1 else np.int64)
+        self.indptr = np.searchsorted(rows, np.arange(m + 1)).astype(np.int64)
+        del uniq, rows
+        if free_coo:
+            D.row = D.col = None
+
+    def matrix(self, vals):
+        import scipy.sparse as sp
+        data = np.bincount(self.scatter, weights=vals, minlength=self.nnz)
+        return sp.csr_matrix((data, self.indices, self.indptr), shape=(self.m, self.m))
+
+
+def pattern_of(D):
+    if getattr(D, "_ls_pattern", None) is None:
+        D._ls_pattern = Pattern(D)
+    return D._ls_pattern
+
+
+def _assemble(D, u, fr, st):
+    t0 = time.perf_counter()
+    K = pattern_of(D).matrix(tangent_values_chunked(D, u, fr).numpy())
+    st["assemble_s"] += time.perf_counter() - t0
+    return K
+
+
+def check_pattern(D, uf, fr):
+    """max |K_pattern - K_coo| / max |K| for one state (D still holding its raw COO indices)."""
     import scipy.sparse as sp
+    v = tangent_values_chunked(D, uf, fr).numpy()
+    K1 = sp.coo_matrix((v, (D.row.numpy(), D.col.numpy())), shape=(D.m, D.m)).tocsr()
+    K2 = Pattern(D, free_coo=False).matrix(v)
+    return float(abs(K1 - K2).max() / abs(K1).max()), int(K1.nnz), int(K2.nnz)
+
+
+def newton_amg(D, S, nsteps=1, tol=1e-10, max_iter=30, log=None, predictor=True):
+    """Newton with AMG-preconditioned Krylov solves on the CPU. Returns (free-DOF solution, statistics).
+    predictor: each load step starts from the linearised step (predictor_rhs), solved with the tangent of the last
+    converged state; |R0| of the step's criterion is then max(|rhs|, |R(start)|), the first-order size of the
+    residual a start without predictor would have, so the criterion means the same as in fem_fast3d."""
     import torch
     B = _rbm(D, S)
     u = torch.zeros(D.m, dtype=torch.float64)
-    st = {"newton_iters": [], "krylov_iters": [], "setup_s": 0.0, "solve_s": 0.0, "assemble_s": 0.0, "halvings": 0,
-          "gmres_fallbacks": 0}
+    st = {"newton_iters": [], "krylov_iters": [], "predictor_krylov": [], "predictor_scale": [], "setup_s": 0.0,
+          "solve_s": 0.0, "assemble_s": 0.0, "halvings": 0, "gmres_fallbacks": 0}
     for s in range(1, nsteps + 1):
         fr = s / nsteps
         r0 = None
+        if predictor:
+            fp = (s - 1) / nsteps
+            b = predictor_rhs(D, u, fp, fr).numpy()
+            nb = float(np.linalg.norm(b))
+            if nb > 0:
+                du, k = _amg_solve(_assemble(D, u, fp, st), B, b, 1e-6, st)
+                st["predictor_krylov"].append(k)
+                du = torch.tensor(du)
+                a = 1.0
+                for _ in range(6):
+                    un = u + a * du
+                    if _min_J(D, un, fr) > 0 and torch.isfinite(D.residual(un, fr)).all():
+                        u = un
+                        break
+                    a *= 0.5
+                else:
+                    a = 0.0
+                st["predictor_scale"].append(a)
+                r0 = max(nb, float(D.residual(u, fr).norm()))
         for it in range(max_iter + 1):
             R = D.residual(u, fr)
             nr = float(R.norm())
             if not np.isfinite(nr):
                 raise RuntimeError(f"non-finite residual in load step {s}/{nsteps}")
             r0 = nr if r0 is None else r0
-            if nr < 1e-14 or (it > 0 and nr <= tol * r0):
+            if nr < 1e-14 or ((it > 0 or predictor) and nr <= tol * r0):
                 break
             if it == max_iter:
                 raise RuntimeError(f"Newton not converged in load step {s}/{nsteps} (|R|/|R0| = {nr / r0:.2e})")
-            t0 = time.perf_counter()
-            K = sp.coo_matrix((D.tangent_values(u, fr).numpy(), (D.row.numpy(), D.col.numpy())), shape=(D.m, D.m)).tocsr()
-            st["assemble_s"] += time.perf_counter() - t0
-            t0 = time.perf_counter()
-            ml = pyamg.smoothed_aggregation_solver(K, B=B, symmetry="symmetric", max_coarse=2000)
-            st["setup_s"] += time.perf_counter() - t0
+            K = _assemble(D, u, fr, st)
             eta = min(1e-2, max(1e-12, nr / r0))
-            b = -R.numpy()
-            t0 = time.perf_counter()
-            res = []
-            du = ml.solve(b, tol=eta, accel="cg", maxiter=1000, residuals=res)
-            if not np.isfinite(du).all() or np.linalg.norm(b - K @ du) > 10 * eta * np.linalg.norm(b):
-                st["gmres_fallbacks"] += 1
-                res = []
-                du = ml.solve(b, tol=eta, accel="gmres", maxiter=1000, residuals=res)
-            st["solve_s"] += time.perf_counter() - t0
-            st["krylov_iters"].append(len(res) - 1)
+            du, k = _amg_solve(K, B, -R.numpy(), eta, st)
+            st["krylov_iters"].append(k)
             du = torch.tensor(du)
             a = 1.0
             for _ in range(6):

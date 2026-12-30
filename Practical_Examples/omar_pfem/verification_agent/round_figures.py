@@ -391,6 +391,9 @@ def main(argv):
     if what == "nb":                                                      # 30 Dec: round NB operators (round_nb_figures)
         from omar_pfem.verification_agent import round_nb_figures as RNB
         RNB.main()
+    if what == "ls":                                                      # 30 Dec: round LS pilot (round_ls_figures)
+        from omar_pfem.verification_agent import round_ls_figures as RLS
+        RLS.main()
 
 
 if __name__ == "__main__":

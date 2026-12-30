@@ -60,5 +60,27 @@
    "prediction": true
   }
  },
- "what_follows": "the levels that pass d(n/2, n) <= 1e-4 (or, where none passes, the finest level with its measured d) and the measured time per sample at that level fix the size of the LS data set (samples per body), pre-registered separately before any LS data are generated"
+ "what_follows": "the levels that pass d(n/2, n) <= 1e-4 (or, where none passes, the finest level with its measured d) and the measured time per sample at that level fix the size of the LS data set (samples per body), pre-registered separately before any LS data are generated",
+ "amendments": [
+  {
+   "utc": "2026-12-30T01:11:40Z",
+   "before": "any cluster result of the pilot (nothing submitted); after the local dry run (levels <= 8, all six bodies) and a local C4 check at levels 4, 6, 8, 12",
+   "changes": [
+    "solver (ls_solver.newton_amg): a linearised load-step predictor, because C3's imposed twist inverted the graded elements at the twisted face (8 load steps at level 8 without it, 1 with it; same solution to 2e-13; ls_solver check re-run: 2e-16, 6e-13, 6e-14 against the 3D solver)",
+    "solver: the CSR pattern of the tangent is computed once (identical matrix to 3e-16); tangent filled in place",
+    "comparison (ls_compare): candidates far outside their straight tetrahedron skip Newton (identical d on three bodies, 2.7-4.2 times faster; check re-run, identical numbers)",
+    "guards: memory predicted from the marginal memory per unknown of the last two levels (x 1.25), LS_MEM_GB = 150 below rusage 200 GB, LS_HOURS = 20; setup failures recorded; comparison times in the time prediction",
+    "GPU path: the 'cuda' discretisation raises on a non-finite residual (cuDSS would factorise NaN matrices), starts that are inverted are skipped, load steps up to 32; Newton iterations recorded for a per-iteration comparison with the CPU",
+    "C4 has an exact radial solution (round_ls.c4_exact, a 1D boundary value problem): its true relative L2 error is recorded at every level"
+   ],
+   "new_hypothesis": {
+    "LSP10_d_tracks_exact": {
+     "statement": "for C4, at every level n of the ladder for which both exist, d(n/2, n) lies within a factor 2 of the exact relative L2 error of level n/2",
+     "prediction": true,
+     "seen_before": "local values at levels 4-12: d(4,8) = 7.58e-3 vs e(4) = 6.81e-3; d(6,12) = 2.77e-3 vs e(6) = 2.50e-3 (ratios 1.11); formulated after seeing them, so it tests only whether this holds up to millions of unknowns"
+    }
+   },
+   "acceptance_criteria_changed": "none (LSP1-LSP9 unchanged)"
+  }
+ ]
 }

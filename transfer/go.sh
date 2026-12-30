@@ -4,6 +4,7 @@
 #   bash ~/go.sh fetch    -> packs the JSON results of every round into ~/results_latest.tar.gz and prints its md5
 #   bash ~/go.sh figs     -> packs the stored 2D final-run predictions used by the paper figures into ~/figs_latest.tar.gz
 #   bash ~/go.sh figs3d   -> packs the first stored test sample of each 3D body into ~/figs3d.tar.gz
+#   bash ~/go.sh ls       -> round LS pilot: results, figure data (surfaces up to 8 MB), GPU logs, job logs -> ~/ls_latest.tar.gz
 # From the laptop (one password each):
 #   ssh gole3157@cslogin.tu-ilmenau.de "bash ~/go.sh status"
 #   ssh gole3157@cslogin.tu-ilmenau.de "bash ~/go.sh fetch"; scp -O gole3157@cslogin.tu-ilmenau.de:~/results_latest.tar.gz $HOME\Downloads\
@@ -21,7 +22,7 @@ case "$1" in
     fi
     cd $P
     echo "== checks (job prefix: finished-ok / files / ^FAILED / Traceback / EXCLUDED / PRECHECK_FAILED = requeued elsewhere)"
-    for p in msdataR msR ms3dataR ms3R nbdata nbgen nb v4data v4 ph vbdata vb bs knb ph2 bsa lp st gg ggh; do
+    for p in msdataR msR ms3dataR ms3R nbdata nbgen nb v4data v4 ph vbdata vb bs knb ph2 bsa lp st gg ggh ls; do
       n=$(ls $p.*.out 2>/dev/null | wc -l)
       [ "$n" -eq 0 ] && continue
       echo "$p: ok=$(grep -l 'Successfully completed' $p.*.out | wc -l) files=$n FAILED=$(cat $p.*.out | grep -c '^FAILED') Traceback=$(cat $p.*.err 2>/dev/null | grep -c Traceback) EXCLUDED=$(cat $p.*.out | grep -c EXCLUDED) PRECHECK_FAILED=$(cat $p.*.out | grep -c '^PRECHECK FAILED on')"
@@ -30,7 +31,7 @@ case "$1" in
     ;;
   fetch)
     cd $V
-    L=$(ls -d ms_runs ms3_runs nb_runs v4_runs ng_runs phys_runs vb_runs bs_runs ph2_runs bsa_runs lp_runs st_runs gg_runs ggh_runs knowledge_experiment_nb.json knb_features.json 2>/dev/null)
+    L=$(ls -d ms_runs ms3_runs nb_runs v4_runs ng_runs phys_runs vb_runs bs_runs ph2_runs bsa_runs lp_runs st_runs gg_runs ggh_runs ls_runs knowledge_experiment_nb.json knb_features.json 2>/dev/null)
     N=$(ls -d no_runs/X1157_generated 2>/dev/null && for k in $(seq 1157 6156); do [ -d no_runs/X${k}_generated ] && echo no_runs/X${k}_generated; done)
     tar czf ~/results_latest.tar.gz --exclude='*.npz' --exclude='pretrain.pt' $L $(echo "$N" | sort -u) 2>/dev/null
     ls -la ~/results_latest.tar.gz; md5sum ~/results_latest.tar.gz
@@ -71,5 +72,15 @@ for f in sorted(glob.glob('no_runs3d/*/test.npz')):
     tar czf ~/figs3d.tar.gz -C ~ figs3d
     ls -la ~/figs3d.tar.gz; md5sum ~/figs3d.tar.gz
     ;;
-  *) echo "usage: bash ~/go.sh status | fetch | figs | figs3d" ;;
+  ls)
+    # round LS pilot: every json, the figure data (display.npz, surface_<n>.npz up to 8 MB; not level_<n>.npz, the
+    # full solutions), the GPU logs and the job logs (run files are only read)
+    cd $V
+    F=$(find ls_runs/pilot \( -name '*.json' -o -name 'display.npz' -o -name 'nvidia_smi_*.csv' -o \( -name 'surface_*.npz' -size -8M \) \) 2>/dev/null | sort)
+    G=$(cd $P && ls ls.*.out ls.*.err 2>/dev/null)
+    tar czf ~/ls_latest.tar.gz -C $V $F -C $P $G 2>/dev/null
+    echo "$(echo "$F" | grep -c level_) level files, $(echo "$F" | grep -c surface_) surfaces, $(echo "$G" | grep -c .out) job logs"
+    ls -la ~/ls_latest.tar.gz; md5sum ~/ls_latest.tar.gz
+    ;;
+  *) echo "usage: bash ~/go.sh status | fetch | figs | figs3d | ls" ;;
 esac

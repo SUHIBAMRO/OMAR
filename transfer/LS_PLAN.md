@@ -66,13 +66,23 @@ Recommendation: A first (lower risk, reuses the verified 2D pipeline), B as a la
    speed-up, memory against unknowns; GPU utilisation; training curves), paper and report: 2 days.
 Total about 2-3 weeks of work if the pilot does not force a redesign.
 
+## Phase 0 status (30 Dec 01:30 UTC): pilot READY, nothing submitted (guide: transfer/LS_PILOT.md)
+- ls_solver.py: Newton-AMG (pyamg SA, rigid-body modes, CG/GMRES), load-step predictor, chunked tangent, CSR pattern
+  computed once. Equals the 3D solver to 2e-16 / 6e-13 / 6e-14. Peak memory ~16.5 kB per unknown (was 48), so about
+  9 M unknowns in the 150 GB budget.
+- ls_compare.py: P2 tetrahedron mesh-to-mesh relative L2 difference. On C4 it tracks the exact error within 11 %.
+- round_ls.py: the pilot (ladder 4-64, CPU + GPU, d(n/2, n), C4 exact error, guards, resumable, atomic writes,
+  score LSP1-LSP10); round_ls_figures.py: `round_figures ls` (15 figure types).
+- Pre-registration frozen 00:22 UTC + amendment 1 (01:11 UTC, before any cluster result).
+- Bundle transfer/ls_pilot.tar.gz (md5 823031ca...), with the pyamg wheel (the cluster has no internet).
+
 ## Questions answered only by the pilot (risks)
 - Largest 2D P2 system cuDSS factorises on 40/80 GB; time per Newton solve at 1-4 M unknowns.
 - Whether the n/2n check fits on one GPU or needs the iterative path.
 - Training time per epoch at 1e6 nodes with element subsampling, and the accuracy cost of subsampling.
 
 ## Needs Omar
-- The design choice A or B.
+- (done 30 Dec) design choice B; the paper waits for LS.
+- Pilot: upload the bundle, `ls_setup.sh check` (read-only), then with his OK `ls_setup.sh install` and the bsub line
+  (transfer/LS_PILOT.md).
 - Every cluster submission (bsub/bkill) as before.
-- Whether paper submission waits for round LS or the paper goes out with LS as future work and LS becomes the
-  next paper.

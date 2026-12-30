@@ -28429,3 +28429,23 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   - ls_solver.py: Newton with pyamg SA-AMG (rigid-body modes) + CG (GMRES fallback), inexact Newton, J>0 halving, load-step ladder 1-16; same discrete problem as fem_fast3d.Discretisation3D. check -> ls_solver_check.json: equals the 3D solver (PARDISO) to 4e-16 / 1.2e-15 / 5.8e-14 on C5, C6, C2 at level 4, large-load corners.
   - ls_compare.py: relative L2 difference of two P2 tet solutions on different meshes (fine-mesh quadrature, own point locator: candidates = elements around the 8/32/128 nearest geometry nodes, Newton inverse isoparametric map, accepted only if converged). check -> ls_compare_check.json: identical mesh 5e-15, own quadrature 5e-15, interpolation order 2.91 (h^3). Bugs found and fixed on the way: centroid candidates missed the containing element on graded meshes (rank up to 136); unconverged Newton was accepted. skfem Basis.probes ran out of memory -> not used.
   - Local nonlinear timing (ls_nonlinear_timing_local.jsonl, C5 large-load corner): level 8 53,025 free unknowns 70 s, level 12 150,477 240 s (contended CPU), 7 Newton iterations, 8-23 CG iterations each; peak 7.2 GB at 150k (~48 kB per unknown) -> level 16 killed for memory on 15 GB. NEXT: element-chunked tangent assembly (memory), round_ls.py pilot (CPU AMG + GPU cuDSS ladders, n/2n differences, nvidia-smi log), job script, stub dry run. Omar will need to pip install pyamg in the cluster env (ask first).
+* 30 Dec 00:20-01:30 UTC round LS PILOT READY (nothing submitted; guide transfer/LS_PILOT.md, bundle transfer/ls_pilot.tar.gz
+  md5 823031ca31722e72fccda06384744898, 2,397,867 bytes; ls_job.sh md5 f9cdafaf). Pre-registration ls_pilot_preregistration.json
+  frozen 00:22 UTC (commit 626ae2ab, LSP1-LSP9) + amendment 1 at 01:11 UTC (before any cluster result: the solver, comparison and
+  guard changes below; new LSP10 "C4: d(n/2,n) within a factor 2 of the exact error of level n/2", formulated after the local
+  values 1.11). Work and checks:
+  - ls_solver: chunked tangent (bitwise equal), CSR pattern built once (3e-16), linearised load-step predictor (C3: 1 load step
+    instead of 8, same solution 2e-13; Newton iterations fall on every body); check re-run 2e-16 / 6e-13 / 6e-14. Memory at C5
+    level 12: 3.4 GB peak (was 7.2), ~16.5 kB per unknown at level 10.
+  - ls_compare: prefilter on the straight tetrahedron before Newton (identical d on C6/C4/C3, 2.7-4.2x faster); check re-run.
+  - round_ls.py (pilot: ladder 4..64 at the large-load corner, CPU Newton-AMG + GPU cuDSS, d(n/2,n), C4 exact error from a
+    1D radial BVP (round_ls.c4_exact), display-surface error maps, time/memory guards, resumable, atomic writes, re-solve on
+    a different gmsh mesh, score LSP1-LSP10) and round_ls_figures.py (`round_figures ls`: meshes, deformed von Mises, error
+    maps, convergence + C4 exact panel, time, time per Newton iteration, memory, speed-up + CG, GPU utilisation).
+  - C4 exact check (local): e(4) 6.81e-3, e(6) 2.50e-3, e(8) 1.01e-3, e(12) 3.16e-4 (order 2.9); d(4,8) 7.58e-3, d(6,12) 2.77e-3.
+  - Dry runs: all six bodies levels 4-8 through `python -m ... round_ls pilot <i>` in an isolated tree (rc 0, also precheck,
+    score, figures); ls_job.sh end to end in a fake home (no CUDA -> exit 3; GPU stub -> levels, agreement 3e-14, nvidia-smi
+    log, resume without work, guards, mismatch re-solve); ls_setup.sh check/install in a fake cluster home (changed dependency
+    -> STOP); bsub line under bash -i -H with a stub bsub (18 args intact, md5 guard); go.sh ls/status.
+  - Dry-run figures looked at (scratchpad only, not committed: they are not pilot results).
+  NEXT (Omar): upload bundle, `bash ~/ls_pilot/ls_setup.sh check`; with his OK `install` and the bsub line. NB fetch still due.

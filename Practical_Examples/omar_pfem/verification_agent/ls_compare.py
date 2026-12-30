@@ -106,17 +106,38 @@ class Locator:
         lam[~np.isfinite(lam) | ~(miss <= 1e-9 * size)] = -np.inf          # Newton not converged: not this element
         return xi, lam
 
-    def locate(self, pts, newton=6):
-        """pts (m, 3) -> element (m,), reference coordinates (m, 3), smallest barycentric coordinate (m,)."""
+    PREFILTER = -0.25
+
+    def _prefilter(self, e, P):
+        """Smallest barycentric coordinate of P in the STRAIGHT tetrahedron of each candidate: Newton is run only where
+        it is >= PREFILTER (a curved P2 element differs from its straight one by far less than a quarter of its size
+        on these meshes), so the far candidates cost one 3x3 product, not six Newton iterations."""
+        xi0 = np.einsum("mij,mj->mi", self.Ainv[e], P - self.V[e, 0])
+        return np.minimum(1 - xi0.sum(1), xi0.min(1)) >= self.PREFILTER
+
+    def locate(self, pts, newton=6, prefilter=True):
+        """pts (m, 3) -> element (m,), reference coordinates (m, 3), smallest barycentric coordinate (m,).
+        prefilter (30 Dec, speed): candidates far outside their straight tetrahedron skip Newton; a point that is still
+        unresolved after the last round is located again without the filter, as before."""
         m = len(pts)
         best_e = np.zeros(m, int)
         best_xi = np.zeros((m, 3))
         best_min = np.full(m, -np.inf)
-        for kn in (self.kn, 4 * self.kn, 16 * self.kn):
+        rounds = [(self.kn, prefilter), (4 * self.kn, prefilter), (16 * self.kn, prefilter)]
+        if prefilter:
+            rounds.append((16 * self.kn, False))
+        for kn, filt in rounds:
             todo = np.where(best_min < -1e-8)[0]
+            if not filt:
+                todo = todo[~np.isfinite(best_min[todo])]       # only points with no accepted candidate at all
             if len(todo) == 0:
-                break
+                continue
             pi, e = self._pairs(pts[todo], kn)
+            if filt:
+                k = self._prefilter(e, pts[todo][pi])
+                pi, e = pi[k], e[k]
+                if len(pi) == 0:
+                    continue
             xi, lam = self._newton(e, pts[todo][pi], newton)
             order = np.lexsort((-lam, pi))                             # per point, the largest lam first
             first = np.r_[True, pi[order][1:] != pi[order][:-1]]

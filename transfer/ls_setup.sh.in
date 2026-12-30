@@ -1,0 +1,61 @@
+#!/bin/bash
+# Round LS pilot bundle (30 Dec 2026). Run in the folder the bundle was extracted to (~/ls_pilot), in the DCV terminal:
+#   bash ~/ls_pilot/ls_setup.sh check     read-only: md5 of the bundle, of the cluster files the pilot uses, of the
+#                                         new files and of ~/go.sh; the Python environment. Changes nothing.
+#   bash ~/ls_pilot/ls_setup.sh install   (Omar's OK) only if check is OK: copies the 5 new files into
+#                                         ~/OMAR_z/Practical_Examples, replaces ~/go.sh (old one kept as
+#                                         ~/go.sh.before_ls), installs pyamg 5.4.1 from the wheel into env omar
+#                                         (no internet needed), then runs the pilot's CPU precheck on this node.
+set -u
+B=$(cd "$(dirname "$0")" && pwd)
+P=~/OMAR_z/Practical_Examples
+OLD_GO=@OLD_GO@
+NEW_GO=@NEW_GO@
+NEW="@NEW@"
+
+check() {
+  ok=1
+  echo "== 1. bundle files"
+  if (cd "$B" && md5sum -c MD5SUMS --quiet); then echo "bundle md5: OK"; else echo "bundle md5: FAILED"; ok=0; fi
+  echo "== 2. cluster files the pilot uses (must be identical to the tested ones)"
+  while read -r m f; do
+    if [ ! -f "$P/$f" ]; then echo "MISSING   $f"; ok=0
+    elif [ "$(md5sum < "$P/$f" | cut -c1-32)" = "$m" ]; then echo "OK        $f"
+    else echo "DIFFERENT $f"; ok=0; fi
+  done < "$B/DEPS.md5"
+  echo "== 3. new files (must not exist yet, or be identical)"
+  for f in $NEW; do
+    if [ -f "$P/$f" ]; then
+      if cmp -s "$P/$f" "$B/files/$f"; then echo "SAME      $f"; else echo "EXISTS, DIFFERENT $f"; ok=0; fi
+    else echo "new       $f"; fi
+  done
+  [ -d "$P/omar_pfem/verification_agent/ls_runs" ] && echo "note: ls_runs already exists (a pilot ran before)"
+  echo "== 4. ~/go.sh"
+  g=$(md5sum < ~/go.sh 2>/dev/null | cut -c1-32)
+  if [ "$g" = "$OLD_GO" ]; then echo "old version: OK (install replaces it, keeps ~/go.sh.before_ls)"
+  elif [ "$g" = "$NEW_GO" ]; then echo "already the new version"
+  else echo "another version ($g): install keeps it as ~/go.sh.before_ls and puts the new one in place"; fi
+  echo "== 5. python env omar"
+  source ~/miniconda3/etc/profile.d/conda.sh && conda activate omar
+  python -c "import sys, numpy, scipy; print('python', sys.version.split()[0], 'numpy', numpy.__version__, 'scipy', scipy.__version__)"
+  python -c "import pyamg; print('pyamg already installed:', pyamg.__version__)" 2>/dev/null || echo "pyamg not installed yet (install adds 5.4.1)"
+  if [ $ok = 1 ]; then echo "CHECK RESULT: OK"; else echo "CHECK RESULT: STOP (nothing changed; send this output)"; fi
+}
+
+case "${1:-}" in
+  check) check ;;
+  install)
+    out=$(check)
+    echo "$out" | tail -1
+    echo "$out" | tail -1 | grep -q "CHECK RESULT: OK" || { echo "$out"; echo "STOP: check failed, nothing changed"; exit 1; }
+    for f in $NEW; do mkdir -p "$P/$(dirname "$f")"; cp "$B/files/$f" "$P/$f"; echo "copied    $f"; done
+    if ! cmp -s ~/go.sh "$B/go.sh"; then cp ~/go.sh ~/go.sh.before_ls; cp "$B/go.sh" ~/go.sh; echo "go.sh replaced (old: ~/go.sh.before_ls)"; fi
+    source ~/miniconda3/etc/profile.d/conda.sh && conda activate omar
+    python -c "import pyamg" 2>/dev/null || pip install --no-index --no-deps "$B"/wheels/pyamg-5.4.1-*.whl
+    python -c "import pyamg; print('pyamg', pyamg.__version__)" || { echo "STOP: pyamg not importable"; exit 1; }
+    cd "$P" && python -m omar_pfem.verification_agent.round_ls precheck 2>&1 | grep -v -i warn
+    echo "ls_job.sh md5: $(md5sum < ls_job.sh | cut -c1-8)"
+    echo "INSTALL DONE"
+    ;;
+  *) echo "usage: bash ls_setup.sh check | install" ;;
+esac
