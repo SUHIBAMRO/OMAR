@@ -28502,3 +28502,5 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   the fake cluster home: install, repeat = no-op, changed file = STOP). round_ls.py md5 c8a692fb2a7150ae435efeee9863364c.
   NEXT (Omar's OK): upload + check, install, bkill 4100175[5], bsub ls[1,5] (LS_PILOT.md "Fix 1"). NB results_latest
   (md5 11b78991...) still to download/upload.
+* 30 Dec (Omar): OK given for fix 1 install, bkill 4100175[5] and bsub ls[1,5] (LS_PILOT.md "Fix 1", steps 1-5). He runs them
+  in the DCV terminal; step 1 (upload + md5 + check) first, install only after CHECK RESULT: OK.
