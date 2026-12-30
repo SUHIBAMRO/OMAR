@@ -28659,3 +28659,10 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   - Omar starts the team by saying e.g. "شغّل الفريق على <الشي>".
   - The agents are listed by name from the next session; in this session the main session passes their instructions
     itself.
+- 30 Dec 2026: AUTOPILOT PREPARED (Omar wants the work to continue around the clock).
+  - New files:
+    - AUTOPILOT.md: the procedure of one scheduled run (start, choose one item, review team, never-list, finish with a
+      3-line Arabic summary for Omar's phone);
+    - WORK_QUEUE.md: ordered items tagged [auto] / [Omar];
+    - CLAUDE.md: short "Autopilot" section.
+  - The scheduled task itself is NOT created yet: it waits for Omar's OK and his choice of how often it runs.

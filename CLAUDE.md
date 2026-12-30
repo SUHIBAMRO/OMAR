@@ -51,3 +51,9 @@ happen. Always work like this." Before anything is sent to the cluster or shown 
 - Figures are made from the stored results by `omar_pfem.verification_agent.round_figures <round>` (locally after
   fetch, so cluster jobs never depend on plotting), saved as PNG + PDF in verification_agent/figures/<round>/,
   looked at before they are shown, committed, and listed in PROJECT_STATUS.
+
+# Autopilot (Omar, 30 Dec 2026)
+
+Work continues around the clock through a scheduled task. Each run follows `AUTOPILOT.md`, takes the next item from
+`WORK_QUEUE.md`, and checks every change with the review team in `.claude/agents/` (reviewer, fixer, tester, verifier)
+before committing. Keep WORK_QUEUE.md current in interactive sessions too.
