@@ -1,0 +1,32 @@
+(Draft of 30 December 2026. Replaces the unsent draft of 25 December; follow-up to the email of 22 December.
+Every number is taken from the report (Claude Doc rev 341, checked by report_agent_rounds_check.py, 402/402) or the
+audited paper (audit_numbers.py, 340/340); check_email_numbers.py checks that each number in this text occurs in the report.
+Attachment: verification_workflow/Autonomous_Verification_Workflow_Update_2026-12-30.pdf (75 pages).
+NOT SENT. Omar sends it.)
+
+Subject: Update: neural operators with ten times the data on 400 classes, repair of inverted predictions, checks of the agent
+
+Dear Professor Rabczuk,
+
+Since my email of 22 December, the runs I mentioned have finished. The updated report is attached; the main results are below.
+
+1. Agentic loop on 5,000 further classes. 4,082 of them (81.6%) received a verified reference, and 400 classes now have 1,200 training and test problems each. On the 4,082 classes the agent's choice of the finite-element level missed the accuracy target in 4.9% of 48,984 decisions, against 59.3% for its original rule and 53.8% for a fixed level 8.
+
+2. Ten times the training data. DeepONet was trained on 400 of these classes and Transolver-FiLM on 200 of them, with 100 to 1,000 samples. With 1,000 samples the median displacement errors were 0.038% and 0.037%, about five times lower than with 100, and lower in every class; Transolver-FiLM's H1 error was lower than DeepONet's in all 200 classes. Because data generation and training also cost ten times more, Transolver-FiLM's break-even with complete costs grew about ten times, from a median of 94,764 to 909,293 queries. On the six manufactured families the larger data set at least halved the error in 143 of 143 pairs, but the error against the exact field stayed at 1.8-4.2% for Transolver-FiLM and 2.6-7.2% for DeepONet.
+
+3. Minimum requirements. After the rounds on resolution transfer, early stopping, out-of-distribution tests, physics-informed training and batch size, 13 of the 14 items of the group standard are met and one does not apply. At an equal number of optimiser steps DeepONet was most accurate at batch 16 (2.6 to 4.4 times lower error than batch 1). Training on the potential energy alone reached L2 errors of 0.37-5.0%, but inverted the deformation somewhere in 23-25 of 25 test samples in every case.
+
+4. Inverted elements and their repair. 168 of 1,030 stored test predictions on 32 classes invert a few tiny corner elements, where a small nodal error is enough. A penalty on det F during training did not remove them. Instead, the prediction is repaired after inference: the finite-element problem is solved on the inverted elements and two rings of neighbours, with the prediction kept everywhere else. This removed every inversion (168 of 168) on 30 elements per sample (median), at 1.9% of the cost of a reference solve; the stress error fell in every sample and the displacement error did not change. A second version, which first untangles the patch with a regularised determinant (Escobar et al., CMAME 2003; Garanzha et al., ACM TOG 2021), repaired all 1,979 inverted samples of the 120 penalty runs, where the first version repaired 1,425.
+
+5. Warm starts. Starting the exact finite-element solve from the repaired prediction gives the same solution (to 1.5e-11) but is not faster: median 0.74 times the speed of the solve from zero, which already converges in about 5 Newton iterations. Under the conditions of your group's PFEM paper (one load step, tolerance 1e-3, ratio of Newton iterations), the ratio was 0.60 for DeepONet and 0.88 for Transolver-FiLM, against 3.66 and 5.41 in the paper. The difference comes from our meshes, which are strongly graded towards corners: without the repair Newton could not start at all from 129 of 160 DeepONet and 61 of 160 Transolver-FiLM predictions.
+
+6. Checks of the agent's own methods (fifteen rounds, 49 of 74 predictions confirmed). Among them: a reference-free error certificate for operator predictions was within a factor of 2 of the true error in 92.1% of 633 cases at 3.3% of a reference solve; one Newton step after the operator lowers its median errors 2.5 to 12 times, but at matched accuracy it is cheaper than coarse FEM in only 30% of the cases; 100 coarse level-8 labels trained the operator better than reference labels of the same cost in every class. One Transolver-FiLM trained on 350 geometries adapts to a new one in 72 s of fine-tuning but remains 2.6 times less accurate than the per-class operators; with an H1 term in its loss, its fine-tuned H1 error fell 14 times, to 2.0%, 3.1 times that of the per-class operators.
+
+7. Large-scale study. As the next step towards problems with millions of unknowns, a pre-registered pilot is running on the cluster: finite-element refinement ladders on the six 3D bodies at their largest loads, on CPU and GPU, to measure time, memory and the discretisation error before the large 3D data set is generated. Its results are expected tomorrow.
+
+So far 243 predictions have been scored: 165 confirmed, 74 refuted and 4 inconclusive. All of them are reported.
+
+For the data release, could you let me know which license and which repository you prefer?
+
+Best regards,
+Omar Amro

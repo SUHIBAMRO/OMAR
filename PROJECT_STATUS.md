@@ -28574,3 +28574,12 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   - report_agent_rounds_check.py: GG/GGH final values, gg interim comparison with git 2efbc103, new nb_claims() (NB operators +
     totals 243/165/74) -> 402/402 agree. PDF export (75 pages) checked by script: 23 captions in order, each cited before it;
     pages 1, 20-21 and 46 looked at.
+* 30 Dec ~14:00 UTC EMAIL DRAFT verification_workflow/2026-12-30_email_update_DRAFT.txt (replaces the unsent 25 Dec draft; follow-up
+  to 22 Dec): NB memory + data, NB operators final (0.038/0.037 %, break-even 94,764 -> 909,293), VB, minimum requirements 13/14,
+  BS, PH, AR/AR2 repair, WS/WS2 vs PFEM, checks of the agent (49 of 74, certificate, NC, MF, GG/GGH), LS pilot running,
+  243/165/74/4, licence/repository question. check_email_numbers.py: 71/71 numbers occur in the report or the paper.
+  Attachment: verification_workflow/Autonomous_Verification_Workflow_Update_2026-12-30.pdf (report rev 341, 75 pages).
+  NOT SENT: Omar decides whether to send now or after the LS pilot results (31 Dec).
+* NEXT: LS pilot ends ~07:00-08:00 cluster time 31 Dec -> Omar: bash ~/go.sh ls -> ~/ls_latest.tar.gz -> 0_download -> upload;
+  then round_ls score + round_figures ls (fix crowded minor ticks / legend over the 1e-4 label), paper \pending{large-scale study},
+  report, and (if Omar waits) one paragraph in the email.
