@@ -65,3 +65,30 @@ Do the item. Then, for every change, run the four agents in `.claude/agents/`, i
    - what was done;
    - whether anything needs him;
    - what comes next.
+
+## Continuous loop in the working session (Omar, 30 Dec 2026)
+
+Omar's request, in his words: "keep going without asking me, keep developing and fixing around the clock, all the
+time, without stopping."
+
+A reminder held outside the container (send_later) wakes the working session every 10 minutes. It runs until Omar says
+stop, and at most until 29 Jan 2027.
+
+Each wake does the following:
+
+1. If a review-team or research agent is still running, only check the dashboard's
+   `data/users/u_wZUCWMeQsa244wughoNcZQ/check` and `runs`, then re-arm (step 5).
+2. Otherwise:
+   - read the dashboard's check and runs, and fix any fault they report;
+   - take the next unchecked item of WORK_QUEUE.md, alternating:
+     - "Interfaces sprint" S items (build or fix);
+     - R items (research with the built-in web search, primary sources read, findings with their links in
+       verification_agent/interfaces_research.md).
+   - When the sprint list is done, take the `[auto]` items under "Next".
+3. Check every change with the review team (reviewer, fixer, tester, verifier). Commit only after ALL CONFIRMED.
+   Then update the artifacts, tick the item, add to PROJECT_STATUS.md, and push.
+4. Report to Omar in one or two lines of simple Arabic. Do not ask him anything that the rules above let Claude decide.
+5. Keep exactly one pending reminder: cancel any other one first with delete_trigger. Then arm the next one with
+   send_later, in 10 minutes, with the same message.
+
+Section 4 above, "Never, in an autopilot run", applies here unchanged.
