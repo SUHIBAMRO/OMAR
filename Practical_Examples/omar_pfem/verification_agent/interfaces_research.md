@@ -315,3 +315,74 @@ Open, by the checklist:
 - S19: target size and focus. Every pointer target on both pages is at least 24 by 24 CSS pixels or meets the spacing
   exception, and focused elements are never hidden. Measure in Chromium at 1200 and 400 px. Source: WCAG 2.2, 2.5.8
   and 2.4.11.
+
+## R5: Showing tool calls in a chat (read 30 Dec 2026)
+
+### Guidelines for Human-AI Interaction
+
+Amershi, Weld, Vorvoreanu, Fourney, Nushi, Collisson, Suh, Iqbal, Bennett, Inkpen, Teevan, Kikin-Gil and Horvitz,
+"Guidelines for Human-AI Interaction," CHI 2019 (Honorable Mention).
+- Publication page: https://www.microsoft.com/en-us/research/publication/guidelines-for-human-ai-interaction/
+- The list of the 18 guidelines, from Microsoft Research's blog post:
+  https://www.microsoft.com/en-us/research/blog/guidelines-for-human-ai-interaction-design/
+- The camera-ready PDF linked from the publication page returned 404. The list was taken from the blog post, which
+  gives all 18 guidelines.
+
+What the sources say:
+- "We propose 18 generally applicable design guidelines for human-AI interaction."
+- They were validated with "a user study with 49 design practitioners who tested the guidelines against 20 popular
+  AI-infused products."
+- They "are not intended to be used as a simple checklist."
+
+The guidelines that apply here:
+- Initially:
+  - G1 "Make clear what the system can do."
+  - G2 "Make clear how well the system can do what it can do."
+- When wrong:
+  - G9 "Support efficient correction." ("Make it easy to edit, refine, or recover when the AI system is wrong.")
+  - G10 "Scope services when in doubt."
+  - G11 "Make clear why the system did what it did." ("Enable the user to access an explanation of why the AI system
+    behaved as it did.")
+- Over time:
+  - G12 "Remember recent interactions."
+  - G16 "Convey the consequences of user actions."
+
+### Tool Calling UI in shinychat
+
+Posit, "Tool Calling UI in shinychat," 20 Nov 2025 (Aden-Buie, Sievert, Schloerke).
+https://opensource.posit.co/blog/2025-11-20_shinychat-tool-ui/
+
+- A tool request appears as "a collapsed card"; "Expanding the card shows the arguments passed to the tool."
+- On completion the request is replaced by a card with the result. An error is shown in the card and passed to the LLM.
+- Stated reason: "users can see which tools are being invoked, what arguments are being passed, and what data is being
+  returned."
+- An optional "_intent" argument is shown in the card header, "helping users understand why the LLM is calling the
+  tool."
+
+### Frontend tool calling
+
+LangChain, frontend tool-calling guide.
+https://docs.langchain.com/oss/javascript/langchain/frontend/tool-calling
+
+- "Always handle all four states: running, finished, error, and incomplete. Users should never see a blank card."
+- "Show the tool name and args during loading."
+- "Rather than dumping raw JSON, build dedicated UI components for each tool."
+- For unknown tools: "Render a collapsible JSON view."
+
+### Meaning for us: yes, the "In words" mode should show its tool calls, compactly
+
+- One small card per call, in the chat, under the question:
+  - corner_exponent: "corner 90°, free/clamped → exponent 0.7112";
+  - decide_level: "features → level 6".
+- States:
+  - running ("Looking up the corner…");
+  - finished;
+  - error (the tool's message, and that Claude corrected the call).
+- Collapsed by default. Expanding shows the exact inputs and result as a small table, not raw JSON.
+- This makes the answer checkable against the tool output (G11) and shows what Claude understood. A button "Edit in By
+  features" fills the form for correction (G9). It replaces the plain wording of S10.
+- Already met:
+  - G2: the agent's record for the chosen quantity and target is shown;
+  - G10: Claude asks only when the geometry is unclear (rule 3);
+  - G12: the conversation history is kept until "New conversation".
+

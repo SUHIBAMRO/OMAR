@@ -32,8 +32,10 @@ useful is left, say so and do nothing.
 - [ ] S8 Tests in one command: a script that runs dashboard_data.py, test_core.js and test_chat.js and prints one
       PASS/FAIL line each.
 - [ ] S9 INTERFACES.md matches the pages and tests exactly.
-- [ ] S10 "What Claude understood" panel in the In words mode (features, quantity, target, corner look-ups, assumptions;
-      button to edit them in By features). Source: R1 (FEABench; Upadhyay and Reinhart 2026).
+- [ ] S10 "What Claude understood": one collapsed card per tool call in the chat (corner look-up or decision, a
+      one-line summary, states running / finished / error, expand for an inputs-and-result table, no raw JSON), and a
+      button "Edit in By features" that fills the form. Sources: R1 (FEABench; Upadhyay and Reinhart 2026); R5
+      (Amershi et al. CHI 2019 G9, G11; Posit shinychat tool UI; LangChain tool-calling states).
 - [ ] S11 Validator in decide_level (out-of-range or inconsistent features go back to Claude once with the reason;
       warning for Poisson's ratio > 0.49). Source: R1 (Upadhyay and Reinhart 2026). (Validation, one error listing all
       problems, and the nu >= 0.49 warning were done in S1; left: limit Claude to one retry and test it.)
@@ -70,7 +72,7 @@ Rules for the research:
       the training data, the validity range and the failure cases.
 - [x] R4 (done 30 Dec, interfaces_research.md) Accessibility and data-visualisation standards (WCAG 2.2, colour-blind-safe palettes, tables beside charts):
       an audit of both pages.
-- [ ] R5 Chat-with-tools patterns: showing the tool calls and their results in the chat, and citing the tool output in
+- [x] R5 (done 30 Dec, interfaces_research.md) Chat-with-tools patterns: showing the tool calls and their results in the chat, and citing the tool output in
       the answer. Should the "In words" mode show its tool calls?
 - [ ] R6 When R1-R5 are done: search again for anything new each day (new papers, tools, standards), and add only what
       passes the rules above.
