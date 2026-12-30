@@ -7,6 +7,26 @@ The autopilot (AUTOPILOT.md) takes the first free `[auto]` item. The tags mean:
 
 Done items move to the end with their commit.
 
+## Interfaces sprint (Omar, 30 Dec 2026: every 10 minutes for two days, until 1 Jan 2027 14:00 UTC)
+
+Scope: the dashboard, the Ask the agent app and its "In words" chat mode only. Take one item per iteration, check it with
+the review team, update the artifact, commit and push. When the list is done, review again from the top; when nothing
+useful is left, say so and do nothing.
+
+- [ ] S1 Review team over all interface code and pages (dashboard_data.py, agent_app_data.py, agent_core.js, both
+      index.html, tests); fix what the verifier confirms.
+- [ ] S2 Chat: answer in the language the engineer writes in (Arabic included); keep numbers and level names exact.
+- [ ] S3 Chat: harden the tools: unknown edge words, angles outside 0-360, nu far from 0.3/0.45, missing fields, a
+      second decide_level call; a test for each in test_chat.js.
+- [ ] S4 App: states when something fails (memory.json does not load, slow network, sample refused) and keyboard use
+      (focus order, visible focus, Enter in the class box); test.
+- [ ] S5 App: phone layout at 360-400 px and dark colours, looked at in the checker.
+- [ ] S6 Dashboard: read data/users/<id>/check and runs every iteration; fix any fault the page reports.
+- [ ] S7 Dashboard: wording pass for a reader outside the project (plain words, every number with its unit and base).
+- [ ] S8 Tests in one command: a script that runs dashboard_data.py, test_core.js and test_chat.js and prints one
+      PASS/FAIL line each.
+- [ ] S9 INTERFACES.md matches the pages and tests exactly.
+
 ## Next
 
 1. `[auto]` **Review team on the agent interfaces.** Covers `dashboard_data.py`, `agent_app_data.py`,
