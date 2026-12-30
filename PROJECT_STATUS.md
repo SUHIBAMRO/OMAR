@@ -28449,3 +28449,9 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
     -> STOP); bsub line under bash -i -H with a stub bsub (18 args intact, md5 guard); go.sh ls/status.
   - Dry-run figures looked at (scratchpad only, not committed: they are not pilot results).
   NEXT (Omar): upload bundle, `bash ~/ls_pilot/ls_setup.sh check`; with his OK `install` and the bsub line. NB fetch still due.
+* 30 Dec 10:50 cluster time (Omar): ls_pilot.tar.gz uploaded through the portal (landed in ~/0_download; md5 823031ca... OK),
+  extracted to ~/ls_pilot, `ls_setup.sh check` -> CHECK RESULT: OK (bundle md5 OK, all 14 dependencies identical, 5 new files,
+  go.sh old version). CORRECTION of an assumption: env omar is Python 3.11.18, NumPy 2.4.6, SciPy 1.17.1 with pyamg 5.4.0 ALREADY
+  installed (not 3.12.13 / 2.0.2 / 1.16.3, which is the paper's timing machine note); the cp312 wheel is therefore not used
+  (install skips pip when pyamg imports). The install step's CPU precheck (Newton-AMG with predictor vs PARDISO) runs the real
+  code in this real environment, so it tests pyamg 5.4.0 / torch.func.jvp there. NEXT: Omar's OK -> `bash ~/ls_pilot/ls_setup.sh install`.
