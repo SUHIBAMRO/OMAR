@@ -28747,3 +28747,25 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
     New conversation during an answer), verifier three rounds -> ALL CONFIRMED; 43 mutants each fail test_chat.js.
     RULES, TOOLS, agent_core.js and the data files unchanged.
 
+- 30 Dec 2026 ~21:10 cluster time: LS PILOT RESULTS fetched, scored, figures made (all numbers by script).
+  - ls_latest.tar.gz 27,057,346 bytes, md5 1cbf75a1... = cluster; 8 job logs: 7 "Successfully completed" + the killed
+    ghost 4100175[5]. Largest solves: C3 level 64 6,923,283 unknowns (CPU Newton 5,868 s, 116.7 GB), T1 level 64
+    5,906,940, C4 level 32 5,279,445. Every body reached >= 1 M unknowns. Ladders stopped by the memory guard
+    (predicted > 150 GB), never by a failure.
+  - round_ls score (ls_pilot_score.json md5 68afe0d6, same in an isolated copy): 8 of 10 pre-registered predictions
+    confirmed. NOT confirmed: LSP2 (largest CG count <= 100): 109 (C6 level 48, singular bolt edges); LSP6 (C2 and C4
+    reach d(n/2,n) <= 1e-4): C2 yes (7.17e-5 at level 24), C4 no (1.16e-4 at level 32; level 48 needed 388 GB).
+    Confirmed: LSP1 Newton+AMG converges on all 6; LSP3 6 bodies >= 1 M; LSP4 (prediction: GPU does NOT fit 1 M on 3
+    bodies) 0 bodies; LSP5 GPU agrees 33/33; LSP7 C6 does not reach 1e-4 (3.67e-4); LSP8 time exponent 0.86; LSP9
+    19.2 kB per unknown at most; LSP10 C4 d/exact 1.11-1.13 at every level.
+  - FINDING (post hoc, to be labelled in every text): at the levels where the GPU solve also ran, the CPU Krylov phase
+    was slowed 5-20x per iteration and unknown (e.g. C2 level 24: 21.8 us vs 1.3 us at level 32; C6 level 24 18.4 vs
+    0.84). Cause not proven (likely the torch process competing for the node's cores/memory bandwidth). Effects: the
+    pre-registered LSP8 exponent 0.86 is biased low; pooled over the 15 levels >= 1e5 WITHOUT a GPU solve it is 1.20
+    (still <= 1.3, so LSP8 stays TRUE); per body 1.08-1.33, C6 1.82 (CG 331 -> 718). The GPU speed-ups in
+    ls_speedup_cg.png (up to 90x) are inflated by the same effect and must not be quoted as they stand.
+  - Figures: verification_agent/figures/ls/ (20 PNG + PDF, identical in the isolated run), looked at: convergence,
+    time (shows the bump), deformed von Mises, memory, speed-up/CG. Notes: the GPU memory panel includes the points of
+    failed GPU attempts (peak at failure); T1 keeps a stale stop_32.json from the pre-fix run (not used by the score).
+  - NEXT: analysis note + figure fixes (clean CPU rate, failed GPU points marked) through the review team; then paper,
+    report, email draft (one LS paragraph, decision of 30 Dec), dashboard.
