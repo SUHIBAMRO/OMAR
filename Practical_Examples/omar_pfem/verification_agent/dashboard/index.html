@@ -37,6 +37,7 @@
   .va-steps { margin: 0; padding-left: 1.2rem; }
   .va-steps li { margin: 0 0 var(--cds-gap-xs); }
   .va details > summary { cursor: pointer; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .va-link { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 </style>
 
 <div class="va">
@@ -73,7 +74,7 @@
     <ol class="va-steps">
       <li>Generates problem classes (geometry, material, loads) and checks that a finite-element reference exists and has converged before it is used.</li>
       <li>Generates training data, trains neural operators (DeepONet, Transolver-FiLM) and tests them on samples they have not seen.</li>
-      <li>Chooses the mesh level for a new problem from its memory of earlier classes, and reports when the operator is cheaper than a finite-element solve (the break-even number of queries).</li>
+      <li>Chooses the mesh level for a new problem from its memory of earlier classes, and reports when the operator is cheaper than a finite-element solve (the break-even number of queries). <a class="va-link" href="https://claude.ai/artifact/9Sz7CfgnpLwTYCQaad4Jdt">Ask it yourself</a>.</li>
       <li>Writes every prediction down before a run and scores it with code afterwards. A language model may propose and explain; it never sets a verdict.</li>
     </ol>
   </section>
@@ -103,8 +104,48 @@
     </details>
   </section>
 
+  <section id="memory" class="va-card">
+    <h2 class="va-h2">Choosing the mesh level from memory (round NB)</h2>
+    <p class="va-lede" data-read lang="en">For <b data-draw="m-cls" data-source="nb_memory" data-field="decisions" data-where="qoi=rel_L2&amp;target=0.01&amp;agent=improved_growing">—</b> new classes, each decided before its own errors were known, the agent named the coarsest mesh level that meets a target error for four quantities and three targets. The improved memory missed <b data-draw="m-imp" data-source="nb_memory" data-field="miss_pct" data-where="qoi=all&amp;agent=improved_growing">—</b>% of <b data-draw="m-n" data-source="nb_memory" data-field="decisions" data-where="qoi=all&amp;agent=improved_growing">—</b> decisions; the first memory rule missed <b data-draw="m-orig" data-source="nb_memory" data-field="miss_pct" data-where="qoi=all&amp;agent=original_growing">—</b>%, and always using the finest standard level (8) missed <b data-draw="m-def" data-source="nb_memory" data-field="miss_pct" data-where="qoi=all&amp;agent=default">—</b>%.</p>
+
+    <div class="va-tiles" style="margin-top: var(--cds-gap-md)">
+      <div class="va-card" id="tile-m-imp">
+        <p class="va-tile-label">Improved memory, missed</p>
+        <p class="va-tile-value"><span data-draw="mt-imp" data-source="nb_memory" data-field="miss_pct" data-where="qoi=all&amp;agent=improved_growing">—</span>%</p>
+        <p class="va-tile-note">learning from each class as it goes</p>
+      </div>
+      <div class="va-card" id="tile-m-frz">
+        <p class="va-tile-label">Same rule, memory frozen</p>
+        <p class="va-tile-value"><span data-draw="mt-frz" data-source="nb_memory" data-field="miss_pct" data-where="qoi=all&amp;agent=improved_frozen">—</span>%</p>
+        <p class="va-tile-note">without the new classes</p>
+      </div>
+      <div class="va-card" id="tile-m-def">
+        <p class="va-tile-label">Always level 8, missed</p>
+        <p class="va-tile-value"><span data-draw="mt-def" data-source="nb_memory" data-field="miss_pct" data-where="qoi=all&amp;agent=default">—</span>%</p>
+        <p class="va-tile-note">often not fine enough</p>
+      </div>
+      <div class="va-card" id="tile-m-cost">
+        <p class="va-tile-label">Extra cost when right</p>
+        <p class="va-tile-value"><span data-draw="mt-cost" data-source="nb_memory" data-field="mean_extra_cost" data-where="qoi=all&amp;agent=improved_growing">—</span>×</p>
+        <p class="va-tile-note">time of the chosen level over the coarsest sufficient one, improved memory</p>
+      </div>
+    </div>
+
+    <div id="memory-chart" data-embeddable style="margin-top: var(--cds-gap-lg)">
+      <h3 class="va-h3">Share of decisions missed, by quantity and target</h3>
+      <ul class="va-legend" aria-hidden="true">
+        <li><span class="va-swatch" data-draw="sw-m-imp"></span>Improved memory</li>
+        <li><span class="va-swatch" data-draw="sw-m-orig"></span>First memory rule</li>
+        <li><span class="va-swatch" data-draw="sw-m-def"></span>Always level 8</li>
+      </ul>
+      <div class="va-chart" data-draw="mem-chart" data-source="nb_memory" style="min-height: 26rem"></div>
+      <p class="va-small va-muted">A miss is a level whose actual error exceeds the target, or a request for a finer mesh than level 8 when a coarser level would have met it. Most misses of the improved memory are at the strictest target for displacement and energy. Where no standard level is fine enough (stress at every target, the gradient at 0.1%), it asked for a finer mesh every time.</p>
+    </div>
+    <p class="va-small"><a class="va-link" href="https://claude.ai/artifact/9Sz7CfgnpLwTYCQaad4Jdt">Try the same rule on a problem of your own in the Ask the agent app</a></p>
+  </section>
+
   <section id="nb" class="va-card">
-    <h2 class="va-h2">Ten times the training data (round NB)</h2>
+    <h2 class="va-h2">Ten times the training data for the operators (round NB)</h2>
     <p class="va-lede" data-read lang="en">With 1,000 instead of 100 training samples, the median displacement error of Transolver-FiLM fell from <b data-draw="nb-f100" data-source="nb_learning" data-field="median_L2_pct" data-where="model=Transolver-FiLM&amp;n_train=100">—</b>% to <b data-draw="nb-f1000" data-source="nb_learning" data-field="median_L2_pct" data-where="model=Transolver-FiLM&amp;n_train=1000">—</b>% on <b data-draw="nb-fcls" data-source="nb_learning" data-field="classes" data-where="model=Transolver-FiLM&amp;n_train=1000">—</b> classes, but its median break-even rose from <b data-draw="nb-be100" data-source="nb_be" data-field="median_n100" data-row="0">—</b> to <b data-draw="nb-be1000" data-source="nb_be" data-field="median_n1000" data-row="0">—</b> queries: the operator becomes worth training only for much larger numbers of queries.</p>
 
     <div class="va-grid2" style="margin-top: var(--cds-gap-md)">
@@ -184,7 +225,7 @@
 
   <details id="about">
     <summary>Where these numbers come from</summary>
-    <p class="va-small va-muted">The four data files are written by the script dashboard_data.py in the project repository from the stored score files. The table of predictions by study is the paper's Appendix A, whose every row is checked against the score files by the paper's audit script; the round NB files come from the round's score file, and the script stops if any number differs from the one written in the paper, the report or the email draft.</p>
+    <p class="va-small va-muted">The five data files are written by the script dashboard_data.py in the project repository from the stored score files. The table of predictions by study is the paper's Appendix A, whose every row is checked against the score files by the paper's audit script; the round NB files come from the round's score file and its stored memory experiment, and the script stops if any number differs from the one written in the paper, the report or the email draft.</p>
   </details>
 </div>
 
@@ -432,5 +473,61 @@
         `1,000 samples: ${vaFmt.int(p.b)}${p.ub ? ' (upper bound)' : ''}`,
         `${vaFmt.one(p.q)} times higher`]))
       .on('pointerleave', () => tip.hide());
+  });
+</script>
+
+<script>
+  // ---------- round NB: the memory's choice of mesh level ----------
+  const allRow = (agent) => (r) => r.qoi === 'all' && r.agent === agent;
+  vaText('m-cls', 'nb_memory', 'decisions', vaFmt.int, (r) => r.qoi === 'rel_L2' && +r.target === 0.01 && r.agent === 'improved_growing');
+  vaText('m-n', 'nb_memory', 'decisions', vaFmt.int, allRow('improved_growing'));
+  vaText('m-imp', 'nb_memory', 'miss_pct', vaFmt.one, allRow('improved_growing'));
+  vaText('m-orig', 'nb_memory', 'miss_pct', vaFmt.one, allRow('original_growing'));
+  vaText('m-def', 'nb_memory', 'miss_pct', vaFmt.one, allRow('default'));
+  vaText('mt-imp', 'nb_memory', 'miss_pct', vaFmt.one, allRow('improved_growing'));
+  vaText('mt-frz', 'nb_memory', 'miss_pct', vaFmt.one, allRow('improved_frozen'));
+  vaText('mt-def', 'nb_memory', 'miss_pct', vaFmt.one, allRow('default'));
+  vaText('mt-cost', 'nb_memory', 'mean_extra_cost', d3.format('.2f'), allRow('improved_growing'));
+  const MEM = [['improved_growing', 'conf', 'Improved memory'], ['original_growing', 'ref', 'First memory rule'], ['default', 'inc', 'Always level 8']];
+  for (const [agent, key] of MEM) {
+    dash.draw('sw-m-' + {improved_growing: 'imp', original_growing: 'orig', default: 'def'}[agent], (el) => {
+      const c = vaColors()[key]; el.style.background = c; el.style.border = '1.5px solid ' + c; el.style.borderRadius = '50%';
+    });
+  }
+  const QN = {rel_L2: 'Displacement', rel_H1: 'Gradient', energy: 'Energy', stress_L2: 'Stress'};
+  dash.draw('mem-chart', (el) => {
+    const s = dash.data('nb_memory');
+    if (s.status === 'error') { vaFailed(el, 'the memory results'); return; }
+    if (s.status !== 'ok' || !s.data.length) { el.replaceChildren(); return; }
+    const C = vaColors();
+    const keys = [...new Set(s.data.filter((r) => r.qoi !== 'all').map((r) => r.qoi + '|' + (+r.target)))];
+    const rows = keys.map((k) => {
+      const [q, t] = k.split('|');
+      const pick = (a) => s.data.find((r) => r.qoi === q && +r.target === +t && r.agent === a);
+      return {label: `${QN[q] || q}, ${d3.format('.1~%')(+t)}`, q, t, v: MEM.map(([a, key, name]) => ({a, name, c: C[key], r: pick(a)}))};
+    });
+    const W = el.clientWidth || 500, step = 30, top = 24, H = top + rows.length * step + 8;
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+      .attr('aria-label', 'Share of decisions missed for each quantity and target, improved memory against the first rule and always level 8');
+    const probe = svg.append('text').text('Displacement, 0.3%'); const ml = probe.node().getComputedTextLength() + 14; probe.remove();
+    const x = d3.scaleLinear().domain([0, 100]).range([ml, W - 16]);
+    const ticks = W < 440 ? [0, 50, 100] : [0, 25, 50, 75, 100];
+    svg.append('g').attr('class', 'va-grid').attr('transform', `translate(0,${top - 6})`).call(d3.axisTop(x).tickValues(ticks).tickSize(-(H - top)).tickFormat(''));
+    svg.append('g').attr('class', 'va-axis').attr('transform', `translate(0,${top - 6})`).call(d3.axisTop(x).tickValues(ticks).tickFormat((d) => d + '%'));
+    const tip = vaTip(el);
+    const g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (d, k) => `translate(0,${top + k * step + step / 2})`);
+    g.append('text').attr('x', ml - 10).attr('y', 4).attr('text-anchor', 'end').text((d) => d.label);
+    g.append('line').attr('x1', (d) => x(d3.min(d.v, (o) => +o.r.miss_pct))).attr('x2', (d) => x(d3.max(d.v, (o) => +o.r.miss_pct)))
+      .style('stroke', 'var(--cds-chart-grid)').attr('stroke-width', 2);
+    g.selectAll('circle').data((d) => d.v.map((o) => ({d, o}))).join('circle')
+      .attr('cx', (p) => x(+p.o.r.miss_pct)).attr('cy', 0).attr('r', (p) => (p.o.a === 'improved_growing' ? 6 : 4.5))
+      .style('fill', (p) => p.o.c).style('stroke', 'var(--color-panel)').attr('stroke-width', 1.5)
+      .on('pointermove', (ev, p) => tip.show(ev, [p.d.label, `${p.o.name}: ${vaFmt.one(+p.o.r.miss_pct)}% missed`,
+        `${vaFmt.int(+p.o.r.misses)} of ${vaFmt.int(+p.o.r.decisions)} decisions`]))
+      .on('pointerleave', () => tip.hide());
+    g.filter((d) => W >= 440).append('text').attr('x', (d) => x(+d.v[0].r.miss_pct) + (+d.v[0].r.miss_pct > 88 ? -10 : 10))
+      .attr('text-anchor', (d) => (+d.v[0].r.miss_pct > 88 ? 'end' : 'start')).attr('y', -8)
+      .style('fill', 'var(--color-fg)').text((d) => vaFmt.one(+d.v[0].r.miss_pct) + '%');
   });
 </script>

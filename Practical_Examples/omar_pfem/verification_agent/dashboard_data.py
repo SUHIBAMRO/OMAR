@@ -4,6 +4,8 @@
   nb_learning.csv            round NB: median test errors and costs per model and training-set size (nb_score.json)
   nb_breakeven.csv           round NB: per-class break-even of Transolver-FiLM at n = 100 and 1,000 (nb_score.json)
   nb_predictions.csv         round NB: the 11 pre-registered predictions, prediction and verdict (nb_score.json)
+  nb_memory.csv              round NB: the memory's choice of mesh level on 4,082 new classes, miss rate and extra cost per
+                             quantity, target and agent (knowledge_experiment_nb.json)
 
     python -m omar_pfem.verification_agent.dashboard_data      -> writes verification_agent/dashboard/*.csv and checks
                                                                   them against the numbers in the paper
@@ -94,9 +96,41 @@ def nb():
     _write("nb_predictions.csv", ["id", "hypothesis", "predicted", "observed", "outcome"], T)
 
 
+AGENTS = (("improved_growing", "Improved memory, learning as it goes"), ("improved_frozen", "Improved memory, frozen"),
+          ("original_growing", "First memory rule"), ("default", "Always level 8"))
+
+
+def nb_memory():
+    import numpy as np
+    E = json.load(open(os.path.join(HERE, "knowledge_experiment_nb.json")))
+    R = E["rows"]
+    out = []
+    keys = sorted({(r["qoi"], r["target"]) for r in R}, key=lambda k: (["rel_L2", "rel_H1", "energy", "stress_L2"].index(k[0]), -k[1]))
+    for q, tg in keys + [("all", None)]:
+        rr = [r for r in R if (q == "all" or (r["qoi"] == q and r["target"] == tg))]
+        for a, label in AGENTS:
+            miss = sum(bool(r[a + "_miss"]) for r in rr)
+            reg = [r[a + "_regret"] for r in rr if r[a + "_regret"] is not None]
+            out.append([q, "" if tg is None else tg, a, label, len(rr), miss, round(100 * miss / len(rr), 2),
+                        sum(r["oracle"] is not None for r in rr), round(float(np.mean(reg)), 3) if reg else ""])
+    A = {r[2]: r for r in out if r[0] == "all"}
+    S = json.load(open(os.path.join(HERE, "nb_score.json")))["hypotheses"]
+    assert A["improved_growing"][4] == 48984 and A["improved_growing"][5] == 2412
+    assert abs(A["improved_growing"][5] / 48984 - S["NBK2_misses"]["value"]) < 1e-15
+    assert abs(A["improved_frozen"][5] / 48984 - S["NBK4_growing_vs_frozen"]["frozen"]) < 1e-15
+    assert abs(A["original_growing"][5] / 48984 - S["NBK5_original"]["value"]) < 1e-15
+    for a, _ in AGENTS:                                          # the summary stored with the experiment
+        assert abs(A[a][5] / 48984 - E[a]["all"]["miss_rate"]) < 1e-15
+        assert abs(A[a][8] - round(E[a]["all"]["mean_regret"], 3)) < 1e-12
+    assert A["improved_growing"][7] == E["feasible"] == 22624
+    _write("nb_memory.csv", ["qoi", "target", "agent", "agent_label", "decisions", "misses", "miss_pct", "feasible",
+                             "mean_extra_cost"], out)
+
+
 def main():
     predictions_by_study()
     nb()
+    nb_memory()
 
 
 if __name__ == "__main__":

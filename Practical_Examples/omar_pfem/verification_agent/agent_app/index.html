@@ -31,18 +31,26 @@ select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid 
 .seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .seg button,.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.seg.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:6px}
+.seg.modes button{border:0;border-radius:0;font-size:14px;line-height:1.2;padding:8px 6px}
+.seg.modes button+button{border-left:1px solid var(--line)}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .readout{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
 .big{font-size:clamp(40px,6vw,64px);line-height:1;color:var(--acc)}
 .why{margin:10px 0 0;max-width:72ch}
 .bars{margin-top:14px;display:grid;gap:8px}
-.bar{display:grid;grid-template-columns:5.2em minmax(0,1fr) 6.2em;gap:8px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}
+.bar{display:grid;grid-template-columns:8.2em minmax(0,1fr) 4.4em;gap:8px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}
+.bar small{display:block;font-size:12.5px;color:var(--mute);line-height:1.25;white-space:nowrap}
+.rec td.cur{outline:2px solid var(--cobalt);outline-offset:-2px;font-weight:600}
+.rec td{text-align:right}.rec th:first-child,.rec td:first-child{text-align:left}
+footer{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px) 32px;font-size:14px;color:var(--mute)}
+footer a,.zone a{color:var(--acc)}
 .track{position:relative;height:26px;background:var(--bg);border:1px solid var(--line);border-radius:3px}
 .fill{position:absolute;left:0;top:0;bottom:0;background:light-dark(#b9c7f7,#2c3d82);border-radius:2px}
 .fill.raw{background:transparent;border-right:2px dashed var(--mute);border-radius:0}
 .bar.chosen .fill:not(.raw){background:var(--cobalt)}
 .target{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px solid var(--bad)}
-.axis{display:grid;grid-template-columns:5.2em minmax(0,1fr) 6.2em;gap:8px;font-size:13px;color:var(--mute)}
+.axis{display:grid;grid-template-columns:8.2em minmax(0,1fr) 4.4em;gap:8px;font-size:13px;color:var(--mute)}
 .axis div:nth-child(2){position:relative;height:18px}
 .axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mute);margin-top:8px}
@@ -82,10 +90,10 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
 <main id="app" hidden>
   <section class="zone" aria-labelledby="h-in">
     <h2 id="h-in">The problem</h2>
-    <div class="seg" role="group" aria-label="Where the problem comes from">
-      <button type="button" id="m-new" aria-pressed="true">A new problem</button>
-      <button type="button" id="m-cls" aria-pressed="false">A class from memory</button>
-      <button type="button" id="m-say" aria-pressed="false">Describe in words</button>
+    <div class="seg modes" role="group" aria-label="How to give the problem">
+      <button type="button" id="m-new" aria-pressed="true">By features</button>
+      <button type="button" id="m-cls" aria-pressed="false">From memory</button>
+      <button type="button" id="m-say" aria-pressed="false">In words</button>
     </div>
 
     <div id="say-box" hidden>
@@ -163,8 +171,13 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
     </table></div>
     <p class="note">Their actual errors for the chosen quantity, from their converged reference solutions.</p>
 
-    <h3>The agent's record for this quantity and target</h3>
+    <h3>The agent's record in round NB</h3>
     <p id="record"></p>
+    <div class="scroll"><table class="rec">
+      <thead><tr><th>Share missed</th><th>target 1%</th><th>0.3%</th><th>0.1%</th></tr></thead>
+      <tbody id="rec-grid"></tbody>
+    </table></div>
+    <p class="note">Each cell: 4,082 new classes, each decided before its own errors were known. Your current choice is outlined. * no standard level is fine enough for any class, so the right answer is always a finer mesh than level 8.</p>
 
     <details>
       <summary>How the agent decides</summary>
@@ -172,6 +185,9 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
     </details>
   </section>
 </main>
+<footer>
+  <p>The memory and the rule are those of round NB of the verification platform; the results of all rounds are in the <a href="https://claude.ai/artifact/3D6Qhhxbt274qUgzgd1jPv">agent dashboard</a>.</p>
+</footer>
 
 <script src="agent_core.js"></script>
 <script>
@@ -180,6 +196,7 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
   const Q = {rel_L2: 'displacement', rel_H1: 'gradient', energy: 'energy', stress_L2: 'stress'};
   const pct = (v) => { const p = 100 * v; return (p >= 10 ? p.toFixed(0) : String(Number(p.toPrecision(2)))) + '%'; };
   const int = (v) => v.toLocaleString('en-US');
+  const compact = new Intl.NumberFormat('en-US', {notation: 'compact', maximumSignificantDigits: 2});
   const lvlName = (l) => (l === '>8' ? 'finer than 8' : l === null ? 'finer than 8' : 'level ' + l);
   let ix = null, mode = 'new';
 
@@ -229,6 +246,7 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
     for (const w of rows) {
       const row = document.createElement('div'); row.className = 'bar' + (w.n === r.level ? ' chosen' : '');
       const a = document.createElement('div'); a.textContent = 'Level ' + w.n;
+      if (w.md) { const sm = document.createElement('small'); sm.textContent = '≈ ' + compact.format(w.md) + ' unknowns'; a.appendChild(sm); }
       const tr = document.createElement('div'); tr.className = 'track';
       if (w.v != null) {
         const f = document.createElement('div'); f.className = 'fill'; f.style.width = x(w.v) + '%'; tr.appendChild(f);
@@ -236,7 +254,6 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
       }
       const tg = document.createElement('div'); tg.className = 'target'; tg.style.left = x(target) + '%'; tr.appendChild(tg);
       const c = document.createElement('div'); c.textContent = w.v != null ? pct(w.v) : 'no data';
-      c.title = w.md ? `about ${int(w.md)} unknowns` : '';
       row.append(a, tr, c); box.appendChild(row);
     }
     const tk = $('ticks'); tk.replaceChildren();
@@ -292,6 +309,18 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
     }
     const rec = AgentCore.nbRecord(ix, qoi, target), all = recAll;
     $('record').textContent = `In round NB the agent decided this quantity and target for ${int(rec.n)} new classes, each before seeing its errors, and missed ${int(rec.miss)} (${(100 * rec.miss / rec.n).toFixed(1)}%). Over all quantities and targets it missed ${int(all.miss)} of ${int(all.n)} (${(100 * all.miss / all.n).toFixed(1)}%). A miss is a level whose actual error exceeds the target, or "finer than 8" when a coarse level would have done.`;
+    const gb = $('rec-grid'); gb.replaceChildren();
+    for (const q of AgentCore.QOIS) {
+      const tr = document.createElement('tr');
+      const th = document.createElement('td'); th.textContent = Q[q][0].toUpperCase() + Q[q].slice(1); tr.appendChild(th);
+      for (const tv of ix.mem.targets) {
+        const c = recGrid[q + '@' + tv], td = document.createElement('td');
+        td.textContent = (100 * c.miss / c.n).toFixed(1) + '%' + (c.feasible === 0 ? ' *' : '');
+        if (q === qoi && tv === target) td.className = 'cur';
+        tr.appendChild(td);
+      }
+      gb.appendChild(tr);
+    }
     return {r, fv, qoi, target, rec};
   }
 
@@ -396,10 +425,11 @@ Steps:
     } finally { busy = false; $('send').disabled = false; }
   }
 
-  let recAll = null;
+  let recAll = null, recGrid = {};
   load().then((mem) => {
     ix = AgentCore.index(mem);
     recAll = AgentCore.nbRecord(ix, null, null);
+    for (const q of AgentCore.QOIS) for (const tv of mem.targets) recGrid[q + '@' + tv] = AgentCore.nbRecord(ix, q, tv);
     const dl = $('cls-list'); for (const c of ix.sorted) dl.appendChild(new Option(c.name));
     $('loading').hidden = true; $('app').hidden = false;
     for (const id of ['f-ch', 'f-ph', 'f-ov', 'f-ns', 'f-lm', 'f-as', 'f-sy', 'f-be', 'q', 't', 'cls']) $(id).addEventListener('input', update);

@@ -28630,3 +28630,20 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   (Chromium, stand-in for Claude): tools run, form set (lambda 0.7112 exact after step="any" fix), page level equals
   AgentCore.decide, history carried to the 2nd turn, no page errors. NOT TESTABLE HERE: the real Claude call (consent
   prompt on first use, answer quality) -> Omar tries it.
+- 30 Dec 2026, interfaces polished (Omar: "make it professional and organised").
+  - Dashboard (files/index.html v3, new dataset nb_memory): new section "Choosing the mesh level from memory (round NB)":
+    - 4 tiles: improved memory 4.9% missed; frozen 5.5%; always level 8 53.8%; extra cost 1.21x;
+    - dot chart of share missed for 12 quantity/target cells (improved vs first rule vs always 8);
+    - links between the dashboard and the app.
+    - nb_memory.csv comes from knowledge_experiment_nb.json; dashboard_data.py asserts it against NBK2 / NBK4 / NBK5 and
+      the stored summary.
+    - The chart logic was tested on the CSV read both as strings and as numbers.
+    - LOOK NOT CHECKED: the page checker cannot load this dashboard's stored data.
+  - App (v 1798634652-dfe2):
+    - joined mode switch: "By features / From memory / In words";
+    - number of unknowns under each level;
+    - table of the agent's round NB record for 4 quantities x 3 targets; the 12 cells were checked against nb_memory.csv;
+    - footer link to the dashboard.
+    - Looked at in the checker: no errors; fits a 400 px width.
+  - corner_table.json is now made by `agent_app_data corners`; the md5 is unchanged (8a5fa7ce...).
+  - New guide: verification_agent/INTERFACES.md (links, how the data are made, tests, what was not tested).

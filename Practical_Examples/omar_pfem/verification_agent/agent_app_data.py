@@ -8,8 +8,11 @@ reference decisions that prove the browser code (agent_app/agent_core.js) decide
   reference.json   decisions of knowledge.py for (a) every held class predicted from the others (its own record
                    excluded from the neighbours, calibration over all held classes) and (b) random new problems
                    (knowledge.choose_level_v2 with nothing excluded), used by agent_app/test_core.js
+  corner_table.json  smallest singular exponent of a corner by interior angle, edge conditions and Poisson's ratio
+                   (corners_ext, plane strain, the rule of geometry2d.corners), looked up by the app's chat mode
 
     python -m omar_pfem.verification_agent.agent_app_data build  KB.jsonl   (KB from round_cf build, rebuilt locally)
+    python -m omar_pfem.verification_agent.agent_app_data corners
 """
 import json
 import math
@@ -114,6 +117,42 @@ def build(kb):
     print("reference.json:", len(ref_a), "held classes,", len(ref_b), "new problems")
 
 
+CORNER_PAIRS = (("free", "free"), ("free", "clamped"), ("clamped", "clamped"), ("free", "symmetry"),
+                ("clamped", "symmetry"), ("symmetry", "symmetry"))
+CORNER_ANGLES = (60, 90, 120, 135, 150, 180, 210, 225, 240, 270, 300, 315, 330, 360)
+
+
+def corner_table():
+    """The chat mode's table: for each Poisson's ratio, pair of edge conditions and interior angle, the smallest exponent
+    below 2 that is not an integer, real parts of complex pairs included (null when there is none), as geometry2d.corners
+    computes lambda_min for the memory's classes."""
+    from omar_pfem.verification_agent.corners_ext import complex_exponents, exponents
+    rows = []
+    for nu in (0.3, 0.45):
+        for a, b in CORNER_PAIRS:
+            for deg in CORNER_ANGLES:
+                if deg == 180 and a == b:
+                    continue                                   # a straight edge with one condition is no corner
+                ang = math.radians(deg)
+                lim = [l for l in exponents(ang, a, b, nu, plane="strain") if l < 2 - 1e-9 and abs(l - round(l)) > 1e-6]
+                cpx = complex_exponents(ang, a, b, nu, "strain") if abs(ang - math.pi) > 1e-9 or a != b else []
+                lim += [r for r, _ in cpx if r < 2 - 1e-9]
+                rows.append({"nu": nu, "edges": [a, b], "angle_deg": deg, "lambda": round(min(lim), 4) if lim else None})
+    known = {(0.3, ("free", "free"), 270): 0.5445, (0.3, ("free", "free"), 360): 0.5, (0.3, ("free", "clamped"), 90): 0.7112,
+             (0.3, ("clamped", "clamped"), 270): 0.5952, (0.3, ("free", "symmetry"), 90): None}
+    for (nu, e, deg), lam in known.items():                    # the values quoted on the page and in the report
+        assert [r["lambda"] for r in rows if r["nu"] == nu and tuple(r["edges"]) == e and r["angle_deg"] == deg] == [lam], (e, deg)
+    json.dump({"made": "corner_table in agent_app (corners_ext.exponents / complex_exponents, plane strain; the rule of "
+                       "geometry2d.corners: the smallest exponent below 2 that is not an integer, real parts of complex pairs "
+                       "included; null = no limiting exponent)", "rows": rows},
+              open(os.path.join(OUT, "corner_table.json"), "w"))
+    print("corner_table.json:", len(rows), "corners")
+
+
 if __name__ == "__main__":
     if sys.argv[1:2] == ["build"]:
         build(sys.argv[2])
+    elif sys.argv[1:2] == ["corners"]:
+        corner_table()
+    else:
+        sys.exit(__doc__)
