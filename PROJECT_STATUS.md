@@ -28455,3 +28455,6 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   installed (not 3.12.13 / 2.0.2 / 1.16.3, which is the paper's timing machine note); the cp312 wheel is therefore not used
   (install skips pip when pyamg imports). The install step's CPU precheck (Newton-AMG with predictor vs PARDISO) runs the real
   code in this real environment, so it tests pyamg 5.4.0 / torch.func.jvp there. NEXT: Omar's OK -> `bash ~/ls_pilot/ls_setup.sh install`.
+* 30 Dec 10:53 cluster time (Omar, with his OK): `ls_setup.sh install` -> 5 files copied, go.sh replaced (old kept as
+  ~/go.sh.before_ls), pyamg 5.4.0 (pre-installed), precheck on makalu54 (cluster env): CPU-AMG vs PARDISO 5.8e-14 OK; ls_job.sh
+  md5 f9cdafaf. NEXT: Omar's OK -> bsub line of transfer/LS_PILOT.md step 3 (ls[1-6], 200 GB, 1 GPU, -W 24:00).
