@@ -28509,3 +28509,8 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   setup 3015 unknowns OK, refined_levels OK, FIX INSTALLED. bkill "4100175[5]" -> being terminated. bsub (both md5 guards
   passed): job 4100244 = ls[1,5], makalu83 excluded. Expected: 4100175[5] EXIT; 4100244[1] reads back T1 levels 4-16,
   re-solves 24 (stale) and up with superseded_* files; 4100244[5] starts C5 fresh. Running 4100175[2,3,4,6] unaffected.
+* 30 Dec 12:02 cluster time (Omar, bjobs): 4100175[5] EXIT (ghost, 0.2 s CPU), [1] DONE (stale T1, superseded by the
+  rerun); [2,3,4,6] RUN 3,902 s, CPU 8,121-19,319 s, MEM 16.7 / 21.7 / 35.2 (C4) / 24.4 GB. 4100244[1] RUN makalu84 (CPU 490 s,
+  3.5 GB): log "level 24: stored with 106080 unknowns, not more than level 16 (106080): a copy of a coarser mesh (amendment 2);
+  solved again" = fix 1 works on the cluster. 4100244[5] RUN makalu90 (CPU 294 s). Budget LS_HOURS 20 -> elements end by
+  ~07:00-08:00 cluster time on 31 Dec at the latest (earlier if a guard stops the ladder). NB results upload still pending.
