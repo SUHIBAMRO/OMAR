@@ -163,3 +163,83 @@ Context from search summaries, not read in the source:
 - S14: terminology. Use the ASME terms (code verification, solution verification, discretization error, reference
   solution) on both pages and in INTERFACES.md, once and consistently. Source: ASME VVUQ introduction (VVUQ 1-2022
   terms).
+
+## R3: Model cards and reporting standards for surrogate models (read 30 Dec 2026)
+
+### Model Cards
+
+M. Mitchell, S. Wu, A. Zaldivar, P. Barnes, L. Vasserman, B. Hutchinson, E. Spitzer, I. D. Raji, T. Gebru, "Model Cards
+for Model Reporting," FAT* '19, doi:10.1145/3287560.3287596 (arXiv:1810.03993v2).
+https://arxiv.org/abs/1810.03993
+
+The card's fields (Figure 1):
+- Model Details.
+- Intended Use: primary uses, primary users, out-of-scope uses.
+- Factors.
+- Metrics: performance measures, decision thresholds, "Approaches to uncertainty and variability".
+- Evaluation Data: datasets, motivation, preprocessing.
+- Training Data.
+- Quantitative Analyses.
+- Ethical Considerations.
+- Caveats and Recommendations.
+
+What it asks:
+- Evaluation sets should cover "anticipated test scenarios and challenging cases."
+- The sections "may be tailored."
+
+### SMRS
+
+E. Semenova, A. Sheinkman, T. J. Hitge, S. M. Hall, J. Cockayne, "SMRS: advocating a unified reporting standard for
+surrogate models in the artificial intelligence era," arXiv:2502.06753v3, 23 Oct 2025.
+https://arxiv.org/html/2502.06753v3
+
+The schema's sections:
+- "Do you really need a surrogate?"
+- data collection and generation;
+- model class;
+- learning methods;
+- evaluation metrics and benchmarks;
+- case studies.
+
+What it asks:
+- Authors document "how training data were obtained, the underlying assumptions, and the conditions under which the
+  data are valid."
+- Authors state whether predictive uncertainty is estimated, and how.
+- The schema can be used "as a checklist throughout the model development cycle."
+
+### Verification and validation for scientific machine learning
+
+J. D. Jakeman, L. A. Barba, J. R. R. A. Martins, T. O'Leary-Roseberry, "Verification and Validation for Trustworthy
+Scientific Machine Learning," arXiv:2502.15496v2, 25 Apr 2025 (SAND2025-01935O).
+https://arxiv.org/abs/2502.15496
+
+The paper makes 16 recommendations. Those relevant here:
+- 2: "Specify verification, calibration, validation, and application domains". Domains are defined to avoid
+  "unreliable predictions outside validated conditions."
+- 6: "Verify solution accuracy with realistic benchmarks".
+- 9: "Quantify prediction uncertainties".
+- 10: "Document data characteristics and impact".
+- 15: "Compare developed SciML model against alternatives".
+
+### Meaning for us
+
+- The dashboard reports results but has no card for the operators, and the app has no statement of where the agent's
+  memory is valid.
+- The platform already holds most of what a card needs, and recommendation 15 is our break-even comparison with
+  finite elements.
+- What is missing is one place that states the intended use, what is out of scope, the training and evaluation data,
+  the metrics, how uncertainty is handled, and the caveats. → S15, S16.
+
+## New S items from R3
+
+- S15: an operator card on the dashboard, for DeepONet and Transolver-FiLM in round NB.
+  - Fields: intended use (2D neo-Hookean classes of the platform's generator, the quantities measured), out-of-scope
+    uses (3D, other materials, geometries outside the generator), training data (classes, samples per class, how they
+    were generated), evaluation data (held-out samples, reference solutions), metrics (median relative L2 and H1 error,
+    break-even number of queries), uncertainty, and caveats (upper bounds on the break-even numbers, cost assumptions).
+  - Every number comes from the stored files and is asserted in dashboard_data.py. The verifier checks every field.
+  - Sources: Mitchell et al. 2019; SMRS (validity conditions); Jakeman et al. 2025 (recommendations 2, 10, 15).
+- S16: an "Application domain of the memory" panel in the app.
+  - Show the range of each of the eight features over the 5,000 classes, computed from memory.json.
+  - Show a clear warning when a problem lies outside them; the app already counts classes per value.
+  - Sources: Jakeman et al. 2025 (recommendation 2); Mitchell et al. 2019 (out-of-scope uses).

@@ -34,6 +34,10 @@ useful is left, say so and do nothing.
       prediction beside it). Source: R2 (ASME VVUQ introduction; NASA NPARC).
 - [ ] S14 ASME terms used consistently (code verification, solution verification, discretization error, reference
       solution) on both pages and in INTERFACES.md. Source: R2.
+- [ ] S15 Operator card on the dashboard (intended use, out of scope, training and evaluation data, metrics,
+      uncertainty, caveats; every number asserted). Source: R3 (Mitchell 2019; SMRS 2025; Jakeman et al. 2025).
+- [ ] S16 App: "Application domain of the memory" panel (feature ranges over the 5,000 classes; warning outside them).
+      Source: R3 (Jakeman et al. 2025, rec. 2).
 - [ ] S12 Dashboard sentence: reference-checked accuracy and a published miss rate, against the run-success checks of
       FE agents (FeaGPT, FEABench); wording checked by the verifier. Source: R1.
 
@@ -50,7 +54,7 @@ Rules for the research:
       how they explain their decisions and their limits.
 - [x] R2 (done 30 Dec, interfaces_research.md) Solution verification standards and how they are reported: ASME V&V 10/20, grid convergence index, Richardson
       extrapolation. Does the app need a convergence or uncertainty view?
-- [ ] R3 Model cards and datasheets for surrogate models and neural operators: what the dashboard should state about
+- [x] R3 (done 30 Dec, interfaces_research.md) Model cards and datasheets for surrogate models and neural operators: what the dashboard should state about
       the training data, the validity range and the failure cases.
 - [ ] R4 Accessibility and data-visualisation standards (WCAG 2.2, colour-blind-safe palettes, tables beside charts):
       an audit of both pages.
