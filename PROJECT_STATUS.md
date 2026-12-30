@@ -28514,3 +28514,21 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   3.5 GB): log "level 24: stored with 106080 unknowns, not more than level 16 (106080): a copy of a coarser mesh (amendment 2);
   solved again" = fix 1 works on the cluster. 4100244[5] RUN makalu90 (CPU 294 s). Budget LS_HOURS 20 -> elements end by
   ~07:00-08:00 cluster time on 31 Dec at the latest (earlier if a guard stops the ladder). NB results upload still pending.
+* 30 Dec ~11:15 UTC FETCH results_latest (3).tar.gz 61,820,643 bytes md5 11b78991bcf2f286a431de23c951c46f, gzip ok: 24,626 files,
+  24,371 identical, 255 new (nb_runs 221 -> copied with --skip-old-files, now identical; ls_runs 34 = partial pilot at 11:22,
+  staged only in scratchpad/fetch3/x/ls_runs, NOT copied: the final LS fetch supersedes it), 0 changed.
+  EARLY PILOT LOOK (11:22, elements 2/3/4/6 after ~25 min; T1 = the stale pre-fix run):
+  - C2 (A100-PCIE-40GB): levels 4-24, 476,940 unknowns at 24; d(12,24) = 7.17e-5 -> PASSES 1e-4 at level 24; d(16,24) 3.1e-5;
+    GPU agrees 1e-15, GPU Newton 10.1 s vs CPU 685 s at level 24.
+  - C3 (A100-SXM4-40GB): levels 4-24 (563,358); CPU 2 load steps from level 12 on; GPU (shared fem_fast3d.newton, no predictor)
+    FAILED at level 24: "no convergence with up to 32 load steps" (10 GB, not OOM) -> GPU off for C3 above 16. d(12,24) 4.4e-4.
+  - C4 (A100-PCIE-40GB): levels 4-16 (730,479); exact error 4.30e-3, 1.38e-3, 7.35e-4, 2.36e-4, 1.03e-4; d(8,16) 8.26e-4 vs
+    e(8) 7.35e-4 (ratio 1.12, LSP10 on track). GPU 18.8 GB reserved at 730k -> level 24 (~2.5 M) will not fit 40 GB.
+  - C6 (L40S): levels 4-16 (193,338); d(8,16) 5.3e-3 (singular, as predicted LSP7); CG up to 62, one GMRES fallback per level.
+  - T1 (pre-fix): level 24 = copy of 16 (d 4.5e-16), stop_32 by a 33,229 GB memory prediction (slope over zero new unknowns).
+  - Cluster gmsh gives other meshes than the local one (C2 level 4: 5,316 vs 4,620 unknowns; C4: 20,364 vs 17,595): numbers are
+    not comparable 1:1 with the local dry run; resume checksums are per cluster.
+  - CPU Krylov time is NOISY: C4 level 12 344 s (53 CG its, 332k) vs level 16 62 s (67 its, 730k); C3 16: 467 s vs 24: 84 s;
+    C2 24: 613 s. AMG setup times scale smoothly (C4 11 / 37 / 83 s). Likely contention on shared nodes (no core binding;
+    the Krylov phase is single-threaded). LSP8 (time exponent) may be decided by noise: to discuss at scoring; future rounds
+    should also record process CPU time and load average per level.
