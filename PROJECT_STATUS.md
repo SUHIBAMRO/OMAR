@@ -28600,3 +28600,13 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   so the likely cause is other jobs on the shared node (memory bandwidth). Consequence for scoring: CPU times of the pilot are
   load-dependent; report them with this caveat (post hoc, labelled) and do not fit a CPU exponent from them without it.
   For the big study: request whole nodes (bsub -x) for any CPU timing that enters a claim (to decide at its pre-registration).
+* 30 Dec ~15:00 UTC Omar asked for an interface to the agent; chose ALL THREE, in order: (1) dashboard (read-only page),
+  (2) interactive app (pick a problem, see the agent's decision), (3) chat interface (ask before any paid API use).
+  (1) DASHBOARD built: private claude.ai artifact https://claude.ai/artifact/3D6Qhhxbt274qUgzgd1jPv (slug 11e28927-9743-49f6-9d23-a0ee1e8fd379),
+  Data type. Data files made by verification_agent/dashboard_data.py (asserts every number against paper/report/email:
+  243/165/74/4 over 45 studies; NB medians 0.22/0.12/0.070/0.038 %, H1 3.1->0.62 %, FiLM 0.037 % / 0.18 %, train 2.8 h
+  (max 5.6), generation 3.1 h, break-even 94,764 -> 909,293, grew 200/200, upper bounds 23/163, median ratio 9.9).
+  Page source: verification_agent/dashboard/index.html (stored in the artifact as files/index.html). Sections: totals,
+  what the agent does, predictions by study (stacked bars + table), round NB (learning curves L2/H1, break-even scatter,
+  11 predictions), GGH von Mises maps, LS running. NOT YET SEEN RENDERED: the checker cannot load the dashboard's data;
+  the page's own check runs when Omar opens it -> read data/users/<id>/check and runs, fix. Add LS after 31 Dec.

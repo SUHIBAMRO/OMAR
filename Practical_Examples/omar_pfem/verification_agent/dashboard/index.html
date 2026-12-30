@@ -1,0 +1,436 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+  .va { display: flex; flex-direction: column; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+  .va-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+  .va-lede { margin: var(--cds-gap-xs) 0 0; max-width: 62rem; }
+  .va-muted { color: var(--color-fg-muted); }
+  .va-small { font-size: var(--cds-font-size-caption); }
+  .va-h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+  .va-h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+  .va-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: var(--cds-gap-md); }
+  .va-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+  .va-tile-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; }
+  .va-tile-value { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: var(--cds-gap-xs) 0 0; font-variant-numeric: tabular-nums; }
+  .va-tile-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-xs) 0 0; }
+  .va-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--cds-gap-md); }
+  .va-chart { position: relative; width: 100%; min-height: 14rem; }
+  .va-chart-tall { min-height: 40rem; }
+  .va-chart svg { display: block; width: 100%; overflow: visible; }
+  .va-chart text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+  .va-chart .va-axis path, .va-chart .va-axis line { stroke: var(--cds-chart-axis); }
+  .va-chart .va-grid line { stroke: var(--cds-chart-grid); }
+  .va-chart .va-grid path { display: none; }
+  .va-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); color: var(--color-fg); max-width: 18rem; z-index: 2; }
+  .va-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); margin: 0 0 var(--cds-gap-sm); padding: 0; list-style: none; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .va-legend li { display: flex; align-items: center; gap: var(--cds-gap-xs); }
+  .va-swatch { width: 0.75rem; height: 0.75rem; border-radius: 2px; display: inline-block; }
+  .va-fail { color: var(--color-bad); font-size: var(--cds-font-size-caption); }
+  .va-tablewrap { overflow-x: auto; }
+  .va-table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .va-table th, .va-table td { text-align: left; padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); }
+  .va-table th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+  .va-table td.va-num, .va-table th.va-num { text-align: right; }
+  .va-figure { margin: 0; }
+  .va-figure img { width: 100%; height: auto; display: block; border-radius: var(--cds-radius); background: #fff; }
+  .va-figure figcaption { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-sm); }
+  .va-steps { margin: 0; padding-left: 1.2rem; }
+  .va-steps li { margin: 0 0 var(--cds-gap-xs); }
+  .va details > summary { cursor: pointer; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+</style>
+
+<div class="va">
+  <header id="top">
+    <h1 class="va-title">Verification agent: what it predicted, and what came true</h1>
+    <p class="va-lede" data-read lang="en">Of <b data-draw="t-pred" data-source="totals" data-field="predictions" data-row="0" class="dash-skeleton">—</b> predictions written down before the runs and scored by code, <b data-draw="t-conf" data-source="totals" data-field="confirmed" data-row="0" class="dash-skeleton">—</b> were confirmed, <b data-draw="t-ref" data-source="totals" data-field="refuted" data-row="0" class="dash-skeleton">—</b> refuted and <b data-draw="t-inc" data-source="totals" data-field="inconclusive" data-row="0" class="dash-skeleton">—</b> inconclusive, across <b data-draw="t-stud" data-source="totals" data-field="studies" data-row="0" class="dash-skeleton">—</b> studies of the hyperelastic finite-element platform, as of 30 December 2026.</p>
+  </header>
+
+  <section id="totals" class="va-tiles" data-embeddable>
+    <div class="va-card" id="tile-pred">
+      <p class="va-tile-label">Pre-registered predictions</p>
+      <p class="va-tile-value" data-draw="k-pred" data-source="totals" data-field="predictions" data-row="0">—</p>
+      <p class="va-tile-note">frozen before each run</p>
+    </div>
+    <div class="va-card" id="tile-conf">
+      <p class="va-tile-label">Confirmed</p>
+      <p class="va-tile-value" data-draw="k-conf" data-source="totals" data-field="confirmed" data-row="0">—</p>
+      <p class="va-tile-note"><span data-draw="k-confpct" data-source="totals" data-field="confirmed_pct" data-row="0">—</span> of all predictions</p>
+    </div>
+    <div class="va-card" id="tile-ref">
+      <p class="va-tile-label">Refuted</p>
+      <p class="va-tile-value" data-draw="k-ref" data-source="totals" data-field="refuted" data-row="0">—</p>
+      <p class="va-tile-note">reported, not removed</p>
+    </div>
+    <div class="va-card" id="tile-inc">
+      <p class="va-tile-label">Inconclusive</p>
+      <p class="va-tile-value" data-draw="k-inc" data-source="totals" data-field="inconclusive" data-row="0">—</p>
+      <p class="va-tile-note">the data could not decide</p>
+    </div>
+  </section>
+
+  <section id="how" class="va-card" data-read lang="en">
+    <h2 class="va-h2">What the agent does</h2>
+    <ol class="va-steps">
+      <li>Generates problem classes (geometry, material, loads) and checks that a finite-element reference exists and has converged before it is used.</li>
+      <li>Generates training data, trains neural operators (DeepONet, Transolver-FiLM) and tests them on samples they have not seen.</li>
+      <li>Chooses the mesh level for a new problem from its memory of earlier classes, and reports when the operator is cheaper than a finite-element solve (the break-even number of queries).</li>
+      <li>Writes every prediction down before a run and scores it with code afterwards. A language model may propose and explain; it never sets a verdict.</li>
+    </ol>
+  </section>
+
+  <section id="by-study" class="va-card" data-embeddable>
+    <h2 class="va-h2">Predictions by study, in the order they were run</h2>
+    <ul class="va-legend" aria-hidden="true">
+      <li><span class="va-swatch" data-draw="sw-conf"></span>Confirmed</li>
+      <li><span class="va-swatch" data-draw="sw-ref"></span>Refuted</li>
+      <li><span class="va-swatch" data-draw="sw-inc"></span>Inconclusive</li>
+    </ul>
+    <div class="va-chart va-chart-tall" data-draw="study-chart" data-source="predictions"></div>
+    <details>
+      <summary>The same numbers as a table</summary>
+      <div class="va-tablewrap">
+        <table class="va-table" data-source="predictions" data-row-key="study">
+          <thead><tr>
+            <th data-field="study">Study</th>
+            <th data-field="predictions" class="va-num">Predictions</th>
+            <th data-field="confirmed" class="va-num">Confirmed</th>
+            <th data-field="refuted" class="va-num">Refuted</th>
+            <th data-field="inconclusive" class="va-num">Inconclusive</th>
+          </tr></thead>
+          <tbody data-draw="study-rows"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section id="nb" class="va-card">
+    <h2 class="va-h2">Ten times the training data (round NB)</h2>
+    <p class="va-lede" data-read lang="en">With 1,000 instead of 100 training samples, the median displacement error of Transolver-FiLM fell from <b data-draw="nb-f100" data-source="nb_learning" data-field="median_L2_pct" data-where="model=Transolver-FiLM&amp;n_train=100">—</b>% to <b data-draw="nb-f1000" data-source="nb_learning" data-field="median_L2_pct" data-where="model=Transolver-FiLM&amp;n_train=1000">—</b>% on <b data-draw="nb-fcls" data-source="nb_learning" data-field="classes" data-where="model=Transolver-FiLM&amp;n_train=1000">—</b> classes, but its median break-even rose from <b data-draw="nb-be100" data-source="nb_be" data-field="median_n100" data-row="0">—</b> to <b data-draw="nb-be1000" data-source="nb_be" data-field="median_n1000" data-row="0">—</b> queries: the operator becomes worth training only for much larger numbers of queries.</p>
+
+    <div class="va-grid2" style="margin-top: var(--cds-gap-md)">
+      <div id="nb-l2" data-embeddable>
+        <h3 class="va-h3">Median displacement error (relative L2, %) on 200 test samples per class</h3>
+        <div class="va-chart" data-draw="nb-l2-chart" data-source="nb_learning"></div>
+      </div>
+      <div id="nb-h1" data-embeddable>
+        <h3 class="va-h3">Median gradient error (relative H1, %)</h3>
+        <div class="va-chart" data-draw="nb-h1-chart" data-source="nb_learning"></div>
+      </div>
+    </div>
+    <p class="va-small va-muted">Both axes are logarithmic. DeepONet was trained on 400 classes at four sizes, Transolver-FiLM on 200 classes at two.</p>
+
+    <div class="va-tiles" style="margin-top: var(--cds-gap-md)">
+      <div class="va-card" id="tile-grew">
+        <p class="va-tile-label">Classes where break-even grew</p>
+        <p class="va-tile-value"><span data-draw="nb-grew" data-source="nb_be" data-field="grew" data-row="0">—</span> of <span data-draw="nb-cls" data-source="nb_be" data-field="classes" data-row="0">—</span></p>
+      </div>
+      <div class="va-card" id="tile-ratio">
+        <p class="va-tile-label">Median growth of break-even</p>
+        <p class="va-tile-value"><span data-draw="nb-ratio" data-source="nb_be" data-field="median_ratio" data-row="0">—</span> times</p>
+      </div>
+      <div class="va-card" id="tile-ub">
+        <p class="va-tile-label">Upper bounds at 1,000 samples</p>
+        <p class="va-tile-value" data-draw="nb-ub" data-source="nb_be" data-field="ub_n1000" data-row="0">—</p>
+        <p class="va-tile-note">the matching mesh is finer than level 8</p>
+      </div>
+      <div class="va-card" id="tile-train">
+        <p class="va-tile-label">Training time, FiLM at 1,000 samples</p>
+        <p class="va-tile-value"><span data-draw="nb-train" data-source="nb_learning" data-field="median_train_h" data-where="model=Transolver-FiLM&amp;n_train=1000">—</span> h</p>
+        <p class="va-tile-note">median; longest <span data-draw="nb-trainmax" data-source="nb_learning" data-field="max_train_h" data-where="model=Transolver-FiLM&amp;n_train=1000">—</span> h</p>
+      </div>
+    </div>
+
+    <div id="nb-break" data-embeddable style="margin-top: var(--cds-gap-lg)">
+      <h3 class="va-h3">Break-even per class: 100 against 1,000 training samples (Transolver-FiLM, one query at a time)</h3>
+      <ul class="va-legend" aria-hidden="true">
+        <li><span class="va-swatch" data-draw="sw-be"></span>break-even known</li>
+        <li><span class="va-swatch" data-draw="sw-beub"></span>upper bound (hollow)</li>
+        <li>dashed line: no change</li>
+      </ul>
+      <div class="va-chart" data-draw="nb-be-chart" data-source="nb_breakeven" style="min-height: 22rem"></div>
+      <p class="va-small va-muted">Each dot is one class. Every dot above the dashed line is a class where more training data made the operator pay off later.</p>
+    </div>
+
+    <div id="nb-preds" data-embeddable style="margin-top: var(--cds-gap-lg)">
+      <h3 class="va-h3">The 11 predictions of round NB</h3>
+      <div class="va-tablewrap">
+        <table class="va-table" data-source="nb_predictions" data-row-key="id">
+          <thead><tr>
+            <th data-field="id">Id</th>
+            <th data-field="hypothesis">Hypothesis</th>
+            <th data-field="predicted">Predicted</th>
+            <th data-field="observed">Observed</th>
+            <th data-field="outcome">Outcome</th>
+          </tr></thead>
+          <tbody data-draw="nbp-rows"></tbody>
+        </table>
+      </div>
+      <p class="va-small va-muted">NB6 predicted that fewer than half of the classes would reach a displacement error of 0.1% (1e-3) with 1,000 samples; all 200 did, so the prediction was refuted. NBK1 to NBK5 concern the agent's memory on 5,000 classes.</p>
+    </div>
+  </section>
+
+  <section id="maps" class="va-card" data-embeddable>
+    <h2 class="va-h2">What an error looks like</h2>
+    <figure class="va-figure">
+      <img src="/_blob/1ab0b5eccb7bc789a5a58f910b44a881" alt="Von Mises stress of three held-out classes: the reference, then the stress error of one operator trained on many geometries, zero-shot and fine-tuned, with and without a gradient term in the loss.">
+      <figcaption>Von Mises stress from the predicted displacement on three held-out classes (rounds GG and GGH). Left: the finite-element reference. Then the error of one operator trained on many geometries, without (GG) and with (GGH) a gradient term in the loss, zero-shot and fine-tuned. The gradient term removed the inverted elements (green circles) in these samples.</figcaption>
+    </figure>
+  </section>
+
+  <section id="next" class="va-card" data-read lang="en">
+    <h2 class="va-h2">Running now</h2>
+    <p>Round LS, a pilot towards millions of unknowns: six 3D bodies solved on finer and finer meshes on CPU and GPU, to measure time, memory and accuracy before the large study is pre-registered. Its results are expected on 31 December and will be added here.</p>
+  </section>
+
+  <details id="about">
+    <summary>Where these numbers come from</summary>
+    <p class="va-small va-muted">The four data files are written by the script dashboard_data.py in the project repository from the stored score files. The table of predictions by study is the paper's Appendix A, whose every row is checked against the score files by the paper's audit script; the round NB files come from the round's score file, and the script stops if any number differs from the one written in the paper, the report or the email draft.</p>
+  </details>
+</div>
+
+<script>
+  // ---------- values worked out from the files ----------
+  dash.calc('totals', {
+    title: 'Totals of all studies',
+    description: 'Sums of the predictions table over all studies.',
+    inputs: ['predictions'],
+    fn: (studies) => {
+      const sum = (k) => d3.sum(studies, (r) => +r[k]);
+      const p = sum('predictions');
+      return [{studies: studies.length, predictions: p, confirmed: sum('confirmed'), refuted: sum('refuted'),
+               inconclusive: sum('inconclusive'), confirmed_pct: p ? Math.round(1000 * sum('confirmed') / p) / 10 : null}];
+    }
+  });
+  dash.calc('nb_be', {
+    title: 'Break-even summary, round NB',
+    description: 'Medians and counts over the 200 Transolver-FiLM classes.',
+    inputs: ['nb_breakeven'],
+    fn: (classes) => [{
+      classes: classes.length,
+      median_n100: d3.median(classes, (r) => +r.break_even_n100),
+      median_n1000: d3.median(classes, (r) => +r.break_even_n1000),
+      median_ratio: Math.round(10 * d3.median(classes, (r) => +r.ratio)) / 10,
+      grew: classes.filter((r) => +r.break_even_n1000 > +r.break_even_n100).length,
+      ub_n100: classes.filter((r) => r.upper_bound_n100 === 'yes').length,
+      ub_n1000: classes.filter((r) => r.upper_bound_n1000 === 'yes').length
+    }]
+  });
+
+  // ---------- shared helpers ----------
+  window.vaFmt = {
+    int: d3.format(','),
+    pct: (v) => d3.format('.2~r')(v),
+    one: d3.format('.1f')
+  };
+  window.vaColors = () => ({
+    conf: dash.colors[0], ref: dash.colors[1] || 'var(--color-bad)', inc: 'var(--cds-chart-muted)',
+    deep: dash.colors[0], film: dash.colors[2] || dash.colors[1]
+  });
+  // fills a text drawing from one row of a source; f formats the value
+  window.vaText = (name, id, field, f, pick) => dash.draw(name, (el) => {
+    const s = dash.data(id);
+    el.classList.remove('dash-skeleton');
+    if (s.status !== 'ok' || !s.data || !s.data.length) { el.textContent = '—'; return; }
+    const row = pick ? s.data.find(pick) : s.data[0];
+    el.textContent = row && row[field] !== '' && row[field] != null ? f(+row[field]) : '—';
+  });
+  window.vaTip = (box) => {
+    const tip = document.createElement('div');
+    tip.className = 'va-tip'; tip.hidden = true; box.appendChild(tip);
+    return {
+      show(ev, lines) {
+        tip.replaceChildren(...lines.map((l, i) => { const d = document.createElement('div'); d.textContent = l; if (i === 0) d.style.fontWeight = 'var(--cds-font-weight-medium)'; return d; }));
+        tip.hidden = false;
+        const b = box.getBoundingClientRect(), x = ev.clientX - b.left, y = ev.clientY - b.top;
+        const w = tip.offsetWidth, h = tip.offsetHeight;
+        tip.style.left = Math.max(0, Math.min(b.width - w, x + 12)) + 'px';
+        tip.style.top = Math.max(0, y - h - 8) + 'px';
+      },
+      hide() { tip.hidden = true; }
+    };
+  };
+  window.vaFailed = (el, what) => {
+    const p = document.createElement('p'); p.className = 'va-fail'; p.textContent = 'Could not load ' + what + '.';
+    el.replaceChildren(p);
+  };
+</script>
+
+<script>
+  // ---------- headline numbers ----------
+  const I = vaFmt.int;
+  vaText('t-pred', 'totals', 'predictions', I); vaText('t-conf', 'totals', 'confirmed', I);
+  vaText('t-ref', 'totals', 'refuted', I); vaText('t-inc', 'totals', 'inconclusive', I);
+  vaText('t-stud', 'totals', 'studies', I);
+  vaText('k-pred', 'totals', 'predictions', I); vaText('k-conf', 'totals', 'confirmed', I);
+  vaText('k-ref', 'totals', 'refuted', I); vaText('k-inc', 'totals', 'inconclusive', I);
+  vaText('k-confpct', 'totals', 'confirmed_pct', (v) => vaFmt.one(v) + '%');
+  const film = (n) => (r) => r.model === 'Transolver-FiLM' && +r.n_train === n;
+  vaText('nb-f100', 'nb_learning', 'median_L2_pct', vaFmt.pct, film(100));
+  vaText('nb-f1000', 'nb_learning', 'median_L2_pct', vaFmt.pct, film(1000));
+  vaText('nb-fcls', 'nb_learning', 'classes', I, film(1000));
+  vaText('nb-train', 'nb_learning', 'median_train_h', vaFmt.one, film(1000));
+  vaText('nb-trainmax', 'nb_learning', 'max_train_h', vaFmt.one, film(1000));
+  vaText('nb-be100', 'nb_be', 'median_n100', (v) => I(Math.round(v)));
+  vaText('nb-be1000', 'nb_be', 'median_n1000', (v) => I(Math.round(v)));
+  vaText('nb-grew', 'nb_be', 'grew', I); vaText('nb-cls', 'nb_be', 'classes', I);
+  vaText('nb-ratio', 'nb_be', 'median_ratio', vaFmt.one); vaText('nb-ub', 'nb_be', 'ub_n1000', I);
+
+  for (const [name, key, hollow] of [['sw-conf', 'conf'], ['sw-ref', 'ref'], ['sw-inc', 'inc'], ['sw-be', 'deep'], ['sw-beub', 'deep', true]]) {
+    dash.draw(name, (el) => {
+      const c = vaColors()[key];
+      el.style.background = hollow ? 'transparent' : c;
+      el.style.border = '1.5px solid ' + c;
+    });
+  }
+</script>
+
+<script>
+  // ---------- predictions by study: stacked horizontal bars ----------
+  dash.draw('study-chart', (el) => {
+      const s = dash.data('predictions');
+      if (s.status === 'error') { vaFailed(el, 'the predictions table'); return; }
+      if (s.status !== 'ok' || !s.data.length) { el.replaceChildren(); return; }
+      const rows = s.data.map((r) => ({study: r.study, order: +r.order, p: +r.predictions, c: +r.confirmed, r: +r.refuted, i: +r.inconclusive}))
+        .sort((a, b) => a.order - b.order);
+      const W = el.clientWidth || 600, narrow = W < 620, C = vaColors();
+      el.replaceChildren();
+      const svg = d3.select(el).append('svg').attr('role', 'img')
+        .attr('aria-label', `Stacked bars of confirmed, refuted and inconclusive predictions for ${rows.length} studies`);
+      // left labels on wide screens, labels above each bar on narrow ones
+      const probe = svg.append('g');
+      const lw = narrow ? 0 : Math.min(W * 0.45, d3.max(rows, (d) => probe.append('text').text(d.study).node().getComputedTextLength()) + 10);
+      probe.remove();
+      const bar = 12, gap = narrow ? 26 : 6, top = 22, step = bar + gap;
+      const m = {l: lw, r: 28}, H = top + rows.length * step + 4;
+      svg.attr('height', H).attr('viewBox', `0 0 ${W} ${H}`);
+      const x = d3.scaleLinear().domain([0, d3.max(rows, (d) => d.p)]).nice().range([m.l, W - m.r]);
+      svg.append('g').attr('class', 'va-grid').attr('transform', `translate(0,${top - 6})`)
+        .call(d3.axisTop(x).ticks(Math.max(2, Math.floor((W - m.l) / 70))).tickSize(-(H - top)).tickFormat(''));
+      svg.append('g').attr('class', 'va-axis').attr('transform', `translate(0,${top - 6})`)
+        .call(d3.axisTop(x).ticks(Math.max(2, Math.floor((W - m.l) / 70))).tickFormat(d3.format('d')));
+      const tip = vaTip(el);
+      const g = svg.append('g').selectAll('g').data(rows).join('g')
+        .attr('transform', (d, k) => `translate(0,${top + k * step + (narrow ? 14 : 0)})`);
+      g.append('text').attr('x', narrow ? x(0) : m.l - 8).attr('y', narrow ? -3 : bar - 2)
+        .attr('text-anchor', narrow ? 'start' : 'end').text((d) => d.study);
+      const segs = (d) => [['c', d.c, 0, C.conf], ['r', d.r, d.c, C.ref], ['i', d.i, d.c + d.r, C.inc]].filter((v) => v[1] > 0);
+      g.selectAll('rect').data((d) => segs(d).map((v) => ({d, v}))).join('rect')
+        .attr('x', (o) => x(o.v[2])).attr('width', (o) => Math.max(0, x(o.v[2] + o.v[1]) - x(o.v[2]) - 1))
+        .attr('y', 0).attr('height', bar).style('fill', (o) => o.v[3]);
+      g.append('text').attr('x', (d) => x(d.p) + 4).attr('y', bar - 2).text((d) => d.p);
+      g.append('rect').attr('x', 0).attr('width', W).attr('y', -2).attr('height', bar + 4).style('fill', 'transparent')
+        .on('pointermove', (ev, d) => tip.show(ev, [d.study, `${d.p} predictions`, `${d.c} confirmed, ${d.r} refuted, ${d.i} inconclusive`]))
+        .on('pointerleave', () => tip.hide());
+  });
+
+  dash.draw('study-rows', (tb) => {
+    const s = dash.data('predictions');
+    tb.replaceChildren();
+    if (s.status !== 'ok') return;
+    for (const r of [...s.data].sort((a, b) => +a.order - +b.order)) {
+      const tr = document.createElement('tr');
+      for (const [k, num] of [['study'], ['predictions', 1], ['confirmed', 1], ['refuted', 1], ['inconclusive', 1]]) {
+        const td = document.createElement('td'); td.textContent = r[k]; if (num) td.className = 'va-num'; tr.appendChild(td);
+      }
+      tb.appendChild(tr);
+    }
+  });
+
+  dash.draw('nbp-rows', (tb) => {
+    const s = dash.data('nb_predictions');
+    tb.replaceChildren();
+    if (s.status !== 'ok') return;
+    for (const r of s.data) {
+      const tr = document.createElement('tr');
+      for (const k of ['id', 'hypothesis', 'predicted', 'observed', 'outcome']) {
+        const td = document.createElement('td'); td.textContent = r[k];
+        if (k === 'outcome') td.style.color = r[k] === 'confirmed' ? 'var(--color-ok)' : 'var(--color-bad)';
+        tr.appendChild(td);
+      }
+      tb.appendChild(tr);
+    }
+  });
+</script>
+
+<script>
+  // ---------- round NB: learning curves ----------
+  const nbCurve = (field, label) => (el) => {
+    const s = dash.data('nb_learning');
+    if (s.status === 'error') { vaFailed(el, 'the round NB results'); return; }
+    if (s.status !== 'ok' || !s.data.length) { el.replaceChildren(); return; }
+    const C = vaColors();
+    const series = [['DeepONet', C.deep], ['Transolver-FiLM', C.film]].map(([m, c]) => ({
+      m, c, pts: s.data.filter((r) => r.model === m).map((r) => ({n: +r.n_train, v: +r[field], k: +r.classes})).sort((a, b) => a.n - b.n)
+    }));
+    const W = el.clientWidth || 400, H = 230;
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+      .attr('aria-label', `${label} against the number of training samples, DeepONet and Transolver-FiLM`);
+    const all = series.flatMap((d) => d.pts.map((p) => p.v));
+    const y = d3.scaleLog().domain([d3.min(all) / 1.5, d3.max(all) * 1.5]);
+    const yt = y.ticks(4).filter((t) => [1, 2, 5].includes(+t.toPrecision(1).replace(/[^1-9]/g, '').slice(0, 1)));
+    const probe = svg.append('text').text(yt.map(vaFmt.pct).reduce((a, b) => (a.length > b.length ? a : b), ''));
+    const ml = probe.node().getComputedTextLength() + 10; probe.remove();
+    const probe2 = svg.append('text').text('Transolver-FiLM');
+    const mr = probe2.node().getComputedTextLength() + 12; probe2.remove();
+    const m = {l: ml, r: Math.min(mr, W * 0.4), t: 10, b: 30};
+    const x = d3.scaleLog().domain([90, 1100]).range([m.l, W - m.r]);
+    y.range([H - m.b, m.t]);
+    svg.append('g').attr('class', 'va-grid').attr('transform', `translate(${m.l},0)`)
+      .call(d3.axisLeft(y).tickValues(yt).tickSize(-(W - m.l - m.r)).tickFormat(''));
+    svg.append('g').attr('class', 'va-axis').attr('transform', `translate(${m.l},0)`)
+      .call(d3.axisLeft(y).tickValues(yt).tickFormat(vaFmt.pct));
+    svg.append('g').attr('class', 'va-axis').attr('transform', `translate(0,${H - m.b})`)
+      .call(d3.axisBottom(x).tickValues([100, 250, 500, 1000]).tickFormat(d3.format(',')));
+    svg.append('text').attr('x', (m.l + W - m.r) / 2).attr('y', H - 2).attr('text-anchor', 'middle').text('training samples per class');
+    const tip = vaTip(el);
+    for (const d of series) {
+      svg.append('path').datum(d.pts).attr('fill', 'none').style('stroke', d.c).attr('stroke-width', 2)
+        .attr('d', d3.line().x((p) => x(p.n)).y((p) => y(p.v)));
+      svg.append('g').selectAll('circle').data(d.pts).join('circle').attr('cx', (p) => x(p.n)).attr('cy', (p) => y(p.v)).attr('r', 4)
+        .style('fill', d.c)
+        .on('pointermove', (ev, p) => tip.show(ev, [d.m, `${p.n} samples, ${p.k} classes`, `median ${vaFmt.pct(p.v)}%`]))
+        .on('pointerleave', () => tip.hide());
+      const last = d.pts[d.pts.length - 1];
+      svg.append('text').attr('x', x(last.n) + 8).attr('y', y(last.v) + (d.m === 'DeepONet' ? -4 : 12)).style('fill', d.c).text(d.m);
+    }
+  };
+  dash.draw('nb-l2-chart', nbCurve('median_L2_pct', 'Median relative L2 error in percent'));
+  dash.draw('nb-h1-chart', nbCurve('median_H1_pct', 'Median relative H1 error in percent'));
+
+  // ---------- round NB: break-even per class ----------
+  dash.draw('nb-be-chart', (el) => {
+    const s = dash.data('nb_breakeven');
+    if (s.status === 'error') { vaFailed(el, 'the break-even results'); return; }
+    if (s.status !== 'ok' || !s.data.length) { el.replaceChildren(); return; }
+    const pts = s.data.map((r) => ({cls: r.class, a: +r.break_even_n100, b: +r.break_even_n1000, ub: r.upper_bound_n1000 === 'yes', ua: r.upper_bound_n100 === 'yes', q: +r.ratio}));
+    const C = vaColors(), W = el.clientWidth || 500, H = Math.max(280, Math.min(420, W * 0.7));
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+      .attr('aria-label', `Break-even at 1,000 training samples against break-even at 100 samples for ${pts.length} classes, log scales`);
+    const lo = d3.min(pts, (p) => Math.min(p.a, p.b)) / 1.4, hi = d3.max(pts, (p) => Math.max(p.a, p.b)) * 1.4;
+    const short = d3.format('.2~s');
+    const probe = svg.append('text').text('2M'); const ml = probe.node().getComputedTextLength() + 14; probe.remove();
+    const m = {l: Math.max(ml, 34), r: 14, t: 10, b: 34};
+    const x = d3.scaleLog().domain([lo, hi]).range([m.l, W - m.r]);
+    const y = d3.scaleLog().domain([lo, hi]).range([H - m.b, m.t]);
+    const ticks = x.ticks().filter((t) => [1, 2, 5].includes(+String(t)[0]));
+    const xt = W < 420 ? ticks.filter((t) => String(t)[0] === '1') : ticks;
+    svg.append('g').attr('class', 'va-grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(ticks).tickSize(-(W - m.l - m.r)).tickFormat(''));
+    svg.append('g').attr('class', 'va-axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(ticks).tickFormat(short));
+    svg.append('g').attr('class', 'va-axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(xt).tickFormat(short));
+    svg.append('text').attr('x', (m.l + W - m.r) / 2).attr('y', H - 3).attr('text-anchor', 'middle').text('break-even with 100 samples (queries)');
+    svg.append('text').attr('x', m.l + 4).attr('y', m.t + 10).text('with 1,000 samples');
+    svg.append('line').attr('x1', x(lo)).attr('y1', y(lo)).attr('x2', x(hi)).attr('y2', y(hi))
+      .style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 3');
+    const tip = vaTip(el);
+    svg.append('g').selectAll('circle').data(pts).join('circle')
+      .attr('cx', (p) => x(p.a)).attr('cy', (p) => y(p.b)).attr('r', 3.5)
+      .style('fill', (p) => (p.ub ? 'transparent' : C.deep)).style('stroke', C.deep).attr('stroke-width', 1.3).style('opacity', 0.85)
+      .on('pointermove', (ev, p) => tip.show(ev, [p.cls,
+        `100 samples: ${vaFmt.int(p.a)}${p.ua ? ' (upper bound)' : ''}`,
+        `1,000 samples: ${vaFmt.int(p.b)}${p.ub ? ' (upper bound)' : ''}`,
+        `${vaFmt.one(p.q)} times higher`]))
+      .on('pointerleave', () => tip.hide());
+  });
+</script>
