@@ -28647,3 +28647,15 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
     - Looked at in the checker: no errors; fits a 400 px width.
   - corner_table.json is now made by `agent_app_data corners`; the md5 is unchanged (8a5fa7ce...).
   - New guide: verification_agent/INTERFACES.md (links, how the data are made, tests, what was not tested).
+- 30 Dec 2026: REVIEW TEAM set up in .claude/agents/ (commit 08c7540d), for Omar.
+  - Four agents:
+    - reviewer: finds errors, changes nothing;
+    - fixer: fixes exactly the findings, does not commit;
+    - tester: runs the exact code path in an isolated copy;
+    - verifier: re-checks the fixes and every number independently, and gives CONFIRMED / REJECTED.
+  - Order: reviewer -> fixer -> tester -> verifier. If anything is rejected, it goes back to the fixer. The main session
+    commits only after ALL CONFIRMED.
+  - None of the four may touch the cluster (bsub / bkill / rm) or send anything to anyone.
+  - Omar starts the team by saying e.g. "شغّل الفريق على <الشي>".
+  - The agents are listed by name from the next session; in this session the main session passes their instructions
+    itself.
