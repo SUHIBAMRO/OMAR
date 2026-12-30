@@ -28462,3 +28462,11 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   exclusive, 200 GB, -n 8, -W 24:00, makalu85/94/95 excluded). Logs ls.4100175.<i>.out/err in ~/OMAR_z/Practical_Examples;
   results ls_runs/pilot. Monitor: `bash ~/go.sh status` (ls line); at the end `bash ~/go.sh ls` -> ~/ls_latest.tar.gz.
   NB job 4099339 (nb[42,43,46,47], submitted 00:14) status asked for at the same time.
+* 30 Dec 10:59 cluster time (Omar, go.sh status + bjobs):
+  - NB COMPLETE: nb ok 197 -> 201, files 212 -> 216; FAILED 1 / Traceback 178 / PRECHECK_FAILED 177 unchanged (old ones).
+    4099339[42] DONE on makalu92 after 34,687 s (9.6 h, inside the expected 10 h p90); 43/46/47 already out of bjobs (finished
+    earlier). NEXT: NB_RERUN step 1 (expect elements done 200 of 200, RERUN LIST = 182 only = X957 deeponet_n1000 OOM, known),
+    then go.sh fetch.
+  - LS: all six started at 10:57:47 (no wait): 1 makalu90, 2 makalu91, 3 makalu84, 4 makalu92, 5 makalu83, 6 makalu97.
+    OMISSION: makalu83 (NB ghost host of 26 Dec) was not excluded in the LS bsub. Watch ls.4100175.5.out; if silent ->
+    bkill element 5 and resubmit ls[5] with hname!=makalu83 (Omar's OK; resumable). Noted in LS_PILOT.md.

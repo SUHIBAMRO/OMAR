@@ -89,6 +89,11 @@ Why these settings:
 * `-n 8`: CPU threads for the assembly.
 * Exit 3 (no CUDA, or the GPU check failed on that host) requeues the element on another host.
 
+Note 30 Dec 11:00: element 5 started on makalu83, the host where four NB elements hung as "ghosts" on 26 Dec (LSF could
+not reach it, no output for 84 h). That host was not in the exclusion list: an omission. Watch `ls.4100175.5.out`. If it
+writes nothing, kill and resubmit element 5 only, with Omar's OK, adding `hname!=makalu83` to the select string:
+`bkill "4100175[5]"`, then the same bsub line with `-J "ls[5]"`. The run resumes from what is stored.
+
 ## Step 4: while it runs
     bash ~/go.sh status
 
