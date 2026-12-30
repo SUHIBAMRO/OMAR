@@ -28735,3 +28735,5 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   files 212 -> 216 = job 4099339 (nb[42,43,46,47]) finished; FAILED 1 / Traceback 178 / PRECHECK_FAILED 177 unchanged ->
   no new failure, NB complete. Disk 19T free of 51T. NEXT: Omar: bash ~/go.sh ls -> cp ~/ls_latest.tar.gz ~/0_download/
   -> download -> upload here; then md5, round_ls score, round_figures ls, paper/report/email/dashboard.
+* 30 Dec 20:59 cluster time (Omar, go.sh ls): "49 level files, 48 surfaces, 8 job logs"; ~/ls_latest.tar.gz 27,057,346 bytes,
+  md5 1cbf75a1c15df88e2b2f36820c89577f. NEXT: cp to ~/0_download/, download, upload; check size + md5 + gzip here.
