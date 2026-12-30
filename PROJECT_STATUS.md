@@ -28479,3 +28479,10 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
     surface level 12: outside 0, smallest barycentric -1.4e-13). Element 5 (makalu83): .out still EMPTY. The precheck runs
     without -u, so its lines appear only when it ends: empty can be a slow precheck or the 26 Dec ghost state. Asked for
     bjobs cpu_used/mem of element 5 and its .err (NB ghosts showed CPU "-", MEM ~0.7 MB).
+* 30 Dec 11:21 cluster time (Omar): bjobs 4100175 after 1,438 s: 2/3/4/6 RUN with CPU 4,633-9,664 s and 8.6-15.8 GB;
+  element 5 on makalu83: CPU "-", MEM 0 KB = GHOST (same as NB 26 Dec) -> bkill 4100175[5] + resubmit ls[5] with
+  hname!=makalu83 proposed (Omar's OK). Element 1 (T1) DONE after 302 s (CPU 699 s): python rc 0 (ls_job.sh exits with
+  python's rc), so the ladder ended cleanly but early: a guard stop, a setup failure (stop_<n>.json) or a CPU Newton
+  failure. Local repro (iso_final, CPU, LS_MEM_GB 12): T1 levels 12 (45,903 unknowns, 15 s) and 16 (106,080, 38 s) fine,
+  d(8,16) 9.6e-4; level 24 running. go.sh fetch 11:22: results_latest.tar.gz 61,820,643 bytes md5 11b78991bcf2f286a431de23c951c46f
+  (includes ls_runs JSON) copied to ~/0_download; asked for tail of ls.4100175.1.out and the upload.
