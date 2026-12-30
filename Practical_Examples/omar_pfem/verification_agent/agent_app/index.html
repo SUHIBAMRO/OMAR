@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask the agent</title>
+<meta name="claude:search" content="An interactive page that asks a verification agent which finite-element mesh level a 2D hyperelastic problem needs for a target error. Set the problem's features or pick one of 5,000 classes from the agent's memory, and see the chosen level, the predicted error at each level against the target, the three nearest classes and the agent's past record. An engineering datasheet look with a cobalt title strip.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0b10,#e9ecf5);--mute:light-dark(#4a4f63,#9aa3bd);--zone:light-dark(#eef2ff,#121a33);--line:light-dark(#d4dbf5,#26305a);--cobalt:#1240e0;--acc:light-dark(#1240e0,#6e8dff);--ok:light-dark(#0a7d4a,#45c98a);--bad:light-dark(#c2261b,#ff7a6e);--warn:light-dark(#8a5a00,#f2b84b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:600;margin:0}
+.strip{background:var(--cobalt);color:#fff;padding:18px max(4vw,16px)}
+.strip h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05}
+.strip p{margin:6px 0 0;max-width:70ch;color:#dfe6ff}
+main{max-width:1240px;margin:0 auto;padding:16px max(3vw,16px) 40px;display:grid;gap:16px;grid-template-columns:minmax(0,340px) minmax(0,1fr)}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.zone{background:var(--zone);border:1px solid var(--line);border-radius:6px;padding:16px}
+h2{font-size:19px;margin-bottom:10px}
+h3{font-size:16px;margin:14px 0 6px}
+label{display:block;font-size:14px;font-weight:500;margin-top:10px}
+.note{font-size:13px;color:var(--mute);margin:2px 0 0}
+.warn{color:var(--warn)}
+select,input[type=number],input[type=text]{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--cobalt)}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.seg button,.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.readout{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+.big{font-size:clamp(40px,6vw,64px);line-height:1;color:var(--acc)}
+.why{margin:10px 0 0;max-width:72ch}
+.bars{margin-top:14px;display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:5.2em minmax(0,1fr) 6.2em;gap:8px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}
+.track{position:relative;height:26px;background:var(--bg);border:1px solid var(--line);border-radius:3px}
+.fill{position:absolute;left:0;top:0;bottom:0;background:light-dark(#b9c7f7,#2c3d82);border-radius:2px}
+.fill.raw{background:transparent;border-right:2px dashed var(--mute);border-radius:0}
+.bar.chosen .fill:not(.raw){background:var(--cobalt)}
+.target{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px solid var(--bad)}
+.axis{display:grid;grid-template-columns:5.2em minmax(0,1fr) 6.2em;gap:8px;font-size:13px;color:var(--mute)}
+.axis div:nth-child(2){position:relative;height:18px}
+.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mute);margin-top:8px}
+.key i{display:inline-block;width:14px;height:10px;margin-right:5px;vertical-align:middle;background:var(--cobalt)}
+.key i.raw{background:transparent;border-right:2px dashed var(--mute);width:10px}
+.key i.tg{background:transparent;border-left:2px solid var(--bad);width:4px;height:14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--mute)}
+td.n,th.n{text-align:right}
+.verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.verdict div{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px}
+.verdict b{display:block;font-family:"Space Grotesk",Inter,sans-serif;font-size:24px}
+.hit{color:var(--ok)}.miss{color:var(--bad)}
+.loading{padding:24px;font-size:15px}
+[hidden]{display:none!important}
+details summary{cursor:pointer;color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<header class="strip">
+  <h1>Ask the agent: which mesh level?</h1>
+  <p>Describe a 2D hyperelastic problem, or take one of the 5,000 classes in the agent's memory, and see the coarsest finite-element level it would trust for your target error, and why.</p>
+</header>
+
+<p class="loading" id="loading">Loading the agent's memory… <span id="bytes"></span></p>
+
+<main id="app" hidden>
+  <section class="zone" aria-labelledby="h-in">
+    <h2 id="h-in">The problem</h2>
+    <div class="seg" role="group" aria-label="Where the problem comes from">
+      <button type="button" id="m-new" aria-pressed="true">A new problem</button>
+      <button type="button" id="m-cls" aria-pressed="false">A class from memory</button>
+    </div>
+
+    <div id="cls-box" hidden>
+      <label for="cls">Class name</label>
+      <input type="text" id="cls" list="cls-list" autocomplete="off" spellcheck="false">
+      <datalist id="cls-list"></datalist>
+      <div class="seg"><button type="button" class="btn" id="rnd">Random class</button></div>
+      <p class="note">The class is left out of the neighbours, so the agent decides as if it had never seen it. Its own errors then show whether the choice was right.</p>
+    </div>
+
+    <div id="feat">
+      <div class="row2">
+        <div><label for="f-ch">Circular holes</label><select id="f-ch"><option>0</option><option selected>1</option><option>2</option></select><p class="note" id="c-ch"></p></div>
+        <div><label for="f-ph">Polygonal holes</label><select id="f-ph"><option selected>0</option><option>1</option></select><p class="note" id="c-ph"></p></div>
+      </div>
+      <div class="row2">
+        <div><label for="f-ov">Outer corners</label><select id="f-ov"><option selected>4</option><option>6</option><option>7</option><option>8</option></select><p class="note" id="c-ov"></p></div>
+        <div><label for="f-ns">Stress-singular corners</label><select id="f-ns"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option></select><p class="note" id="c-ns"></p></div>
+      </div>
+      <label for="f-lm">Smallest corner exponent λ: <span id="v-lm"></span></label>
+      <input type="range" id="f-lm" min="0.5" max="2" step="0.01" value="0.7">
+      <p class="note">2 means no singular corner; a re-entrant right angle gives about 0.54 in linear elasticity. <span id="c-lm"></span></p>
+      <label for="f-as">Aspect ratio (long side / short side): <span id="v-as"></span></label>
+      <input type="range" id="f-as" min="0" max="2.3" step="0.01" value="0.69">
+      <p class="note" id="c-as"></p>
+      <div class="row2">
+        <div><label for="f-sy">Symmetry boundary</label><select id="f-sy"><option value="0" selected>no</option><option value="1">yes</option></select><p class="note" id="c-sy"></p></div>
+        <div><label for="f-be">Load</label><select id="f-be"><option value="0" selected>tension</option><option value="1">bending</option></select><p class="note" id="c-be"></p></div>
+      </div>
+    </div>
+
+    <h3>What you need</h3>
+    <label for="q">Quantity</label>
+    <select id="q">
+      <option value="rel_L2" selected>displacement (relative L2 error)</option>
+      <option value="rel_H1">displacement gradient (relative H1 error)</option>
+      <option value="energy">strain energy (relative error)</option>
+      <option value="stress_L2">stress (relative L2 error)</option>
+    </select>
+    <label for="t">Target error</label>
+    <select id="t"><option value="0.01">1%</option><option value="0.003" selected>0.3%</option><option value="0.001">0.1%</option></select>
+  </section>
+
+  <section class="zone" aria-labelledby="h-out">
+    <h2 id="h-out">The agent's answer</h2>
+    <div class="readout"><span class="big" id="lvl">—</span><span id="lvl-note"></span></div>
+    <p class="why" id="why"></p>
+    <p class="why warn" id="deg" hidden></p>
+
+    <div class="bars" id="bars" role="img" aria-label="Predicted error at each mesh level against the target"></div>
+    <div class="axis" aria-hidden="true"><div></div><div id="ticks"></div><div></div></div>
+    <div class="key"><span><i></i>predicted error, corrected</span><span><i class="raw"></i>neighbours' mean, before correction</span><span><i class="tg"></i>target</span></div>
+
+    <div id="verdict-box" hidden>
+      <h3>Was it right?</h3>
+      <div class="verdict">
+        <div><span class="note">Level the class needs (its own errors)</span><b id="v-or">—</b></div>
+        <div><span class="note">Agent, now</span><b id="v-now">—</b></div>
+        <div id="v-nb-box"><span class="note">Agent in round NB, as recorded</span><b id="v-nb">—</b></div>
+      </div>
+    </div>
+
+    <h3>The three nearest classes in memory</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Class</th><th class="n">Distance rank</th><th class="n">Level 2</th><th class="n">Level 3</th><th class="n">Level 4</th><th class="n">Level 6</th><th class="n">Level 8</th></tr></thead>
+      <tbody id="near"></tbody>
+    </table></div>
+    <p class="note">Their actual errors for the chosen quantity, from their converged reference solutions.</p>
+
+    <h3>The agent's record for this quantity and target</h3>
+    <p id="record"></p>
+
+    <details>
+      <summary>How the agent decides</summary>
+      <p class="note">It finds the three classes in its memory whose features are closest (each feature divided by its spread over the memory), takes the geometric mean of their errors at each level, multiplies it by a bias it has measured on all held classes (the median of actual / predicted error) and by a safety factor (the exponential of that ratio's spread, at most 3), and picks the coarsest level whose corrected value meets the target. If none does, it answers finer than level 8. This is the rule of round NB (knowledge.choose_level_v2), run here in your browser; on the stored memory it gives the same 60,000 decisions as the Python code. Levels are the platform's mesh levels of the 2D classes (more elements per edge at higher levels).</p>
+    </details>
+  </section>
+</main>
+
+<script src="agent_core.js"></script>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const Q = {rel_L2: 'displacement', rel_H1: 'gradient', energy: 'energy', stress_L2: 'stress'};
+  const pct = (v) => { const p = 100 * v; return (p >= 10 ? p.toFixed(0) : String(Number(p.toPrecision(2)))) + '%'; };
+  const int = (v) => v.toLocaleString('en-US');
+  const lvlName = (l) => (l === '>8' ? 'finer than 8' : l === null ? 'finer than 8' : 'level ' + l);
+  let ix = null, mode = 'new';
+
+  async function load() {
+    const res = await fetch('memory.json');
+    const reader = res.body.getReader(); const parts = []; let got = 0;
+    for (;;) {
+      const {done, value} = await reader.read();
+      if (done) break;
+      parts.push(value); got += value.length;
+      $('bytes').textContent = (got / 1e6).toFixed(1) + ' MB received';
+    }
+    const buf = new Uint8Array(got); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; }
+    return JSON.parse(new TextDecoder().decode(buf));
+  }
+
+  function count(j, v) { let n = 0; for (const c of ix.sorted) if (Math.abs(c.fv[j] - v) < 1e-9) n++; return n; }
+  function cover(id, j, v) {
+    const n = count(j, v), el = $(id);
+    el.textContent = n === 0 ? 'No class in memory has this value.' : n < 20 ? `Only ${int(n)} of ${int(ix.sorted.length)} classes have this.` : `${int(n)} classes in memory.`;
+    el.classList.toggle('warn', n < 20);
+  }
+
+  function problemFv() {
+    return AgentCore.fvec({circle_holes: +$('f-ch').value, polygon_holes: +$('f-ph').value, outer_vertices: +$('f-ov').value,
+      lambda_min: +$('f-lm').value, n_stress_singular: +$('f-ns').value, aspect: Math.exp(+$('f-as').value),
+      symmetry_bc: +$('f-sy').value, bending: +$('f-be').value});
+  }
+
+  function setControls(fv) {
+    const f = AgentCore.features(fv);
+    const put = (id, v) => { const s = $(id); if (![...s.options].some((o) => o.value === String(v))) s.add(new Option(String(v))); s.value = String(v); };
+    put('f-ch', f.circle_holes); put('f-ph', f.polygon_holes); put('f-ov', f.outer_vertices); put('f-ns', f.n_stress_singular);
+    put('f-sy', f.symmetry_bc); put('f-be', f.bending);
+    $('f-lm').value = f.lambda_min; $('f-as').value = Math.log(f.aspect);
+  }
+
+  function drawBars(r, target) {
+    const lo = Math.log10(2e-5), hi = Math.log10(0.2), x = (v) => Math.max(0, Math.min(100, 100 * (Math.log10(v) - lo) / (hi - lo)));
+    const rows = AgentCore.LEVELS.map((n) => {
+      const v = r.corrected[n], raw = r.predicted[n];
+      const dof = r.near.filter((c) => c.lev[n]).map((c) => c.lev[n][4]);
+      const md = dof.length ? Math.round(dof.reduce((a, b) => a + b, 0) / dof.length) : null;
+      return {n, v, raw, md};
+    });
+    const box = $('bars'); box.replaceChildren();
+    for (const w of rows) {
+      const row = document.createElement('div'); row.className = 'bar' + (w.n === r.level ? ' chosen' : '');
+      const a = document.createElement('div'); a.textContent = 'Level ' + w.n;
+      const tr = document.createElement('div'); tr.className = 'track';
+      if (w.v != null) {
+        const f = document.createElement('div'); f.className = 'fill'; f.style.width = x(w.v) + '%'; tr.appendChild(f);
+        const g = document.createElement('div'); g.className = 'fill raw'; g.style.width = x(w.raw) + '%'; tr.appendChild(g);
+      }
+      const tg = document.createElement('div'); tg.className = 'target'; tg.style.left = x(target) + '%'; tr.appendChild(tg);
+      const c = document.createElement('div'); c.textContent = w.v != null ? pct(w.v) : 'no data';
+      c.title = w.md ? `about ${int(w.md)} unknowns` : '';
+      row.append(a, tr, c); box.appendChild(row);
+    }
+    const tk = $('ticks'); tk.replaceChildren();
+    for (const v of [1e-4, 1e-3, 1e-2, 1e-1]) { const s = document.createElement('span'); s.style.left = x(v) + '%'; s.textContent = pct(v); tk.appendChild(s); }
+  }
+
+  function update() {
+    if (!ix) return;
+    const qoi = $('q').value, target = +$('t').value;
+    let fv, leave = null, cls = null;
+    if (mode === 'cls') {
+      cls = ix.byName.get($('cls').value.trim());
+      if (!cls) { $('lvl').textContent = '—'; $('lvl-note').textContent = 'Type or pick a class name.'; return; }
+      fv = cls.fv; leave = cls.name; setControls(fv);
+    } else fv = problemFv();
+    $('v-lm').textContent = fv[3].toFixed(2);
+    $('v-as').textContent = Math.exp(fv[5]).toFixed(2);
+    cover('c-ch', 0, +$('f-ch').value); cover('c-ph', 1, +$('f-ph').value); cover('c-ov', 2, +$('f-ov').value / 4);
+    cover('c-ns', 4, +$('f-ns').value); cover('c-sy', 6, +$('f-sy').value); cover('c-be', 7, +$('f-be').value);
+    const lmv = fv[3], asv = fv[5];
+    $('c-lm').textContent = `${int(ix.sorted.filter((c) => Math.abs(c.fv[3] - lmv) <= 0.05).length)} classes within ±0.05.`;
+    $('c-as').textContent = `${int(ix.sorted.filter((c) => Math.abs(c.fv[5] - asv) <= 0.1).length)} classes within ±10%.`;
+
+    const r = AgentCore.decide(ix, fv, qoi, target, leave);
+    $('lvl').textContent = r.level === '>8' ? 'Finer than 8' : 'Level ' + r.level;
+    $('lvl-note').textContent = `for ${Q[qoi]} within ${pct(target)}`;
+    const names = r.near.map((c) => c.name).join(', ');
+    $('why').textContent = `Nearest classes: ${names}. Their mean errors were multiplied by ${r.factor.toFixed(2)} (bias ${Math.exp(r.cal.bias).toFixed(2)} × safety ${(r.factor / Math.exp(r.cal.bias)).toFixed(2)}, learned on all ${int(ix.sorted.length)} classes). ` +
+      (r.level === '>8' ? 'No coarse level meets the target after this correction, so the agent asks for a finer mesh than level 8.' : `Level ${r.level} is the coarsest whose corrected error meets the target.`);
+    const fn = ['circular holes', 'polygonal holes', 'outer corners', 'corner exponent', 'singular corners', 'aspect ratio', 'symmetry boundary', 'load type'];
+    $('deg').hidden = !r.degenerate.length;
+    $('deg').textContent = r.degenerate.length ? `No other class in memory shares this ${r.degenerate.map((j) => fn[j]).join(' and ')}: the distances are then all about equal and the neighbours, and this answer, are not reliable.` : '';
+    drawBars(r, target);
+
+    const tb = $('near'); tb.replaceChildren();
+    r.near.forEach((c, k) => {
+      const tr = document.createElement('tr');
+      const cells = [c.name, String(k + 1), ...AgentCore.LEVELS.map((n) => (c.lev[n] ? pct(c.lev[n][AgentCore.QOIS.indexOf(qoi)]) : '—'))];
+      cells.forEach((v, i) => { const td = document.createElement('td'); td.textContent = v; if (i) td.className = 'n'; tr.appendChild(td); });
+      tb.appendChild(tr);
+    });
+
+    $('verdict-box').hidden = !cls;
+    if (cls) {
+      const o = AgentCore.oracle(cls, qoi, target);
+      $('v-or').textContent = o === null ? 'finer than 8' : 'level ' + o;
+      const mNow = AgentCore.isMiss(cls, qoi, target, r.level);
+      $('v-now').textContent = lvlName(r.level) + (mNow ? ' (miss)' : ' (right)');
+      $('v-now').className = mNow ? 'miss' : 'hit';
+      const nb = AgentCore.nbDecision(ix, cls.name, qoi, target);
+      $('v-nb-box').hidden = !nb;
+      if (nb) { const m = AgentCore.isMiss(cls, qoi, target, nb.pick); $('v-nb').textContent = lvlName(nb.pick) + (m ? ' (miss)' : ' (right)'); $('v-nb').className = m ? 'miss' : 'hit'; }
+    }
+    const rec = AgentCore.nbRecord(ix, qoi, target), all = recAll;
+    $('record').textContent = `In round NB the agent decided this quantity and target for ${int(rec.n)} new classes, each before seeing its errors, and missed ${int(rec.miss)} (${(100 * rec.miss / rec.n).toFixed(1)}%). Over all quantities and targets it missed ${int(all.miss)} of ${int(all.n)} (${(100 * all.miss / all.n).toFixed(1)}%). A miss is a level whose actual error exceeds the target, or "finer than 8" when a coarse level would have done.`;
+  }
+
+  function setMode(m) {
+    mode = m;
+    $('m-new').setAttribute('aria-pressed', String(m === 'new')); $('m-cls').setAttribute('aria-pressed', String(m === 'cls'));
+    $('cls-box').hidden = m !== 'cls';
+    for (const el of $('feat').querySelectorAll('select,input')) el.disabled = m === 'cls';
+    if (m === 'cls' && !ix.byName.get($('cls').value.trim())) randomClass();
+    update();
+  }
+  function randomClass() {
+    const names = Object.keys(ix.mem.nb_decisions);
+    $('cls').value = names[Math.floor(Math.random() * names.length)];
+  }
+
+  let recAll = null;
+  load().then((mem) => {
+    ix = AgentCore.index(mem);
+    recAll = AgentCore.nbRecord(ix, null, null);
+    const dl = $('cls-list'); for (const c of ix.sorted) dl.appendChild(new Option(c.name));
+    $('loading').hidden = true; $('app').hidden = false;
+    for (const id of ['f-ch', 'f-ph', 'f-ov', 'f-ns', 'f-lm', 'f-as', 'f-sy', 'f-be', 'q', 't', 'cls']) $(id).addEventListener('input', update);
+    $('m-new').addEventListener('click', () => setMode('new'));
+    $('m-cls').addEventListener('click', () => setMode('cls'));
+    $('rnd').addEventListener('click', () => { randomClass(); update(); });
+    update();
+  }).catch((e) => { $('loading').textContent = 'The agent\'s memory could not be loaded (' + e.message + ').'; });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

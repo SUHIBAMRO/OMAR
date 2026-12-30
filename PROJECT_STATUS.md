@@ -28610,3 +28610,15 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   what the agent does, predictions by study (stacked bars + table), round NB (learning curves L2/H1, break-even scatter,
   11 predictions), GGH von Mises maps, LS running. NOT YET SEEN RENDERED: the checker cannot load the dashboard's data;
   the page's own check runs when Omar opens it -> read data/users/<id>/check and runs, fix. Add LS after 31 Dec.
+  (2) INTERACTIVE APP built: private artifact "Ask the agent" https://claude.ai/artifact/9Sz7CfgnpLwTYCQaad4Jdt
+  (slug 4469e59c-64c4-4e60-9e0c-96755d146ed7). Pick a new problem (8 features, QoI, target) or one of the 5,000 classes
+  of round NB's memory (left out of its own neighbours) -> chosen level, predicted/corrected error per level vs target,
+  3 nearest classes, verdict against the class's own errors and round NB's recorded decision, round NB record per
+  QoI/target. Code: verification_agent/agent_app/agent_core.js (port of knowledge._nearest/_predict/choose_level_v2),
+  index.html, memory.json (from agent_app_data.py; memory rebuilt with round_cf build into scratch, reproduces 60/60
+  sampled stored round NB picks). TEST node agent_app/test_core.js: neighbours 4998/4998, decisions 60,000/60,000,
+  new problems 720/720 (knowledge.choose_level_v2 itself), NBK2 2412/48984 = 0.0492405683488486 exactly. Two classes
+  (E_nh_square_hole: the only polygonal hole; class_A: the only symmetry boundary) have undefined neighbours when left
+  out (a feature column with zero spread -> ranking by rounding, in Python too): the app says so on the page.
+  Mode "class from memory" uses the calibration over all held classes (incl. the class itself, 1 of 5,000): labelled.
+  Looked at in the checker (new problem + class mode). Next: (3) chat interface.
