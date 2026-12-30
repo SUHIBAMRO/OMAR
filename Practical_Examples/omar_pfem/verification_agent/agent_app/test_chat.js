@@ -41,8 +41,18 @@ const check = (ok, what, got) => { if (!ok) fails.push(what + (got === undefined
                bending: 0, qoi: 'rel_L2', target: 0.01};
     const fake = async (msgs, opts) => {
       const T = Object.fromEntries(opts.tools.map((t) => [t.name, t]));
-      const q = msgs[msgs.length - 1].content, rec = {n: msgs.length, first: msgs[0].content.slice(0, 40), q};
+      const R0 = msgs[0].content, q = msgs[msgs.length - 1].content, rec = {n: msgs.length, first: R0.slice(0, 40), q,
+        lang: R0.includes('Answer in the language the engineer writes in'),
+        latest: R0.includes("The answer's language is the language of the engineer's latest message, judged by its sentences, not by its technical terms."),
+        nums: R0.includes("Copy every number from the tool results or from the engineer's message with the digits 0-9; do not round it or change its digits."),
+        level: R0.includes('Give the level as the tool returned it, translating only the words (level, finer than) and never the number.'),
+        other: R0.includes('Quote no other number.'),
+        // the rules must not contradict themselves: no older wording that allows only tool numbers or a word-count majority
+        conflict: R0.includes('Quote only numbers that the tools returned') || R0.includes('most of the words')};
       window.__calls.push(rec);
+      // the answer bubble as it is right after a streamed piece of text (the page's onText runs synchronously)
+      const last = () => { const m = [...document.querySelectorAll('#chat .msg')].pop(); return {dir: m.dir, lang: m.getAttribute('lang'), text: m.textContent}; };
+      const stream = (text) => { opts.onText({text}); return last(); };
       if (q.includes('TURN1')) Object.assign(rec, await plate(T, 0));
       else if (q.includes('TURN2')) Object.assign(rec, await plate(T, 1));
       else if (q.includes('ERRORS')) {
@@ -73,6 +83,26 @@ const check = (ok, what, got) => { if (!ok) fails.push(what + (got === undefined
         rec.strings = await decide(T, {...V, circle_holes: '1', symmetry_bc: '0', bending: '1', target: '0.01'});
         rec.wide = await decide(T, {...V, aspect: 25}, {aspect: Math.exp(2.3)});
         rec.sharp = await decide(T, {...V, lambda_min: 0.01, n_stress_singular: 1}, {lambda_min: 0.02});
+      } else if (q.includes('ARABIC')) {
+        // the answer quotes the level and target_percent as decide_level returns them (rel_L2 at 0.003: level 8, 0.3)
+        const r = T.decide_level.execute({...V, target: 0.003});
+        rec.partial = stream('اختار الوكيل');
+        return {text: `اختار الوكيل المستوى ${r.level_chosen_by_agent.replace('level ', '')} للكمية rel_L2 عند الهدف ${r.target_percent}%.`, truncated: false};
+      } else if (q.includes('ANSCOOK')) return {text: 'B_nh_cook هو أقرب صنف، والمستوى 6 كافٍ للكمية rel_L2.', truncated: false};
+      else if (q.includes('ANSDIGIT')) return {text: '6 هو المستوى الذي اختاره الوكيل للكمية rel_L2 عند الهدف 0.3%.', truncated: false};
+      else if (q.includes('ANSSWITCH')) {
+        rec.partial = stream('جزء من الجواب بالعربية');
+        return {text: 'The agent chose level 8 for rel_L2 at the target 0.3%.', truncated: false};
+      } else if (q.includes('ANSEMPTY')) {
+        const x = attempt(() => opts.onText({}));
+        rec.partial = {threw: x.threw, msg: x.msg, ...last()};
+        return {text: 'The agent chose level 8.', truncated: false};
+      } else if (q.includes('ANSLONG')) {
+        opts.onText({text: 'The agent chose level 8.'});
+        return {text: Array.from({length: 60}, (_, k) => `Line ${k + 1} of a long answer.`).join('\n'), truncated: false};
+      } else if (q.includes('FAILAR')) {
+        opts.onText({text: 'جزء من جواب'});
+        throw new Error('boom');
       } else if (q.includes('SLOW')) {
         await new Promise((res) => { window.__release = res; });             // the test clears the conversation meanwhile
         rec.afterClear = attempt(() => T.decide_level.execute(V));
@@ -113,6 +143,8 @@ const check = (ok, what, got) => { if (!ok) fails.push(what + (got === undefined
   check(t1.c1.exponent === 0.7112 && t1.c1.angle_deg_used === 90 && t1.c1.nu_used === 0.3 && !('warning' in t1.c1), 'clamped-free 90 deg = 0.7112', t1.c1);
   check(t1.c2.exponent === null, 'free-free 90 deg has no singular exponent', t1.c2);
   seen(t1.d, 'turn 1');
+  check(JSON.stringify(t1.d.r.features_used) === JSON.stringify({circle_holes: 1, polygon_holes: 0, outer_vertices: 4, lambda_min: 0.7112,
+    n_stress_singular: 2, aspect: 3, symmetry_bc: 0, bending: 0}), 'turn 1: features_used are the inputs without float noise (aspect 3, not 3.000000000000001)', t1.d.r.features_used);
   const t2 = await ask('TURN2 The same plate with the load across its free end.', 2);
   check(t2.n === 3, 'turn 2 carries the history (3 messages)', t2.n);
   seen(t2.d, 'turn 2');
@@ -157,6 +189,7 @@ const check = (ok, what, got) => { if (!ok) fails.push(what + (got === undefined
   const w = e.wide;
   check(w.r.notes.length === 1 && /above the largest aspect ratio of the page, 9\.97/.test(w.r.notes[0]), 'aspect 25 is clamped and said so', w.r.notes);
   check(Math.abs(w.r.features_used.aspect - Math.exp(2.3)) < 1e-9 && +w.form.as === 2.3, 'aspect 25 decided as exp(2.3)', [w.r.features_used.aspect, w.form.as]);
+  check(w.r.features_used.aspect === 9.97418245481, 'aspect 25: features_used.aspect is exp(2.3) to 12 significant digits, 9.97418245481', w.r.features_used.aspect);
   const lvlOf = (d) => (d.direct.level === '>8' ? 'Finer than 8' : 'Level ' + d.direct.level);
   check(w.form.lvl === lvlOf(w) && JSON.stringify(w.r.nearest_classes) === JSON.stringify(w.direct.near), 'aspect 25: page level equals AgentCore.decide at exp(2.3)', [w.form.lvl, w.direct]);
   const s = e.sharp;
@@ -181,6 +214,63 @@ const check = (ok, what, got) => { if (!ok) fails.push(what + (got === undefined
   check(after.n === 1, 'the new conversation starts without the old history (1 message)', after.n);
   const chat2 = await p.evaluate(() => [...document.querySelectorAll('#chat .msg')].map((m) => m.className + ': ' + m.textContent));
   check(chat2.length === 2 && !chat2.join(' ').includes('STALE'), 'the new chat has only the new question and its answer', chat2);
+
+  // S2: the answer comes in the engineer's language; direction and lang follow the share of right-to-left words
+  check(after.lang === true, 'the rules ask Claude to answer in the language the engineer writes in', after.lang);
+  check(after.latest === true, "the rules: the answer's language is that of the engineer's latest message, judged by its sentences", after.latest);
+  check(after.nums === true, 'the rules: copy every number with the digits 0-9, do not round it or change its digits', after.nums);
+  check(after.level === true, 'the rules: give the level as the tool returned it, translating only the words', after.level);
+  const bubbles = () => p.evaluate(() => [...document.querySelectorAll('#chat .msg')].map((m) => ({cls: m.className, dir: m.dir,
+    lang: m.getAttribute('lang'), rtl: m.matches(':dir(rtl)'), text: m.textContent,
+    bl: getComputedStyle(m).borderLeftWidth, br: getComputedStyle(m).borderRightWidth})));
+  const lastB = async () => (await bubbles()).slice(-1)[0];
+  const enB = await bubbles();
+  check(enB.length === 2 && enB.every((b) => b.dir === 'ltr' && b.lang === null && !b.rtl), 'English messages: left to right, no lang mark', enB);
+  check(enB[1].cls === 'msg bot' && enB[1].bl === '3px' && enB[1].br === '0px', 'a left-to-right answer has its 3 px bar on the left', enB[1]);
+  check(await p.evaluate(() => document.getElementById('say').dir) === 'auto', 'the question box follows the direction of what is typed', null);
+  const ar = await ask('صفيحة مستطيلة فيها ثقب دائري ARABIC', 6);
+  check(ar.partial.dir === 'rtl' && ar.partial.lang === 'ar', 'Arabic text streamed into the answer is right to left, lang ar, at once', ar.partial);
+  const arB = (await bubbles()).slice(-2);
+  check(arB.length === 2 && arB.every((b) => b.dir === 'rtl' && b.lang === 'ar' && b.rtl), 'Arabic question and answer: right to left, lang ar', arB);
+  check(arB[1].text === 'اختار الوكيل المستوى 8 للكمية rel_L2 عند الهدف 0.3%.', 'the page shows the Arabic answer text unchanged', arB[1].text);
+  check(arB[1].cls === 'msg bot' && arB[1].br === '3px' && arB[1].bl === '0px', 'a right-to-left answer has its 3 px bar on the right', arB[1]);
+  await ask('FAILAR سؤال', 7);
+  const [failQ, failB] = (await bubbles()).slice(-2);
+  check(failQ.dir === 'rtl' && failQ.lang === 'ar', 'a question with one English and one Arabic word (exactly half right to left): right to left, lang ar', failQ);
+  check(failB.cls === 'msg sys' && failB.lang === null && !failB.rtl && /could not be answered \(boom\)/.test(failB.text),
+    'an English error after Arabic partial text loses the Arabic mark', failB);
+  // (a, e, f, g) questions, shown as typed; their stand-in answers are not checked here
+  const question = async (text, n) => { await ask(text, n); return (await bubbles()).slice(-2)[0]; };
+  const qa = await question('rel_L2 بدقة 0.3% لصفيحة مستطيلة فيها ثقب دائري', 8);
+  check(qa.dir === 'rtl' && qa.lang === 'ar' && qa.rtl, '(a) a question starting with rel_L2, then Arabic: right to left, lang ar', qa);
+  const qe = await question('Neo-Hookean FEM: صفيحة مستطيلة مثبتة من اليسار ومسحوبة من اليمين، وأريد rel_L2 بدقة 0.3% من فضلك', 9);
+  check(qe.dir === 'rtl' && qe.lang === 'ar' && qe.rtl, '(e) an Arabic question with a few English technical words: right to left, lang ar', qe);
+  const qf = await question('ثقب means hole: a plate with one circular hole, clamped on the left and pulled on the right.', 10);
+  check(qf.dir === 'ltr' && qf.lang === null && !qf.rtl, '(f) a mostly English question with one Arabic word: left to right, no lang', qf);
+  const qg = await question('یک صفحه مستطیلی با یک سوراخ دایره‌ای، از چپ گیردار و از راست کشیده می‌شود', 11);
+  check(qg.dir === 'rtl' && qg.lang === '' && qg.rtl, '(g) a Persian question: right to left, lang "" (unknown, not ar)', qg);
+  // (b, c, d, h) answers
+  await ask('ANSCOOK question', 12);
+  const ab = await lastB();
+  check(ab.text === 'B_nh_cook هو أقرب صنف، والمستوى 6 كافٍ للكمية rel_L2.' && ab.dir === 'rtl' && ab.lang === 'ar' && ab.rtl, '(b) an answer starting with B_nh_cook, then Arabic: right to left, lang ar', ab);
+  await ask('ANSDIGIT question', 13);
+  const ac = await lastB();
+  check(ac.text.startsWith('6 ') && ac.dir === 'rtl' && ac.lang === 'ar' && ac.rtl, '(c) an answer starting with a digit, then Arabic: right to left, lang ar', ac);
+  const d = await ask('ANSSWITCH question', 14);
+  const ad = await lastB();
+  check(d.partial.dir === 'rtl' && d.partial.lang === 'ar', '(d) the Arabic partial text is right to left, lang ar', d.partial);
+  check(ad.text === 'The agent chose level 8 for rel_L2 at the target 0.3%.' && ad.dir === 'ltr' && ad.lang === null && !ad.rtl,
+    '(d) the final English answer after Arabic partial text: left to right, lang removed', ad);
+  const h = await ask('ANSEMPTY question', 15);
+  const ah = await lastB();
+  check(h.partial.threw === false && h.partial.text === '' && h.partial.dir === 'auto' && h.partial.lang === null, '(h) onText({}) without text: no exception, an empty bubble', h.partial);
+  check(ah.cls === 'msg bot' && ah.text === 'The agent chose level 8.', '(h) the final answer still arrives after onText({})', ah);
+  check(h.other === true && h.conflict === false, 'the rules say to quote no other number and keep no contradicting older wording', h);
+  const qi = await question('לוח מלבני עם חור עגול, קבוע משמאל ונמשך מימין', 16);
+  check(qi.dir === 'rtl' && qi.lang === '' && qi.rtl, '(i) a Hebrew question: right to left, lang "" (unknown)', qi);
+  await ask('ANSLONG question', 17);
+  const sc = await p.evaluate(() => { const c = document.getElementById('chat'); return {top: c.scrollTop, client: c.clientHeight, height: c.scrollHeight}; });
+  check(sc.height > sc.client && sc.top + sc.client >= sc.height - 1, 'after a long final answer the chat is scrolled to its end', sc);
 
   // F6, F8: from memory with an empty or unknown name clears the answer; accessible texts
   await p.click('#m-cls');

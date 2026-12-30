@@ -15,7 +15,12 @@ useful is left, say so and do nothing.
 
 - [x] S1 (done 30 Dec, commit 19718d40) Review team over all interface code and pages (dashboard_data.py,
       agent_app_data.py, agent_core.js, both index.html, tests); fix what the verifier confirms.
-- [ ] S2 Chat: answer in the language the engineer writes in (Arabic included); keep numbers and level names exact.
+- [x] S2 (done 30 Dec) Chat: answer in the language the engineer writes in (Arabic included); keep numbers and level
+      names exact.
+- [ ] S2b Chat rules, open points from the S2 verifier: fallback language when the latest message has no sentences;
+      language of a clarifying question; targets quoted as percent (target_percent) not as fractions; number words and
+      Arabic-Indic digits; "five short sentences" against six required items. Tests: an Urdu case and a mixed
+      Hebrew/Arabic case; rule 1's "any language" sentence.
 - [ ] S3 Chat: harden the tools: unknown edge words, angles outside 0-360, nu far from 0.3/0.45, missing fields, a
       second decide_level call; a test for each in test_chat.js. (All but the second decide_level call were done and
       tested in S1.)

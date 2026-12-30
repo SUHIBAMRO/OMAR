@@ -28700,4 +28700,18 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
       of the paper each make it exit 1. The 5 CSVs are unchanged.
   - Artifacts updated: app v 1798646581-e418 (index.html, corner_table.json); dashboard document files/index.html v4.
   - NOT tested here: the real Claude call in "In words", a real screen reader, the dashboard inside the real viewer.
+- 30 Dec 2026: INTERFACES S2 DONE: the "In words" chat answers in the engineer's language (commit below).
+  - Rules sent to Claude: answer in the language of the engineer's latest message (judged by its sentences, not its
+    technical terms); give the level as the tool returned it, translating only the words; keep quantity and class
+    names; copy every number with the digits 0-9, unrounded; quote no other number. An older contradiction ("quote
+    only numbers that the tools returned") was removed.
+  - Chat messages: direction from the share of right-to-left words (at least half gives right to left), lang="ar" for
+    Arabic, lang="" for other right-to-left text (Persian, Urdu, Hebrew); the answer's bar sits at the start of the line;
+    the chat scrolls to the end after the final answer; features_used comes back without float noise (12 significant
+    digits; the level is still decided from the unrounded values).
+  - Review team: reviewer 8 findings, fixer, verifier ALL CONFIRMED. 658 decide_level and 420 corner_exponent inputs
+    give the same results as before (only features_used rounded). 20 + 9 mutants each make test_chat.js fail.
+    test_core.js unchanged (4998/4998, 60000/60000, 60/60, 720/720, NBK2 2412/48984).
+  - Open points of the rules are queued as S2b in WORK_QUEUE.md. NOT tested here: a real Arabic answer from Claude, a
+    screen reader switching voice.
 

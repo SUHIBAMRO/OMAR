@@ -70,7 +70,7 @@ td.n,th.n{text-align:right}
 .chat{display:grid;gap:8px;margin:12px 0 4px;max-height:420px;overflow-y:auto}
 .msg{padding:10px 12px;border-radius:6px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
 .msg.me{background:var(--bg);border:1px solid var(--line);justify-self:end;max-width:90%}
-.msg.bot{background:var(--bg);border-left:3px solid var(--cobalt)}
+.msg.bot{background:var(--bg);border-inline-start:3px solid var(--cobalt)}
 .msg.sys{font-size:13px;color:var(--mute)}
 textarea{width:100%;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);resize:vertical}
 .btn.primary{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
@@ -100,9 +100,9 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
     <div id="say-box" hidden>
       <div class="chat" id="chat" aria-live="polite"></div>
       <label for="say">Describe the problem</label>
-      <textarea id="say" rows="4" placeholder="A plate three times as long as it is high, clamped on the left edge and pulled on the right, with one circular hole. I need the stress within 1%."></textarea>
+      <textarea id="say" rows="4" dir="auto" placeholder="A plate three times as long as it is high, clamped on the left edge and pulled on the right, with one circular hole. I need the stress within 1%."></textarea>
       <div class="seg"><button type="button" class="btn primary" id="send">Ask</button><button type="button" class="btn" id="clear">New conversation</button></div>
-      <p class="note">Claude turns your words into the features below and explains the answer; the level itself comes from the agent's rule, never from Claude. It runs on your own Claude account.</p>
+      <p class="note">Claude turns your words into the features below and explains the answer, in the language you write in; the level itself comes from the agent's rule, never from Claude. It runs on your own Claude account.</p>
     </div>
 
     <div id="cls-box" hidden>
@@ -370,11 +370,11 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
   const RULES = `You help an engineer ask a verification agent which finite-element mesh level a 2D hyperelastic (neo-Hookean) problem needs. The agent's rule decides the level; you never choose or change it.
 
 Steps:
-1. From the engineer's words, work out the agent's eight features, defined as in the agent's memory. outer_vertices: vertices of the outer boundary polygon (4 for a rectangle, at least 3). circle_holes, polygon_holes: numbers of circular and polygonal holes. Corners: every vertex of the outer boundary and of a polygonal hole, and also every point on a straight edge where the boundary condition changes (for example where a clamped part of an edge meets a free part). For each, call corner_exponent with its interior angle (measured inside the material: 90 for a convex rectangle corner, 270 for a re-entrant corner, 360 for a crack tip, 180 for a change of condition on a straight edge) and the conditions of its two edges (free = traction-free or loaded by a traction or a pressure, clamped = fixed, symmetry = roller). Circular holes have no corners. lambda_min is the smallest exponent returned (2 if every call returned null: null means the corner has no singular exponent below 2 and does not count); n_stress_singular counts the corners with exponent below 1, so it is at least 1 exactly when lambda_min is below 1. aspect: the longer side over the shorter side of the bounding box of the outer boundary (at least 1). symmetry_bc: 1 if any edge is a symmetry or roller edge, else 0. bending: 1 when the applied traction is mainly vertical (|ty| > |tx|) with the body drawn as the engineer describes it, else 0; when the orientation is not stated, draw the long side horizontal (a load across a long plate then gives 1, a pull along it gives 0).
+1. The engineer may write in any language (English, Arabic, German and so on). From their words, work out the agent's eight features, defined as in the agent's memory. outer_vertices: vertices of the outer boundary polygon (4 for a rectangle, at least 3). circle_holes, polygon_holes: numbers of circular and polygonal holes. Corners: every vertex of the outer boundary and of a polygonal hole, and also every point on a straight edge where the boundary condition changes (for example where a clamped part of an edge meets a free part). For each, call corner_exponent with its interior angle (measured inside the material: 90 for a convex rectangle corner, 270 for a re-entrant corner, 360 for a crack tip, 180 for a change of condition on a straight edge) and the conditions of its two edges (free = traction-free or loaded by a traction or a pressure, clamped = fixed, symmetry = roller). Circular holes have no corners. lambda_min is the smallest exponent returned (2 if every call returned null: null means the corner has no singular exponent below 2 and does not count); n_stress_singular counts the corners with exponent below 1, so it is at least 1 exactly when lambda_min is below 1. aspect: the longer side over the shorter side of the bounding box of the outer boundary (at least 1). symmetry_bc: 1 if any edge is a symmetry or roller edge, else 0. bending: 1 when the applied traction is mainly vertical (|ty| > |tx|) with the body drawn as the engineer describes it, else 0; when the orientation is not stated, draw the long side horizontal (a load across a long plate then gives 1, a pull along it gives 0).
 2. The quantity is one of rel_L2 (displacement), rel_H1 (displacement gradient or strain), energy (strain energy), stress_L2 (stress). The target is one of 0.01, 0.003, 0.001: take the given value if it is one of them, else the nearest stricter one, and say so.
 3. Call decide_level once you have everything. Its inputs must be: counts integers of at least 0 (outer_vertices at least 3), lambda_min in (0, 2], aspect at least 1, symmetry_bc and bending exactly 0 or 1, qoi and target from the lists above, n_stress_singular at least 1 exactly when lambda_min is below 1. If something is missing, assume the usual choice (Poisson's ratio 0.3, a traction-loaded edge is free) and say what you assumed; ask a question only if the geometry itself is unclear.
 4. If a tool returns an error, read it (it lists every problem), correct your call and call the tool again. Never work around an error or make up a result.
-5. Answer in plain text, no markdown, at most five short sentences: the level the agent chose, why (the nearest classes and the corrected errors against the target, from the tool result), any assumption you made, and any warning or note in the results (rare features, unreliable neighbours, a clamped value, a Poisson's ratio far from the table's). Quote only numbers that the tools returned. Mention the agent's record for this quantity and target from the result.`;
+5. Answer in the language the engineer writes in. The answer's language is the language of the engineer's latest message, judged by its sentences, not by its technical terms. Give the level as the tool returned it, translating only the words (level, finer than) and never the number. Keep the quantity names (rel_L2, rel_H1, energy, stress_L2) and class names as they are. Copy every number from the tool results or from the engineer's message with the digits 0-9; do not round it or change its digits. Quote no other number. Answer in plain text, no markdown, at most five short sentences: the level the agent chose, why (the nearest classes and the corrected errors against the target, from the tool result), any assumption you made, and any warning or note in the results (rare features, unreliable neighbours, a clamped value, a Poisson's ratio far from the table's). Mention the agent's record for this quantity and target from the result.`;
 
   // a number given as a number or as a numeric string; booleans, null and anything else are not numbers
   const DEC = /^\s*[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?\s*$/;                // plain decimal numbers only (no 0x1, no Infinity)
@@ -450,7 +450,9 @@ Steps:
     return {
       level_chosen_by_agent: r.level === '>8' ? 'finer than level 8' : 'level ' + r.level,
       quantity: u.qoi, target_percent: 100 * u.target,
-      features_used: AgentCore.features(fv),
+      // 12 significant digits for display (aspect 3 is returned as 3, not 3.000000000000001); the level above came
+      // from the unrounded values
+      features_used: Object.fromEntries(Object.entries(AgentCore.features(fv)).map(([k, v]) => [k, +v.toPrecision(12)])),
       nearest_classes: r.near.map((c) => c.name),
       corrected_predicted_error_percent_by_level: Object.fromEntries(Object.entries(r.corrected).map(([n, v]) => [n, +(100 * v).toPrecision(3)])),
       correction_factor: +r.factor.toFixed(3), bias: +Math.exp(r.cal.bias).toFixed(3), safety: +(r.factor / Math.exp(r.cal.bias)).toFixed(3),
@@ -471,7 +473,20 @@ Steps:
      execute: (inp) => decideTool(inp)}
   ];
 
-  function bubble(cls, text) { const d = document.createElement('div'); d.className = 'msg ' + cls; d.textContent = text; $('chat').appendChild(d); $('chat').scrollTop = $('chat').scrollHeight; return d; }
+  // a message's direction follows the share of its words written in a right-to-left script (at least half: rtl), not its
+  // first letter, so that a leading rel_L2, class name or number does not turn an Arabic message around. A right-to-left
+  // message in Arabic script without Persian or Urdu letters is marked lang=ar (a screen reader reads it as Arabic), any
+  // other right-to-left message lang="" (unknown); a left-to-right one inherits the page's en (German is declared English)
+  const RTL_WORD = /^[\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Syriac}\p{Script=Thaana}]/u;
+  const FA_UR = /[\u067E\u0686\u0698\u06AF\u06A9\u06CC\u0679\u0688\u0691\u06BA\u06BE\u06C1\u06D2]/u;
+  const setText = (d, text) => {
+    text = String(text ?? ''); d.textContent = text;
+    const words = text.match(/\p{L}[\p{L}\p{N}_]*/gu) || [], rtl = words.filter((w) => RTL_WORD.test(w));
+    d.dir = !words.length ? 'auto' : 2 * rtl.length >= words.length ? 'rtl' : 'ltr';
+    if (d.dir !== 'rtl') d.removeAttribute('lang');
+    else d.lang = rtl.every((w) => /^\p{Script=Arabic}/u.test(w)) && !FA_UR.test(text) ? 'ar' : '';
+  };
+  function bubble(cls, text) { const d = document.createElement('div'); d.className = 'msg ' + cls; setText(d, text); $('chat').appendChild(d); $('chat').scrollTop = $('chat').scrollHeight; return d; }
 
   async function ask() {
     const q = $('say').value.trim();
@@ -481,21 +496,21 @@ Steps:
     const out = bubble('bot', 'Thinking…'), my = convo;          // my: the conversation this question belongs to
     try {
       const sample = await getSample();
-      if (!sample) { out.className = 'msg sys'; out.textContent = 'Asking Claude is not available in this view. The other two modes still work.'; return; }
+      if (!sample) { out.className = 'msg sys'; setText(out, 'Asking Claude is not available in this view. The other two modes still work.'); return; }
       if (!corners) corners = await (await fetch('corner_table.json')).json();
       if (my !== convo) return;                                    // cleared meanwhile
       const msgs = [...history, {role: 'user', content: q}];
       msgs[0] = {role: 'user', content: RULES + '\n\nThe engineer says:\n' + msgs[0].content};
       // the tools of a conversation that has since been cleared must not change the page
       const tools = TOOLS.map((t) => ({...t, execute: (inp) => { if (my !== convo) throw new Error('the engineer started a new conversation; this one is closed'); return t.execute(inp); }}));
-      const res = await sample(msgs, {tools, modelTier: 'default', cache: false, onText: ({text}) => { out.textContent = text; $('chat').scrollTop = $('chat').scrollHeight; }});
+      const res = await sample(msgs, {tools, modelTier: 'default', cache: false, onText: ({text}) => { setText(out, text); $('chat').scrollTop = $('chat').scrollHeight; }});
       if (my !== convo) return;                                    // an answer of an old conversation: not shown, not kept
-      out.textContent = res.text || '(no answer)';
+      setText(out, res.text || '(no answer)'); $('chat').scrollTop = $('chat').scrollHeight;   // the end of a long answer in view
       history.push({role: 'user', content: q}, {role: 'assistant', content: res.text || ''});
     } catch (e) {
       if (my !== convo) return;
       out.className = 'msg sys';
-      out.textContent = e && e.code === 'not_granted' ? 'Permission to ask Claude was not given.' : e && e.code === 'rate_limited' ? 'Too many questions just now; try again in a minute.' : 'The question could not be answered (' + (e && e.message ? e.message : 'unknown error') + ').';
+      setText(out, e && e.code === 'not_granted' ? 'Permission to ask Claude was not given.' : e && e.code === 'rate_limited' ? 'Too many questions just now; try again in a minute.' : 'The question could not be answered (' + (e && e.message ? e.message : 'unknown error') + ').');
     } finally { busy = false; $('send').disabled = false; }
   }
 
