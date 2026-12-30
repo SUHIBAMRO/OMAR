@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ask the agent</title>
-<meta name="claude:search" content="An interactive page that asks a verification agent which finite-element mesh level a 2D hyperelastic problem needs for a target error. Set the problem's features or pick one of 5,000 classes from the agent's memory, and see the chosen level, the predicted error at each level against the target, the three nearest classes and the agent's past record. An engineering datasheet look with a cobalt title strip.">
+<meta name="claude:search" content="An interactive page that asks a verification agent which finite-element mesh level a 2D hyperelastic problem needs for a target error. Set the problem's features, describe it in words for Claude to translate, or pick one of 5,000 classes from the agent's memory, and see the chosen level, the predicted error at each level against the target, the three nearest classes and the agent's past record. An engineering datasheet look with a cobalt title strip.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -59,6 +59,14 @@ td.n,th.n{text-align:right}
 .verdict b{display:block;font-family:"Space Grotesk",Inter,sans-serif;font-size:24px}
 .hit{color:var(--ok)}.miss{color:var(--bad)}
 .loading{padding:24px;font-size:15px}
+.chat{display:grid;gap:8px;margin:12px 0 4px;max-height:420px;overflow-y:auto}
+.msg{padding:10px 12px;border-radius:6px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.me{background:var(--bg);border:1px solid var(--line);justify-self:end;max-width:90%}
+.msg.bot{background:var(--bg);border-left:3px solid var(--cobalt)}
+.msg.sys{font-size:13px;color:var(--mute)}
+textarea{width:100%;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);resize:vertical}
+.btn.primary{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.btn:disabled{opacity:.55;cursor:default}
 [hidden]{display:none!important}
 details summary{cursor:pointer;color:var(--mute);font-size:14px}
 </style>
@@ -66,7 +74,7 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
 <body>
 <header class="strip">
   <h1>Ask the agent: which mesh level?</h1>
-  <p>Describe a 2D hyperelastic problem, or take one of the 5,000 classes in the agent's memory, and see the coarsest finite-element level it would trust for your target error, and why.</p>
+  <p>Describe a 2D hyperelastic problem by its features or in your own words, or take one of the 5,000 classes in the agent's memory, and see the coarsest finite-element level it would trust for your target error, and why.</p>
 </header>
 
 <p class="loading" id="loading">Loading the agent's memory… <span id="bytes"></span></p>
@@ -77,6 +85,15 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
     <div class="seg" role="group" aria-label="Where the problem comes from">
       <button type="button" id="m-new" aria-pressed="true">A new problem</button>
       <button type="button" id="m-cls" aria-pressed="false">A class from memory</button>
+      <button type="button" id="m-say" aria-pressed="false">Describe in words</button>
+    </div>
+
+    <div id="say-box" hidden>
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <label for="say">Describe the problem</label>
+      <textarea id="say" rows="4" placeholder="A plate three times as long as it is high, clamped on the left edge and pulled on the right, with one circular hole. I need the stress within 1%."></textarea>
+      <div class="seg"><button type="button" class="btn primary" id="send">Ask</button><button type="button" class="btn" id="clear">New conversation</button></div>
+      <p class="note">Claude turns your words into the features below and explains the answer; the level itself comes from the agent's rule, never from Claude. It runs on your own Claude account.</p>
     </div>
 
     <div id="cls-box" hidden>
@@ -97,10 +114,10 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
         <div><label for="f-ns">Stress-singular corners</label><select id="f-ns"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option></select><p class="note" id="c-ns"></p></div>
       </div>
       <label for="f-lm">Smallest corner exponent λ: <span id="v-lm"></span></label>
-      <input type="range" id="f-lm" min="0.5" max="2" step="0.01" value="0.7">
-      <p class="note">2 means no singular corner; a re-entrant right angle gives about 0.54 in linear elasticity. <span id="c-lm"></span></p>
+      <input type="range" id="f-lm" min="0.2" max="2" step="any" value="0.7112">
+      <p class="note">2 means no singular corner. A re-entrant right angle with free edges gives 0.54; a clamped edge meeting a free edge at a right angle gives 0.71 (Poisson's ratio 0.3, plane strain). <span id="c-lm"></span></p>
       <label for="f-as">Aspect ratio (long side / short side): <span id="v-as"></span></label>
-      <input type="range" id="f-as" min="0" max="2.3" step="0.01" value="0.69">
+      <input type="range" id="f-as" min="0" max="2.3" step="any" value="0.69">
       <p class="note" id="c-as"></p>
       <div class="row2">
         <div><label for="f-sy">Symmetry boundary</label><select id="f-sy"><option value="0" selected>no</option><option value="1">yes</option></select><p class="note" id="c-sy"></p></div>
@@ -232,7 +249,7 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
     let fv, leave = null, cls = null;
     if (mode === 'cls') {
       cls = ix.byName.get($('cls').value.trim());
-      if (!cls) { $('lvl').textContent = '—'; $('lvl-note').textContent = 'Type or pick a class name.'; return; }
+      if (!cls) { $('lvl').textContent = '—'; $('lvl-note').textContent = 'Type or pick a class name.'; return null; }
       fv = cls.fv; leave = cls.name; setControls(fv);
     } else fv = problemFv();
     $('v-lm').textContent = fv[3].toFixed(2);
@@ -275,12 +292,13 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
     }
     const rec = AgentCore.nbRecord(ix, qoi, target), all = recAll;
     $('record').textContent = `In round NB the agent decided this quantity and target for ${int(rec.n)} new classes, each before seeing its errors, and missed ${int(rec.miss)} (${(100 * rec.miss / rec.n).toFixed(1)}%). Over all quantities and targets it missed ${int(all.miss)} of ${int(all.n)} (${(100 * all.miss / all.n).toFixed(1)}%). A miss is a level whose actual error exceeds the target, or "finer than 8" when a coarse level would have done.`;
+    return {r, fv, qoi, target, rec};
   }
 
   function setMode(m) {
     mode = m;
-    $('m-new').setAttribute('aria-pressed', String(m === 'new')); $('m-cls').setAttribute('aria-pressed', String(m === 'cls'));
-    $('cls-box').hidden = m !== 'cls';
+    for (const [id, k] of [['m-new', 'new'], ['m-cls', 'cls'], ['m-say', 'say']]) $(id).setAttribute('aria-pressed', String(m === k));
+    $('cls-box').hidden = m !== 'cls'; $('say-box').hidden = m !== 'say';
     for (const el of $('feat').querySelectorAll('select,input')) el.disabled = m === 'cls';
     if (m === 'cls' && !ix.byName.get($('cls').value.trim())) randomClass();
     update();
@@ -288,6 +306,94 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
   function randomClass() {
     const names = Object.keys(ix.mem.nb_decisions);
     $('cls').value = names[Math.floor(Math.random() * names.length)];
+  }
+
+
+  // ---------------- describe in words: Claude fills the form, the agent decides ----------------
+  let sampleP = null, history = [], busy = false, corners = null;
+  const getSample = () => (sampleP ||= (window.claude?.use ? window.claude.use('sample') : Promise.resolve(null)));
+  const FEAT = ['circular holes', 'polygonal holes', 'outer corners', 'smallest corner exponent', 'stress-singular corners', 'aspect ratio', 'symmetry boundary', 'bending load'];
+  const RULES = `You help an engineer ask a verification agent which finite-element mesh level a 2D hyperelastic (neo-Hookean) problem needs. The agent's rule decides the level; you never choose or change it.
+
+Steps:
+1. From the engineer's words, work out the agent's eight features. outer_vertices: corners of the outer boundary (4 for a rectangle). circle_holes, polygon_holes: counts of holes. For every corner of the outer boundary or of a polygonal hole, call corner_exponent with its interior angle (measured inside the material: 90 for a convex rectangle corner, 270 for a re-entrant corner, 360 for a crack tip) and the conditions of its two edges (free = traction-free or loaded by a traction, clamped = fixed, symmetry = roller). lambda_min is the smallest exponent returned (2 if none is returned); n_stress_singular counts the corners with exponent below 1. Circular holes have no corners. aspect: long side over short side of the bounding box (at least 1). symmetry_bc: 1 if any edge is a symmetry or roller edge. bending: 1 if the load is mainly transverse (bending), 0 if mainly along the long axis (tension).
+2. The quantity is one of rel_L2 (displacement), rel_H1 (displacement gradient or strain), energy (strain energy), stress_L2 (stress). The target is one of 0.01, 0.003, 0.001: take the given value if it is one of them, else the nearest stricter one, and say so.
+3. Call decide_level once you have everything. If something is missing, assume the usual choice (Poisson's ratio 0.3, a traction-loaded edge is free) and say what you assumed; ask a question only if the geometry itself is unclear.
+4. Answer in plain text, no markdown, at most five short sentences: the level the agent chose, why (the nearest classes and the corrected errors against the target, from the tool result), any assumption you made, and any warning in the result (rare features, unreliable neighbours). Quote only numbers that the tools returned. Mention the agent's record for this quantity and target from the result.`;
+
+  function cornerLookup(inp) {
+    const nu = Math.abs((inp.nu ?? 0.3) - 0.45) < Math.abs((inp.nu ?? 0.3) - 0.3) ? 0.45 : 0.3;
+    const a = String(inp.edge_a), b = String(inp.edge_b), deg = +inp.angle_deg;
+    const rows = corners.rows.filter((r) => r.nu === nu && ((r.edges[0] === a && r.edges[1] === b) || (r.edges[0] === b && r.edges[1] === a)));
+    if (!rows.length) {
+      if (a === b && Math.abs(deg - 180) < 1e-6) return {angle_deg_used: 180, nu_used: nu, exponent: null, note: 'a straight edge with one condition is not a corner'};
+      throw new Error('edges must be free, clamped or symmetry');
+    }
+    const best = rows.reduce((p, r) => (Math.abs(r.angle_deg - deg) < Math.abs(p.angle_deg - deg) ? r : p));
+    return {angle_deg_used: best.angle_deg, nu_used: nu, exponent: best.lambda,
+            note: best.lambda === null ? 'no singular exponent below 2 at this corner' : (best.lambda < 1 ? 'stress-singular corner' : 'not stress-singular')};
+  }
+
+  function decideTool(inp) {
+    if (mode !== 'say') setMode('say');
+    const num = (v, lo, hi, d) => { const x = Number(v); return Number.isFinite(x) ? Math.min(hi, Math.max(lo, x)) : d; };
+    const set = (id, v) => { const s = $(id); if (s.tagName === 'SELECT' && ![...s.options].some((o) => o.value === String(v))) s.add(new Option(String(v))); s.value = String(v); };
+    set('f-ch', Math.round(num(inp.circle_holes, 0, 9, 0))); set('f-ph', Math.round(num(inp.polygon_holes, 0, 9, 0)));
+    set('f-ov', Math.round(num(inp.outer_vertices, 3, 40, 4))); set('f-ns', Math.round(num(inp.n_stress_singular, 0, 20, 0)));
+    set('f-sy', inp.symmetry_bc ? 1 : 0); set('f-be', inp.bending ? 1 : 0);
+    $('f-lm').value = num(inp.lambda_min, 0.2, 2, 2); $('f-as').value = Math.log(num(inp.aspect, 1, 10, 1));
+    if (AgentCore.QOIS.includes(inp.qoi)) $('q').value = inp.qoi;
+    const tg = [0.01, 0.003, 0.001].find((x) => Math.abs(x - Number(inp.target)) < 1e-9);
+    if (tg) $('t').value = String(tg);
+    const u = update();
+    const r = u.r, fv = u.fv, rare = [];
+    [[0], [1], [2], [4], [6], [7]].forEach(([j]) => { const n = count(j, fv[j]); if (n < 20) rare.push({feature: FEAT[j], classes_in_memory_with_this_value: n}); });
+    const nl = ix.sorted.filter((c) => Math.abs(c.fv[3] - fv[3]) <= 0.05).length; if (nl < 20) rare.push({feature: FEAT[3], classes_in_memory_within_0_05: nl});
+    const na = ix.sorted.filter((c) => Math.abs(c.fv[5] - fv[5]) <= 0.1).length; if (na < 20) rare.push({feature: FEAT[5], classes_in_memory_within_10_percent: na});
+    return {
+      level_chosen_by_agent: r.level === '>8' ? 'finer than level 8' : 'level ' + r.level,
+      quantity: u.qoi, target_percent: 100 * u.target,
+      features_used: AgentCore.features(fv),
+      nearest_classes: r.near.map((c) => c.name),
+      corrected_predicted_error_percent_by_level: Object.fromEntries(Object.entries(r.corrected).map(([n, v]) => [n, +(100 * v).toPrecision(3)])),
+      correction_factor: +r.factor.toFixed(3), bias: +Math.exp(r.cal.bias).toFixed(3), safety: +(r.factor / Math.exp(r.cal.bias)).toFixed(3),
+      memory_classes: ix.sorted.length,
+      rare_features: rare,
+      unreliable_neighbours: r.degenerate.length ? 'no other class shares the ' + r.degenerate.map((j) => FEAT[j]).join(' and ') : null,
+      record_in_round_NB: {decisions: u.rec.n, misses: u.rec.miss, miss_percent: +(100 * u.rec.miss / u.rec.n).toFixed(1)}
+    };
+  }
+
+  const TOOLS = [
+    {name: 'corner_exponent', description: 'Smallest singular exponent of a corner from the platform\'s table (plane strain). Returns exponent null when the corner has no singular exponent below 2.',
+     inputSchema: {type: 'object', properties: {angle_deg: {type: 'number', description: 'interior angle in degrees, inside the material'}, edge_a: {type: 'string', enum: ['free', 'clamped', 'symmetry']}, edge_b: {type: 'string', enum: ['free', 'clamped', 'symmetry']}, nu: {type: 'number', description: "Poisson's ratio, default 0.3"}}, required: ['angle_deg', 'edge_a', 'edge_b']},
+     execute: (inp) => cornerLookup(inp)},
+    {name: 'decide_level', description: 'Runs the agent\'s rule on the features, shows the answer on the page and returns it.',
+     inputSchema: {type: 'object', properties: {circle_holes: {type: 'integer'}, polygon_holes: {type: 'integer'}, outer_vertices: {type: 'integer'}, lambda_min: {type: 'number'}, n_stress_singular: {type: 'integer'}, aspect: {type: 'number'}, symmetry_bc: {type: 'integer', enum: [0, 1]}, bending: {type: 'integer', enum: [0, 1]}, qoi: {type: 'string', enum: ['rel_L2', 'rel_H1', 'energy', 'stress_L2']}, target: {type: 'number', enum: [0.01, 0.003, 0.001]}}, required: ['circle_holes', 'polygon_holes', 'outer_vertices', 'lambda_min', 'n_stress_singular', 'aspect', 'symmetry_bc', 'bending', 'qoi', 'target']},
+     execute: (inp) => decideTool(inp)}
+  ];
+
+  function bubble(cls, text) { const d = document.createElement('div'); d.className = 'msg ' + cls; d.textContent = text; $('chat').appendChild(d); $('chat').scrollTop = $('chat').scrollHeight; return d; }
+
+  async function ask() {
+    const q = $('say').value.trim();
+    if (!q || busy || !ix) return;
+    busy = true; $('send').disabled = true;
+    bubble('me', q); $('say').value = '';
+    const out = bubble('bot', 'Thinking…');
+    try {
+      const sample = await getSample();
+      if (!sample) { out.className = 'msg sys'; out.textContent = 'Asking Claude is not available in this view. The other two modes still work.'; return; }
+      if (!corners) corners = await (await fetch('corner_table.json')).json();
+      const msgs = [...history, {role: 'user', content: q}];
+      msgs[0] = {role: 'user', content: RULES + '\n\nThe engineer says:\n' + msgs[0].content};
+      const res = await sample(msgs, {tools: TOOLS, modelTier: 'default', cache: false, onText: ({text}) => { out.textContent = text; $('chat').scrollTop = $('chat').scrollHeight; }});
+      out.textContent = res.text || '(no answer)';
+      history.push({role: 'user', content: q}, {role: 'assistant', content: res.text || ''});
+    } catch (e) {
+      out.className = 'msg sys';
+      out.textContent = e && e.code === 'not_granted' ? 'Permission to ask Claude was not given.' : e && e.code === 'rate_limited' ? 'Too many questions just now; try again in a minute.' : 'The question could not be answered (' + (e && e.message ? e.message : 'unknown error') + ').';
+    } finally { busy = false; $('send').disabled = false; }
   }
 
   let recAll = null;
@@ -299,6 +405,10 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
     for (const id of ['f-ch', 'f-ph', 'f-ov', 'f-ns', 'f-lm', 'f-as', 'f-sy', 'f-be', 'q', 't', 'cls']) $(id).addEventListener('input', update);
     $('m-new').addEventListener('click', () => setMode('new'));
     $('m-cls').addEventListener('click', () => setMode('cls'));
+    $('m-say').addEventListener('click', () => setMode('say'));
+    $('send').addEventListener('click', ask);
+    $('say').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) ask(); });
+    $('clear').addEventListener('click', () => { history = []; $('chat').replaceChildren(); });
     $('rnd').addEventListener('click', () => { randomClass(); update(); });
     update();
   }).catch((e) => { $('loading').textContent = 'The agent\'s memory could not be loaded (' + e.message + ').'; });

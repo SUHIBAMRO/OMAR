@@ -28622,3 +28622,11 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   out (a feature column with zero spread -> ranking by rounding, in Python too): the app says so on the page.
   Mode "class from memory" uses the calibration over all held classes (incl. the class itself, 1 of 5,000): labelled.
   Looked at in the checker (new problem + class mode). Next: (3) chat interface.
+  (3) CHAT added to the same app (mode "Describe in words"), no API key: the page asks Claude through the viewer's own
+  claude.ai account (artifact capability `sample`, declared). Claude only translates words into the 8 features (tools:
+  corner_exponent -> agent_app/corner_table.json, made with corners_ext.exponents/complex_exponents by the rule of
+  geometry2d.corners, plane strain, nu 0.3/0.45; clamped-free 90 deg = 0.7112 as in the memory) and calls decide_level,
+  which sets the form and runs agent_core; Claude explains with the tool's numbers only. TEST agent_app/test_chat.js
+  (Chromium, stand-in for Claude): tools run, form set (lambda 0.7112 exact after step="any" fix), page level equals
+  AgentCore.decide, history carried to the 2nd turn, no page errors. NOT TESTABLE HERE: the real Claude call (consent
+  prompt on first use, answer quality) -> Omar tries it.
