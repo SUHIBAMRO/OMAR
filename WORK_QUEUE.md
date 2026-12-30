@@ -106,7 +106,7 @@ Rules for the research:
 5. `[auto]` **Large-study pre-registration draft.** Covers the full LS ladder after the pilot: sizes, limits, the
    test of the early CPU slow-down (cause unknown; whole-node jobs, `bsub -x`, as one proposal to test), and acceptance criteria written before any data.
    Size every level with its measured WALL-CLOCK time (failed load-step attempts included; a choice made after the
-   pilot's score, label it so), not the registered newton_s; both include the early slow-down; T1, C2, C3 have references; C4 needs about 397 GB at level 48, C5/C6 232/180 GB.
+   pilot's score, label it so), not the registered newton_s; both include the early slow-down; T1, C2, C3 have references; C4 needs about 397 GB at level 48, C5 232 GB at level 48, C6 180 GB at level 64.
    Blocked by: none (pilot scored 30 Dec).
 6. DONE 30 Dec: LS pilot fetched, scored (8 of 10), figures, paper, report (rev 368, PDF 80 pages), email draft and
    dashboard LS section (page version 6). See PROJECT_STATUS.

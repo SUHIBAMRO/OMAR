@@ -28838,7 +28838,9 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
     "test of the early CPU slow-down (cause unknown)" instead of "CPU-noise fix".
   - 30 Dec 21:50 UTC: Omar PAUSED the 10-minute reminder loop ("stop the reminders until I tell you"); the pending
     reminder was deleted, none is armed. Do NOT re-arm it until Omar asks.
-  - NEXT: verifier round 3 on this last delta (round_ls_figures.gpu_logs, the 7 GPU PNGs, two email sentences).
+  - Verifier round 3 (on commit 77384c5b): labels, figures (reproducible, 0 contacts at 600 dpi, smallest gap 2.9 pt),
+    failed-solve labels, titles, email 93/93 and its new claims all CONFIRMED; one wording point in WORK_QUEUE item 5
+    (C6's 180 GB is for level 64, not 48) fixed with the verifier's own wording -> ALL CONFIRMED.
     Tester's non-blocking notes still open: audit_numbers exits 0 on a failed check; concl.numbers matches numbers as
     substrings ("76" in "1,176"); levels 4-64, 1e-4, 10^5 and N^1.3 in sec:res-ls not pinned to the prereg;
     check_email_numbers matches tokens without context. Then item 5.
