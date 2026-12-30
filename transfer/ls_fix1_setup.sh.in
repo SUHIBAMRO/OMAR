@@ -1,0 +1,69 @@
+#!/bin/bash
+# Round LS pilot, fix 1 (30 Dec 2026, amendment 2 of ls_pilot_preregistration.json). Run in the DCV terminal:
+#   bash ~/ls_fix1/fix_setup.sh check     read-only: md5 of the bundle and of the LS files on the cluster. Changes nothing.
+#   bash ~/ls_fix1/fix_setup.sh install   (Omar's OK) only if check is OK: keeps round_ls.py and
+#                                         ls_pilot_preregistration.json as *.before_fix1, puts the fixed ones in place,
+#                                         then tests the fix on T1 level 4 on this node (about a minute).
+# Running jobs are not affected: Python read round_ls.py when they started.
+set -u
+B=$(cd "$(dirname "$0")" && pwd)
+P=~/OMAR_z/Practical_Examples
+V=omar_pfem/verification_agent
+# file  md5-before-the-fix  md5-after-the-fix
+FILES="$V/round_ls.py @OLD_RLS@ @NEW_RLS@
+$V/ls_pilot_preregistration.json @OLD_PRE@ @NEW_PRE@"
+# LS files the fix does not touch: must be the ones installed this morning
+SAME="$V/ls_solver.py @LSS@
+$V/ls_compare.py @LSC@
+ls_job.sh @JOB@"
+
+check() {
+  ok=1
+  echo "== 1. bundle files"
+  if (cd "$B" && md5sum -c MD5SUMS --quiet); then echo "bundle md5: OK"; else echo "bundle md5: FAILED"; ok=0; fi
+  echo "== 2. files the fix replaces"
+  while read -r f o n; do
+    m=$(md5sum < "$P/$f" 2>/dev/null | cut -c1-32)
+    if [ "$m" = "$o" ]; then echo "before fix: OK  $f"
+    elif [ "$m" = "$n" ]; then echo "already fixed   $f"
+    else echo "UNKNOWN ($m)  $f"; ok=0; fi
+  done <<< "$FILES"
+  echo "== 3. LS files the fix does not touch"
+  while read -r f m; do
+    if [ "$(md5sum < "$P/$f" 2>/dev/null | cut -c1-32)" = "$m" ]; then echo "OK        $f"; else echo "DIFFERENT $f"; ok=0; fi
+  done <<< "$SAME"
+  if [ $ok = 1 ]; then echo "CHECK RESULT: OK"; else echo "CHECK RESULT: STOP (nothing changed; send this output)"; fi
+}
+
+case "${1:-}" in
+  check) check ;;
+  install)
+    out=$(check); echo "$out" | tail -1
+    echo "$out" | grep -q "CHECK RESULT: OK" || { echo "$out"; echo "STOP: check failed, nothing changed"; exit 1; }
+    while read -r f o n; do
+      m=$(md5sum < "$P/$f" | cut -c1-32)
+      if [ "$m" = "$n" ]; then echo "already fixed   $f"; continue; fi
+      cp -p "$P/$f" "$P/$f.before_fix1" && cp "$B/files/$f" "$P/$f" || { echo "STOP: copy failed for $f"; exit 1; }
+      [ "$(md5sum < "$P/$f" | cut -c1-32)" = "$n" ] || { echo "STOP: md5 after copy differs for $f"; exit 1; }
+      echo "replaced        $f (old: $f.before_fix1)"
+    done <<< "$FILES"
+    source ~/miniconda3/etc/profile.d/conda.sh && conda activate omar && cd "$P" || exit 1
+    OMP_NUM_THREADS=2 python - <<'PY' || { echo "STOP: fix test failed"; exit 1; }
+import os, warnings
+warnings.filterwarnings("ignore")
+os.environ["VERIF_MAX_DOF"] = "100"        # the old local guard would refuse even level 4 now
+from omar_pfem.verification_agent import round_ls as R
+cls = R.bodies()[0]
+prob = R.problem(cls)
+S = R.setup(prob, 4, R.grading_of(prob))
+n = int(S["b"].N)
+print(f"fix test on {os.uname().nodename}: {cls} level 4 setup with {n} unknowns ->", "OK" if n == 3015 else "UNEXPECTED")
+assert n == 3015
+ex = []
+assert [r["level"] for r in R.refined_levels([{"level": 16, "n_dof": 106080}, {"level": 24, "n_dof": 106080}], ex)] == [16] and ex == [24]
+print("copies of a coarser mesh are left out: OK")
+PY
+    echo "FIX INSTALLED"
+    ;;
+  *) echo "usage: bash $0 check|install"; exit 2 ;;
+esac

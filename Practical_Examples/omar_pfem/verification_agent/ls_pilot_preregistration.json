@@ -81,6 +81,20 @@
     }
    },
    "acceptance_criteria_changed": "none (LSP1-LSP9 unchanged)"
+  },
+  {
+   "utc": "2026-12-30T10:31:36Z",
+   "before": "any score of the pilot; AFTER the first cluster logs (job 4100175, 30 Dec 10:57 cluster time): element 1 (T1) ended after 302 s",
+   "kind": "bug fix, labelled post hoc (found from a cluster result)",
+   "finding": "T1 (extruded plate, geometry3d) levels 24, 32, 48, 64 were copies of level 16 (106,080 unknowns; d(16,24) = 3e-16 locally). geometry3d's guards for the 15 GB machine (VERIF_MAX_DOF 450,000 unknowns, VERIF_MAX_GB 13 GB estimated for the direct solver) raise MemoryError; geometry3d.solve returns a 'failed' row without a new setup, and fem_fast3d.setup_of returned the previous level's setup. The general3d bodies (C2-C6) have no such guard: not affected.",
+   "changes": [
+    "round_ls.setup lifts VERIF_MAX_DOF and VERIF_MAX_GB (the pilot has its own memory guard), clears prob.last_setup before the setup and raises MemoryError if no new setup comes back (the ladder stops with stop_<n>.json)",
+    "a level whose setup has no more unknowns than the level before it stops the ladder (stop_<n>.json)",
+    "resume: a stored level with no more unknowns than the level before it is solved again after the time and memory guard; the files of any level solved again are kept as superseded_* (score and figures read level_*.json only)",
+    "score and figures keep only levels whose unknowns grow along the ladder (round_ls.refined_levels); excluded levels are listed in ls_pilot_score.json per body"
+   ],
+   "consequence": "T1 is resubmitted (ls[1]); its stored levels 4-16 are read back, 24-64 solved again. No other body changes; shared modules unchanged.",
+   "acceptance_criteria_changed": "none; no hypothesis, prediction or criterion changed"
   }
  ]
 }

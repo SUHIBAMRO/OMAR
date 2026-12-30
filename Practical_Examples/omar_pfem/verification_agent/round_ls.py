@@ -82,9 +82,20 @@ def grading_of(prob):
 
 
 def setup(prob, n, grading):
+    """The discrete problem of level n. AMENDMENT 2 (30 Dec, found on the cluster: T1 ended after 5 min, its levels
+    24-64 equal to level 16): geometry3d's guards for the 15 GB machine (VERIF_MAX_DOF 450,000 unknowns, VERIF_MAX_GB
+    13 GB estimated for the direct solver) raise MemoryError, which geometry3d.solve turns into a "failed" row without a
+    new setup, so setup_of returned the previous level's setup. The pilot has its own memory guard, so these two limits
+    are lifted here, and a setup must be new: none -> MemoryError (the ladder stops with stop_<n>.json)."""
     from omar_pfem.verification_agent import fem_fast3d as F3
     from omar_pfem.verification_agent import ls_solver as LS
-    return F3.setup_of(prob, n) if grading is None else LS._setup_graded(prob, n, grading)
+    os.environ["VERIF_MAX_DOF"] = str(10 ** 12)
+    os.environ["VERIF_MAX_GB"] = "1e9"
+    prob.last_setup = None
+    S = F3.setup_of(prob, n) if grading is None else LS._setup_graded(prob, n, grading)
+    if S is None:
+        raise MemoryError(f"level {n}: the 3D solver returned no setup (refused by one of its own guards)")
+    return S
 
 
 def c4_exact(cls="C4_hollow_sphere_pressure", mu=None, lam=None):
@@ -383,23 +394,41 @@ def pilot(idx, device="cpu", max_level=64, log=print):
             if row.get("cpu", {}).get("failed"):
                 log(f"level {n}: stored as failed; the ladder stops")
                 break
-            S = setup(prob, n, grading)
-            if _checksum(S) == row["checksum"]:
-                u = np.load(os.path.join(d, f"level_{n}.npz"))["u"]
-                keep[n] = (_light(S), u)
+            if prev is not None and int(row.get("n_dof", 0)) <= int(prev["n_dof"]):
+                # amendment 2: a level stored before the fix holds a coarser level's mesh; it is solved again, after
+                # the time and memory guard below (its own setup could be large)
+                why = (f"stored with {row.get('n_dof')} unknowns, not more than level {prev['level']} "
+                       f"({prev['n_dof']}): a copy of a coarser mesh (amendment 2)")
+            else:
+                try:
+                    S = setup(prob, n, grading)
+                except (MemoryError, OSError, RuntimeError, ValueError) as e:
+                    note = f"level {n}: setup failed on read-back ({type(e).__name__}: {str(e)[:300]})"
+                    log(note)
+                    _dump({"level": n, "setup_failed": note}, os.path.join(d, f"stop_{n}.json"))
+                    break
+                if _checksum(S) == row["checksum"]:
+                    u = np.load(os.path.join(d, f"level_{n}.npz"))["u"]
+                    keep[n] = (_light(S), u)
+                    del S
+                    _display_update(d, keep, log)
+                    keep = {k: v for k, v in keep.items() if k >= n // 2}
+                    rows.append(row)
+                    prev = row
+                    if row.get("gpu", {}).get("failed") or row.get("gpu", {}).get("skipped"):
+                        gpu_off = gpu_off or n
+                    log(f"level {n}: done before ({row['n_dof']} unknowns), read back")
+                    continue
+                # gmsh gave another mesh on this host: the stored solution does not belong to it, so the level is
+                # solved again (coarser levels matched their own stored meshes and stay valid)
+                why = f"mesh differs from the stored one ({_checksum(S)} vs {row['checksum']})"
                 del S
-                _display_update(d, keep, log)
-                keep = {k: v for k, v in keep.items() if k >= n // 2}
-                rows.append(row)
-                prev = row
-                if row.get("gpu", {}).get("failed") or row.get("gpu", {}).get("skipped"):
-                    gpu_off = gpu_off or n
-                log(f"level {n}: done before ({row['n_dof']} unknowns), read back")
-                continue
-            # gmsh gave another mesh on this host: the stored solution does not belong to it, so the level is solved
-            # again (coarser levels matched their own stored meshes and stay valid); its display values are dropped
-            log(f"level {n}: mesh differs from the stored one ({_checksum(S)} vs {row['checksum']}); solved again")
-            del S
+            log(f"level {n}: {why}; solved again")
+            # the stored files no longer count (score and figures read level_*.json): kept as superseded_*, so that a
+            # guard stop before the new solve leaves no invalid level behind
+            for nm in (f"level_{n}.json", f"level_{n}.npz", f"surface_{n}.npz"):
+                if os.path.exists(os.path.join(d, nm)):
+                    os.replace(os.path.join(d, nm), os.path.join(d, "superseded_" + nm))
             fd = os.path.join(d, "display.npz")
             if os.path.exists(fd):
                 z = dict(np.load(fd))
@@ -427,6 +456,12 @@ def pilot(idx, device="cpu", max_level=64, log=print):
             _dump({"level": n, "setup_failed": note}, os.path.join(d, f"stop_{n}.json"))
             break
         t_setup = time.perf_counter() - t0
+        if prev is not None and int(S["b"].N) <= int(prev["n_dof"]):           # amendment 2: never a coarser mesh again
+            note = (f"level {n}: setup has {int(S['b'].N)} unknowns, not more than level {prev['level']} "
+                    f"({prev['n_dof']}); the ladder stops")
+            log(note)
+            _dump({"level": n, "setup_failed": note}, os.path.join(d, f"stop_{n}.json"))
+            break
         D, uf, st = _cpu_solve(S, lambda m: log("  " + m))
         row = {"body": cls, "level": n, "params": params(cls), "grading": grading, "n_dof": int(D.N), "n_free": int(D.m),
                "elements": int(S["msh"].t.shape[1]), "setup_s": t_setup, "checksum": _checksum(S),
@@ -528,16 +563,29 @@ def precheck(device="cpu"):
             sys.exit(3)                                  # this host's GPU, CUDA or cuDSS: LSF requeues elsewhere
 
 
+def refined_levels(R, excluded):
+    """Amendment 2: the levels (sorted by level) whose unknowns grow along the ladder; a level with no more unknowns
+    than the level before it holds a coarser mesh (stored before the fix) and is left out, its level put in excluded."""
+    keep = []
+    for r in R:
+        if keep and int(r["n_dof"]) <= int(keep[-1]["n_dof"]):
+            excluded.append(r["level"])
+        else:
+            keep.append(r)
+    return keep
+
+
 def score():
     pre = json.load(open(PREREG))
-    rows = {}
+    rows, not_refined = {}, {}
     for cls in bodies():
-        rows[cls] = sorted((json.load(open(f)) for f in __import__("glob").glob(os.path.join(OUT, cls, "level_*.json"))),
-                           key=lambda r: r["level"])
+        rows[cls] = refined_levels(sorted((json.load(open(f)) for f in __import__("glob").glob(
+            os.path.join(OUT, cls, "level_*.json"))), key=lambda r: r["level"]), not_refined.setdefault(cls, []))
     out = {"preregistration_frozen": pre["frozen_utc"], "per_body": {}, "hypotheses": {}}
     for cls, R in rows.items():
         ok = [r for r in R if not r["cpu"].get("failed")]
         out["per_body"][cls] = {
+            "excluded_not_refined": not_refined[cls],
             "levels": [r["level"] for r in ok], "n_dof": [r["n_dof"] for r in ok],
             "cpu_s": [r["cpu"]["newton_s"] for r in ok], "peak_rss_GB": [r["peak_rss_GB"] for r in ok],
             "max_cg": [max(r["cpu"]["krylov_iters"]) for r in ok],

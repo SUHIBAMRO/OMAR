@@ -37,8 +37,9 @@ MAX_PLOT_TRI = 150000
 
 
 def rows(body):
+    from omar_pfem.verification_agent.round_ls import refined_levels          # amendment 2: no copies of a coarser mesh
     R = [json.load(open(f)) for f in glob.glob(os.path.join(RUN, body, "level_*.json"))]
-    return sorted([r for r in R if not r.get("cpu", {}).get("failed")], key=lambda r: r["level"])
+    return refined_levels(sorted([r for r in R if not r.get("cpu", {}).get("failed")], key=lambda r: r["level"]), [])
 
 
 def bodies():

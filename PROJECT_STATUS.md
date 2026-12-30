@@ -28486,3 +28486,19 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   failure. Local repro (iso_final, CPU, LS_MEM_GB 12): T1 levels 12 (45,903 unknowns, 15 s) and 16 (106,080, 38 s) fine,
   d(8,16) 9.6e-4; level 24 running. go.sh fetch 11:22: results_latest.tar.gz 61,820,643 bytes md5 11b78991bcf2f286a431de23c951c46f
   (includes ls_runs JSON) copied to ~/0_download; asked for tail of ls.4100175.1.out and the upload.
+* 30 Dec ~11:30 cluster time: tail of ls.4100175.1.out showed only the LSF summary (Successfully completed). Diagnosis (local
+  repro, iso_final): T1 level 24 = level 16 (106,080 unknowns, d(16,24) 3e-16): geometry3d's 15 GB-machine guards
+  (VERIF_MAX_DOF 450k, VERIF_MAX_GB 13) raise MemoryError -> geometry3d.solve returns a failed row -> setup_of returned the
+  stale previous setup. So T1's cluster levels 24-64 are COPIES of level 16 (silent wrong result; my miss: the dry run
+  stopped at level 8). general3d (C2-C6): no such guard.
+  FIX 1 = AMENDMENT 2 (pre-registration, 10:31:36Z, labelled post hoc, no criterion changed): round_ls.setup lifts the two
+  limits, clears last_setup, raises if none; growth check stops the ladder; resume re-solves stale levels after the guard
+  and moves old files to superseded_*; score/figures use round_ls.refined_levels (excluded levels listed in the score).
+  Tests (iso_fix): T1 level 24 -> 333,525 unknowns, CPU 296 s, peak 6.6 GB, d(16,24) 1.60e-4, d(12,24) 4.32e-4; stale
+  level 32 excluded by score, moved aside + memory-guard stop; growth stop (fake setup); geometry3d refusal -> stop with
+  message; read-back checksums of all six bodies identical (levels 4-8); precheck 6.0e-14; score + figures rc 0 (looked
+  at ls_convergence: fine; cosmetic: crowded minor tick labels on the left panel, legend over the 1e-4 label - revisit with
+  the real range). Bundle transfer/ls_fix1.tar.gz md5 6e0392c26de5b219e065fca261925591 (fix_setup.sh check/install tested in
+  the fake cluster home: install, repeat = no-op, changed file = STOP). round_ls.py md5 c8a692fb2a7150ae435efeee9863364c.
+  NEXT (Omar's OK): upload + check, install, bkill 4100175[5], bsub ls[1,5] (LS_PILOT.md "Fix 1"). NB results_latest
+  (md5 11b78991...) still to download/upload.

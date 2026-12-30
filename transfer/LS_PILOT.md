@@ -160,3 +160,53 @@ Locally, after the fetch:
   job script: `STOP: nothing submitted`.
 * `go.sh ls` on dry-run results: JSON files, surfaces, display, GPU log and job logs packed with relative paths, no
   `level_<n>.npz`; `go.sh status` prints the ls line.
+
+## Fix 1 (30 Dec, amendment 2): T1 levels 24-64 were copies of level 16
+Found from the first cluster logs. Element 1 (T1) ended after 302 s with rc 0. Locally, T1 level 24 had the same
+106,080 unknowns as level 16, with d(16,24) = 3e-16. The cause: geometry3d's guards for the 15 GB machine (450,000
+unknowns; 13 GB estimated for the direct solver) raise MemoryError, geometry3d.solve turns that into a "failed" row, and
+setup_of handed back the previous level's setup. The general3d bodies C2-C6 have no such guard and are not affected:
+their read-back checksums at levels 4-8 are identical with the fixed code.
+
+The fix touches round_ls.py and the pre-registration only:
+* the two local limits are lifted, because the pilot has its own memory guard;
+* a setup must be new, and a level with no more unknowns than the one before it stops the ladder;
+* on resume, such a stored level is solved again after the guard, and its old files are kept as `superseded_*`;
+* score and figures leave such levels out.
+
+Tested locally:
+* T1 level 24: 333,525 unknowns, d(16,24) = 1.6e-4;
+* a planted stale level 32 is left out of the score, then moved aside and stopped by the memory guard;
+* a setup that returns a coarser mesh stops the ladder;
+* a refusal by geometry3d's own guard stops the ladder with a clear message;
+* read-back of all six bodies is identical;
+* precheck 6.0e-14; score and figures rc 0;
+* `fix_setup.sh` check / install / repeat / STOP in a fake cluster home;
+* the bsub line below with a stub bsub (18 arguments intact, guards refuse a changed job script or an unfixed round_ls.py).
+
+Bundle `transfer/ls_fix1.tar.gz`: 15,881 bytes, md5 `6e0392c26de5b219e065fca261925591`. round_ls.py after the fix: md5
+`c8a692fb2a7150ae435efeee9863364c`.
+
+Steps (DCV terminal):
+1. Upload the bundle (portal Files, into `0_download`), then:
+
+       md5sum ~/0_download/ls_fix1.tar.gz
+
+2. Read-only check:
+
+       cd ~ && tar xzf ~/0_download/ls_fix1.tar.gz && bash ~/ls_fix1/fix_setup.sh check
+
+3. With Omar's OK, install. Old files are kept as `*.before_fix1`; a T1 level-4 test runs on this node.
+
+       bash ~/ls_fix1/fix_setup.sh install
+
+4. With Omar's OK, kill the ghost element 5:
+
+       bkill "4100175[5]"
+
+5. With Omar's OK, resubmit elements 1 and 5 together (makalu83 excluded; guards on both md5 values):
+
+       cd ~/OMAR_z/Practical_Examples && [ "$(md5sum ls_job.sh | cut -c1-8)" = "f9cdafaf" ] && [ "$(md5sum omar_pfem/verification_agent/round_ls.py | cut -c1-8)" = "c8a692fb" ] && bsub -J "ls[1,5]" -gpu "num=1:mode=exclusive_process" -q BatchGPU -Q "EXCLUDE(3)" -R "select[hname!=makalu83 && hname!=makalu85 && hname!=makalu94 && hname!=makalu95] span[hosts=1] rusage[mem=200000]" -n 8 -W 24:00 -o ls.%J.%I.out -e ls.%J.%I.err < ls_job.sh || echo "STOP: nothing submitted"
+
+The running elements 2, 3, 4 and 6 keep the old round_ls.py, which Python read at their start. Their results are the
+same, because their bodies take the general3d path.
