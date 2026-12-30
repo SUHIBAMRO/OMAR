@@ -91,3 +91,75 @@ Meaning for us:
 - S12: one sentence on the dashboard: what is checked (accuracy against reference solutions, the miss rate of every
   decision) compared with the run-success checks common in FE agents. It cites FeaGPT and FEABench, and its wording is
   checked by the verifier.
+
+## R2: Solution verification standards and how they are reported (read 30 Dec 2026)
+
+### ASME VVUQ introduction, Part 2: Verification
+
+ASME Task Group on VVUQ Concepts in Engineering Education, "Introduction to VVUQ, Part 2: Verification," v. 3, draft,
+2026, CC BY 4.0.
+https://www.asme.org/getmedia/9327dc7a-5d64-48d4-8fd2-5f1dd7013981/VVUQ-Intro-Module-Part-2-Verification-v3-Draft2-PDF.pdf
+(read in full as text).
+
+Code verification:
+- "Code verification evaluates the numerical error using a known reference solution."
+- Reference solutions come from "Classical analytical solutions", "Manufactured solutions" and "Highly accurate
+  numerical solutions."
+- The error is evaluated "on a series of refined grids ... to determine the numerical order of accuracy."
+
+Solution verification:
+- "Solution verification estimates the numerical error of the output quantities of interest."
+- Since the exact solution is unknown, the result is an uncertainty bound, written as phi_exact − phi = ±U(phi).
+
+The module cites ASME VVUQ 1-2022 (terminology), V&V 10-2019 (solid mechanics), V&V 20-2009 (R2021), Oberkampf and
+Roy (2010), and Roache (2009).
+
+### NASA NPARC Alliance, "Examining Spatial (Grid) Convergence"
+
+https://www.grc.nasa.gov/www/wind/valid/tutorial/spatconv.html (last updated 10 Feb 2021; read in full; the equations are
+images, the worked example is text).
+
+The method:
+- The observed order comes from three grids with a constant refinement ratio r: p = ln[(f3 − f2)/(f2 − f1)] / ln r.
+- The grid convergence index (GCI) on the fine grid is GCI12 = Fs·|(f1 − f2)/f1| / (r^p − 1).
+- The safety factor is Fs = 3.0 when two grids are compared and 1.25 for three or more.
+- The asymptotic range is checked with GCI23 / (r^p·GCI12) ≈ 1.
+
+Its worked example:
+- The observed order was 1.786, against a theoretical 2.
+- The page attributes such gaps to "grid stretching, grid quality, non-linearities in the solution, presence of
+  shocks."
+
+What a study should report (from the example): a table of grid spacing and quantity, a plot of the quantity against grid
+spacing, the observed order, the extrapolated value, the GCI and the asymptotic-range ratio.
+
+Context from search summaries, not read in the source:
+- The GCI is Roache's.
+- Celik et al. (J. Fluids Eng. 130, 078001, 2008) gives the procedure used by ASME journals.
+- Critics note that the GCI can be too small when the observed order is wrong, and that singularities lower the
+  observed order.
+
+### Meaning for us
+
+- Our platform measures errors against highly accurate reference solutions. In ASME terms that is the code-verification
+  kind of evidence, applied to each class.
+- The agent's job is the solution-verification question: how large is the discretization error at a given level,
+  before solving?
+- The standard way to show this is the error against the grid size on a log-log plot, with the observed order of
+  convergence. The app shows the errors as bars per level, but it shows neither the convergence plot nor the order.
+  → S13.
+- The pages should use the ASME terms consistently: code verification, solution verification, discretization error,
+  reference solution. → S14.
+
+## New S items from R2
+
+- S13: a convergence view in the From memory mode.
+  - Plot the class's measured error per level against its number of unknowns (log-log), with the agent's corrected
+    prediction beside it.
+  - Show the observed order between successive levels, with the 2D mesh size taken as h proportional to unknowns^(-1/2),
+    and a one-line explanation (a stress-singular corner lowers the order).
+  - Use only the stored data in memory.json. The verifier checks the formula and the numbers.
+  - Sources: ASME VVUQ introduction (order of accuracy on refined grids); NASA NPARC (plot and observed order).
+- S14: terminology. Use the ASME terms (code verification, solution verification, discretization error, reference
+  solution) on both pages and in INTERFACES.md, once and consistently. Source: ASME VVUQ introduction (VVUQ 1-2022
+  terms).

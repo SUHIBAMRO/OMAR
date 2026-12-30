@@ -30,6 +30,10 @@ useful is left, say so and do nothing.
       button to edit them in By features). Source: R1 (FEABench; Upadhyay and Reinhart 2026).
 - [ ] S11 Validator in decide_level (out-of-range or inconsistent features go back to Claude once with the reason;
       warning for Poisson's ratio > 0.49). Source: R1 (Upadhyay and Reinhart 2026).
+- [ ] S13 From memory: convergence view (measured error vs unknowns, log-log; observed order between levels; agent's
+      prediction beside it). Source: R2 (ASME VVUQ introduction; NASA NPARC).
+- [ ] S14 ASME terms used consistently (code verification, solution verification, discretization error, reference
+      solution) on both pages and in INTERFACES.md. Source: R2.
 - [ ] S12 Dashboard sentence: reference-checked accuracy and a published miss rate, against the run-success checks of
       FE agents (FeaGPT, FEABench); wording checked by the verifier. Source: R1.
 
@@ -44,7 +48,7 @@ Rules for the research:
 
 - [x] R1 (done 30 Dec, interfaces_research.md) LLM agents for finite-element and simulation work (papers and tools, 2024-2026): what they show the user, and
       how they explain their decisions and their limits.
-- [ ] R2 Solution verification standards and how they are reported: ASME V&V 10/20, grid convergence index, Richardson
+- [x] R2 (done 30 Dec, interfaces_research.md) Solution verification standards and how they are reported: ASME V&V 10/20, grid convergence index, Richardson
       extrapolation. Does the app need a convergence or uncertainty view?
 - [ ] R3 Model cards and datasheets for surrogate models and neural operators: what the dashboard should state about
       the training data, the validity range and the failure cases.
