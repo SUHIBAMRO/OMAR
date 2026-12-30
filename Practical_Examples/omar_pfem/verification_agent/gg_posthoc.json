@@ -1,9 +1,9 @@
 {
  "label": "POST HOC (after the GG results were seen); not a pre-registered test",
  "nb_coverage": {
-  "held_with_nb_film": 18,
+  "held_with_nb_film": 50,
   "held": 50,
-  "seen_with_nb_film": 5,
+  "seen_with_nb_film": 21,
   "seen": 50,
   "note": "GG1, GG3, GG4 use only classes with an NB FiLM n = 100 result; round NB is still running, so these three verdicts are interim until NB is complete"
  },
@@ -33,25 +33,25 @@
  },
  "nb_same_held_classes": {
   "transolver_film": {
-   "n_held_classes": 18,
-   "median_rel_L2": 0.0015563452235073782,
-   "median_rel_H1": 0.005521762794232927,
-   "median_train_seconds": 992.3257607202977,
+   "n_held_classes": 50,
+   "median_rel_L2": 0.0015915667722583749,
+   "median_rel_H1": 0.0065118539717514065,
+   "median_train_seconds": 1019.29776543146,
    "loss": "l2h1"
   },
   "deeponet": {
-   "n_held_classes": 19,
-   "median_rel_L2": 0.002496641319594346,
-   "median_rel_H1": 0.032509359242394564,
-   "median_train_seconds": 153.04159372998402,
+   "n_held_classes": 50,
+   "median_rel_L2": 0.0024618406339141077,
+   "median_rel_H1": 0.03203220653347671,
+   "median_train_seconds": 160.08629919134546,
    "loss": "see round NB"
   }
  },
  "gg_on_classes_with_nb": {
-  "classes": 18,
+  "classes": 50,
   "finetune_median_rel_L2": 0.004086643612638247,
-  "zeroshot_median_rel_L2": 0.012743174435854106,
-  "finetune_median_rel_H1": 0.29380317753760293
+  "zeroshot_median_rel_L2": 0.01340487796076945,
+  "finetune_median_rel_H1": 0.27657218493328617
  },
  "probe": [
   {

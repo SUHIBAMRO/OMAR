@@ -61,7 +61,8 @@ for 910 classes, 400 of them with 1,200 problems each; 6,156 generated classes h
 P2 solver that reproduces the references to $7\times10^{-11}$ and is 21 to 191 times faster than the reference
 solver, the most accurate operator, a parameter-conditioned Transolver trained with a Sobolev loss, reaches
 displacement errors of 0.12--0.34\% on 24 random classes but pays off only after 41,000 to 106,000 queries with
-complete costs. Where its predictions invert tiny corner elements, a finite-element repair on 30 elements (median)
+complete costs; ten times the training data on 200 classes lowered its median displacement error from 0.16\% to
+0.037\% but raised its median break-even from 94,764 to 909,293 queries. Where its predictions invert tiny corner elements, a finite-element repair on 30 elements (median)
 removes every inversion (168 of 168 samples) at 1.9\% of the cost of a reference solve, and a second variant that first untangles the patch repairs all 1,979
 inverted test samples of 120 further runs, in which a training penalty on $\det F$ had failed; starting the exact solve
 from the prediction does not make it faster (median 0.74 times the speed from zero). Manufactured solutions on all platform geometries show that the refined references are accurate
@@ -69,7 +70,7 @@ to $7\times10^{-6}$--$2\times10^{-4}$ in 2D, while the operators do not generali
 samples when the solution family has seven to eleven parameters. Physics-informed training remains far slower:
 the fastest Kolmogorov-Arnold-informed network was 370 to 42,000 times slower than the finite-element solver at
 every accuracy it reached. The evaluation follows the group standard for neural-operator papers; its status is
-reported item by item, and all 237 pre-registered predictions scored so far are reported with their outcome.
+reported item by item, and all 243 pre-registered predictions scored so far are reported with their outcome.
 \end{abstract}
 
 \begin{keyword}
@@ -119,8 +120,8 @@ geometries, and the prediction of an operator's accuracy before training
 (Sections~\ref{sec:res-ph}--\ref{sec:res-ap}).
 \end{enumerate}
 All predictions were registered with a time stamp before the data of the corresponding study existed; changes
-after a result was seen are labelled post hoc. Of 237 predictions scored so far, 160 were confirmed, 73 refuted
-and 4 are inconclusive (\ref{app:predictions}); three verdicts of round GG and one of round GGH are interim.
+after a result was seen are labelled post hoc. Of 243 predictions scored so far, 165 were confirmed, 74 refuted
+and 4 are inconclusive (\ref{app:predictions}).
 
 %% ============================================================================================
 \section{Related work}\label{sec:related}
@@ -370,7 +371,7 @@ With $C_{\mathrm{gen}}$ the data-generation time, $C_{\mathrm{train}}$ the train
 per query of the optimised solver at the matched level and $t_{\mathrm{inf}}$ the operator's inference time, the
 break-even number of queries is
 \begin{equation}
-N^\star=\frac{C_{\mathrm{gen}}+C_{\mathrm{train}}}{t_{\mathrm{FEM}}-t_{\mathrm{inf}}},
+N^\star=\frac{C_{\mathrm{gen}}+C_{\mathrm{train}}}{t_{\mathrm{FEM}}-t_{\mathrm{inf}}},\label{eq:breakeven}
 \end{equation}
 for one query at a time (batch 1) and for batched queries. On the randomly drawn classes (round NG) the solver and
 the operators are timed in the same job on the same GPU; for the hand-made classes data generation (CPU reference
@@ -397,7 +398,7 @@ received a reference.
 Classes through the agentic loop & 1,156 generated + 8 hand-made & 6,156 generated (4,992 verified) + 8 \\
 Classes with operator training data & 910 & 910, of which 400 with 1,200 samples \\
 Problems per class (train + test) & 100 + 25 & 1,000 + 200 for the 400 classes \\
-Classes with trained operators & 38 (8 + 24 in 2D, 6 in 3D) & \pending{414 (8 + 400 in 2D, 6 in 3D; the 400 include the 24)} \\
+Classes with trained operators & 38 (8 + 24 in 2D, 6 in 3D) & 414 (8 + 400 in 2D, 6 in 3D; the 400 include the 24) \\
 Verified FE solutions in operator data sets & about 114,000 & about 594,000 \\
 \bottomrule
 \end{tabular}
@@ -809,8 +810,39 @@ surface (P2 tetrahedra at the levels used for the operators, true scale), first 
 body; colour scaled per body from zero to its largest displacement, given above each body.}\label{fig:bodies3d}
 \end{figure}
 
-\paragraph{More data} \pending{NB: learning curves with 100, 250, 500 and 1,000 samples on 400 classes (DeepONet)
-and 200 classes (Transolver-FiLM), break-even versus samples (NB1--NB6).}
+\paragraph{More data (round NB)} Round NB repeated the operator recipe of round NG with ten times the training data:
+DeepONet was trained on 400 verified generated classes with the first 100, 250, 500 and 1,000 of 1,000 training
+samples, and Transolver-FiLM on 200 of them with 100 and 1,000, all tested on 200 new samples per class; 6
+predictions were registered and 5 confirmed, and no training run diverged. As shown in Fig.~\ref{fig:nbcurves}, the
+error fell with every increase of the data in all 400 classes: the median over the classes of the mean relative
+$L^2$ test error of DeepONet fell from 0.22\% to 0.12\%, 0.070\% and 0.038\%, and its $H^1$ error from 3.1\% to
+0.62\%. With 1,000 samples the $L^2$ error was at most half of that with 100 samples in every class, by a median
+factor of 0.20 for DeepONet and 0.22 for Transolver-FiLM. Transolver-FiLM reached 0.037\% in $L^2$ and 0.18\% in
+$H^1$; its $H^1$ error was lower than that of DeepONet in all 200 classes (Fig.~\ref{fig:nbbreak}, right), and its
+$L^2$ error was at most $10^{-3}$ in all 200 classes, whereas fewer than half had been predicted. The cost grew with
+the data: with 1,000 samples a Transolver-FiLM took a median of 2.8\,h to train (at most 5.6\,h) and its data a
+further 3.1\,h to generate, so the break-even of Eq.~(\ref{eq:breakeven}), with the displacement error matched and
+one query at a time, grew in all 200 classes, from a median of 94,764 to 909,293 queries (Fig.~\ref{fig:nbbreak},
+left). For 163 of the 200 classes no finite-element level up to 8 was as accurate as the 1,000-sample operator, so
+their break-even is an upper bound. Ten times the data thus gave an error about five times smaller at a break-even
+about ten times larger.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/nb_learning_curves.pdf}
+\caption{Round NB: mean relative test error per class against the number of training samples, $L^2$ (left) and
+$H^1$ (right); median over 400 classes (DeepONet) and 200 classes (Transolver-FiLM), band from the 25th to the 75th
+percentile, thin lines for 40 classes.}\label{fig:nbcurves}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.52\textwidth]{figures/nb_breakeven.pdf}\hfill
+\includegraphics[width=0.46\textwidth]{figures/nb_film_vs_deeponet.pdf}
+\caption{Round NB, 200 classes. Left: break-even of Transolver-FiLM, Eq.~(\ref{eq:breakeven}), with 1,000 against 100
+training samples, displacement error matched, one query at a time; open markers are upper bounds (no level up to 8
+as accurate as the operator). Right: test $H^1$ error with 1,000 samples, Transolver-FiLM against DeepONet.}\label{fig:nbbreak}
+\end{figure}
 
 \subsection{Verification against manufactured solutions}\label{sec:res-mms}
 On every platform geometry (12 in 2D, with Mooney-Rivlin and Arruda-Boyce on two of them, and 6 bodies in 3D) a
@@ -1298,11 +1330,12 @@ modulus, load direction, aspect ratios of the domain). On 50 held-out classes it
 training (zero-shot) was 1.34\%, against 0.86\% on 50 of its training classes. Fine-tuned on 100 samples of each
 held-out class (100 epochs, 72\,s), it reached 0.41\%, against 3.0\% for the same model trained from scratch on the
 same samples, which it beat in 50 of 50 classes. Round NB's per-class FiLM, trained on the same 100 samples for 400
-epochs (about 990\,s), remained better: 0.16\% median on the 18 held-out classes with a result so far, better than the
-fine-tuned model in 16 of them (Fig.~\ref{fig:gg}). Three of five predictions were confirmed; refuted were a zero-shot
+epochs (about 1,000\,s), remained better: 0.16\% median on the 50 held-out classes, better than the
+fine-tuned model in 46 of them (Fig.~\ref{fig:gg}). Three of five predictions were confirmed; refuted were a zero-shot
 error within 1.5 times the error on training classes (1.55) and a fine-tuned model that beats the per-class operator in
-at least half of the classes. The three verdicts that use NB results are interim until all 50 classes have one. The
-weakness is the gradient: the medians of the $H^1$ error are 28 to 43\% across the four evaluations, against 0.55\% for
+at least half of the classes. The three verdicts that use NB results, first scored on 18 of the 50 classes, did not change when all
+50 had a result. The
+weakness is the gradient: the medians of the $H^1$ error are 28 to 43\% across the four evaluations, against 0.65\% for
 the per-class FiLM, which was trained with an $L^2+H^1$ loss. Post hoc, on 9 samples of three held-out classes solved
 again locally (the zero-shot errors matched those of the cluster), removing node-to-node noise from the error halved
 the median $H^1$ error while changing the $L^2$ error by less than 10\%, and the smallest quarter of the elements (the
@@ -1316,7 +1349,7 @@ its strains and stresses can be used.
 \caption{Round GG: displacement (left) and gradient (right) error per class of the pooled Transolver-FiLM on 50 of
 its training classes (seen), on 50 held-out classes without training (zero-shot), after fine-tuning on 100 samples, and
 trained from scratch on the same samples (blue), and of round NB's per-class operators trained on 100 samples, on the
-held-out classes with a result so far (orange).}\label{fig:gg}
+50 held-out classes (orange).}\label{fig:gg}
 \end{figure}
 
 \paragraph{A gradient term in the pooled loss (round GGH)} Round GGH repeated round GG with the same classes,
@@ -1326,9 +1359,8 @@ the finite-element gradient operators of each mesh; 5 predictions were registere
 without further training and from 27.7\% to 2.0\% after fine-tuning (64\,s), lower than that of round GG in 50 of 50
 classes, and the $L^2$ error fell as well: to 0.89\% zero-shot and 0.21\% fine-tuned, against 1.34\% and 0.41\%
 (Fig.~\ref{fig:ggh}). Fine-tuning again beat training from scratch in 50 of 50 classes. The per-class operator remains
-more accurate, but by less than we had predicted: on the 46 held-out classes with a round-NB result, the fine-tuned
-$H^1$ error is 3.0 times that of round NB's per-class FiLM (median 0.66\%), not more than 5 times; this verdict is
-interim until round NB is complete. On the 9 probe samples solved locally, the median relative $L^1$ error of the von
+more accurate, but by less than had been predicted: on the 50 held-out classes with a round-NB result, the fine-tuned
+$H^1$ error is 3.1 times that of round NB's per-class FiLM (median 0.65\%), not more than 5 times. On the 9 probe samples solved locally, the median relative $L^1$ error of the von
 Mises stress of the fine-tuned model fell from 6.8\% to 1.1\%, and inverted quadrature points remained in 2 of the 9
 samples (3 and 4 points) against 9 of 9 for round GG (Fig.~\ref{fig:gghmaps}).
 
@@ -1338,7 +1370,7 @@ samples (3 and 4 points) against 9 of 9 for round GG (Fig.~\ref{fig:gghmaps}).
 \caption{Round GGH: displacement (left) and gradient (right) error per class of the pooled Transolver-FiLM trained with
 the $L^2$ loss (round GG, light) and with the $L^2+H^1$ loss (round GGH, dark): on 50 training classes (seen), on 50
 held-out classes without training (zero-shot), after fine-tuning on 100 samples, and trained from scratch on them; and
-of round NB's per-class FiLM on the 46 held-out classes with a result (orange).}\label{fig:ggh}
+of round NB's per-class FiLM on the 50 held-out classes with a result (orange).}\label{fig:ggh}
 \end{figure}
 
 \begin{sidewaysfigure}
@@ -1426,16 +1458,16 @@ same cost in every class, because the operator's own error is 4.5 to 49 times th
 training samples better than random selection in every class, but by a median 9\% and at a scoring cost comparable
 to the labels (round AL); counting that cost, it still won in every class, by 1 to 10\%, because random selection
 improved little beyond 50 labels (round AL2). One operator trained on 350 geometries adapts to a new one in 72\,s of fine-tuning, yet
-remains 2.6 times less accurate than per-class operators and has large gradient errors (round GG, interim); a gradient
-term in its loss lowers its fine-tuned gradient error 14 times, to 3.0 times that of the per-class operators (round
-GGH, interim). Before
+remains 2.6 times less accurate than per-class operators and has large gradient errors (round GG); a gradient
+term in its loss lowers its fine-tuned gradient error 14 times, to 3.1 times that of the per-class operators (round
+GGH). Before
 training, the error of a per-class DeepONet can be predicted from the class definition and a coarse finite-element
 solve with a leave-one-out $R^2$ of 0.75 and 90\% intervals that cover 91\% of the classes; that of Transolver-FiLM
 much less well (round AP).
 
 \paragraph{Verification at scale} Manufactured solutions were essential to establish the accuracy of the references
 and found two solver problems that refinement studies had not exposed. The memory became reliable only after it
-learned to recognise infeasible targets, which the pre-registered protocol exposed rather than hid: 31\% of all
+learned to recognise infeasible targets, which the pre-registered protocol exposed rather than hid: 30\% of all
 predictions were refuted and are reported.
 
 \paragraph{Limitations} The 2D classes are plane strain with one load type per class; operators are trained per
@@ -1457,8 +1489,9 @@ against 59.3\% for the original rule, and a conformal rule did not improve on it
 the best operator pays off only after 41,000 to 106,000 queries per class with complete costs. One Newton step
 estimates the error of a prediction without the reference (within a factor of 2 for 92.1\% of the predictions) and
 corrects it, but at matched accuracy it is cheaper than a coarse finite-element solve in only 30\% of the cases.
-\pending{NB: what 100 to 1,000 training samples change on 400 classes (rounds NB1--NB6).} Fourth, pre-registration
-changes what is reported: 73 of 237 predictions were refuted, and each is reported with its outcome.
+Ten times the training data made the per-class operators about five times more accurate in all 400 classes, but
+raised their break-even about ten times, to a median of 909,293 queries. Fourth, pre-registration
+changes what is reported: 74 of 243 predictions were refuted, and each is reported with its outcome.
 
 The contribution is therefore a reproducible procedure, not a single benchmark: classes, references, solver and
 operators are produced, verified and costed by one loop that keeps and reports its whole record. Future work should address problems
@@ -1472,8 +1505,8 @@ repository; the finite-element data are packed for public release \pending{repos
 \appendix
 \section{Pre-registered predictions}\label{app:predictions}
 \setcounter{table}{0}\renewcommand{\theHtable}{app\thetable}
-Table~\ref{tab:pred} summarises the 237 predictions scored so far by study; the full list with the registration
-times is in the supplementary material. \pending{NB operators (6).}
+Table~\ref{tab:pred} summarises the 243 predictions scored so far by study; the full list with the registration
+times is in the supplementary material.
 
 \begin{table}[h]
 \centering\small
@@ -1507,6 +1540,7 @@ Penalty against inversion, three seeds (round PH2) & 8 & 4 & 4 & 0 \\
 Training batch size (round BS) & 5 & 3 & 2 & 0 \\
 Batch size on A100 GPUs (round BSA) & 5 & 4 & 1 & 0 \\
 Memory, 5,000 classes (round NB) & 5 & 5 & 0 & 0 \\
+Operators with 100 to 1,000 samples (round NB) & 6 & 5 & 1 & 0 \\
 Robust load path, excluded classes (round LP) & 5 & 4 & 1 & 0 \\
 Calibrated forecasts (round CB) & 4 & 4 & 0 & 0 \\
 Conformal choice of the level (round CF) & 5 & 4 & 1 & 0 \\
@@ -1524,16 +1558,14 @@ Certified trust or solve (round TS) & 5 & 3 & 2 & 0 \\
 Coarse labels and multi-fidelity training (round MF) & 5 & 1 & 4 & 0 \\
 Certificate-driven active learning (round AL) & 4 & 4 & 0 & 0 \\
 Active learning at equal cost (round AL2) & 5 & 2 & 3 & 0 \\
-One operator for many geometries (round GG)$^{*}$ & 5 & 3 & 2 & 0 \\
-A gradient term in the pooled loss (round GGH)$^{*}$ & 5 & 4 & 1 & 0 \\
+One operator for many geometries (round GG) & 5 & 3 & 2 & 0 \\
+A gradient term in the pooled loss (round GGH) & 5 & 4 & 1 & 0 \\
 Accuracy predicted before training (round AP) & 5 & 2 & 3 & 0 \\
 \midrule
-Total & 237 & 160 & 73 & 4 \\
+Total & 243 & 165 & 74 & 4 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
-\par\smallskip{\footnotesize $^{*}$ GG1, GG3 and GG4 are interim: they use round NB's per-class results, available for 18 of
-the 50 held-out classes so far; GGH5 uses 46 of the 50.}
 \end{table}
 
 \clearpage

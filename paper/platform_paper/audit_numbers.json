@@ -181,7 +181,7 @@
  },
  {
   "id": "tab.scale.trained_after",
-  "expected_text": "\\pending{414 (8 + 400 in 2D, 6 in 3D; the 400 include the 24)}",
+  "expected_text": "& 414 (8 + 400 in 2D, 6 in 3D; the 400 include the 24) \\\\",
   "ok": true,
   "note": "NB lists contain 24 of the 24 NG classes"
  },
@@ -900,26 +900,32 @@
   "note": ""
  },
  {
-  "id": "app.pred.total",
-  "expected_text": "Total & 237 & 160 & 73 & 4 \\\\",
+  "id": "app.pred.nbops",
+  "expected_text": "Operators with 100 to 1,000 samples (round NB) & 6 & 5 & 1 & 0 \\\\",
   "ok": true,
-  "note": "44 rows"
+  "note": ""
+ },
+ {
+  "id": "app.pred.total",
+  "expected_text": "Total & 243 & 165 & 74 & 4 \\\\",
+  "ok": true,
+  "note": "45 rows"
  },
  {
   "id": "app.pred.text",
-  "expected_text": "summarises the 237 predictions scored so far",
+  "expected_text": "summarises the 243 predictions scored so far",
   "ok": true,
   "note": ""
  },
  {
   "id": "intro.pred",
-  "expected_text": "Of 237 predictions scored so far, 160 were confirmed, 73 refuted\nand 4 are inconclusive",
+  "expected_text": "Of 243 predictions scored so far, 165 were confirmed, 74 refuted\nand 4 are inconclusive",
   "ok": true,
   "note": ""
  },
  {
   "id": "abs.pred",
-  "expected_text": "all 237 pre-registered predictions scored so far are reported",
+  "expected_text": "all 243 pre-registered predictions scored so far are reported",
   "ok": true,
   "note": ""
  },
@@ -1543,7 +1549,7 @@
  },
  {
   "id": "app.pred.gg",
-  "expected_text": "One operator for many geometries (round GG)$^{*}$ & 5 & 3 & 2 & 0 \\\\",
+  "expected_text": "One operator for many geometries (round GG) & 5 & 3 & 2 & 0 \\\\",
   "ok": true,
   "note": ""
  },
@@ -1573,7 +1579,7 @@
  },
  {
   "id": "gg.nb",
-  "expected_text": "(about 990\\,s), remained better: 0.16\\% median on the 18 held-out classes with a result so far, better than the\nfine-tuned model in 16 of them",
+  "expected_text": "(about 1,000\\,s), remained better: 0.16\\% median on the 50 held-out classes, better than the\nfine-tuned model in 46 of them",
   "ok": true,
   "note": ""
  },
@@ -1585,7 +1591,7 @@
  },
  {
   "id": "gg.h1",
-  "expected_text": "the medians of the $H^1$ error are 28 to 43\\% across the four evaluations, against 0.55\\% for\nthe per-class FiLM",
+  "expected_text": "the medians of the $H^1$ error are 28 to 43\\% across the four evaluations, against 0.65\\% for\nthe per-class FiLM",
   "ok": true,
   "note": ""
  },
@@ -1614,8 +1620,8 @@
   "note": ""
  },
  {
-  "id": "gg.note",
-  "expected_text": "available for 18 of\nthe 50 held-out classes so far",
+  "id": "gg.final",
+  "expected_text": "first scored on 18 of the 50 classes, did not change when all\n50 had a result",
   "ok": true,
   "note": ""
  },
@@ -1669,9 +1675,9 @@
  },
  {
   "id": "disc.refuted",
-  "expected_text": "31\\% of all\npredictions were refuted",
+  "expected_text": "30\\% of all\npredictions were refuted",
   "ok": true,
-  "note": "['Total ', ' 237 ', ' 160 ', ' 73 ', ' 4 ']"
+  "note": "['Total ', ' 243 ', ' 165 ', ' 74 ', ' 4 ']"
  },
  {
   "id": "app.pred.vb",
@@ -1783,7 +1789,7 @@
  },
  {
   "id": "app.pred.ggh",
-  "expected_text": "A gradient term in the pooled loss (round GGH)$^{*}$ & 5 & 4 & 1 & 0 \\\\",
+  "expected_text": "A gradient term in the pooled loss (round GGH) & 5 & 4 & 1 & 0 \\\\",
   "ok": true,
   "note": ""
  },
@@ -1819,7 +1825,7 @@
  },
  {
   "id": "ggh.nb",
-  "expected_text": "on the 46 held-out classes with a round-NB result, the fine-tuned\n$H^1$ error is 3.0 times that of round NB's per-class FiLM (median 0.66\\%), not more than 5 times",
+  "expected_text": "on the 50 held-out classes with a round-NB result, the fine-tuned\n$H^1$ error is 3.1 times that of round NB's per-class FiLM (median 0.65\\%), not more than 5 times",
   "ok": true,
   "note": ""
  },
@@ -1831,19 +1837,79 @@
  },
  {
   "id": "ggh.disc",
-  "expected_text": "lowers its fine-tuned gradient error 14 times, to 3.0 times that of the per-class operators",
-  "ok": true,
-  "note": ""
- },
- {
-  "id": "ggh.note",
-  "expected_text": "GGH5 uses 46 of the 50",
+  "expected_text": "lowers its fine-tuned gradient error 14 times, to 3.1 times that of the per-class operators",
   "ok": true,
   "note": ""
  },
  {
   "id": "ggh.fig",
-  "expected_text": "of round NB's per-class FiLM on the 46 held-out classes with a result (orange)",
+  "expected_text": "of round NB's per-class FiLM on the 50 held-out classes with a result (orange)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "nb.pred",
+  "expected_text": "all tested on 200 new samples per class; 6\npredictions were registered and 5 confirmed, and no training run diverged",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "nb.don",
+  "expected_text": "error fell with every increase of the data in all 400 classes: the median over the classes of the mean relative\n$L^2$ test error of DeepONet fell from 0.22\\% to 0.12\\%, 0.070\\% and 0.038\\%, and its $H^1$ error from 3.1\\% to\n0.62\\%",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "nb.ratio",
+  "expected_text": "With 1,000 samples the $L^2$ error was at most half of that with 100 samples in every class, by a median\nfactor of 0.20 for DeepONet and 0.22 for Transolver-FiLM",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "nb.film",
+  "expected_text": "Transolver-FiLM reached 0.037\\% in $L^2$ and 0.18\\% in\n$H^1$; its $H^1$ error was lower than that of DeepONet in all 200 classes",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "nb.nb6",
+  "expected_text": "$L^2$ error was at most $10^{-3}$ in all 200 classes, whereas fewer than half had been predicted",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "nb.cost",
+  "expected_text": "with 1,000 samples a Transolver-FiLM took a median of 2.8\\,h to train (at most 5.6\\,h) and its data a\nfurther 3.1\\,h to generate",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "nb.be",
+  "expected_text": "one query at a time, grew in all 200 classes, from a median of 94,764 to 909,293 queries",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "nb.ub",
+  "expected_text": "For 163 of the 200 classes no finite-element level up to 8 was as accurate as the 1,000-sample operator",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "nb.summary",
+  "expected_text": "Ten times the data thus gave an error about five times smaller at a break-even\nabout ten times larger",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "nb.abs",
+  "expected_text": "ten times the training data on 200 classes lowered its median displacement error from 0.16\\% to\n0.037\\% but raised its median break-even from 94,764 to 909,293 queries",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "nb.concl",
+  "expected_text": "about five times more accurate in all 400 classes, but\nraised their break-even about ten times, to a median of 909,293 queries",
   "ok": true,
   "note": ""
  },
@@ -1971,6 +2037,6 @@
   "id": "concl.numbers",
   "expected_text": "",
   "ok": true,
-  "note": "18 numbers: 106,000 48,984 41,000 4,992 4,082 6,156 59.3 92.1 237 4.9 30 73 10 3 2 6 4 7"
+  "note": "20 numbers: 909,293 106,000 41,000 48,984 4,082 6,156 4,992 59.3 92.1 243 4.9 400 10 74 30 7 2 4 6 3"
  }
 ]

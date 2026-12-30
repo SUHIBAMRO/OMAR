@@ -148,7 +148,8 @@ def platform():
     from omar_pfem.verification_agent import round_nb as NB
     don, film = NB.lists()
     ng = set(J("ng_score.json")["usable"])
-    check("tab.scale.trained_after", f"\\pending{{{8 + len(set(don) | set(film)) + 6} (8 + 400 in 2D, 6 in 3D; the 400 include the 24)}}",
+    assert len(set(don) | set(film)) == 400 and J("nb_score.json")["usable"] == {"deeponet": 400, "transolver_film": 200}   # all trained
+    check("tab.scale.trained_after", f"& {8 + len(set(don) | set(film)) + 6} (8 + 400 in 2D, 6 in 3D; the 400 include the 24) \\\\",
           f"NB lists contain {len(set(don) & ng)} of the 24 NG classes")
 
 
@@ -610,6 +611,8 @@ def abstract_rest():
     nbr = row({k: v for k, v in J("nb_score.json")["hypotheses"].items() if k.startswith("NBK")})
     check("app.pred.bs", "Training batch size (round BS) & %d & %d & %d & %d \\\\" % bsr)
     check("app.pred.nb", "Memory, 5,000 classes (round NB) & %d & %d & %d & %d \\\\" % nbr)
+    nbo = row({k: v for k, v in J("nb_score.json")["hypotheses"].items() if not k.startswith("NBK")})
+    check("app.pred.nbops", "Operators with 100 to 1,000 samples (round NB) & %d & %d & %d & %d \\\\" % nbo)
     tab = TEX[TEX.index("\\label{tab:pred}"):]
     tab = tab[tab.index("\\midrule") + 7:tab.index("Total &")]
     cols = [list(map(int, l.split("&")[1:5])) for l in [x.replace("\\\\", "") for x in tab.splitlines()] if "&" in l]
@@ -1028,7 +1031,7 @@ def gg():
     import numpy as np
     S, P = J("gg_score.json"), J("gg_posthoc.json"); sm = S["summary"]; pre = sm["pretrain"]
     hm = _pred_row("gg_score.json")
-    check("app.pred.gg", "One operator for many geometries (round GG)$^{*}$ & %d & %d & %d & %d \\\\" % hm)
+    check("app.pred.gg", "One operator for many geometries (round GG) & %d & %d & %d & %d \\\\" % hm)
     assert pre["n_samples"] == 350 * pre["n_per"] == 21000 and pre["epochs"] == 30 and sm["n_held"] == 50
     check("gg.pre", f"trained on {pre['n_per']} samples of each of 350 generated classes ({thou(pre['n_samples'])} samples, {pre['epochs']} epochs,\n"
           f"{pre['train_seconds'] / 3600:.1f}\\,h on one A100)", pre["host"])
@@ -1040,7 +1043,8 @@ def gg():
     check("gg.ftime", f"(100 epochs, {st['finetune']['median_train_seconds']:.0f}\\,s)")
     nb = P["nb_same_held_classes"]["transolver_film"]
     n = sm["n_held_with_nb"]; nbb = n - round(sm["finetune_beats_nb_film_share"] * n)
-    check("gg.nb", f"(about {r3(nb['median_train_seconds']):.0f}\\,s), remained better: {sm['nb_film_n100_median_held'] * 100:.2f}\\% median on the {n} held-out classes with a result so far, better than the\n"
+    assert n == sm["n_held"] == 50
+    check("gg.nb", f"(about {thou(r3(nb['median_train_seconds']))}\\,s), remained better: {sm['nb_film_n100_median_held'] * 100:.2f}\\% median on the {n} held-out classes, better than the\n"
           f"fine-tuned model in {nbb} of them")
     words = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five']
     check("gg.pred", f"{words[hm[1]]} of five predictions were confirmed; refuted were a zero-shot\nerror within 1.5 times the error on training classes "
@@ -1058,7 +1062,13 @@ def gg():
     same = P["gg_on_classes_with_nb"]
     check("gg.disc", f"remains {same['finetune_median_rel_L2'] / sm['nb_film_n100_median_held']:.1f} times less accurate than per-class operators")
     check("gg.disc2", f"adapts to a new one in {st['finetune']['median_train_seconds']:.0f}\\,s of fine-tuning")
-    check("gg.note", f"available for {n} of\nthe 50 held-out classes so far")
+    # the interim scoring (28 Dec) used NB results for 18 held-out classes; its verdicts are those of the final one
+    import subprocess
+    old = json.loads(subprocess.run(["git", "-C", HERE, "show", "2efbc103:Practical_Examples/omar_pfem/verification_agent/gg_score.json"],
+                                    capture_output=True, text=True, check=True).stdout)
+    same_v = all(old["hypotheses"][h]["verdict"] == S["hypotheses"][h]["verdict"] for h in S["hypotheses"])
+    check("gg.final", f"first scored on {old['summary']['n_held_with_nb']} of the 50 classes, did not change when all\n{n} had a result"
+          if same_v else "MISMATCH: verdicts changed")
 
 
 def vb_ap():
@@ -1131,9 +1141,9 @@ def ggh():
     S = J("ggh_score.json"); sm = S["summary"]; a, b = sm["stages"]["ggh"], sm["stages"]["gg"]
     P = J(os.path.join("ggh_probe", "probe.json")); rows = P["rows"]
     hm = _pred_row("ggh_score.json")
-    check("app.pred.ggh", "A gradient term in the pooled loss (round GGH)$^{*}$ & %d & %d & %d & %d \\\\" % hm)
+    check("app.pred.ggh", "A gradient term in the pooled loss (round GGH) & %d & %d & %d & %d \\\\" % hm)
     check("ggh.pred", f"{hm[0]} predictions were registered and {hm[1]} confirmed")
-    assert S["interim"] and [S["hypotheses"][k]["prediction_confirmed"] for k in ("GGH1", "GGH2", "GGH3", "GGH4", "GGH5")] == [True] * 4 + [False]
+    assert not S["interim"] and [S["hypotheses"][k]["prediction_confirmed"] for k in ("GGH1", "GGH2", "GGH3", "GGH4", "GGH5")] == [True] * 4 + [False]
     ps = sm["pretrain_seconds"]
     # GG: makalu91 = A100 PCIe 40GB (round_vb_figures.GPU_SEEN). GGH: makalu97 = L40S, inferred 29 Dec: `lshosts -gpu` lists
     # makalu97 as the only host with compute capability 8.9, and the L40S is the only 8.9 card in NB's bench.json files.
@@ -1161,8 +1171,56 @@ def ggh():
           f"samples ({min(ih)} and {max(ih)} points) against {len(ig)} of {len(rows)} for round GG")
     assert len(ih) == 2
     check("ggh.disc", f"lowers its fine-tuned gradient error {b['finetune']['median_rel_H1'] / a['finetune']['median_rel_H1']:.0f} times, to {r:.1f} times that of the per-class operators")
-    check("ggh.note", f"GGH5 uses {k} of the 50")
     check("ggh.fig", f"of round NB's per-class FiLM on the {k} held-out classes with a result (orange)")
+
+
+def nb_ops():
+    """Round NB, operators (NB1-NB6; nb_score.json and the raw nb_runs/final files), scored 30 Dec after the third fetch."""
+    import statistics as st
+    S = J("nb_score.json"); H = S["hypotheses"]; C = S["per_class"]
+    don = list(C); film = [c for c in C if "transolver_film" in C[c]]
+    assert S["usable"] == {"deeponet": 400, "transolver_film": 200} and len(don) == 400 and len(film) == 200
+    F = os.path.join(VA, "nb_runs", "final")
+    raw = lambda c, a, n: json.load(open(os.path.join(F, c, f"{a}_n{n}.json")))
+    assert not any(raw(c, "deeponet", n).get("diverged") for c in don for n in (100, 250, 500, 1000))
+    assert not any(raw(c, "transolver_film", n).get("diverged") for c in film for n in (100, 1000))
+    L = lambda a, n, k="test200_L2": [C[c][a][str(n)][k] for c in (don if a == "deeponet" else film)]
+    med = lambda a, n, k="test200_L2": st.median(L(a, n, k)) * 100
+    conf = sum(bool(H[h]["prediction_confirmed"]) for h in H if not h.startswith("NBK"))
+    nh = sum(1 for h in H if not h.startswith("NBK"))
+    assert all(H[h]["verdict"] == "TRUE" for h in H if not h.startswith("NBK"))
+    assert all(H[h]["count"] == ("400/400" if h in ("NB1_deeponet_monotone", "NB2_deeponet_gain") else "200/200") for h in H if not h.startswith("NBK"))
+    assert H["NB6_film_L2_1e-3"]["prediction"] is False and not H["NB6_film_L2_1e-3"]["prediction_confirmed"]
+    check("nb.pred", f"all tested on 200 new samples per class; {nh}\npredictions were registered and {conf} confirmed, and no training run diverged")
+    d = [f"{med('deeponet', n):.2g}" for n in (100, 250, 500, 1000)]
+    d = [x if len(x.replace("0.", "").lstrip("0")) == 2 else x + "0" for x in d]       # two significant digits: 0.070
+    check("nb.don", f"error fell with every increase of the data in all {len(don)} classes: the median over the classes of the mean relative\n"
+          f"$L^2$ test error of DeepONet fell from {d[0]}\\% to {d[1]}\\%, {d[2]}\\% and {d[3]}\\%, and its $H^1$ error from "
+          f"{med('deeponet', 100, 'test200_H1'):.1f}\\% to\n{med('deeponet', 1000, 'test200_H1'):.2f}\\%")
+    rd = st.median(a / b for a, b in zip(L("deeponet", 1000), L("deeponet", 100)))
+    rf = st.median(a / b for a, b in zip(L("transolver_film", 1000), L("transolver_film", 100)))
+    check("nb.ratio", f"With 1,000 samples the $L^2$ error was at most half of that with 100 samples in every class, by a median\n"
+          f"factor of {rd:.2f} for DeepONet and {rf:.2f} for Transolver-FiLM")
+    check("nb.film", f"Transolver-FiLM reached {med('transolver_film', 1000):.3f}\\% in $L^2$ and {med('transolver_film', 1000, 'test200_H1'):.2f}\\% in\n$H^1$; "
+          f"its $H^1$ error was lower than that of DeepONet in all {len(film)} classes")
+    assert max(L("transolver_film", 1000)) <= 1e-3
+    check("nb.nb6", f"$L^2$ error was at most $10^{{-3}}$ in all {len(film)} classes, whereas fewer than half had been predicted")
+    tr = L("transolver_film", 1000, "train_s"); ge = L("transolver_film", 1000, "generation_s")
+    check("nb.cost", f"with 1,000 samples a Transolver-FiLM took a median of {st.median(tr) / 3600:.1f}\\,h to train (at most {max(tr) / 3600:.1f}\\,h) and its data a\n"
+          f"further {st.median(ge) / 3600:.1f}\\,h to generate")
+    be = lambda n: [C[c]["transolver_film"][str(n)]["qoi"]["rel_L2"] for c in film]
+    assert not any(q.get("status") for n in (100, 1000) for q in be(n))
+    b1, b2 = st.median(q["break_even_batch1"] for q in be(100)), st.median(q["break_even_batch1"] for q in be(1000))
+    grow = sum(q2["break_even_batch1"] > q1["break_even_batch1"] for q1, q2 in zip(be(100), be(1000)))
+    check("nb.be", f"one query at a time, grew in all {grow} classes, from a median of {thou(b1)} to {thou(b2)} queries")
+    ub = sum(bool(q.get("upper_bound")) for q in be(1000))
+    check("nb.ub", f"For {ub} of the {len(film)} classes no finite-element level up to 8 was as accurate as the 1,000-sample operator")
+    rb = st.median(q2["break_even_batch1"] / q1["break_even_batch1"] for q1, q2 in zip(be(100), be(1000)))
+    check("nb.summary", "Ten times the data thus gave an error about five times smaller at a break-even\nabout ten times larger"
+          if 4.5 <= 1 / rd <= 5.5 and 4.4 <= 1 / rf <= 5.5 and 9 <= rb <= 11 else f"MISMATCH {1 / rd:.2f} {1 / rf:.2f} {rb:.1f}")
+    check("nb.abs", f"ten times the training data on 200 classes lowered its median displacement error from {med('transolver_film', 100):.2f}\\% to\n"
+          f"{med('transolver_film', 1000):.3f}\\% but raised its median break-even from {thou(b1)} to {thou(b2)} queries")
+    check("nb.concl", f"about five times more accurate in all {len(don)} classes, but\nraised their break-even about ten times, to a median of {thou(b2)} queries")
 
 
 def methods5():
@@ -1258,7 +1316,7 @@ def conclusions():
     check("concl.numbers", "" if not missing else "MISMATCH " + ",".join(missing), f"{len(nums)} numbers: {' '.join(nums)}")
 
 
-for f in (memory, ng, memory_table, platform, fe_counts, fem, solvers, kinn, no_hand, no_more, mms, v4, bs, abstract_rest, ph2, ar, ar2, ws, lp_bsa, nc_qc_ts, mf, al, al2, gg, ws2, vb_ap, ggh, methods5):
+for f in (memory, ng, memory_table, platform, fe_counts, fem, solvers, kinn, no_hand, no_more, mms, v4, bs, abstract_rest, ph2, ar, ar2, ws, lp_bsa, nc_qc_ts, mf, al, al2, gg, ws2, vb_ap, ggh, nb_ops, methods5):
     f()
 conclusions()
 

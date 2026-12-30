@@ -28545,3 +28545,17 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   (was 3.0; GGH5 FALSE). GG: held with NB 18 -> 50, seen 5 -> 21, NB FiLM n100 median L2 held 0.156 % -> 0.159 %, fine-tune
   beats NB FiLM 11.1 % -> 8.0 %. NB figures regenerated from the complete data (final titles 400 / 200 classes), looked at:
   learning_curves, breakeven (200 of 200 grow), film_vs_deeponet (200 of 200), train_time, gpu_models (sum 400).
+* 30 Dec ~12:30 UTC PAPER (paper/platform_paper/main.tex) with the final NB/GG/GGH:
+  - Table 1: 414 operators (pending removed). New paragraph "More data (round NB)" (Section 4.6) with Fig. 32 (figures/nb_learning_curves.pdf
+    = figures/nb/learning_curves) and Fig. 33 (nb_breakeven + nb_film_vs_deeponet); break-even equation labelled eq:breakeven (Eq. 7) and cited.
+  - GG: 0.16 % on the 50 held-out classes, better than fine-tuned in 46; NB train about 1,000 s; per-class FiLM H1 0.65 %; sentence
+    that the interim verdicts (18 classes) did not change; Fig. gg/ggh regenerated with 50 NB classes (round_figures gg / ggh,
+    gg_posthoc.json recomputed by round_gg_posthoc noise: probe numbers unchanged, NB coverage 18 -> 50). GGH: 3.1 times, median 0.65 %,
+    no longer interim. Discussion: interim removed, 3.1.
+  - Abstract: NB sentence (0.16 % -> 0.037 %, break-even 94,764 -> 909,293) and 243 predictions. Introduction: 243 / 165 / 74 / 4,
+    interim clause removed. Discussion 30 % refuted. Conclusions: NB sentence (pending removed), 74 of 243. Appendix: row
+    "Operators with 100 to 1,000 samples (round NB) 6 5 1 0", asterisks and interim footnote removed, total 243 165 74 4.
+  - audit_numbers.py: new nb_ops() (13 checks, from nb_score.json + raw nb_runs/final), GG/GGH checks updated (gg.final compares the
+    verdicts with the interim score from git 2efbc103), table check -> 340/340 pass (concl.numbers included). 66 pages, 0 LaTeX
+    errors, 0 undefined refs; Figs. 32/33 two pages after their first citation (pages 32/33 -> 34/35). Pending left: large-scale
+    study (round LS running) and repository/licence (Omar).
