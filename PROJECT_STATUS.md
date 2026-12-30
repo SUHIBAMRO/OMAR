@@ -28470,3 +28470,12 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   - LS: all six started at 10:57:47 (no wait): 1 makalu90, 2 makalu91, 3 makalu84, 4 makalu92, 5 makalu83, 6 makalu97.
     OMISSION: makalu83 (NB ghost host of 26 Dec) was not excluded in the LS bsub. Watch ls.4100175.5.out; if silent ->
     bkill element 5 and resubmit ls[5] with hname!=makalu83 (Omar's OK; resumable). Noted in LS_PILOT.md.
+* 30 Dec 11:01 cluster time (Omar):
+  - NB_RERUN step 1: units missing 0; elements done 184 of 200, not done 16 [1-10, 12-17] = the 16 old elements whose .out
+    predate the "JOB nb i DONE rc=0" line (all their units present); CORRUPT none; RERUN LIST none; nb[182] no longer
+    incomplete (X957 deeponet_n1000 written by the 4023003 rerun). => NB has ALL units. NEXT: go.sh fetch (excludes *.npz;
+    now also packs the partial ls_runs JSON files, small).
+  - LS after ~3 min: elements 2, 3, 6 at level 16 setup, 4 at level 12, 1 solving (precheck passed on all five; display
+    surface level 12: outside 0, smallest barycentric -1.4e-13). Element 5 (makalu83): .out still EMPTY. The precheck runs
+    without -u, so its lines appear only when it ends: empty can be a slow precheck or the 26 Dec ghost state. Asked for
+    bjobs cpu_used/mem of element 5 and its .err (NB ghosts showed CPU "-", MEM ~0.7 MB).
