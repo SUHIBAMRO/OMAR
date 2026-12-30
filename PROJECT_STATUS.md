@@ -28504,3 +28504,8 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   (md5 11b78991...) still to download/upload.
 * 30 Dec (Omar): OK given for fix 1 install, bkill 4100175[5] and bsub ls[1,5] (LS_PILOT.md "Fix 1", steps 1-5). He runs them
   in the DCV terminal; step 1 (upload + md5 + check) first, install only after CHECK RESULT: OK.
+* 30 Dec 11:59-12:00 cluster time (Omar): ls_fix1 md5 6e0392c2... OK; fix_setup.sh check OK (round_ls + prereg "before fix",
+  ls_solver/ls_compare/ls_job.sh identical); install: both replaced (*.before_fix1 kept), fix test on makalu54: T1 level 4
+  setup 3015 unknowns OK, refined_levels OK, FIX INSTALLED. bkill "4100175[5]" -> being terminated. bsub (both md5 guards
+  passed): job 4100244 = ls[1,5], makalu83 excluded. Expected: 4100175[5] EXIT; 4100244[1] reads back T1 levels 4-16,
+  re-solves 24 (stale) and up with superseded_* files; 4100244[5] starts C5 fresh. Running 4100175[2,3,4,6] unaffected.
