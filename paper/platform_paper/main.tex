@@ -69,8 +69,9 @@ from the prediction does not make it faster (median 0.74 times the speed from ze
 to $7\times10^{-6}$--$2\times10^{-4}$ in 2D, while the operators do not generalise beyond 8--33\% error from 100
 samples when the solution family has seven to eleven parameters. Physics-informed training remains far slower:
 the fastest Kolmogorov-Arnold-informed network was 370 to 42,000 times slower than the finite-element solver at
-every accuracy it reached. The evaluation follows the group standard for neural-operator papers; its status is
-reported item by item, and all 243 pre-registered predictions scored so far are reported with their outcome.
+every accuracy it reached. A pre-registered pilot solved the six 3D bodies with algebraic multigrid at up to 6.9 million
+unknowns; three met the reference criterion, and the GPU direct solver did not fit one million unknowns. The evaluation follows the group standard for neural-operator papers; its status is
+reported item by item, and all 253 pre-registered predictions scored so far are reported with their outcome.
 \end{abstract}
 
 \begin{keyword}
@@ -112,7 +113,8 @@ published solver claims (Section~\ref{sec:res-fem});
 against the optimised solver, on hand-made and randomly drawn classes in 2D and on six 3D bodies
 (Sections~\ref{sec:res-no} and \ref{sec:res-random});
 \item a verification of references and operators against exact manufactured solutions on every platform
-geometry (Section~\ref{sec:res-mms});
+geometry (Section~\ref{sec:res-mms}), and 3D references verified against solutions with up to 6.9 million unknowns
+(Section~\ref{sec:res-ls});
 \item an item-by-item assessment against the group standard (Section~\ref{sec:res-standard});
 \item further studies of physics-informed training, the repair of inverted predictions, a Newton step that
 certifies and corrects a prediction without the reference, coarse training labels and active learning, one operator for many
@@ -120,7 +122,7 @@ geometries, and the prediction of an operator's accuracy before training
 (Sections~\ref{sec:res-ph}--\ref{sec:res-ap}).
 \end{enumerate}
 All predictions were registered with a time stamp before the data of the corresponding study existed; changes
-after a result was seen are labelled post hoc. Of 243 predictions scored so far, 165 were confirmed, 74 refuted
+after a result was seen are labelled post hoc. Of 253 predictions scored so far, 173 were confirmed, 76 refuted
 and 4 are inconclusive (\ref{app:predictions}).
 
 %% ============================================================================================
@@ -891,6 +893,99 @@ reproduced to $2\times10^{-11}$ with 16 instead of 4 load steps.
 (lines), the reference finite-element solution, and the two operators trained on 100 samples.}\label{fig:mms}
 \end{figure}
 
+\subsection{Finite-element references in 3D checked at millions of unknowns}\label{sec:res-ls}
+The six 3D bodies of Section~\ref{sec:res-random} (coded T1 and C2 to C6 in Table~\ref{tab:ls}, not to be confused
+with the 2D classes) were solved on a ladder of levels 4 to 64 (round LS, pilot), one sample each at the large-load
+corner of the parameter space. On the CPU (8 threads), Newton's method used conjugate gradients preconditioned by
+smoothed-aggregation algebraic multigrid with rigid-body modes \cite{vanek1996sa,bell2022pyamg}; after each CPU solve,
+the GPU direct solver of Section~\ref{sec:res-fem} solved the same level, until its first failure on that body, and
+its solution was compared with the CPU one. Each body ran as one job with a memory limit of 154 GB and 20 h of
+solving; a level was not started when its predicted memory exceeded the limit or its predicted time exceeded the time
+left. T1 needed a second job: in the first, level 24 had reused the mesh of level 16 and the ladder had stopped there;
+after a fix (labelled post hoc), levels 24 to 64 were solved in a second job. Nine predictions were registered before
+the pilot was run (only a linear-solver probe of C5 and local timings of C5 at levels 8 and 12 existed), and a tenth, on C4 (below), after a local dry run and a check of C4 at levels 4 to 12 but before
+the cluster run; 8 of 10 were confirmed. Table~\ref{tab:ls} gives the finest level of every body.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Round LS (pilot): finest level solved per body. $d$ is the relative $L^2$ difference between levels $n/2$
+and $n$ at the finest level $n$; ``first pair'' is the first pair of levels $(n/2,n)$ with $d\le10^{-4}$; time is
+the registered CPU Newton time of the finest level, without failed load-step attempts (see text); memory is the peak
+resident memory of the job; Krylov is the largest number of Krylov iterations recorded in a Newton step over the
+ladder; GPU gives the unknowns of the largest level solved by the GPU direct solver.}\label{tab:ls}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Body & Level & Unknowns & $d(n/2,n)$ & First pair & Time (s) & Memory (GB) & Krylov & GPU (unknowns) \\
+\midrule
+T1 plate with hole & 64 & 5,906,940 & $8.28\times10^{-5}$ & 32, 64 & 1,916 & 115.6 & 53 & 333,525 \\
+C2 cube, spherical cavity & 48 & 3,515,910 & $9.97\times10^{-6}$ & 12, 24 & 1,177 & 69.2 & 30 & 476,940 \\
+C3 twisted cuboid & 64 & 6,923,283 & $5.95\times10^{-5}$ & 32, 64 & 5,868 & 119.5 & 41 & 217,119 \\
+C4 hollow sphere & 32 & 5,279,445 & $1.16\times10^{-4}$ & -- & 1,682 & 101.2 & 26 & 730,479 \\
+C5 grooved shaft & 32 & 3,189,639 & $6.11\times10^{-4}$ & -- & 1,679 & 59.8 & 43 & 510,156 \\
+C6 L-bracket & 48 & 3,575,190 & $3.67\times10^{-4}$ & -- & 3,965 & 68.2 & 109 & 549,432 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+Newton's method converged at every level on all six bodies (on C3 from level 12 on and on C6 at level 48 only with
+the load applied in two steps, after a failed attempt in one), and all six were solved with more than one million
+unknowns, up to 6,923,283 (C3, level 64), with 17.3--19.7 kB of host memory per unknown at the finest level. The
+platform criterion $d(n/2,n)\le10^{-4}$ was met by T1, C2 and C3; C2 met it already for levels 12 and 24. Contrary to
+the prediction, C4 ended at $1.16\times10^{-4}$ at level 32, because level 48 would have needed an estimated 397 GB;
+C5 and C6, whose meshes are graded toward singular edges (as is that of C3), ended at $6.11\times10^{-4}$ and $3.67\times10^{-4}$, as
+predicted for C6. As shown in Figure~\ref{fig:ls-conv}, the differences decrease steadily over the ladder. For C4,
+whose radial exact solution is known, $d(n/2,n)$ was 1.11--1.13 times the exact error of level $n/2$ for all five
+pairs of levels, up to levels 16 and 32 (730,479 and 5,279,445 unknowns); the two coarsest pairs were known when
+this prediction was registered. The criterion therefore measures the error of the coarser level and not only the
+change between levels. Multigrid remained effective on five bodies, with at most 53 Krylov iterations recorded in a
+Newton step. When conjugate gradients failed their residual check, the solve was repeated with GMRES and only the
+GMRES iterations were recorded; this happened once on C3 (level 8) and at least once at every level of C6, where the
+count reached 109 at level 48, above the predicted bound of 100.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/ls_convergence.pdf}
+\caption{Round LS (pilot): relative $L^2$ difference $d(n/2,n)$ (left) and between consecutive levels (centre)
+against the unknowns of the finer level; right, for C4, $d(n,2n)$ and the exact error of level $n$.}\label{fig:ls-conv}
+\end{figure}
+
+The GPU solutions agreed with the CPU ones to $10^{-6}$ at all 33 levels where the GPU solver finished, but no level
+with one million unknowns fitted on the 40--48 GB GPUs, in line with the prediction that fewer than three bodies would
+fit one: the largest GPU solve had 730,479 unknowns (C4), memory ran out at 0.77 to 2.3 million unknowns on five
+bodies, and on C3 the GPU solver did not converge at level 24. Figure~\ref{fig:ls-time} gives the solve times. The
+registered fit of the CPU Newton time over all levels with at least $10^5$ unknowns gives $t\propto N^{0.86}$, within
+the predicted bound of $N^{1.3}$. The registered time leaves out load-step attempts that failed before the successful
+one, which were not timed; charging them with all the wall-clock time not otherwise accounted for at those levels (at
+most 708 s on C3 at level 64 and 5,229 s on C6 at level 48) gives at most $N^{0.89}$. The exponent is also biased
+low, a finding made after the score (post hoc): in the first 7 to 42 minutes of each job the Krylov phase on the
+CPU took longer per recorded iteration and unknown as the level grew, up to 6.3--21.8\,$\mu$s, and then dropped to
+0.84--1.7\,$\mu$s at the next level and every later one. The 15 levels before this drop whose rate exceeded
+1.69\,$\mu$s, the highest rate measured from the drop on (on any body), are called slowed below. The GPU solve of each level ran after its CPU solve, and
+nvidia-smi recorded 0\% utilisation of the job's GPU throughout all 15 slowed CPU solves; that every slowed level was
+also solved on the GPU follows from their being the early levels of each job. The cause has not been identified.
+Leaving out the slowed levels gives $N^{1.19}$ (at most $N^{1.24}$ with the failed attempts), still within the bound.
+For the same reason the measured ratios of CPU to GPU time at the slowed levels, up to 90, overstate the advantage of
+the GPU; at the only two GPU levels after the drop (C4 and C5 at level 16, also the only levels with a GPU solve
+and at least $10^5$ unknowns that were not slowed), Newton with the GPU direct solver was 12.3 times (C4,
+730,479 unknowns, A100 PCIe 40 GB) and 4.3 times (C5, 510,156 unknowns, A40) faster than Newton with multigrid on 8
+CPU threads.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/ls_time.pdf}
+\caption{Round LS (pilot): Newton solve time on the CPU (multigrid, filled) and on the GPU (direct, open) against the
+unknowns; grey rings mark the slowed CPU levels, and vertical bars the upper bound with failed load-step attempts.}\label{fig:ls-time}
+\end{figure}
+
+The pilot thus fixes references for T1, C2 and C3. As in Section~\ref{sec:pilot}, the coarser level of the first pair
+that meets the criterion is accepted (70,335 to 1,132,095 unknowns), its error estimated against the finer level
+(0.48 to 6.9 million unknowns); unlike there, the criterion was evaluated on one sample per body, not as the maximum
+over ten parameter points. C4 would most likely need one more level, beyond the memory allowed per job; C5 and C6, whose
+differences fell by factors of 1.6 to 2.6 per level, would need at least two more at the largest of these factors, the next alone an estimated 232 and
+180 GB, or another kind of refinement. Operators trained at this scale remain future work.
+
 \subsection{Assessment against the group standard}\label{sec:res-standard}
 Table~\ref{tab:v4} reports the status of the 14 items of the minimum bar, checked automatically from the stored
 results. Round V4 closed most of the open items with 72 models (DeepONet and Transolver-FiLM, $L^2$ and $H^1$ loss,
@@ -1473,7 +1568,8 @@ predictions were refuted and are reported.
 \paragraph{Limitations} The 2D classes are plane strain with one load type per class; operators are trained per
 class, except the pooled operators of rounds GG and GGH; the 3D references reach 0.4--2.8\% in $H^1$; the coarsest level of the manufactured families still shows
 isolated convergence to another equilibrium; Mooney-Rivlin and Arruda-Boyce classes at large loads often fail the
-reference criterion. Problems with millions of unknowns are the next step \pending{large-scale study}.
+reference criterion. At millions of unknowns only three of the six 3D bodies met the reference criterion within the
+memory allowed per job, and no operator has been trained at that scale (Section~\ref{sec:res-ls}).
 
 \section{Conclusions}\label{sec:conclusions}
 An autonomous agent was built that generates classes of finite-strain hyperelastic problems from a geometric
@@ -1491,11 +1587,11 @@ estimates the error of a prediction without the reference (within a factor of 2 
 corrects it, but at matched accuracy it is cheaper than a coarse finite-element solve in only 30\% of the cases.
 Ten times the training data made the per-class operators about five times more accurate in all 400 classes, but
 raised their break-even about ten times, to a median of 909,293 queries. Fourth, pre-registration
-changes what is reported: 74 of 243 predictions were refuted, and each is reported with its outcome.
+changes what is reported: 76 of 253 predictions were refuted, and each is reported with its outcome.
 
 The contribution is therefore a reproducible procedure, not a single benchmark: classes, references, solver and
-operators are produced, verified and costed by one loop that keeps and reports its whole record. Future work should address problems
-with millions of unknowns, operators that are not tied to their training mesh, and classes with several load types
+operators are produced, verified and costed by one loop that keeps and reports its whole record. Future work should train operators
+on the references with millions of unknowns, address operators that are not tied to their training mesh, and classes with several load types
 and 3D geometries in the memory.
 
 \section*{Data availability}
@@ -1505,7 +1601,7 @@ repository; the finite-element data are packed for public release \pending{repos
 \appendix
 \section{Pre-registered predictions}\label{app:predictions}
 \setcounter{table}{0}\renewcommand{\theHtable}{app\thetable}
-Table~\ref{tab:pred} summarises the 243 predictions scored so far by study; the full list with the registration
+Table~\ref{tab:pred} summarises the 253 predictions scored so far by study; the full list with the registration
 times is in the supplementary material.
 
 \begin{table}[h]
@@ -1561,8 +1657,9 @@ Active learning at equal cost (round AL2) & 5 & 2 & 3 & 0 \\
 One operator for many geometries (round GG) & 5 & 3 & 2 & 0 \\
 A gradient term in the pooled loss (round GGH) & 5 & 4 & 1 & 0 \\
 Accuracy predicted before training (round AP) & 5 & 2 & 3 & 0 \\
+Large-scale pilot in 3D (round LS) & 10 & 8 & 2 & 0 \\
 \midrule
-Total & 243 & 165 & 74 & 4 \\
+Total & 253 & 173 & 76 & 4 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -1631,6 +1728,12 @@ control, in: International Conference on Learning Representations (ICLR), 2024.
 
 \bibitem{gustafsson2020skfem} T.~Gustafsson, G.~D.~McBain, scikit-fem: a Python package for finite element
 assembly, Journal of Open Source Software 5 (2020) 2369.
+
+\bibitem{vanek1996sa} P.~Van\v{e}k, J.~Mandel, M.~Brezina, Algebraic multigrid by smoothed aggregation for second
+and fourth order elliptic problems, Computing 56 (1996) 179--196.
+
+\bibitem{bell2022pyamg} N.~Bell, L.~N.~Olson, J.~Schroder, B.~Southworth, PyAMG: algebraic multigrid solvers in
+Python, Journal of Open Source Software 7 (2022) 4142.
 
 \bibitem{escobar2003untangling} J.~M.~Escobar, E.~Rodr\'{\i}guez, R.~Montenegro, G.~Montero, J.~M.~Gonz\'alez-Yuste,
 Simultaneous untangling and smoothing of tetrahedral meshes, Computer Methods in Applied Mechanics and Engineering 192

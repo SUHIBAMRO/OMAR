@@ -1,0 +1,11 @@
+id,hypothesis,predicted,observed,outcome
+LSP1,Newton-AMG converges on all six bodies at every level attempted,true,true,confirmed
+LSP2,no Newton step needs more than 100 CG iterations (AMG stays effective),true,false,refuted
+LSP3,"at least four of the six bodies are solved at >= 1,000,000 unknowns",true,true,confirmed
+LSP4,"the GPU direct solve fits and agrees at >= 1,000,000 unknowns for at least three bodies",false,false,confirmed
+LSP5,every GPU solution that finishes agrees with the CPU one to 1e-6,true,true,confirmed
+LSP6,"C2 and C4 (no singular edges) reach d(n/2, n) <= 1e-4 within the ladder",true,false,refuted
+LSP7,"C6 (clamped bolt hole, graded singular edges) does NOT reach d(n/2, n) <= 1e-4 within the ladder",true,true,confirmed
+LSP8,"the CPU Newton time grows at most like N^1.3 (least-squares exponent over the levels with >= 100,000 unknowns, pooled over bodies)",true,true,confirmed
+LSP9,peak memory at the largest level of each body is at most 30 kB per unknown,true,true,confirmed
+LSP10,"for C4, at every level n of the ladder for which both exist, d(n/2, n) lies within a factor 2 of the exact relative L2 error of level n/2",true,true,confirmed

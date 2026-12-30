@@ -6,6 +6,10 @@
   nb_predictions.csv         round NB: the 11 pre-registered predictions, prediction and verdict (nb_score.json)
   nb_memory.csv              round NB: the memory's choice of mesh level on 4,082 new classes, miss rate and extra cost per
                              quantity, target and agent (knowledge_experiment_nb.json)
+  ls_bodies.csv              round LS pilot (31 Dec): finest level of each 3D body, its unknowns, d(n/2, n), first pair of
+                             levels that passes 1e-4, registered CPU Newton time (without failed load-step attempts), peak
+                             memory (SI GB), largest Krylov count of a Newton step, largest GPU solve (ls_pilot_score.json)
+  ls_predictions.csv         round LS pilot: the 10 pre-registered predictions, prediction and verdict (ls_pilot_score.json)
 
     python -m omar_pfem.verification_agent.dashboard_data      -> writes verification_agent/dashboard/*.csv; each file
                                                                   is written only after its own checks pass
@@ -19,8 +23,10 @@ Checks (the script stops at the first one that fails):
     mean cost regret of two) and the abstract's "4.9% of 48,984 decisions on 4,082 further verified classes";
   - against the stored files: the memory's overall misses against nb_score.json (NBK2, NBK4, NBK5), and its overall
     misses, mean extra cost and feasible count against the summary stored in knowledge_experiment_nb.json;
-  - pinned at their 30 Dec values, typed in this file: the totals 243/165/74/4 (also written in the report and the
-    email draft, which this script does not read), the 23 upper bounds at 100 samples and the median growth 9.9 of the
+  - round LS: every row of ls_bodies.csv against the paper's Table tab:ls (formatted as written there), and the counts of
+    ls_predictions.csv against the paper's Appendix A row of round LS;
+  - pinned at their 31 Dec values, typed in this file: the totals 253/173/76/4 (also written in the report and the
+    email draft, which this script does not read; 243/165/74/4 until round LS was scored), the 23 upper bounds at 100 samples and the median growth 9.9 of the
     break-even (written in none of the paper, report or email draft), 2,412 misses, 22,624 feasible decisions, and
     10 of 11 predictions confirmed.
 """
@@ -73,8 +79,9 @@ def predictions_by_study():
     sums = [sum(r[i] for r in rows) for i in range(3, 7)]
     assert sums == [int(t) for t in tot], (sums, tot)
     assert all(r[3] == r[4] + r[5] + r[6] for r in rows)
-    # pinned: the totals of 30 Dec, as written in the report and the email draft (typed here; the paper's row is read above)
-    assert sums == [243, 165, 74, 4], sums
+    # pinned: the totals of 31 Dec (round LS added), as written in the report and the email draft (typed here; the
+    # paper's row is read above)
+    assert sums == [253, 173, 76, 4], sums
     _write("predictions_by_study.csv", ["order", "study", "round", "predictions", "confirmed", "refuted", "inconclusive"], rows)
     return rows
 
@@ -187,10 +194,50 @@ def nb_memory():
                              "mean_extra_cost"], out)
 
 
+LS_NAME = {"T1_plate_hole_tension": "T1 plate with hole", "C2_cube_spherical_cavity": "C2 cube, spherical cavity",
+           "C3_twisted_cuboid": "C3 twisted cuboid", "C4_hollow_sphere_pressure": "C4 hollow sphere",
+           "C5_grooved_shaft": "C5 grooved shaft", "C6_L_bracket_bolt": "C6 L-bracket"}
+
+
+def ls():
+    S = json.load(open(os.path.join(HERE, "ls_pilot_score.json")))
+    P, H = S["per_body"], S["hypotheses"]
+    tex = " ".join(open(PAPER).read().split())
+    rows = []
+    for b, name in LS_NAME.items():
+        p = P[b]
+        d = dict((l, v) for l, v in p["criterion"])[p["levels"][-1]]
+        first = next((l for l, v in p["criterion"] if v <= 1e-4), None)
+        gpu = max(n for n, a in zip(p["n_dof"], p["gpu_agree"]) if a)
+        mem = p["peak_rss_GB"][-1] * 1.024          # round_ls counts 1 GB as 1e6 KiB (ru_maxrss / 1e6): SI here
+        rows.append([name, p["levels"][-1], p["n_dof"][-1], f"{d:.3g}", f"{first // 2}, {first}" if first else "",
+                     round(p["cpu_s"][-1]), f"{mem:.1f}", max(p["max_cg"]), gpu])
+        # the same row as the paper's Table tab:ls prints it
+        m, e = f"{d:.2e}".split("e")
+        row = (f"{name} & {p['levels'][-1]} & {p['n_dof'][-1]:,} & ${m}\\times10^{{{int(e)}}}$ & "
+               f"{f'{first // 2}, {first}' if first else '--'} & {p['cpu_s'][-1]:,.0f} & {mem:.1f} & {max(p['max_cg'])} & {gpu:,} \\\\")
+        assert row in tex, "row not in the paper's Table tab:ls: " + row
+    R = json.load(open(os.path.join(HERE, "ls_pilot_preregistration.json")))           # the statements as registered
+    st_ = {k: v["statement"] for k, v in R["hypotheses_and_predictions"].items()}
+    for a_ in R["amendments"]:
+        st_.update({k: v["statement"] for k, v in a_.get("new_hypothesis", {}).items()})
+    assert set(st_) == set(H), (sorted(st_), sorted(H))
+    T = [[h.split("_")[0], st_[h], str(v["prediction"]).lower(), str(v["verdict"] == "TRUE").lower(),
+          "confirmed" if v["prediction_confirmed"] else "refuted"] for h, v in H.items()]
+    n, c = len(T), sum(r[4] == "confirmed" for r in T)
+    assert all(v["verdict"] in ("TRUE", "FALSE") for v in H.values())
+    a = _paper(r"Large-scale pilot in 3D \(round LS\) & (\d+) & (\d+) & (\d+) & (\d+) \\\\")
+    assert [int(x) for x in a] == [n, c, n - c, 0], (a, n, c)
+    _write("ls_bodies.csv", ["body", "finest_level", "unknowns", "d_half_finest", "first_pair_passing", "cpu_newton_s",
+                             "peak_memory_GB", "max_krylov_iterations", "largest_gpu_solve_unknowns"], rows)
+    _write("ls_predictions.csv", ["id", "hypothesis", "predicted", "observed", "outcome"], T)
+
+
 def main():
     predictions_by_study()
     nb()
     nb_memory()
+    ls()
 
 
 if __name__ == "__main__":

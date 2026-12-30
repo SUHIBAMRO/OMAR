@@ -259,14 +259,51 @@
     </figure>
   </section>
 
-  <section id="next" class="va-card" data-read lang="en">
-    <h2 class="va-h2">Running now</h2>
-    <p>Round LS, a pilot towards millions of unknowns: six 3D bodies solved on finer and finer meshes on CPU and GPU, to measure time, memory and accuracy before the large study is pre-registered. Its results are expected on 31 December and will be added here.</p>
+  <section id="ls" class="va-card">
+    <h2 class="va-h2">3D finite-element references checked at millions of unknowns (round LS pilot)</h2>
+    <p class="va-lede" data-read lang="en">Six 3D bodies were solved on finer and finer meshes: on the CPU with Newton's method and algebraic multigrid, and on the GPU with a direct solver until it ran out of memory or did not converge. The finest mesh of every body has more than one million unknowns. The reference criterion, a relative difference of at most 1e-4 between a mesh and the mesh with half its element size, was met by <b data-draw="ls-pass" data-source="ls_sum" data-field="passing">—</b> of the <b data-draw="ls-bodies" data-source="ls_sum" data-field="bodies">—</b> bodies, and <b data-draw="ls-conf" data-source="ls_sum" data-field="confirmed">—</b> of the <b data-draw="ls-npred" data-source="ls_sum" data-field="predictions">—</b> predictions were confirmed.</p>
+    <figure class="va-figure">
+      <img src="/_blob/ba8d39ebc521a93469189a6f28cb3b2a" alt="Relative L2 difference between levels n/2 and n, and between consecutive levels, against the unknowns of the finer level for the six bodies; and for the hollow sphere the estimate against the exact error.">
+      <figcaption>Left: relative L2 difference between mesh levels n and n/2 (element size about L/n), against the unknowns of the finer mesh; the dashed line is the criterion 1e-4. Centre: the same between consecutive meshes. Right: for the hollow sphere, whose exact solution is known, the difference follows the true error of the coarser mesh.</figcaption>
+    </figure>
+    <div class="va-tablewrap" data-embeddable>
+      <table class="va-table" data-source="ls_bodies" data-row-key="body">
+        <thead><tr>
+          <th data-field="body">Body</th>
+          <th data-field="finest_level" class="va-num">Finest level</th>
+          <th data-field="unknowns" class="va-num">Unknowns</th>
+          <th data-field="d_half_finest" class="va-num">Difference to level n/2</th>
+          <th data-field="first_pair_passing" class="va-num">First pair that passes</th>
+          <th data-field="cpu_newton_s" class="va-num">CPU time (s)</th>
+          <th data-field="peak_memory_GB" class="va-num">Memory (GB)</th>
+          <th data-field="max_krylov_iterations" class="va-num">Most Krylov iterations</th>
+          <th data-field="largest_gpu_solve_unknowns" class="va-num">Largest GPU solve</th>
+        </tr></thead>
+        <tbody data-draw="lsb-rows"></tbody>
+      </table>
+    </div>
+    <p class="va-small va-muted">The first pair that passes names two meshes: the coarser one is accepted as the reference, and its error is estimated against the finer one. A dash means that no pair met the criterion within the memory allowed per job. The CPU time leaves out attempts that failed before the load was split into two steps (the twisted cuboid from level 12 on, the L-bracket at level 48); they were not timed, and the wall clock allows at most 708 s and 5,229 s for them at the finest levels. Most Krylov iterations counts conjugate-gradient steps, or GMRES steps where conjugate gradients failed, which happened on the L-bracket at every level and once on the twisted cuboid (level 8). The GPU direct solver agreed with the CPU solution wherever it finished, but no GPU solve reached one million unknowns: memory ran out at 0.77 to 2.3 million unknowns on five bodies, and on the twisted cuboid the GPU solver did not converge at level 24. A finding made after the score: early in every job the CPU solver was several times slower per iteration and unknown than later, while the GPU was idle, for a reason not yet identified, so GPU speed-ups measured at those meshes are overstated; the paper gives the time exponent with and without those meshes.</p>
+    <div id="ls-preds" data-embeddable style="margin-top: var(--cds-gap-lg)">
+      <h3 class="va-h3">The 10 predictions of round LS</h3>
+      <div class="va-tablewrap">
+        <table class="va-table" data-source="ls_predictions" data-row-key="id">
+          <thead><tr>
+            <th data-field="id">Id</th>
+            <th data-field="hypothesis">Hypothesis</th>
+            <th data-field="predicted">Predicted</th>
+            <th data-field="observed">Observed</th>
+            <th data-field="outcome">Outcome</th>
+          </tr></thead>
+          <tbody data-draw="lsp-rows"></tbody>
+        </table>
+      </div>
+      <p class="va-small va-muted">Next: the levels found here fix the size of the large 3D data set, which is pre-registered before it is generated.</p>
+    </div>
   </section>
 
   <details id="about">
     <summary>Where these numbers come from</summary>
-    <p class="va-small va-muted">The five data files are written by the script dashboard_data.py in the project repository from the stored score files. The table of predictions by study is the paper's Appendix A, whose every row is checked against the score files by the paper's audit script; dashboard_data.py checks that the rows add up to the paper's Total row. The round NB files come from the round's score file and its stored memory experiment. For them, dashboard_data.py reads these numbers from the paper and stops if a file gives a different value, rounded as in the paper: the medians of the learning curves that the paper states (DeepONet in L2 at all four sizes and in H1 at 100 and 1,000 samples, Transolver-FiLM in L2 at 100 and 1,000 samples and in H1 at 1,000), the numbers of classes, Transolver-FiLM's training and generation times, the two median break-evens (also where the abstract and the conclusions repeat them), the number of classes where the computed break-even grew, the number of upper bounds with 1,000 samples, and the paper's table of missed decisions for round NB (the share missed by each agent and the mean extra cost of two of them, and the abstract's share missed by the improved memory). The overall misses are also checked against the values stored with the round. The other values are taken from the stored files as they are: the other points of the learning curves, the 12 cells of the memory chart, each class's break-even and the 11 predictions. Two numbers are not written in the paper, the report or the email draft, and the script holds them at their values of 30 December: the number of upper bounds with 100 samples and the median growth of the break-even.</p>
+    <p class="va-small va-muted">The seven data files are written by the script dashboard_data.py in the project repository from the stored score files. The table of predictions by study is the paper's Appendix A, whose every row is checked against the score files by the paper's audit script; dashboard_data.py checks that the rows add up to the paper's Total row. The round NB files come from the round's score file and its stored memory experiment. For them, dashboard_data.py reads these numbers from the paper and stops if a file gives a different value, rounded as in the paper: the medians of the learning curves that the paper states (DeepONet in L2 at all four sizes and in H1 at 100 and 1,000 samples, Transolver-FiLM in L2 at 100 and 1,000 samples and in H1 at 1,000), the numbers of classes, Transolver-FiLM's training and generation times, the two median break-evens (also where the abstract and the conclusions repeat them), the number of classes where the computed break-even grew, the number of upper bounds with 1,000 samples, and the paper's table of missed decisions for round NB (the share missed by each agent and the mean extra cost of two of them, and the abstract's share missed by the improved memory). The overall misses are also checked against the values stored with the round. The other values are taken from the stored files as they are: the other points of the learning curves, the 12 cells of the memory chart, each class's break-even and the 11 predictions. Two numbers are not written in the paper, the report or the email draft, and the script holds them at their values of 30 December: the number of upper bounds with 100 samples and the median growth of the break-even. The two round LS files come from the round's score file and its pre-registration; every row of the table of bodies is checked against the paper's table of round LS, and the number of confirmed predictions against the paper's Appendix A.</p>
   </details>
 </div>
 
@@ -422,6 +459,46 @@
       const tr = document.createElement('tr');
       for (const [k, num] of [['study'], ['predictions', 1], ['confirmed', 1], ['refuted', 1], ['inconclusive', 1]]) {
         const td = document.createElement('td'); td.textContent = r[k]; if (num) td.className = 'va-num'; tr.appendChild(td);
+      }
+      tb.appendChild(tr);
+    }
+  });
+
+  dash.calc('ls_sum', {
+    title: 'Round LS summary',
+    description: 'Counts over the six bodies and the ten predictions of the round LS pilot.',
+    inputs: ['ls_bodies', 'ls_predictions'],
+    fn: (bodies, preds) => [{
+      bodies: bodies.length,
+      passing: bodies.filter((r) => r.first_pair_passing !== '' && r.first_pair_passing != null).length,
+      predictions: preds.length,
+      confirmed: preds.filter((r) => r.outcome === 'confirmed').length
+    }]
+  });
+  vaText('ls-pass', 'ls_sum', 'passing', I); vaText('ls-bodies', 'ls_sum', 'bodies', I);
+  vaText('ls-conf', 'ls_sum', 'confirmed', I); vaText('ls-npred', 'ls_sum', 'predictions', I);
+
+  dash.draw('lsb-rows', (tb) => {
+    const s = dash.data('ls_bodies');
+    tb.replaceChildren();
+    if (s.status === 'error') { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 9; vaFailed(td, 'the round LS results'); tr.appendChild(td); tb.appendChild(tr); return; }
+    if (s.status !== 'ok') return;
+    const sci = (v) => { const [m, e] = (+v).toExponential(2).split('e'); return `${m}e${+e}`; };
+    vaRows(tb, s.data.map((r) => [r.body, r.finest_level, I(+r.unknowns), sci(r.d_half_finest),
+      r.first_pair_passing === '' || r.first_pair_passing == null ? '–' : r.first_pair_passing,
+      I(+r.cpu_newton_s), vaFmt.one(+r.peak_memory_GB), r.max_krylov_iterations, I(+r.largest_gpu_solve_unknowns)]), [1, 2, 3, 4, 5, 6, 7, 8]);
+  });
+
+  dash.draw('lsp-rows', (tb) => {
+    const s = dash.data('ls_predictions');
+    tb.replaceChildren();
+    if (s.status !== 'ok') return;
+    for (const r of s.data) {
+      const tr = document.createElement('tr');
+      for (const k of ['id', 'hypothesis', 'predicted', 'observed', 'outcome']) {
+        const td = document.createElement('td'); td.textContent = r[k];
+        if (k === 'outcome') td.style.color = r[k] === 'confirmed' ? 'var(--color-ok)' : 'var(--color-bad)';
+        tr.appendChild(td);
       }
       tb.appendChild(tr);
     }

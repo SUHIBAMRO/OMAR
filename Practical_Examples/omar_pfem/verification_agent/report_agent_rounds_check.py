@@ -1,4 +1,4 @@
-"""Check of every number in the report section "Checks of the agent's own methods" (26 Dec 2026; LP and BSA 27 Dec; NC, QC, TS 27 Dec; MF 27 Dec; AL, GG 27 Dec; AL2 28 Dec).
+"""Check of every number in the report section "Checks of the agent's own methods" (26 Dec 2026; LP and BSA 27 Dec; NC, QC, TS 27 Dec; MF 27 Dec; AL, GG 27 Dec; AL2 28 Dec; VB, AP, GGH, NB 29-30 Dec; the LS pilot in Section 6, 30 Dec).
 
 The report (Claude Doc for Professor Rabczuk, Section 4, the summary bullet and the predictions table) prints the
 numbers below. Each is recomputed here from the stored score and result files and compared with the printed value
@@ -596,9 +596,171 @@ def nb_claims(reg0, conf0, ref0):
                     ("NB4_film_breakeven_grows", 1), ("NB5_film_vs_deeponet_H1", 1), ("NB6_film_L2_1e-3", 0)):
         add(f"NB table {k} confirmed (1) / refuted (0)", want, int(bool(H[k]["prediction_confirmed"])))
     add("NB memory predictions confirmed (open point)", 5, sum(bool(v["prediction_confirmed"]) for k, v in S["hypotheses"].items() if k.startswith("NBK")))
-    add("report total registered", 243, reg0 + len(H))
-    add("report total confirmed", 165, conf0 + nconf)
-    add("report total refuted", 74, ref0 + sum(v["verdict"] != "INCONCLUSIVE" and not v["prediction_confirmed"] for v in H.values()))
+    # the report totals after NB (243/165/74) are no longer printed: the LS pilot follows (ls_claims)
+    out += ls_claims(reg0 + len(H), conf0 + nconf,
+                     ref0 + sum(v["verdict"] != "INCONCLUSIVE" and not v["prediction_confirmed"] for v in H.values()))
+    return out
+
+
+def ls_claims(reg0, conf0, ref0):
+    """30 Dec 2026 (UTC; fourth portal fetch): round LS pilot (Section 6 paragraphs, table, Figures 24-25, summary
+    bullet, the 10 rows of the predictions table, Section 7 totals, Section 8). reg0/conf0/ref0 = report totals before
+    LSP1-LSP10 (243/165/74). Memory in SI gigabytes (round_ls stores ru_maxrss KiB / 1e6)."""
+    import glob
+    from omar_pfem.verification_agent import round_ls_figures as F
+    out = []
+    def add(claim, printed, computed, nd=None):
+        ok = round(computed, nd) == printed if nd is not None else computed == printed
+        out.append({"claim": claim, "printed": printed, "computed": float(computed), "ok": bool(ok)})
+    sci = lambda x: float(f"{x:.2e}")
+    S = J("ls_pilot_score.json"); H = S["hypotheses"]; P = S["per_body"]; B = F.ORDER; K = F.KIB_GB
+    R = {b: F.rows(b) for b in B}
+    for b in B:
+        assert [r["n_dof"] for r in R[b]] == P[b]["n_dof"], ("rows and score disagree", b)
+    # Table: finest level per body
+    table = {"T1_plate_hole_tension": (64, 5906940, 8.28e-5, 32, 1916, 115.6, 53, 333525),
+             "C2_cube_spherical_cavity": (48, 3515910, 9.97e-6, 12, 1177, 69.2, 30, 476940),
+             "C3_twisted_cuboid": (64, 6923283, 5.95e-5, 32, 5868, 119.5, 41, 217119),
+             "C4_hollow_sphere_pressure": (32, 5279445, 1.16e-4, None, 1682, 101.2, 26, 730479),
+             "C5_grooved_shaft": (32, 3189639, 6.11e-4, None, 1679, 59.8, 43, 510156),
+             "C6_L_bracket_bolt": (48, 3575190, 3.67e-4, None, 3965, 68.2, 109, 549432)}
+    first = {b: next((l // 2 for l, d in P[b]["criterion"] if d <= 1e-4), None) for b in B}
+    for b, (lv, nd, d, fp, t, m, k, g) in table.items():
+        p, c = P[b], b[:2]
+        add(f"LS table {c} finest level", lv, p["levels"][-1]); add(f"LS table {c} unknowns", nd, p["n_dof"][-1])
+        add(f"LS table {c} d(n/2, n) at the finest level", d, sci(dict(p["criterion"])[p["levels"][-1]]))
+        add(f"LS table {c} first pair, coarser level (0 = none)", fp or 0, first[b] or 0)
+        add(f"LS table {c} CPU Newton time (s)", t, p["cpu_s"][-1], 0); add(f"LS table {c} memory (GB, SI)", m, p["peak_rss_GB"][-1] * K, 1)
+        add(f"LS table {c} Krylov (max over the ladder)", k, max(p["max_cg"]))
+        add(f"LS table {c} largest agreeing GPU solve", g, max(n for n, a in zip(p["n_dof"], p["gpu_agree"]) if a))
+    # Section 6 paragraphs
+    add("LS bodies above one million unknowns", 6, sum(P[b]["n_dof"][-1] >= 1e6 for b in B))
+    add("LS largest solve (unknowns)", 6923283, max(P[b]["n_dof"][-1] for b in B))
+    add("LS largest solve (million, intro, summary)", 6.9, max(P[b]["n_dof"][-1] for b in B) / 1e6, 1)
+    kb = [v * K for v in S["kB_per_unknown"].values()]
+    add("LS memory per unknown, min (kB)", 17.3, min(kb), 1); add("LS memory per unknown, max (kB)", 19.7, max(kb), 1)
+    add("LSP9 outcome, at most (kB)", 19.7, H["LSP9_memory"]["value"] * K, 1)
+    passing = [b for b in B if first[b]]
+    add("LS bodies meeting the criterion (T1, C2, C3)", 3, len(passing))
+    add("LS passing bodies are T1, C2, C3 (1 = yes)", 1, int([b[:2] for b in passing] == ["T1", "C2", "C3"]))
+    add("LS C2 first pair coarser level", 12, first["C2_cube_spherical_cavity"])
+    stop = {b: json.load(open(f)) for b in B for f in glob.glob(os.path.join(F.RUN, b, "stop_*.json"))
+            if int(json.load(open(f))["level"]) > P[b]["levels"][-1]}
+    add("LS C4 next level", 48, int(stop["C4_hollow_sphere_pressure"]["level"]))
+    add("LS C4 next level memory estimate (GB, SI)", 397, stop["C4_hollow_sphere_pressure"]["mem_pred_GB"] * K, 0)
+    add("LS C5 next level memory estimate (GB, SI)", 232, stop["C5_grooved_shaft"]["mem_pred_GB"] * K, 0)
+    add("LS C6 next level memory estimate (GB, SI)", 180, stop["C6_L_bracket_bolt"]["mem_pred_GB"] * K, 0)
+    q = S["c4_d_over_exact"]
+    add("LS C4 d / exact, min", 1.11, min(x for _, x in q), 2); add("LS C4 d / exact, max", 1.13, max(x for _, x in q), 2)
+    add("LS C4 pairs compared", 5, len(q)); add("LS C4 finest pair, finer level", 32, q[-1][0])
+    c4 = P["C4_hollow_sphere_pressure"]
+    add("LS C4 level 32 unknowns (million)", 5.3, dict(zip(c4["levels"], c4["n_dof"]))[32] / 1e6, 1)
+    nd = lambda b, l: P[b]["n_dof"][P[b]["levels"].index(l)]
+    coarse = [nd(b, first[b]) for b in passing]; fine = [nd(b, 2 * first[b]) for b in passing]
+    add("LS reference (coarser level), min unknowns", 70335, min(coarse)); add("LS reference (coarser level), max unknowns", 1132095, max(coarse))
+    add("LS finer level, min (million)", 0.48, min(fine) / 1e6, 2); add("LS finer level, max (million)", 6.9, max(fine) / 1e6, 1)
+    cg = {b: max(P[b]["max_cg"]) for b in B}
+    add("LS Krylov max on the five bodies other than C6", 53, max(v for b, v in cg.items() if b != "C6_L_bracket_bolt"))
+    add("LS Krylov max on C6 = LSP2 outcome", 109, cg["C6_L_bracket_bolt"])
+    c6 = P["C6_L_bracket_bolt"]
+    add("LS C6 level of the Krylov maximum", 48, c6["levels"][c6["max_cg"].index(cg["C6_L_bracket_bolt"])])
+    fb = {b: [(r["level"], r["cpu"].get("gmres_fallbacks", 0)) for r in R[b] if r["cpu"].get("gmres_fallbacks", 0)] for b in B}
+    add("LS GMRES fallbacks only on C3 (level 8, once) and every C6 level (1 = yes)", 1,
+        int({b for b, v in fb.items() if v} == {"C3_twisted_cuboid", "C6_L_bracket_bolt"} and fb["C3_twisted_cuboid"] == [(8, 1)]
+            and [l for l, _ in fb["C6_L_bracket_bolt"]] == c6["levels"]))
+    ok = [r for b in B for r in R[b] if r.get("gpu", {}).get("agree")]
+    add("LS GPU levels agreeing (= LSP5 33 of 33)", 33, len(ok))
+    add("LSP5 value is 33/33 (1 = yes)", 1, int(H["LSP5_gpu_agrees"]["value"] == "33/33"))
+    add("LS largest agreeing GPU solve", 730479, max(r["n_dof"] for r in ok))
+    fails = [r for b in B for r in R[b] if r.get("gpu", {}).get("failed")]
+    oom = [r for r in fails if "ALLOC_FAILED" in r["gpu"]["failed"] or "out of memory" in r["gpu"]["failed"]]
+    nc = [(r["body"], r["level"]) for r in fails if "no convergence" in r["gpu"]["failed"]]
+    add("LS GPU out of memory, min (million)", 0.77, min(r["n_dof"] for r in oom) / 1e6, 2)
+    add("LS GPU out of memory, max (million)", 2.3, max(r["n_dof"] for r in oom) / 1e6, 1)
+    add("LS GPU out of memory, bodies", 5, len({r["body"] for r in oom}))
+    add("LS GPU no convergence only C3 level 24 (1 = yes)", 1, int(len(nc) == 1 and nc[0][0].startswith("C3") and nc[0][1] == 24 and len(oom) + len(nc) == len(fails)))
+    add("LS GPU bodies at >= 1e6 unknowns (LSP4 outcome)", 0, H["LSP4_gpu_million"]["value"])
+    add("LS CPU time exponent (registered)", 0.86, H["LSP8_time_exponent"]["value"], 2)
+    xs = [r["n_dof"] for b in B for r in R[b]]; ys = [r["cpu"]["newton_s"] for b in B for r in R[b]]
+    add("LS CPU time exponent recomputed = registered (1 = yes)", 1, int(abs(F._fit(xs, ys) - H["LSP8_time_exponent"]["value"]) < 1e-12))
+    un = {(b, R[b][i]["level"]): F._untimed_s(R[b], i) for b in B for i in range(len(R[b]))}
+    add("LS untimed attempts, C3 level 64 (s)", 708, un[("C3_twisted_cuboid", 64)], 0)
+    add("LS untimed attempts, C6 level 48 (s)", 5229, un[("C6_L_bracket_bolt", 48)], 0)
+    add("LS untimed attempts are the C3 maximum and the only C6 one (1 = yes)", 1,
+        int(max(v for (b, l), v in un.items() if b.startswith("C3")) == un[("C3_twisted_cuboid", 64)]
+            and [l for (b, l), v in un.items() if b.startswith("C6") and v > 0] == [48]))
+    ys2 = [r["cpu"]["newton_s"] + un[(b, r["level"])] for b in B for r in R[b]]
+    add("LS exponent with untimed attempts", 0.89, F._fit(xs, ys2), 2)
+    slow, thr = F._slowed(B)
+    add("LS slowed levels (post hoc)", 15, len(slow))
+    add("LS slowed threshold, highest rate from the drop on (us)", 1.69, thr, 2)
+    drop = {}
+    for b in B:
+        rt = [F._krylov_rate_us(r) for r in R[b]]
+        drop[b] = next(i for i in range(1, len(rt)) if rt[i] < rt[i - 1] / 3)
+    ends = [R[b][drop[b] - 1]["wall_s_since_start"] / 60 for b in B]
+    peak = [max(F._krylov_rate_us(r) for r in R[b][:drop[b]]) for b in B]
+    fast = [F._krylov_rate_us(r) for b in B for r in R[b][drop[b]:]]
+    add("LS slow-down ends, first (min)", 7, min(ends), 0); add("LS slow-down ends, last (min)", 42, max(ends), 0)
+    add("LS slowed rate peak, min (us)", 6.3, min(peak), 1); add("LS slowed rate peak, max (us)", 21.8, max(peak), 1)
+    add("LS normal rate, min (us)", 0.84, min(fast), 2); add("LS normal rate, max (us)", 1.7, max(fast), 1)
+    keep = [(b, r) for b in B for r in R[b] if (b, r["level"]) not in slow]
+    add("LS exponent without the slowed levels (post hoc)", 1.19, F._fit([r["n_dof"] for _, r in keep], [r["cpu"]["newton_s"] for _, r in keep]), 2)
+    add("LS exponent without the slowed levels, with untimed attempts", 1.24,
+        F._fit([r["n_dof"] for _, r in keep], [r["cpu"]["newton_s"] + un[(b, r["level"])] for b, r in keep]), 2)
+    sp = [r["cpu"]["newton_s"] / r["gpu"]["newton_s"] for b in B for r in R[b] if (b, r["level"]) in slow]
+    add("LS CPU/GPU ratio at the slowed levels, max", 90, max(sp), 0)
+    normal = sorted([(r["cpu"]["newton_s"] / r["gpu"]["newton_s"], r["n_dof"], r["gpu"]["device"]) for b in B for r in R[b][drop[b]:]
+                     if r.get("gpu", {}).get("agree")], key=lambda v: -v[0])
+    add("LS GPU levels after the drop (C4 and C5 at level 16)", 2, len(normal))
+    big_ns = sorted((b[:2], r["level"]) for b in B for r in R[b] if r.get("gpu", {}).get("agree") and r["n_dof"] >= 1e5 and (b, r["level"]) not in slow)
+    add("LS non-slowed GPU levels >= 1e5 are C4 and C5 level 16 (1 = yes)", 1, int(big_ns == [("C4", 16), ("C5", 16)]))
+    add("LS GPU levels after the drop are the same two (1 = yes)", 1,
+        int(sorted((b[:2], r["level"]) for b in B for r in R[b][drop[b]:] if r.get("gpu", {}).get("agree")) == [("C4", 16), ("C5", 16)]))
+    add("LS T1 first job: level 24 on level 16's mesh (superseded file, unknowns)", 106080,
+        json.load(open(os.path.join(F.RUN, "T1_plate_hole_tension", "superseded_level_24.json")))["n_dof"])
+    add("LS speed-up C4 (normal rate)", 12.3, normal[0][0], 1); add("LS speed-up C4 unknowns", 730479, normal[0][1])
+    add("LS speed-up C4 on an A100 PCIe 40 GB (1 = yes)", 1, int(normal[0][2] == "NVIDIA A100-PCIE-40GB"))
+    add("LS speed-up C5 (normal rate)", 4.3, normal[1][0], 1); add("LS speed-up C5 unknowns", 510156, normal[1][1])
+    add("LS speed-up C5 on an A40 (1 = yes)", 1, int(normal[1][2] == "NVIDIA A40"))
+    # predictions table rows, Section 6/7 counts, totals
+    G = J("ls_pilot_preregistration.json")
+    late = [k for a in G["amendments"] for k in a.get("new_hypothesis", {})]
+    add("LS predictions registered before the pilot", 9, len(G["hypotheses_and_predictions"]))
+    add("LS prediction registered later (LSP10)", 1, int(late == ["LSP10_d_tracks_exact"]))
+    nconf = sum(bool(v["prediction_confirmed"]) for v in H.values())
+    add("LS predictions registered", 10, len(H)); add("LS predictions confirmed", 8, nconf)
+    for k, want in (("LSP1_newton_amg_converges", 1), ("LSP2_cg_iterations", 0), ("LSP3_million", 1), ("LSP4_gpu_million", 1),
+                    ("LSP5_gpu_agrees", 1), ("LSP6_smooth_pass", 0), ("LSP7_bolt_fails", 1), ("LSP8_time_exponent", 1),
+                    ("LSP9_memory", 1), ("LSP10_d_tracks_exact", 1)):
+        add(f"LS table {k} confirmed (1) / refuted (0)", want, int(bool(H[k]["prediction_confirmed"])))
+    add("LSP1 outcome: bodies (6 of 6)", 6, H["LSP1_newton_amg_converges"]["value"])
+    add("LSP3 outcome: bodies (6 of 6)", 6, H["LSP3_million"]["value"])
+    add("report total registered", 253, reg0 + len(H))
+    add("report total confirmed", 173, conf0 + nconf)
+    add("report total refuted", 76, ref0 + sum(v["verdict"] != "INCONCLUSIVE" and not v["prediction_confirmed"] for v in H.values()))
+    add("report total inconclusive (unchanged by LS)", 0, sum(v["verdict"] == "INCONCLUSIVE" for v in H.values()))
+    add("report total inconclusive (printed 4)", 4, reg0 + len(H) - (conf0 + nconf) - (ref0 + sum(
+        v["verdict"] != "INCONCLUSIVE" and not v["prediction_confirmed"] for v in H.values())))
+    # job limits, threads, GPUs, the T1 jobs and LSP9's registration units
+    import re
+    logs = [open(f).read() for f in glob.glob(os.path.join(HERE, "cluster_jobs", "ls.41*.out"))]
+    bud = {m for t in logs for m in re.findall(r"budget ([\d.]+) h, memory limit ([\d.]+) GB", t)}
+    assert len(bud) == 1, bud
+    add("LS memory limit per job (GB, SI)", 154, float(next(iter(bud))[1]) * K, 0)
+    add("LS solving time per job (h)", 20, float(next(iter(bud))[0]), 0)
+    add("LS CPU threads (ls_job.sh)", 8, int(re.search(r"OMP_NUM_THREADS=(\d+)", open(os.path.join(HERE, "..", "..", "ls_job.sh")).read()).group(1)))
+    gb = {"NVIDIA A100-PCIE-40GB": 40, "NVIDIA A100-SXM4-40GB": 40, "NVIDIA A40": 48, "NVIDIA L40S": 48}
+    dev = {r["gpu"]["device"] for b in B for r in R[b] if r.get("gpu", {}).get("device")}
+    add("LS GPU memory, smallest device (GB)", 40, min(gb[d] for d in dev)); add("LS GPU memory, largest device (GB)", 48, max(gb[d] for d in dev))
+    t1 = R["T1_plate_hole_tension"]; k2 = next(i for i in range(1, len(t1)) if t1[i]["host"] != t1[i - 1]["host"])
+    add("LS T1 second job, first level", 24, t1[k2]["level"]); add("LS T1 second job, last level", 64, t1[-1]["level"])
+    add("LS T1 first job stopped before level 32 (stop_32.json, 1 = yes)", 1,
+        int(json.load(open(os.path.join(F.RUN, "T1_plate_hole_tension", "stop_32.json")))["level"] == 32))
+    add("LSP9 outcome in the registration's units (kB)", 19.2, H["LSP9_memory"]["value"], 1)
+    add("LS load steps 2 only on C3 from level 12 and C6 level 48 (1 = yes)", 1,
+        int({(b[:2], r["level"]) for b in B for r in R[b] if r["cpu"]["load_steps"] > 1}
+            == {("C3", l) for l in P["C3_twisted_cuboid"]["levels"] if l >= 12} | {("C6", 48)}))
     return out
 
 

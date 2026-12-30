@@ -907,25 +907,25 @@
  },
  {
   "id": "app.pred.total",
-  "expected_text": "Total & 243 & 165 & 74 & 4 \\\\",
+  "expected_text": "Total & 253 & 173 & 76 & 4 \\\\",
   "ok": true,
-  "note": "45 rows"
+  "note": "46 rows"
  },
  {
   "id": "app.pred.text",
-  "expected_text": "summarises the 243 predictions scored so far",
+  "expected_text": "summarises the 253 predictions scored so far",
   "ok": true,
   "note": ""
  },
  {
   "id": "intro.pred",
-  "expected_text": "Of 243 predictions scored so far, 165 were confirmed, 74 refuted\nand 4 are inconclusive",
+  "expected_text": "Of 253 predictions scored so far, 173 were confirmed, 76 refuted\nand 4 are inconclusive",
   "ok": true,
   "note": ""
  },
  {
   "id": "abs.pred",
-  "expected_text": "all 243 pre-registered predictions scored so far are reported",
+  "expected_text": "all 253 pre-registered predictions scored so far are reported",
   "ok": true,
   "note": ""
  },
@@ -1677,7 +1677,7 @@
   "id": "disc.refuted",
   "expected_text": "30\\% of all\npredictions were refuted",
   "ok": true,
-  "note": "['Total ', ' 243 ', ' 165 ', ' 74 ', ' 4 ']"
+  "note": "['Total ', ' 253 ', ' 173 ', ' 76 ', ' 4 ']"
  },
  {
   "id": "app.pred.vb",
@@ -2034,9 +2034,207 @@
   "note": ""
  },
  {
+  "id": "ls.row0",
+  "expected_text": "T1 plate with hole & 64 & 5,906,940 & $8.28\\times10^{-5}$ & 32, 64 & 1,916 & 115.6 & 53 & 333,525 \\\\",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ls.row1",
+  "expected_text": "C2 cube, spherical cavity & 48 & 3,515,910 & $9.97\\times10^{-6}$ & 12, 24 & 1,177 & 69.2 & 30 & 476,940 \\\\",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ls.row2",
+  "expected_text": "C3 twisted cuboid & 64 & 6,923,283 & $5.95\\times10^{-5}$ & 32, 64 & 5,868 & 119.5 & 41 & 217,119 \\\\",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ls.row3",
+  "expected_text": "C4 hollow sphere & 32 & 5,279,445 & $1.16\\times10^{-4}$ & -- & 1,682 & 101.2 & 26 & 730,479 \\\\",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ls.row4",
+  "expected_text": "C5 grooved shaft & 32 & 3,189,639 & $6.11\\times10^{-4}$ & -- & 1,679 & 59.8 & 43 & 510,156 \\\\",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ls.row5",
+  "expected_text": "C6 L-bracket & 48 & 3,575,190 & $3.67\\times10^{-4}$ & -- & 3,965 & 68.2 & 109 & 549,432 \\\\",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ls.pred",
+  "expected_text": "Nine predictions were registered before\nthe pilot was run (only a linear-solver probe of C5 and local timings of C5 at levels 8 and 12 existed), and a tenth, on C4 (below), after a local dry run and a check of C4 at levels 4 to 12 but before\nthe cluster run; 8 of 10 were confirmed",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "app.pred.ls",
+  "expected_text": "Large-scale pilot in 3D (round LS) & 10 & 8 & 2 & 0 \\\\",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ls.t1",
+  "expected_text": "T1 needed a second job: in the first, level 24 had reused the mesh of level 16 and the ladder had stopped there;\nafter a fix (labelled post hoc), levels 24 to 64 were solved in a second job",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ls.threads",
+  "expected_text": "On the CPU (8 threads), Newton's method used conjugate gradients",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ls.size",
+  "expected_text": "Newton's method converged at every level on all six bodies (on C3 from level 12 on and on C6 at level 48 only with\nthe load applied in two steps, after a failed attempt in one), and all six were solved with more than one million\nunknowns, up to 6,923,283 (C3, level 64), with 17.3--19.7 kB of host memory per unknown",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ls.pass",
+  "expected_text": "was met by T1, C2 and C3; C2 met it already for levels 12 and 24",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ls.c4",
+  "expected_text": "Contrary to\nthe prediction, C4 ended at $1.16\\times10^{-4}$ at level 32, because level 48 would have needed an estimated 397 GB",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ls.grade",
+  "expected_text": "C5 and C6, whose meshes are graded toward singular edges (as is that of C3)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ls.c5c6",
+  "expected_text": "ended at $6.11\\times10^{-4}$ and $3.67\\times10^{-4}$, as\npredicted for C6",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ls.exact",
+  "expected_text": "$d(n/2,n)$ was 1.11--1.13 times the exact error of level $n/2$ for all five\npairs of levels, up to levels 16 and 32 (730,479 and 5,279,445 unknowns); the two coarsest pairs were known when\nthis prediction was registered",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ls.cg",
+  "expected_text": "with at most 53 Krylov iterations recorded in a\nNewton step. When conjugate gradients failed their residual check, the solve was repeated with GMRES and only the\nGMRES iterations were recorded; this happened once on C3 (level 8) and at least once at every level of C6, where the\ncount reached 109 at level 48, above the predicted bound of 100",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ls.gpu",
+  "expected_text": "agreed with the CPU ones to $10^{-6}$ at all 33 levels where the GPU solver finished, but no level\nwith one million unknowns fitted on the 40--48 GB GPUs, in line with the prediction that fewer than three bodies would\nfit one: the largest GPU solve had 730,479 unknowns (C4), memory ran out at 0.77 to 2.3 million unknowns on five\nbodies, and on C3 the GPU solver did not converge at level 24",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ls.exp",
+  "expected_text": "$t\\propto N^{0.86}$",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ls.fail",
+  "expected_text": "(at\nmost 708 s on C3 at level 64 and 5,229 s on C6 at level 48) gives at most $N^{0.89}$",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ls.slowdef",
+  "expected_text": "The 15 levels before this drop whose rate exceeded\n1.69\\,$\\mu$s, the highest rate measured from the drop on (on any body), are called slowed below",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ls.slow",
+  "expected_text": "in the first 7 to 42 minutes of each job the Krylov phase on the\nCPU took longer per recorded iteration and unknown as the level grew, up to 6.3--21.8\\,$\\mu$s, and then dropped to\n0.84--1.7\\,$\\mu$s at the next level and every later one",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ls.idle",
+  "expected_text": "nvidia-smi recorded 0\\% utilisation of the job's GPU throughout all 15 slowed CPU solves",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ls.clean",
+  "expected_text": "Leaving out the slowed levels gives $N^{1.19}$ (at most $N^{1.24}$ with the failed attempts)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ls.speed",
+  "expected_text": "at the slowed levels, up to 90, overstate the advantage of\nthe GPU",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ls.after",
+  "expected_text": "at the only two GPU levels after the drop (C4 and C5 at level 16, also the only levels with a GPU solve\nand at least $10^5$ unknowns that were not slowed)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ls.speed2",
+  "expected_text": "Newton with the GPU direct solver was 12.3 times (C4,\n730,479 unknowns, A100 PCIe 40 GB) and 4.3 times (C5, 510,156 unknowns, A40) faster than Newton with multigrid on 8\nCPU threads",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ls.need",
+  "expected_text": "C5 and C6, whose\ndifferences fell by factors of 1.6 to 2.6 per level, would need at least two more at the largest of these factors, the next alone an estimated 232 and\n180 GB",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ls.abs",
+  "expected_text": "solved the six 3D bodies with algebraic multigrid at up to 6.9 million\nunknowns; three met the reference criterion, and the GPU direct solver did not fit one million unknowns",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ls.contrib",
+  "expected_text": "3D references verified against solutions with up to 6.9 million unknowns",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ls.limit",
+  "expected_text": "At millions of unknowns only three of the six 3D bodies met the reference criterion within the\nmemory allowed per job",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ls.fix",
+  "expected_text": "fixes references for T1, C2 and C3. As in Section~\\ref{sec:pilot}, the coarser level of the first pair\nthat meets the criterion is accepted (70,335 to 1,132,095 unknowns), its error estimated against the finer level\n(0.48 to 6.9 million unknowns)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "ls.budget",
+  "expected_text": "memory limit of 154 GB and 20 h of\nsolving",
+  "ok": true,
+  "note": ""
+ },
+ {
   "id": "concl.numbers",
   "expected_text": "",
   "ok": true,
-  "note": "20 numbers: 909,293 106,000 41,000 48,984 4,082 6,156 4,992 59.3 92.1 243 4.9 400 10 74 30 7 2 4 6 3"
+  "note": "20 numbers: 106,000 909,293 41,000 48,984 4,082 4,992 6,156 59.3 92.1 253 4.9 400 10 30 76 2 3 4 6 7"
  }
 ]

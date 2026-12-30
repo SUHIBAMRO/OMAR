@@ -28757,15 +28757,86 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
     reach d(n/2,n) <= 1e-4): C2 yes (7.17e-5 at level 24), C4 no (1.16e-4 at level 32; level 48 needed 388 GB).
     Confirmed: LSP1 Newton+AMG converges on all 6; LSP3 6 bodies >= 1 M; LSP4 (prediction: GPU does NOT fit 1 M on 3
     bodies) 0 bodies; LSP5 GPU agrees 33/33; LSP7 C6 does not reach 1e-4 (3.67e-4); LSP8 time exponent 0.86; LSP9
-    19.2 kB per unknown at most; LSP10 C4 d/exact 1.11-1.13 at every level.
-  - FINDING (post hoc, to be labelled in every text): at the levels where the GPU solve also ran, the CPU Krylov phase
-    was slowed 5-20x per iteration and unknown (e.g. C2 level 24: 21.8 us vs 1.3 us at level 32; C6 level 24 18.4 vs
-    0.84). Cause not proven (likely the torch process competing for the node's cores/memory bandwidth). Effects: the
-    pre-registered LSP8 exponent 0.86 is biased low; pooled over the 15 levels >= 1e5 WITHOUT a GPU solve it is 1.20
-    (still <= 1.3, so LSP8 stays TRUE); per body 1.08-1.33, C6 1.82 (CG 331 -> 718). The GPU speed-ups in
-    ls_speedup_cg.png (up to 90x) are inflated by the same effect and must not be quoted as they stand.
+    19.2 kB per unknown at most (job units, 1 GB = 1e6 KiB; 19.7 kB in SI); LSP10 C4 d/exact 1.11-1.13 at every level.
+  - FINDING (post hoc, to be labelled in every text; corrected 31 Dec, see below): early in each job the CPU Krylov
+    phase was slowed 5.7-21.8x per recorded iteration and unknown (e.g. C2 level 24: 21.8 us vs 1.3 us at level 32;
+    C6 level 24 18.4 vs 0.84). Cause NOT known: the 15 slowed levels all lie in the first 7-42 min of each job; they
+    all had a GPU solve only because the GPU solved every early level (C4 level 16 and C5 level 16 had a GPU solve at
+    the normal rate), and nvidia-smi shows the job's GPU idle (0%) during every slowed CPU solve; no size switch in
+    ls_solver. Effects (corrected 31 Dec: the split is by the slowed levels, not by "with/without a GPU solve"): the
+    pre-registered LSP8 exponent 0.86 is biased low; without the 15 slowed levels (17 levels >= 1e5 left) it is 1.19,
+    at most 1.24 with the untimed failed attempts (still <= 1.3, so LSP8 stays TRUE). Slowed = before the drop (first
+    level at a third of the previous rate) with a rate above 1.69 us, the highest from the drop on. The CPU/GPU ratios
+    at the slowed levels (up to 90x) are inflated by the same effect; the quotable speed-ups are the only two GPU levels
+    after the drop: 12.3x (C4 level 16) and 4.3x (C5 level 16).
   - Figures: verification_agent/figures/ls/ (20 PNG + PDF, identical in the isolated run), looked at: convergence,
     time (shows the bump), deformed von Mises, memory, speed-up/CG. Notes: the GPU memory panel includes the points of
     failed GPU attempts (peak at failure); T1 keeps a stale stop_32.json from the pre-fix run (not used by the score).
   - NEXT: analysis note + figure fixes (clean CPU rate, failed GPU points marked) through the review team; then paper,
     report, email draft (one LS paragraph, decision of 30 Dec), dashboard.
+
+- 31 Dec 2026 (UTC 30 Dec ~21:00-22:30): LS PILOT integrated after the review (reviewer: 6 important, 10 minor, nits;
+  every number checked by its own scripts). Fixes (main session as fixer; tester and verifier next):
+  - Paper sec:res-ls rewritten: nine predictions registered before the pilot, LSP10 after a local check at levels 4-12
+    (two of its five pairs were known); T1 levels 24-64 from a second job after the post-hoc fix of amendment 2; the
+    registered CPU time leaves out failed one-step attempts (C3 levels 12-64, C6 level 48; not timed; wall clock allows
+    at most 708 s and 5,229 s), exponent at most 0.89 with them (registered 0.86); counts are "Krylov" (CG, or GMRES
+    after CG failed its residual check: C3 level 8, every C6 level); slowed levels defined (before the drop, rate above
+    1.69 us, the highest after it) = 15 levels, fit without them N^1.19 (at most 1.24 with failed attempts); GPU idle
+    (0% in every nvidia-smi sample) during all 15 slowed CPU solves; memory in SI units (round_ls._rss_gb counts
+    1 GB = 1e6 KiB: 112.9 -> 115.6 GB, limit 150 -> 154 GB, 388 -> 397 GB, 16.9-19.2 -> 17.3-19.7 kB per unknown;
+    ls_pilot_score.json keeps the job's units); platform convention: the coarser level of the first passing pair is the
+    reference (70,335 to 1,132,095 unknowns), checked against the finer (0.48-6.9 M); one sample per body, not 10 points;
+    speed-ups 12.3x (A100 PCIe 40 GB) and 4.3x (A40) against 8 CPU threads. audit_numbers 370/370 (new checks: ls.t1,
+    ls.threads, ls.fail, ls.idle, registration order from the prereg file, LSP4/6/7 verdicts, budget from the logs).
+  - Figures (round_ls_figures): slowed levels ringed/open (not "GPU levels"), bars for the untimed failed attempts,
+    host memory in SI GB, GPU panel = PyTorch allocator peak (cuDSS memory not included), crosses only for memory
+    failures, Krylov labels, superseded T1 level-24 GPU solve hatched, level labels in three rows (none dropped),
+    requeued job ids never overwrite a figure; 22 PNG + PDF, identical to an isolated run; new: ls_cpu_rate,
+    ls_gpu_1_job4100175, ls_gpu_1_job4100244 (ls_gpu_1 removed).
+  - Dashboard data (dashboard_data.py): ls_bodies.csv + ls_predictions.csv, rows checked against Table tab:ls; pinned
+    totals now 253/173/76/4 (were 243/165/74/4 before round LS). Page: LS section replaces "Running now".
+  - Email draft point 7 = LS results; totals 253/173/76/4. NOT SENT (Omar sends).
+  - For the large 3D data set: size it with the WALL-CLOCK time per level (failed attempts included), not newton_s:
+    C6 level 48 took about 2.3x its registered Newton time.
+  - Report (Claude Doc rev 348): Section 6 LS block (text, table of the six bodies, Figures 24-25), summary bullet,
+    Section 6 heading/intro, Section 7 totals 253/173/76/4 and 10 LS rows in the predictions table, Section 8 (LS
+    finished; next step 6: size the large 3D data set by wall-clock time). report_agent_rounds_check.py: new
+    ls_claims() (125 numbers then), 524/524. PDF exported to verification_workflow/Autonomous_Verification_Workflow_Update_
+    2026-12-30.pdf (80 pages, figures 1-25 in order, md5 10446435457b3c2732a081eee75c311e).
+  - Email draft header: rev 348, 524/524, audit 370/370, 80 pages; check_email_numbers 92/92. NOT SENT.
+  - Dashboard artifact: ls_convergence.png and ls_bodies.csv uploaded again, datasets/predictions v2,
+    datasets/ls_bodies v1, datasets/ls_predictions v1, files/index.html v5. Its look could not be previewed here
+    (content in the database); the page's own check reports faults when it is opened.
+  - Verifier (round 1): NOT CONFIRMED, 9 defects, all fixed by the main session: T1's first job solved only level 24
+    (on level 16's mesh) and stopped, levels 24-64 come from the second job (paper, report, audit ls.t1 from the job
+    log); before the freeze the linear probe of C5 existed too (ls.pred from frozen_before); "slowed" defined in the
+    text (new check ls.slowdef); the speed-ups are "the only two GPU levels after the drop" (new check ls.after); C3 is
+    graded too (ls.grade); email and dashboard "per iteration and unknown", GPU memory failures at 0.77-2.3 M, C3
+    level 8 GMRES fallback; LSP9 units and the old GPU-based fit in this file corrected. audit 373/373, paper builds
+    (71 pages). Figures: ls_cpu_rate title names C3 level 8 too; GPU-log labels of solves that start within 3% of the
+    axis are grouped ("4, 6, 8, 12") (7 PNG changed, the other 15 byte-identical); verifier round 2 found two labels
+    touching in ls_gpu_3, fixed after it (see below).
+  - Reviewer on the report/email/dashboard integration: 4 important + 11 minor + nits; the overlap with the verifier
+    was already fixed; the rest fixed: Section 6 intro (references fixed for three bodies, checked against up to
+    6.9 M; group standard, not the working list), next step 6 and the closing sentence (wall-clock sizing is a choice
+    made after the score; the registered time includes the slow-down), "recorded" not "needed" Krylov iterations,
+    "at the finest level" for kB per unknown, summary wording (the slow-down is not fixed), headings "3D references
+    checked at millions of unknowns" (paper subsection, report, dashboard), "mesh level n (element size about L/n)"
+    instead of "elements per edge", LSP9 row in both units, email header/codes/"at most 1e-4"/what the GPU was compared
+    with, stale "being rerun" sentence in Section 2.3. ls_claims extended (limits from the job logs, threads, GPU
+    sizes, T1 jobs, load steps, 4 inconclusive): report check 539/539. Report rev 368, PDF 80 pages (md5 fafc02f3),
+    email 92/92 (header rev 368, 539/539, 373/373), dashboard files/index.html v6.
+  - Tester: tests 1-4 PASS (figures reproducible, paper 373/373 and builds, dashboard CSVs byte-identical, email
+    92/92). Verifier round 2: everything CONFIRMED (all 9 round-1 defects, all reviewer findings, every number) except
+    one figure defect: in ls_gpu_3 the labels "16, 24" and "4, 6, 8, 12" touched.
+  - Fixed after round 2 (NOT yet re-verified; committed early because Omar's usage limit was running out):
+    gpu_logs places labels by their MEASURED width in rows 11 units apart, warns if any label boxes overlap (none
+    now), marks failed GPU solves "(out of memory)" / "(no convergence)", writes "hatched: superseded" only where a
+    superseded solve is shown; files closed (no ResourceWarnings). Only the 7 GPU-log PNGs changed. Email: GPU did not
+    converge on C3 at level 24; wall-clock sizing labelled as chosen after the score (93/93 numbers). WORK_QUEUE item 5:
+    "test of the early CPU slow-down (cause unknown)" instead of "CPU-noise fix".
+  - NEXT: verifier round 3 on this last delta (round_ls_figures.gpu_logs, the 7 GPU PNGs, two email sentences).
+    Tester's non-blocking notes still open: audit_numbers exits 0 on a failed check; concl.numbers matches numbers as
+    substrings ("76" in "1,176"); levels 4-64, 1e-4, 10^5 and N^1.3 in sec:res-ls not pinned to the prereg;
+    check_email_numbers matches tokens without context. Then item 5.

@@ -1305,18 +1305,283 @@ def methods5():
         check(f"app.pred.{r_}", label + " & %d & %d & %d & %d \\\\" % _pred_row(f"{r_}_score.json"))
 
 
+LS_NAME = {"T1_plate_hole_tension": "T1 plate with hole", "C2_cube_spherical_cavity": "C2 cube, spherical cavity",
+           "C3_twisted_cuboid": "C3 twisted cuboid", "C4_hollow_sphere_pressure": "C4 hollow sphere",
+           "C5_grooved_shaft": "C5 grooved shaft", "C6_L_bracket_bolt": "C6 L-bracket"}
+GPU_GB = {"A100-PCIE-40GB": 40, "A100-SXM4-40GB": 40, "A40": 48, "L40S": 48}   # vendor memory of the GPUs in the logs
+
+
+def _ls_levels():
+    """level_*.json of the LS pilot per body, only the levels the score keeps (round_ls.refined_levels)."""
+    s = J("ls_pilot_score.json")["per_body"]
+    out = {}
+    for b in LS_NAME:
+        L = {json.load(open(f))["level"]: json.load(open(f)) for f in glob.glob(os.path.join(VA, "ls_runs", "pilot", b, "level_*.json"))}
+        out[b] = [L[n] for n in s[b]["levels"]]
+        assert [r["n_dof"] for r in out[b]] == s[b]["n_dof"], b
+    return out
+
+
+def _sci(x):
+    m, e = f"{x:.2e}".split("e")
+    return f"${m}\\times10^{{{int(e)}}}$"
+
+
+def _sci2(x):
+    m, e = f"{x:.1e}".split("e")
+    return f"${m}\\times10^{{{int(e)}}}$"
+
+
+KIB_GB = 1.024        # round_ls._rss_gb divides ru_maxrss (KiB on Linux) by 1e6: its "GB" are 1.024e9 bytes; SI here
+
+
+def ls_rows():
+    """The rows of Table tab:ls, built from ls_pilot_score.json (memory converted to SI gigabytes)."""
+    s = J("ls_pilot_score.json")["per_body"]
+    rows = []
+    for b, name in LS_NAME.items():
+        p = s[b]
+        crit = dict((l, d) for l, d in p["criterion"])
+        first = next((l for l, d in p["criterion"] if d <= 1e-4), None)
+        gpu = [n for n, a in zip(p["n_dof"], p["gpu_agree"]) if a]
+        rows.append(f"{name} & {p['levels'][-1]} & {p['n_dof'][-1]:,} & {_sci(crit[p['levels'][-1]])} & "
+                    f"{f'{first // 2}, {first}' if first else '--'} & {p['cpu_s'][-1]:,.0f} & {p['peak_rss_GB'][-1] * KIB_GB:.1f} & "
+                    f"{max(p['max_cg'])} & {max(gpu):,} \\\\")
+    return rows
+
+
+def _ls_unaccounted(L, i):
+    """Wall-clock seconds of level i not covered by its timed phases, for a level whose CPU solve needed more than one
+    load step (the failed attempts are not timed); 0 otherwise."""
+    import datetime
+    r = L[i]
+    if i == 0 or r["cpu"]["load_steps"] == 1:
+        return 0.0
+    assert L[i - 1]["host"] == r["host"], (r["body"], r["level"])
+    P_ = lambda s: datetime.datetime.strptime(s, "%Y/%m/%d %H:%M:%S")
+    g = r.get("gpu", {})
+    gs = (P_(g["t_end_local"]) - P_(g["t_start_local"])).total_seconds() if "t_start_local" in g else 0.0
+    known = r["setup_s"] + r["cpu"]["newton_s"] + sum(v["seconds"] for v in r.get("diff", {}).values()) + gs + r.get("exact_s", 0)
+    return max(r["wall_s_since_start"] - L[i - 1]["wall_s_since_start"] - known, 0.0)
+
+
+def _ls_idle(R, slowed):
+    """Largest GPU utilisation nvidia-smi logged on the job's GPU while each slowed level was solved on the CPU: the
+    CPU solve starts at the earliest when the previous level's GPU solve, its differences and this level's setup are
+    done, so the window runs from the logged end of the previous GPU solve plus those seconds, but at least 2 s (the end
+    is logged to the truncated second and a utilisation sample covers up to the last second), or from the start of the
+    job's log, to 1 s before this level's GPU solve started (the GPU solve follows the CPU solve). Returns
+    {(body, level): (samples, max utilisation)}."""
+    import datetime
+    P_ = lambda s: datetime.datetime.strptime(s, "%Y/%m/%d %H:%M:%S")
+    out = {}
+    for k, b in enumerate(LS_NAME, 1):
+        segs, cur = [], None
+        for line in open(os.path.join(VA, "ls_runs", "pilot", f"nvidia_smi_{k}.csv")):
+            if line.startswith("#"):
+                m = re.search(r"CUDA_VISIBLE_DEVICES=(\S*) host=(\S+) job=(\S+)", line)
+                cur = {"cvd": m.group(1), "host": m.group(2), "rec": {}}
+                segs.append(cur)
+            elif line.strip() and cur is not None:
+                ts, u, *_ = [x.strip() for x in line.split(",")]
+                cur["rec"].setdefault(datetime.datetime.strptime(ts[:19], "%Y/%m/%d %H:%M:%S"), []).append(int(u))
+        L = R[b]
+        for i, r in enumerate(L):
+            if (b, r["level"]) not in slowed:
+                continue
+            seg = [s for s in segs if s["host"] == r["host"]]
+            assert len(seg) == 1, (b, r["level"], "GPU log segment of this host")
+            seg = seg[0]; nslot = max(len(v) for v in seg["rec"].values())
+            slot = int(seg["cvd"]) if seg["cvd"].isdigit() and int(seg["cvd"]) < nslot else 0
+            prev = [q for q in L[:i] if q["host"] == r["host"] and "t_end_local" in q.get("gpu", {})]
+            lag = sum(v["seconds"] for v in prev[-1].get("diff", {}).values()) + r["setup_s"] if prev else 0
+            s0 = P_(prev[-1]["gpu"]["t_end_local"]) + datetime.timedelta(seconds=max(lag, 2)) if prev else min(seg["rec"])
+            s1 = P_(r["gpu"]["t_start_local"]) - datetime.timedelta(seconds=1)
+            w = [v[slot] for t, v in seg["rec"].items() if len(v) == nslot and s0 <= t <= s1]
+            out[(b, r["level"])] = (len(w), max(w) if w else None)
+    return out
+
+
+def ls():
+    """Round LS pilot (ls_pilot_score.json, ls_runs/pilot), section sec:res-ls (added 30 Dec, corrected 31 Dec after
+    the review: registration order, the second T1 job, failed load-step attempts, GMRES fallbacks, memory in SI units,
+    the convention of the platform criterion)."""
+    import numpy as np
+    S = J("ls_pilot_score.json"); H = S["hypotheses"]; P = S["per_body"]; R = _ls_levels()
+    G = J("ls_pilot_preregistration.json")
+    word = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
+    for i, r in enumerate(ls_rows()):
+        check(f"ls.row{i}", r)
+    c, n = sum(bool(v["prediction_confirmed"]) for v in H.values()), len(H)
+    inc = sum(v["verdict"] == "INCONCLUSIVE" for v in H.values())
+    n0 = len(G["hypotheses_and_predictions"])
+    late = [(a, k) for a in G["amendments"] for k in a.get("new_hypothesis", {})]
+    ok_reg = (n0 + len(late) == n and len(late) == 1 and late[0][1].startswith("LSP10")
+              and "levels 8 and 12" in G["frozen_before"] and "linear probe of C5" in G["frozen_before"]
+              and "levels 4, 6, 8, 12" in late[0][0]["before"]
+              and "any cluster result" in late[0][0]["before"])
+    check("ls.pred", f"{word[n0].capitalize()} predictions were registered before\nthe pilot was run (only a linear-solver probe of C5 and local timings of C5 at levels 8 and 12 existed), "
+                     f"and a {['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'][n]}, "
+                     f"on C4 (below), after a local dry run and a check of C4 at levels 4 to 12 but before\nthe cluster run; {c} of {n} were confirmed"
+          if ok_reg else "REGISTRATION CHANGED")
+    check("app.pred.ls", "Large-scale pilot in 3D (round LS) & %d & %d & %d & %d \\\\" % (n, c, n - c - inc, inc))
+    # T1: levels 4-16 from the first job, 24-64 from a second one after the fix of amendment 2
+    hosts = [r["host"] for r in R["T1_plate_hole_tension"]]
+    lv = [r["level"] for r in R["T1_plate_hole_tension"]]
+    k2 = next(i for i in range(1, len(hosts)) if hosts[i] != hosts[i - 1])
+    two = (len(set(hosts)) == 2 and all(h == hosts[0] for h in hosts[:k2]) and all(h == hosts[-1] for h in hosts[k2:])
+           and lv[k2 - 1] == 16 and os.path.exists(os.path.join(VA, "ls_runs", "pilot", "T1_plate_hole_tension", f"superseded_level_{lv[k2]}.json"))
+           and "copies of level 16" in G["amendments"][1]["finding"] and "post hoc" in G["amendments"][1]["kind"]
+           and all(len({r["host"] for r in R[b]}) == 1 for b in LS_NAME if b != "T1_plate_hole_tension"))
+    # the first job (log ls.4100175.1.out) solved level 24 on level 16's mesh and stopped before level 32
+    sup = json.load(open(os.path.join(VA, "ls_runs", "pilot", "T1_plate_hole_tension", f"superseded_level_{lv[k2]}.json")))
+    log1 = open(os.path.join(VA, "cluster_jobs", "ls.4100175.1.out")).read()
+    first_ok = (sup["n_dof"] == R["T1_plate_hole_tension"][k2 - 1]["n_dof"] and f"levels [4, 6, 8, 12, 16, {lv[k2]}]" in log1
+                and f"level {lv[k2 + 1]} not started" in log1)
+    check("ls.t1", f"T1 needed a second job: in the first, level {lv[k2]} had reused the mesh of level 16 and the ladder had stopped there;\n"
+                   f"after a fix (labelled post hoc), levels {lv[k2]} to {lv[-1]} were solved in a second job" if two and first_ok else "JOBS CHANGED")
+    threads = re.search(r"OMP_NUM_THREADS=(\d+)", open(os.path.join(VA, "..", "..", "ls_job.sh")).read()).group(1)
+    check("ls.threads", f"On the CPU ({threads} threads), Newton's method used conjugate gradients")
+    big = max((p["n_dof"][-1], b, p["levels"][-1]) for b, p in P.items())
+    kb = [v * KIB_GB for v in S["kB_per_unknown"].values()]
+    assert H["LSP3_million"]["value"] == 6 and H["LSP1_newton_amg_converges"]["value"] == 6
+    multi = {b: [r["level"] for r in R[b] if r["cpu"]["load_steps"] > 1] for b in LS_NAME}
+    lv3 = [r["level"] for r in R["C3_twisted_cuboid"]]
+    steps_ok = ({b for b, v in multi.items() if v} == {"C3_twisted_cuboid", "C6_L_bracket_bolt"}
+                and multi["C3_twisted_cuboid"] == [l for l in lv3 if l >= 12] and multi["C6_L_bracket_bolt"] == [48]
+                and all(r["cpu"]["load_steps"] == 2 for b in LS_NAME for r in R[b] if r["cpu"]["load_steps"] > 1))
+    check("ls.size", "Newton's method converged at every level on all six bodies (on C3 from level 12 on and on C6 at level 48 only with\n"
+                     "the load applied in two steps, after a failed attempt in one), and all six were solved with more than one million\n"
+                     f"unknowns, up to {big[0]:,} ({big[1][:2]}, level {big[2]}), with {min(kb):.1f}--{max(kb):.1f} kB of host memory per unknown"
+          if steps_ok else "LOAD STEPS CHANGED")
+    passing = [b for b in LS_NAME if any(d <= 1e-4 for _, d in P[b]["criterion"])]
+    first_c2 = next(l for l, d in P["C2_cube_spherical_cavity"]["criterion"] if d <= 1e-4)
+    check("ls.pass", f"was met by {', '.join(b[:2] for b in passing[:-1])} and {passing[-1][:2]}; C2 met it already for levels {first_c2 // 2} and {first_c2}")
+    stop = {b: json.load(open(f)) for b in LS_NAME for f in glob.glob(os.path.join(VA, "ls_runs", "pilot", b, "stop_*.json"))
+            if int(json.load(open(f))["level"]) > P[b]["levels"][-1]}               # stops above the finest level kept
+    c4 = P["C4_hollow_sphere_pressure"]
+    check("ls.c4", f"{'Contrary to' if H['LSP6_smooth_pass']['verdict'] == 'FALSE' and H['LSP6_smooth_pass']['prediction'] else 'As'}\nthe prediction, "
+                   f"C4 ended at {_sci(c4['criterion'][-1][1])} at level {c4['levels'][-1]}, because level {stop['C4_hollow_sphere_pressure']['level']} "
+                   f"would have needed an estimated {stop['C4_hollow_sphere_pressure']['mem_pred_GB'] * KIB_GB:.0f} GB")
+    check("ls.grade", "C5 and C6, whose meshes are graded toward singular edges (as is that of C3)"
+          if "toward the singular edges found by general3d (C3, C5, C6)" in G["design"]["grading"] else "GRADING CHANGED")
+    check("ls.c5c6", f"ended at {_sci(P['C5_grooved_shaft']['criterion'][-1][1])} and {_sci(P['C6_L_bracket_bolt']['criterion'][-1][1])}, as\n"
+                     "predicted for C6" if H["LSP7_bolt_fails"]["verdict"] == "TRUE" and H["LSP7_bolt_fails"]["prediction"] else "LSP7 CHANGED")
+    q = S["c4_d_over_exact"]                                          # [n, d(n/2, n) / e(n/2)]
+    nd4 = dict(zip(c4["levels"], c4["n_dof"]))
+    known = [m for m, _ in q if m <= 12]                               # the pairs seen before LSP10 was registered
+    assert "d(4,8)" in late[0][0]["new_hypothesis"]["LSP10_d_tracks_exact"]["seen_before"] and "d(6,12)" in late[0][0]["new_hypothesis"]["LSP10_d_tracks_exact"]["seen_before"]
+    check("ls.exact", f"$d(n/2,n)$ was {min(x for _, x in q):.2f}--{max(x for _, x in q):.2f} times the exact error of level $n/2$ for all {word[len(q)]}\n"
+                      f"pairs of levels, up to levels {q[-1][0] // 2} and {q[-1][0]} ({nd4[q[-1][0] // 2]:,} and {nd4[q[-1][0]]:,} unknowns); the {word[len(known)]} coarsest pairs were known when\n"
+                      "this prediction was registered" if known == [q[0][0], q[1][0]] else "KNOWN PAIRS CHANGED")
+    cg = {b: max(P[b]["max_cg"]) for b in LS_NAME}
+    c6 = P["C6_L_bracket_bolt"]
+    fb = {b: [(r["level"], r["cpu"].get("gmres_fallbacks", 0)) for r in R[b] if r["cpu"].get("gmres_fallbacks", 0)] for b in LS_NAME}
+    fb_ok = ({b for b, v in fb.items() if v} == {"C3_twisted_cuboid", "C6_L_bracket_bolt"} and fb["C3_twisted_cuboid"] == [(8, 1)]
+             and [l for l, _ in fb["C6_L_bracket_bolt"]] == c6["levels"] and H["LSP2_cg_iterations"]["value"] == cg["C6_L_bracket_bolt"])
+    check("ls.cg", f"with at most {max(v for b, v in cg.items() if b != 'C6_L_bracket_bolt')} Krylov iterations recorded in a\nNewton step. When conjugate gradients "
+                   "failed their residual check, the solve was repeated with GMRES and only the\nGMRES iterations were recorded; this happened once on C3 (level 8) "
+                   f"and at least once at every level of C6, where the\ncount reached {cg['C6_L_bracket_bolt']} at level {c6['levels'][c6['max_cg'].index(cg['C6_L_bracket_bolt'])]}, "
+                   "above the predicted bound of 100" if fb_ok else "FALLBACKS CHANGED")
+    ok = [(r, b) for b in LS_NAME for r in R[b] if r.get("gpu", {}).get("agree")]
+    gs = [r for b in LS_NAME for r in R[b] if r.get("gpu", {}).get("device")]
+    mem = sorted({GPU_GB[r["gpu"]["device"].replace("NVIDIA ", "")] for r in gs})
+    assert H["LSP5_gpu_agrees"]["value"] == f"{len(ok)}/{len(ok)}"
+    fails = [r for b in LS_NAME for r in R[b] if r.get("gpu", {}).get("failed")]
+    oom = [r for r in fails if "ALLOC_FAILED" in r["gpu"]["failed"] or "out of memory" in r["gpu"]["failed"]]
+    nc = [(r["body"], r["level"]) for r in fails if "no convergence" in r["gpu"]["failed"]]
+    big_g = max((r["n_dof"], b) for r, b in ok)
+    lsp4 = H["LSP4_gpu_million"]
+    check("ls.gpu", f"agreed with the CPU ones to $10^{{-6}}$ at all {len(ok)} levels where the GPU solver finished, but no level\nwith one million unknowns fitted "
+                    f"on the {mem[0]}--{mem[-1]} GB GPUs, in line with the prediction that fewer than three bodies would\nfit one: the largest GPU solve had "
+                    f"{big_g[0]:,} unknowns ({big_g[1][:2]}), memory ran out at {min(r['n_dof'] for r in oom) / 1e6:.2f} to {max(r['n_dof'] for r in oom) / 1e6:.1f} "
+                    f"million unknowns on {word[len({r['body'] for r in oom})]}\nbodies, and on {nc[0][0][:2]} the GPU solver did not converge at level {nc[0][1]}"
+          if len(nc) == 1 and lsp4["prediction"] is False and lsp4["value"] == 0 and big_g[0] < 1e6 and len(oom) + len(nc) == len(fails)
+          and "at least three bodies" in G["hypotheses_and_predictions"]["LSP4_gpu_million"]["statement"] else "GPU CHANGED")
+    check("ls.exp", f"$t\\propto N^{{{H['LSP8_time_exponent']['value']:.2f}}}$")
+    fit = lambda x, y: float(np.polyfit(np.log(x), np.log(y), 1)[0])
+    big5 = [(b, i) for b in LS_NAME for i, r in enumerate(R[b]) if r["n_dof"] >= 1e5]
+    assert fit([R[b][i]["n_dof"] for b, i in big5], [R[b][i]["cpu"]["newton_s"] for b, i in big5]) == H["LSP8_time_exponent"]["value"]
+    extra = {(b, i): _ls_unaccounted(R[b], i) for b in LS_NAME for i in range(len(R[b]))}
+    full = lambda b, i: R[b][i]["cpu"]["newton_s"] + extra[(b, i)]
+    e3 = max((v, R[b][i]["level"]) for (b, i), v in extra.items() if b == "C3_twisted_cuboid")
+    e6 = [(v, R[b][i]["level"]) for (b, i), v in extra.items() if b == "C6_L_bracket_bolt" and v > 0]
+    check("ls.fail", f"(at\nmost {e3[0]:,.0f} s on C3 at level {e3[1]} and {e6[0][0]:,.0f} s on C6 at level {e6[0][1]}) gives at most "
+                     f"$N^{{{fit([R[b][i]['n_dof'] for b, i in big5], [full(b, i) for b, i in big5]):.2f}}}$" if len(e6) == 1 else "ATTEMPTS CHANGED")
+    # post hoc: CPU Krylov time per recorded iteration and unknown; the drop is the first level at a third of the
+    # previous rate; slowed = before the drop, at a rate above the highest rate measured from the drop on
+    rate = lambda r: 1e6 * r["cpu"]["solve_s"] / (max(sum(r["cpu"]["krylov_iters"]) + sum(r["cpu"].get("predictor_krylov", [])), 1) * r["n_dof"])
+    drop, fast = {}, []
+    for b in LS_NAME:
+        rt = [rate(r) for r in R[b]]
+        drop[b] = next(i for i in range(1, len(rt)) if rt[i] < rt[i - 1] / 3)
+        fast += rt[drop[b]:]
+    thr = max(fast)
+    slowed = {(b, r["level"]) for b in LS_NAME for i, r in enumerate(R[b]) if i < drop[b] and rate(r) > thr}
+    assert not [1 for b in LS_NAME for r in R[b][drop[b]:] if rate(r) > thr]
+    assert all(r.get("gpu", {}).get("agree") for b in LS_NAME for r in R[b] if (b, r["level"]) in slowed)
+    assert {(b, R[b][i]["level"]) for b, i in big5 if (b, R[b][i]["level"]) not in slowed} == {(b, R[b][i]["level"]) for b, i in big5 if i >= drop[b]}
+    check("ls.slowdef", f"The {len(slowed)} levels before this drop whose rate exceeded\n{thr:.2f}\\,$\\mu$s, the highest rate measured from the drop on (on any body), are called slowed below")
+    peak = [max(rate(r) for r in R[b][:drop[b]]) for b in LS_NAME]
+    ends = [R[b][drop[b] - 1]["wall_s_since_start"] / 60 for b in LS_NAME]
+    check("ls.slow", f"in the first {min(ends):.0f} to {max(ends):.0f} minutes of each job the Krylov phase on the\nCPU took longer per recorded iteration and unknown as the level "
+                     f"grew, up to {min(peak):.1f}--{max(peak):.1f}\\,$\\mu$s, and then dropped to\n{min(fast):.2f}--{max(fast):.1f}\\,$\\mu$s at the next level and every later one")
+    idle = _ls_idle(R, slowed)
+    idle_ok = len(idle) == len(slowed) and all(nw >= 1 and mx == 0 for nw, mx in idle.values())
+    check("ls.idle", f"nvidia-smi recorded 0\\% utilisation of the job's GPU throughout all {len(slowed)} slowed CPU solves" if idle_ok else
+          "IDLE NOT SHOWN " + str({k: v for k, v in idle.items() if not (v[0] >= 1 and v[1] == 0)}))
+    keep = [(b, i) for b, i in big5 if (b, R[b][i]["level"]) not in slowed]
+    check("ls.clean", f"Leaving out the slowed levels gives $N^{{{fit([R[b][i]['n_dof'] for b, i in keep], [R[b][i]['cpu']['newton_s'] for b, i in keep]):.2f}}}$ "
+                      f"(at most $N^{{{fit([R[b][i]['n_dof'] for b, i in keep], [full(b, i) for b, i in keep]):.2f}}}$ with the failed attempts)")
+    sp = [R[b][i]["cpu"]["newton_s"] / R[b][i]["gpu"]["newton_s"] for b in LS_NAME for i in range(len(R[b])) if (b, R[b][i]["level"]) in slowed]
+    normal = sorted([(R[b][i]["cpu"]["newton_s"] / R[b][i]["gpu"]["newton_s"], b, R[b][i]["n_dof"], R[b][i]["gpu"]["device"])
+                     for b in LS_NAME for i in range(drop[b], len(R[b])) if R[b][i].get("gpu", {}).get("agree")], key=lambda v: -v[0])
+    nice = {"NVIDIA A100-PCIE-40GB": "A100 PCIe 40 GB", "NVIDIA A40": "A40", "NVIDIA L40S": "L40S", "NVIDIA A100-SXM4-40GB": "A100 SXM4 40 GB"}
+    check("ls.speed", f"at the slowed levels, up to {max(sp):.0f}, overstate the advantage of\nthe GPU")
+    after = [(b, R[b][i]["level"]) for b in LS_NAME for i in range(drop[b], len(R[b])) if R[b][i].get("gpu", {}).get("agree")]
+    big_ns = [(b, r["level"]) for b in LS_NAME for r in R[b] if r.get("gpu", {}).get("agree") and r["n_dof"] >= 1e5 and (b, r["level"]) not in slowed]
+    check("ls.after", f"at the only {word[len(after)]} GPU levels after the drop ({after[0][0][:2]} and {after[1][0][:2]} at level {after[0][1]}, also the only levels with a GPU solve\n"
+                      "and at least $10^5$ unknowns that were not slowed)" if len(after) == 2 and after[0][1] == after[1][1] and sorted(after) == sorted(big_ns) else "AFTER CHANGED")
+    check("ls.speed2", f"Newton with the GPU direct solver was {normal[0][0]:.1f} times ({normal[0][1][:2]},\n{normal[0][2]:,} unknowns, {nice[normal[0][3]]}) "
+                       f"and {normal[1][0]:.1f} times ({normal[1][1][:2]}, {normal[1][2]:,} unknowns, {nice[normal[1][3]]}) faster than Newton with multigrid on {threads}\nCPU threads"
+          if len(normal) == 2 else "NORMAL CHANGED")
+    # what C4-C6 would need
+    fac = [P[b]["criterion"][j][1] / P[b]["criterion"][j + 1][1] for b in ("C5_grooved_shaft", "C6_L_bracket_bolt") for j in range(len(P[b]["criterion"]) - 1)]
+    two_more = all(P[b]["criterion"][-1][1] / max(fac) > 1e-4 for b in ("C5_grooved_shaft", "C6_L_bracket_bolt"))
+    check("ls.need", f"C5 and C6, whose\ndifferences fell by factors of {min(fac):.1f} to {max(fac):.1f} per level, would need at least two more at the largest of these factors, "
+                     f"the next alone an estimated {stop['C5_grooved_shaft']['mem_pred_GB'] * KIB_GB:.0f} and\n{stop['C6_L_bracket_bolt']['mem_pred_GB'] * KIB_GB:.0f} GB"
+          if two_more and c4["criterion"][-1][1] / max(fac) <= 1e-4 else "NEED CHANGED")
+    check("ls.abs", f"solved the six 3D bodies with algebraic multigrid at up to {big[0] / 1e6:.1f} million\nunknowns; {word[len(passing)]} met the reference criterion, "
+                    "and the GPU direct solver did not fit one million unknowns")
+    check("ls.contrib", f"3D references verified against solutions with up to {big[0] / 1e6:.1f} million unknowns")
+    check("ls.limit", f"At millions of unknowns only {word[len(passing)]} of the six 3D bodies met the reference criterion within the\nmemory allowed per job")
+    fl = [next(l for l, d in P[b]["criterion"] if d <= 1e-4) for b in passing]
+    nd = lambda b, l: P[b]["n_dof"][P[b]["levels"].index(l)]
+    coarse = [nd(b, l // 2) for b, l in zip(passing, fl)]; fine = [nd(b, l) for b, l in zip(passing, fl)]
+    check("ls.fix", f"fixes references for {', '.join(b[:2] for b in passing[:-1])} and {passing[-1][:2]}. As in Section~\\ref{{sec:pilot}}, the coarser level of the first pair\n"
+                    f"that meets the criterion is accepted ({min(coarse):,} to {max(coarse):,} unknowns), its error estimated against the finer level\n"
+                    f"({min(fine) / 1e6:.2f} to {max(fine) / 1e6:.1f} million unknowns)")
+    logs = [open(f).read() for f in glob.glob(os.path.join(VA, "cluster_jobs", "ls.41*.out"))]
+    bud = {m for t in logs for m in re.findall(r"budget ([\d.]+) h, memory limit ([\d.]+) GB", t)}
+    check("ls.budget", f"memory limit of {float(next(iter(bud))[1]) * KIB_GB:.0f} GB and {float(next(iter(bud))[0]):.0f} h of\nsolving"
+          if len(bud) == 1 and len([t for t in logs if "budget" in t]) == 7 else "LIMIT CHANGED " + str(bud))
+
+
+LS_HOURS = int(float(re.search(r"LS_HOURS=([\d.]+)", open(os.path.join(VA, "..", "..", "ls_job.sh")).read()).group(1)))
+
+
 def conclusions():
     r"""Every number in the Conclusions (outside \pending) must occur in the expected text of a passing check of
     another section, so the summary cannot drift from the audited sentences (added 30 Dec)."""
     i = TEX.index("\\section{Conclusions}"); j = TEX.index("\\section*{Data availability}")
     s = re.sub(r"\\pending\{[^}]*\}", "", TEX[i:j])
     backed = " ".join(re.sub(r"\s+", " ", c["expected_text"]) for c in CHECKS if c["ok"])
-    nums = sorted(set(re.findall(r"\d+(?:[.,]\d+)*", s)), key=lambda x: -len(x))
+    nums = sorted(set(re.findall(r"\d+(?:[.,]\d+)*", s)), key=lambda x: (-len(x), x))     # a fixed order
     missing = [n for n in nums if n not in backed]
     check("concl.numbers", "" if not missing else "MISMATCH " + ",".join(missing), f"{len(nums)} numbers: {' '.join(nums)}")
 
 
-for f in (memory, ng, memory_table, platform, fe_counts, fem, solvers, kinn, no_hand, no_more, mms, v4, bs, abstract_rest, ph2, ar, ar2, ws, lp_bsa, nc_qc_ts, mf, al, al2, gg, ws2, vb_ap, ggh, nb_ops, methods5):
+for f in (memory, ng, memory_table, platform, fe_counts, fem, solvers, kinn, no_hand, no_more, mms, v4, bs, abstract_rest, ph2, ar, ar2, ws, lp_bsa, nc_qc_ts, mf, al, al2, gg, ws2, vb_ap, ggh, nb_ops, methods5, ls):
     f()
 conclusions()
 

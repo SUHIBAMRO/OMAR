@@ -104,23 +104,18 @@ Rules for the research:
    runs.
    Blocked by: none.
 5. `[auto]` **Large-study pre-registration draft.** Covers the full LS ladder after the pilot: sizes, limits, the
-   CPU-noise fix (whole-node jobs, `bsub -x`, as a proposal), and acceptance criteria written before any data.
-   Blocked by: the LS pilot results (item 6).
-6. `[Omar]` **LS pilot results.** After about 08:00 cluster time on 31 Dec:
-   - on the cluster: `bash ~/go.sh ls`, then `cp ~/ls_latest.tar.gz ~/0_download/`;
-   - download the file in the portal and attach it in the chat.
-
-   Then `[auto]`:
-   - `round_ls score` and `round_figures ls`;
-   - the paper `\pending{large-scale study}`, the report, the email draft and an LS section on the dashboard.
-7. `[auto]` **LS section on the dashboard.** Comes from the scored LS results, with checks in `dashboard_data.py`.
-   Blocked by: item 6.
+   test of the early CPU slow-down (cause unknown; whole-node jobs, `bsub -x`, as one proposal to test), and acceptance criteria written before any data.
+   Size every level with its measured WALL-CLOCK time (failed load-step attempts included; a choice made after the
+   pilot's score, label it so), not the registered newton_s; both include the early slow-down; T1, C2, C3 have references; C4 needs about 397 GB at level 48, C5/C6 232/180 GB.
+   Blocked by: none (pilot scored 30 Dec).
+6. DONE 30 Dec: LS pilot fetched, scored (8 of 10), figures, paper, report (rev 368, PDF 80 pages), email draft and
+   dashboard LS section (page version 6). See PROJECT_STATUS.
 
 ## Needs Omar
 
 - Data repository and licence for the paper's data and code.
 - The author list.
-- When to send the email to Professor Rabczuk (draft ready; waiting for the LS results).
+- When to send the email to Professor Rabczuk (draft ready with the LS results: verification_workflow/2026-12-30_email_update_DRAFT.txt, report PDF of 30 Dec, 80 pages).
 - Try the "In words" mode of the Ask the agent app once, and say how Claude's answer read.
 
 ## Done
