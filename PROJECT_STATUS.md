@@ -28593,3 +28593,10 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   TO DISCUSS AT SCORING: in the partial data the CPU time per Newton iteration DROPS at the finest stored level of C3 and C4
   (C3 ~63 -> ~25 s, C4 ~130 -> ~58 s per iteration), so the CPU fit t ~ N^1.01 over >= 100,000 unknowns is not trustworthy;
   check node/host and load-step data (LSP8) before writing any CPU scaling number.
+  LOOKED INTO (partial fetch-3 data): the drop is in the AMG-CG linear solve, not in the algorithm: C3 level 16 solve 467 s
+  for 8 Newton x <=21 CG iterations (~2.8 s per CG iteration at 217,119 unknowns) against level 24 84 s for 8 x <=27 (~0.39 s at
+  563,358); C4 level 12 344 s against level 16 62 s with the same 3 Newton iterations. Same host per body, same iteration
+  counts, no concurrency inside the job (8 slots, OMP/MKL/OpenBLAS 8 threads, only the nvidia-smi logger in the background),
+  so the likely cause is other jobs on the shared node (memory bandwidth). Consequence for scoring: CPU times of the pilot are
+  load-dependent; report them with this caveat (post hoc, labelled) and do not fit a CPU exponent from them without it.
+  For the big study: request whole nodes (bsub -x) for any CPU timing that enters a claim (to decide at its pre-registration).
