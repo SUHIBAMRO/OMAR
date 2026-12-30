@@ -1,51 +1,227 @@
-// Chat mode of the agent app, end to end in Chromium with a stand-in for Claude that calls the two page tools.
+// Chat mode of the agent app, end to end in Chromium with a stand-in for Claude (window.claude.use('sample') is stubbed)
+// that calls the two page tools. Exits 1 with the list of failures on any mismatch, thrown check or page error.
 // Serve agent_app (python3 -m http.server 8765) and run: node test_chat.js
 const { chromium } = require('playwright');
+
+const fails = [];
+const check = (ok, what, got) => { if (!ok) fails.push(what + (got === undefined ? '' : ' -- got ' + JSON.stringify(got))); };
+
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage();
   const errs = []; p.on('pageerror', (e) => errs.push(String(e))); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
+  // the web fonts are not under test: answer them locally so that the test does not depend on the network
+  await p.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.fulfill({status: 200, contentType: 'text/css', body: ''}));
   await p.addInitScript(() => {
     window.__calls = [];
+    let ix = null;
+    const core = async () => (ix ||= AgentCore.index(await (await fetch('memory.json')).json()));
+    const $ = (id) => document.getElementById(id);
+    const form = () => ({ch: $('f-ch').value, ph: $('f-ph').value, ov: $('f-ov').value, ns: $('f-ns').value, lm: $('f-lm').value,
+                          as: $('f-as').value, sy: $('f-sy').value, be: $('f-be').value, q: $('q').value, t: $('t').value, lvl: $('lvl').textContent});
+    // a decide_level call, the form right after it and the decision of agent_core on the same features (`used`: the
+    // values the page must decide with when it clamps an input)
+    const decide = async (T, inp, used = {}) => {
+      const r = T.decide_level.execute(inp), f = form(), u = {...inp, ...used};
+      const fv = AgentCore.fvec({circle_holes: +u.circle_holes, polygon_holes: +u.polygon_holes, outer_vertices: +u.outer_vertices,
+        lambda_min: +u.lambda_min, n_stress_singular: +u.n_stress_singular, aspect: +u.aspect, symmetry_bc: +u.symmetry_bc, bending: +u.bending});
+      const d = AgentCore.decide(await core(), fv, inp.qoi, inp.target, null);
+      return {inp, r, form: f, direct: {level: d.level, near: d.near.map((c) => c.name)}};
+    };
+    const attempt = (fn) => { try { return {threw: false, value: fn()}; } catch (e) { return {threw: true, msg: String(e && e.message)}; } };
+    // a rectangle 3:1 clamped on the left and loaded on the right, one circular hole: two clamped-free right angles and
+    // two free-free right angles; tension (bending 0) or an end load across it (bending 1)
+    const plate = async (T, bending) => {
+      const c1 = T.corner_exponent.execute({angle_deg: 90, edge_a: 'clamped', edge_b: 'free'});
+      const c2 = T.corner_exponent.execute({angle_deg: 90, edge_a: 'free', edge_b: 'free'});
+      const ex = [c1, c1, c2, c2].map((c) => c.exponent).filter((x) => x !== null);
+      return {c1, c2, d: await decide(T, {circle_holes: 1, polygon_holes: 0, outer_vertices: 4, lambda_min: Math.min(...ex, 2),
+        n_stress_singular: ex.filter((x) => x < 1).length, aspect: 3, symmetry_bc: 0, bending, qoi: 'rel_L2', target: 0.003})};
+    };
+    const V = {circle_holes: 1, polygon_holes: 0, outer_vertices: 4, lambda_min: 0.7112, n_stress_singular: 2, aspect: 3, symmetry_bc: 0,
+               bending: 0, qoi: 'rel_L2', target: 0.01};
     const fake = async (msgs, opts) => {
       const T = Object.fromEntries(opts.tools.map((t) => [t.name, t]));
-      // a rectangle 3:1, clamped left, loaded right: two clamped-free right angles, two free-free right angles
-      const c1 = await T.corner_exponent.execute({angle_deg: 90, edge_a: 'clamped', edge_b: 'free'});
-      const c2 = await T.corner_exponent.execute({angle_deg: 90, edge_a: 'free', edge_b: 'free'});
-      const lam = Math.min(...[c1.exponent, c2.exponent].filter((x) => x !== null), 2);
-      const ns = [c1, c1, c2, c2].filter((c) => c.exponent !== null && c.exponent < 1).length;
-      const r = await T.decide_level.execute({circle_holes: 1, polygon_holes: 0, outer_vertices: 4, lambda_min: lam, n_stress_singular: ns,
-        aspect: 3, symmetry_bc: 0, bending: 0, qoi: 'stress_L2', target: 0.01});
-      window.__calls.push({c1, c2, r, first: msgs[0].content.slice(0, 40), n: msgs.length});
+      const q = msgs[msgs.length - 1].content, rec = {n: msgs.length, first: msgs[0].content.slice(0, 40), q};
+      window.__calls.push(rec);
+      if (q.includes('TURN1')) Object.assign(rec, await plate(T, 0));
+      else if (q.includes('TURN2')) Object.assign(rec, await plate(T, 1));
+      else if (q.includes('ERRORS')) {
+        const C = (inp) => attempt(() => T.corner_exponent.execute(inp));
+        rec.corner = {
+          a0: C({angle_deg: 0, edge_a: 'free', edge_b: 'free'}), a365: C({angle_deg: 365, edge_a: 'free', edge_b: 'free'}),
+          aNaN: C({angle_deg: NaN, edge_a: 'free', edge_b: 'free'}), aInf: C({angle_deg: Infinity, edge_a: 'free', edge_b: 'free'}),
+          aWord: C({angle_deg: 'ninety', edge_a: 'free', edge_b: 'free'}), roller: C({angle_deg: 90, edge_a: 'roller', edge_b: 'free'}),
+          nu05: C({angle_deg: 90, edge_a: 'free', edge_b: 'free', nu: 0.5}), nuNeg: C({angle_deg: 90, edge_a: 'free', edge_b: 'free', nu: -0.1}),
+          nuBool: C({angle_deg: 90, edge_a: 'free', edge_b: 'free', nu: true}),
+          three: C({angle_deg: -1, edge_a: 'x', edge_b: 'free', nu: 0.7}),
+          snap92: C({angle_deg: 92, edge_a: 'clamped', edge_b: 'free'}), str270: C({angle_deg: '270', edge_a: 'free', edge_b: 'free'}),
+          same180: C({angle_deg: 180, edge_a: 'free', edge_b: 'free'}), same178: C({angle_deg: 178, edge_a: 'clamped', edge_b: 'clamped'}),
+          diff180: C({angle_deg: 180, edge_a: 'clamped', edge_b: 'free'}), cc360: C({angle_deg: 360, edge_a: 'clamped', edge_b: 'clamped'}),
+          ss270: C({angle_deg: 270, edge_a: 'symmetry', edge_b: 'symmetry'}), ss360: C({angle_deg: 360, edge_a: 'symmetry', edge_b: 'symmetry'}),
+          nu032: C({angle_deg: 90, edge_a: 'free', edge_b: 'clamped', nu: 0.32}), nu02: C({angle_deg: 90, edge_a: 'free', edge_b: 'clamped', nu: 0.2}),
+          nu0495: C({angle_deg: 90, edge_a: 'free', edge_b: 'clamped', nu: 0.495}), nu049: C({angle_deg: 90, edge_a: 'free', edge_b: 'clamped', nu: 0.49}),
+          hex: C({angle_deg: '0x5A', edge_a: 'free', edge_b: 'clamped'}), deg4: C({angle_deg: 4, edge_a: 'free', edge_b: 'free'}), nuStr: C({angle_deg: 90, edge_a: 'free', edge_b: 'clamped', nu: '0.45'}),
+          a1: C({angle_deg: 1, edge_a: 'free', edge_b: 'clamped'})};
+        // an invalid decide_level call must throw and leave the page as it was
+        const D = (inp) => { const before = form(); const x = attempt(() => T.decide_level.execute(inp)); x.unchanged = JSON.stringify(form()) === JSON.stringify(before); return x; };
+        rec.decide = {
+          frac: D({...V, circle_holes: 1.5}), neg: D({...V, polygon_holes: -1}), ov2: D({...V, outer_vertices: 2}),
+          lm0: D({...V, lambda_min: 0}), lm25: D({...V, lambda_min: 2.5}), as05: D({...V, aspect: 0.5}), asMissing: D({...V, aspect: undefined}),
+          beTrue: D({...V, bending: true}), sy2: D({...V, symmetry_bc: 2}), beWord: D({...V, bending: 'yes'}), qoi: D({...V, qoi: 'stress'}),
+          t002: D({...V, target: 0.02}), nsNoLm: D({...V, n_stress_singular: 1, lambda_min: 2}), lmNoNs: D({...V, n_stress_singular: 0}),
+          three: D({...V, outer_vertices: 2, bending: true, target: 0.5})};
+        rec.strings = await decide(T, {...V, circle_holes: '1', symmetry_bc: '0', bending: '1', target: '0.01'});
+        rec.wide = await decide(T, {...V, aspect: 25}, {aspect: Math.exp(2.3)});
+        rec.sharp = await decide(T, {...V, lambda_min: 0.01, n_stress_singular: 1}, {lambda_min: 0.02});
+      } else if (q.includes('SLOW')) {
+        await new Promise((res) => { window.__release = res; });             // the test clears the conversation meanwhile
+        rec.afterClear = attempt(() => T.decide_level.execute(V));
+        rec.formAfterClear = form();
+        return {text: 'STALE ANSWER OF THE OLD CONVERSATION', truncated: false};
+      }
       opts.onText({text: 'partial'});
-      return {text: 'The agent chose ' + r.level_chosen_by_agent + '.', truncated: false};
+      return {text: 'answer to ' + q.slice(0, 12), truncated: false};
     };
     window.claude = {use: (name) => Promise.resolve(name === 'sample' ? fake : null)};
   });
   await p.goto('http://localhost:8765/index.html');
   await p.waitForSelector('#app:not([hidden])', {timeout: 60000});
   await p.click('#m-say');
-  await p.fill('#say', 'A plate three times as long as high, clamped left, pulled right, one hole; stress within 1%.');
-  await p.click('#send');
-  await p.waitForFunction(() => window.__calls.length === 1 && !document.getElementById('send').disabled);
-  const res = await p.evaluate(() => {
-    const c = window.__calls[0];
-    return {c, lvl: document.getElementById('lvl').textContent, q: document.getElementById('q').value, t: document.getElementById('t').value,
-            lm: document.getElementById('f-lm').value, ns: document.getElementById('f-ns').value,
-            chat: [...document.querySelectorAll('#chat .msg')].map((m) => m.className + ': ' + m.textContent)};
-  }).catch((e) => ({err: String(e)}));
-  // the same decision directly from agent_core on the same memory
-  const direct = await p.evaluate(async () => {
-    const mem = await (await fetch('memory.json')).json(); const ix = AgentCore.index(mem);
-    const fv = AgentCore.fvec({circle_holes: 1, polygon_holes: 0, outer_vertices: 4, lambda_min: window.__calls[0].c1.exponent, n_stress_singular: 2, aspect: 3, symmetry_bc: 0, bending: 0});
-    const r = AgentCore.decide(ix, fv, 'stress_L2', 0.01, null);
-    return {level: r.level, near: r.near.map((c) => c.name)};
-  });
-  console.log(JSON.stringify({c1: res.c?.c1, c2: res.c?.c2, level_tool: res.c?.r.level_chosen_by_agent, near_tool: res.c?.r.nearest_classes,
-    direct, rare: res.c?.r.rare_features, record: res.c?.r.record_in_round_NB, page_level: res.lvl, q: res.q, t: res.t, lm: res.lm, ns: res.ns,
-    first: res.c?.first, chat: res.chat, errs}, null, 1));
-  // a second turn carries the history
-  await p.fill('#say', 'And within 0.1%?'); await p.click('#send');
-  await p.waitForFunction(() => window.__calls.length === 2 && !document.getElementById('send').disabled);
-  console.log('second turn messages sent:', await p.evaluate(() => window.__calls[1].n));
+  const ask = async (text, n) => {
+    await p.fill('#say', text); await p.click('#send');
+    await p.waitForFunction((k) => window.__calls.length === k && !document.getElementById('send').disabled, n);
+    return p.evaluate((k) => window.__calls[k - 1], n);
+  };
+  const seen = (d, what) => {
+    const {inp, r, form, direct} = d;
+    const lvlText = direct.level === '>8' ? 'Finer than 8' : 'Level ' + direct.level;
+    check(form.lvl === lvlText, `${what}: page level equals AgentCore.decide`, [form.lvl, direct.level]);
+    check(r.level_chosen_by_agent === (direct.level === '>8' ? 'finer than level 8' : 'level ' + direct.level), `${what}: tool level equals AgentCore.decide`, r.level_chosen_by_agent);
+    check(JSON.stringify(r.nearest_classes) === JSON.stringify(direct.near), `${what}: neighbours equal AgentCore.decide`, [r.nearest_classes, direct.near]);
+    for (const [k, id] of [['circle_holes', 'ch'], ['polygon_holes', 'ph'], ['outer_vertices', 'ov'], ['n_stress_singular', 'ns'], ['symmetry_bc', 'sy'], ['bending', 'be']]) {
+      check(form[id] === String(+inp[k]), `${what}: form ${k} equals the tool input`, [form[id], inp[k]]);
+    }
+    check(+form.lm === +inp.lambda_min, `${what}: form lambda_min equals the tool input`, [form.lm, inp.lambda_min]);
+    check(Math.abs(Math.exp(+form.as) - inp.aspect) <= 1e-12 * inp.aspect, `${what}: form aspect equals the tool input`, [Math.exp(+form.as), inp.aspect]);
+    check(form.q === inp.qoi && +form.t === +inp.target, `${what}: form quantity and target equal the tool input`, [form.q, form.t]);
+    check(JSON.stringify(r.notes) === '[]', `${what}: no notes`, r.notes);
+  };
+
+  // turn 1 and 2: rel_L2 at 0.3 %, where the level depends on the features (tension 8, load across 6)
+  const t1 = await ask('TURN1 A plate three times as long as high, clamped left, pulled right, one hole; displacement within 0.3%.', 1);
+  check(t1.n === 1 && t1.first.startsWith('You help an engineer'), 'turn 1: one message with the rules first', [t1.n, t1.first]);
+  check(t1.c1.exponent === 0.7112 && t1.c1.angle_deg_used === 90 && t1.c1.nu_used === 0.3 && !('warning' in t1.c1), 'clamped-free 90 deg = 0.7112', t1.c1);
+  check(t1.c2.exponent === null, 'free-free 90 deg has no singular exponent', t1.c2);
+  seen(t1.d, 'turn 1');
+  const t2 = await ask('TURN2 The same plate with the load across its free end.', 2);
+  check(t2.n === 3, 'turn 2 carries the history (3 messages)', t2.n);
+  seen(t2.d, 'turn 2');
+  check(t1.d.direct.level === 8 && t2.d.direct.level === 6, 'discriminating scenario: tension level 8, load across level 6', [t1.d.direct.level, t2.d.direct.level]);
+
+  // tool errors (F3, F4) and the edge cases of the lookup
+  const e = await ask('ERRORS', 3);
+  const C = e.corner, D = e.decide;
+  const thrown = (x, what, ...parts) => check(x.threw && parts.every((s) => x.msg.includes(s)), `${what} throws with ${JSON.stringify(parts)}`, x);
+  for (const k of ['a0', 'a365', 'aNaN', 'aInf', 'aWord']) thrown(C[k], 'corner_exponent ' + k, 'angle_deg must be a number in (0, 360]');
+  thrown(C.roller, 'corner_exponent roller', 'edge_a must be "free", "clamped" or "symmetry"');
+  for (const k of ['nu05', 'nuNeg', 'nuBool']) thrown(C[k], 'corner_exponent ' + k, 'nu must be a number in [0, 0.5)');
+  thrown(C.three, 'corner_exponent with three problems', 'angle_deg must', 'edge_a must', 'nu must', 'Correct the call');
+  const ok = (x, what, want) => check(!x.threw && Object.entries(want).every(([k, v]) => JSON.stringify(x.value[k]) === JSON.stringify(v)), what, x);
+  ok(C.snap92, '92 deg snaps to 90', {angle_deg_used: 90, nu_used: 0.3, exponent: 0.7112});
+  check(!C.snap92.threw && !('warning' in C.snap92.value), '92 deg: no warning', C.snap92);
+  ok(C.str270, "angle '270' as a string", {angle_deg_used: 270, exponent: 0.5445});
+  ok(C.same180, '180 deg free/free is not a corner', {angle_deg_used: 180, exponent: null, note: 'not a corner'});
+  ok(C.same178, '178 deg clamped/clamped snaps to 180: not a corner', {angle_deg_used: 180, exponent: null, note: 'not a corner'});
+  ok(C.diff180, '180 deg clamped/free is a corner', {angle_deg_used: 180, exponent: 0.5});
+  ok(C.cc360, 'clamped/clamped 360 = 0.5 (double root)', {exponent: 0.5});
+  ok(C.ss270, 'symmetry/symmetry 270 = 1/3 (double root)', {exponent: 0.3333});
+  ok(C.ss360, 'symmetry/symmetry 360 = 0.5 (double root)', {exponent: 0.5});
+  ok(C.nu032, 'nu 0.32 uses 0.3 without warning', {nu_used: 0.3, exponent: 0.7112, warning: undefined});
+  ok(C.nu02, 'nu 0.2 uses 0.3', {nu_used: 0.3});
+  check(!C.nu02.threw && /more than 0\.05/.test(C.nu02.value.warning || ''), 'nu 0.2 warns', C.nu02);
+  ok(C.nu0495, 'nu 0.495 uses 0.45', {nu_used: 0.45, exponent: 0.6216});
+  check(!C.nu0495.threw && /0\.49 or above/.test(C.nu0495.value.warning || ''), 'nu 0.495 warns', C.nu0495);
+  check(!C.nu049.threw && /0\.49 or above/.test(C.nu049.value.warning || ''), 'nu 0.49 warns', C.nu049);
+  check(C.hex.threw && /angle_deg/.test(C.hex.msg || ''), 'a hexadecimal angle string is rejected', C.hex);
+  check(!C.deg4.threw && C.deg4.value.angle_deg_used === 5 && /starts at 5 degrees/.test(C.deg4.value.warning || ''), 'an angle below 5 degrees warns', C.deg4);
+  ok(C.nuStr, "nu '0.45' as a string", {nu_used: 0.45, exponent: 0.6216, warning: undefined});
+  ok(C.a1, '1 deg is looked up at 5 deg', {angle_deg_used: 5});
+  check(!C.a1.threw && /starts at 5 degrees/.test(C.a1.value.warning || ''), '1 deg warns', C.a1);
+  const want = {frac: ['circle_holes must be an integer >= 0'], neg: ['polygon_holes must be an integer >= 0'], ov2: ['outer_vertices must be at least 3'],
+    lm0: ['lambda_min must be in (0, 2]'], lm25: ['lambda_min must be in (0, 2]'], as05: ['aspect must be a number >= 1'], asMissing: ['aspect must be a number >= 1', 'got nothing'],
+    beTrue: ['bending must be 0 or 1, got true'], sy2: ['symmetry_bc must be 0 or 1'], beWord: ['bending must be 0 or 1'], qoi: ['qoi must be one of'],
+    t002: ['target must be one of 0.01, 0.003, 0.001'], nsNoLm: ['needs lambda_min < 1'], lmNoNs: ['needs n_stress_singular >= 1'],
+    three: ['outer_vertices must be at least 3', 'bending must be 0 or 1', 'target must be one of', 'Nothing was changed on the page']};
+  for (const [k, parts] of Object.entries(want)) { thrown(D[k], 'decide_level ' + k, ...parts); check(D[k].unchanged, `decide_level ${k} leaves the page unchanged`); }
+  seen(e.strings, "decide_level with '1' / '0' strings");
+  const w = e.wide;
+  check(w.r.notes.length === 1 && /above the largest aspect ratio of the page, 9\.97/.test(w.r.notes[0]), 'aspect 25 is clamped and said so', w.r.notes);
+  check(Math.abs(w.r.features_used.aspect - Math.exp(2.3)) < 1e-9 && +w.form.as === 2.3, 'aspect 25 decided as exp(2.3)', [w.r.features_used.aspect, w.form.as]);
+  const lvlOf = (d) => (d.direct.level === '>8' ? 'Finer than 8' : 'Level ' + d.direct.level);
+  check(w.form.lvl === lvlOf(w) && JSON.stringify(w.r.nearest_classes) === JSON.stringify(w.direct.near), 'aspect 25: page level equals AgentCore.decide at exp(2.3)', [w.form.lvl, w.direct]);
+  const s = e.sharp;
+  check(s.r.notes.length === 1 && /below the smallest value of the page, 0\.02/.test(s.r.notes[0]) && +s.form.lm === 0.02 && s.r.features_used.lambda_min === 0.02,
+        'lambda_min 0.01 is clamped to 0.02 and said so', [s.r.notes, s.form.lm]);
+  check(s.form.lvl === lvlOf(s) && JSON.stringify(s.r.nearest_classes) === JSON.stringify(s.direct.near), 'lambda_min 0.01: page level equals AgentCore.decide at 0.02', [s.form.lvl, s.direct]);
+
+  // F9: an answer of a conversation cleared while it was running is neither shown nor kept, and its tools do nothing
+  const formBefore = await p.evaluate(() => document.getElementById('f-lm').value + '|' + document.getElementById('lvl').textContent);
+  await p.fill('#say', 'SLOW'); await p.click('#send');
+  await p.waitForFunction(() => window.__calls.length === 4 && typeof window.__release === 'function');
+  await p.click('#clear');
+  await p.evaluate(() => window.__release());
+  await p.waitForFunction(() => !document.getElementById('send').disabled);
+  const slow = await p.evaluate(() => window.__calls[3]);
+  check(slow.n === 7, 'the slow question was sent with the old history (7 messages)', slow.n);
+  check(slow.afterClear.threw && /new conversation/.test(slow.afterClear.msg), 'a tool of the cleared conversation throws', slow.afterClear);
+  check(slow.formAfterClear.lm + '|' + slow.formAfterClear.lvl === formBefore, 'a tool of the cleared conversation does not change the page', [slow.formAfterClear, formBefore]);
+  const chat1 = await p.evaluate(() => [...document.querySelectorAll('#chat .msg')].map((m) => m.textContent));
+  check(chat1.length === 0, 'the cleared chat stays empty', chat1);
+  const after = await ask('AFTER the reset, a new question', 5);
+  check(after.n === 1, 'the new conversation starts without the old history (1 message)', after.n);
+  const chat2 = await p.evaluate(() => [...document.querySelectorAll('#chat .msg')].map((m) => m.className + ': ' + m.textContent));
+  check(chat2.length === 2 && !chat2.join(' ').includes('STALE'), 'the new chat has only the new question and its answer', chat2);
+
+  // F6, F8: from memory with an empty or unknown name clears the answer; accessible texts
+  await p.click('#m-cls');
+  const shown = () => p.evaluate(() => ({lvl: document.getElementById('lvl').textContent, why: document.getElementById('why').textContent,
+    bars: document.getElementById('bars').children.length, sr: document.getElementById('bars-sr-body').children.length,
+    near: document.getElementById('near').children.length, verdict: document.getElementById('verdict-box').hidden,
+    srChosen: [...document.querySelectorAll('#bars-sr-body tr')].filter((t) => t.textContent.includes('(chosen)')).length}));
+  const full = await shown();
+  check(full.bars === 5 && full.sr === 5 && full.near === 3 && full.verdict === false && full.why !== '', 'a random class is shown in full', full);
+  for (const name of ['', 'no_such_class']) {
+    await p.fill('#cls', name);
+    const x = await shown();
+    check(x.lvl === '—' && x.why === '' && x.bars === 0 && x.sr === 0 && x.near === 0 && x.verdict === true, `class name ${JSON.stringify(name)} clears the answer`, x);
+  }
+  await p.fill('#cls', 'B_nh_cook');
+  const cook = await shown();
+  check(cook.bars === 5 && cook.sr === 5 && cook.near === 3 && cook.verdict === false && cook.srChosen <= 1, 'B_nh_cook is shown again', cook);
+  const a11y = await p.evaluate(() => ({lm: document.getElementById('f-lm').getAttribute('aria-valuetext'), vlm: document.getElementById('v-lm').textContent,
+    as: document.getElementById('f-as').getAttribute('aria-valuetext'), vas: document.getElementById('v-as').textContent,
+    live: document.getElementById('lvl').parentElement.getAttribute('aria-live'), role: document.getElementById('bars').getAttribute('role'),
+    hidden: document.getElementById('bars').getAttribute('aria-hidden'), cap: document.getElementById('bars-cap').textContent}));
+  check(a11y.lm === a11y.vlm && a11y.as === a11y.vas && a11y.live === 'polite' && a11y.role === null && a11y.hidden === 'true' && /target of/.test(a11y.cap),
+        'aria-valuetext, aria-live and the screen-reader table', a11y);
+
+  // the page still fits a 400 px screen (the screen-reader table must not widen it)
+  const narrow = await b.newPage({viewport: {width: 400, height: 900}});
+  narrow.on('pageerror', (x) => errs.push(String(x)));
+  await narrow.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.fulfill({status: 200, contentType: 'text/css', body: ''}));
+  await narrow.goto('http://localhost:8765/index.html');
+  await narrow.waitForSelector('#app:not([hidden])', {timeout: 60000});
+  const sw = await narrow.evaluate(() => document.documentElement.scrollWidth);
+  check(sw <= 400, 'the page fits a 400 px width', sw);
+
+  check(errs.length === 0, 'no page errors', errs);
   await b.close();
-})();
+  console.log(JSON.stringify({turn1: {level: t1.d.direct.level, near: t1.d.direct.near, record: t1.d.r.record_in_round_NB, rare: t1.d.r.rare_features},
+    turn2: {level: t2.d.direct.level, near: t2.d.direct.near}, notes_wide: w.r.notes, notes_sharp: s.r.notes,
+    corner_error_example: C.three.msg, decide_error_example: D.three.msg}, null, 1));
+  if (fails.length) { console.error(`FAIL: ${fails.length} check(s)\n- ` + fails.join('\n- ')); process.exit(1); }
+  console.log('PASS: all chat checks');
+})().catch((e) => {
+  console.error('FAIL: the test stopped: ' + (e && e.stack || e) + (fails.length ? `\nchecks failed before it stopped (${fails.length}):\n- ` + fails.join('\n- ') : ''));
+  process.exit(1);
+});

@@ -77,6 +77,7 @@ textarea{width:100%;font:inherit;font-size:16px;padding:8px 10px;border:1px soli
 .btn:disabled{opacity:.55;cursor:default}
 [hidden]{display:none!important}
 details summary{cursor:pointer;color:var(--mute);font-size:14px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 </style>
 </head>
 <body>
@@ -109,7 +110,7 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
       <input type="text" id="cls" list="cls-list" autocomplete="off" spellcheck="false">
       <datalist id="cls-list"></datalist>
       <div class="seg"><button type="button" class="btn" id="rnd">Random class</button></div>
-      <p class="note">The class is left out of the neighbours, so the agent decides as if it had never seen it. Its own errors then show whether the choice was right.</p>
+      <p class="note">The class's own errors are left out of the neighbours, so its level is predicted from other classes. The correction factor is learned on all 5,000 classes, this one included, which changes it very little. Its own errors then show whether the choice was right.</p>
     </div>
 
     <div id="feat">
@@ -122,7 +123,7 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
         <div><label for="f-ns">Stress-singular corners</label><select id="f-ns"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option></select><p class="note" id="c-ns"></p></div>
       </div>
       <label for="f-lm">Smallest corner exponent λ: <span id="v-lm"></span></label>
-      <input type="range" id="f-lm" min="0.2" max="2" step="any" value="0.7112">
+      <input type="range" id="f-lm" min="0.02" max="2" step="any" value="0.7112">
       <p class="note">2 means no singular corner. A re-entrant right angle with free edges gives 0.54; a clamped edge meeting a free edge at a right angle gives 0.71 (Poisson's ratio 0.3, plane strain). <span id="c-lm"></span></p>
       <label for="f-as">Aspect ratio (long side / short side): <span id="v-as"></span></label>
       <input type="range" id="f-as" min="0" max="2.3" step="any" value="0.69">
@@ -147,11 +148,15 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
 
   <section class="zone" aria-labelledby="h-out">
     <h2 id="h-out">The agent's answer</h2>
-    <div class="readout"><span class="big" id="lvl">—</span><span id="lvl-note"></span></div>
+    <div class="readout" aria-live="polite" aria-atomic="true"><span class="big" id="lvl">—</span><span id="lvl-note"></span></div>
     <p class="why" id="why"></p>
     <p class="why warn" id="deg" hidden></p>
 
-    <div class="bars" id="bars" role="img" aria-label="Predicted error at each mesh level against the target"></div>
+    <div class="bars" id="bars" aria-hidden="true"></div>
+    <div class="sr-only"><table id="bars-sr"><caption id="bars-cap">Predicted error at each mesh level against the target</caption>
+      <thead><tr><th scope="col">Level</th><th scope="col">Unknowns, about</th><th scope="col">Predicted error, corrected</th><th scope="col">Neighbours' mean, before correction</th><th scope="col">Meets the target</th></tr></thead>
+      <tbody id="bars-sr-body"></tbody>
+    </table></div>
     <div class="axis" aria-hidden="true"><div></div><div id="ticks"></div><div></div></div>
     <div class="key"><span><i></i>predicted error, corrected</span><span><i class="raw"></i>neighbours' mean, before correction</span><span><i class="tg"></i>target</span></div>
 
@@ -256,6 +261,18 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
       const c = document.createElement('div'); c.textContent = w.v != null ? pct(w.v) : 'no data';
       row.append(a, tr, c); box.appendChild(row);
     }
+    // the same numbers for screen readers (the bars themselves are aria-hidden)
+    $('bars-cap').textContent = `Predicted error at each mesh level against the target of ${pct(target)}`;
+    const sr = $('bars-sr-body'); sr.replaceChildren();
+    for (const w of rows) {
+      const tr = document.createElement('tr');
+      for (const v of ['Level ' + w.n + (w.n === r.level ? ' (chosen)' : ''), w.md ? int(w.md) : 'no data',
+                       w.v != null ? pct(w.v) : 'no data', w.raw != null ? pct(w.raw) : 'no data',
+                       w.v == null ? 'no data' : w.v <= target ? 'yes' : 'no']) {
+        const td = document.createElement('td'); td.textContent = v; tr.appendChild(td);
+      }
+      sr.appendChild(tr);
+    }
     const tk = $('ticks'); tk.replaceChildren();
     for (const v of [1e-4, 1e-3, 1e-2, 1e-1]) { const s = document.createElement('span'); s.style.left = x(v) + '%'; s.textContent = pct(v); tk.appendChild(s); }
   }
@@ -266,11 +283,19 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
     let fv, leave = null, cls = null;
     if (mode === 'cls') {
       cls = ix.byName.get($('cls').value.trim());
-      if (!cls) { $('lvl').textContent = '—'; $('lvl-note').textContent = 'Type or pick a class name.'; return null; }
+      if (!cls) {                        // no class: clear the previous class's answer instead of leaving it on screen
+        $('lvl').textContent = '—'; $('lvl-note').textContent = 'Type or pick a class name.';
+        $('why').textContent = ''; $('deg').hidden = true; $('deg').textContent = '';
+        $('bars').replaceChildren(); $('bars-sr-body').replaceChildren(); $('bars-cap').textContent = 'No class chosen';
+        $('near').replaceChildren(); $('verdict-box').hidden = true;
+        return null;
+      }
       fv = cls.fv; leave = cls.name; setControls(fv);
     } else fv = problemFv();
     $('v-lm').textContent = fv[3].toFixed(2);
     $('v-as').textContent = Math.exp(fv[5]).toFixed(2);
+    $('f-lm').setAttribute('aria-valuetext', fv[3].toFixed(2));
+    $('f-as').setAttribute('aria-valuetext', Math.exp(fv[5]).toFixed(2));
     cover('c-ch', 0, +$('f-ch').value); cover('c-ph', 1, +$('f-ph').value); cover('c-ov', 2, +$('f-ov').value / 4);
     cover('c-ns', 4, +$('f-ns').value); cover('c-sy', 6, +$('f-sy').value); cover('c-be', 7, +$('f-be').value);
     const lmv = fv[3], asv = fv[5];
@@ -339,41 +364,84 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
 
 
   // ---------------- describe in words: Claude fills the form, the agent decides ----------------
-  let sampleP = null, history = [], busy = false, corners = null;
+  let sampleP = null, history = [], busy = false, corners = null, convo = 0;
   const getSample = () => (sampleP ||= (window.claude?.use ? window.claude.use('sample') : Promise.resolve(null)));
   const FEAT = ['circular holes', 'polygonal holes', 'outer corners', 'smallest corner exponent', 'stress-singular corners', 'aspect ratio', 'symmetry boundary', 'bending load'];
   const RULES = `You help an engineer ask a verification agent which finite-element mesh level a 2D hyperelastic (neo-Hookean) problem needs. The agent's rule decides the level; you never choose or change it.
 
 Steps:
-1. From the engineer's words, work out the agent's eight features. outer_vertices: corners of the outer boundary (4 for a rectangle). circle_holes, polygon_holes: counts of holes. For every corner of the outer boundary or of a polygonal hole, call corner_exponent with its interior angle (measured inside the material: 90 for a convex rectangle corner, 270 for a re-entrant corner, 360 for a crack tip) and the conditions of its two edges (free = traction-free or loaded by a traction, clamped = fixed, symmetry = roller). lambda_min is the smallest exponent returned (2 if none is returned); n_stress_singular counts the corners with exponent below 1. Circular holes have no corners. aspect: long side over short side of the bounding box (at least 1). symmetry_bc: 1 if any edge is a symmetry or roller edge. bending: 1 if the load is mainly transverse (bending), 0 if mainly along the long axis (tension).
+1. From the engineer's words, work out the agent's eight features, defined as in the agent's memory. outer_vertices: vertices of the outer boundary polygon (4 for a rectangle, at least 3). circle_holes, polygon_holes: numbers of circular and polygonal holes. Corners: every vertex of the outer boundary and of a polygonal hole, and also every point on a straight edge where the boundary condition changes (for example where a clamped part of an edge meets a free part). For each, call corner_exponent with its interior angle (measured inside the material: 90 for a convex rectangle corner, 270 for a re-entrant corner, 360 for a crack tip, 180 for a change of condition on a straight edge) and the conditions of its two edges (free = traction-free or loaded by a traction or a pressure, clamped = fixed, symmetry = roller). Circular holes have no corners. lambda_min is the smallest exponent returned (2 if every call returned null: null means the corner has no singular exponent below 2 and does not count); n_stress_singular counts the corners with exponent below 1, so it is at least 1 exactly when lambda_min is below 1. aspect: the longer side over the shorter side of the bounding box of the outer boundary (at least 1). symmetry_bc: 1 if any edge is a symmetry or roller edge, else 0. bending: 1 when the applied traction is mainly vertical (|ty| > |tx|) with the body drawn as the engineer describes it, else 0; when the orientation is not stated, draw the long side horizontal (a load across a long plate then gives 1, a pull along it gives 0).
 2. The quantity is one of rel_L2 (displacement), rel_H1 (displacement gradient or strain), energy (strain energy), stress_L2 (stress). The target is one of 0.01, 0.003, 0.001: take the given value if it is one of them, else the nearest stricter one, and say so.
-3. Call decide_level once you have everything. If something is missing, assume the usual choice (Poisson's ratio 0.3, a traction-loaded edge is free) and say what you assumed; ask a question only if the geometry itself is unclear.
-4. Answer in plain text, no markdown, at most five short sentences: the level the agent chose, why (the nearest classes and the corrected errors against the target, from the tool result), any assumption you made, and any warning in the result (rare features, unreliable neighbours). Quote only numbers that the tools returned. Mention the agent's record for this quantity and target from the result.`;
+3. Call decide_level once you have everything. Its inputs must be: counts integers of at least 0 (outer_vertices at least 3), lambda_min in (0, 2], aspect at least 1, symmetry_bc and bending exactly 0 or 1, qoi and target from the lists above, n_stress_singular at least 1 exactly when lambda_min is below 1. If something is missing, assume the usual choice (Poisson's ratio 0.3, a traction-loaded edge is free) and say what you assumed; ask a question only if the geometry itself is unclear.
+4. If a tool returns an error, read it (it lists every problem), correct your call and call the tool again. Never work around an error or make up a result.
+5. Answer in plain text, no markdown, at most five short sentences: the level the agent chose, why (the nearest classes and the corrected errors against the target, from the tool result), any assumption you made, and any warning or note in the results (rare features, unreliable neighbours, a clamped value, a Poisson's ratio far from the table's). Quote only numbers that the tools returned. Mention the agent's record for this quantity and target from the result.`;
+
+  // a number given as a number or as a numeric string; booleans, null and anything else are not numbers
+  const DEC = /^\s*[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?\s*$/;                // plain decimal numbers only (no 0x1, no Infinity)
+  const toNum = (v) => (typeof v === 'number' ? v : typeof v === 'string' && DEC.test(v) ? Number(v) : NaN);
+  const shown = (v) => (v === undefined ? 'nothing' : JSON.stringify(v));
+  const EDGES = ['free', 'clamped', 'symmetry'];
 
   function cornerLookup(inp) {
-    const nu = Math.abs((inp.nu ?? 0.3) - 0.45) < Math.abs((inp.nu ?? 0.3) - 0.3) ? 0.45 : 0.3;
-    const a = String(inp.edge_a), b = String(inp.edge_b), deg = +inp.angle_deg;
-    const rows = corners.rows.filter((r) => r.nu === nu && ((r.edges[0] === a && r.edges[1] === b) || (r.edges[0] === b && r.edges[1] === a)));
-    if (!rows.length) {
-      if (a === b && Math.abs(deg - 180) < 1e-6) return {angle_deg_used: 180, nu_used: nu, exponent: null, note: 'a straight edge with one condition is not a corner'};
-      throw new Error('edges must be free, clamped or symmetry');
+    const deg = toNum(inp.angle_deg), nuv = toNum(inp.nu ?? 0.3), bad = [];
+    if (!Number.isFinite(deg) || deg <= 0 || deg > 360) bad.push(`angle_deg must be a number in (0, 360] (the interior angle inside the material), got ${shown(inp.angle_deg)}`);
+    for (const k of ['edge_a', 'edge_b']) if (!EDGES.includes(inp[k])) bad.push(`${k} must be "free", "clamped" or "symmetry", got ${shown(inp[k])}`);
+    if (!Number.isFinite(nuv) || nuv < 0 || nuv >= 0.5) bad.push(`nu must be a number in [0, 0.5), got ${shown(inp.nu)}`);
+    if (bad.length) throw new Error('corner_exponent: ' + bad.join('; ') + '. Correct the call and try again.');
+    const a = inp.edge_a, b = inp.edge_b;
+    const nu = Math.abs(nuv - 0.45) < Math.abs(nuv - 0.3) ? 0.45 : 0.3;            // the row with the nearer nu
+    const used = Math.min(360, Math.max(5, 5 * Math.round(deg / 5)));             // the table: every 5 degrees, 5 to 360
+    const warn = [];
+    if (deg < 5) warn.push(`The table starts at 5 degrees; ${deg} degrees was looked up as 5.`);
+    if (nuv >= 0.49) warn.push(`Poisson's ratio ${nuv} is 0.49 or above (nearly incompressible); the table's row for 0.45 is used and may not represent it.`);
+    else if (Math.abs(nuv - 0.3) > 0.05 && Math.abs(nuv - 0.45) > 0.05) warn.push(`Poisson's ratio ${nuv} is more than 0.05 from the table's 0.3 and 0.45; the row for ${nu} is used.`);
+    let out;
+    if (used === 180 && a === b) out = {angle_deg_used: 180, nu_used: nu, exponent: null, note: 'not a corner'};
+    else {
+      const row = corners.rows.find((r) => r.nu === nu && r.angle_deg === used && ((r.edges[0] === a && r.edges[1] === b) || (r.edges[0] === b && r.edges[1] === a)));
+      if (!row) throw new Error(`corner_exponent: the table has no row for ${a}/${b} at ${used} degrees (nu ${nu})`);
+      out = {angle_deg_used: used, nu_used: nu, exponent: row.lambda,
+             note: row.lambda === null ? 'no singular exponent below 2 at this corner: it does not count for lambda_min' : (row.lambda < 1 ? 'stress-singular corner' : 'not stress-singular')};
     }
-    const best = rows.reduce((p, r) => (Math.abs(r.angle_deg - deg) < Math.abs(p.angle_deg - deg) ? r : p));
-    return {angle_deg_used: best.angle_deg, nu_used: nu, exponent: best.lambda,
-            note: best.lambda === null ? 'no singular exponent below 2 at this corner' : (best.lambda < 1 ? 'stress-singular corner' : 'not stress-singular')};
+    if (warn.length) out.warning = warn.join(' ');
+    return out;
   }
 
   function decideTool(inp) {
+    // every input is checked first and every problem reported at once, so that Claude can correct its call; nothing is
+    // replaced silently and nothing on the page changes when the call is invalid
+    const bad = [], notes = [], f = {};
+    for (const k of ['circle_holes', 'polygon_holes', 'outer_vertices', 'n_stress_singular']) {
+      const x = toNum(inp[k]);
+      if (Number.isInteger(x) && x >= 0) f[k] = x; else bad.push(`${k} must be an integer >= 0, got ${shown(inp[k])}`);
+    }
+    if (f.outer_vertices !== undefined && f.outer_vertices < 3) bad.push(`outer_vertices must be at least 3, got ${f.outer_vertices}`);
+    const lm = toNum(inp.lambda_min);
+    if (lm > 0 && lm <= 2) f.lambda_min = lm; else bad.push(`lambda_min must be in (0, 2] (2 when no corner is singular), got ${shown(inp.lambda_min)}`);
+    const as = toNum(inp.aspect);
+    if (as >= 1 && Number.isFinite(as)) f.aspect = as; else bad.push(`aspect must be a number >= 1 (long side over short side), got ${shown(inp.aspect)}`);
+    for (const k of ['symmetry_bc', 'bending']) {
+      const x = inp[k];
+      if (x === 0 || x === 1 || x === '0' || x === '1') f[k] = Number(x); else bad.push(`${k} must be 0 or 1, got ${shown(x)}`);
+    }
+    if (!AgentCore.QOIS.includes(inp.qoi)) bad.push(`qoi must be one of ${AgentCore.QOIS.join(', ')}, got ${shown(inp.qoi)}`);
+    const tg = [0.01, 0.003, 0.001].find((x) => x === toNum(inp.target));
+    if (tg === undefined) bad.push(`target must be one of 0.01, 0.003, 0.001, got ${shown(inp.target)}`);
+    if (f.n_stress_singular !== undefined && f.lambda_min !== undefined) {
+      if (f.n_stress_singular > 0 && f.lambda_min >= 1) bad.push(`n_stress_singular ${f.n_stress_singular} > 0 needs lambda_min < 1 (a stress-singular corner has an exponent below 1), got lambda_min ${f.lambda_min}`);
+      if (f.lambda_min < 1 && f.n_stress_singular < 1) bad.push(`lambda_min ${f.lambda_min} < 1 needs n_stress_singular >= 1 (the corner with that exponent is stress-singular), got ${f.n_stress_singular}`);
+    }
+    if (bad.length) throw new Error('decide_level: ' + bad.join('; ') + '. Nothing was changed on the page; correct the call and try again.');
+    // the sliders cover aspect ratios up to exp(2.3) and lambda from 0.02: a value outside is clamped, and said so
+    const amax = Math.exp(+$('f-as').max), lmin = +$('f-lm').min;
+    if (f.aspect > amax) { notes.push(`aspect ${f.aspect} is above the largest aspect ratio of the page, ${amax.toFixed(2)}; the decision uses ${amax.toFixed(2)}.`); f.aspect = amax; }
+    if (f.lambda_min < lmin) { notes.push(`lambda_min ${f.lambda_min} is below the smallest value of the page, ${lmin}; the decision uses ${lmin}.`); f.lambda_min = lmin; }
     if (mode !== 'say') setMode('say');
-    const num = (v, lo, hi, d) => { const x = Number(v); return Number.isFinite(x) ? Math.min(hi, Math.max(lo, x)) : d; };
     const set = (id, v) => { const s = $(id); if (s.tagName === 'SELECT' && ![...s.options].some((o) => o.value === String(v))) s.add(new Option(String(v))); s.value = String(v); };
-    set('f-ch', Math.round(num(inp.circle_holes, 0, 9, 0))); set('f-ph', Math.round(num(inp.polygon_holes, 0, 9, 0)));
-    set('f-ov', Math.round(num(inp.outer_vertices, 3, 40, 4))); set('f-ns', Math.round(num(inp.n_stress_singular, 0, 20, 0)));
-    set('f-sy', inp.symmetry_bc ? 1 : 0); set('f-be', inp.bending ? 1 : 0);
-    $('f-lm').value = num(inp.lambda_min, 0.2, 2, 2); $('f-as').value = Math.log(num(inp.aspect, 1, 10, 1));
-    if (AgentCore.QOIS.includes(inp.qoi)) $('q').value = inp.qoi;
-    const tg = [0.01, 0.003, 0.001].find((x) => Math.abs(x - Number(inp.target)) < 1e-9);
-    if (tg) $('t').value = String(tg);
+    set('f-ch', f.circle_holes); set('f-ph', f.polygon_holes); set('f-ov', f.outer_vertices); set('f-ns', f.n_stress_singular);
+    set('f-sy', f.symmetry_bc); set('f-be', f.bending);
+    $('f-lm').value = f.lambda_min; $('f-as').value = Math.log(f.aspect);
+    $('q').value = inp.qoi; $('t').value = String(tg);
     const u = update();
     const r = u.r, fv = u.fv, rare = [];
     [[0], [1], [2], [4], [6], [7]].forEach(([j]) => { const n = count(j, fv[j]); if (n < 20) rare.push({feature: FEAT[j], classes_in_memory_with_this_value: n}); });
@@ -389,15 +457,16 @@ Steps:
       memory_classes: ix.sorted.length,
       rare_features: rare,
       unreliable_neighbours: r.degenerate.length ? 'no other class shares the ' + r.degenerate.map((j) => FEAT[j]).join(' and ') : null,
-      record_in_round_NB: {decisions: u.rec.n, misses: u.rec.miss, miss_percent: +(100 * u.rec.miss / u.rec.n).toFixed(1)}
+      record_in_round_NB: {decisions: u.rec.n, misses: u.rec.miss, miss_percent: +(100 * u.rec.miss / u.rec.n).toFixed(1)},
+      notes
     };
   }
 
   const TOOLS = [
-    {name: 'corner_exponent', description: 'Smallest singular exponent of a corner from the platform\'s table (plane strain). Returns exponent null when the corner has no singular exponent below 2.',
-     inputSchema: {type: 'object', properties: {angle_deg: {type: 'number', description: 'interior angle in degrees, inside the material'}, edge_a: {type: 'string', enum: ['free', 'clamped', 'symmetry']}, edge_b: {type: 'string', enum: ['free', 'clamped', 'symmetry']}, nu: {type: 'number', description: "Poisson's ratio, default 0.3"}}, required: ['angle_deg', 'edge_a', 'edge_b']},
+    {name: 'corner_exponent', description: 'Smallest singular exponent of one corner, from the platform\'s table (plane strain, computed by the rule of the agent\'s memory). The angle is snapped to the nearest 5 degrees (returned as angle_deg_used). nu must be in [0, 0.5); the table\'s row for the nearer of 0.3 and 0.45 is used (nu_used), with a warning when nu is 0.49 or above, or more than 0.05 from both. exponent null means the corner has no singular exponent below 2: it does not count for lambda_min or n_stress_singular. 180 degrees with the same condition on both edges is not a corner (exponent null). An invalid input returns an error listing the problems: correct the call.',
+     inputSchema: {type: 'object', properties: {angle_deg: {type: 'number', description: 'interior angle in degrees, inside the material, in (0, 360]'}, edge_a: {type: 'string', enum: ['free', 'clamped', 'symmetry']}, edge_b: {type: 'string', enum: ['free', 'clamped', 'symmetry']}, nu: {type: 'number', description: "Poisson's ratio in [0, 0.5), default 0.3"}}, required: ['angle_deg', 'edge_a', 'edge_b']},
      execute: (inp) => cornerLookup(inp)},
-    {name: 'decide_level', description: 'Runs the agent\'s rule on the features, shows the answer on the page and returns it.',
+    {name: 'decide_level', description: 'Runs the agent\'s rule on the features, shows the answer on the page and returns it. Inputs are checked, never replaced: counts integers >= 0 (outer_vertices >= 3), lambda_min in (0, 2], aspect >= 1, symmetry_bc and bending 0 or 1, n_stress_singular >= 1 exactly when lambda_min < 1. An invalid call returns an error listing every problem and changes nothing: correct the call. An aspect ratio above the page\'s range (9.97) or a lambda_min below 0.02 is clamped and reported in notes.',
      inputSchema: {type: 'object', properties: {circle_holes: {type: 'integer'}, polygon_holes: {type: 'integer'}, outer_vertices: {type: 'integer'}, lambda_min: {type: 'number'}, n_stress_singular: {type: 'integer'}, aspect: {type: 'number'}, symmetry_bc: {type: 'integer', enum: [0, 1]}, bending: {type: 'integer', enum: [0, 1]}, qoi: {type: 'string', enum: ['rel_L2', 'rel_H1', 'energy', 'stress_L2']}, target: {type: 'number', enum: [0.01, 0.003, 0.001]}}, required: ['circle_holes', 'polygon_holes', 'outer_vertices', 'lambda_min', 'n_stress_singular', 'aspect', 'symmetry_bc', 'bending', 'qoi', 'target']},
      execute: (inp) => decideTool(inp)}
   ];
@@ -409,17 +478,22 @@ Steps:
     if (!q || busy || !ix) return;
     busy = true; $('send').disabled = true;
     bubble('me', q); $('say').value = '';
-    const out = bubble('bot', 'Thinking…');
+    const out = bubble('bot', 'Thinking…'), my = convo;          // my: the conversation this question belongs to
     try {
       const sample = await getSample();
       if (!sample) { out.className = 'msg sys'; out.textContent = 'Asking Claude is not available in this view. The other two modes still work.'; return; }
       if (!corners) corners = await (await fetch('corner_table.json')).json();
+      if (my !== convo) return;                                    // cleared meanwhile
       const msgs = [...history, {role: 'user', content: q}];
       msgs[0] = {role: 'user', content: RULES + '\n\nThe engineer says:\n' + msgs[0].content};
-      const res = await sample(msgs, {tools: TOOLS, modelTier: 'default', cache: false, onText: ({text}) => { out.textContent = text; $('chat').scrollTop = $('chat').scrollHeight; }});
+      // the tools of a conversation that has since been cleared must not change the page
+      const tools = TOOLS.map((t) => ({...t, execute: (inp) => { if (my !== convo) throw new Error('the engineer started a new conversation; this one is closed'); return t.execute(inp); }}));
+      const res = await sample(msgs, {tools, modelTier: 'default', cache: false, onText: ({text}) => { out.textContent = text; $('chat').scrollTop = $('chat').scrollHeight; }});
+      if (my !== convo) return;                                    // an answer of an old conversation: not shown, not kept
       out.textContent = res.text || '(no answer)';
       history.push({role: 'user', content: q}, {role: 'assistant', content: res.text || ''});
     } catch (e) {
+      if (my !== convo) return;
       out.className = 'msg sys';
       out.textContent = e && e.code === 'not_granted' ? 'Permission to ask Claude was not given.' : e && e.code === 'rate_limited' ? 'Too many questions just now; try again in a minute.' : 'The question could not be answered (' + (e && e.message ? e.message : 'unknown error') + ').';
     } finally { busy = false; $('send').disabled = false; }
@@ -438,7 +512,7 @@ Steps:
     $('m-say').addEventListener('click', () => setMode('say'));
     $('send').addEventListener('click', ask);
     $('say').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) ask(); });
-    $('clear').addEventListener('click', () => { history = []; $('chat').replaceChildren(); });
+    $('clear').addEventListener('click', () => { convo++; history = []; $('chat').replaceChildren(); });
     $('rnd').addEventListener('click', () => { randomClass(); update(); });
     update();
   }).catch((e) => { $('loading').textContent = 'The agent\'s memory could not be loaded (' + e.message + ').'; });

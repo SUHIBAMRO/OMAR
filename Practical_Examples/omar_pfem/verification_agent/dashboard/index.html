@@ -140,6 +140,21 @@
       </ul>
       <div class="va-chart" data-draw="mem-chart" data-source="nb_memory" style="min-height: 26rem"></div>
       <p class="va-small va-muted">A miss is a level whose actual error exceeds the target, or a request for a finer mesh than level 8 when a coarser level would have met it. Most misses of the improved memory are at the strictest target for displacement and energy. Where no standard level is fine enough (stress at every target, the gradient at 0.1%), it asked for a finer mesh every time.</p>
+      <details>
+        <summary>The same numbers as a table</summary>
+        <div class="va-tablewrap">
+          <table class="va-table">
+            <thead><tr>
+              <th>Quantity</th>
+              <th class="va-num">Target</th>
+              <th class="va-num">Improved memory, % missed</th>
+              <th class="va-num">First memory rule, % missed</th>
+              <th class="va-num">Always level 8, % missed</th>
+            </tr></thead>
+            <tbody data-draw="mem-rows" data-source="nb_memory"></tbody>
+          </table>
+        </div>
+      </details>
     </div>
     <p class="va-small"><a class="va-link" href="https://claude.ai/artifact/9Sz7CfgnpLwTYCQaad4Jdt">Try the same rule on a problem of your own in the Ask the agent app</a></p>
   </section>
@@ -159,10 +174,24 @@
       </div>
     </div>
     <p class="va-small va-muted">Both axes are logarithmic. DeepONet was trained on 400 classes at four sizes, Transolver-FiLM on 200 classes at two.</p>
+    <details>
+      <summary>The same numbers as a table</summary>
+      <div class="va-tablewrap">
+        <table class="va-table">
+          <thead><tr>
+            <th>Method</th>
+            <th class="va-num">Training samples per class</th>
+            <th class="va-num">Median L2 error, %</th>
+            <th class="va-num">Median H1 error, %</th>
+          </tr></thead>
+          <tbody data-draw="nbl-rows" data-source="nb_learning"></tbody>
+        </table>
+      </div>
+    </details>
 
     <div class="va-tiles" style="margin-top: var(--cds-gap-md)">
       <div class="va-card" id="tile-grew">
-        <p class="va-tile-label">Classes where break-even grew</p>
+        <p class="va-tile-label">Classes where the computed break-even grew</p>
         <p class="va-tile-value"><span data-draw="nb-grew" data-source="nb_be" data-field="grew" data-row="0">—</span> of <span data-draw="nb-cls" data-source="nb_be" data-field="classes" data-row="0">—</span></p>
       </div>
       <div class="va-card" id="tile-ratio">
@@ -182,14 +211,26 @@
     </div>
 
     <div id="nb-break" data-embeddable style="margin-top: var(--cds-gap-lg)">
-      <h3 class="va-h3">Break-even per class: 100 against 1,000 training samples (Transolver-FiLM, one query at a time)</h3>
+      <h3 class="va-h3">Break-even per class: 100 against 1,000 training samples (Transolver-FiLM, displacement error matched, one query at a time)</h3>
       <ul class="va-legend" aria-hidden="true">
-        <li><span class="va-swatch" data-draw="sw-be"></span>break-even known</li>
-        <li><span class="va-swatch" data-draw="sw-beub"></span>upper bound (hollow)</li>
+        <li><span class="va-swatch" data-draw="sw-be"></span>Transolver-FiLM, break-even known</li>
+        <li><span class="va-swatch" data-draw="sw-beub"></span>Transolver-FiLM, upper bound (hollow)</li>
         <li>dashed line: no change</li>
       </ul>
       <div class="va-chart" data-draw="nb-be-chart" data-source="nb_breakeven" style="min-height: 22rem"></div>
-      <p class="va-small va-muted">Each dot is one class. Every dot above the dashed line is a class where more training data made the operator pay off later.</p>
+      <p class="va-small va-muted">Each dot is one class. A filled dot above the dashed line is a class where more training data made the operator pay off later. A hollow dot is only an upper bound: no finite-element level up to 8 was as accurate as the operator trained on 1,000 samples, so the cost of level 8 was used, and the true break-even with 1,000 samples is at most the value drawn (for some of these classes the value with 100 samples is an upper bound too). For the hollow dots the chart therefore does not show whether more data made the operator pay off later.</p>
+      <details>
+        <summary>The numbers behind the chart</summary>
+        <div class="va-tablewrap">
+          <table class="va-table">
+            <thead><tr>
+              <th>Transolver-FiLM, break-even over all classes</th>
+              <th class="va-num">Value</th>
+            </tr></thead>
+            <tbody data-draw="nbbe-rows" data-source="nb_be"></tbody>
+          </table>
+        </div>
+      </details>
     </div>
 
     <div id="nb-preds" data-embeddable style="margin-top: var(--cds-gap-lg)">
@@ -225,7 +266,7 @@
 
   <details id="about">
     <summary>Where these numbers come from</summary>
-    <p class="va-small va-muted">The five data files are written by the script dashboard_data.py in the project repository from the stored score files. The table of predictions by study is the paper's Appendix A, whose every row is checked against the score files by the paper's audit script; the round NB files come from the round's score file and its stored memory experiment, and the script stops if any number differs from the one written in the paper, the report or the email draft.</p>
+    <p class="va-small va-muted">The five data files are written by the script dashboard_data.py in the project repository from the stored score files. The table of predictions by study is the paper's Appendix A, whose every row is checked against the score files by the paper's audit script; dashboard_data.py checks that the rows add up to the paper's Total row. The round NB files come from the round's score file and its stored memory experiment. For them, dashboard_data.py reads these numbers from the paper and stops if a file gives a different value, rounded as in the paper: the medians of the learning curves that the paper states (DeepONet in L2 at all four sizes and in H1 at 100 and 1,000 samples, Transolver-FiLM in L2 at 100 and 1,000 samples and in H1 at 1,000), the numbers of classes, Transolver-FiLM's training and generation times, the two median break-evens (also where the abstract and the conclusions repeat them), the number of classes where the computed break-even grew, the number of upper bounds with 1,000 samples, and the paper's table of missed decisions for round NB (the share missed by each agent and the mean extra cost of two of them, and the abstract's share missed by the improved memory). The overall misses are also checked against the values stored with the round. The other values are taken from the stored files as they are: the other points of the learning curves, the 12 cells of the memory chart, each class's break-even and the 11 predictions. Two numbers are not written in the paper, the report or the email draft, and the script holds them at their values of 30 December: the number of upper bounds with 100 samples and the median growth of the break-even.</p>
   </details>
 </div>
 
@@ -260,7 +301,8 @@
   // ---------- shared helpers ----------
   window.vaFmt = {
     int: d3.format(','),
-    pct: (v) => d3.format('.2~r')(v),
+    pct: (v) => d3.format('.2~r')(v),        // axis ticks
+    val: (v) => d3.format('.2r')(v),         // values, two significant digits as written in the paper (0.070)
     one: d3.format('.1f')
   };
   window.vaColors = () => ({
@@ -294,6 +336,14 @@
     const p = document.createElement('p'); p.className = 'va-fail'; p.textContent = 'Could not load ' + what + '.';
     el.replaceChildren(p);
   };
+  // fills a table body with rows of text cells; the columns listed in num are right-aligned numbers
+  window.vaRows = (tb, rows, num) => tb.replaceChildren(...rows.map((cells) => {
+    const tr = document.createElement('tr');
+    cells.forEach((v, i) => {
+      const td = document.createElement('td'); td.textContent = v; if (num.includes(i)) td.className = 'va-num'; tr.appendChild(td);
+    });
+    return tr;
+  }));
 </script>
 
 <script>
@@ -306,8 +356,8 @@
   vaText('k-ref', 'totals', 'refuted', I); vaText('k-inc', 'totals', 'inconclusive', I);
   vaText('k-confpct', 'totals', 'confirmed_pct', (v) => vaFmt.one(v) + '%');
   const film = (n) => (r) => r.model === 'Transolver-FiLM' && +r.n_train === n;
-  vaText('nb-f100', 'nb_learning', 'median_L2_pct', vaFmt.pct, film(100));
-  vaText('nb-f1000', 'nb_learning', 'median_L2_pct', vaFmt.pct, film(1000));
+  vaText('nb-f100', 'nb_learning', 'median_L2_pct', vaFmt.val, film(100));
+  vaText('nb-f1000', 'nb_learning', 'median_L2_pct', vaFmt.val, film(1000));
   vaText('nb-fcls', 'nb_learning', 'classes', I, film(1000));
   vaText('nb-train', 'nb_learning', 'median_train_h', vaFmt.one, film(1000));
   vaText('nb-trainmax', 'nb_learning', 'max_train_h', vaFmt.one, film(1000));
@@ -316,7 +366,7 @@
   vaText('nb-grew', 'nb_be', 'grew', I); vaText('nb-cls', 'nb_be', 'classes', I);
   vaText('nb-ratio', 'nb_be', 'median_ratio', vaFmt.one); vaText('nb-ub', 'nb_be', 'ub_n1000', I);
 
-  for (const [name, key, hollow] of [['sw-conf', 'conf'], ['sw-ref', 'ref'], ['sw-inc', 'inc'], ['sw-be', 'deep'], ['sw-beub', 'deep', true]]) {
+  for (const [name, key, hollow] of [['sw-conf', 'conf'], ['sw-ref', 'ref'], ['sw-inc', 'inc'], ['sw-be', 'film'], ['sw-beub', 'film', true]]) {
     dash.draw(name, (el) => {
       const c = vaColors()[key];
       el.style.background = hollow ? 'transparent' : c;
@@ -430,7 +480,7 @@
         .attr('d', d3.line().x((p) => x(p.n)).y((p) => y(p.v)));
       svg.append('g').selectAll('circle').data(d.pts).join('circle').attr('cx', (p) => x(p.n)).attr('cy', (p) => y(p.v)).attr('r', 4)
         .style('fill', d.c)
-        .on('pointermove', (ev, p) => tip.show(ev, [d.m, `${p.n} samples, ${p.k} classes`, `median ${vaFmt.pct(p.v)}%`]))
+        .on('pointermove', (ev, p) => tip.show(ev, [d.m, `${p.n} samples, ${p.k} classes`, `median ${vaFmt.val(p.v)}%`]))
         .on('pointerleave', () => tip.hide());
       const last = d.pts[d.pts.length - 1];
       svg.append('text').attr('x', x(last.n) + 8).attr('y', y(last.v) + (d.m === 'DeepONet' ? -4 : 12)).style('fill', d.c).text(d.m);
@@ -438,6 +488,13 @@
   };
   dash.draw('nb-l2-chart', nbCurve('median_L2_pct', 'Median relative L2 error in percent'));
   dash.draw('nb-h1-chart', nbCurve('median_H1_pct', 'Median relative H1 error in percent'));
+  dash.draw('nbl-rows', (tb) => {
+    const s = dash.data('nb_learning');
+    if (s.status !== 'ok' || !s.data) { tb.replaceChildren(); return; }
+    const order = ['DeepONet', 'Transolver-FiLM'];
+    vaRows(tb, [...s.data].sort((a, b) => order.indexOf(a.model) - order.indexOf(b.model) || +a.n_train - +b.n_train)
+      .map((r) => [r.model, vaFmt.int(+r.n_train), vaFmt.val(+r.median_L2_pct), vaFmt.val(+r.median_H1_pct)]), [1, 2, 3]);
+  });
 
   // ---------- round NB: break-even per class ----------
   dash.draw('nb-be-chart', (el) => {
@@ -448,7 +505,7 @@
     const C = vaColors(), W = el.clientWidth || 500, H = Math.max(280, Math.min(420, W * 0.7));
     el.replaceChildren();
     const svg = d3.select(el).append('svg').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
-      .attr('aria-label', `Break-even at 1,000 training samples against break-even at 100 samples for ${pts.length} classes, log scales`);
+      .attr('aria-label', `Break-even of Transolver-FiLM at 1,000 training samples against break-even at 100 samples for ${pts.length} classes, displacement error matched, log scales; hollow dots are upper bounds`);
     const lo = d3.min(pts, (p) => Math.min(p.a, p.b)) / 1.4, hi = d3.max(pts, (p) => Math.max(p.a, p.b)) * 1.4;
     const short = d3.format('.2~s');
     const probe = svg.append('text').text('2M'); const ml = probe.node().getComputedTextLength() + 14; probe.remove();
@@ -467,12 +524,25 @@
     const tip = vaTip(el);
     svg.append('g').selectAll('circle').data(pts).join('circle')
       .attr('cx', (p) => x(p.a)).attr('cy', (p) => y(p.b)).attr('r', 3.5)
-      .style('fill', (p) => (p.ub ? 'transparent' : C.deep)).style('stroke', C.deep).attr('stroke-width', 1.3).style('opacity', 0.85)
+      .style('fill', (p) => (p.ub ? 'transparent' : C.film)).style('stroke', C.film).attr('stroke-width', 1.3).style('opacity', 0.85)
       .on('pointermove', (ev, p) => tip.show(ev, [p.cls,
         `100 samples: ${vaFmt.int(p.a)}${p.ua ? ' (upper bound)' : ''}`,
         `1,000 samples: ${vaFmt.int(p.b)}${p.ub ? ' (upper bound)' : ''}`,
         `${vaFmt.one(p.q)} times higher`]))
       .on('pointerleave', () => tip.hide());
+  });
+  dash.draw('nbbe-rows', (tb) => {
+    const s = dash.data('nb_be');
+    const r = s.status === 'ok' && s.data && s.data[0];
+    if (!r) { tb.replaceChildren(); return; }
+    const n = (v) => vaFmt.int(Math.round(+v));
+    vaRows(tb, [['Classes', n(r.classes)],
+      ['Median break-even with 100 samples (queries)', n(r.median_n100)],
+      ['Median break-even with 1,000 samples (queries)', n(r.median_n1000)],
+      ['Classes where the computed break-even grew', n(r.grew)],
+      ['Median growth (times)', vaFmt.one(+r.median_ratio)],
+      ['Upper bounds with 100 samples', n(r.ub_n100)],
+      ['Upper bounds with 1,000 samples', n(r.ub_n1000)]], [1]);
   });
 </script>
 
@@ -529,5 +599,15 @@
     g.filter((d) => W >= 440).append('text').attr('x', (d) => x(+d.v[0].r.miss_pct) + (+d.v[0].r.miss_pct > 88 ? -10 : 10))
       .attr('text-anchor', (d) => (+d.v[0].r.miss_pct > 88 ? 'end' : 'start')).attr('y', -8)
       .style('fill', 'var(--color-fg)').text((d) => vaFmt.one(+d.v[0].r.miss_pct) + '%');
+  });
+  dash.draw('mem-rows', (tb) => {
+    const s = dash.data('nb_memory');
+    if (s.status !== 'ok' || !s.data) { tb.replaceChildren(); return; }
+    const keys = [...new Set(s.data.filter((r) => r.qoi !== 'all').map((r) => r.qoi + '|' + (+r.target)))];
+    vaRows(tb, keys.map((k) => {
+      const [q, t] = k.split('|');
+      const cell = (a) => { const r = s.data.find((x) => x.qoi === q && +x.target === +t && x.agent === a); return r ? vaFmt.one(+r.miss_pct) : '—'; };
+      return [QN[q] || q, d3.format('.1~%')(+t), ...MEM.map(([a]) => cell(a))];
+    }), [1, 2, 3, 4]);
   });
 </script>

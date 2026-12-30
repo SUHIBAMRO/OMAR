@@ -14,21 +14,48 @@ private claude.ai artifacts owned by Omar. Nobody else can open them unless he s
 - `python -m omar_pfem.verification_agent.dashboard_data` writes the five CSV files in `dashboard/`:
   `predictions_by_study`, `nb_learning`, `nb_breakeven`, `nb_predictions` and `nb_memory`.
   - They come from Appendix A of the paper, `nb_score.json` and `knowledge_experiment_nb.json`.
-  - The script stops if any total or headline number differs from the paper, the report or the email draft.
+  - The script reads numbers from the paper (`paper/platform_paper/main.tex`) and stops if the files differ from them,
+    rounded as written there: the Total row of Appendix A; round NB's medians (DeepONet L2 at 100, 250, 500 and 1,000
+    samples, H1 at 100 and 1,000; Transolver-FiLM L2 at 100 and 1,000, H1 at 1,000), class counts, training and
+    generation times, median break-evens (also their copies in the abstract and the conclusions), "grew in all 200
+    classes" and the 163 upper bounds at 1,000 samples; the round NB column of the paper's memory table (the four
+    agents' misses, two mean cost regrets); and the abstract's "4.9% of 48,984 decisions on 4,082 further verified
+    classes".
+  - It checks the memory's overall misses against `nb_score.json` (NBK2, NBK4, NBK5) and the summary stored in
+    `knowledge_experiment_nb.json`.
+  - A few numbers are pinned at their 30 Dec values in the script, not read from a document: the totals 243 / 165 / 74 / 4
+    (also written in the report and the email draft, which the script does not read); the 23 upper bounds at 100
+    samples and the median growth 9.9 of the break-even (written in none of the paper, the report or the email draft);
+    2,412 misses, 22,624 feasible decisions, 10 of 11 predictions confirmed.
   - The dashboard reads the CSVs as uploaded files. After a change, upload the files again and point the datasets at
     the new uploads.
 - `python -m omar_pfem.verification_agent.agent_app_data build KB.jsonl` writes `agent_app/memory.json` and
   `agent_app/reference.json`.
   - `KB.jsonl` is round NB's memory, rebuilt with `round_cf build`.
   - `memory.json` holds the 5,000 classes, the calibration and round NB's stored decisions.
-  - `reference.json` holds the decisions that `knowledge.py` itself makes.
+  - `reference.json` holds two sets of decisions:
+    - (a) 60,000 decisions on held-out classes (5,000 classes x 4 quantities x 3 targets), made by `agent_app_data.py`'s
+      own re-implementation of the rule of `knowledge.py`, spot-checked against `knowledge._nearest` and
+      `knowledge._predict` on 25 classes;
+    - (b) 720 decisions on new problems (60 problems x 12), made by `knowledge.choose_level_v2` itself.
 - `python -m omar_pfem.verification_agent.agent_app_data corners` writes `agent_app/corner_table.json`.
   - The exponents come from `corners_ext`, by the same rule `geometry2d.corners` uses for the memory's classes.
-  - Values checked: clamped-free at 90 degrees = 0.7112; free-free at 270 degrees = 0.5445.
+  - The table has 858 rows: interior angles every 5 degrees from 5 to 360, six pairs of edge conditions, and Poisson's
+    ratios 0.3 and 0.45. A straight edge with one condition (180 degrees, same condition) is not a corner and is left
+    out.
+  - The module's root search misses double roots, so the script finds them itself: clamped/clamped at 360 degrees
+    (0.5, a rigid line inclusion) and symmetry/symmetry at 270 and 360 degrees (1/3 and 1/2). No class in the memory
+    has such a corner.
+  - Known limit: at symmetry/symmetry 355 degrees the exact smallest exponent is 5/355 = 0.014, below the module's
+    search start of 0.02. The table keeps the module's value 0.493, as the memory's features would.
+  - Values asserted in the script: free/free at 360 degrees = 0.5 and at 270 degrees = 0.5445; clamped/clamped at 360
+    degrees = 0.5; free/clamped at 90 degrees = 0.7112 (Poisson's ratio 0.3); symmetry/symmetry at 270 degrees = 1/3
+    and at 360 degrees = 1/2.
 
 ## Tests
 
-- `node agent_app/test_core.js` checks the browser code against `knowledge.py`. The last run passed:
+- `node agent_app/test_core.js` checks the browser code against `reference.json` (see above for how its two sets are
+  made). The last run passed:
   - 60,000 of 60,000 decisions on held-out classes;
   - 720 of 720 decisions on new problems;
   - the round NB miss rate, 2,412 / 48,984 = 0.04924, equal to NBK2.
@@ -36,9 +63,12 @@ private claude.ai artifacts owned by Omar. Nobody else can open them unless he s
   Two classes are flagged because they are the only class with a given feature: `class_A` (symmetry) and
   `E_nh_square_hole` (polygonal hole). For them, the ranking of neighbours depends on rounding, and the page says so.
 - `node agent_app/test_chat.js` tests the "In words" mode end to end in Chromium (serve `agent_app` on port 8765 first).
-  A stand-in for Claude calls the two page tools. The test checks:
-  - the form is set exactly;
-  - the page's level equals `AgentCore.decide`;
+  A stand-in for Claude calls the two page tools. `test_chat.js` asserts (exits 1 on any failure):
+  - the form values equal the tool inputs;
+  - the page's level equals `AgentCore.decide` on the same features, in a scenario where the level depends on the
+    features;
+  - invalid tool calls are rejected with an error;
+  - 180 degrees with one condition is not a corner;
   - the history is carried to the second turn;
   - the page throws no errors.
 - The record table in the app was compared cell by cell with `dashboard/nb_memory.csv`. All 12 cells are equal.
@@ -48,7 +78,9 @@ private claude.ai artifacts owned by Omar. Nobody else can open them unless he s
 - The real Claude call in the "In words" mode. It runs on the viewer's own claude.ai account, with no API key, and asks
   for consent on first use. The quality of Claude's translation is checked only when Omar tries it.
 - How the dashboard looks with its data. The page checker available in this session cannot load the dashboard's
-  stored data. The dashboard runs its own check when it is opened.
+  stored data. The data-artifact type says that, when someone opens the page, the viewer stores a check of it at
+  `data/users/<id>/check`. The main session looks there on every wake of the work loop; nothing has been stored yet,
+  so this has not been seen working.
 
 ## After the large-scale (LS) pilot
 
