@@ -1,0 +1,82 @@
+{
+ "body": "C6_L_bracket_bolt",
+ "level": 48,
+ "params": [
+  0.6,
+  0.2,
+  0.03,
+  2.0
+ ],
+ "grading": {
+  "g": 2.5
+ },
+ "n_dof": 3575190,
+ "n_free": 3481401,
+ "elements": 833646,
+ "setup_s": 90.90399597492069,
+ "checksum": "035a3f429400c1e1-3575190",
+ "host": "makalu97.rz.tu-ilmenau.de",
+ "cpu": {
+  "newton_iters": [
+   5,
+   8
+  ],
+  "krylov_iters": [
+   12,
+   4,
+   30,
+   51,
+   72,
+   15,
+   5,
+   57,
+   41,
+   54,
+   56,
+   86,
+   109
+  ],
+  "predictor_krylov": [
+   51,
+   75
+  ],
+  "predictor_scale": [
+   1.0,
+   1.0
+  ],
+  "setup_s": 1127.6992986220866,
+  "solve_s": 2570.1197801716626,
+  "assemble_s": 138.92851127497852,
+  "halvings": 1,
+  "gmres_fallbacks": 2,
+  "load_steps": 2,
+  "newton_s": 3964.861403403338
+ },
+ "energy": 0.06956562327547232,
+ "peak_rss_GB": 66.634888,
+ "gpu": {
+  "skipped": "GPU failed at level 32"
+ },
+ "diff": {
+  "32": {
+   "points": 9170106,
+   "outside": 0,
+   "smallest_barycentric": 0.0,
+   "rel_L2": 0.00014918220958777306,
+   "seconds": 617.1895234920084
+  },
+  "24": {
+   "points": 9170106,
+   "outside": 0,
+   "smallest_barycentric": 0.0,
+   "rel_L2": 0.0003670186473770639,
+   "seconds": 599.3962366180494
+  }
+ },
+ "criterion_n2_n": {
+  "value": 0.0003670186473770639,
+  "pass": false
+ },
+ "surface_triangles": 90756,
+ "wall_s_since_start": 13970.168657302856
+}

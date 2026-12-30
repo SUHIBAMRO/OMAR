@@ -1,0 +1,74 @@
+{
+ "body": "C4_hollow_sphere_pressure",
+ "level": 24,
+ "params": [
+  4.0,
+  0.2,
+  5.0
+ ],
+ "grading": null,
+ "n_dof": 2309490,
+ "n_free": 2279308,
+ "elements": 538314,
+ "setup_s": 81.19337534205988,
+ "checksum": "077894520a4e848f-2309490",
+ "host": "makalu92.rz.tu-ilmenau.de",
+ "cpu": {
+  "newton_iters": [
+   3
+  ],
+  "krylov_iters": [
+   9,
+   13,
+   25
+  ],
+  "predictor_krylov": [
+   29
+  ],
+  "predictor_scale": [
+   1.0
+  ],
+  "setup_s": 301.71902358788066,
+  "solve_s": 274.3949191439897,
+  "assemble_s": 76.31743326294236,
+  "halvings": 0,
+  "gmres_fallbacks": 0,
+  "load_steps": 1,
+  "newton_s": 687.6723814459983
+ },
+ "energy": 0.23886025657860951,
+ "peak_rss_GB": 44.050572,
+ "gpu": {
+  "t_start_local": "2026/12/30 11:32:03",
+  "failed": "OutOfMemoryError: CUDA out of memory. Tried to allocate 3.55 GiB. GPU 0 has a total capacity of 39.49 GiB of which 1.24 GiB is free. Including non-PyTorch memory, this process has 38.25 GiB memory in use. Of the allocated memory 36.80 GiB is allocated by PyTorch, and 974.35 MiB is reserved by PyTorch but unallocated.",
+  "oom": true,
+  "t_end_local": "2026/12/30 11:32:15",
+  "peak_allocated_GB": 40.354817536,
+  "peak_reserved_GB": 40.540045312,
+  "device": "NVIDIA A100-PCIE-40GB"
+ },
+ "diff": {
+  "16": {
+   "points": 5921454,
+   "outside": 0,
+   "smallest_barycentric": 0.0,
+   "rel_L2": 0.00011852181292823012,
+   "seconds": 572.2343473138753
+  },
+  "12": {
+   "points": 5921454,
+   "outside": 0,
+   "smallest_barycentric": 0.0,
+   "rel_L2": 0.0002657211657738986,
+   "seconds": 552.6226175611373
+  }
+ },
+ "criterion_n2_n": {
+  "value": 0.0002657211657738986,
+  "pass": false
+ },
+ "exact_rel_L2": 3.1126537062006324e-05,
+ "exact_s": 10.966753595042974,
+ "surface_triangles": 58998,
+ "wall_s_since_start": 3186.6807074546814
+}

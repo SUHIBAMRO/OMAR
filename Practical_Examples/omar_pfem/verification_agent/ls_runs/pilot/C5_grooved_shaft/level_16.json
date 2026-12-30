@@ -1,0 +1,84 @@
+{
+ "body": "C5_grooved_shaft",
+ "level": 16,
+ "params": [
+  0.4,
+  0.2,
+  2.0,
+  0.1
+ ],
+ "grading": {
+  "g": 2.5
+ },
+ "n_dof": 510156,
+ "n_free": 491733,
+ "elements": 107077,
+ "setup_s": 18.55280879116617,
+ "checksum": "fe4279a86d240ce2-510156",
+ "host": "makalu90.rz.tu-ilmenau.de",
+ "cpu": {
+  "newton_iters": [
+   6
+  ],
+  "krylov_iters": [
+   11,
+   19,
+   11,
+   19,
+   23,
+   43
+  ],
+  "predictor_krylov": [
+   41
+  ],
+  "predictor_scale": [
+   1.0
+  ],
+  "setup_s": 90.99230217677541,
+  "solve_s": 97.02916380390525,
+  "assemble_s": 18.844567471416667,
+  "halvings": 0,
+  "gmres_fallbacks": 0,
+  "load_steps": 1,
+  "newton_s": 214.90313605801202
+ },
+ "energy": 1.0755137946873827,
+ "peak_rss_GB": 11.013144,
+ "gpu": {
+  "t_start_local": "2026/12/30 12:16:22",
+  "newton_s": 49.61229854403064,
+  "load_steps": 1,
+  "newton_iters": [
+   7
+  ],
+  "tried": [],
+  "t_end_local": "2026/12/30 12:17:14",
+  "peak_allocated_GB": 11.388468736,
+  "peak_reserved_GB": 12.4780544,
+  "device": "NVIDIA A40",
+  "rel_diff_to_cpu": 2.2476736924267675e-16,
+  "agree": true
+ },
+ "diff": {
+  "12": {
+   "points": 1177847,
+   "outside": 0,
+   "smallest_barycentric": 0.0,
+   "rel_L2": 0.000806851285030689,
+   "seconds": 107.80596952000633
+  },
+  "8": {
+   "points": 1177847,
+   "outside": 0,
+   "smallest_barycentric": 0.0,
+   "rel_L2": 0.003312546189743,
+   "seconds": 97.88666510116309
+  }
+ },
+ "criterion_n2_n": {
+  "value": 0.003312546189743,
+  "pass": false
+ },
+ "surface_triangles": 27488,
+ "wall_s_since_start": 1141.8206768035889
+}

@@ -1,0 +1,80 @@
+{
+ "body": "C4_hollow_sphere_pressure",
+ "level": 16,
+ "params": [
+  4.0,
+  0.2,
+  5.0
+ ],
+ "grading": null,
+ "n_dof": 730479,
+ "n_free": 716816,
+ "elements": 164429,
+ "setup_s": 22.289622001117095,
+ "checksum": "42ee8161b2fc6996-730479",
+ "host": "makalu92.rz.tu-ilmenau.de",
+ "cpu": {
+  "newton_iters": [
+   3
+  ],
+  "krylov_iters": [
+   7,
+   12,
+   23
+  ],
+  "predictor_krylov": [
+   25
+  ],
+  "predictor_scale": [
+   1.0
+  ],
+  "setup_s": 82.8634904383216,
+  "solve_s": 62.193433951819316,
+  "assemble_s": 21.500108021777123,
+  "halvings": 0,
+  "gmres_fallbacks": 0,
+  "load_steps": 1,
+  "newton_s": 176.9587125289254
+ },
+ "energy": 0.23885744221100808,
+ "peak_rss_GB": 15.738404,
+ "gpu": {
+  "t_start_local": "2026/12/30 11:13:04",
+  "newton_s": 14.375058082863688,
+  "load_steps": 1,
+  "newton_iters": [
+   4
+  ],
+  "tried": [],
+  "t_end_local": "2026/12/30 11:13:22",
+  "peak_allocated_GB": 17.569985024,
+  "peak_reserved_GB": 18.796773376,
+  "device": "NVIDIA A100-PCIE-40GB",
+  "rel_diff_to_cpu": 7.214566771195261e-14,
+  "agree": true
+ },
+ "diff": {
+  "12": {
+   "points": 1808719,
+   "outside": 0,
+   "smallest_barycentric": 0.0,
+   "rel_L2": 0.0002786943029844689,
+   "seconds": 172.93112836778164
+  },
+  "8": {
+   "points": 1808719,
+   "outside": 0,
+   "smallest_barycentric": 0.0,
+   "rel_L2": 0.000825643062173169,
+   "seconds": 161.09577676607296
+  }
+ },
+ "criterion_n2_n": {
+  "value": 0.000825643062173169,
+  "pass": false
+ },
+ "exact_rel_L2": 0.00010274013411090673,
+ "exact_s": 2.7803964249324054,
+ "surface_triangles": 26002,
+ "wall_s_since_start": 1250.345890045166
+}

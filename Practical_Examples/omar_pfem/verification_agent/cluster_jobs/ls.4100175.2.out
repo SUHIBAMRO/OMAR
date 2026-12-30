@@ -1,0 +1,120 @@
+
+
+precheck on makalu91.rz.tu-ilmenau.de: CPU-AMG vs PARDISO 5.8e-14 -> OK
+precheck GPU on makalu91.rz.tu-ilmenau.de: NVIDIA A100-PCIE-40GB, ok -> OK
+LS pilot C2_cube_spherical_cavity: params [1.2, 0.2, 4.0, 3.0], grading None, budget 20.0 h, memory limit 150.0 GB, device cuda, host makalu91.rz.tu-ilmenau.de
+level 4: setup ...
+
+  load step 1/1: 3 Newton iterations, |R|/|R0| = 1.10e-14
+level 4: 5,316 unknowns, CPU 2 s (1 load steps, Newton [3], CG [6, 9, 17]), peak 1.0 GB, GPU 0.5 s (ok, 0.1 GB, diff 3.1e-15)
+level 6: setup ...
+
+  load step 1/1: 3 Newton iterations, |R|/|R0| = 4.52e-14
+level 6: 13,230 unknowns, CPU 2 s (1 load steps, Newton [3], CG [6, 9, 17]), peak 2.2 GB, GPU 0.2 s (ok, 0.4 GB, diff 6.5e-15), d(4,6) = 1.04e-03
+level 8: setup ...
+
+  load step 1/1: 3 Newton iterations, |R|/|R0| = 5.04e-14
+level 8: 25,263 unknowns, CPU 5 s (1 load steps, Newton [3], CG [7, 9, 18]), peak 2.6 GB, GPU 0.4 s (ok, 0.7 GB, diff 7.8e-15), d(6,8) = 3.78e-04, d(4,8) = 1.12e-03
+  display surface: level 4 evaluated at 829 vertices (outside 0, smallest barycentric -1.0e-14)
+  display surface: level 6 evaluated at 829 vertices (outside 0, smallest barycentric -3.0e-14)
+  display surface: level 8 evaluated at 829 vertices (outside 0, smallest barycentric -2.2e-16)
+level 12: setup ...
+
+  load step 1/1: 3 Newton iterations, |R|/|R0| = 3.03e-14
+level 12: 70,335 unknowns, CPU 17 s (1 load steps, Newton [3], CG [8, 10, 19]), peak 3.4 GB, GPU 1.1 s (ok, 1.8 GB, diff 2.1e-15), d(8,12) = 1.96e-04, d(6,12) = 4.06e-04
+  display surface: level 12 evaluated at 829 vertices (outside 0, smallest barycentric -3.5e-15)
+level 16: setup ...
+
+  load step 1/1: 3 Newton iterations, |R|/|R0| = 3.03e-14
+level 16: 155,202 unknowns, CPU 64 s (1 load steps, Newton [3], CG [8, 11, 20]), peak 5.7 GB, GPU 2.3 s (ok, 3.9 GB, diff 9.1e-16), d(12,16) = 6.92e-05, d(8,16) = 2.04e-04
+  display surface: level 16 evaluated at 829 vertices (outside 0, smallest barycentric -7.3e-15)
+level 24: setup ...
+
+  load step 1/1: 3 Newton iterations, |R|/|R0| = 5.16e-14
+level 24: 476,940 unknowns, CPU 685 s (1 load steps, Newton [3], CG [8, 11, 20]), peak 11.4 GB, GPU 10.1 s (ok, 12.4 GB, diff 9.7e-16), d(16,24) = 3.09e-05, d(12,24) = 7.17e-05
+  display surface: level 24 evaluated at 829 vertices (outside 0, smallest barycentric -1.1e-14)
+level 32: setup ...
+
+  load step 1/1: 3 Newton iterations, |R|/|R0| = 1.24e-13
+level 32: 1,086,144 unknowns, CPU 296 s (1 load steps, Newton [3], CG [11, 15, 26]), peak 23.1 GB, GPU nan s (cuDSSError: ALLOC_FAILED (2), 28.7 GB, diff nan), d(24,32) = 9.92e-06, d(16,32) = 3.13e-05
+  display surface: level 32 evaluated at 829 vertices (outside 0, smallest barycentric -1.3e-14)
+level 48: setup ...
+
+  load step 1/1: 3 Newton iterations, |R|/|R0| = 1.18e-13
+level 48: 3,515,910 unknowns, CPU 1177 s (1 load steps, Newton [3], CG [13, 17, 30]), peak 67.6 GB, d(32,48) = 4.31e-06, d(24,48) = 9.97e-06
+  display surface: level 48 evaluated at 829 vertices (outside 0, smallest barycentric -1.1e-14)
+level 64 not started: predicted 2.5 h (left 18.5 h), 178 GB (limit 150 GB)
+JOB LS pilot C2_cube_spherical_cavity finished: levels [4, 6, 8, 12, 16, 24, 32, 48], 1.47 h
+JOB ls 2 DONE rc=0 host=makalu91.rz.tu-ilmenau.de
+
+------------------------------------------------------------
+Sender: LSF System <schwan@makalu91>
+Subject: Job 4100175[2]: <ls[1-6]> in cluster <wuerfel> Done
+
+Job <ls[1-6]> was submitted from host <makalu54> by user <gole3157> in cluster <wuerfel> at Wed Dec 30 10:57:27 2026
+Job was executed on host(s) <8*makalu91>, in queue <BatchGPU>, as user <gole3157> in cluster <wuerfel> at Wed Dec 30 10:57:47 2026
+</home/gole3157> was used as the home directory.
+</home/gole3157/OMAR_z/Practical_Examples> was used as the working directory.
+Started at Wed Dec 30 10:57:47 2026
+Terminated at Wed Dec 30 12:26:09 2026
+Results reported at Wed Dec 30 12:26:09 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+# ls: round LS pilot (ls_pilot_preregistration.json, transfer/LS_PILOT.md). Array index 1..6 = one 3D body each
+# (no_zoo3d.CLASSES3D order: T1, C2, C3, C4, C5, C6). Per body: the mesh ladder 4, 6, 8, 12, 16, 24, 32, 48, 64 at the
+# large-load corner, CPU Newton-AMG (8 threads) and GPU Newton-cuDSS at every level while the GPU fits, mesh-to-mesh
+# differences d(n/2, n); a level is not started if its predicted time exceeds LS_HOURS or its predicted memory
+# LS_MEM_GB (below the job's rusage, so LSF never kills it for memory). Resumable: a resubmission continues after the
+# last finished level. GPU log: every GPU of the node every 10 s to ls_runs/pilot/nvidia_smi_<index>.csv.
+# Exit 3 = no CUDA on this host (-Q "EXCLUDE(3)" requeues on another host). MANUAL submission (one line, Omar's OK):
+#   bsub -J "ls[1-6]" -gpu "num=1:mode=exclusive_process" -q BatchGPU -Q "EXCLUDE(3)" -R "select[hname!=makalu85 && hname!=makalu94 && hname!=makalu95] span[hosts=1] rusage[mem=200000]" -n 8 -W 24:00 -o ls.%J.%I.out -e ls.%J.%I.err < ls_job.sh
+source ~/miniconda3/etc/profile.d/conda.sh
+conda activate omar
+cd ~/OMAR_z/Practical_Examples
+export OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8
+export LS_HOURS=20 LS_MEM_GB=150
+python -m omar_pfem.verification_agent.round_ls precheck --device cuda
+rc=$?
+[ $rc -eq 3 ] && { echo "PRECHECK FAILED on $(hostname): CUDA or GPU solve not usable; exit 3 (requeued on another host)"; exit 3; }
+[ $rc -ne 0 ] && { echo "STOP: precheck failed on $(hostname) (rc=$rc)"; exit 1; }
+R=omar_pfem/verification_agent/ls_runs/pilot
+mkdir -p $R
+GPULOG=$R/nvidia_smi_${LSB_JOBINDEX:-1}.csv
+echo "# CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-} host=$(hostname) job=${LSB_JOBID:-0}" >> $GPULOG
+nvidia-smi --query-gpu=timestamp,utilization.gpu,memory.used,power.draw --format=csv,noheader,nounits -l 10 >> $GPULOG 2>/dev/null &
+SMI=$!
+trap 'kill $SMI 2>/dev/null' EXIT
+python -u -m omar_pfem.verification_agent.round_ls pilot ${LSB_JOBINDEX:-1} --device cuda
+rc=$?
+echo "JOB ls ${LSB_JOBINDEX:-1} DONE rc=$rc host=$(hostname)"
+exit $rc
+
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   11474.00 sec.
+    Max Memory :                                 53801.36 MB
+    Average Memory :                             14691.63 MB
+    Total Requested Memory :                     200000.00 MB
+    Delta Memory :                               146198.64 MB
+    Max Swap :                                   2 MB
+    Max Processes :                              5
+    Max Threads :                                41
+    Run time :                                   5302 sec.
+    Turnaround time :                            5322 sec.
+
+The output (if any) is above this job summary.
+
+
+
+PS:
+
+Read file <ls.4100175.2.err> for stderr output of this job.
+

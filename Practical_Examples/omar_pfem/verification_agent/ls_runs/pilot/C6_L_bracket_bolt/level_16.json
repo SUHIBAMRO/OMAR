@@ -1,0 +1,85 @@
+{
+ "body": "C6_L_bracket_bolt",
+ "level": 16,
+ "params": [
+  0.6,
+  0.2,
+  0.03,
+  2.0
+ ],
+ "grading": {
+  "g": 2.5
+ },
+ "n_dof": 193338,
+ "n_free": 182487,
+ "elements": 39847,
+ "setup_s": 4.734091910999268,
+ "checksum": "958bbd164ee760cd-193338",
+ "host": "makalu97.rz.tu-ilmenau.de",
+ "cpu": {
+  "newton_iters": [
+   7
+  ],
+  "krylov_iters": [
+   7,
+   4,
+   21,
+   36,
+   36,
+   50,
+   62
+  ],
+  "predictor_krylov": [
+   28
+  ],
+  "predictor_scale": [
+   1.0
+  ],
+  "setup_s": 21.705824312753975,
+  "solve_s": 122.76003757305443,
+  "assemble_s": 5.4169898186810315,
+  "halvings": 0,
+  "gmres_fallbacks": 1,
+  "load_steps": 1,
+  "newton_s": 152.89705052087083
+ },
+ "energy": 0.06949790034060624,
+ "peak_rss_GB": 5.568156,
+ "gpu": {
+  "t_start_local": "2026/12/30 11:02:50",
+  "newton_s": 3.912383360322565,
+  "load_steps": 1,
+  "newton_iters": [
+   7
+  ],
+  "tried": [],
+  "t_end_local": "2026/12/30 11:02:54",
+  "peak_allocated_GB": 4.138930688,
+  "peak_reserved_GB": 4.716494848,
+  "device": "NVIDIA L40S",
+  "rel_diff_to_cpu": 2.5234130865707186e-13,
+  "agree": true
+ },
+ "diff": {
+  "12": {
+   "points": 438317,
+   "outside": 0,
+   "smallest_barycentric": 0.0,
+   "rel_L2": 0.001353979256970021,
+   "seconds": 26.93230356555432
+  },
+  "8": {
+   "points": 438317,
+   "outside": 0,
+   "smallest_barycentric": 0.0,
+   "rel_L2": 0.005319079456640006,
+   "seconds": 25.40847518108785
+  }
+ },
+ "criterion_n2_n": {
+  "value": 0.005319079456640006,
+  "pass": false
+ },
+ "surface_triangles": 11422,
+ "wall_s_since_start": 325.5593955516815
+}
