@@ -26,6 +26,12 @@ useful is left, say so and do nothing.
 - [ ] S8 Tests in one command: a script that runs dashboard_data.py, test_core.js and test_chat.js and prints one
       PASS/FAIL line each.
 - [ ] S9 INTERFACES.md matches the pages and tests exactly.
+- [ ] S10 "What Claude understood" panel in the In words mode (features, quantity, target, corner look-ups, assumptions;
+      button to edit them in By features). Source: R1 (FEABench; Upadhyay and Reinhart 2026).
+- [ ] S11 Validator in decide_level (out-of-range or inconsistent features go back to Claude once with the reason;
+      warning for Poisson's ratio > 0.49). Source: R1 (Upadhyay and Reinhart 2026).
+- [ ] S12 Dashboard sentence: reference-checked accuracy and a published miss rate, against the run-success checks of
+      FE agents (FeaGPT, FEABench); wording checked by the verifier. Source: R1.
 
 Research (Omar, 30 Dec: "keep searching the internet, research and other agents; find updates and improvements, add them,
 keep it world-class and organised"). One R item per iteration, alternating with the S items.
@@ -36,7 +42,7 @@ Rules for the research:
 - Turn a finding into a new S item only if it clearly helps a reader of these pages, and cite the source.
 - Build it only through the review team. Never copy another product's look or text.
 
-- [ ] R1 LLM agents for finite-element and simulation work (papers and tools, 2024-2026): what they show the user, and
+- [x] R1 (done 30 Dec, interfaces_research.md) LLM agents for finite-element and simulation work (papers and tools, 2024-2026): what they show the user, and
       how they explain their decisions and their limits.
 - [ ] R2 Solution verification standards and how they are reported: ASME V&V 10/20, grid convergence index, Richardson
       extrapolation. Does the app need a convergence or uncertainty view?
