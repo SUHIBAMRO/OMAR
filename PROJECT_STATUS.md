@@ -28926,3 +28926,8 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
 - 31 Dec 09:07 UTC Dashboard check in the real viewer: data/users/<id>/check version 4 = {"status":"passed"} at
   2026-12-31T08:55:50Z (Omar opened the page). The page's own layout check passes with files/index.html v7, so the D1 fix
   (labels_overlap in nb-l2-chart / nb-h1-chart) is confirmed in the real viewer, not only locally.
+- 31 Dec 09:10 UTC Round LSD step 1 DONE on the cluster (Omar): lsd.tar.gz uploaded to ~/0_download (md5
+  b444c3c02a85b25c9ec507c307bdf67d OK), ~/lsd did not exist, extracted with `cd ~ && tar xzf ~/0_download/lsd.tar.gz`,
+  `bash ~/lsd/lsd_setup.sh check`: bundle md5 OK, 18 OK, 5 SAME (2b), 4 new, old go.sh OK, pyamg 5.4.0 gmsh 4.13.1,
+  CHECK RESULT: OK. Guide correction (documentation only, bundle unchanged): LSD_DATA.md said pyamg 5.4.1 (the local
+  version); the cluster env has 5.4.0, the version the LS pilot ran and prechecked with. Next: Omar's OK for install.

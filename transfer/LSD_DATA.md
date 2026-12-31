@@ -62,7 +62,7 @@ about 130 GB); the GPU is not used. Disk: about 10 GB in all (precheck needs 100
   `no_zoo3d.boundary_flags3d`, `general3d.General3D.facet_sets`) with the tested ones (plan key `function_source_md5`)
   and stops, naming the function, if one differs
 * `lsd_setup.sh`: `check` (read-only) and `install`
-No wheel: pyamg 5.4.1 was installed with the pilot.
+No wheel: pyamg 5.4.0 is already in the cluster env omar (the pilot ran with it; corrected 31 Dec, first written as 5.4.1).
 
 ## Step 0: bring the bundle to the cluster
 1. Download `lsd.tar.gz` from the chat.
@@ -84,7 +84,8 @@ Expected output:
 * 5 lines `SAME      omar_pfem/...` (section 2b; `DIFFERENT` there is information only, not a stop: send it anyway);
 * 4 lines `new       ...`;
 * `old version: OK (install replaces it, keeps ~/go.sh.before_lsd)`;
-* `pyamg 5.4.1 gmsh 4.13.1`;
+* `pyamg 5.4.0 gmsh 4.13.1` (the cluster's env omar has pyamg 5.4.0, the version the pilot ran with; corrected 31 Dec
+  10:10 local time after the real check output: this line first said 5.4.1, the local version);
 * last line `CHECK RESULT: OK`.
 
 If a line of sections 1, 2 or 3 reads `DIFFERENT`, `MISSING` or `EXISTS, DIFFERENT`, or the last line is not
