@@ -1,10 +1,10 @@
 # UNREVIEWED draft (S4 app failure states, S8 interface tests): awaiting tester + verifier. Not applied to live files.
 # Apply from the repo root with: git apply Practical_Examples/omar_pfem/verification_agent/wip/S4_S8_unreviewed.patch
 diff --git a/Practical_Examples/omar_pfem/verification_agent/agent_app/index.html b/Practical_Examples/omar_pfem/verification_agent/agent_app/index.html
-index 45c2de34..b11faa00 100644
+index 45c2de34..ed382a1a 100644
 --- a/Practical_Examples/omar_pfem/verification_agent/agent_app/index.html
 +++ b/Practical_Examples/omar_pfem/verification_agent/agent_app/index.html
-@@ -27,7 +27,7 @@ label{display:block;font-size:14px;font-weight:500;margin-top:10px}
+@@ -27,13 +27,14 @@ label{display:block;font-size:14px;font-weight:500;margin-top:10px}
  .warn{color:var(--warn)}
  select,input[type=number],input[type=text]{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
  input[type=range]{width:100%;min-height:44px;accent-color:var(--cobalt)}
@@ -13,7 +13,14 @@ index 45c2de34..b11faa00 100644
  .seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
  .seg button,.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer}
  .seg button[aria-pressed=true]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
-@@ -57,7 +57,10 @@ footer a,.zone a{color:var(--acc)}
+ .seg.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:6px}
+ .seg.modes button{border:0;border-radius:0;font-size:14px;line-height:1.2;padding:8px 6px}
+ .seg.modes button+button{border-left:1px solid var(--line)}
++.seg.modes button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px;box-shadow:inset 0 0 0 5px var(--bg)}
+ .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+ .readout{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+ .big{font-size:clamp(40px,6vw,64px);line-height:1;color:var(--acc)}
+@@ -57,7 +58,10 @@ footer a,.zone a{color:var(--acc)}
  .key i{display:inline-block;width:14px;height:10px;margin-right:5px;vertical-align:middle;background:var(--cobalt)}
  .key i.raw{background:transparent;border-right:2px dashed var(--mute);width:10px}
  .key i.tg{background:transparent;border-left:2px solid var(--bad);width:4px;height:14px}
@@ -25,7 +32,7 @@ index 45c2de34..b11faa00 100644
  table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
  th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
  th{font-weight:600;color:var(--mute)}
-@@ -98,7 +101,9 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
+@@ -98,7 +102,9 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
    <p>Describe a 2D hyperelastic problem by its features or in your own words, or take one of the 5,000 classes in the agent's memory, and see the coarsest finite-element level it would trust for your target error, and why.</p>
  </header>
  
@@ -36,7 +43,7 @@ index 45c2de34..b11faa00 100644
  
  <main id="app" hidden>
    <section class="zone" aria-labelledby="h-in">
-@@ -114,6 +119,7 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
+@@ -114,6 +120,7 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
        <label for="say">Describe the problem</label>
        <textarea id="say" rows="4" dir="auto" placeholder="A plate three times as long as it is high, clamped on the left edge and pulled on the right, with one circular hole. I need the stress within 1%."></textarea>
        <div class="seg"><button type="button" class="btn primary" id="send">Ask</button><button type="button" class="btn" id="clear">New conversation</button></div>
@@ -44,7 +51,7 @@ index 45c2de34..b11faa00 100644
        <p class="note">Claude turns your words into the features below and explains the answer, in the language you write in. Each look-up and decision it asks for is shown as a card you can open; the level itself comes from the agent's rule, never from Claude. It runs on your own Claude account.</p>
      </div>
  
-@@ -182,7 +188,8 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
+@@ -182,7 +189,8 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
      </div>
  
      <h3>The three nearest classes in memory</h3>
@@ -54,7 +61,7 @@ index 45c2de34..b11faa00 100644
        <thead><tr><th>Class</th><th class="n">Distance rank</th><th class="n">Level 2</th><th class="n">Level 3</th><th class="n">Level 4</th><th class="n">Level 6</th><th class="n">Level 8</th></tr></thead>
        <tbody id="near"></tbody>
      </table></div>
-@@ -190,7 +197,8 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
+@@ -190,7 +198,8 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
  
      <h3>The agent's record in round NB</h3>
      <p id="record"></p>
@@ -64,21 +71,34 @@ index 45c2de34..b11faa00 100644
        <thead><tr><th>Share missed</th><th>target 1%</th><th>0.3%</th><th>0.1%</th></tr></thead>
        <tbody id="rec-grid"></tbody>
      </table></div>
-@@ -219,15 +227,20 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
+@@ -217,17 +226,31 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
+   const lvlName = (l) => (l === '>8' ? 'finer than 8' : l === null ? 'finer than 8' : 'level ' + l);
+   let ix = null, mode = 'new';
  
++  // memory.json; given up when nothing has arrived for 60 s (no answer, or the bytes stopped), never while bytes keep coming
    async function load() {
-     const res = await fetch('memory.json');
+-    const res = await fetch('memory.json');
++    const ctl = new AbortController(); let idle = 0;
++    const alive = (on = true) => { clearTimeout(idle); if (on) idle = setTimeout(() => ctl.abort(), 60000); };
++    alive();
++    try { return await read(ctl.signal, alive); }
++    catch (e) { throw ctl.signal.aborted ? new Error('nothing arrived from the server for 60 s') : e; }
++    finally { clearTimeout(idle); }
++  }
++  async function read(signal, alive) {
++    const res = await fetch('memory.json', {signal}); alive();
 +    if (!res.ok) throw new Error('the server answered ' + res.status + (res.statusText ? ' ' + res.statusText : ''));
 +    const unreadable = (e) => { if (e instanceof SyntaxError) e.unreadable = true; throw e; };   // arrived, but not JSON
-+    if (!res.body) return res.json().catch(unreadable);          // a browser without streamed bodies: no progress, same data
++    if (!res.body) { alive(false); return res.json().catch(unreadable); }   // a browser without streamed bodies: no progress (so no time limit), same data
 +    const enc = res.headers.get('content-encoding');
 +    const total = enc && enc !== 'identity' ? 0 : (+res.headers.get('content-length') || 0);
      const reader = res.body.getReader(); const parts = []; let got = 0;
      for (;;) {
        const {done, value} = await reader.read();
        if (done) break;
-       parts.push(value); got += value.length;
+-      parts.push(value); got += value.length;
 -      $('bytes').textContent = (got / 1e6).toFixed(1) + ' MB received';
++      parts.push(value); got += value.length; alive();
 +      $('bytes').textContent = (got / 1e6).toFixed(1) + (total >= got ? ' of ' + (total / 1e6).toFixed(1) : '') + ' MB received';
      }
      const buf = new Uint8Array(got); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; }
@@ -87,7 +107,22 @@ index 45c2de34..b11faa00 100644
    }
  
    function count(j, v) { let n = 0; for (const c of ix.sorted) if (Math.abs(c.fv[j] - v) < 1e-9) n++; return n; }
-@@ -579,7 +592,10 @@ Steps:
+@@ -377,7 +400,13 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
+ 
+   // ---------------- describe in words: Claude fills the form, the agent decides ----------------
+   let sampleP = null, history = [], busy = false, corners = null, convo = 0;
+-  const getSample = () => (sampleP ||= (window.claude?.use ? window.claude.use('sample') : Promise.resolve(null)));
++  const getSample = () => {
++    if (!sampleP) {
++      const p = sampleP = Promise.resolve(window.claude?.use ? window.claude.use('sample') : null);
++      p.then(() => { p.ready = true; }, () => { if (sampleP === p) sampleP = null; });   // refused or failed: the next Ask asks again
++    }
++    return sampleP;
++  };
+   const FEAT = ['circular holes', 'polygonal holes', 'outer corners', 'smallest corner exponent', 'stress-singular corners', 'aspect ratio', 'symmetry boundary', 'bending load'];
+   const RULES = `You help an engineer ask a verification agent which finite-element mesh level a 2D hyperelastic (neo-Hookean) problem needs. The agent's rule decides the level; you never choose or change it.
+ 
+@@ -579,7 +608,10 @@ Steps:
  
    async function ask() {
      const q = $('say').value.trim();
@@ -99,7 +134,7 @@ index 45c2de34..b11faa00 100644
      busy = true; $('send').disabled = true;
      for (const x of $('chat').querySelectorAll('.tool button')) x.disabled = true;   // no card changes the form while an answer runs
      bubble('me', q); $('say').value = '';
-@@ -587,7 +603,11 @@ Steps:
+@@ -587,7 +619,11 @@ Steps:
      try {
        const sample = await getSample();
        if (!sample) { out.className = 'msg sys'; setText(out, 'Asking Claude is not available in this view. The other two modes still work.'); return; }
@@ -112,7 +147,7 @@ index 45c2de34..b11faa00 100644
        if (my !== convo) return;                                    // cleared meanwhile
        const msgs = [...history, {role: 'user', content: q}];
        msgs[0] = {role: 'user', content: RULES + '\n\nThe engineer says:\n' + msgs[0].content};
-@@ -601,7 +621,7 @@ Steps:
+@@ -601,7 +637,7 @@ Steps:
          try { const r = t.execute(inp); draw(() => card && card.done(r)); return r; } catch (e) { draw(() => card && card.fail(e)); throw e; }
          finally { draw(() => { $('chat').scrollTop = $('chat').scrollHeight; }); }      // the newest card and "Thinking…" in view
        }}));
@@ -121,7 +156,7 @@ index 45c2de34..b11faa00 100644
        if (my !== convo) return;                                    // an answer of an old conversation: not shown, not kept
        setText(out, res.text || '(no answer)'); $('chat').scrollTop = $('chat').scrollHeight;   // the end of a long answer in view
        history.push({role: 'user', content: q}, {role: 'assistant', content: res.text || ''});
-@@ -609,11 +629,32 @@ Steps:
+@@ -609,11 +645,32 @@ Steps:
        if (my !== convo) return;
        out.className = 'msg sys';
        setText(out, e && e.code === 'not_granted' ? 'Permission to ask Claude was not given.' : e && e.code === 'rate_limited' ? 'Too many questions just now; try again in a minute.' : 'The question could not be answered (' + (e && e.message ? e.message : 'unknown error') + ').');
@@ -156,7 +191,7 @@ index 45c2de34..b11faa00 100644
      ix = AgentCore.index(mem);
      recAll = AgentCore.nbRecord(ix, null, null);
      for (const q of AgentCore.QOIS) for (const tv of mem.targets) recGrid[q + '@' + tv] = AgentCore.nbRecord(ix, q, tv);
-@@ -625,10 +666,46 @@ Steps:
+@@ -625,10 +682,47 @@ Steps:
      $('m-say').addEventListener('click', () => setMode('say'));
      $('send').addEventListener('click', ask);
      $('say').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) ask(); });
@@ -164,6 +199,7 @@ index 45c2de34..b11faa00 100644
 +    $('say').addEventListener('input', () => { if ($('say-status').dataset.k === 'empty') status('', ''); });
 +    $('clear').addEventListener('click', () => {
 +      convo++; history = []; $('chat').replaceChildren(); unlock();     // a running answer is dropped; Ask works at once
++      if (sampleP && !sampleP.ready) sampleP = null;                // a use() still waiting (consent left open): the next Ask asks again
 +      status('New conversation started.', 'new'); $('say').focus();
 +    });
 +    $('cls').addEventListener('keydown', (e) => {
@@ -207,15 +243,16 @@ index 45c2de34..b11faa00 100644
  <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 diff --git a/Practical_Examples/omar_pfem/verification_agent/agent_app/test_states.js b/Practical_Examples/omar_pfem/verification_agent/agent_app/test_states.js
 new file mode 100644
-index 00000000..964a1606
+index 00000000..af402e31
 --- /dev/null
 +++ b/Practical_Examples/omar_pfem/verification_agent/agent_app/test_states.js
-@@ -0,0 +1,215 @@
+@@ -0,0 +1,369 @@
 +// S4: what the agent app does when something fails or is slow, and its keyboard use, end to end in Chromium.
 +// Serve agent_app (python3 -m http.server 8765) and run: node test_states.js   (about 40 s; URL in the environment
 +// variable APP_URL overrides the default, for running it against another copy of the page)
 +// Exits 1 with the list of failures. Claude is replaced by a stand-in (window.claude.use('sample') is stubbed).
 +const { chromium } = require('playwright');
++const http = require('http');
 +
 +const URL = process.env.APP_URL || 'http://localhost:8765/index.html';
 +const fails = [];
@@ -421,6 +458,159 @@ index 00000000..964a1606
 +    await d.close();
 +  }
 +
++  // 10. visible focus on the three mode buttons, judged from pixels: the group clips whatever is drawn outside a button,
++  // so a computed outline proves nothing. Compared with the same button unfocused, each of its four sides must change by
++  // a contrast of at least 3:1 within 6 px of the edge, pressed or not, light and dark, also on By features after Try
++  // again is pressed with the keyboard (the page moves the focus there)
++  const shot = (p, r) => p.screenshot({clip: r});
++  const box = (p, id) => p.evaluate((id) => { const e = document.getElementById(id); e.scrollIntoView({block: 'center'});
++    const q = e.getBoundingClientRect(), x = Math.ceil(q.left), y = Math.ceil(q.top);
++    return {x, y, width: Math.floor(q.right) - x, height: Math.floor(q.bottom) - y}; }, id);
++  const sides = (p, a, c) => p.evaluate(async ([a, c]) => {     // share of positions along each side where the ring shows
++    const px = async (s) => { const m = await createImageBitmap(new Blob([Uint8Array.from(atob(s), (ch) => ch.charCodeAt(0))], {type: 'image/png'}));
++      const o = new OffscreenCanvas(m.width, m.height).getContext('2d'); o.drawImage(m, 0, 0); return o.getImageData(0, 0, m.width, m.height); };
++    const [u, f] = [await px(a), await px(c)], w = u.width, h = u.height;
++    const lin = (v) => (v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
++    const lum = (d, i) => 0.2126 * lin(d[i]) + 0.7152 * lin(d[i + 1]) + 0.0722 * lin(d[i + 2]);
++    const cr = (x, y) => { const i = 4 * (y * w + x), p = lum(u.data, i), q = lum(f.data, i); return (Math.max(p, q) + 0.05) / (Math.min(p, q) + 0.05); };
++    const side = (n, at) => { let ok = 0, all = 0; for (let s = 6; s < n - 6; s++, all++) { let m = 0; for (let d = 0; d < 6; d++) m = Math.max(m, at(s, d)); ok += m >= 3; } return all ? +(ok / all).toFixed(2) : 0; };
++    return {top: side(w, (s, d) => cr(s, d)), bottom: side(w, (s, d) => cr(s, h - 1 - d)), left: side(h, (s, d) => cr(d, s)), right: side(h, (s, d) => cr(w - 1 - d, s))};
++  }, [a.toString('base64'), c.toString('base64')]);
++  const ringShows = async (p, id, what, focused = false) => {   // focused: the page has put the focus there already
++    const r = await box(p, id);
++    let a, c;
++    if (focused) { c = await shot(p, r); await p.evaluate(() => document.activeElement.blur()); a = await shot(p, r); } else {
++      await p.evaluate(() => document.activeElement && document.activeElement.blur()); a = await shot(p, r);
++      await p.keyboard.press('Shift'); await p.focus('#' + id); c = await shot(p, r);
++    }
++    const fv = focused || await p.evaluate((id) => document.getElementById(id).matches(':focus-visible'), id);
++    const s = await sides(p, a, c);
++    check(fv && Object.values(s).every((v) => v >= 0.9), what + ': a focus ring shows on all four sides', {focusVisible: fv, ...s});
++  };
++  for (const [scheme, w] of [['light', 380], ['dark', 380], ['light', 1200], ['dark', 1200]]) {
++    const p = await page(b, {viewport: {width: w, height: 800}, colorScheme: scheme});
++    await p.goto(URL); await ready(p);
++    for (const id of ['m-new', 'm-cls', 'm-say']) await ringShows(p, id, `${scheme} ${w} px, ${id} (${id === 'm-new' ? 'pressed' : 'not pressed'})`);
++    await p.click('#m-say');
++    for (const id of ['m-say', 'm-new']) await ringShows(p, id, `${scheme} ${w} px, ${id} (${id === 'm-say' ? 'pressed' : 'not pressed'})`);
++    await p.close();
++  }
++  {
++    const p = await page(b, {viewport: {width: 900, height: 800}});
++    let fail = true;
++    await p.route(/memory\.json$/, (r) => (fail ? r.fulfill({status: 404, body: 'not found'}) : r.continue()));
++    await p.goto(URL); await p.waitForSelector('#retry:not([hidden])', {timeout: 15000});
++    fail = false; await p.keyboard.press('Enter');                 // Try again has the focus: pressed from the keyboard
++    await ready(p);
++    const st = await p.evaluate(() => ({id: document.activeElement.id, fv: document.activeElement.matches(':focus-visible')}));
++    check(st.id === 'm-new' && st.fv, 'Try again by keyboard: focus on By features, shown as keyboard focus', st);
++    if (st.id === 'm-new') await ringShows(p, 'm-new', 'Try again by keyboard, m-new', true);
++    await p.close();
++  }
++
++  // 11-12. claude.use('sample'): a refusal is not kept (the next Ask asks again); a use() that never settles (a consent
++  // prompt left open) does not hold the next conversation, and its late success changes nothing
++  const waitOk = (p, f, arg, ms) => p.waitForFunction(f, arg, {timeout: ms}).then(() => true, () => false);
++  {
++    const p = await page(b);
++    await p.addInitScript(() => {
++      window.__use = 0; window.__calls = 0;
++      const fake = (msgs, opts) => { window.__calls++; return Promise.resolve({text: 'GRANTED ANSWER'}); };
++      window.claude = {use: () => (++window.__use === 1 ? Promise.reject(Object.assign(new Error('refused'), {code: 'not_granted'})) : Promise.resolve(fake))};
++    });
++    await p.goto(URL); await ready(p);
++    await p.click('#m-say'); await p.fill('#say', 'q1'); await p.click('#send');
++    await p.waitForSelector('#chat .msg.sys');
++    check(/Permission to ask Claude was not given/.test(await p.textContent('#chat .msg.sys')), 'refused: message');
++    await p.fill('#say', 'q2'); await p.click('#send');
++    const ok = await waitOk(p, () => document.getElementById('chat').textContent.includes('GRANTED ANSWER'), null, 5000);
++    const s = await p.evaluate(() => ({use: window.__use, calls: window.__calls, chat: document.getElementById('chat').innerText}));
++    check(ok && s.use === 2 && s.calls === 1, 'refused, then Ask again: permission is asked again and the answer comes', s);
++    await p.close();
++  }
++  {
++    const p = await page(b);
++    await p.addInitScript(stub);
++    await p.addInitScript(() => {                                  // the first use() waits until the test settles it
++      window.__use = 0; const granted = window.claude.use;
++      window.claude.use = (name) => (++window.__use === 1 ? new Promise((res) => { window.__late = () => res(granted(name)); }) : granted(name));
++    });
++    await p.goto(URL); await ready(p);
++    await p.click('#m-say'); await p.fill('#say', 'question one'); await p.click('#send');
++    await p.waitForFunction(() => window.__use === 1);
++    await p.click('#clear');
++    await p.fill('#say', 'question two'); await p.click('#send');
++    const ok = await waitOk(p, () => window.__use === 2 && window.__calls === 1, null, 5000);
++    const s = await p.evaluate(() => ({use: window.__use, calls: window.__calls, chat: document.getElementById('chat').innerText}));
++    check(ok, 'use() never settles, New conversation, Ask: permission is asked again and the question is sent', s);
++    if (ok) {
++      check(await p.evaluate(() => window.__pending[0].opts && window.__pending.length === 1), 'hung use(): one call');
++      await p.evaluate(() => window.__late());                     // the old use() succeeds late
++      await p.waitForTimeout(300);
++      const t = await p.evaluate(() => ({calls: window.__calls, chat: document.getElementById('chat').innerText, busy: document.getElementById('send').disabled}));
++      check(t.calls === 1 && t.busy && !t.chat.includes('question one') && t.chat.includes('question two'), 'late success of the old use(): nothing sent, nothing shown, Ask still busy', t);
++      await p.evaluate(() => window.__release(0, 'ANSWER TWO'));
++      await p.waitForFunction(() => document.getElementById('chat').textContent.includes('ANSWER TWO'));
++      check(!(await p.isDisabled('#send')), 'hung use(): the new answer frees Ask');
++      await p.fill('#say', 'question three'); await p.click('#send');
++      await p.waitForFunction(() => window.__calls === 2);
++      await p.evaluate(() => window.__release(1, 'ANSWER THREE'));
++      await p.waitForFunction(() => document.getElementById('chat').textContent.includes('ANSWER THREE'));
++      const e = await p.evaluate(() => ({use: window.__use, sys: document.querySelectorAll('#chat .msg.sys').length}));
++      check(e.use === 2 && e.sys === 0, 'hung use(): the next turn keeps the granted permission, no error shown', e);
++    }
++    await p.close();
++  }
++
++  // 13. memory.json with no answer at all: after 60 s the page says so and offers Try again; a download whose bytes keep
++  // arriving is never cut off, however long it takes (the page's clock is faked; the bytes are real)
++  {
++    const T0 = new Date('2026-01-01T00:00:00Z').getTime();
++    const p = await page(b);
++    let hang = true;
++    await p.route(/memory\.json$/, (r) => (hang ? undefined : r.continue()));   // never answered while hang
++    await p.clock.install({time: T0}); await p.goto(URL); await p.clock.pauseAt(T0 + 2000);
++    await p.clock.runFor(16000);
++    check((await p.textContent('#slow')).startsWith(SLOW) && await p.isHidden('#retry'), 'no answer: slow note at 15 s, no Try again yet');
++    await p.clock.runFor(45000);                                   // 63 s in all
++    const ok = await waitOk(p, () => !document.getElementById('retry').hidden, null, 3000);
++    const m = await p.textContent('#load-msg');
++    check(ok && /could not be loaded \(nothing arrived from the server for 60 s\)\. Check the connection and try again/.test(m), 'no answer for 60 s: "could not be loaded" and Try again', m);
++    check(await p.textContent('#slow') === '', 'no answer for 60 s: slow note cleared');
++    if (ok) {
++      hang = false; await p.click('#retry'); await ready(p);
++      check(await p.isHidden('#loading'), 'no answer, then Try again: the memory loads');
++    }
++    await p.close();
++
++    const mem = Buffer.from(await (await fetch(new globalThis.URL('memory.json', URL))).arrayBuffer());
++    let out = null;
++    const srv = http.createServer((req, res) => {                  // memory.json in three pieces, sent when the test says
++      res.writeHead(200, {'Content-Type': 'application/json', 'Content-Length': mem.length, 'Cache-Control': 'no-store'});
++      res.write(mem.subarray(0, 1000000)); out = res;
++    });
++    await new Promise((r) => srv.listen(0, '127.0.0.1', r));
++    try {
++      const g = await page(b);
++      await g.route(/memory\.json$/, (r) => r.continue({url: `http://127.0.0.1:${srv.address().port}/memory.json`}));
++      await g.clock.install({time: T0}); await g.goto(URL); await g.clock.pauseAt(T0 + 2000);
++      await g.waitForFunction(() => /^1\.0 of /.test(document.getElementById('bytes').textContent));
++      await g.clock.runFor(50000);
++      out.write(mem.subarray(1000000, 2000000));
++      await g.waitForFunction(() => /^2\.0 of /.test(document.getElementById('bytes').textContent));
++      await g.clock.runFor(50000);                                 // 100 s in all, never 60 s without new bytes
++      const st = {msg: await g.textContent('#load-msg'), retry: await g.isVisible('#retry')};
++      const going = /^Loading/.test(st.msg) && !st.retry;
++      check(going, 'slow download, bytes still arriving after 100 s: not cut off', st);
++      if (going) {
++        out.end(mem.subarray(2000000));
++        await ready(g);
++        check(await g.textContent('#slow') === '', 'slow download: loads, slow note cleared');
++      }
++      await g.close();
++    } finally { srv.closeAllConnections(); srv.close(); }
++  }
++
 +  await b.close();
 +  check(errs.length === 0, 'no page or console errors on any page', errs);
 +  if (fails.length) { console.log('FAIL:\n  ' + fails.join('\n  ')); process.exit(1); }
@@ -428,10 +618,10 @@ index 00000000..964a1606
 +})().catch((e) => { console.log('FAIL: ' + (e && e.stack || e)); process.exit(1); });
 diff --git a/Practical_Examples/omar_pfem/verification_agent/interface_tests.py b/Practical_Examples/omar_pfem/verification_agent/interface_tests.py
 new file mode 100644
-index 00000000..7b442a77
+index 00000000..469e7360
 --- /dev/null
 +++ b/Practical_Examples/omar_pfem/verification_agent/interface_tests.py
-@@ -0,0 +1,103 @@
+@@ -0,0 +1,124 @@
 +"""All tests of the agent interfaces in one command (WORK_QUEUE S8), one PASS/FAIL line each:
 +
 +    cd Practical_Examples && python -m omar_pfem.verification_agent.interface_tests
@@ -449,6 +639,7 @@ index 00000000..7b442a77
 +"""
 +import glob
 +import os
++import re
 +import subprocess
 +import sys
 +import time
@@ -459,6 +650,8 @@ index 00000000..7b442a77
 +APP = os.path.join(HERE, "agent_app")
 +PORT = 8765
 +NODE_TESTS = ["test_core.js", "test_chat.js", "test_states.js"]
++TIMEOUT = 900                                                # seconds per node test
++ANSI = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]")             # colour codes in Playwright's messages
 +
 +
 +def _last(out, n=3):
@@ -502,6 +695,25 @@ index 00000000..7b442a77
 +    return True
 +
 +
++def _node(t):
++    """Run one node test: (passed, message). No node, a timeout or a syntax error give a FAIL message, not a traceback."""
++    try:
++        r = subprocess.run(["node", t], cwd=APP, capture_output=True, text=True, timeout=TIMEOUT)
++    except FileNotFoundError:
++        return False, "node not found (Node.js must be on the PATH)"
++    except subprocess.TimeoutExpired:
++        return False, "did not finish within %d s (stopped)" % TIMEOUT
++    out = ANSI.sub("", r.stdout + r.stderr)
++    if r.returncode == 0:
++        return True, _last(out, 1)
++    msg = _last(out, 4)
++    syn = [x.strip() for x in out.splitlines() if x.strip().startswith("SyntaxError")]
++    if syn and syn[0] not in msg:                            # node puts the stack and its version after it
++        loc = [os.path.basename(x.strip()) for x in out.splitlines() if re.search(r"\.js:\d+$", x.strip())]
++        msg = syn[0] + (" at " + loc[0] if loc else "") + " | " + msg
++    return False, msg
++
++
 +def main():
 +    results, server = [], None
 +    ok, msg = dashboard_data()
@@ -520,8 +732,7 @@ index 00000000..7b442a77
 +            if t != "test_core.js" and not state:
 +                results.append((t, False, "port %d does not serve this agent_app; browser test not run" % PORT))
 +                continue
-+            r = subprocess.run(["node", t], cwd=APP, capture_output=True, text=True, timeout=900)
-+            results.append((t, r.returncode == 0, _last(r.stdout + r.stderr, 1 if r.returncode == 0 else 4)))
++            results.append((t,) + _node(t))
 +    finally:
 +        if server:
 +            server.terminate()
