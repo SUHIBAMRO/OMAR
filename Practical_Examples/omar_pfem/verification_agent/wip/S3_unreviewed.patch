@@ -1,0 +1,134 @@
+diff --git a/Practical_Examples/omar_pfem/verification_agent/INTERFACES.md b/Practical_Examples/omar_pfem/verification_agent/INTERFACES.md
+index c4ebdad2..a3cabebc 100644
+--- a/Practical_Examples/omar_pfem/verification_agent/INTERFACES.md
++++ b/Practical_Examples/omar_pfem/verification_agent/INTERFACES.md
+@@ -124,6 +124,9 @@ server first: `cd agent_app && python3 -m http.server 8765`.
+     - targets and errors are given in percent, and a target given as a fraction is converted (0.005 is 0.5%);
+     - a target stricter than all three becomes 0.001;
+     - no other number is quoted (counts may be words);
++    - rule 3 says to call `decide_level` again in one answer only for another quantity or target the engineer asked
++      about, or to correct a call; that the page then shows the latest decision and its result lists the earlier ones;
++      and that each level is given with its own quantity and target (for a corrected call only the corrected level);
+     - the answer has at most six short sentences, with the six items listed word for word, and the rules contain no
+       other sentence limit;
+     - the two older wordings that contradicted these ("quote only numbers that the tools returned" and a word-count
+@@ -150,7 +153,8 @@ server first: `cd agent_app && python3 -m http.server 8765`.
+     shown as `input`. A rejected call gets a card whose border and state word have the page's red (`--bad`), one for
+     each rejected call; its one-line result is the tool's message without the tool name, cut after a whole word and
+     marked "…" when it is longer than 160 characters, and the table has the full message. The tools return and throw
+-    exactly what they did without the cards: the results have the same keys, and the error keeps its tool prefix. If the
++    exactly what they did without the cards: the results have the same keys, and the error keeps its tool prefix (a later
++    decision of the same answer carries one more key, added by the chat and not by its card; see the next item). If the
+     card's own code fails, the card shows a note and the tool's result or error is unchanged. Only an accepted decision
+     card has the button "Open in By features"; its accessible name names the decision ("Open in By features: rel_L2
+     within 0.3% → level 8"). The button puts that call's values back into the form, switches to By features and moves
+@@ -162,6 +166,13 @@ server first: `cd agent_app && python3 -m http.server 8765`.
+     the whole result (or the full message), the chat is at its end after it, and each accepted decision's button reads
+     "Open in By features" with a name that gives that decision's quantity, target and level; it ends with a decision at
+     rel_L2 0.3%, the state the From memory checks after it are written for;
++  - two decisions in one answer: from the second accepted `decide_level` call of an answer on, the result also lists
++    that answer's earlier accepted decisions in order (`earlier_decisions_in_this_answer`: quantity, target in percent
++    and level), and its card's table shows them one per line. The first decision of an answer lists none, also after
++    a decision in an earlier answer. Rejected calls are not decisions: after 15 rejected calls the first accepted one
++    lists none, and in the eleven-call turn the five accepted decisions list 0, 1, 2, 3 and 4. The page shows the
++    latest decision: after turn 2's second decision, its quantity (energy), its target (0.1%) and its level from
++    `AgentCore.decide`;
+   - the answer's 3 px bar sits at the start of the line: on the left of a left-to-right answer, on the right of a
+     right-to-left one;
+   - tool edge cases:
+diff --git a/Practical_Examples/omar_pfem/verification_agent/agent_app/index.html b/Practical_Examples/omar_pfem/verification_agent/agent_app/index.html
+index ed382a1a..167d37e7 100644
+--- a/Practical_Examples/omar_pfem/verification_agent/agent_app/index.html
++++ b/Practical_Examples/omar_pfem/verification_agent/agent_app/index.html
+@@ -413,7 +413,7 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
+ Steps:
+ 1. The engineer may write in any language (English, Arabic, German and so on). From their words, work out the agent's eight features, defined as in the agent's memory. outer_vertices: vertices of the outer boundary polygon (4 for a rectangle, at least 3). circle_holes, polygon_holes: numbers of circular and polygonal holes. Corners: every vertex of the outer boundary and of a polygonal hole, and also every point on a straight edge where the boundary condition changes (for example where a clamped part of an edge meets a free part). For each, call corner_exponent with its interior angle (measured inside the material: 90 for a convex rectangle corner, 270 for a re-entrant corner, 360 for a crack tip, 180 for a change of condition on a straight edge) and the conditions of its two edges (free = traction-free or loaded by a traction or a pressure, clamped = fixed, symmetry = roller). Circular holes have no corners. lambda_min is the smallest exponent returned (2 if every call returned null: null means the corner has no singular exponent below 2 and does not count); n_stress_singular counts the corners with exponent below 1, so it is at least 1 exactly when lambda_min is below 1. aspect: the longer side over the shorter side of the bounding box of the outer boundary (at least 1). symmetry_bc: 1 if any edge is a symmetry or roller edge, else 0. bending: 1 when the applied traction is mainly vertical (|ty| > |tx|) with the body drawn as the engineer describes it, else 0; when the orientation is not stated, draw the long side horizontal (a load across a long plate then gives 1, a pull along it gives 0).
+ 2. The quantity is one of rel_L2 (displacement), rel_H1 (displacement gradient or strain), energy (strain energy), stress_L2 (stress). The target is one of 0.01, 0.003, 0.001: take the given value if it is one of them, else the nearest stricter one (0.001 if theirs is stricter than all three), and say so.
+-3. Call decide_level once you have everything. Its inputs must be: counts integers of at least 0 (outer_vertices at least 3), lambda_min in (0, 2], aspect at least 1, symmetry_bc and bending exactly 0 or 1, qoi and target from the lists above, n_stress_singular at least 1 exactly when lambda_min is below 1. If something is missing, assume the usual choice (Poisson's ratio 0.3, a traction-loaded edge is free) and say what you assumed; ask a question only if the geometry itself is unclear.
++3. Call decide_level once you have everything. Call it again in the same answer only for another quantity or target the engineer asked about, or to correct a call; the page then shows the latest decision, and its result lists the earlier ones (earlier_decisions_in_this_answer). Give each level with its own quantity and target, and for a corrected call only the corrected level. Its inputs must be: counts integers of at least 0 (outer_vertices at least 3), lambda_min in (0, 2], aspect at least 1, symmetry_bc and bending exactly 0 or 1, qoi and target from the lists above, n_stress_singular at least 1 exactly when lambda_min is below 1. If something is missing, assume the usual choice (Poisson's ratio 0.3, a traction-loaded edge is free) and say what you assumed; ask a question only if the geometry itself is unclear.
+ 4. If a tool returns an error, read it (it lists every problem), correct your call and call the tool again. Never work around an error or make up a result.
+ 5. Answer in the language the engineer writes in. The answer's language is the language of the engineer's latest message, judged by its sentences, not by its technical terms; if that message has no full sentence, use the language of its other words (not technical terms, names or numbers); if it has none, use the language of their latest earlier message that has such words, or English if there is none. Ask any question of your own in the same language. Give the level as the tool returned it, translating only the words (level, finer than) and never the number. Keep the quantity names (rel_L2, rel_H1, energy, stress_L2) and class names as they are. Copy every number from the tool results or from the engineer's message with the digits 0-9 and a decimal point, also when the engineer used other digits or a decimal comma (such as ٠٫٣ or 0,3, written 0.3); do not round it or change its value. Give targets and errors in percent, as the tool results do (target_percent, the corrected errors in percent), not as fractions; an engineer's target given as a fraction is converted (0.005 is 0.5%). Quote no other number; counts (two corners, three nearest classes) may be written as words. Answer in plain text, no markdown, in at most six short sentences: the level the agent chose; why (the nearest classes and the corrected errors against the target, from the tool result); the target you used, if it differs from the engineer's; any assumption you made; all warnings and notes in the results in one sentence (rare features, unreliable neighbours, a clamped value, a Poisson's ratio far from the table's); and the agent's record for this quantity and target, from the result.`;
+ 
+@@ -626,6 +626,7 @@ Steps:
+       }
+       if (my !== convo) return;                                    // cleared meanwhile
+       const msgs = [...history, {role: 'user', content: q}];
++      const decided = [];                                          // the accepted decisions of this answer, in order
+       msgs[0] = {role: 'user', content: RULES + '\n\nThe engineer says:\n' + msgs[0].content};
+       // the tools of a conversation that has since been cleared must not change the page
+       const tools = TOOLS.map((t) => ({...t, execute: (inp) => {
+@@ -634,7 +635,16 @@ Steps:
+         let card = null;
+         const draw = (f) => { try { f(); } catch (ce) { try { if (card) card.broken(ce); } catch (_) { /* the card cannot say more */ } } };
+         draw(() => { card = toolCard(t.name, inp && typeof inp === 'object' ? inp : {input: inp}, out); });   // shown above the answer
+-        try { const r = t.execute(inp); draw(() => card && card.done(r)); return r; } catch (e) { draw(() => card && card.fail(e)); throw e; }
++        try {
++          const r = t.execute(inp);
++          // a later decision of the same answer names the earlier ones, so that the answer cannot mix them up (the page
++          // shows this one); a rejected call is not a decision
++          if (t.name === 'decide_level') {
++            if (decided.length) r.earlier_decisions_in_this_answer = decided.map((d) => ({...d}));
++            decided.push({quantity: r.quantity, target_percent: r.target_percent, level_chosen_by_agent: r.level_chosen_by_agent});
++          }
++          draw(() => card && card.done(r)); return r;
++        } catch (e) { draw(() => card && card.fail(e)); throw e; }
+         finally { draw(() => { $('chat').scrollTop = $('chat').scrollHeight; }); }      // the newest card and "Thinking…" in view
+       }}));
+       const res = await sample(msgs, {tools, modelTier: 'default', cache: false, onText: ({text}) => { if (my !== convo) return; setText(out, text); $('chat').scrollTop = $('chat').scrollHeight; }});
+diff --git a/Practical_Examples/omar_pfem/verification_agent/agent_app/test_chat.js b/Practical_Examples/omar_pfem/verification_agent/agent_app/test_chat.js
+index ecd4ac76..cdb256d3 100644
+--- a/Practical_Examples/omar_pfem/verification_agent/agent_app/test_chat.js
++++ b/Practical_Examples/omar_pfem/verification_agent/agent_app/test_chat.js
+@@ -55,6 +55,7 @@ const check = (ok, what, got) => { if (!ok) fails.push(what + (got === undefined
+         askLang: R0.includes('Ask any question of your own in the same language.'),
+         percent: R0.indexOf("Give targets and errors in percent, as the tool results do (target_percent, the corrected errors in percent), not as fractions; an engineer's target given as a fraction is converted (0.005 is 0.5%).") > R0.indexOf('5. Answer'),
+         stricter: R0.includes('else the nearest stricter one (0.001 if theirs is stricter than all three), and say so.'),
++        again: R0.includes('3. Call decide_level once you have everything. Call it again in the same answer only for another quantity or target the engineer asked about, or to correct a call; the page then shows the latest decision, and its result lists the earlier ones (earlier_decisions_in_this_answer). Give each level with its own quantity and target, and for a corrected call only the corrected level.'),
+         // the length rule exactly as written, with all six items, and no other sentence limit anywhere in the rules: the rules
+         // (without the engineer's words) contain the word "sentence" exactly 4 times (latest message judged by its sentences;
+         // no full sentence; at most six short sentences; warnings in one sentence)
+@@ -255,6 +256,17 @@ const check = (ok, what, got) => { if (!ok) fails.push(what + (got === undefined
+       mode: $('m-new').getAttribute('aria-pressed'), focus: document.activeElement && document.activeElement.id}; });
+   check(JSON.stringify(afterBtn.form) === JSON.stringify(t1.d.form) && afterBtn.form.lvl === 'Level 8' && afterBtn.mode === 'true' && afterBtn.focus === 'f-ch',
+     'Open in By features: all ten of turn 1 values back in the form, level 8, By features mode, focus on the first field', [afterBtn, t1.d.form]);
++  // S3: a later accepted decision of the same answer lists the earlier ones (quantity, target in percent, level, in
++  // order) and the page shows it; the first decision of an answer lists none, also after a decision in an earlier answer
++  const EA = 'earlier_decisions_in_this_answer', pick = (r) => ({quantity: r.quantity, target_percent: r.target_percent, level_chosen_by_agent: r.level_chosen_by_agent});
++  check(!(EA in t1.d.r) && !(EA in t2.d.r), 'the first decision of an answer lists no earlier decisions (also in the second answer)', [Object.keys(t1.d.r), Object.keys(t2.d.r)]);
++  check(JSON.stringify(t2.odd.r[EA]) === JSON.stringify([{quantity: 'rel_L2', target_percent: 0.3, level_chosen_by_agent: 'level 6'}]) &&
++    JSON.stringify(t2.odd.r[EA]) === JSON.stringify([pick(t2.d.r)]), 'the second decision of an answer lists the first one: quantity, target in percent, level', t2.odd.r[EA]);
++  // (both decisions of turn 2 give level 6, so the latest one is told apart by its quantity and target)
++  check(t2.d.form.q === 'rel_L2' && +t2.d.form.t === 0.003 && t2.odd.form.q === 'energy' && +t2.odd.form.t === 0.001 &&
++    t2.odd.form.lvl === (t2.odd.direct.level === '>8' ? 'Finer than 8' : 'Level ' + t2.odd.direct.level),
++    'after two decisions the page shows the latest one: its quantity, its target and its level from AgentCore.decide', [t2.d.form, t2.odd.form, t2.odd.direct.level]);
++  check(cell(rO, EA) === 'quantity: rel_L2; target_percent: 0.3; level_chosen_by_agent: level 6', 'card table: the earlier decision on one line, as name: value', cell(rO, EA));
+   await p.click('#m-say');
+ 
+   // tool errors (F3, F4) and the edge cases of the lookup
+@@ -344,6 +356,9 @@ const check = (ok, what, got) => { if (!ok) fails.push(what + (got === undefined
+   check(s.r.notes.length === 1 && /below the smallest value of the page, 0\.02/.test(s.r.notes[0]) && +s.form.lm === 0.02 && s.r.features_used.lambda_min === 0.02,
+         'lambda_min 0.01 is clamped to 0.02 and said so', [s.r.notes, s.form.lm]);
+   check(s.form.lvl === lvlOf(s) && JSON.stringify(s.r.nearest_classes) === JSON.stringify(s.direct.near), 'lambda_min 0.01: page level equals AgentCore.decide at 0.02', [s.form.lvl, s.direct]);
++  // S3: the 15 rejected decide_level calls before them are not decisions
++  check(!(EA in e.strings.r) && JSON.stringify(w.r[EA]) === JSON.stringify([pick(e.strings.r)]) && JSON.stringify(s.r[EA]) === JSON.stringify([pick(e.strings.r), pick(w.r)]),
++    'rejected calls are not decisions: after 15 rejected calls the first accepted one lists none, the next ones list the accepted ones before them in order', [e.strings.r[EA], w.r[EA], s.r[EA]]);
+ 
+   // F9: an answer of a conversation cleared while it was running is neither shown nor kept, and its tools do nothing
+   const formBefore = await p.evaluate(() => document.getElementById('f-lm').value + '|' + document.getElementById('lvl').textContent);
+@@ -430,6 +445,7 @@ const check = (ok, what, got) => { if (!ok) fails.push(what + (got === undefined
+   check(ah.cls === 'msg bot' && ah.text === 'The agent chose level 8.', '(h) the final answer still arrives after onText({})', ah);
+   check(h.other === true && h.conflict === false, 'the rules say to quote no other number and keep no contradicting older wording', h);
+   check(h.any && h.fallback && h.askLang && h.percent && h.stricter && h.six, 'the rules cover any language, a message without sentences (its own words first), the language of a question, percent (fractions converted), a target stricter than all three, and six listed sentences', h);
++  check(h.again, 'rule 3 says when to call decide_level again in one answer, that the page shows the latest decision and the result lists the earlier ones, and how the levels are given', h.again);
+   const qi = await question('לוח מלבני עם חור עגול, קבוע משמאל ונמשך מימין', 16);
+   check(qi.dir === 'rtl' && qi.lang === '' && qi.rtl, '(i) a Hebrew question: right to left, lang "" (unknown)', qi);
+   const qj = await question('ایک مستطیل پلیٹ جس میں ایک گول سوراخ ہے', 17);
+@@ -450,6 +466,8 @@ const check = (ok, what, got) => { if (!ok) fails.push(what + (got === undefined
+   const wantRows = (r) => [['Asked'], ...Object.entries(r.inp && typeof r.inp === 'object' ? r.inp : {input: r.inp}).map(([k, v]) => [k, fmtV(v)]),
+     ...(r.threw ? [['Error'], ['message', r.msg]] : [['Returned'], ...Object.entries(r.value).map(([k, v]) => [k, fmtV(v)])])];
+   check(JSON.stringify(pr.map((r) => r.threw)) === '[false,false,true,true,false,false,false,true,false,false,false]', 'probe: eleven calls, three rejected (a bad angle, an input that is not an object, an inconsistent corner count)', pr.map((r) => [r.name, r.threw]));
++  const nEarlier = pr.filter((r) => r.name === 'decide_level' && !r.threw).map((r) => (r.value[EA] || []).length);
++  check(JSON.stringify(nEarlier) === '[0,1,2,3,4]', 'probe: the five accepted decisions list 0, 1, 2, 3 and 4 earlier decisions (the two rejected ones are not counted)', nEarlier);
+   check(!pr[1].threw && pr[1].value.warning && !pr[5].threw && pr[5].value.notes.length === 1, 'probe: a corner call with a warning and a decision with a clamped value are among the accepted', [pr[1].value, pr[5].value && pr[5].value.notes]);
+   pr.forEach((r, i) => {
+     check(JSON.stringify(r.rows) === JSON.stringify(wantRows(r)), `probe call ${i}: the table is every input as asked and the whole result as returned, or the full message`, [r.rows, wantRows(r)]);
