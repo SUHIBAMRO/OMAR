@@ -28931,3 +28931,9 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   `bash ~/lsd/lsd_setup.sh check`: bundle md5 OK, 18 OK, 5 SAME (2b), 4 new, old go.sh OK, pyamg 5.4.0 gmsh 4.13.1,
   CHECK RESULT: OK. Guide correction (documentation only, bundle unchanged): LSD_DATA.md said pyamg 5.4.1 (the local
   version); the cluster env has 5.4.0, the version the LS pilot ran and prechecked with. Next: Omar's OK for install.
+- 31 Dec 09:14 UTC Round LSD SUBMITTED (Omar's OK in the chat): install output checked line by line against LSD_DATA.md
+  (4 copied, go.sh replaced and kept as ~/go.sh.before_lsd, precheck on makalu54 CPU-AMG vs PARDISO 5.8e-14 OK, boundary
+  flags identical, level-4 meshes T1 3015 / C2 5316 / C3 7098 / C4 20364 unknowns same as the pilot, plan md5 6b896dbc,
+  48 data + 9 spot elements, disk free 20585 GB, job scripts fa05422b / 0b2d86d0, the 4 printed bsub lines identical to
+  the guide by diff). Submitted as one && command built from the guide's lines: lsdf[1,13,25] 4102096, lsd[2-12,14-24,
+  26-36] 4102097, lsd[37-48] 4102098 (Batch72), lsds[1-9] 4102099 (BatchGPU, -w ended(lsdf)).
