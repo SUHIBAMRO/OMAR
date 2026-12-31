@@ -28905,3 +28905,11 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   use('sample') blocks the next Ask after New conversation; F4 memory.json that never answers gets no Try again;
   runner: node missing / timeout give a traceback, ANSI codes in FAIL lines. INTERFACES.md out of date (S9). Uncommitted
   S4/S8 files saved as wip/S4_S8_unreviewed.patch (df33a9f1).
+- 31 Dec 07:12 UTC S4 + S8 DONE (review team ALL CONFIRMED). agent_app/index.html (md5 286aba27): failure states for
+  memory.json (404/500, unreadable, cut, slow with progress, 60 s idle watchdog with Try again), refused or never-settling
+  claude.use('sample') no longer cached, New conversation frees Ask and ignores the old call, Ctrl+Enter, Enter in the
+  class box, inset two-tone focus ring on the mode buttons (pixel-tested 24/24, was 0/24), tables at 360-400 px. New
+  agent_app/test_states.js (778b392d) and interface_tests.py (faa4528c; 4 of 4 PASS in ~2 min). Normal path identical to
+  HEAD (prompts, tools, numbers; test_core 60000/60000, 720/720, NBK2 0.0492405683488486). Artifact 'Ask the agent'
+  updated to v 1798701033-cba2 (index.html only). The WIP patch is removed from the repo (copy in the scratchpad).
+  Not checked: the real claude.ai runtime's refusal/consent behaviour, Firefox/WebKit, screen readers. Next: S9 docs.

@@ -29,17 +29,19 @@ useful is left, say so and do nothing.
   1,000 samples). nbCurve now measures margins, keeps the title inside, spaces end labels (any number), thins crowded
   ticks, drops a y label that reaches the x labels, skips models without rows. Reviewer, tester, verifier: ALL
   CONFIRMED (Chromium + Firefox, 280-1600 px, 11 fonts, 11-16 px; page values identical). Artifact files/index.html v7.
-- [ ] S4 App: states when something fails (memory.json does not load, slow network, sample refused) and keyboard use
-      (focus order, visible focus, Enter in the class box); test. Found by the S10 tester: after New conversation
-      during a running answer, Ask stays disabled until the old Claude call returns (a hung call blocks the new
-      conversation), and Ctrl+Enter in that window is ignored without a word; at 360-400 px the two result tables of
-      the page are cut at the right inside their scroll box (check that the scroll is visible).
+- [x] S4 App: states when something fails and keyboard use. DONE 31 Dec: memory.json 404/500/unreadable/cut/slow
+      (progress, slow note at 15 s, Try again after 60 s without bytes), refused or hung claude.use('sample') (asks again;
+      New conversation drops a waiting use()), New conversation during a hung answer (late answer ignored), Ctrl+Enter,
+      Enter in the class box, visible two-tone focus ring on the mode buttons, tables at 360-400 px (hint, tab stop,
+      scrollbar, edge shadows). Reviewer, fixer, tester, fixer, verifier ALL CONFIRMED. Artifact v 1798701033-cba2.
 - [ ] S5 App: phone layout at 360-400 px and dark colours, looked at in the checker.
 - [ ] S6 Dashboard: read data/users/<id>/check and runs every iteration; fix any fault the page reports.
 - [ ] S7 Dashboard: wording pass for a reader outside the project (plain words, every number with its unit and base).
-- [ ] S8 Tests in one command: a script that runs dashboard_data.py, test_core.js and test_chat.js and prints one
-      PASS/FAIL line each.
-- [ ] S9 INTERFACES.md matches the pages and tests exactly.
+- [x] S8 Tests in one command. DONE 31 Dec: `cd Practical_Examples && python -m omar_pfem.verification_agent.interface_tests`
+      runs dashboard_data.py, test_core.js, test_chat.js, test_states.js; one PASS/FAIL line each, exit 1 on any FAIL
+      (node missing, timeout, syntax error each give a FAIL line). Verified with deliberate breaks.
+- [ ] S9 INTERFACES.md matches the pages and tests exactly (now missing: test_states.js, interface_tests.py, 7 CSV
+      files not five, state checks 10-13; test_states.js header says about 40 s, takes about 25 s).
 - [x] S10 (done 30 Dec) "What Claude understood": one collapsed card per tool call in the chat (corner look-up or decision, a
       one-line summary, states running / finished / error, expand for an inputs-and-result table, no raw JSON), and a
       button "Edit in By features" that fills the form. Sources: R1 (FEABench; Upadhyay and Reinhart 2026); R5
