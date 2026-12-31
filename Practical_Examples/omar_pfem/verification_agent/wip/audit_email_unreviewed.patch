@@ -1,0 +1,34 @@
+diff --git a/paper/platform_paper/audit_numbers.py b/paper/platform_paper/audit_numbers.py
+index d416a0b2..d7bc70c9 100644
+--- a/paper/platform_paper/audit_numbers.py
++++ b/paper/platform_paper/audit_numbers.py
+@@ -1591,3 +1591,5 @@ if __name__ == "__main__":
+     for c in CHECKS:
+         print("OK  " if c["ok"] else "FAIL", c["id"], "|", c["expected_text"][:110], "|", c["note"][:120])
+     print(f"\n{len(CHECKS) - len(bad)} of {len(CHECKS)} checks pass")
++    # a failed check must stop a script or job that runs this audit (exit 1); all passing: exit 0, as before
++    raise SystemExit(1 if bad else 0)
+diff --git a/verification_workflow/2026-12-30_email_update_DRAFT.txt b/verification_workflow/2026-12-30_email_update_DRAFT.txt
+index 77e469e9..1851d7ff 100644
+--- a/verification_workflow/2026-12-30_email_update_DRAFT.txt
++++ b/verification_workflow/2026-12-30_email_update_DRAFT.txt
+@@ -2,7 +2,9 @@
+ Every number is taken from the report (Claude Doc rev 368, checked by report_agent_rounds_check.py, 539/539) or the
+ audited paper (audit_numbers.py, 373/373); check_email_numbers.py checks that each number in this text occurs in the report or the paper.
+ Attachment: verification_workflow/Autonomous_Verification_Workflow_Update_2026-12-30.pdf (80 pages).
+-NOT SENT. Omar sends it.)
++NOT SENT. Omar sends it.
++Updated 31 December 2026: the last sentence of point 7 now says that the large 3D data set (round LSD) was
++pre-registered and is running; no number added.)
+ 
+ Subject: Update: neural operators with ten times the data on 400 classes, repair of inverted predictions, checks of the agent, large-scale pilot
+ 
+@@ -22,7 +24,7 @@ Since my email of 22 December, the runs I mentioned have finished. The updated r
+ 
+ 6. Checks of the agent's own methods (fifteen rounds, 49 of 74 predictions confirmed). Among them: a reference-free error certificate for operator predictions was within a factor of 2 of the true error in 92.1% of 633 cases at 3.3% of a reference solve; one Newton step after the operator lowers its median errors 2.5 to 12 times, but at matched accuracy it is cheaper than coarse FEM in only 30% of the cases; 100 coarse level-8 labels trained the operator better than reference labels of the same cost in every class. One Transolver-FiLM trained on 350 geometries adapts to a new one in 72 s of fine-tuning but remains 2.6 times less accurate than the per-class operators; with an H1 term in its loss, its fine-tuned H1 error fell 14 times, to 2.0%, 3.1 times that of the per-class operators.
+ 
+-7. Large-scale pilot (finished on 30 December). The six 3D bodies were solved at their largest loads on refinement ladders up to level 64, with Newton's method and algebraic multigrid on the CPU and, where it fitted, the GPU direct solver. All six bodies went beyond one million unknowns, up to 6.9 million, with 17.3-19.7 kB of memory per unknown at the finest level. The reference criterion (relative L2 difference between levels n/2 and n at most 1e-4) was met on three bodies: the plate with a hole T1, the cube with a spherical cavity C2 and the twisted cuboid C3. The hollow sphere C4 stopped at 1.16e-4, because the next level would have needed about 397 GB, and the grooved shaft C5 and the L-bracket C6 ended at 6.11e-4 and 3.67e-4. On C4, whose exact solution is known, the criterion was 1.11-1.13 times the true error of the coarser level up to 5.3 million unknowns. The GPU solver agreed with the CPU to 1e-6 at all 33 levels it finished, but ran out of memory at 0.77 to 2.3 million unknowns on five bodies and did not converge on C3 at level 24. 8 of the 10 predictions were confirmed; on the L-bracket up to 109 Krylov iterations were recorded in a Newton step, with GMRES where conjugate gradients had failed (predicted at most 100), and C4 did not pass. One finding was made after the score: early in each job the CPU solver was much slower per iteration and unknown than later, while the GPU was idle, for a reason not yet identified, so the GPU speed-ups at those levels are overstated; at the only two GPU levels after the slow-down Newton with the GPU direct solver was 4.3 and 12.3 times faster than with multigrid on 8 CPU threads. As registered, these levels and the measured time per sample now fix the size of the large 3D data set, which will be pre-registered before it is generated; the time per level will be taken from the wall clock, which includes the failed attempts (a choice made after the score).
++7. Large-scale pilot (finished on 30 December). The six 3D bodies were solved at their largest loads on refinement ladders up to level 64, with Newton's method and algebraic multigrid on the CPU and, where it fitted, the GPU direct solver. All six bodies went beyond one million unknowns, up to 6.9 million, with 17.3-19.7 kB of memory per unknown at the finest level. The reference criterion (relative L2 difference between levels n/2 and n at most 1e-4) was met on three bodies: the plate with a hole T1, the cube with a spherical cavity C2 and the twisted cuboid C3. The hollow sphere C4 stopped at 1.16e-4, because the next level would have needed about 397 GB, and the grooved shaft C5 and the L-bracket C6 ended at 6.11e-4 and 3.67e-4. On C4, whose exact solution is known, the criterion was 1.11-1.13 times the true error of the coarser level up to 5.3 million unknowns. The GPU solver agreed with the CPU to 1e-6 at all 33 levels it finished, but ran out of memory at 0.77 to 2.3 million unknowns on five bodies and did not converge on C3 at level 24. 8 of the 10 predictions were confirmed; on the L-bracket up to 109 Krylov iterations were recorded in a Newton step, with GMRES where conjugate gradients had failed (predicted at most 100), and C4 did not pass. One finding was made after the score: early in each job the CPU solver was much slower per iteration and unknown than later, while the GPU was idle, for a reason not yet identified, so the GPU speed-ups at those levels are overstated; at the only two GPU levels after the slow-down Newton with the GPU direct solver was 4.3 and 12.3 times faster than with multigrid on 8 CPU threads. As registered, these levels and the measured time per sample fixed the size of the large 3D data set: it was pre-registered before any of its data were generated and is now running on the cluster, on the four bodies T1, C2, C3 and C4, with spot checks at twice the resolution; the time per level was taken from the wall clock, which includes the failed attempts (a choice made after the score).
+ 
+ So far 253 predictions have been scored: 173 confirmed, 76 refuted and 4 inconclusive. All of them are reported.
+ 
