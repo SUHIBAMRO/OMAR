@@ -139,6 +139,10 @@ in full detail even if it takes long; and millions to billions, organised and gr
 Order (each step through the review team; every bsub needs Omar's OK; nothing sent to anyone):
 P1. Paper + email revision after the ChatGPT review, all of groups A and B in "Needs Omar" below (now approved). Then the
     report (Claude Doc + PDF) and the dashboard follow the paper.
+    STATUS 31 Dec 11:55 UTC: reviewer 4 important / 8 minor / 6 nits -> all fixed (first-paper description, figures
+    redrawn without "certificate", TS heading, upper bounds at 100 samples and ratio 8.8 on 37 exact classes, CF
+    exchangeability, Table 2 row 1.4%, email warning about the old attachment); audit 386/386, email 98/98; WIP patch
+    commit 35328675; tester running.
 P2. Local analyses from stored data (group C): agent ablation; break-even on the 37 matched classes; train/test
     similarity; class-clustered conformal check; the 100-sample costs for email point 2. Each with figures.
 P3. Billions feasibility (item 9) through review, then into paper and report.
@@ -160,6 +164,9 @@ Internal (Claude does them, each through the review team): items 7 and 8 below, 
    instruction of 27 Nov: the agent decides feasibility and lists missing capabilities). Draft for the email and the report.
    STATUS 31 Dec 10:50 UTC: scale_feasibility.py + figure; reviewer 5 important / 9 minor -> reworked (per-queue limits,
    GPU queue MEMLIMIT, solve time with setup and failed attempts, post-hoc label, verification in the verdict) -> tester running.
+   31 Dec 11:55 UTC: verifier round 4 confirmed A, B, D; label placement (C) still touched lines at some node sizes ->
+   round 5: labels placed from measured text boxes; scan over 316 node sizes running. cluster_facts.py parser and
+   transfer/CLUSTER_FACTS_QUERY.md (the read-only command) written.
 10. `[auto]` **Phase 0c (task #3): 3D operators on the LSD data.** Design + pre-registration DRAFT (architectures that
    scale to 10^5-10^6 nodes, memory per sample, training cost, break-even against the measured FEM cost, acceptance
    criteria). Omar approves before anything runs; training waits for the LSD data.
@@ -167,6 +174,7 @@ Internal (Claude does them, each through the review team): items 7 and 8 below, 
 11. `[auto]` **Data release package.** Manifest of the paper's data and code (paths, sizes, md5), README with the
    reproduction commands, ready for the repository and licence Professor Rabczuk chooses.
    STATUS: inventory refreshed (97 pre-registrations, 86 scores), M2 command corrected, release_pack_all_job.sh; reviewer running.
+   31 Dec 11:55 UTC: reviewer 5 important / 14 minor -> fixer fixed all (DATA_CARD sentence added after); tester running.
 Cluster (prepared here; Omar's OK before any bsub):
 12. **Read-only: memory of the cluster nodes** (lshosts), to know whether the references of C4, C5, C6 can be completed.
 13. **Reference completion round for C5 and C6 (and C4 against its exact solution)** on large-memory nodes; prepared

@@ -28962,3 +28962,35 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   item 9), release inventory refresh + release_pack_all_job.sh (item 11), drafts transfer/LS_PHASE3_OPERATORS_DESIGN.md
   and SLOWDOWN_TEST_DESIGN.md (items 10, 14). Omar sent a ChatGPT review of the paper; checked point by point against
   main.tex, answer and update list given, waiting for his choice before any paper change.
+- 31 Dec 16:00 UTC OPEN ITEMS IN REVIEW (Omar 31 Dec: do everything missing, in full detail; hourly loop stopped by Omar,
+  not re-armed). Nothing below is committed live yet; each is a labelled WIP patch under verification_agent/wip/:
+  * P1 paper + email after the ChatGPT review (patch p1_paper_unreviewed.patch, md5 281de7a1, commit 35328675).
+    Reviewer: 4 important (first paper misdescribed: it had a 3D bushing; three figures still printed "certificate";
+    TS heading "guarantee"; email attachment still says certificate) + 8 minor + 6 nits -> all fixed: figures redrawn
+    through round_figures ce/al/al2 with "error estimate"; Table 2 row "of which a level too coarse" 1.9/1.6/1.4%;
+    upper bounds 23 (100 samples) and 163 (1,000); ratio 8.8 on the 37 exact classes; NG range "3 of the 24 values are
+    upper bounds"; CF exchangeability approximate (17 MR/AB calibration classes with larger loads) and plain jackknife
+    without worst-case guarantee; mixed formulations code-verified but unused; repair ratio "indicative, different
+    processors"; GGH figure 0.94 textwidth, labelled colour bars; email header warns that the attached report of
+    30 Dec still says certificate/guarantee (Omar: update the report or note it before sending). Audit 386/386, email
+    98/98, compile 0 errors, 73 pages, no "certif" in text or any used figure. Tester running.
+  * Round XR (P2) run 11:24-12:00 UTC (2,129 s), score, figures (patch xr_unreviewed.patch, md5 6de6198e, commit
+    a32825ee). All 48,984 full-rule picks and oracles equal round NB. 7 of 9 predictions confirmed: no safety factor
+    raises the too-coarse share 1.37% -> 6.88% (XR1a); bias correction changes almost nothing, 4.92% -> 4.90% (XR1b
+    refuted); 3 random classes 14.1% missed, all held classes 9.6% (XR1c, d); k = 5 and 10 slightly better than k = 3
+    (4.4%, 4.2%; XR1e within 1 pp); at 1,000 samples the matched classes' median break-even 763,554 is LOWER than the
+    bounded classes' 939,147 (XR2a refuted); misses 4.8% at feature distance 0 vs 5.3% beyond (XR3a); conformal choice
+    by family: bootstrap 95th percentile 9.2% <= 10% overall (XR4a) but above 12% in three shear families (XR4b, as
+    predicted). Post-run code changes only: run() returns at once if its result exists (was missing: a second run
+    recomputed), figure cosmetics; run-time module hash = stored code_sha256. Reviewer running.
+  * Feasibility round 5 (patch feasibility_unreviewed.patch, md5 36d63648, commit f3b65692): verifier round 4 confirmed
+    A, B, D; labels (C) still touched lines at some node sizes -> labels now placed from measured text boxes after the
+    layout; author scan of 316 node sizes: no problem, smallest gap 2.26 px; JSON unchanged (ebae556d). New:
+    cluster_facts.py (parses the read-only cluster output, writes cluster_nodes.json with --write, never overwrites,
+    STOPs on non-LSF text) and transfer/CLUSTER_FACTS_QUERY.md (the one command for Omar). Verifier + reviewer running.
+  * Release package (item 11): fixer fixed all 24 findings (duplicates 28,902 -> 23,903 manifests, frozen AP without
+    command, inputs for no_zoo3d/no_zoo/warp/fem_iter, pack script with pipefail, read-back, free-space and symlink
+    checks); DATA_CARD sentence on LSD added. Tester running.
+  * Designs for phase 3 operators and the slow-down test: reviewer running (resumed after the usage limit).
+  * P6 drafts: cover-letter sentence on the first paper corrected the same way as the paper.
+  Disk: six stale scratch copies from 30 Dec (s4s8_verify, tester_ls_1-3, omar_copy, buildguard) deleted to free space.
