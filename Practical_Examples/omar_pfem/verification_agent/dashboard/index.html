@@ -529,7 +529,8 @@
     const C = vaColors();
     const series = [['DeepONet', C.deep], ['Transolver-FiLM', C.film]].map(([m, c]) => ({
       m, c, pts: s.data.filter((r) => r.model === m).map((r) => ({n: +r.n_train, v: +r[field], k: +r.classes})).sort((a, b) => a.n - b.n)
-    }));
+    })).filter((d) => d.pts.length);                       // a model without rows is left out, not an error
+    if (!series.length) { el.replaceChildren(); return; }
     const W = el.clientWidth || 400, H = 230;
     el.replaceChildren();
     const svg = d3.select(el).append('svg').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
@@ -537,20 +538,46 @@
     const all = series.flatMap((d) => d.pts.map((p) => p.v));
     const y = d3.scaleLog().domain([d3.min(all) / 1.5, d3.max(all) * 1.5]);
     const yt = y.ticks(4).filter((t) => [1, 2, 5].includes(+t.toPrecision(1).replace(/[^1-9]/g, '').slice(0, 1)));
-    const probe = svg.append('text').text(yt.map(vaFmt.pct).reduce((a, b) => (a.length > b.length ? a : b), ''));
-    const ml = probe.node().getComputedTextLength() + 10; probe.remove();
-    const probe2 = svg.append('text').text('Transolver-FiLM');
-    const mr = probe2.node().getComputedTextLength() + 12; probe2.remove();
-    const m = {l: ml, r: Math.min(mr, W * 0.4), t: 10, b: 30};
+    // left: the widest y label as drawn + 12 = tick 6 + padding 3 + 3 px to the edge (Firefox draws text boxes ~1 px wider)
+    const ml = (d3.max(yt, (t) => { const p = svg.append('text').text(vaFmt.pct(t)); const w = p.node().getComputedTextLength();
+      p.remove(); return w; }) || 0) + 12;
+    // widest and tallest end label as drawn (DeepONet has a descender, Transolver-FiLM is wider)
+    const nameBox = series.map((d) => { const t = svg.append('text').text(d.m); const n = t.node();
+      const r = [n.getComputedTextLength(), n.getBBox().height]; t.remove(); return r; });
+    const mr = d3.max(nameBox, (r) => r[0]) + 12;
+    const th = d3.max(nameBox, (r) => r[1]) || 14;                       // height of one line of text as drawn
+    // bottom: tick marks (6) + gap (3) + tick labels + gap (at least 2) + axis title, all measured, so they never touch;
+    // right: room for the widest end label, unless that would leave the plot less than 76 px wide
+    const m = {l: ml, r: Math.min(mr, Math.max(W * 0.4, W - ml - 76)), t: Math.ceil(th / 2) + 2, b: Math.ceil(6 + 3 + th + 4 + th)};
     const x = d3.scaleLog().domain([90, 1100]).range([m.l, W - m.r]);
+    // x ticks: 100 and 1,000 always; 250 and 500 only where their labels keep 6 px from their neighbours
+    const xw = (t) => { const p = svg.append('text').text(d3.format(',')(t)); const w = p.node().getComputedTextLength(); p.remove(); return w; };
+    const xt = [100];
+    for (const t of [250, 500]) {
+      const prev = xt[xt.length - 1];
+      if (x(t) - xw(t) / 2 >= x(prev) + xw(prev) / 2 + 6 && x(t) + xw(t) / 2 <= x(1000) - xw(1000) / 2 - 6) xt.push(t);
+    }
+    xt.push(1000);
     y.range([H - m.b, m.t]);
-    svg.append('g').attr('class', 'va-grid').attr('transform', `translate(${m.l},0)`)
+    const gGrid = svg.append('g').attr('class', 'va-grid').attr('transform', `translate(${m.l},0)`)
       .call(d3.axisLeft(y).tickValues(yt).tickSize(-(W - m.l - m.r)).tickFormat(''));
-    svg.append('g').attr('class', 'va-axis').attr('transform', `translate(${m.l},0)`)
+    const gY = svg.append('g').attr('class', 'va-axis').attr('transform', `translate(${m.l},0)`)
       .call(d3.axisLeft(y).tickValues(yt).tickFormat(vaFmt.pct));
-    svg.append('g').attr('class', 'va-axis').attr('transform', `translate(0,${H - m.b})`)
-      .call(d3.axisBottom(x).tickValues([100, 250, 500, 1000]).tickFormat(d3.format(',')));
-    svg.append('text').attr('x', (m.l + W - m.r) / 2).attr('y', H - 2).attr('text-anchor', 'middle').text('training samples per class');
+    const gX = svg.append('g').attr('class', 'va-axis').attr('transform', `translate(0,${H - m.b})`)
+      .call(d3.axisBottom(x).tickValues(xt).tickFormat(d3.format(',')));
+    // a y label so low that its drawn box reaches the first x label ("100") is left out, with its grid line
+    const xb = gX.select('.tick text').node().getBoundingClientRect();
+    const low = new Set();
+    gY.selectAll('.tick').each(function (t) {
+      const r = this.querySelector('text').getBoundingClientRect();
+      if (xb.width && r.width && r.bottom > xb.top - 1 && r.right > xb.left - 1) low.add(+t);
+    });
+    gY.selectAll('.tick').filter((t) => low.has(+t)).remove();
+    gGrid.selectAll('.tick').filter((t) => low.has(+t)).remove();
+    const title = svg.append('text').attr('y', H - 2).attr('dominant-baseline', 'text-after-edge')
+      .attr('text-anchor', 'middle').text('training samples per class');
+    const tw = title.node().getComputedTextLength();      // centred under the plot, but never past the chart's edges
+    title.attr('x', Math.max(tw / 2 + 2, Math.min(W - tw / 2 - 2, (m.l + W - m.r) / 2)));
     const tip = vaTip(el);
     for (const d of series) {
       svg.append('path').datum(d.pts).attr('fill', 'none').style('stroke', d.c).attr('stroke-width', 2)
@@ -559,8 +586,25 @@
         .style('fill', d.c)
         .on('pointermove', (ev, p) => tip.show(ev, [d.m, `${p.n} samples, ${p.k} classes`, `median ${vaFmt.val(p.v)}%`]))
         .on('pointerleave', () => tip.hide());
-      const last = d.pts[d.pts.length - 1];
-      svg.append('text').attr('x', x(last.n) + 8).attr('y', y(last.v) + (d.m === 'DeepONet' ? -4 : 12)).style('fill', d.c).text(d.m);
+    }
+    // end labels beside the last points, centred on them, moved apart (keeping their order) where the curves end
+    // close together (at 1,000 samples the two L2 medians differ by 3 %)
+    const ends = series.map((d) => { const last = d.pts[d.pts.length - 1]; return {d, x: x(last.n) + 8, y: y(last.v)}; })
+      .sort((a, b) => a.y - b.y);
+    const gap = th + 4, lo = m.t + th / 2, hi = H - m.b - th / 2;   // + 4: Firefox draws text boxes ~1 px taller each side
+    for (let pass = 0; pass < 50; pass++) {               // pairs too close share the move, repeated until none is
+      let moved = false;
+      for (let i = 1; i < ends.length; i++) {
+        const lack = gap - (ends[i].y - ends[i - 1].y);
+        if (lack > 0.01) { ends[i - 1].y -= lack / 2; ends[i].y += lack / 2; moved = true; }
+      }
+      if (!moved) break;
+    }
+    // inside the plot, spacing kept: down from the top edge, then up from the bottom edge
+    for (let i = 0; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, i ? ends[i - 1].y + gap : lo);
+    for (let i = ends.length - 1; i >= 0; i--) ends[i].y = Math.min(ends[i].y, i < ends.length - 1 ? ends[i + 1].y - gap : hi);
+    for (const e of ends) {
+      svg.append('text').attr('x', e.x).attr('y', e.y).attr('dominant-baseline', 'central').style('fill', e.d.c).text(e.d.m);
     }
   };
   dash.draw('nb-l2-chart', nbCurve('median_L2_pct', 'Median relative L2 error in percent'));

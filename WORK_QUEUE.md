@@ -24,11 +24,11 @@ useful is left, say so and do nothing.
 - [ ] S3 Chat: harden the tools: unknown edge words, angles outside 0-360, nu far from 0.3/0.45, missing fields, a
       second decide_level call; a test for each in test_chat.js. (All but the second decide_level call were done and
       tested in S1.)
-- [ ] D1 Dashboard check fault (written 30 Dec 21:54 UTC when Omar opened the page): labels_overlap in nb-l2-chart and
-  nb-h1-chart. Found: the x-axis title touched the tick labels (bottom margin 30 px for two text rows) and, in the L2
-  chart, the end labels DeepONet / Transolver-FiLM overlapped (medians 0.0378 % and 0.0368 % at 1,000 samples). Fixed
-  31 Dec in dashboard/index.html (measured margins, end labels spaced apart); local harness: no overlap at 340-1400 px
-  and fonts 12-16 px, page values identical. Review team and artifact update pending (after the LSD bundle).
+- [x] D1 Dashboard check fault (written 30 Dec 21:54 UTC when Omar opened the page): labels_overlap in nb-l2-chart and
+  nb-h1-chart. DONE 31 Dec: x-axis title touched the tick labels; L2 end labels overlapped (0.0378 % vs 0.0368 % at
+  1,000 samples). nbCurve now measures margins, keeps the title inside, spaces end labels (any number), thins crowded
+  ticks, drops a y label that reaches the x labels, skips models without rows. Reviewer, tester, verifier: ALL
+  CONFIRMED (Chromium + Firefox, 280-1600 px, 11 fonts, 11-16 px; page values identical). Artifact files/index.html v7.
 - [ ] S4 App: states when something fails (memory.json does not load, slow network, sample refused) and keyboard use
       (focus order, visible focus, Enter in the class box); test. Found by the S10 tester: after New conversation
       during a running answer, Ask stays disabled until the old Claude call returns (a hung call blocks the new

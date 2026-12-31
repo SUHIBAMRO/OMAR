@@ -28870,4 +28870,11 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
     7e-16..7e-13 at levels 4/8, cluster gmsh). Bundle rebuilt: transfer/lsd.tar.gz md5 7bb3424eb554abd267cc989b7b9ddfc7
     (23,276 bytes; old 64a8c170 kept in the scratchpad). Four bsub lines: lsdf[1,13,25], lsd[2-12,14-24,26-36],
     lsd[37-48] (96 GB), lsds[1-9] -w "ended(lsdf)". Tester running on the final bundle (03:00 UTC).
-
+- 31 Dec 05:00 UTC DASHBOARD FAULT FIXED (page check: labels_overlap in nb-l2-chart / nb-h1-chart, written when Omar
+  opened the page 30 Dec 21:54 UTC). dashboard/index.html nbCurve only (md5 b072243a): measured margins, axis title kept
+  inside, end labels spaced >= text height + 4 px for any number of labels, ticks 250/500 dropped when crowded, a y label
+  removed when it reaches the x labels, models without rows skipped. Review team: reviewer (no important), tester (pass;
+  Firefox boxes touched by 0.03 px -> gap +4), verifier round 1 (Firefox title/y labels 0.03-0.27 px past the left edge
+  -> clamp +2, measured left margin +12), round 2 ALL CONFIRMED (Chromium 159 + Firefox 155, chart widths 280-900,
+  viewports 320-1600, 11 fonts, 11-16 px; every printed value identical to the committed page). Artifact 11e28927
+  files/index.html v7. Not checkable here: the real font, the artifact runtime, Safari.
