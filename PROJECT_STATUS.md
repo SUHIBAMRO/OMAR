@@ -28837,10 +28837,32 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
     converge on C3 at level 24; wall-clock sizing labelled as chosen after the score (93/93 numbers). WORK_QUEUE item 5:
     "test of the early CPU slow-down (cause unknown)" instead of "CPU-noise fix".
   - 30 Dec 21:50 UTC: Omar PAUSED the 10-minute reminder loop ("stop the reminders until I tell you"); the pending
-    reminder was deleted, none is armed. Do NOT re-arm it until Omar asks.
+    reminder was deleted, none is armed. RESUMED 31 Dec ~00:40 UTC: Omar asked to turn the reminders on again
+    ("شغل التذكيرات ورتبلي موضوع الملايين عشان نشغلها الصبح"); one pending 10-minute reminder is kept again.
   - Verifier round 3 (on commit 77384c5b): labels, figures (reproducible, 0 contacts at 600 dpi, smallest gap 2.9 pt),
     failed-solve labels, titles, email 93/93 and its new claims all CONFIRMED; one wording point in WORK_QUEUE item 5
     (C6's 180 GB is for level 64, not 48) fixed with the verifier's own wording -> ALL CONFIRMED.
     Tester's non-blocking notes still open: audit_numbers exits 0 on a failed check; concl.numbers matches numbers as
     substrings ("76" in "1,176"); levels 4-64, 1e-4, 10^5 and N^1.3 in sec:res-ls not pinned to the prereg;
     check_email_numbers matches tokens without context. Then item 5.
+- 31 Dec 00:40-01:30 UTC ROUND LSD (LS phase 2, data at the verified level) PREPARED for Omar's morning run (Omar: "arrange
+  the millions topic so we run it in the morning"). New files only: round_lsd.py, lsd_preregistration.json (frozen before
+  any data; bodies, levels and sizes chosen after the pilot's score, labelled), round_lsd_figures.py (`round_figures lsd`,
+  7 figure types), lsd_job.sh, lsds_job.sh, transfer/lsd_setup.sh.in, build_lsd_bundle.sh, LSD_DATA.md; go.sh gains `lsd`.
+  Design: T1 L32, C2 L12, C3 L32 (d(n,2n) <= 1e-4 in the pilot), C4 L24 (exact error 3.11e-5; post hoc); C5, C6 left out;
+  per body round Z3's 20 test + 100 train parameter sets; 48 Batch72 data elements (10 samples each; 64 GB, C4 96 GB; 72 h)
+  + 9 BatchGPU spot checks d(n,2n) (test 0-2 of T1, C2, C3; 200 GB; GPU unused). Local size survey (gmsh 5.0.0): the
+  pilot corner is not the largest sample (C2 up to 1.68x, C3 1.36x, C4 1.17x unknowns) -> guards per sample. Found: this
+  container's gmsh 5.0.0 meshes C2/C3/C4 with 4-15 % fewer unknowns than the cluster's 4.13.1 -> precheck compares the
+  level-4 mesh with the pilot's and every row records the gmsh version. Local end to end (fake cluster home, level 4/8):
+  PASS incl. resume, budget stop, attempts, kill + resume, memory skip + retry, spot with/without data file, score,
+  figures, go.sh lsd/status, lsd_setup check/install (disk guard STOPs here: 29 GB < 100 GB). Review team: running.
+  * 31 Dec 01:50 UTC reviewer done: no blockers; 5 important (plan md5 blocks labelled amendments -> separate
+    lsd_amendments.json; C3 residual check was a no-op because |R(0)| is NaN -> reference max(|b0|, |R0|) as in the
+    Newton criterion; plan wording on pilot times / guards / spot meshes; no_zoo.boundary_flags not covered ->
+    run-time function-source md5; md5 section empty) + 12 minor (OOM RuntimeError transient, per-sample exceptions,
+    memory skip uses an attempt, spot attempts + post-setup memory check, BUDGET line per index, figures, go.sh,
+    score of skipped samples). Spot jobs will start after the first chunks: lsdf[1,13,25] + -w "ended(lsdf)".
+    Fixer running (02:00 UTC); then tester, verifier, bundle rebuild. Cluster gmsh 4.13.1 checked by the reviewer:
+    level-4 meshes equal the pilot's for all 4 bodies; largest samples C2 1.721x, C3 1.380x, C4 1.199x the corner.
+

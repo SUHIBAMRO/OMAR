@@ -24,6 +24,11 @@ useful is left, say so and do nothing.
 - [ ] S3 Chat: harden the tools: unknown edge words, angles outside 0-360, nu far from 0.3/0.45, missing fields, a
       second decide_level call; a test for each in test_chat.js. (All but the second decide_level call were done and
       tested in S1.)
+- [ ] D1 Dashboard check fault (written 30 Dec 21:54 UTC when Omar opened the page): labels_overlap in nb-l2-chart and
+  nb-h1-chart. Found: the x-axis title touched the tick labels (bottom margin 30 px for two text rows) and, in the L2
+  chart, the end labels DeepONet / Transolver-FiLM overlapped (medians 0.0378 % and 0.0368 % at 1,000 samples). Fixed
+  31 Dec in dashboard/index.html (measured margins, end labels spaced apart); local harness: no overlap at 340-1400 px
+  and fonts 12-16 px, page values identical. Review team and artifact update pending (after the LSD bundle).
 - [ ] S4 App: states when something fails (memory.json does not load, slow network, sample refused) and keyboard use
       (focus order, visible focus, Enter in the class box); test. Found by the S10 tester: after New conversation
       during a running answer, Ask stays disabled until the old Claude call returns (a hung call blocks the new
@@ -108,6 +113,10 @@ Rules for the research:
    Size every level with its measured WALL-CLOCK time (failed load-step attempts included; a choice made after the
    pilot's score, label it so), not the registered newton_s; both include the early slow-down; T1, C2, C3 have references; C4 needs about 397 GB at level 48, C5 232 GB at level 48, C6 180 GB at level 64.
    Blocked by: none (pilot scored 30 Dec).
+   IN PROGRESS 31 Dec (Omar: "arrange the millions topic so we run it in the morning"): round LSD written (round_lsd.py,
+   lsd_preregistration.json, round_lsd_figures.py, lsd_job.sh, lsds_job.sh, go.sh lsd, transfer/LSD_DATA.md, bundle
+   transfer/lsd.tar.gz). Reviewer done (no blockers, 5 important + 12 minor); fixer running; then tester, verifier,
+   bundle rebuild, md5s in LSD_DATA.md, send to Omar. The bsub -x slow-down test is NOT part of LSD (own round later).
 6. DONE 30 Dec: LS pilot fetched, scored (8 of 10), figures, paper, report (rev 368, PDF 80 pages), email draft and
    dashboard LS section (page version 6). See PROJECT_STATUS.
 
