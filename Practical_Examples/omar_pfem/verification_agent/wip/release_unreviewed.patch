@@ -1,0 +1,812 @@
+diff --git a/release/README.md b/release/README.md
+index 099919ce..4bf62f9b 100644
+--- a/release/README.md
++++ b/release/README.md
+@@ -10,9 +10,9 @@ university repository) are to be decided by Omar Amro and Professor Rabczuk befo
+ |---|---|---|
+ | Code (FEM solvers, verification agent, operators, scoring) | `Practical_Examples/omar_pfem/` in this repository | small |
+ | Class specifications (6,156 generated classes + 8 hand-made) | `verification_agent/generated_classes.json`, `dataset_platform.py` | 4 MB |
+-| Pre-registrations (70) and scores (52) with SHA-256 | `release/inventory.json`, `release/REPRODUCE_TABLE.md` | < 10 MB |
++| Pre-registrations (97) and scores (86) with SHA-256 (inventory of 31 Dec 2026) | `release/inventory.json`, `release/REPRODUCE_TABLE.md` | < 10 MB |
+ | Data manifests (references, timings, exclusions, seeds) | `verification_agent/*_runs/`, `no_runs/*/*.json` | ~ 40 MB |
+-| FE data (nodes, elements, displacements; npz) | cluster, packed by `Practical_Examples/release_pack_job.sh` into <= 40 GB parts | ~ 100 GB after rounds NB/V4 |
++| FE data (nodes, elements, displacements; npz) | cluster, packed by `Practical_Examples/release_pack_all_job.sh` (every npz, grouped by folder, incl. the 3D and large-scale rounds) into <= 40 GB parts; `bash release_pack_all_job.sh list` gives the sizes first | measured by the list step |
+ 
+ ## How to reproduce
+ 
+@@ -23,7 +23,8 @@ university repository) are to be decided by Omar Amro and Professor Rabczuk befo
+    generated class): `python -m omar_pfem.verification_agent.class_generator range 1157-1157`, then
+    `python -m omar_pfem.verification_agent.platform_data block 1`.
+ 3. Every score is recomputed from the stored results with the command in `REPRODUCE_TABLE.md` (run from
+-   `Practical_Examples/`). The pre-registration of each round records its freeze time before the data existed.
++   `Practical_Examples/`): 45 of the 86 score files have a one-line command there; the others (rounds of
++   November and early December, interim and post-hoc copies) are written by the module that names the file in the code. The pre-registration of each round records its freeze time before the data existed.
+ 4. The cluster job scripts (`Practical_Examples/*_job.sh`) and the step guides (`transfer/*.md`) give the exact
+    commands, queues and resources used.
+ 
+diff --git a/release/REPRODUCE_TABLE.md b/release/REPRODUCE_TABLE.md
+index 08d8f46a..116c1ce3 100644
+--- a/release/REPRODUCE_TABLE.md
++++ b/release/REPRODUCE_TABLE.md
+@@ -4,35 +4,58 @@ Run from `Practical_Examples/` after the stored results are in place.
+ 
+ | Score file | Command | SHA-256 (first 12) |
+ |---|---|---|
++| al2_score.json | `python -m omar_pfem.verification_agent.round_al2 score` | e2261e154ef7 |
+ | al_lamina_scored.json | `see the module named in the file` | 747d8b63aafb |
++| al_score.json | `python -m omar_pfem.verification_agent.round_al score` | 5ad4f87a8c62 |
++| ap_score.json | `python -m omar_pfem.verification_agent.round_ap score` | e95599667fc7 |
++| ap_score_files.json | `see the module named in the file` | 74dd312cb958 |
++| ap_score_interim.json | `see the module named in the file` | 8993eb77e552 |
+ | apriori_literature_score.json | `see the module named in the file` | ccc7a9763d92 |
+ | apriori_score.json | `see the module named in the file` | 8ef59171a112 |
++| ar2_score.json | `python -m omar_pfem.verification_agent.round_ar2 score` | b636195b237a |
++| ar_score.json | `python -m omar_pfem.verification_agent.round_ar score` | 94a30613cc5f |
++| arph2_score.json | `python -m omar_pfem.verification_agent.round_arph2 score` | c2bf1aea28c4 |
+ | benchmark_proposal_score.json | `see the module named in the file` | 9a5811196d66 |
+ | benchmark_search_score.json | `see the module named in the file` | b48bd68ee6ca |
++| bs_score.json | `python -m omar_pfem.verification_agent.round_bs score` | 9674602380f5 |
++| bsa_score.json | `python -m omar_pfem.verification_agent.round_bsa score` | d9c4163d5c6d |
++| cb_score.json | `python -m omar_pfem.verification_agent.round_cb score` | eabb79ec6dc3 |
++| ce_score.json | `python -m omar_pfem.verification_agent.round_ce score` | eddd48fbbc0f |
++| ce_score_bc.json | `see the module named in the file` | 010b12e9c6a1 |
++| cf_score.json | `python -m omar_pfem.verification_agent.round_cf score` | a56d212ed5c9 |
+ | element_study_gpu_score.json | `see the module named in the file` | c366de22eeb5 |
+ | element_study_score.json | `see the module named in the file` | 05536b584f97 |
+ | element_study_score_retimed_posthoc.json | `see the module named in the file` | 1185e5ebda5e |
+ | fem_fast_score.json | `python -m omar_pfem.verification_agent.fem_fast_score` | 2bb5f1339ed4 |
+-| fem_iter_score.json | `see the module named in the file` | 31f6064e8ddb |
++| fem_iter_score.json | `python -m omar_pfem.verification_agent.round_SRM2_score S <the fem_iter compact file of round S>` | 31f6064e8ddb |
+ | general3d_score.json | `see the module named in the file` | 714d844d431f |
+ | geometry3d_score.json | `see the module named in the file` | 960d93ad61c0 |
++| gg_score.json | `python -m omar_pfem.verification_agent.round_gg score` | b8a392e15c43 |
++| ggh_score.json | `python -m omar_pfem.verification_agent.round_ggh score` | e914f20e37ef |
+ | gpu_timing_score.json | `python -m omar_pfem.verification_agent.gpu_timing_score` | d841e43e13ce |
+ | kinn_accel_score.json | `python -m omar_pfem.verification_agent.kinn_accel_score` | 59b663bd21b0 |
+ | kinn_vs_fem_score.json | `see the module named in the file` | d524ff84d354 |
+ | knowledge_k_score.json | `python -m omar_pfem.verification_agent.knowledge_k_score` | 61d4caa4a45e |
+-| knowledge_m2_score.json | `python -m omar_pfem.verification_agent.knowledge_score` | 415720290a54 |
++| knowledge_m2_score.json | `python -m omar_pfem.verification_agent.round_SRM2_score M2` | 415720290a54 |
+ | knowledge_m2_score_interim76.json | `see the module named in the file` | c7c39f20edbc |
+ | knowledge_ma_score.json | `python -m omar_pfem.verification_agent.knowledge_ma_score` | b27917a22c0b |
+ | knowledge_ma_score_before_fix.json | `see the module named in the file` | bfa200b083b6 |
+-| knowledge_score.json | `see the module named in the file` | a037bc2c21ce |
++| knowledge_score.json | `python -m omar_pfem.verification_agent.knowledge_score score` | a037bc2c21ce |
+ | literature_round3_score.json | `see the module named in the file` | 17df4aa313f4 |
+ | literature_round4_score.json | `see the module named in the file` | 34d06c6e570e |
+ | literature_search_round2_score.json | `see the module named in the file` | 099283dad9d3 |
+ | literature_search_score.json | `see the module named in the file` | 9b7fae2c329f |
++| lp_score.json | `python -m omar_pfem.verification_agent.round_lp score` | 14eb0c1a73dd |
++| ls_pilot_score.json | `python -m omar_pfem.verification_agent.round_ls score` | 9d95ff542e10 |
+ | method_choice_GH_score.json | `see the module named in the file` | 2c78fc3fec0f |
+ | method_choice_loo_score.json | `see the module named in the file` | 70df32c7ba72 |
++| mf_score.json | `python -m omar_pfem.verification_agent.round_mf score` | a4ffb1e0bd4d |
+ | mixed2d_score.json | `see the module named in the file` | 0bc5a06ea140 |
+ | mixed3d_score.json | `see the module named in the file` | d2add3b00acc |
++| ms3_score.json | `python -m omar_pfem.verification_agent.round_ms3 score` | 33ed4674c578 |
++| ms_score.json | `python -m omar_pfem.verification_agent.round_ms score` | f199801a2d79 |
++| nb_score.json | `python -m omar_pfem.verification_agent.round_nb score` | 2fc16115fcc2 |
++| nc_score.json | `python -m omar_pfem.verification_agent.round_ncqc score` | 373cb3f4381f |
+ | ng_score.json | `python -m omar_pfem.verification_agent.round_ng score` | 78764192c7c4 |
+ | no_assessment_score.json | `see the module named in the file` | 020ea3e7f6da |
+ | no_platform_BC_score.json | `see the module named in the file` | 84805d492e5d |
+@@ -42,7 +65,11 @@ Run from `Practical_Examples/` after the stored results are in place.
+ | no_zoo2_score.json | `python -m omar_pfem.verification_agent.no_zoo2_score` | 223a6a3fa5bf |
+ | no_zoo3d_score.json | `python -m omar_pfem.verification_agent.no_zoo3d_score` | 710e5042d838 |
+ | no_zoo_score.json | `python -m omar_pfem.verification_agent.no_zoo_score` | f397dc56699c |
+-| pq_refine_score.json | `see the module named in the file` | 898d1e5cd797 |
++| ph2_score.json | `python -m omar_pfem.verification_agent.round_ph2 score` | 49f7970a81a3 |
++| phys_score.json | `python -m omar_pfem.verification_agent.round_phys score` | 415109ec9527 |
++| pq_refine_score.json | `python -m omar_pfem.verification_agent.pq_refine score` | 898d1e5cd797 |
++| qa_score.json | `python -m omar_pfem.verification_agent.round_qa score` | 3d2373786da8 |
++| qc_score.json | `python -m omar_pfem.verification_agent.round_ncqc score` | 8923020da689 |
+ | reentrant_score.json | `see the module named in the file` | cb64380f5d72 |
+ | refinement_strategy_score.json | `see the module named in the file` | 7c67d0918b01 |
+ | round_q_score.json | `see the module named in the file` | 3fa7a4a036be |
+@@ -54,5 +81,12 @@ Run from `Practical_Examples/` after the stored results are in place.
+ | search_round7_score.json | `see the module named in the file` | f8c9db968d13 |
+ | search_round8_score.json | `see the module named in the file` | 300246886514 |
+ | search_round9_score.json | `see the module named in the file` | 0c8a96c076b7 |
+-| tm_repro_score.json | `see the module named in the file` | 002ccc186d51 |
++| st_score.json | `python -m omar_pfem.verification_agent.round_st score` | 48a0842c205f |
++| st_score_exact.json | `see the module named in the file` | 32b02e881a52 |
++| tm_repro_score.json | `python -m omar_pfem.verification_agent.round_SRM2_score R` | 002ccc186d51 |
++| ts_score.json | `python -m omar_pfem.verification_agent.round_ts score` | ed1d176b1c45 |
++| v4_score.json | `python -m omar_pfem.verification_agent.round_v4 score` | bd104847fea6 |
++| vb_score.json | `python -m omar_pfem.verification_agent.round_vb score` | b7eead909a33 |
+ | warp_score.json | `python -m omar_pfem.verification_agent.warp_score` | 23a1f08a326d |
++| ws2_score.json | `python -m omar_pfem.verification_agent.round_ws2 score` | 7a9f60c7e8c0 |
++| ws_score.json | `python -m omar_pfem.verification_agent.round_ws score` | 86ced3413569 |
+diff --git a/release/inventory.json b/release/inventory.json
+index 693a704e..8fd9bda0 100644
+--- a/release/inventory.json
++++ b/release/inventory.json
+@@ -2,12 +2,30 @@
+  "root": "Practical_Examples/omar_pfem/verification_agent",
+  "groups": {
+   "preregistrations": [
++   {
++    "file": "al2_preregistration.json",
++    "bytes": 6347,
++    "sha256": "2ef1b441fa4d679e1f5e8d3ccc87e2b9e035ab953e5b0932b2f2856d20cd2f7f",
++    "command": null
++   },
+    {
+     "file": "al_lamina_preregistration.json",
+     "bytes": 836,
+     "sha256": "e3c1221b8349c8dc0d4abff1589b3e5945b645193818da3ea34ebb7cc6a9aa44",
+     "command": null
+    },
++   {
++    "file": "al_preregistration.json",
++    "bytes": 3520,
++    "sha256": "e045a8645590efd8b8df809827f85c4adfdcb927aeb323502e40c10598da996f",
++    "command": null
++   },
++   {
++    "file": "ap_preregistration.json",
++    "bytes": 1976,
++    "sha256": "46262b72c8bd47a8c3cd2ccf2d68e9c05ffc7011bd9cd9ef1539c8d18b3fa25b",
++    "command": null
++   },
+    {
+     "file": "apriori_literature_preregistration.json",
+     "bytes": 942,
+@@ -20,6 +38,24 @@
+     "sha256": "e48941158c7b0ff521604f228f9b8071d802d1a433f1ebee9320cc7fea44f9e3",
+     "command": null
+    },
++   {
++    "file": "ar2_preregistration.json",
++    "bytes": 2714,
++    "sha256": "18fbace454ab850c88bb2c677e7bb66bdb8741d9d5809f62d09d8c1e51cd014f",
++    "command": null
++   },
++   {
++    "file": "ar_preregistration.json",
++    "bytes": 3617,
++    "sha256": "0fae9e418865b02b074d6d71a34a540465b79dc1776cc304a8ce25b6490025e7",
++    "command": null
++   },
++   {
++    "file": "arph2_preregistration.json",
++    "bytes": 1922,
++    "sha256": "69b55f8b1f1e0d391f94e4eba61d0f291f6c38955403ffeb4d4a274612d35578",
++    "command": null
++   },
+    {
+     "file": "benchmark_proposal_preregistration.json",
+     "bytes": 914,
+@@ -44,6 +80,36 @@
+     "sha256": "7ddd7bb996b608bcfe89fbf688322aee8c70b6a5b15af943bcde1b0f4cddb75c",
+     "command": null
+    },
++   {
++    "file": "bs_preregistration.json",
++    "bytes": 3992,
++    "sha256": "00c93d076f80a7924bf50fa5bd45b3988ad315e8fc341bace82eb2ee78d9e928",
++    "command": null
++   },
++   {
++    "file": "bsa_preregistration.json",
++    "bytes": 2425,
++    "sha256": "b6130db27e9fa5766d2aabe2b027cf6761658cda7fea189e99a1eb6699ca0692",
++    "command": null
++   },
++   {
++    "file": "cb_preregistration.json",
++    "bytes": 1217,
++    "sha256": "a3ddc3d3651cc54088392c4d4c73f80a2f027c0356116e4a6737df2eb6f34716",
++    "command": null
++   },
++   {
++    "file": "ce_preregistration.json",
++    "bytes": 1390,
++    "sha256": "a08bf591c47dd7463d358ae2ba1738f02dfde755ec78262b9108508ccdb43b8e",
++    "command": null
++   },
++   {
++    "file": "cf_preregistration.json",
++    "bytes": 1622,
++    "sha256": "805548053925346e5dd64421cdacc377003dfb58907c12435fc6b2b550cf0404",
++    "command": null
++   },
+    {
+     "file": "cook_preregistration.json",
+     "bytes": 4492,
+@@ -116,6 +182,18 @@
+     "sha256": "76342c22b4e26778eaf502329af9ae43851c34d749cd03bb61b06f592abec23d",
+     "command": null
+    },
++   {
++    "file": "gg_preregistration.json",
++    "bytes": 3272,
++    "sha256": "bc6f2443290861da01d7ffda67bc80ff6e98d46b58b2738191b9f3b4d9886c77",
++    "command": null
++   },
++   {
++    "file": "ggh_preregistration.json",
++    "bytes": 4716,
++    "sha256": "13aa3a7d6cd84e5d1c25ccc44cfb06d7156c4fb7288c74ddc9351c6eb44772d1",
++    "command": null
++   },
+    {
+     "file": "gpu_timing_preregistration.json",
+     "bytes": 2014,
+@@ -194,6 +272,24 @@
+     "sha256": "9898c57cdacbc42d8cc18d026a77ea66c8d7f57938262f6500dbec3fcb9816c3",
+     "command": null
+    },
++   {
++    "file": "lp_preregistration.json",
++    "bytes": 4109,
++    "sha256": "5701c6d4b65540dc9074fbc5aa2c21851e05202f25cbd6dcc778f15fa2154c37",
++    "command": null
++   },
++   {
++    "file": "ls_pilot_preregistration.json",
++    "bytes": 7229,
++    "sha256": "102347666be196838d69db41c24e7f29f1d3e248e63a18f4b9d20b9382c1551d",
++    "command": null
++   },
++   {
++    "file": "lsd_preregistration.json",
++    "bytes": 12086,
++    "sha256": "363be374cb4648d22e55e181c8a973f9d0a23a5d82ef0b5ab0b14ab5ee8d7937",
++    "command": null
++   },
+    {
+     "file": "lshape_exact_preregistration.json",
+     "bytes": 5706,
+@@ -212,6 +308,12 @@
+     "sha256": "eacf6238981ab1011be083450dbaed4db79824fb319d1acbbb4ab7993fd0a953",
+     "command": null
+    },
++   {
++    "file": "mf_preregistration.json",
++    "bytes": 2909,
++    "sha256": "36e1a88cdf43633d46e8861c243bc4ba513babb1e07201a18b041e101026b269",
++    "command": null
++   },
+    {
+     "file": "mixed2d_preregistration.json",
+     "bytes": 2027,
+@@ -248,6 +350,12 @@
+     "sha256": "ebf40b338cc372012e3b9a753d98946f101b41d9c05590990a41146534d8f053",
+     "command": null
+    },
++   {
++    "file": "nc_preregistration.json",
++    "bytes": 3273,
++    "sha256": "8ade23d1bb45366de99a9a1c4e3f7404c83d0f52078cc603d11b79b143cced08",
++    "command": null
++   },
+    {
+     "file": "ng_preregistration.json",
+     "bytes": 3686,
+@@ -302,6 +410,18 @@
+     "sha256": "6f12eb10951fb943846fa58ec7b6c50b53c1b3d311aabe8eaf00ace1ee092edf",
+     "command": null
+    },
++   {
++    "file": "ph2_preregistration.json",
++    "bytes": 2997,
++    "sha256": "9ba11a9bf3986809d2cdf58308f6c7159ce1af321dfed58b94dbdd0e6577d8bc",
++    "command": null
++   },
++   {
++    "file": "phys_preregistration.json",
++    "bytes": 3433,
++    "sha256": "606e53049d1271534326b9fa6a75f57f3fa24fe425b9fe38178e39c8132d8092",
++    "command": null
++   },
+    {
+     "file": "plate_hole_preregistration.json",
+     "bytes": 5656,
+@@ -314,6 +434,18 @@
+     "sha256": "cabe40f5dfc205b9515df5dfc5e7f106549662235b5db42735f180083a1f6b44",
+     "command": null
+    },
++   {
++    "file": "qa_preregistration.json",
++    "bytes": 3805,
++    "sha256": "0cb37479c255c70cd29def3fe0f98a66a05f9a49e1cf34c26572b52cfd3f001a",
++    "command": null
++   },
++   {
++    "file": "qc_preregistration.json",
++    "bytes": 3702,
++    "sha256": "95b728c4c1d33f4a63c2b093403b3b8938f0332fff485d3a4a6084416c1b9317",
++    "command": null
++   },
+    {
+     "file": "reentrant_preregistration.json",
+     "bytes": 2570,
+@@ -392,12 +524,24 @@
+     "sha256": "01a61dc41657359e94404edeee0a68d8bcaf668618a1fde2d252e8362339a89b",
+     "command": null
+    },
++   {
++    "file": "st_preregistration.json",
++    "bytes": 2234,
++    "sha256": "8e3f96832a90d1b7f7fe4290100e505d60ad98076e9bc06bc1f31c760843647b",
++    "command": null
++   },
+    {
+     "file": "tm_repro_preregistration.json",
+     "bytes": 1512,
+     "sha256": "0e3ce4ec5bf90ded668e6c04586d756870e118ca45d3ae14e151277a8becaa66",
+     "command": null
+    },
++   {
++    "file": "ts_preregistration.json",
++    "bytes": 2032,
++    "sha256": "62db5cc397419a5f7912ed01d0cbda696d591d51e98fc888fdd62b90b9a19ee4",
++    "command": null
++   },
+    {
+     "file": "ushape_preregistration.json",
+     "bytes": 2902,
+@@ -410,6 +554,12 @@
+     "sha256": "440acfa9ad102784e1cad2fbd817b22bbcce67e4bce2c17ee786c8eba55f73d5",
+     "command": null
+    },
++   {
++    "file": "vb_preregistration.json",
++    "bytes": 4039,
++    "sha256": "b22c56fa3ce44f64a9a7e420bb4df1608101b8ced6a6ea2bb9dbaa0e55d4e504",
++    "command": null
++   },
+    {
+     "file": "warp_preregistration.json",
+     "bytes": 4268,
+@@ -421,15 +571,57 @@
+     "bytes": 1889,
+     "sha256": "86e15b75cb27b098796ff364ba1a230ef20bc1a65181856f8b16d385a64de9f8",
+     "command": null
++   },
++   {
++    "file": "ws2_preregistration.json",
++    "bytes": 2000,
++    "sha256": "9f4460301af0cd6515b774071d1f74fd83812f7562de560cc67761d82d0262f7",
++    "command": null
++   },
++   {
++    "file": "ws_preregistration.json",
++    "bytes": 2513,
++    "sha256": "66ae615e149672695fa1df8fb3bfcd39304f0761bdc34598326289e4b456f8be",
++    "command": null
+    }
+   ],
+   "scores": [
++   {
++    "file": "al2_score.json",
++    "bytes": 14369,
++    "sha256": "e2261e154ef718d2027344c7ab170202f63ebb7abc6cb12f7362903214992c99",
++    "command": "python -m omar_pfem.verification_agent.round_al2 score"
++   },
+    {
+     "file": "al_lamina_scored.json",
+     "bytes": 983,
+     "sha256": "747d8b63aafb76a28879eb4aae1b23bfa9aadf7fe9762b1b12703905aa43659e",
+     "command": null
+    },
++   {
++    "file": "al_score.json",
++    "bytes": 4208,
++    "sha256": "5ad4f87a8c629d4c608d45a26306211ffa0eeb8fa2a2ee25a1cc77788b83956e",
++    "command": "python -m omar_pfem.verification_agent.round_al score"
++   },
++   {
++    "file": "ap_score.json",
++    "bytes": 2704,
++    "sha256": "e95599667fc7169a4c552b153a1b5e1e528e4584f6dccdccd9742a5889da25c2",
++    "command": "python -m omar_pfem.verification_agent.round_ap score"
++   },
++   {
++    "file": "ap_score_files.json",
++    "bytes": 58014,
++    "sha256": "74dd312cb95891685105362d05396ed90af342b2dcc9d4ea56a1b6fcaa23e59e",
++    "command": null
++   },
++   {
++    "file": "ap_score_interim.json",
++    "bytes": 2781,
++    "sha256": "8993eb77e552887e9a3729eb4e80cb53b227cc6b8bb5c4e38c62085b094d60b5",
++    "command": null
++   },
+    {
+     "file": "apriori_literature_score.json",
+     "bytes": 1109,
+@@ -442,6 +634,24 @@
+     "sha256": "8ef59171a1123868ad56eb7041b4ad9dce4434bcc2d9b080b6849bf3ca7a66b8",
+     "command": null
+    },
++   {
++    "file": "ar2_score.json",
++    "bytes": 1198,
++    "sha256": "b636195b237a694393f51eb5ecb8889e3f63c1d38383d97e7a8493e854658c4d",
++    "command": "python -m omar_pfem.verification_agent.round_ar2 score"
++   },
++   {
++    "file": "ar_score.json",
++    "bytes": 13141,
++    "sha256": "94a30613cc5f6bebcd9089d07eb2c516e3d12bd4ab443979931b024797df5951",
++    "command": "python -m omar_pfem.verification_agent.round_ar score"
++   },
++   {
++    "file": "arph2_score.json",
++    "bytes": 942,
++    "sha256": "c2bf1aea28c43619290d962fc47d62132fead87eb600c01e0af9c9bbc87bd15f",
++    "command": "python -m omar_pfem.verification_agent.round_arph2 score"
++   },
+    {
+     "file": "benchmark_proposal_score.json",
+     "bytes": 622,
+@@ -454,6 +664,42 @@
+     "sha256": "b48bd68ee6ca5d69c688cc22c81879a38cf3f8a6dc38f05138119ad3d67cbb4d",
+     "command": null
+    },
++   {
++    "file": "bs_score.json",
++    "bytes": 5620,
++    "sha256": "9674602380f507e7e1a737501063f4970cbdee169fd4a3702854a6dfca147a4e",
++    "command": "python -m omar_pfem.verification_agent.round_bs score"
++   },
++   {
++    "file": "bsa_score.json",
++    "bytes": 6170,
++    "sha256": "d9c4163d5c6df5cb9e5d6ea7008aa557e5cd46ef5d05b1e2185a43867d442869",
++    "command": "python -m omar_pfem.verification_agent.round_bsa score"
++   },
++   {
++    "file": "cb_score.json",
++    "bytes": 1194,
++    "sha256": "eabb79ec6dc3ece674e9a8de7a2615eae12569aa7fed0bbb6687ba4c534d1e82",
++    "command": "python -m omar_pfem.verification_agent.round_cb score"
++   },
++   {
++    "file": "ce_score.json",
++    "bytes": 1876,
++    "sha256": "eddd48fbbc0f8be9b7a5247fdb69236cfb17a613f7ea4721b31e8338f5f3ecba",
++    "command": "python -m omar_pfem.verification_agent.round_ce score"
++   },
++   {
++    "file": "ce_score_bc.json",
++    "bytes": 1067,
++    "sha256": "010b12e9c6a19a66746f8549f01c7b49e5500860c9a9840fe1197322132b2429",
++    "command": null
++   },
++   {
++    "file": "cf_score.json",
++    "bytes": 9954,
++    "sha256": "a56d212ed5c97a6567f948d547827549ce114f8098a7026df507a66a91c7cd80",
++    "command": "python -m omar_pfem.verification_agent.round_cf score"
++   },
+    {
+     "file": "element_study_gpu_score.json",
+     "bytes": 3829,
+@@ -482,7 +728,7 @@
+     "file": "fem_iter_score.json",
+     "bytes": 3293,
+     "sha256": "31f6064e8ddb8b7442e2c2d191fa0e75615c5d6c754bb96605b2c9cbb45ef623",
+-    "command": null
++    "command": "python -m omar_pfem.verification_agent.round_SRM2_score S <the fem_iter compact file of round S>"
+    },
+    {
+     "file": "general3d_score.json",
+@@ -496,6 +742,18 @@
+     "sha256": "960d93ad61c0c7443f803219ceb05bad5e2d335e91e29216df3377d51d6b9f85",
+     "command": null
+    },
++   {
++    "file": "gg_score.json",
++    "bytes": 4457,
++    "sha256": "b8a392e15c438b967953e98c50b7cacfd57d5507e8b082bec767794408d7e297",
++    "command": "python -m omar_pfem.verification_agent.round_gg score"
++   },
++   {
++    "file": "ggh_score.json",
++    "bytes": 3155,
++    "sha256": "e914f20e37efd6db49fe23400f60db17e5bf4f2ffaaacb81b9faafea39a74f73",
++    "command": "python -m omar_pfem.verification_agent.round_ggh score"
++   },
+    {
+     "file": "gpu_timing_score.json",
+     "bytes": 17782,
+@@ -524,7 +782,7 @@
+     "file": "knowledge_m2_score.json",
+     "bytes": 2234,
+     "sha256": "415720290a54ad41ddfc289dce7347e6f2305344a941a1bd91f3fadd716582d7",
+-    "command": "python -m omar_pfem.verification_agent.knowledge_score"
++    "command": "python -m omar_pfem.verification_agent.round_SRM2_score M2"
+    },
+    {
+     "file": "knowledge_m2_score_interim76.json",
+@@ -548,7 +806,7 @@
+     "file": "knowledge_score.json",
+     "bytes": 716,
+     "sha256": "a037bc2c21ce7e1349d850eca9d9686d8f09ab47ef9d2b990304a2553261e1dc",
+-    "command": null
++    "command": "python -m omar_pfem.verification_agent.knowledge_score score"
+    },
+    {
+     "file": "literature_round3_score.json",
+@@ -574,6 +832,18 @@
+     "sha256": "9b7fae2c329f88de60236989de16c915367782cddb1039e584633f8f0f3bf8bf",
+     "command": null
+    },
++   {
++    "file": "lp_score.json",
++    "bytes": 1849,
++    "sha256": "14eb0c1a73dd95af426e1efda132dad6ce9694482dfc54bad65530dfc853ec35",
++    "command": "python -m omar_pfem.verification_agent.round_lp score"
++   },
++   {
++    "file": "ls_pilot_score.json",
++    "bytes": 11587,
++    "sha256": "9d95ff542e1042ef2ab2ae99f1d27856fc29840b5991938b46a03ed96a0b5f5e",
++    "command": "python -m omar_pfem.verification_agent.round_ls score"
++   },
+    {
+     "file": "method_choice_GH_score.json",
+     "bytes": 1174,
+@@ -586,6 +856,12 @@
+     "sha256": "70df32c7ba72f33f8b3d11b1cfdb113ff876164b127e148e216d7729aa07943a",
+     "command": null
+    },
++   {
++    "file": "mf_score.json",
++    "bytes": 12082,
++    "sha256": "a4ffb1e0bd4d4ea10ab387fdc0e73374d5495951f87c5ad75f9280b9ed3c5958",
++    "command": "python -m omar_pfem.verification_agent.round_mf score"
++   },
+    {
+     "file": "mixed2d_score.json",
+     "bytes": 1372,
+@@ -598,6 +874,30 @@
+     "sha256": "d2add3b00acc223afa55d67a258e6150e265e7bb028614bb0b2729250a4ddee3",
+     "command": null
+    },
++   {
++    "file": "ms3_score.json",
++    "bytes": 14711,
++    "sha256": "33ed4674c578e3197a6d993cf794193e19d1c6518cec74cc230eb4bd6cdb62dd",
++    "command": "python -m omar_pfem.verification_agent.round_ms3 score"
++   },
++   {
++    "file": "ms_score.json",
++    "bytes": 45412,
++    "sha256": "f199801a2d79c06ea025b735f7acb526acbd7f670d7bb994fc72af879175ac19",
++    "command": "python -m omar_pfem.verification_agent.round_ms score"
++   },
++   {
++    "file": "nb_score.json",
++    "bytes": 4056239,
++    "sha256": "2fc16115fcc2c7b11ddbb938a1a3672af1bad45c430ee18b89504e5036d1bc91",
++    "command": "python -m omar_pfem.verification_agent.round_nb score"
++   },
++   {
++    "file": "nc_score.json",
++    "bytes": 3162,
++    "sha256": "373cb3f4381fd68307a46ee4a816e33ef51e02f90cfbdde7c43665719f00dd4b",
++    "command": "python -m omar_pfem.verification_agent.round_ncqc score"
++   },
+    {
+     "file": "ng_score.json",
+     "bytes": 97914,
+@@ -652,11 +952,35 @@
+     "sha256": "f397dc56699c9da8aae38e12e504a7b1e71ef87ae49e7f2a2c2230fbf9c3a6a3",
+     "command": "python -m omar_pfem.verification_agent.no_zoo_score"
+    },
++   {
++    "file": "ph2_score.json",
++    "bytes": 21599,
++    "sha256": "49f7970a81a34d4ec8a075214be0e46dc28ec159721f1ee3fd9044665ce34856",
++    "command": "python -m omar_pfem.verification_agent.round_ph2 score"
++   },
++   {
++    "file": "phys_score.json",
++    "bytes": 5633,
++    "sha256": "415109ec9527e65eb336e31f96bbaa9f430aaebb111c203e720607178cec8afd",
++    "command": "python -m omar_pfem.verification_agent.round_phys score"
++   },
+    {
+     "file": "pq_refine_score.json",
+     "bytes": 1208,
+     "sha256": "898d1e5cd7970a96fcd7021b102c4235529ef5f30a9440b9dc39b0693f1ab22c",
+-    "command": null
++    "command": "python -m omar_pfem.verification_agent.pq_refine score"
++   },
++   {
++    "file": "qa_score.json",
++    "bytes": 5434,
++    "sha256": "3d2373786da848fd65297f38580089c98ffc79295b120bbc9eab73ec0bb21b44",
++    "command": "python -m omar_pfem.verification_agent.round_qa score"
++   },
++   {
++    "file": "qc_score.json",
++    "bytes": 5429,
++    "sha256": "8923020da6899d65042e5fcaba94dc8f328beeb07ad46c5838b1a5cf2b23c5aa",
++    "command": "python -m omar_pfem.verification_agent.round_ncqc score"
+    },
+    {
+     "file": "reentrant_score.json",
+@@ -724,17 +1048,59 @@
+     "sha256": "0c8a96c076b72bf1e976b3ef65b903107138123ce8e5d88cf0334df645a4abc8",
+     "command": null
+    },
++   {
++    "file": "st_score.json",
++    "bytes": 42215,
++    "sha256": "48a0842c205f17d33465c09d65686aed4382717591ea60f2f7220969bf9db52e",
++    "command": "python -m omar_pfem.verification_agent.round_st score"
++   },
++   {
++    "file": "st_score_exact.json",
++    "bytes": 42379,
++    "sha256": "32b02e881a520af7488f9c59ce9f82137a97b0e84f7d1106f12fd4f24011c74f",
++    "command": null
++   },
+    {
+     "file": "tm_repro_score.json",
+     "bytes": 460,
+     "sha256": "002ccc186d51afeb80b13f5c6813b75a7510188bca0d355efd29f0825e80cc2f",
+-    "command": null
++    "command": "python -m omar_pfem.verification_agent.round_SRM2_score R"
++   },
++   {
++    "file": "ts_score.json",
++    "bytes": 3791,
++    "sha256": "ed1d176b1c45fd6f3dc9a8e63995133e69d45cca9c11ca898c0260ada8d400f9",
++    "command": "python -m omar_pfem.verification_agent.round_ts score"
++   },
++   {
++    "file": "v4_score.json",
++    "bytes": 2208,
++    "sha256": "bd104847fea635b3408e93e46ee50d8dbdf077656f80865221740bec1a228ab9",
++    "command": "python -m omar_pfem.verification_agent.round_v4 score"
++   },
++   {
++    "file": "vb_score.json",
++    "bytes": 1584,
++    "sha256": "b7eead909a33d0c22cb7d1a6bf775e208b1106c0acba74d022d9c6d1279cee59",
++    "command": "python -m omar_pfem.verification_agent.round_vb score"
+    },
+    {
+     "file": "warp_score.json",
+     "bytes": 6894,
+     "sha256": "23a1f08a326d85e1f5df2b3f385287d6d22c672aac10c544559f0b43d24992ad",
+     "command": "python -m omar_pfem.verification_agent.warp_score"
++   },
++   {
++    "file": "ws2_score.json",
++    "bytes": 2445,
++    "sha256": "7a9f60c7e8c077e52ea858e32e5c71b5ee3b6a6e8b22392e170fa9aef5fc2bb1",
++    "command": "python -m omar_pfem.verification_agent.round_ws2 score"
++   },
++   {
++    "file": "ws_score.json",
++    "bytes": 1166,
++    "sha256": "86ced3413569e786224edb9138ad19a7fbef97db0f8b90d9cb598bc2e079b7c5",
++    "command": "python -m omar_pfem.verification_agent.round_ws score"
+    }
+   ],
+   "other_results": [
+@@ -792,6 +1158,30 @@
+     "sha256": "20c88f53e5564b0b03d20eec51f6fc36e4d4259622d111ced75e946cd6d376ec",
+     "command": null
+    },
++   {
++    "file": "cb_result.json",
++    "bytes": 33224,
++    "sha256": "9c17fdce37d15ed4845530eaeffd35a669b86bef07e129ff9da19f00c3d32112",
++    "command": null
++   },
++   {
++    "file": "ce_result.json",
++    "bytes": 344911,
++    "sha256": "99393215796f4e0153335671d414de2474167434b3f231f228e468cf6ba05cb0",
++    "command": null
++   },
++   {
++    "file": "ce_result_bc.json",
++    "bytes": 414095,
++    "sha256": "6d082d9962696a4cbe6f4ed3c5ccea421867a115d1784991a3fba546b1811e3b",
++    "command": null
++   },
++   {
++    "file": "cf_result.json",
++    "bytes": 24924882,
++    "sha256": "1a99a57c44a62caa9deee6720ba066e78cdef11228938e9ee69b8831d8c8b510",
++    "command": null
++   },
+    {
+     "file": "conventional_result.json",
+     "bytes": 38980,
+@@ -1072,8 +1462,8 @@
+    }
+   ],
+   "data_manifests": {
+-   "count": 6711,
+-   "bytes": 35945126
++   "count": 28902,
++   "bytes": 190813436
+   }
+  }
+ }
+\ No newline at end of file
+diff --git a/release/make_inventory.py b/release/make_inventory.py
+index 7455a449..36d6f063 100644
+--- a/release/make_inventory.py
++++ b/release/make_inventory.py
+@@ -22,6 +22,23 @@ COMMANDS = {
+     "fem_fast_score.json": M + "fem_fast_score", "warp_score.json": M + "warp_score",
+     "requirements_v4.json": M + "requirements_v4", "ms_rerun_compare.json": M + "ms_rerun_compare",
+ }
++# added 31 Dec 2026: rounds scored after 22 Dec; each read from the module's own command line (cmd choices or the
++# "score" branch of its __main__ block), the score file name from its json.dump
++for _stem, _cmd in {
++    "vb": "round_vb score", "gg": "round_gg score", "ggh": "round_ggh score", "mf": "round_mf score",
++    "al": "round_al score", "al2": "round_al2 score", "ws": "round_ws score", "ws2": "round_ws2 score",
++    "bs": "round_bs score", "bsa": "round_bsa score", "ph2": "round_ph2 score", "arph2": "round_arph2 score",
++    "ar": "round_ar score", "ar2": "round_ar2 score", "cb": "round_cb score", "ce": "round_ce score",
++    "cf": "round_cf score", "lp": "round_lp score", "st": "round_st score", "qa": "round_qa score",
++    "phys": "round_phys score", "pq_refine": "pq_refine score", "ap": "round_ap score", "ts": "round_ts score",
++    "nc": "round_ncqc score", "qc": "round_ncqc score", "ls_pilot": "round_ls score",
++}.items():
++    COMMANDS[_stem + "_score.json"] = M + _cmd
++# corrected 31 Dec 2026: knowledge_m2_score.json is written by round_SRM2_score M2 (json.dump in score_m2), not by
++# knowledge_score (which writes knowledge_score.json); rounds S and R come from the same module
++COMMANDS.update({"knowledge_m2_score.json": M + "round_SRM2_score M2", "knowledge_score.json": M + "knowledge_score score",
++                 "tm_repro_score.json": M + "round_SRM2_score R",
++                 "fem_iter_score.json": M + "round_SRM2_score S <the fem_iter compact file of round S>"})
+ 
+ 
+ def sha(f):
+diff --git a/Practical_Examples/release_pack_all_job.sh b/Practical_Examples/release_pack_all_job.sh
+new file mode 100644
+index 00000000..04b0a975
+--- /dev/null
++++ b/Practical_Examples/release_pack_all_job.sh
+@@ -0,0 +1,40 @@
++#!/bin/bash
++# release_pack_all (31 Dec 2026): packs EVERY stored FE data file (*.npz) under verification_agent for the public
++# release, grouped by its top folder (no_runs, no_runs3d, ls_runs, ...), so that no round is left out by a hand-made
++# list (release_pack_job.sh of 22 Dec lists only no_runs and the 3D manufactured solutions; it is kept, not changed).
++# Archives of at most 40 GB (Zenodo allows 50 GB per record) and a SHA-256 list. CPU only, read-only on the data.
++#
++#   bash release_pack_all_job.sh list        counts and sizes per group, writes nothing but ~/OMAR_release/*.list
++#   MANUAL submission of the packing, only when no round that writes data is running:
++#   bsub -J release_pack_all -q Batch72 -R "select[hname!=makalu83 && hname!=makalu85 && hname!=makalu94] span[hosts=1] rusage[mem=8000]" -n 1 -W 72:00 -o release_pack_all.%J.out -e release_pack_all.%J.err < release_pack_all_job.sh
++set -u
++SRC=${RELEASE_SRC:-~/OMAR_z/Practical_Examples/omar_pfem/verification_agent}
++OUT=${RELEASE_OUT:-~/OMAR_release}
++MODE=${1:-pack}
++cd "$SRC" || { echo "STOP: $SRC not found"; exit 1; }
++mkdir -p "$OUT"
++find . -name '*.npz' -type f | sed 's|^\./||' | sort > "$OUT/all_npz.list"
++total=$(wc -l < "$OUT/all_npz.list")
++[ "$total" -gt 0 ] || { echo "STOP: no npz file under $SRC"; exit 1; }
++grp='{print (NF > 1 ? $1 : "top_level")}'                 # files directly in verification_agent: group top_level
++groups=$(awk -F/ "$grp" "$OUT/all_npz.list" | sort -u)
++sum=0
++for g in $groups; do
++  awk -F/ -v g="$g" '(NF > 1 ? $1 : "top_level") == g' "$OUT/all_npz.list" > "$OUT/$g.list"
++  n=$(wc -l < "$OUT/$g.list")
++  b=$(tr '\n' '\0' < "$OUT/$g.list" | du -cb --files0-from=- | tail -1 | cut -f1)
++  sum=$((sum + n))
++  printf '%-28s %8d files %10s GB\n' "$g" "$n" "$(awk -v b="$b" 'BEGIN{printf "%.1f", b / 1e9}')"
++done
++[ "$sum" -eq "$total" ] || { echo "STOP: groups hold $sum files, the list $total"; exit 1; }
++echo "all groups: $total files"
++[ "$MODE" = "list" ] && { echo "LIST DONE (nothing packed)"; exit 0; }
++ls "$OUT"/*.tar.part* >/dev/null 2>&1 && { echo "STOP: $OUT already holds archive parts; move them away first"; exit 1; }
++for g in $groups; do
++  tar cf - -T "$OUT/$g.list" | split -b 40G -d - "$OUT/$g.tar.part" || { echo "STOP: tar/split failed for $g"; exit 1; }
++  n_in=$(cat "$OUT/$g.tar.part"* | tar tf - | wc -l)
++  [ "$n_in" -eq "$(wc -l < "$OUT/$g.list")" ] || { echo "STOP: $g archive holds $n_in files, list $(wc -l < "$OUT/$g.list")"; exit 1; }
++  echo "$g: packed and read back ($n_in files)"
++done
++cd "$OUT" && sha256sum ./*.tar.part* > SHA256SUMS && ls -la "$OUT"
++echo "JOB release_pack_all DONE"
