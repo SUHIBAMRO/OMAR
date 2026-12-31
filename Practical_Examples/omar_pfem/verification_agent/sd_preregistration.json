@@ -15,11 +15,34 @@
   "cluster_excess": "For each pilot level: n_solves = sum(newton_iters) + len(predictor_krylov) + gmres_fallbacks; baseline rate r0 = 1.69e-6 s (the paper's threshold, the highest rate after the drop); excess per solve = (solve_s - r0 * total_krylov_iters * n_dof) / n_solves (may be negative for fast levels)."
  },
  "hypotheses": {
-  "SD1": {"statement": "Separation: among the computed levels with at least 1e5 unknowns, the coarsest AMG level is larger at every slowed level than at every level that was not slowed (at most one exception).", "prediction": true, "p": 0.75},
-  "SD2": {"statement": "Over the computed slowed levels, the Spearman rank correlation between the cluster's excess time per linear solve and the local first-call coarse-solve time (pinv) is at least 0.8.", "prediction": true, "p": 0.7},
-  "SD3": {"statement": "At every computed slowed level whose coarsest AMG level has at least 4,000 unknowns, the local first solve with coarse_solver='splu' takes at most half the time of the default, with the same CG iteration count (+-1) and solutions equal to 1e-8 (relative).", "prediction": true, "p": 0.8},
-  "SD4": {"statement": "Consistency of the rebuilt systems: at least 80% of the computed levels have a local CG iteration count (default coarse solver) within 2 of the pilot's first predictor solve (predictor_krylov[0]).", "prediction": true, "p": 0.7}
+  "SD1": {
+   "statement": "Separation: among the computed levels with at least 1e5 unknowns, the coarsest AMG level is larger at every slowed level than at every level that was not slowed (at most one exception).",
+   "prediction": true,
+   "p": 0.75
+  },
+  "SD2": {
+   "statement": "Over the computed slowed levels, the Spearman rank correlation between the cluster's excess time per linear solve and the local first-call coarse-solve time (pinv) is at least 0.8.",
+   "prediction": true,
+   "p": 0.7
+  },
+  "SD3": {
+   "statement": "At every computed slowed level whose coarsest AMG level has at least 4,000 unknowns, the local first solve with coarse_solver='splu' takes at most half the time of the default, with the same CG iteration count (+-1) and solutions equal to 1e-8 (relative).",
+   "prediction": true,
+   "p": 0.8
+  },
+  "SD4": {
+   "statement": "Consistency of the rebuilt systems: at least 80% of the computed levels have a local CG iteration count (default coarse solver) within 2 of the pilot's first predictor solve (predictor_krylov[0]).",
+   "prediction": true,
+   "p": 0.7
+  }
  },
  "what_follows": "If SD1 and SD3 hold, the paper's sentence 'The cause has not been identified' is replaced by the mechanism (labelled post hoc, with these numbers), the slowed levels stay excluded from the fits as before, and ls_solver gets coarse_solver='splu' for future rounds only, after an output-identity proof on full Newton solves (round LSD, already running with the old code, is not changed). If they fail, the paper says that this explanation was tested and not confirmed.",
- "figures": "figures/sd/: rate against unknowns per body with the coarsest-level size marked; cluster excess per solve against local pinv time; first-solve time default vs splu per level; AMG level sizes per level."
+ "figures": "figures/sd/: rate against unknowns per body with the coarsest-level size marked; cluster excess per solve against local pinv time; first-solve time default vs splu per level; AMG level sizes per level.",
+ "amendments": [
+  {
+   "utc": "2026-12-31T15:55:53Z",
+   "before_any_computation": true,
+   "text": "AMENDMENT 1: with the registered limit (cluster peak_rss_GB <= 9.0) no level with at least 1e5 unknowns that was NOT slowed can be computed, so SD1 would have no comparison group. The limit is raised to 11.5 GB, which adds C3 L24 (563k unknowns, not slowed), C5 L16 (510k, not slowed) and C2 L24 (477k, slowed); C6 L24 (13.0 GB) stays out. A level that runs out of memory here is reported as not computed. SD1 is then decided on two non-slowed levels only, which the score must state."
+  }
+ ]
 }
