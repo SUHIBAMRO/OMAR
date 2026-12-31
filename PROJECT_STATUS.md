@@ -28897,3 +28897,11 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   LSD_DATA.md d012649e, round_lsd_figures.py acba68db. Cluster glibc 2.28 has malloc_trim; /home showed 19-20 TB free.
   Not testable here: Batch72 96 GB availability, BatchGPU 200 GB, LSF -w/index lists, real times at 0.07-2.8 M unknowns.
   Sent to Omar; nothing submitted (his OK needed for install and bsub).
+- 31 Dec 06:45 UTC S4/S8 TESTER: S8 PASS (interface_tests.py 4/4; 8 deliberate breaks each turn FAIL, exit 1). S4 PASS
+  on memory.json 404/malformed/cut/slow, refused sample, New conversation during a hung call (late answer and late
+  decide_level ignored), Ctrl+Enter, Enter in the class box, tables at 360-400 px (hint, tab stop, scrollbar), light and
+  dark; normal path identical to HEAD. Findings sent to the fixer: F1 focus ring of the 3 mode buttons clipped by
+  overflow:hidden (pre-existing, in S4 scope); F2 a rejected use('sample') is cached until reload; F3 a never-settling
+  use('sample') blocks the next Ask after New conversation; F4 memory.json that never answers gets no Try again;
+  runner: node missing / timeout give a traceback, ANSI codes in FAIL lines. INTERFACES.md out of date (S9). Uncommitted
+  S4/S8 files saved as wip/S4_S8_unreviewed.patch (df33a9f1).
