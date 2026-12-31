@@ -1,0 +1,134 @@
+diff --git a/transfer/LS_PHASE3_OPERATORS_DESIGN.md b/transfer/LS_PHASE3_OPERATORS_DESIGN.md
+new file mode 100644
+index 00000000..caa4d1df
+--- /dev/null
++++ b/transfer/LS_PHASE3_OPERATORS_DESIGN.md
+@@ -0,0 +1,84 @@
++# LS phase 3: neural operators on the verified 3D data (design and pre-registration DRAFT, 31 Dec 2026)
++
++Status: DRAFT for Omar's approval. Nothing is frozen and nothing runs until Omar approves; the predictions are frozen
++in a separate file (ls3_preregistration.json) before any LSD data are fetched (Q0) and before any training (Q1-Q4).
++Basis: transfer/LS_PLAN.md phase 0c and 3; lsd_preregistration.json; no_zoo3d_score.json (round Z3).
++
++## What it answers
++Professor Rabczuk asked (22 Dec) for large-scale problems "from millions to billions" of unknowns. Round LSD makes the
++first verified 3D labels at 0.07-2.3 million unknowns per sample. Phase 3 asks two questions of them:
++1. How wrong were the earlier 3D training labels? Round Z3 trained operators on coarse, unverified 3D labels (the code
++   says "a 1e-4 reference as in 2D is not affordable in 3D"). LSD solved the SAME parameter sets at verified levels,
++   so the label error of Z3 can be measured directly, without any training (Q0).
++2. Do neural operators still pay off when the labels are verified and the meshes have 4.8 to 106 times the nodes of
++   Z3's (C2 to C4; Z3 manifests nodes_mean against LSD unknowns / 3)? (Q1-Q4)
++
++## Data (round LSD, running since 31 Dec; sizes from lsd_preregistration.json, pilot corner of each body)
++| body | level | unknowns | P2 tetrahedra | FEM wall time per sample (pilot corner) |
++|---|---|---|---|---|
++| T1 plate with hole | 32 | 774,873 | 182,544 | 231 s |
++| C2 cube, spherical cavity | 12 | 70,335 | 14,979 | 19 s |
++| C3 twisted cuboid | 32 | 1,132,095 | 231,340 | 553 s |
++| C4 hollow sphere | 24 | 2,309,490 | 538,314 | 780 s |
++100 training and 20 test samples per body, the parameter sets of Z3 (Latin hypercube, seeds 1 and 2). Labels are
++verified by d(n, 2n) <= 1e-4 on three spot samples (T1, C2, C3) and by the exact solution on every sample (C4).
++
++## Q0: the error of the Z3 labels (no training; frozen before LSD data are fetched)
++For every test sample of the four bodies: relative L2 difference between Z3's coarse label and LSD's verified label
++of the same parameters, with ls_compare.rel_l2_difference (P2 mesh to mesh; on C4 it tracks the exact error within
++11 %), and for C4 also Z3's error against the exact solution. The Z3 labels exist only on the cluster (no_runs3d/*.npz),
++so Q0 is a small CPU job after LSD (one job, 80 comparisons). Draft prediction, with its basis: for these four bodies
++the strain energy of the Z3 level changed by 6.3e-5 (C2) to 1.5e-3 (C4) to the next coarser level, and C4's Z3 level
++was 6e-4 from the exact radial solution (comment above no_zoo3d.LEVELS); Z3's best operators reached relative L2
++errors of 1.1e-3 to 3.2e-3 against those labels (no_zoo3d_score.json); prediction Q0: the median label error of at
++least one body exceeds 1e-3, i.e. it is of the order of the operators' own error, so Z3's operator errors measured
++the fit to unverified labels, not the error against the true solution.
++
++## Operators and how they scale (phase 0c, to build and test locally)
++Transolver-FiLM and MeshGraphNet-Transformer (mgn_t), both among the three best Z3 architectures (relative L2) on each
++of the four bodies (no_zoo3d_score.json), and DeepONet with Fourier features (deeponet_ff) as the mesh-agnostic
++baseline. Inputs: node coordinates, boundary flags, the 3-4 load/geometry parameters; output:
++the displacement at every node.
++- Training on node subsets: each step uses a random subset of K nodes per sample (fixed K, e.g. 32,768), so the cost
++  and memory of a step do not grow with the mesh. The mean squared error over the subset is an unbiased estimate of
++  the mean over all nodes. Transolver's slice tokens are weighted sums over points; on a subset they are estimated
++  from the subset (biased by the softmax normalisation; measured in the ablation below). mgn_t needs edges: the
++  subset is a set of connected patches (graph partition of the mesh), not single nodes.
++- Inference on the full mesh in chunks: DeepONet per point; Transolver with slice tokens accumulated over chunks
++  (exact); mgn_t by halo patches.
++- Resumable training: checkpoint every epoch, so one model can train in chained 24 h jobs.
++- Ablation on C2 (70,335 unknowns, where full-mesh training fits): full mesh against K = 25 % and 10 % of the nodes,
++  same seeds and epochs.
++
++## Draft predictions Q1-Q4 (to be frozen before training; numbers chosen from Z3 and NB, stated as such)
++- Q1 (accuracy): on every body the best operator's median test relative L2 error against the verified labels is at
++  most 1e-2 (Z3's worst best-operator error was 3.2e-3 against coarse labels; the larger meshes resolve the same
++  smooth fields).
++- Q2 (subsets): on C2, K = 10 % raises the median test error by at most a factor 1.5 over full-mesh training.
++- Q3 (cost): time per training step is within a factor 2 across the four bodies at the same K (independent of mesh
++  size).
++- Q4 (break-even): with the measured FEM wall time per sample and the measured training plus inference time, the
++  break-even number of queries per body is below 1,000 on T1, C3 and C4 and above it on C2 (19 s per FEM sample).
++Each prediction is scored TRUE / FALSE / INCONCLUSIVE with the rule written next to it in the frozen file.
++
++## What must be built and tested before any cluster run (CLAUDE.md quality rule)
++1. A loader that reads LSD npz (nodes, elements, displacement, flags; the numbering check of the LSD rows) and draws
++   node subsets and patches; tested on the local LSD_TEST data (levels 4/8).
++2. Subset training and chunked inference for the three operators, identical to full-mesh results on a small mesh
++   when K = all nodes (to 1e-6).
++3. Resumable trainer (kill and resume gives the same weights as an uninterrupted run, bit for bit on CPU).
++4. q0_job: Z3 versus LSD comparison, tested end to end with LSD_TEST rows and a Z3-format file made locally.
++5. Job scripts with nvidia-smi logging; the 24 h limit checked with the worst measured step time; GPU memory at the
++   largest mesh measured locally at small scale and extrapolated, then checked on one GPU job first.
++6. round_figures ls3: training curves (loss against epoch and time), error maps on the surface (prediction against
++   verified label), Z3-label error maps, time and memory against mesh size, GPU utilisation over time.
++
++## Cost estimate (to be replaced by measurements)
++NB basis: Transolver-FiLM, 1,000 samples, 400 epochs, 5.6 h at 17,979 nodes. With node subsets of fixed K, the
++step cost is about that of a 32,768-node mesh, and LSD has 100 training samples per body; the estimate is a few
++hours per model and body on one GPU, plus full-mesh inference (seconds to minutes per sample). Q0 needs about one
++CPU hour. Total: one to two weeks of work, most of it local building and testing.
++
++## Not in this phase
++C5 and C6 (no verified level in the pilot); billions of unknowns (scale_feasibility.json: not possible with the
++current code; missing capabilities listed, not implemented).
+diff --git a/transfer/SLOWDOWN_TEST_DESIGN.md b/transfer/SLOWDOWN_TEST_DESIGN.md
+new file mode 100644
+index 00000000..0fd97549
+--- /dev/null
++++ b/transfer/SLOWDOWN_TEST_DESIGN.md
+@@ -0,0 +1,38 @@
++# The early CPU slow-down of the LS pilot: test design (DRAFT, 31 Dec 2026; WORK_QUEUE item 14)
++
++Status: DRAFT. Nothing is frozen or submitted. Pre-registered only after round LSD's exploratory data are fetched,
++and submitted only with Omar's OK.
++
++## What was seen (paper, LS section; audited by audit_numbers.py checks ls.slow, ls.slowdef, ls.idle)
++In the first 7 to 42 minutes of each pilot job the CPU Krylov phase took longer per recorded iteration and unknown
++as the level grew (up to 6.3-21.8 microseconds), then dropped to 0.84-1.7 microseconds at the next level and stayed
++there. nvidia-smi showed 0 % utilisation of the job's GPU during all 15 slowed CPU solves. The cause is not known;
++the GPU speed-ups at the slowed levels are overstated because of it.
++
++## What round LSD already tells us, for free
++LSD's data jobs run on the CPU queue Batch72 without a GPU, with the same OMP_NUM_THREADS=8 MKL_NUM_THREADS=8
++OPENBLAS_NUM_THREADS=8 as the pilot (lsd_job.sh, ls_job.sh), and record the host and the Krylov time of every sample;
++`round_figures lsd` draws it (lsd_slowdown, exploratory). Two outcomes decide the test:
++- A. LSD's first samples of a job are also slowed: the GPU and the GPU solver's library are not the cause; the
++  node, the process start or what both rounds share is (shared node, memory, frequency, page cache, PyTorch's CPU
++  threads: both rounds assemble with PyTorch on the CPU, round_ls.py and round_lsd.py).
++- B. LSD shows no slow-down: something of the GPU job is (the GPU solver library's own CPU threads, or the
++  BatchGPU nodes).
++
++## Hypotheses and the job that separates them
++- H1 shared node: other jobs on the same node compete for memory bandwidth. Test: whole-node jobs (bsub -x) against
++  shared ones, same body, ladder and hosts' class.
++- H2 thread oversubscription: two OpenMP runtimes (the GPU libraries' and MKL's) or BLAS threads beyond the 8 slots,
++  spinning while idle. Test: the same job with OMP_WAIT_POLICY=passive and KMP_BLOCKTIME=0, and with the GPU solver
++  imported but never called.
++- H3 warm-up of the node: page cache, memory first touch or frequency. Test: a 10-minute dummy CPU load before the
++  first level, inside the job.
++Design (if outcome B, the GPU-side variants are run; if A, only H1 and H3): C3 ladder levels 8-24 (where the pilot
++was slowed), 2 x 2 (whole node or shared) x (default or passive threads), 3 repeats each = 12 short jobs of about
++1 h, with the Krylov rate per level and nvidia-smi logged. Prediction and the rule (draft): a factor changes the
++early rate by more than 2 in all 3 repeats -> that factor explains the slow-down.
++
++## Before it is submitted (CLAUDE.md quality rule)
++The job script runs locally end to end at small levels through the same entry point; bsub lines are checked by a
++stub dry run; the hosts excluded as usual (makalu83, makalu85, makalu94; makalu95 for gmsh); whole-node jobs wait
++longer in the queue, so the bundle says so.
