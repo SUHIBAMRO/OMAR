@@ -131,6 +131,24 @@ Rules for the research:
    lsd[2-12,14-24,26-36]=4102097, lsd[37-48]=4102098 (C4, 96 GB), lsds[1-9]=4102099 (BatchGPU, waits for lsdf).
    Next: Omar runs `bash ~/go.sh status` (first look ~30 min after the start; if lsd[37-48] PENDs > 3 h, bjobs -l);
    when finished: fetch (go.sh lsd), score, figures. The bsub -x slow-down test is NOT part of LSD (own round later).
+## PROGRAM: everything that is still missing, in full detail (Omar, 31 Dec: "we agreed to do everything missing now...
+in full detail even if it takes long; and millions to billions, organised and grand")
+Order (each step through the review team; every bsub needs Omar's OK; nothing sent to anyone):
+P1. Paper + email revision after the ChatGPT review, all of groups A and B in "Needs Omar" below (now approved). Then the
+    report (Claude Doc + PDF) and the dashboard follow the paper.
+P2. Local analyses from stored data (group C): agent ablation; break-even on the 37 matched classes; train/test
+    similarity; class-clustered conformal check; the 100-sample costs for email point 2. Each with figures.
+P3. Billions feasibility (item 9) through review, then into paper and report.
+P4. SCALE LADDER (transfer/SCALE_LADDER_PLAN.md, draft): R7 1e7 with the current code (prediction frozen first), the
+    distributed engine (dolfinx + PETSc, conda-pack, equivalence test <= 1e-8), R8 1e8, R9 1e9. Needs the cluster facts
+    (Omar's one read-only command, 31 Dec).
+P5. Cluster experiments (group D): levels > 8 for some of the 163 bounded classes; stress/H1 convergence on a sample;
+    3D operators on LSD data (item 10); slow-down test (item 14); C5/C6 reference completion (item 13).
+P6. Drafts for Omar and Professor Rabczuk (group E): abstract at the journal's limit, highlights, declarations
+    (funding, competing interests, AI use), relation to the first paper, title options, length plan (main text +
+    appendix).
+P7. Data release package (item 11).
+
 ## Open items, all prepared now (Omar, 31 Dec 10:30 local: "the things we haven't done, let's do them, prepare them all")
 Internal (Claude does them, each through the review team): items 7 and 8 below, then
 9. `[auto]` **Billions of unknowns: feasibility note.** From the measured memory and time per unknown of the LS pilot,
