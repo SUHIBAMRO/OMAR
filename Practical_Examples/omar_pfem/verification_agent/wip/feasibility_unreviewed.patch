@@ -1,0 +1,403 @@
+diff --git a/Practical_Examples/omar_pfem/verification_agent/round_figures.py b/Practical_Examples/omar_pfem/verification_agent/round_figures.py
+index fbe52d7f..7b353bf7 100644
+--- a/Practical_Examples/omar_pfem/verification_agent/round_figures.py
++++ b/Practical_Examples/omar_pfem/verification_agent/round_figures.py
+@@ -397,6 +397,9 @@ def main(argv):
+     if what == "lsd":                                                     # 31 Dec: round LSD data (round_lsd_figures)
+         from omar_pfem.verification_agent import round_lsd_figures as RLSD
+         RLSD.main()
++    if what == "feasibility":                                             # 31 Dec: billions feasibility (scale_feasibility)
++        from omar_pfem.verification_agent import scale_feasibility as SF
++        SF.figures()
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/Practical_Examples/omar_pfem/verification_agent/scale_feasibility.py b/Practical_Examples/omar_pfem/verification_agent/scale_feasibility.py
+new file mode 100644
+index 00000000..59541000
+--- /dev/null
++++ b/Practical_Examples/omar_pfem/verification_agent/scale_feasibility.py
+@@ -0,0 +1,206 @@
++"""Can the platform solve one to ten billion unknowns? Feasibility from the measured LS pilot (31 Dec 2026).
++
++Professor Rabczuk, 27 Nov 2026 (advisor_feedback/2026-11-27_reply_from_Rabczuk.txt): "The agent should determine
++whether it can handle the problem and, if not, identify the missing capabilities rather than automatically
++implementing them." This module does that for the request of 22 Dec ("millions to billions" of unknowns), from
++the stored pilot results only. It is an EXTRAPOLATION of measurements, not a measurement, and is labelled so.
++
++Inputs (all stored, nothing new is run):
++  ls_pilot_score.json                         unknowns, CPU Newton time, peak memory per level and body
++  ../../../paper/platform_paper/audit_numbers.json  the audited time exponents of the paper (checks ls.exp, ls.clean)
++  cluster_nodes.json (optional)              largest node memory, once Omar's read-only lshosts output is stored
++
++Output: scale_feasibility.json, and with `python -m omar_pfem.verification_agent.round_figures feasibility` the
++figures in figures/feasibility/ (memory and time against unknowns, extrapolated to 10^10).
++
++    python -m omar_pfem.verification_agent.scale_feasibility
++"""
++import json
++import math
++import os
++import re
++import sys
++
++import numpy as np
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++AUDIT = os.path.join(HERE, "..", "..", "..", "paper", "platform_paper", "audit_numbers.json")
++OUT = os.path.join(HERE, "scale_feasibility.json")
++KIB = 1.024             # round_ls._rss_gb divides ru_maxrss (KiB) by 1e6: its "GB" are 1.024e9 bytes; SI below
++WALL_S = 24 * 3600      # wall limit of one job on the cluster's queues (CLAUDE.md quality rule)
++TARGETS = (1e7, 1e8, 1e9, 1e10)
++
++
++def _exponents():
++    """The time exponents as audited in the paper: registered fit, fit without the slowed levels, and its upper
++    value with the failed load-step attempts charged. Stops if the audit does not pass these checks."""
++    A = {c["id"]: c for c in json.load(open(AUDIT))}
++    for k in ("ls.exp", "ls.clean"):
++        if not A.get(k, {}).get("ok"):
++            raise SystemExit(f"STOP: audit check {k} missing or failing in {AUDIT}")
++    reg = float(re.search(r"N\^\{([\d.]+)\}", A["ls.exp"]["expected_text"]).group(1))
++    clean, upper = map(float, re.findall(r"N\^\{([\d.]+)\}", A["ls.clean"]["expected_text"]))
++    return {"registered_all_levels": reg, "without_slowed_levels": clean, "without_slowed_with_failed_attempts": upper}
++
++
++def _node_memory():
++    f = os.path.join(HERE, "cluster_nodes.json")
++    if not os.path.exists(f):
++        return None
++    d = json.load(open(f))
++    return {"largest_node_GB": float(d["largest_node_GB"]), "source": d["source"]}
++
++
++def _verdict(e, node):
++    """One target: memory against the largest node (if known), Newton time against the wall limit."""
++    t_lo, t_hi = e["newton_hours_8_threads"]
++    m_hi = e["memory_TB"][1] * 1e3
++    time = ("within the wall limit at every exponent" if t_hi <= WALL_S / 3600 else
++            "beyond the wall limit at every exponent" if t_lo > WALL_S / 3600 else "within the wall limit only at the lower exponents")
++    if node is None:
++        mem = f"needs up to {m_hi:,.0f} GB in one process (largest node memory pending)"
++    else:
++        mem = (f"fits in the largest node ({node['largest_node_GB']:,.0f} GB)" if m_hi <= node["largest_node_GB"] else
++               f"does not fit in the largest node ({node['largest_node_GB']:,.0f} GB)")
++    fits = None if node is None else m_hi <= node["largest_node_GB"]
++    can = (False if t_lo > WALL_S / 3600 or fits is False else
++           True if t_hi <= WALL_S / 3600 and fits else None)          # None: not decided by these numbers alone
++    return {"memory": mem, "time": time, "current_code_can_handle": can}
++
++
++def compute():
++    S = json.load(open(os.path.join(HERE, "ls_pilot_score.json")))
++    P = S["per_body"]
++    ex = _exponents()
++    bodies = {}
++    for b, p in P.items():
++        n, m, t = (np.asarray(p[k], float) for k in ("n_dof", "peak_rss_GB", "cpu_s"))
++        if not (len(n) == len(m) == len(t) == len(p["levels"])) or p["cpu_failed_at"]:
++            raise SystemExit(f"STOP: {b}: levels, unknowns, memory and time do not line up, or a CPU solve failed")
++        avg = 1e6 * m[-1] / n[-1]                                  # KiB-based kB per unknown, as the score stores it
++        if abs(avg - S["kB_per_unknown"][b]) > 1e-9:
++            raise SystemExit(f"STOP: {b}: kB per unknown {avg} differs from the score's {S['kB_per_unknown'][b]}")
++        marg = 1e6 * (m[-1] - m[-2]) / (n[-1] - n[-2])              # memory of the last added unknowns
++        big = n >= 1e5
++        pairs = [n[p["levels"].index(2 * l)] / n[i] for i, l in enumerate(p["levels"]) if 2 * l in p["levels"]]
++        bodies[b] = {
++            "finest_level": p["levels"][-1], "finest_unknowns": int(n[-1]), "finest_newton_s": float(t[-1]),
++            "finest_peak_GB": float(m[-1] * KIB),
++            "kB_per_unknown_finest": float(avg * KIB), "kB_per_unknown_marginal": float(marg * KIB),
++            "memory_exponent_fit": float(np.polyfit(np.log(n[big]), np.log(m[big]), 1)[0]),
++            "unknowns_ratio_level_2n_over_n_finest_pair": float(pairs[-1]),
++        }
++    kb = [v["kB_per_unknown_finest"] for v in bodies.values()] + [v["kB_per_unknown_marginal"] for v in bodies.values()]
++    kb_lo, kb_hi = min(kb), max(kb)
++    a_lo, a_hi = 1.0, ex["without_slowed_with_failed_attempts"]
++    est = {}
++    for N in TARGETS:
++        tt = [v["finest_newton_s"] * (N / v["finest_unknowns"]) ** a for v in bodies.values() for a in (a_lo, ex["without_slowed_levels"], a_hi)]
++        est[f"{N:.0e}"] = {"memory_TB": [N * kb_lo / 1e9, N * kb_hi / 1e9],
++                           "newton_hours_8_threads": [min(tt) / 3600, max(tt) / 3600]}
++    n24 = [v["finest_unknowns"] * (WALL_S / v["finest_newton_s"]) ** (1 / a) for v in bodies.values() for a in (a_lo, a_hi)]
++    ratio = [v["unknowns_ratio_level_2n_over_n_finest_pair"] for v in bodies.values()]
++    node = _node_memory()
++    one_node = None
++    if node:
++        one_node = {"largest_unknowns_in_memory": [node["largest_node_GB"] / kb_hi * 1e6, node["largest_node_GB"] / kb_lo * 1e6],
++                    "nodes_needed_for_1e9_lower_bound": math.ceil(1e9 * kb_hi / 1e6 / node["largest_node_GB"]), **node}
++    res = {
++        "label": "EXTRAPOLATION of the LS pilot's measurements (not a measurement); written 31 Dec 2026",
++        "request": "Professor Rabczuk, 22 Dec 2026: large-scale problems from millions to billions of unknowns",
++        "instruction": "Professor Rabczuk, 27 Nov 2026: determine whether it can handle the problem and, if not, identify "
++                       "the missing capabilities rather than automatically implementing them",
++        "measured": {"largest_unknowns": max(v["finest_unknowns"] for v in bodies.values()), "bodies": bodies,
++                     "kB_per_unknown_range_SI": [kb_lo, kb_hi], "time_exponents_audited": ex, "threads": 8},
++        "assumptions": [
++            "memory grows linearly with the unknowns at the measured kB per unknown (finest level and marginal between "
++            "the two finest levels, SI); the fitted exponents below 1 reflect the fixed overhead of the process at the "
++            "smaller levels, not a sublinear asymptote",
++            "CPU Newton time grows as N^a from each body's finest level, a from 1 (ideal multigrid) to the audited "
++            f"upper value {a_hi} (without the slowed levels, failed load-step attempts charged); 8 CPU threads as measured; "
++            "setup, meshing and files are not included",
++        ],
++        "estimates": est,
++        "wall_limit_h": WALL_S / 3600,
++        "largest_unknowns_within_wall_limit": [min(n24), max(n24)],
++        "verification_factor": {"unknowns_ratio_level_2n_over_n": [min(ratio), max(ratio)],
++                                "note": "the reference criterion d(n/2, n) verifies level n/2 with a solve at level n: "
++                                        "a verified solution with N unknowns needs one solve with about this factor times N"},
++        "one_node": one_node if one_node else "pending: largest node memory from Omar's read-only lshosts (WORK_QUEUE item 12)",
++        "conclusion_can_handle": {k: _verdict(v, node) for k, v in est.items()},
++        "missing_capabilities": [
++            "distributed-memory mesh generation and partitioning (one gmsh process writes one mesh today)",
++            "distributed assembly of the residual and tangent over MPI ranks",
++            "a distributed algebraic multigrid preconditioner (pyamg runs in one process)",
++            "parallel I/O of solutions and meshes (each displacement field of 10^9 unknowns is 8 GB in float64)",
++            "multi-node job scripts and checkpoint/restart for solves longer than one job's wall limit",
++            "verification at that size: the reference criterion needs a solve several times larger, or exact solutions",
++        ],
++    }
++    m9, t9 = est["1e+09"]["memory_TB"], est["1e+09"]["newton_hours_8_threads"]
++    res["summary"] = (
++        f"From the pilot's measurements (largest solve {res['measured']['largest_unknowns'] / 1e6:.1f} million unknowns, "
++        f"{kb_lo:.1f}-{kb_hi:.1f} kB of memory per unknown, CPU Newton time growing as N^1 to N^{a_hi:g}), one billion "
++        f"unknowns would need {m9[0]:.0f}-{m9[1]:.0f} TB of memory in one process and {t9[0] / 24:.0f}-{t9[1] / 24:.0f} days "
++        f"of Newton time on 8 threads, far beyond one job's {WALL_S / 3600:.0f} h; the time limit alone is reached at "
++        f"{min(n24) / 1e6:.0f}-{max(n24) / 1e6:.0f} million unknowns. Verifying such a solution with the reference "
++        f"criterion needs a solve {min(ratio):.1f}-{max(ratio):.1f} times larger. This is an extrapolation, not a "
++        "measurement. The current code cannot handle a billion unknowns; the missing capabilities are listed, not "
++        "implemented: " + "; ".join(res["missing_capabilities"]) + ".")
++    json.dump(res, open(OUT, "w"), indent=1)
++    return res
++
++
++def figures():
++    """figures/feasibility/scale_memory_time: measured peak memory and CPU Newton time of every pilot level against
++    its unknowns, with the extrapolation bands of compute() to 10^10 unknowns, the pilot's job memory limit, the
++    largest node memory (once stored) and the wall limit."""
++    from omar_pfem.verification_agent.round_figures import _plt, _save
++    plt = _plt()
++    r = compute()
++    S = json.load(open(os.path.join(HERE, "ls_pilot_score.json")))["per_body"]
++    B = r["measured"]["bodies"]
++    kb_lo, kb_hi = r["measured"]["kB_per_unknown_range_SI"]
++    a_hi = r["measured"]["time_exponents_audited"]["without_slowed_with_failed_attempts"]
++    N = np.logspace(np.log10(min(v["finest_unknowns"] for v in B.values())), 10, 60)   # from the finest measured levels on
++    col = dict(zip(S, ["#1f6fb4", "#d1492e", "#2a9d5c", "#8a5cc2", "#e39b1b", "#555555"]))
++    fig, ax = plt.subplots(1, 2, figsize=(10, 4))
++    for b, p in S.items():
++        ax[0].loglog(p["n_dof"], np.asarray(p["peak_rss_GB"]) * KIB, "o", ms=3.5, color=col[b], label=b[:2] + " measured")
++        ax[1].loglog(p["n_dof"], np.asarray(p["cpu_s"]) / 3600, "o", ms=3.5, color=col[b], label=b[:2] + " measured")
++    ax[0].fill_between(N, N * kb_lo / 1e6, N * kb_hi / 1e6, color="0.6", alpha=0.35,
++                       label=f"extrapolated: {kb_lo:.1f}-{kb_hi:.1f} kB per unknown")
++    lo = np.min([v["finest_newton_s"] * (N / v["finest_unknowns"]) for v in B.values()], axis=0) / 3600
++    hi = np.max([v["finest_newton_s"] * (N / v["finest_unknowns"]) ** a_hi for v in B.values()], axis=0) / 3600
++    ax[1].fill_between(N, lo, hi, color="0.6", alpha=0.35, label=f"extrapolated: N^1 to N^{a_hi:g} from each finest level")
++    ax[0].axhline(150 * KIB, ls="--", color="k", lw=0.8)
++    ax[0].text(1.2e5, 150 * KIB * 1.25, f"pilot job memory limit ({150 * KIB:.0f} GB)", fontsize=7)
++    if isinstance(r["one_node"], dict):
++        g = r["one_node"]["largest_node_GB"]
++        ax[0].axhline(g, ls=":", color="#d1492e", lw=1)
++        ax[0].text(1.2e5, g * 1.25, f"largest node ({g:,.0f} GB)", fontsize=7, color="#d1492e")
++    ax[1].axhline(r["wall_limit_h"], ls="--", color="k", lw=0.8)
++    ax[1].text(1.2e5, r["wall_limit_h"] * 1.3, f"wall limit of one job ({r['wall_limit_h']:.0f} h)", fontsize=7)
++    m9, t9 = r["estimates"]["1e+09"]["memory_TB"], r["estimates"]["1e+09"]["newton_hours_8_threads"]
++    for a in ax:
++        a.axvline(1e9, color="0.3", lw=0.8, ls=":")
++        a.set_xlabel("unknowns N")
++    ax[0].annotate(f"10$^9$: {m9[0]:.0f}-{m9[1]:.0f} TB", (1e9, m9[1] * 1e3), xytext=(1.1e7, 3e4), fontsize=7,
++                   arrowprops={"arrowstyle": "->", "lw": 0.6})
++    ax[1].annotate(f"10$^9$: {t9[0] / 24:.0f}-{t9[1] / 24:.0f} days", (1e9, t9[1]), xytext=(1.1e7, 3e3), fontsize=7,
++                   arrowprops={"arrowstyle": "->", "lw": 0.6})
++    ax[0].set_ylabel("peak memory of the process (GB)")
++    ax[1].set_ylabel("CPU Newton time, 8 threads (h)")
++    ax[0].set_title("Memory: measured (pilot) and extrapolated", fontsize=9)
++    ax[1].set_title("Time: measured (pilot) and extrapolated", fontsize=9)
++    ax[0].legend(fontsize=6.5, loc="lower right")
++    ax[1].legend(fontsize=6.5, loc="lower right")
++    fig.tight_layout()
++    _save(fig, "feasibility", "scale_memory_time")
++    plt.close(fig)
++
++
++if __name__ == "__main__":
++    r = compute()
++    print(json.dumps({k: r[k] for k in ("estimates", "largest_unknowns_within_wall_limit", "verification_factor", "one_node")}, indent=1))
++    sys.exit(0)
+diff --git a/Practical_Examples/omar_pfem/verification_agent/scale_feasibility.json b/Practical_Examples/omar_pfem/verification_agent/scale_feasibility.json
+new file mode 100644
+index 00000000..a191ca70
+--- /dev/null
++++ b/Practical_Examples/omar_pfem/verification_agent/scale_feasibility.json
+@@ -0,0 +1,170 @@
++{
++ "label": "EXTRAPOLATION of the LS pilot's measurements (not a measurement); written 31 Dec 2026",
++ "request": "Professor Rabczuk, 22 Dec 2026: large-scale problems from millions to billions of unknowns",
++ "instruction": "Professor Rabczuk, 27 Nov 2026: determine whether it can handle the problem and, if not, identify the missing capabilities rather than automatically implementing them",
++ "measured": {
++  "largest_unknowns": 6923283,
++  "bodies": {
++   "T1_plate_hole_tension": {
++    "finest_level": 64,
++    "finest_unknowns": 5906940,
++    "finest_newton_s": 1916.4993938123807,
++    "finest_peak_GB": 115.568857088,
++    "kB_per_unknown_finest": 19.564928217994428,
++    "kB_per_unknown_marginal": 19.330952574108487,
++    "memory_exponent_fit": 0.8307868684739795,
++    "unknowns_ratio_level_2n_over_n_finest_pair": 7.623107270481744
++   },
++   "C2_cube_spherical_cavity": {
++    "finest_level": 48,
++    "finest_unknowns": 3515910,
++    "finest_newton_s": 1177.2113466269802,
++    "finest_peak_GB": 69.213159424,
++    "kB_per_unknown_finest": 19.685702826295326,
++    "kB_per_unknown_marginal": 18.759099626877653,
++    "memory_exponent_fit": 0.7987585511741083,
++    "unknowns_ratio_level_2n_over_n_finest_pair": 7.371807774562838
++   },
++   "C3_twisted_cuboid": {
++    "finest_level": 64,
++    "finest_unknowns": 6923283,
++    "finest_newton_s": 5867.595247232355,
++    "finest_peak_GB": 119.45776742400001,
++    "kB_per_unknown_finest": 17.254497241265454,
++    "kB_per_unknown_marginal": 17.7058316059752,
++    "memory_exponent_fit": 0.8378074476613201,
++    "unknowns_ratio_level_2n_over_n_finest_pair": 6.11546115829502
++   },
++   "C4_hollow_sphere_pressure": {
++    "finest_level": 32,
++    "finest_unknowns": 5279445,
++    "finest_newton_s": 1682.184624595102,
++    "finest_peak_GB": 101.239197696,
++    "kB_per_unknown_finest": 19.176106142975257,
++    "kB_per_unknown_marginal": 18.89975166896468,
++    "memory_exponent_fit": 0.8128168162163755,
++    "unknowns_ratio_level_2n_over_n_finest_pair": 7.227374092889734
++   },
++   "C5_grooved_shaft": {
++    "finest_level": 32,
++    "finest_unknowns": 3189639,
++    "finest_newton_s": 1679.2378540721256,
++    "finest_peak_GB": 59.753607168,
++    "kB_per_unknown_finest": 18.733658313056747,
++    "kB_per_unknown_marginal": 18.19683595719437,
++    "memory_exponent_fit": 0.8690471612649123,
++    "unknowns_ratio_level_2n_over_n_finest_pair": 6.252281655023169
++   },
++   "C6_L_bracket_bolt": {
++    "finest_level": 48,
++    "finest_unknowns": 3575190,
++    "finest_newton_s": 3964.861403403338,
++    "finest_peak_GB": 68.234125312,
++    "kB_per_unknown_finest": 19.08545428690503,
++    "kB_per_unknown_marginal": 18.205010942353827,
++    "memory_exponent_fit": 0.8482129914067921,
++    "unknowns_ratio_level_2n_over_n_finest_pair": 6.5070654785305555
++   }
++  },
++  "kB_per_unknown_range_SI": [
++   17.254497241265454,
++   19.685702826295326
++  ],
++  "time_exponents_audited": {
++   "registered_all_levels": 0.86,
++   "without_slowed_levels": 1.19,
++   "without_slowed_with_failed_attempts": 1.24
++  },
++  "threads": 8
++ },
++ "assumptions": [
++  "memory grows linearly with the unknowns at the measured kB per unknown (finest level and marginal between the two finest levels, SI); the fitted exponents below 1 reflect the fixed overhead of the process at the smaller levels, not a sublinear asymptote",
++  "CPU Newton time grows as N^a from each body's finest level, a from 1 (ideal multigrid) to the audited upper value 1.24 (without the slowed levels, failed load-step attempts charged); 8 CPU threads as measured; setup, meshing and files are not included"
++ ],
++ "estimates": {
++  "1e+07": {
++   "memory_TB": [
++    0.17254497241265454,
++    0.19685702826295326
++   ],
++   "newton_hours_8_threads": [
++    0.8850807363879589,
++    3.9430709575169547
++   ]
++  },
++  "1e+08": {
++   "memory_TB": [
++    1.7254497241265454,
++    1.9685702826295326
++   ],
++   "newton_hours_8_threads": [
++    8.85080736387959,
++    68.52271977790558
++   ]
++  },
++  "1e+09": {
++   "memory_TB": [
++    17.254497241265454,
++    19.685702826295326
++   ],
++   "newton_hours_8_threads": [
++    88.50807363879589,
++    1190.7883921820553
++   ]
++  },
++  "1e+10": {
++   "memory_TB": [
++    172.54497241265454,
++    196.85702826295326
++   ],
++   "newton_hours_8_threads": [
++    885.0807363879588,
++    20693.530547991122
++   ]
++  }
++ },
++ "wall_limit_h": 24.0,
++ "largest_unknowns_within_wall_limit": [
++  42910325.99069077,
++  271161703.2582216
++ ],
++ "verification_factor": {
++  "unknowns_ratio_level_2n_over_n": [
++   6.11546115829502,
++   7.623107270481744
++  ],
++  "note": "the reference criterion d(n/2, n) verifies level n/2 with a solve at level n: a verified solution with N unknowns needs one solve with about this factor times N"
++ },
++ "one_node": "pending: largest node memory from Omar's read-only lshosts (WORK_QUEUE item 12)",
++ "conclusion_can_handle": {
++  "1e+07": {
++   "memory": "needs up to 197 GB in one process (largest node memory pending)",
++   "time": "within the wall limit at every exponent",
++   "current_code_can_handle": null
++  },
++  "1e+08": {
++   "memory": "needs up to 1,969 GB in one process (largest node memory pending)",
++   "time": "within the wall limit only at the lower exponents",
++   "current_code_can_handle": null
++  },
++  "1e+09": {
++   "memory": "needs up to 19,686 GB in one process (largest node memory pending)",
++   "time": "beyond the wall limit at every exponent",
++   "current_code_can_handle": false
++  },
++  "1e+10": {
++   "memory": "needs up to 196,857 GB in one process (largest node memory pending)",
++   "time": "beyond the wall limit at every exponent",
++   "current_code_can_handle": false
++  }
++ },
++ "missing_capabilities": [
++  "distributed-memory mesh generation and partitioning (one gmsh process writes one mesh today)",
++  "distributed assembly of the residual and tangent over MPI ranks",
++  "a distributed algebraic multigrid preconditioner (pyamg runs in one process)",
++  "parallel I/O of solutions and meshes (each displacement field of 10^9 unknowns is 8 GB in float64)",
++  "multi-node job scripts and checkpoint/restart for solves longer than one job's wall limit",
++  "verification at that size: the reference criterion needs a solve several times larger, or exact solutions"
++ ],
++ "summary": "From the pilot's measurements (largest solve 6.9 million unknowns, 17.3-19.7 kB of memory per unknown, CPU Newton time growing as N^1 to N^1.24), one billion unknowns would need 17-20 TB of memory in one process and 4-50 days of Newton time on 8 threads, far beyond one job's 24 h; the time limit alone is reached at 43-271 million unknowns. Verifying such a solution with the reference criterion needs a solve 6.1-7.6 times larger. This is an extrapolation, not a measurement. The current code cannot handle a billion unknowns; the missing capabilities are listed, not implemented: distributed-memory mesh generation and partitioning (one gmsh process writes one mesh today); distributed assembly of the residual and tangent over MPI ranks; a distributed algebraic multigrid preconditioner (pyamg runs in one process); parallel I/O of solutions and meshes (each displacement field of 10^9 unknowns is 8 GB in float64); multi-node job scripts and checkpoint/restart for solves longer than one job's wall limit; verification at that size: the reference criterion needs a solve several times larger, or exact solutions."
++}
+\ No newline at end of file
