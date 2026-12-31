@@ -131,6 +131,12 @@ Rules for the research:
    lsd[2-12,14-24,26-36]=4102097, lsd[37-48]=4102098 (C4, 96 GB), lsds[1-9]=4102099 (BatchGPU, waits for lsdf).
    Next: Omar runs `bash ~/go.sh status` (first look ~30 min after the start; if lsd[37-48] PENDs > 3 h, bjobs -l);
    when finished: fetch (go.sh lsd), score, figures. The bsub -x slow-down test is NOT part of LSD (own round later).
+7. `[auto]` **Email draft of 30 Dec: one outdated sentence.** Point 7 says the large 3D data set "will be pre-registered
+   before it is generated"; since 31 Dec 09:14 UTC it is pre-registered (lsd_preregistration.json, frozen 02:26 UTC) and
+   running. Update the draft only (Omar sends), re-run check_email_numbers.py. Also say plainly, with the measured memory per
+   unknown (17.3-19.7 kB), why billions of unknowns need distributed multi-node solvers that the platform does not have.
+8. `[auto]` **audit_numbers.py exit code.** It exits 0 when a check fails (tester note of 30 Dec, still open). Make it
+   exit 1 on any failed check; prove the report is unchanged when all checks pass.
 6. DONE 30 Dec: LS pilot fetched, scored (8 of 10), figures, paper, report (rev 368, PDF 80 pages), email draft and
    dashboard LS section (page version 6). See PROJECT_STATUS.
 
