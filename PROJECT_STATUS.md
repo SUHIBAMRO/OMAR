@@ -28865,4 +28865,9 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
     score of skipped samples). Spot jobs will start after the first chunks: lsdf[1,13,25] + -w "ended(lsdf)".
     Fixer running (02:00 UTC); then tester, verifier, bundle rebuild. Cluster gmsh 4.13.1 checked by the reviewer:
     level-4 meshes equal the pilot's for all 4 bodies; largest samples C2 1.721x, C3 1.380x, C4 1.199x the corner.
+  * 31 Dec 02:57 UTC fixer done (all 17 findings; md5s round_lsd f806d15f, plan 6b896dbc frozen 02:26 UTC,
+    figures f58844af, lsd_job fa05422b, lsds_job 0b2d86d0, go.sh 6b7f3020). C3 residual check now real (ratios
+    7e-16..7e-13 at levels 4/8, cluster gmsh). Bundle rebuilt: transfer/lsd.tar.gz md5 7bb3424eb554abd267cc989b7b9ddfc7
+    (23,276 bytes; old 64a8c170 kept in the scratchpad). Four bsub lines: lsdf[1,13,25], lsd[2-12,14-24,26-36],
+    lsd[37-48] (96 GB), lsds[1-9] -w "ended(lsdf)". Tester running on the final bundle (03:00 UTC).
 
