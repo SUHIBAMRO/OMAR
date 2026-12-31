@@ -173,14 +173,28 @@ Internal (Claude does them, each through the review team): items 7 and 8 below, 
    STATUS: draft transfer/LS_PHASE3_OPERATORS_DESIGN.md, reviewer running.
 11. `[auto]` **Data release package.** Manifest of the paper's data and code (paths, sizes, md5), README with the
    reproduction commands, ready for the repository and licence Professor Rabczuk chooses.
-   STATUS: inventory refreshed (97 pre-registrations, 86 scores), M2 command corrected, release_pack_all_job.sh; reviewer running.
+   STATUS 31 Dec 16:10 UTC: reviewer -> fixer -> tester (tests 1-3 PASS; README/DATA_CARD wording errors found, incl. the new LSD sentence) -> fixer running. Inventory now 99 pre-registrations, 89 scores; regenerate inventory.json right before the commit.
    31 Dec 11:55 UTC: reviewer 5 important / 14 minor -> fixer fixed all (DATA_CARD sentence added after); tester running.
 Cluster (prepared here; Omar's OK before any bsub):
 12. **Read-only: memory of the cluster nodes** (lshosts), to know whether the references of C4, C5, C6 can be completed.
 13. **Reference completion round for C5 and C6 (and C4 against its exact solution)** on large-memory nodes; prepared
    after item 12's output, pre-registered, tested end to end locally at small scale.
 14. **CPU slow-down test round**: whole-node jobs (bsub -x) against shared nodes, pre-registered, small.
-   STATUS: draft transfer/SLOWDOWN_TEST_DESIGN.md, reviewer running.
+   STATUS 31 Dec 16:10 UTC: SUPERSEDED by item 15. The design reviewer found the likely cause locally (the dense
+   coarse-grid pinv of the AMG hierarchy, not the node sharing), so the cluster test would show nothing; the draft
+   goes to the fixer only to be replaced by a pointer to round SD.
+15. `[auto]` **Round SD: cause of the LS pilot's early CPU slow-down** (post hoc w.r.t. LS; sd_preregistration.json
+   frozen 31 Dec 15:55 UTC, amendments 1-4 before any hypothesis result: memory limit 11.5 GB on the pilot's peak;
+   local meshes differ from the cluster's gmsh build, so size-matched local levels, fractional where needed; coarse
+   calls timed inside the real solve; SD4 not testable locally). round_sd.py: for 32 pilot levels, the first linear
+   system with the default (dense pinv) and the splu coarse solver; SD1 coarsest-level separation, SD2 rank
+   correlation with the cluster's excess per solve, SD3 splu at most half the time with the same iterations.
+   STATUS: tested end to end in an isolated copy (run, second run does nothing, score, figures); full run started
+   31 Dec 16:05 UTC (log scratchpad/sd_run.log). Then: score, figures (tidy labels; add `round_figures sd` after the
+   feasibility commit), review team; if SD1+SD3 hold: replace "The cause has not been identified" in the paper
+   (labelled post hoc), and a splu coarse solver in ls_solver for FUTURE rounds only, after an output-identity proof
+   on full Newton solves (round LSD keeps the old code; its solutions stay valid, only timings are affected).
+   An exact test on the pilot's own meshes needs the cluster (small job, Omar's OK).
 Omar only: send the email; licence and repository; author list; try "In words" once (a sample question is in
 INTERFACES.md).
 

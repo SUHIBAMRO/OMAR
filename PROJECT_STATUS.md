@@ -28994,3 +28994,16 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   * Designs for phase 3 operators and the slow-down test: reviewer running (resumed after the usage limit).
   * P6 drafts: cover-letter sentence on the first paper corrected the same way as the paper.
   Disk: six stale scratch copies from 30 Dec (s4s8_verify, tester_ls_1-3, omar_copy, buildguard) deleted to free space.
+- 31 Dec 16:10 UTC ROUND SD STARTED (cause of the LS pilot's early CPU slow-down; WORK_QUEUE item 15, post hoc w.r.t. LS).
+  Mechanism under test: pyamg's default coarse solver builds pinv(A.toarray()) on the first coarse solve; ls_solver
+  stops coarsening at max_coarse=2000 blocks of 6 (up to ~12,000 unknowns) and rebuilds the hierarchy every linear
+  solve. sd_preregistration.json frozen 15:55 UTC with 4 predictions; amendments 1-4 before any hypothesis result
+  (memory limit; local meshes are coarser than the cluster's gmsh build -> size-matched local levels, fractional where
+  needed, within 3% so far; coarse calls timed inside the real solve; SD4 not testable locally). round_sd.py tested end
+  to end in scratchpad/sd_test (run, resumable second run 0.05 s, score, figures). First small systems: same CG
+  iterations with pinv and splu, solutions equal to <= 2e-9, identical hierarchies. Full run of 32 systems started
+  16:05 UTC (scratchpad/sd_run.log). Item 14 (cluster slow-down test) superseded.
+  Also: P1 WIP patch refreshed (021b11f3, commit f7334348) and P1 verifier running; P6 patch refreshed (8d1aad61);
+  release tester done (tests 1-3 PASS, wording errors) -> fixer running; cluster-facts reviewer done (3 important:
+  limits read by order not column, largest node of the whole cluster not per queue, raw output may hold user names)
+  -> fixer running.
