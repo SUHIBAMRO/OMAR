@@ -124,8 +124,18 @@ server first: `cd agent_app && python3 -m http.server 8765`.
     - targets and errors are given in percent, and a target given as a fraction is converted (0.005 is 0.5%);
     - a target stricter than all three becomes 0.001;
     - no other number is quoted (counts may be words);
-    - the answer has at most six short sentences, with the six items listed word for word, and the rules contain no
-      other sentence limit;
+    - rule 3 says to call `decide_level` again in one answer only for another quantity or target the engineer asked
+      about, or to correct a call; that the page then shows the latest decision and its result lists the earlier ones;
+      that each level is given with its own quantity and target; that a corrected call gives only the corrected
+      result, its level and its notes in place of the earlier ones; and that a correction that changes the features
+      means calling again for every quantity and target already decided with the old ones; rule 3 goes on with "The
+      inputs of decide_level must be:", and the `decide_level` tool description ends with the same point ("From the
+      second accepted call of an answer on, the result also lists that answer's earlier decisions
+      (earlier_decisions_in_this_answer).");
+    - the answer has at most six short sentences, with the six items listed word for word, and for each further
+      decision in the same answer (rule 3) at most two more short sentences (its level with its quantity and target,
+      its reasons and its record), also word for word and right after the six items; the rules contain no other
+      sentence limit (the word "sentence" appears in them exactly 5 times);
     - the two older wordings that contradicted these ("quote only numbers that the tools returned" and a word-count
       majority) are gone;
   - each chat message's direction and `lang` follow the share of its words written in a right-to-left script (Arabic,
@@ -150,7 +160,8 @@ server first: `cd agent_app && python3 -m http.server 8765`.
     shown as `input`. A rejected call gets a card whose border and state word have the page's red (`--bad`), one for
     each rejected call; its one-line result is the tool's message without the tool name, cut after a whole word and
     marked "…" when it is longer than 160 characters, and the table has the full message. The tools return and throw
-    exactly what they did without the cards: the results have the same keys, and the error keeps its tool prefix. If the
+    exactly what they did without the cards: the results have the same keys, and the error keeps its tool prefix (a later
+    decision of the same answer carries exactly one more key, `earlier_decisions_in_this_answer`; see the next item). If the
     card's own code fails, the card shows a note and the tool's result or error is unchanged. Only an accepted decision
     card has the button "Open in By features"; its accessible name names the decision ("Open in By features: rel_L2
     within 0.3% → level 8"). The button puts that call's values back into the form, switches to By features and moves
@@ -162,6 +173,14 @@ server first: `cd agent_app && python3 -m http.server 8765`.
     the whole result (or the full message), the chat is at its end after it, and each accepted decision's button reads
     "Open in By features" with a name that gives that decision's quantity, target and level; it ends with a decision at
     rel_L2 0.3%, the state the From memory checks after it are written for;
+  - two decisions in one answer: from the second accepted `decide_level` call of an answer on, the result also lists
+    that answer's earlier accepted decisions in order (`earlier_decisions_in_this_answer`: quantity, target in percent
+    and level), and its card's table shows them one per line. The first decision of an answer lists none, also after
+    a decision in an earlier answer. Rejected calls are not decisions: after 15 rejected `decide_level` calls (and 11
+    rejected corner look-ups) the first accepted one lists none, and in the eleven-call turn the five accepted decisions
+    list 0, 1, 2, 3 and 4; the last of them lists the four before it, which all differ, in the order they were made.
+    The page still shows the latest decision: after turn 2's second decision, its quantity (energy), its target (0.1%)
+    and its level from `AgentCore.decide`;
   - the answer's 3 px bar sits at the start of the line: on the left of a left-to-right answer, on the right of a
     right-to-left one;
   - tool edge cases:
@@ -264,6 +283,12 @@ server first: `cd agent_app && python3 -m http.server 8765`.
   for consent on first use. The quality of Claude's translation is checked only when Omar tries it.
 - A real Arabic answer from Claude: whether it answers in Arabic, copies the numbers and the level unchanged and keeps
   the quantity and class names. The test's Arabic answers come from the stand-in.
+- Whether a real Claude keeps to the rules for a second decision in one answer: it calls `decide_level` again only for
+  another quantity or target or to correct a call, keeps to the length allowance (at most two short sentences for each
+  further decision), and for a corrected call gives only the corrected result. The test's calls come from the
+  stand-in. Design limit: two different geometries in one message are not supported. Rule 3 allows a second call only
+  for another quantity or target or a correction, and the listed earlier decisions carry no features (only quantity,
+  target in percent and level), so two geometries could not be told apart.
 - Screen readers. None was run. The `role="status"` lines, `aria-live`, `aria-hidden`, the region names and
   `lang="ar"` (whether a screen reader switches to an Arabic voice) are checked only as attributes.
 - How the dashboard looks with its data. The page checker available in this session cannot load the dashboard's

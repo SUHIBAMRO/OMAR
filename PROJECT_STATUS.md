@@ -28941,3 +28941,13 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   trig_01SSf4PcSLNY6Fmm5H7RqrSk "Continuous work loop, every hour" fires 10:17 UTC (send_later, 60 min, message updated
   for LSD running); the 10-minute one (trig_01LZF1oK8hXuuPVgz2Qin5dB) deleted after the new one was accepted.
   AUTOPILOT.md updated (every hour, re-arm in 60 minutes).
+- 31 Dec 09:20 UTC S3 DONE (review team ALL CONFIRMED): a second decide_level call in one chat answer. index.html
+  (md5 b459472f): from the second accepted decision of an answer on, the result lists earlier_decisions_in_this_answer
+  (quantity, target in percent, level, oldest first; rejected calls not counted; copies); the page shows the latest;
+  rule 3 (when to call again, corrected result only, recall for changed features, 'The inputs of decide_level must be:'),
+  rule 5 (+ at most two short sentences per further decision; 'sentence' now 5 times), tool description. test_chat.js
+  (efe792cf) 112 -> 123 checks; INTERFACES.md (57a1fcdd; verifier's nit, the truncated description quote, completed and
+  checked by script against the page). Reviewer 0 important / 3 minor / 6 nits -> fixer -> tester (order gap) -> verifier:
+  interface_tests 4 of 4, 29 mutants caught (1 equivalent). Artifact 'Ask the agent' UPDATED to 1798708716-66fa
+  (index.html only, sha256 9ffd8af8 = local; agent_core.js, corner_table.json, memory.json unchanged). WIP patch moved
+  to the scratchpad. Optional hardening noted by the verifier (not S3): no decide_level error message is pinned exactly.

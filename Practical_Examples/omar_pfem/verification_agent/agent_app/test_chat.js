@@ -55,11 +55,17 @@ const check = (ok, what, got) => { if (!ok) fails.push(what + (got === undefined
         askLang: R0.includes('Ask any question of your own in the same language.'),
         percent: R0.indexOf("Give targets and errors in percent, as the tool results do (target_percent, the corrected errors in percent), not as fractions; an engineer's target given as a fraction is converted (0.005 is 0.5%).") > R0.indexOf('5. Answer'),
         stricter: R0.includes('else the nearest stricter one (0.001 if theirs is stricter than all three), and say so.'),
+        again: R0.includes('3. Call decide_level once you have everything. Call it again in the same answer only for another quantity or target the engineer asked about, or to correct a call; the page then shows the latest decision, and its result lists the earlier ones (earlier_decisions_in_this_answer). Give each level with its own quantity and target. For a corrected call give only the corrected result, its level and its notes in place of the earlier ones; if the correction changes the features, call again for every quantity and target already decided with the old ones. The inputs of decide_level must be:'),
+        // the decide_level tool description says the same as rule 3
+        desc: (opts.tools.find((t) => t.name === 'decide_level') || {description: ''}).description.endsWith("From the second accepted call of an answer on, the result also lists that answer's earlier decisions (earlier_decisions_in_this_answer)."),
         // the length rule exactly as written, with all six items, and no other sentence limit anywhere in the rules: the rules
-        // (without the engineer's words) contain the word "sentence" exactly 4 times (latest message judged by its sentences;
-        // no full sentence; at most six short sentences; warnings in one sentence)
+        // (without the engineer's words) contain the word "sentence" exactly 5 times (latest message judged by its sentences;
+        // no full sentence; at most six short sentences; warnings in one sentence; at most two short sentences for each
+        // further decision)
         six: R0.includes("Answer in plain text, no markdown, in at most six short sentences: the level the agent chose; why (the nearest classes and the corrected errors against the target, from the tool result); the target you used, if it differs from the engineer's; any assumption you made; all warnings and notes in the results in one sentence (rare features, unreliable neighbours, a clamped value, a Poisson's ratio far from the table's); and the agent's record for this quantity and target, from the result.") &&
-          (R0.split('\n\nThe engineer says:\n')[0].match(/sentence/gi) || []).length === 4,
+          (R0.split('\n\nThe engineer says:\n')[0].match(/sentence/gi) || []).length === 5,
+        // S3: each further decision of the same answer may add two short sentences, right after the six items
+        further: R0.includes("and the agent's record for this quantity and target, from the result. For each further decision in the same answer (rule 3), add at most two short sentences: its level with its quantity and target, its reasons and its record."),
         level: R0.includes('Give the level as the tool returned it, translating only the words (level, finer than) and never the number.'),
         other: R0.includes('Quote no other number; counts (two corners, three nearest classes) may be written as words.'),
         // the rules must not contradict themselves: no older wording that allows only tool numbers or a word-count majority
@@ -255,6 +261,17 @@ const check = (ok, what, got) => { if (!ok) fails.push(what + (got === undefined
       mode: $('m-new').getAttribute('aria-pressed'), focus: document.activeElement && document.activeElement.id}; });
   check(JSON.stringify(afterBtn.form) === JSON.stringify(t1.d.form) && afterBtn.form.lvl === 'Level 8' && afterBtn.mode === 'true' && afterBtn.focus === 'f-ch',
     'Open in By features: all ten of turn 1 values back in the form, level 8, By features mode, focus on the first field', [afterBtn, t1.d.form]);
+  // S3: a later accepted decision of the same answer lists the earlier ones (quantity, target in percent, level, in
+  // order) and the page shows it; the first decision of an answer lists none, also after a decision in an earlier answer
+  const EA = 'earlier_decisions_in_this_answer', pick = (r) => ({quantity: r.quantity, target_percent: r.target_percent, level_chosen_by_agent: r.level_chosen_by_agent});
+  check(!(EA in t1.d.r) && !(EA in t2.d.r), 'the first decision of an answer lists no earlier decisions (also in the second answer)', [Object.keys(t1.d.r), Object.keys(t2.d.r)]);
+  check(JSON.stringify(t2.odd.r[EA]) === JSON.stringify([{quantity: 'rel_L2', target_percent: 0.3, level_chosen_by_agent: 'level 6'}]) &&
+    JSON.stringify(t2.odd.r[EA]) === JSON.stringify([pick(t2.d.r)]), 'the second decision of an answer lists the first one: quantity, target in percent, level', t2.odd.r[EA]);
+  // (both decisions of turn 2 give level 6, so the latest one is told apart by its quantity and target)
+  check(t2.d.form.q === 'rel_L2' && +t2.d.form.t === 0.003 && t2.odd.form.q === 'energy' && +t2.odd.form.t === 0.001 &&
+    t2.odd.form.lvl === (t2.odd.direct.level === '>8' ? 'Finer than 8' : 'Level ' + t2.odd.direct.level),
+    'after two decisions the page shows the latest one: its quantity, its target and its level from AgentCore.decide', [t2.d.form, t2.odd.form, t2.odd.direct.level]);
+  check(cell(rO, EA) === 'quantity: rel_L2; target_percent: 0.3; level_chosen_by_agent: level 6', 'card table: the earlier decision on one line, as name: value', cell(rO, EA));
   await p.click('#m-say');
 
   // tool errors (F3, F4) and the edge cases of the lookup
@@ -300,8 +317,11 @@ const check = (ok, what, got) => { if (!ok) fails.push(what + (got === undefined
   check(split.n > 100 && split.out.length === 0 && JSON.stringify(split.ws) === '["normal"]', 'no part of a field name is split inside a word (only at underscores) and every part is shown, in every opened card', split);
   // what Claude gets is what the tools give: the thrown message keeps its tool prefix, the results keep exactly their keys
   const thrown = (x, what, ...parts) => check(x.threw && /^(corner_exponent|decide_level): /.test(x.msg) && parts.every((s) => x.msg.includes(s)), `${what} throws with ${JSON.stringify(parts)}`, x);
-  check(Object.keys(t1.d.r).join() === 'level_chosen_by_agent,quantity,target_percent,features_used,nearest_classes,corrected_predicted_error_percent_by_level,correction_factor,bias,safety,memory_classes,rare_features,unreliable_neighbours,record_in_round_NB,notes' &&
+  const KEYS = 'level_chosen_by_agent,quantity,target_percent,features_used,nearest_classes,corrected_predicted_error_percent_by_level,correction_factor,bias,safety,memory_classes,rare_features,unreliable_neighbours,record_in_round_NB,notes';
+  check(Object.keys(t1.d.r).join() === KEYS &&
     Object.keys(t1.c1).join() === 'angle_deg_used,nu_used,exponent,note', 'tool results keep exactly their keys', [Object.keys(t1.d.r), Object.keys(t1.c1)]);
+  check(Object.keys(e.sharp.r).join() === KEYS + ',' + EA && Object.keys(t2.odd.r).join() === KEYS + ',' + EA,
+    'a later decision of the same answer has exactly the keys of the first one plus earlier_decisions_in_this_answer at the end', [Object.keys(e.sharp.r), Object.keys(t2.odd.r)]);
   for (const k of ['a0', 'a365', 'aNaN', 'aInf', 'aWord']) thrown(C[k], 'corner_exponent ' + k, 'angle_deg must be a number in (0, 360]');
   thrown(C.roller, 'corner_exponent roller', 'edge_a must be "free", "clamped" or "symmetry"');
   for (const k of ['nu05', 'nuNeg', 'nuBool']) thrown(C[k], 'corner_exponent ' + k, 'nu must be a number in [0, 0.5)');
@@ -344,6 +364,10 @@ const check = (ok, what, got) => { if (!ok) fails.push(what + (got === undefined
   check(s.r.notes.length === 1 && /below the smallest value of the page, 0\.02/.test(s.r.notes[0]) && +s.form.lm === 0.02 && s.r.features_used.lambda_min === 0.02,
         'lambda_min 0.01 is clamped to 0.02 and said so', [s.r.notes, s.form.lm]);
   check(s.form.lvl === lvlOf(s) && JSON.stringify(s.r.nearest_classes) === JSON.stringify(s.direct.near), 'lambda_min 0.01: page level equals AgentCore.decide at 0.02', [s.form.lvl, s.direct]);
+  // S3: the 15 rejected decide_level calls before them are not decisions
+  check(Object.values(D).filter((x) => x.threw).length === 15 && Object.values(C).filter((x) => x.threw).length === 11 &&
+    !(EA in e.strings.r) && JSON.stringify(w.r[EA]) === JSON.stringify([pick(e.strings.r)]) && JSON.stringify(s.r[EA]) === JSON.stringify([pick(e.strings.r), pick(w.r)]),
+    'rejected calls are not decisions: after 15 rejected decide_level calls (and 11 rejected corner look-ups) the first accepted one lists none, the next ones list the accepted ones before them in order', [e.strings.r[EA], w.r[EA], s.r[EA]]);
 
   // F9: an answer of a conversation cleared while it was running is neither shown nor kept, and its tools do nothing
   const formBefore = await p.evaluate(() => document.getElementById('f-lm').value + '|' + document.getElementById('lvl').textContent);
@@ -430,6 +454,9 @@ const check = (ok, what, got) => { if (!ok) fails.push(what + (got === undefined
   check(ah.cls === 'msg bot' && ah.text === 'The agent chose level 8.', '(h) the final answer still arrives after onText({})', ah);
   check(h.other === true && h.conflict === false, 'the rules say to quote no other number and keep no contradicting older wording', h);
   check(h.any && h.fallback && h.askLang && h.percent && h.stricter && h.six, 'the rules cover any language, a message without sentences (its own words first), the language of a question, percent (fractions converted), a target stricter than all three, and six listed sentences', h);
+  check(h.again, 'rule 3 says to call decide_level again in one answer only for another quantity or target or to correct a call, that the page shows the latest decision and the result lists the earlier ones, that each level is given with its own quantity and target, that a corrected call gives only the corrected result (its level and its notes in place of the earlier ones), and that a correction that changes the features means calling again for every quantity and target already decided with the old ones', h.again);
+  check(h.desc, 'the decide_level tool description ends by saying that from the second accepted call of an answer on the result lists the earlier decisions', h.desc);
+  check(h.further, 'rule 5: right after the six items, at most two short sentences for each further decision in the same answer (its level with its quantity and target, its reasons and its record)', h.further);
   const qi = await question('לוח מלבני עם חור עגול, קבוע משמאל ונמשך מימין', 16);
   check(qi.dir === 'rtl' && qi.lang === '' && qi.rtl, '(i) a Hebrew question: right to left, lang "" (unknown)', qi);
   const qj = await question('ایک مستطیل پلیٹ جس میں ایک گول سوراخ ہے', 17);
@@ -450,6 +477,13 @@ const check = (ok, what, got) => { if (!ok) fails.push(what + (got === undefined
   const wantRows = (r) => [['Asked'], ...Object.entries(r.inp && typeof r.inp === 'object' ? r.inp : {input: r.inp}).map(([k, v]) => [k, fmtV(v)]),
     ...(r.threw ? [['Error'], ['message', r.msg]] : [['Returned'], ...Object.entries(r.value).map(([k, v]) => [k, fmtV(v)])])];
   check(JSON.stringify(pr.map((r) => r.threw)) === '[false,false,true,true,false,false,false,true,false,false,false]', 'probe: eleven calls, three rejected (a bad angle, an input that is not an object, an inconsistent corner count)', pr.map((r) => [r.name, r.threw]));
+  const nEarlier = pr.filter((r) => r.name === 'decide_level' && !r.threw).map((r) => (r.value[EA] || []).length);
+  check(JSON.stringify(nEarlier) === '[0,1,2,3,4]', 'probe: the five accepted decisions list 0, 1, 2, 3 and 4 earlier decisions (the two rejected ones are not counted)', nEarlier);
+  // the order: the last decision lists the four before it, oldest first; the four differ from each other, so any other
+  // order fails
+  const four = [4, 5, 6, 9].map((i) => JSON.stringify(pick(pr[i].value)));
+  check(new Set(four).size === 4 && JSON.stringify((pr[10].value[EA] || []).map((d) => JSON.stringify(d))) === JSON.stringify(four),
+    'probe: the last decision lists the four accepted decisions before it in the order they were made (four different decisions)', [pr[10].value[EA], four]);
   check(!pr[1].threw && pr[1].value.warning && !pr[5].threw && pr[5].value.notes.length === 1, 'probe: a corner call with a warning and a decision with a clamped value are among the accepted', [pr[1].value, pr[5].value && pr[5].value.notes]);
   pr.forEach((r, i) => {
     check(JSON.stringify(r.rows) === JSON.stringify(wantRows(r)), `probe call ${i}: the table is every input as asked and the whole result as returned, or the full message`, [r.rows, wantRows(r)]);
