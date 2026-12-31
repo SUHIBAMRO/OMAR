@@ -28919,3 +28919,7 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   mutants (16 mutants in all). dashboard_data.py (f973301d) and interface_tests.py (2bff08aa) changed in comments and
   docstrings only (AST without docstrings identical; 7 CSV md5s identical). interface_tests 4 of 4 PASS (~2 min).
   WIP patch removed from the repo (copy in the scratchpad). No artifact change (docs and tests only).
+- 31 Dec 09:20 UTC S3 (last part) STARTED: a second decide_level call in one chat answer. The later result lists the
+  answer's earlier decisions (earlier_decisions_in_this_answer) and the page shows the latest; rule 3 says when to call
+  again; test_chat.js +8 checks (PASS), 6 broken page copies each caught. Unreviewed: wip/S3_unreviewed.patch
+  (md5 5290de20). Reviewer running; live files stay uncommitted until ALL CONFIRMED.

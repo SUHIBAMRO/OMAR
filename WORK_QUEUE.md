@@ -24,6 +24,9 @@ useful is left, say so and do nothing.
 - [ ] S3 Chat: harden the tools: unknown edge words, angles outside 0-360, nu far from 0.3/0.45, missing fields, a
       second decide_level call; a test for each in test_chat.js. (All but the second decide_level call were done and
       tested in S1.)
+      IN REVIEW 31 Dec 09:20 UTC: from the second accepted decide_level call of an answer on, the result lists the
+      answer's earlier decisions (earlier_decisions_in_this_answer); rule 3 says when to call again and how to give two
+      levels; 8 new checks in test_chat.js, 6 broken copies caught. Patch wip/S3_unreviewed.patch; reviewer running.
 - [x] D1 Dashboard check fault (written 30 Dec 21:54 UTC when Omar opened the page): labels_overlap in nb-l2-chart and
   nb-h1-chart. DONE 31 Dec: x-axis title touched the tick labels; L2 end labels overlapped (0.0378 % vs 0.0368 % at
   1,000 samples). nbCurve now measures margins, keeps the title inside, spaces end labels (any number), thins crowded
