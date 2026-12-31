@@ -28878,3 +28878,10 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   -> clamp +2, measured left margin +12), round 2 ALL CONFIRMED (Chromium 159 + Firefox 155, chart widths 280-900,
   viewports 320-1600, 11 fonts, 11-16 px; every printed value identical to the committed page). Artifact 11e28927
   files/index.html v7. Not checkable here: the real font, the artifact runtime, Safari.
+- 31 Dec 05:35 UTC ROUND LSD: tester PASS on bundle 7bb3424e (check/install, job path in submission order, second run
+  writes nothing, bsub lines byte-identical and parsed by bash, guards against 72 h and memory), but F1 IMPORTANT: the
+  memory guard counted glibc-retained free memory (rss0 0.29 -> 1.09 -> 1.54 GB at equal peaks) -> larger C4/C3 samples
+  could be skipped for nothing. Fixer: malloc_trim(0) before rss0 (flat 0.29/0.43/0.42 GB), mem_inc_GB stored, retry =
+  rss0 now + increment; go.sh status BUDGET=/SKIPPED=; lsd_setup check exit 1 on STOP; figure labels; guide notes (submit
+  the 4 lines in one sitting; lsd[37-48] PEND > 3 h -> send bjobs -l). Bundle b444c3c02a85b25c9ec507c307bdf67d (23,935 B),
+  round_lsd fd66ece9, plan 6b896dbc unchanged, go.sh e629ec2c. Verifier running (05:35 UTC).
