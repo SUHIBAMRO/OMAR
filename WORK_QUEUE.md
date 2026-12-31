@@ -131,6 +131,25 @@ Rules for the research:
    lsd[2-12,14-24,26-36]=4102097, lsd[37-48]=4102098 (C4, 96 GB), lsds[1-9]=4102099 (BatchGPU, waits for lsdf).
    Next: Omar runs `bash ~/go.sh status` (first look ~30 min after the start; if lsd[37-48] PENDs > 3 h, bjobs -l);
    when finished: fetch (go.sh lsd), score, figures. The bsub -x slow-down test is NOT part of LSD (own round later).
+## Open items, all prepared now (Omar, 31 Dec 10:30 local: "the things we haven't done, let's do them, prepare them all")
+Internal (Claude does them, each through the review team): items 7 and 8 below, then
+9. `[auto]` **Billions of unknowns: feasibility note.** From the measured memory and time per unknown of the LS pilot,
+   extrapolate to 10^7, 10^8 and 10^9 unknowns; say what one node, the queue limits and the cluster allow; list the missing
+   capabilities (distributed mesh, assembly, AMG, I/O over many nodes) WITHOUT implementing them (Professor Rabczuk's
+   instruction of 27 Nov: the agent decides feasibility and lists missing capabilities). Draft for the email and the report.
+10. `[auto]` **Phase 0c (task #3): 3D operators on the LSD data.** Design + pre-registration DRAFT (architectures that
+   scale to 10^5-10^6 nodes, memory per sample, training cost, break-even against the measured FEM cost, acceptance
+   criteria). Omar approves before anything runs; training waits for the LSD data.
+11. `[auto]` **Data release package.** Manifest of the paper's data and code (paths, sizes, md5), README with the
+   reproduction commands, ready for the repository and licence Professor Rabczuk chooses.
+Cluster (prepared here; Omar's OK before any bsub):
+12. **Read-only: memory of the cluster nodes** (lshosts), to know whether the references of C4, C5, C6 can be completed.
+13. **Reference completion round for C5 and C6 (and C4 against its exact solution)** on large-memory nodes; prepared
+   after item 12's output, pre-registered, tested end to end locally at small scale.
+14. **CPU slow-down test round**: whole-node jobs (bsub -x) against shared nodes, pre-registered, small.
+Omar only: send the email; licence and repository; author list; try "In words" once (a sample question is in
+INTERFACES.md).
+
 7. `[auto]` **Email draft of 30 Dec: one outdated sentence.** Point 7 says the large 3D data set "will be pre-registered
    before it is generated"; since 31 Dec 09:14 UTC it is pre-registered (lsd_preregistration.json, frozen 02:26 UTC) and
    running. Update the draft only (Omar sends), re-run check_email_numbers.py. Also say plainly, with the measured memory per
