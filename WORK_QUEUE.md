@@ -120,10 +120,10 @@ Rules for the research:
    Blocked by: none.
 5. `[auto]` **Large-study pre-registration draft.** Covers the full LS ladder after the pilot: sizes, limits, the
    test of the early CPU slow-down (cause unknown; whole-node jobs, `bsub -x`, as one proposal to test), and acceptance criteria written before any data.
-   Size every level with its measured WALL-CLOCK time (failed load-step attempts included; a choice made after the
-   pilot's score, label it so), not the registered newton_s; both include the early slow-down; T1, C2, C3 have references; C4 needs about 397 GB at level 48, C5 232 GB at level 48, C6 180 GB at level 64.
+   (Superseded 31 Dec by the frozen LSD plan, post_hoc_labels: time per sample = setup + Newton of the successful
+   attempt, failed attempts NOT included, guard 3x, then LSD's own wall times; the earlier wall-clock idea was not used.) both include the early slow-down; T1, C2, C3 have references; C4 needs about 397 GB at level 48, C5 232 GB at level 48, C6 180 GB at level 64.
    Blocked by: none (pilot scored 30 Dec).
-   RUNNING (was READY 31 Dec 06:05 UTC; Omar: "arrange the millions topic so we run it in the morning"): round LSD (round_lsd.py,
+   SUBMITTED 31 Dec 09:14 UTC, running not yet confirmed by go.sh status (was READY 31 Dec 06:05 UTC; Omar: "arrange the millions topic so we run it in the morning"): round LSD (round_lsd.py,
    lsd_preregistration.json frozen 02:26 UTC, round_lsd_figures.py, lsd_job.sh, lsds_job.sh, go.sh lsd, transfer/LSD_DATA.md,
    bundle transfer/lsd.tar.gz b444c3c02a85b25c9ec507c307bdf67d). Reviewer -> fixer -> tester (F1 memory guard) -> fixer ->
    verifier ALL CONFIRMED. SUBMITTED 31 Dec 09:14 UTC (Omar, 10:14 local): check OK, install OK (precheck AMG vs PARDISO
@@ -150,11 +150,12 @@ Cluster (prepared here; Omar's OK before any bsub):
 Omar only: send the email; licence and repository; author list; try "In words" once (a sample question is in
 INTERFACES.md).
 
-7. `[auto]` **Email draft of 30 Dec: one outdated sentence.** Point 7 says the large 3D data set "will be pre-registered
-   before it is generated"; since 31 Dec 09:14 UTC it is pre-registered (lsd_preregistration.json, frozen 02:26 UTC) and
-   running. Update the draft only (Omar sends), re-run check_email_numbers.py. Also say plainly, with the measured memory per
-   unknown (17.3-19.7 kB), why billions of unknowns need distributed multi-node solvers that the platform does not have.
-8. `[auto]` **audit_numbers.py exit code.** It exits 0 when a check fails (tester note of 30 Dec, still open). Make it
+7. DONE 31 Dec (commit below, ALL CONFIRMED). `[auto]` **Email draft of 30 Dec: one outdated sentence.** Point 7 says the large 3D data set "will be pre-registered
+   before it is generated"; it was pre-registered (lsd_preregistration.json, frozen 31 Dec 02:26 UTC) and submitted at
+   09:14 UTC. Update the draft only (Omar sends), re-run check_email_numbers.py. The billions statement (memory per unknown
+   17.3-19.7 kB, distributed multi-node solvers missing) is moved to item 9 on purpose: it goes into the report first, so
+   the email can quote checked numbers.
+8. DONE 31 Dec (same commit, ALL CONFIRMED). `[auto]` **audit_numbers.py exit code.** It exits 0 when a check fails (tester note of 30 Dec, still open). Make it
    exit 1 on any failed check; prove the report is unchanged when all checks pass.
 6. DONE 30 Dec: LS pilot fetched, scored (8 of 10), figures, paper, report (rev 368, PDF 80 pages), email draft and
    dashboard LS section (page version 6). See PROJECT_STATUS.

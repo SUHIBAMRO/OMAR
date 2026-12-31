@@ -2,7 +2,8 @@
 
 Every result number in main.tex gets a check: the number is recomputed from the stored result files and the
 exact text that the paper must contain is built from it. A check passes only if that text occurs in main.tex.
-Output: audit_numbers.json (all checks) and a printed list of failures.
+Output: audit_numbers.json (all checks) and a printed line per check (OK or FAIL) with the count of passing checks.
+Exit code 0 when every check passes, 1 when any check fails (31 Dec; before, it was always 0).
 
     python audit_numbers.py
 """
@@ -1591,3 +1592,5 @@ if __name__ == "__main__":
     for c in CHECKS:
         print("OK  " if c["ok"] else "FAIL", c["id"], "|", c["expected_text"][:110], "|", c["note"][:120])
     print(f"\n{len(CHECKS) - len(bad)} of {len(CHECKS)} checks pass")
+    # a failed check must stop a script or job that runs this audit (exit 1); all passing: exit 0, as before
+    raise SystemExit(1 if bad else 0)

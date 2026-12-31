@@ -28842,7 +28842,7 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   - Verifier round 3 (on commit 77384c5b): labels, figures (reproducible, 0 contacts at 600 dpi, smallest gap 2.9 pt),
     failed-solve labels, titles, email 93/93 and its new claims all CONFIRMED; one wording point in WORK_QUEUE item 5
     (C6's 180 GB is for level 64, not 48) fixed with the verifier's own wording -> ALL CONFIRMED.
-    Tester's non-blocking notes still open: audit_numbers exits 0 on a failed check; concl.numbers matches numbers as
+    Tester's non-blocking notes still open: audit_numbers exits 0 on a failed check [CLOSED 31 Dec: exits 1 now]; concl.numbers matches numbers as
     substrings ("76" in "1,176"); levels 4-64, 1e-4, 10^5 and N^1.3 in sec:res-ls not pinned to the prereg;
     check_email_numbers matches tokens without context. Then item 5.
 - 31 Dec 00:40-01:30 UTC ROUND LSD (LS phase 2, data at the verified level) PREPARED for Omar's morning run (Omar: "arrange
@@ -28951,3 +28951,14 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   interface_tests 4 of 4, 29 mutants caught (1 equivalent). Artifact 'Ask the agent' UPDATED to 1798708716-66fa
   (index.html only, sha256 9ffd8af8 = local; agent_core.js, corner_table.json, memory.json unchanged). WIP patch moved
   to the scratchpad. Optional hardening noted by the verifier (not S3): no decide_level error message is pinned exactly.
+- 31 Dec 10:55 UTC AUDIT EXIT CODE + EMAIL POINT 7 COMMITTED (WORK_QUEUE items 7, 8; Omar: "the things we haven't done,
+  prepare them all"). paper/platform_paper/audit_numbers.py: exit 1 on any failed check (stdout and audit_numbers.json
+  unchanged; 373 of 373 pass, exit 0). Email draft (NOT SENT): point 7's last sentence replaced: LSD's bodies, levels and
+  size chosen after the pilot's score (labelled), pre-registered before any data, submitted after the attached report;
+  header note says the 30 Dec report still describes the earlier plan; 93/93 numbers, no number added. Review team:
+  reviewer 2 important (false wall-clock clause; post-hoc choices shown as registered) + 4 minor + 2 nits -> fixed ->
+  tester PASS (36 of 36 fact checks; 2 wording notes applied) -> verifier ALL CONFIRMED. WORK_QUEUE item 5 wall-clock
+  line marked superseded, "RUNNING" -> "SUBMITTED". In review (not committed): scale_feasibility (billions estimate,
+  item 9), release inventory refresh + release_pack_all_job.sh (item 11), drafts transfer/LS_PHASE3_OPERATORS_DESIGN.md
+  and SLOWDOWN_TEST_DESIGN.md (items 10, 14). Omar sent a ChatGPT review of the paper; checked point by point against
+  main.tex, answer and update list given, waiting for his choice before any paper change.
