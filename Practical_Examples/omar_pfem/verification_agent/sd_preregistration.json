@@ -54,6 +54,12 @@
    "utc": "2026-12-31T15:59:36Z",
    "before_any_hypothesis_result": true,
    "text": "AMENDMENT 3 (measurement detail): the coarse solver's first and second call are timed inside the real first solve (a wrapper around pyamg's coarse solver that records the time of every call), instead of in a separate fresh hierarchy with a random right-hand side; the first call is the same computation (it builds the dense pinv or the splu factors), and a second dense pinv per level (up to about 40 min at a 14,000-unknown coarsest level) is saved. The two hierarchies (default and splu) must have identical level sizes, else STOP."
+  },
+  {
+   "utc": "2026-12-31T16:00:28Z",
+   "before_any_hypothesis_result": true,
+   "seen": "test runs in an isolated copy: T1 L4 computed (local level 4, same unknowns as the pilot); C5 pilot level 6 (39,756 unknowns) stopped at the size guard: integer local levels 6 and 7 give 33,426 and about 53,000 (steps of (7/6)^3 = 1.6 at small levels).",
+   "text": "AMENDMENT 4: the matched local level may be fractional (general3d meshes with h = a / n, so any n > 0 is valid). n' = n f^(1/3) (2 decimals), then one correction n'' = n' (pilot unknowns / local unknowns at n')^(1/3); the one of the two closer to the pilot's unknowns is used. A body whose level-4 ratio f is within 1% of 1 (T1, a geometry3d body whose layer count needs an integer n) keeps n' = n. The size guard (0.85-1.15) stays."
   }
  ]
 }
