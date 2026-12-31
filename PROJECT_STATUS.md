@@ -28937,3 +28937,7 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   48 data + 9 spot elements, disk free 20585 GB, job scripts fa05422b / 0b2d86d0, the 4 printed bsub lines identical to
   the guide by diff). Submitted as one && command built from the guide's lines: lsdf[1,13,25] 4102096, lsd[2-12,14-24,
   26-36] 4102097, lsd[37-48] 4102098 (Batch72), lsds[1-9] 4102099 (BatchGPU, -w ended(lsdf)).
+- 31 Dec 09:16 UTC Loop interval changed to every hour (Omar: "make the automatic work every hour"). New reminder
+  trig_01SSf4PcSLNY6Fmm5H7RqrSk "Continuous work loop, every hour" fires 10:17 UTC (send_later, 60 min, message updated
+  for LSD running); the 10-minute one (trig_01LZF1oK8hXuuPVgz2Qin5dB) deleted after the new one was accepted.
+  AUTOPILOT.md updated (every hour, re-arm in 60 minutes).

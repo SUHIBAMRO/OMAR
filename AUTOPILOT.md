@@ -71,8 +71,9 @@ Do the item. Then, for every change, run the four agents in `.claude/agents/`, i
 Omar's request, in his words: "keep going without asking me, keep developing and fixing around the clock, all the
 time, without stopping."
 
-A reminder held outside the container (send_later) wakes the working session every 10 minutes. It runs until Omar says
-stop, and at most until 29 Jan 2027.
+A reminder held outside the container (send_later) wakes the working session every hour (Omar, 31 Dec 2026, 10:16
+local time: "make the automatic work every hour"; it was every 10 minutes before). It runs until Omar says stop, and at
+most until 29 Jan 2027.
 
 Each wake does the following:
 
@@ -89,6 +90,6 @@ Each wake does the following:
    Then update the artifacts, tick the item, add to PROJECT_STATUS.md, and push.
 4. Report to Omar in one or two lines of simple Arabic. Do not ask him anything that the rules above let Claude decide.
 5. Keep exactly one pending reminder: cancel any other one first with delete_trigger. Then arm the next one with
-   send_later, in 10 minutes, with the same message.
+   send_later, in 60 minutes, with the same message.
 
 Section 4 above, "Never, in an autopilot run", applies here unchanged.
