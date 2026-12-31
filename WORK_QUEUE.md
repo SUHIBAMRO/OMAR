@@ -131,6 +131,9 @@ Rules for the research:
    lsd[2-12,14-24,26-36]=4102097, lsd[37-48]=4102098 (C4, 96 GB), lsds[1-9]=4102099 (BatchGPU, waits for lsdf).
    Next: Omar runs `bash ~/go.sh status` (first look ~30 min after the start; if lsd[37-48] PENDs > 3 h, bjobs -l);
    when finished: fetch (go.sh lsd), score, figures. The bsub -x slow-down test is NOT part of LSD (own round later).
+**Hourly loop STOPPED 31 Dec 10:58 UTC (Omar: "stop the hourly program for now, it is not its time; we will start it
+again later"). No pending reminder. Work continues only in interactive turns until Omar restarts it.**
+
 ## PROGRAM: everything that is still missing, in full detail (Omar, 31 Dec: "we agreed to do everything missing now...
 in full detail even if it takes long; and millions to billions, organised and grand")
 Order (each step through the review team; every bsub needs Omar's OK; nothing sent to anyone):
