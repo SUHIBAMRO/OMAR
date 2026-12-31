@@ -137,16 +137,21 @@ Internal (Claude does them, each through the review team): items 7 and 8 below, 
    extrapolate to 10^7, 10^8 and 10^9 unknowns; say what one node, the queue limits and the cluster allow; list the missing
    capabilities (distributed mesh, assembly, AMG, I/O over many nodes) WITHOUT implementing them (Professor Rabczuk's
    instruction of 27 Nov: the agent decides feasibility and lists missing capabilities). Draft for the email and the report.
+   STATUS 31 Dec 10:50 UTC: scale_feasibility.py + figure; reviewer 5 important / 9 minor -> reworked (per-queue limits,
+   GPU queue MEMLIMIT, solve time with setup and failed attempts, post-hoc label, verification in the verdict) -> tester running.
 10. `[auto]` **Phase 0c (task #3): 3D operators on the LSD data.** Design + pre-registration DRAFT (architectures that
    scale to 10^5-10^6 nodes, memory per sample, training cost, break-even against the measured FEM cost, acceptance
    criteria). Omar approves before anything runs; training waits for the LSD data.
+   STATUS: draft transfer/LS_PHASE3_OPERATORS_DESIGN.md, reviewer running.
 11. `[auto]` **Data release package.** Manifest of the paper's data and code (paths, sizes, md5), README with the
    reproduction commands, ready for the repository and licence Professor Rabczuk chooses.
+   STATUS: inventory refreshed (97 pre-registrations, 86 scores), M2 command corrected, release_pack_all_job.sh; reviewer running.
 Cluster (prepared here; Omar's OK before any bsub):
 12. **Read-only: memory of the cluster nodes** (lshosts), to know whether the references of C4, C5, C6 can be completed.
 13. **Reference completion round for C5 and C6 (and C4 against its exact solution)** on large-memory nodes; prepared
    after item 12's output, pre-registered, tested end to end locally at small scale.
 14. **CPU slow-down test round**: whole-node jobs (bsub -x) against shared nodes, pre-registered, small.
+   STATUS: draft transfer/SLOWDOWN_TEST_DESIGN.md, reviewer running.
 Omar only: send the email; licence and repository; author list; try "In words" once (a sample question is in
 INTERFACES.md).
 
@@ -162,6 +167,18 @@ INTERFACES.md).
 
 ## Needs Omar
 
+- **Paper revision after the ChatGPT review (Omar, 31 Dec: "give me a list of updates before you do anything").** Each
+  point checked against main.tex; list given in the chat, NOTHING changed yet. Groups: (A) text fixes: break-even as an
+  upper bound for 163 of 200 classes in abstract, conclusions and email; "error certificate" -> a-posteriori error
+  estimate (Professor Rabczuk, 27 Nov: "Certified means guaranteed bounds"); 168 = 128 DeepONet + 40 Transolver-FiLM;
+  intro contribution 1 (training data for 910 classes); soften the 817-class sentence; 1.4% dangerous misses in the
+  abstract and Table 2; cost-regret trade-off 1.21 vs 1.08; limits of the repair (J>0 at quadrature points, local,
+  other hardware), of conformal risk control (within-class dependence) and of the warm-start cause (inference);
+  Table 1 note (593,729 stored); define "numerically verified" with its limits; scope (compressible neo-Hookean);
+  Algorithm 1; Figure 53. (B) email points 2 and 5. (C) local analyses: agent ablation, break-even on the 37 matched
+  classes, train/test similarity. (D) cluster: levels > 8 for some of the 163 classes, stress convergence, 3D operators,
+  slow-down test. (E) Omar/Professor: length (35-45 pages + appendix), title, declarations, abstract (466 words; check
+  the journal's limit). Waiting for Omar's choice.
 - Data repository and licence for the paper's data and code.
 - The author list.
 - When to send the email to Professor Rabczuk (draft ready with the LS results: verification_workflow/2026-12-30_email_update_DRAFT.txt, report PDF of 30 Dec, 80 pages).
