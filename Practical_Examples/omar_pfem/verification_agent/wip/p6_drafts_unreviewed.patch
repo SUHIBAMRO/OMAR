@@ -1,9 +1,9 @@
 diff --git a/paper/platform_paper/P6_DRAFTS.md b/paper/platform_paper/P6_DRAFTS.md
 new file mode 100644
-index 00000000..22c30d9a
+index 00000000..8348014a
 --- /dev/null
 +++ b/paper/platform_paper/P6_DRAFTS.md
-@@ -0,0 +1,125 @@
+@@ -0,0 +1,126 @@
 +# P6 drafts for the platform paper (31 Dec 2026): for Omar and Professor Rabczuk to choose
 +
 +Status: DRAFTS. Nothing here is in main.tex yet. Every number below is copied from the audited main.tex
@@ -107,8 +107,9 @@ index 00000000..22c30d9a
 +
 +main.tex now has a paragraph "Our earlier study" (introduction) citing the Computers & Structures paper
 +(CAS-D-26-02380, revision submitted 16 Dec 2026). Cover-letter sentence (draft): "This paper is not a version of our
-+earlier study: that study compared one GPU-native finite-element solver with neural operators on a fixed set of
-+problems at matched accuracy and hardware; the present paper builds an autonomous agent and a platform of thousands of
++earlier study: that study compared a physics-informed Transolver with three GPU-native finite-element solvers on
++three fixed benchmarks (two in 2D, a 3D rubber bushing) at matched accuracy, on the same GPU and with training
++included, and found a cost advantage only on the bushing; the present paper builds an autonomous agent and a platform of thousands of
 +generated, verified problem classes, and adds pre-registered rounds on the agent's decisions, data scaling, repair of
 +inverted predictions, error estimation and 3D references."
 +
