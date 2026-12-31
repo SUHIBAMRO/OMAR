@@ -1,0 +1,70 @@
+{
+ "round": "XR",
+ "title": "Analyses after the external review of the platform paper (31 Dec 2026): ablation of the agent's level rule, break-even on the classes where it is not a bound, similarity of the classes the memory decides for to the classes it holds, and the conformal bound by class family. All from stored data; no new solve.",
+ "frozen_utc": "2026-12-31T11:20:47Z",
+ "label": "POST HOC with respect to rounds NB and CF (their results are known); the analyses below and their predictions are fixed here before any of them is computed.",
+ "protocol": {
+  "decisions": "Round NB's 48,984 decisions (4,082 new classes X1157-X6156 with a verified reference, 4 QoIs x 3 targets), same order, held classes and calibration classes as round CF (knowledge.experiment_m2 with first_new=1157). NB miss = a coarse level whose actual mean error exceeds the target, or '>8' while a level up to 8 meets it; accuracy miss = the first kind only; regret as in round NB.",
+  "consistency": "The full rule must reproduce all 48,984 stored improved picks and oracles of knowledge_experiment_nb.json; otherwise STOP and nothing is scored.",
+  "XR1_variants": {
+   "full": "knowledge.choose_level_v2: 3 nearest held classes, bias b = median log(actual/predicted) over the leave-one-out calibration, safety exp(min(spread, ln 3)).",
+   "no_safety": "bias kept, safety 1.",
+   "no_bias": "bias 0, safety kept.",
+   "raw": "bias 0, safety 1.",
+   "k1, k5, k10": "1, 5 or 10 nearest held classes, calibration recomputed with the same k.",
+   "random3": "3 held classes drawn uniformly without replacement (numpy default_rng(1000 + position of the new class)) for the new class and for every calibration class (itself excluded); calibration recomputed with these draws.",
+   "global": "the geometric mean over all held classes (itself excluded) instead of the nearest; calibration recomputed."
+  },
+  "XR2": "nb_score.json, Transolver-FiLM, rel_L2, break_even_batch1 (complete costs, one query at a time): classes with upper_bound false ('matched') against upper_bound true ('bounded'), for 1,000 samples (and 100, descriptive).",
+  "XR3": "for each new class at its decision time: the standardised feature distance (as knowledge._nearest) to the nearest held class; descriptive: share at distance 0 and the distance distribution.",
+  "XR4": "families of the grammar: (load, number of holes, notch shape or none) from generated_classes.json, 16 families among the 4,082 classes; round CF's stored picks (cf_result.json) at alpha 0.10 and 0.05; class-clustered bootstrap: 2,000 replicates resampling the 4,082 classes with replacement, numpy default_rng(0)."
+ },
+ "seen_before_freezing": "Round NB and CF results: NB miss 4.92% (improved), 59.3% (original), 53.8% (level 8); accuracy miss 1.37% (improved), 8.88% and 4.61% (conformal 0.10, 0.05); regret 1.21 (improved) and 1.08 (original); break-even medians over all 200 classes 94,764 (100 samples) and 909,293 (1,000), 163 of 200 bounded at 1,000; the cost ratio 10.0. Structure only (no outcome): 16 families with 4-1,013 classes; 1,171 distinct feature vectors among the 4,082 new classes. No ablation variant, no per-family rate, no matched-class break-even and no distance-miss relation was computed.",
+ "hypotheses": {
+  "XR1a": {
+   "statement": "Without the safety factor (no_safety) the accuracy-miss rate is at least twice the full rule's.",
+   "prediction": true,
+   "p": 0.8
+  },
+  "XR1b": {
+   "statement": "Without the bias correction (no_bias) the NB miss rate differs from the full rule's by more than 1 percentage point.",
+   "prediction": true,
+   "p": 0.6
+  },
+  "XR1c": {
+   "statement": "random3 is worse than full by more than 10% (relative) in the NB miss rate or in the mean regret.",
+   "prediction": true,
+   "p": 0.7
+  },
+  "XR1d": {
+   "statement": "global is worse than full by more than 10% (relative) in the NB miss rate or in the mean regret.",
+   "prediction": true,
+   "p": 0.75
+  },
+  "XR1e": {
+   "statement": "The NB miss rate with k = 3 is at most 1 percentage point above the lowest of k = 1, 5, 10.",
+   "prediction": true,
+   "p": 0.6
+  },
+  "XR2a": {
+   "statement": "With 1,000 samples, the median break-even of the matched classes is higher than that of the bounded classes.",
+   "prediction": true,
+   "p": 0.65
+  },
+  "XR3a": {
+   "statement": "The improved rule's NB miss rate is higher on the classes with no held class at distance 0 than on the classes with one.",
+   "prediction": true,
+   "p": 0.65
+  },
+  "XR4a": {
+   "statement": "At alpha 0.10 the 95th percentile of the class-clustered bootstrap of the accuracy-miss rate is at most 10%.",
+   "prediction": true,
+   "p": 0.8
+  },
+  "XR4b": {
+   "statement": "At alpha 0.10 the accuracy-miss rate is at most 12% in every family with at least 50 classes.",
+   "prediction": false,
+   "p": 0.55
+  }
+ }
+}
