@@ -113,10 +113,11 @@ Rules for the research:
    Size every level with its measured WALL-CLOCK time (failed load-step attempts included; a choice made after the
    pilot's score, label it so), not the registered newton_s; both include the early slow-down; T1, C2, C3 have references; C4 needs about 397 GB at level 48, C5 232 GB at level 48, C6 180 GB at level 64.
    Blocked by: none (pilot scored 30 Dec).
-   IN PROGRESS 31 Dec (Omar: "arrange the millions topic so we run it in the morning"): round LSD written (round_lsd.py,
-   lsd_preregistration.json, round_lsd_figures.py, lsd_job.sh, lsds_job.sh, go.sh lsd, transfer/LSD_DATA.md, bundle
-   transfer/lsd.tar.gz). Reviewer done (no blockers, 5 important + 12 minor); fixer running; then tester, verifier,
-   bundle rebuild, md5s in LSD_DATA.md, send to Omar. The bsub -x slow-down test is NOT part of LSD (own round later).
+   READY 31 Dec 06:05 UTC (Omar: "arrange the millions topic so we run it in the morning"): round LSD (round_lsd.py,
+   lsd_preregistration.json frozen 02:26 UTC, round_lsd_figures.py, lsd_job.sh, lsds_job.sh, go.sh lsd, transfer/LSD_DATA.md,
+   bundle transfer/lsd.tar.gz b444c3c02a85b25c9ec507c307bdf67d). Reviewer -> fixer -> tester (F1 memory guard) -> fixer ->
+   verifier ALL CONFIRMED. Sent to Omar; waiting for: upload, md5, check output, then his OK for install and the 4 bsub
+   lines. Then: fetch (go.sh lsd), score, figures. The bsub -x slow-down test is NOT part of LSD (own round later).
 6. DONE 30 Dec: LS pilot fetched, scored (8 of 10), figures, paper, report (rev 368, PDF 80 pages), email draft and
    dashboard LS section (page version 6). See PROJECT_STATUS.
 

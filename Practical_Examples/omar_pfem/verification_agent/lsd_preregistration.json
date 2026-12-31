@@ -1,0 +1,246 @@
+{
+ "round": "LSD",
+ "title": "Round LS phase 2: training and test data at the verified mesh level (3D, P2 tetrahedra)",
+ "frozen_utc": "2026-12-31 02:26 UTC",
+ "status": "frozen before any LSD data exist; the pilot (round LS) is finished and scored (ls_pilot_score.json); revised after the review team's findings (31 Dec), still before any data",
+ "levels": {
+  "T1_plate_hole_tension": 32,
+  "C2_cube_spherical_cavity": 12,
+  "C3_twisted_cuboid": 32,
+  "C4_hollow_sphere_pressure": 24
+ },
+ "splits": [
+  [
+   "test",
+   20,
+   2
+  ],
+  [
+   "train",
+   100,
+   1
+  ]
+ ],
+ "splits_note": "no_zoo3d.sample_params(body, n, seed), Latin hypercube; identical to round Z3's sets (no_zoo3d.data: test n=20 seed 2, train n=100 seed 1), so every LSD label can be compared with the coarse Z3 label of the same parameters",
+ "chunk": 10,
+ "array": "data index 1..48: body = levels order [(i-1)//12], chunk (i-1)%12 of the 120 samples (test 0-19 first, then train 0-99); spot index 1..9: (T1, C2, C3) x test samples 0, 1, 2",
+ "spot_samples": {
+  "T1_plate_hole_tension": [
+   0,
+   1,
+   2
+  ],
+  "C2_cube_spherical_cavity": [
+   0,
+   1,
+   2
+  ],
+  "C3_twisted_cuboid": [
+   0,
+   1,
+   2
+  ]
+ },
+ "spot_factor": 2,
+ "criterion": 0.0001,
+ "residual_max": 1e-08,
+ "min_ok_fraction": 0.95,
+ "mem_kb_per_unknown": 21.46,
+ "mem_kb_note": "largest peak memory per unknown of the pilot at the chosen levels (T1, C3, C4; C2 at 70,335 unknowns is dominated by the fixed baseline and left out); the guard adds 15 % and the resident memory before the sample",
+ "mem_guard_GB": {
+  "T1_plate_hole_tension": 56,
+  "C2_cube_spherical_cavity": 56,
+  "C3_twisted_cuboid": 56,
+  "C4_hollow_sphere_pressure": 84
+ },
+ "rusage_MB": {
+  "T1_plate_hole_tension": 64000,
+  "C2_cube_spherical_cavity": 64000,
+  "C3_twisted_cuboid": 64000,
+  "C4_hollow_sphere_pressure": 96000,
+  "spot": 200000
+ },
+ "spot_mem_guard_GB": 150,
+ "disk_min_GB": 100,
+ "hours": {
+  "data": 68,
+  "data_wall_limit": "72:00 (Batch72)",
+  "spot": 22,
+  "spot_wall_limit": "24:00 (BatchGPU)"
+ },
+ "pilot": {
+  "T1_plate_hole_tension": {
+   "level": 32,
+   "n_dof": 774873,
+   "elements": 182544,
+   "wall_s": 231.3,
+   "newton_s": 214.5,
+   "setup_s": 16.8,
+   "load_steps": 1,
+   "peak_GB": 16.63,
+   "d_n_2n": 8.281732279191926e-05
+  },
+  "C2_cube_spherical_cavity": {
+   "level": 12,
+   "n_dof": 70335,
+   "elements": 14979,
+   "wall_s": 18.7,
+   "newton_s": 17.2,
+   "setup_s": 1.5,
+   "load_steps": 1,
+   "peak_GB": 3.39,
+   "d_n_2n": 7.170762981254047e-05
+  },
+  "C3_twisted_cuboid": {
+   "level": 32,
+   "n_dof": 1132095,
+   "elements": 231340,
+   "wall_s": 553.0,
+   "newton_s": 521.9,
+   "setup_s": 31.1,
+   "load_steps": 2,
+   "peak_GB": 18.93,
+   "d_n_2n": 5.950047638196119e-05
+  },
+  "C4_hollow_sphere_pressure": {
+   "level": 24,
+   "n_dof": 2309490,
+   "elements": 538314,
+   "wall_s": 779.8,
+   "newton_s": 687.7,
+   "setup_s": 81.2,
+   "load_steps": 1,
+   "peak_GB": 44.05,
+   "exact_rel_L2": 3.1126537062006324e-05,
+   "d_16_32": 0.00011561995964749052
+  }
+ },
+ "pilot_check": {
+  "T1_plate_hole_tension": {
+   "level": 64,
+   "n_dof": 5906940,
+   "wall_s": 3346.9,
+   "peak_GB": 112.86
+  },
+  "C2_cube_spherical_cavity": {
+   "level": 24,
+   "n_dof": 476940,
+   "wall_s": 809.7,
+   "peak_GB": 11.44
+  },
+  "C3_twisted_cuboid": {
+   "level": 64,
+   "n_dof": 6923283,
+   "wall_s": 7493.7,
+   "peak_GB": 116.66
+  }
+ },
+ "size_survey_level6": {
+  "T1_plate_hole_tension": {
+   "corner_level6": 7497,
+   "ratio_min": 0.868,
+   "ratio_max": 1.059,
+   "ratio_mean": 0.936,
+   "spot_ratios_test_0_1_2": [
+    0.93,
+    0.891,
+    0.916
+   ]
+  },
+  "C2_cube_spherical_cavity": {
+   "corner_level6": 11265,
+   "ratio_min": 0.621,
+   "ratio_max": 1.678,
+   "ratio_mean": 1.117,
+   "spot_ratios_test_0_1_2": [
+    1.239,
+    1.106,
+    1.343
+   ]
+  },
+  "C3_twisted_cuboid": {
+   "corner_level6": 18912,
+   "ratio_min": 0.822,
+   "ratio_max": 1.36,
+   "ratio_mean": 1.113,
+   "spot_ratios_test_0_1_2": [
+    1.064,
+    1.106,
+    0.842
+   ]
+  },
+  "C4_hollow_sphere_pressure": {
+   "corner_level6": 46311,
+   "ratio_min": 0.987,
+   "ratio_max": 1.165,
+   "ratio_mean": 1.054,
+   "spot_ratios_test_0_1_2": [
+    1.07,
+    1.107,
+    1.047
+   ]
+  }
+ },
+ "size_survey_note": "local, 31 Dec: unknowns of all 120 samples of each body at level 6 relative to the pilot corner at level 6; the corner is not the largest sample (C2 up to 1.68 x, C3 1.36 x, C4 1.17 x), so memory is predicted from each sample's own unknowns (measured with this container's gmsh 5.0.0, which meshes C2, C3, C4 more coarsely than the cluster's: the ratios are a planning estimate). On the cluster only the memory guard uses the sample's own unknowns (after its setup); the time guard does not: before the first sample of a job it uses 3 x the pilot corner's time, then 1.5 x the slowest finished sample of the job (clock time)",
+ "checks_per_sample": [
+  "vector unknown 3 i + c at P2 node i, element unknowns 3 a + c (numbering of the stored (Nn, 3) field)",
+  "the stored npz read back equals the solution bit for bit (nodes, elements, displacement) and gives the same residual (relative difference <= 1e-12)",
+  "smallest Jacobian > 0 (no inverted element)",
+  "all values finite",
+  "|R(u, 1)| of the stored solution / r_ref <= residual_max, r_ref = max(|b0|, |R(0, 1)| if finite): b0 = ls_solver.predictor_rhs(D, 0, 0, 1), the linearised full-load right-hand side, the first-order residual size that the Newton criterion (ls_solver.newton_amg) uses as |R0|; R(0, 1) = residual at zero free displacement. Each row stores residual, residual_ref, residual_ref_kind (b0 or R0) and residual_ratio; the check fails if r_ref is not finite or not > 0. C3 (R(0, 1) not finite: the imposed twist inverts the elements next to the twisted face at zero displacement) now has a real residual check, against |b0|",
+  "C4: error against the exact solution computed"
+ ],
+ "acceptance": {
+  "LSD1": "per body: at least ceil(0.95 x 120) = 114 samples ok (all checks pass). FAIL if fewer can still be reached (ok + missing + memory-skipped < 114: a memory-skipped sample is not final, it can be solved with a higher limit); INCOMPLETE otherwise",
+  "LSD2": "C4: every ok sample has relative L2 error against the exact solution <= 1e-4; PASS needs all 120 stored and none memory-skipped",
+  "LSD3": "T1, C2, C3: d(n, 2n) <= 1e-4 for each of the three spot samples (test 0, 1, 2)",
+  "verdict": "a body's data are 'verified labels' only if LSD1 and (C4: LSD2; T1, C2, C3: LSD3) pass; 'not verified' if one fails (its data are then reported with the measured discrepancy, never re-labelled; another level needs a new, labelled amendment); else 'incomplete'",
+  "descriptive": "time, memory, load steps, Krylov rate, host of every sample (no pass/fail): the CPU slow-down seen in the pilot is examined exploratively"
+ },
+ "post_hoc_labels": [
+  "Chosen AFTER the pilot's score (30 Dec): the bodies, the levels and the sizes of this round. The pilot pre-registered how the reference level is found (the coarse level of the first pair with d(n, 2n) <= 1e-4); T1 32, C2 12 and C3 32 are that level.",
+  "C4 at level 24 is a choice made after seeing results: the pilot's d criterion was not met up to level 32 (d(16, 32) = 1.156e-04 > 1e-4), but the pilot also measured the error against C4's exact solution (pre-registered as a measurement, not as a criterion), 3.113e-05 at level 24 <= 1e-4. This round uses the exact error as C4's verification, for every sample.",
+  "C5 and C6 are left out: no affordable level met the criterion in the pilot (C5 d(16, 32) = 6.11e-4, C6 d(24, 48) = 3.67e-4), so their labels would not be verified. A later round needs the large-memory levels (WORK_QUEUE item 5).",
+  "20 test samples instead of the plan's example of 25 (LS_PLAN phase 2: 100-250 training, 25 test): identity with round Z3's parameter sets was preferred.",
+  "Time per sample is planned from the pilot's time of the level: setup + Newton of the successful load-step attempt (+ the exact error for C4). Failed load-step attempts are NOT included (round_ls._cpu_solve restarts its timer for every attempt): C3 level 32 counts 553.0 s = 31.1 s setup + 521.9 s Newton (2 load steps), while the level took 1011.1 s of clock time, of which 372.5 s were its two mesh comparisons and 85.6 s the failed 1-load-step attempt and the files. The guard takes 3 x this time before the first sample of a job; after that it uses LSD's own times (wall_s of every row): clock times of the whole sample, setup, every load-step attempt (failed ones included), checks, files and C4's exact error, 1.5 x the slowest finished sample of the job. This sizing rule was chosen after the score.",
+  "Spot checks on test samples 0, 1, 2 (the first three of a random Latin hypercube order, fixed before any data), not on samples chosen by their results."
+ ],
+ "not_in_this_round": [
+  "neural-operator training (LS phase 3, needs the scalable operators of phase 0c)",
+  "GPU solves (cuDSS ran out of memory at these levels for T1, C3 and C4 in the pilot)",
+  "C5, C6",
+  "the whole-node (bsub -x) test of the pilot's CPU slow-down (WORK_QUEUE item 5); host names and Krylov rates are recorded only as exploratory descriptions"
+ ],
+ "mesh_identity_level4": {
+  "T1_plate_hole_tension": {
+   "n_dof": 3015,
+   "checksum": "c06796da73e71d83-3015",
+   "host": "makalu90.rz.tu-ilmenau.de"
+  },
+  "C2_cube_spherical_cavity": {
+   "n_dof": 5316,
+   "checksum": "b8e64c5218525d74-5316",
+   "host": "makalu91.rz.tu-ilmenau.de"
+  },
+  "C3_twisted_cuboid": {
+   "n_dof": 7098,
+   "checksum": "697d6f916b700f6c-7098",
+   "host": "makalu84.rz.tu-ilmenau.de"
+  },
+  "C4_hollow_sphere_pressure": {
+   "n_dof": 20364,
+   "checksum": "747976b4c2ea5430-20364",
+   "host": "makalu92.rz.tu-ilmenau.de"
+  }
+ },
+ "mesh_identity_note": "precheck meshes each body's corner at level 4 and prints whether the unknowns (and node checksum) equal the pilot's; recorded, not a stop: the levels were verified for the mesh size. A spot check re-verifies the stored label's own mesh only when it read level n from the data file (level_n_from = 'data file': the data row is ok and has the same mesh checksum); a spot job that solved level n itself (data row not there yet, or another checksum) verifies its own level-n mesh. The score reports for every spot check level_n_from and label_verified (the stored data row is ok and its mesh checksum equals the spot's level-n checksum). The spot jobs are submitted with -w \"ended(lsdf)\", lsdf = the first chunks of T1, C2, C3 (data 1, 13, 25, which hold test samples 0-9), so they normally read the data file. Each sample row records its gmsh version (the pilot's environment had gmsh 4.13.1; this container's gmsh 5.0.0 meshes C2, C3, C4 with 4-15 % fewer unknowns at levels 4 and 6)",
+ "function_source_md5": {
+  "no_zoo.boundary_flags": "042246f84a9c0a9eb82ad2ffd1fd54f1",
+  "no_zoo3d.node_flags": "bd0927df6134babd5f2fc4a3314b9077",
+  "no_zoo3d.boundary_flags3d": "ae82195f32aa15d8ac94693568e8366c",
+  "general3d.General3D.facet_sets": "92a9b02ea459339e90ab90bee0251071"
+ },
+ "function_source_note": "md5 of inspect.getsource of the functions that make the stored boundary flags (no_zoo3d.node_flags: T1 through boundary_flags3d and no_zoo.boundary_flags, the others through general3d.General3D.facet_sets). no_zoo.py is not in the bundle's DEPS.md5 (the cluster's copy may differ elsewhere from the repository's); the precheck of every job compares these functions and stops if one differs",
+ "amendments_note": "post-hoc changes after the freeze go, labelled, into lsd_amendments.json (same folder, not part of this file's md5; a JSON list of {\"utc\", \"label\", \"text\"}), never into this frozen plan; the score prints every amendment and copies the list into lsd_score.json under \"amendments\"",
+ "submission": "four bsub lines (round_lsd map prints them): lsdf[1,13,25] (64000 MB), lsd[2-12,14-24,26-36] (64000 MB), lsd[37-48] (96000 MB), lsds[1-9] -w \"ended(lsdf)\" (BatchGPU, 200000 MB); a chunk stopped by the time budget is resubmitted alone with the single-index line the job prints"
+}

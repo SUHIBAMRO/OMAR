@@ -28885,3 +28885,15 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   rss0 now + increment; go.sh status BUDGET=/SKIPPED=; lsd_setup check exit 1 on STOP; figure labels; guide notes (submit
   the 4 lines in one sitting; lsd[37-48] PEND > 3 h -> send bjobs -l). Bundle b444c3c02a85b25c9ec507c307bdf67d (23,935 B),
   round_lsd fd66ece9, plan 6b896dbc unchanged, go.sh e629ec2c. Verifier running (05:35 UTC).
+- 31 Dec 06:05 UTC ROUND LSD READY FOR THE CLUSTER. Verifier: bundle b444c3c0, code, job scripts, plan and score
+  CONFIRMED (every plan number recomputed from the pilot files, BAD: []; function-source md5s recomputed under gmsh 4.13.1;
+  C3 residual reference b0 run at L4/L8, perturbation 1e-7 caught; bsub lines cover 1..48 once, 96000 MB only 37-48;
+  step 1 check from a fresh fake home equals the guide; own job-path run: rows carry malloc_trim, mem_inc_GB,
+  residual_ref_kind, a second run changes no file; 21 score scenarios incl. 'skipped is not final' PASS). Three minor items
+  outside the tarball fixed and confirmed: guide times recomputed with the cluster gmsh sizes (T1 35-40 min, C2 5 min, C3
+  1.5-2.5 h, C4 2.3-2.5 h per element; spot T1 50 min, C2 15-20 min, C3 1.7-2.4 h), step-1 stop rule (sections 1, 2, 3;
+  2b information only), samples figure title with 1-2 bodies (3-4 bodies byte-identical). md5: lsd.tar.gz b444c3c0
+  (23,935 B), lsd_job.sh fa05422b, lsds_job.sh 0b2d86d0, plan 6b896dbc, round_lsd.py fd66ece9, go.sh e629ec2c,
+  LSD_DATA.md d012649e, round_lsd_figures.py acba68db. Cluster glibc 2.28 has malloc_trim; /home showed 19-20 TB free.
+  Not testable here: Batch72 96 GB availability, BatchGPU 200 GB, LSF -w/index lists, real times at 0.07-2.8 M unknowns.
+  Sent to Omar; nothing submitted (his OK needed for install and bsub).

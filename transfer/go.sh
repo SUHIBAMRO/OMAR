@@ -5,6 +5,7 @@
 #   bash ~/go.sh figs     -> packs the stored 2D final-run predictions used by the paper figures into ~/figs_latest.tar.gz
 #   bash ~/go.sh figs3d   -> packs the first stored test sample of each 3D body into ~/figs3d.tar.gz
 #   bash ~/go.sh ls       -> round LS pilot: results, figure data (surfaces up to 8 MB), GPU logs, job logs -> ~/ls_latest.tar.gz
+#   bash ~/go.sh lsd      -> round LSD data: every json, a few surfaces, spot-check maps, job logs -> ~/lsd_latest.tar.gz
 # From the laptop (one password each):
 #   ssh gole3157@cslogin.tu-ilmenau.de "bash ~/go.sh status"
 #   ssh gole3157@cslogin.tu-ilmenau.de "bash ~/go.sh fetch"; scp -O gole3157@cslogin.tu-ilmenau.de:~/results_latest.tar.gz $HOME\Downloads\
@@ -22,10 +23,15 @@ case "$1" in
     fi
     cd $P
     echo "== checks (job prefix: finished-ok / files / ^FAILED / Traceback / EXCLUDED / PRECHECK_FAILED = requeued elsewhere)"
-    for p in msdataR msR ms3dataR ms3R nbdata nbgen nb v4data v4 ph vbdata vb bs knb ph2 bsa lp st gg ggh ls; do
+    for p in msdataR msR ms3dataR ms3R nbdata nbgen nb v4data v4 ph vbdata vb bs knb ph2 bsa lp st gg ggh ls lsd lsds; do
       n=$(ls $p.*.out 2>/dev/null | wc -l)
       [ "$n" -eq 0 ] && continue
-      echo "$p: ok=$(grep -l 'Successfully completed' $p.*.out | wc -l) files=$n FAILED=$(cat $p.*.out | grep -c '^FAILED') Traceback=$(cat $p.*.err 2>/dev/null | grep -c Traceback) EXCLUDED=$(cat $p.*.out | grep -c EXCLUDED) PRECHECK_FAILED=$(cat $p.*.out | grep -c '^PRECHECK FAILED on')"
+      pf=$(cat $p.*.out | grep -c '^PRECHECK FAILED on')
+      # round LSD's own precheck stops the job (no requeue): count the job logs with a failed precheck
+      case $p in lsd|lsds) pf="$(grep -l -e '^PRECHECK FAILED' -e '^STOP: precheck failed' $p.*.out | wc -l) (jobs stopped by LSD's precheck)"
+        # and the job logs with a time-budget stop (resubmit the line it prints) or with skipped samples / spot checks
+        pf="$pf BUDGET=$(grep -l '^BUDGET:' $p.*.out | wc -l) SKIPPED=$(grep -l -e ': SKIPPED (' -e ': NOT STARTED (' $p.*.out | wc -l)" ;; esac
+      echo "$p: ok=$(grep -l 'Successfully completed' $p.*.out | wc -l) files=$n FAILED=$(cat $p.*.out | grep -c '^FAILED') Traceback=$(cat $p.*.err 2>/dev/null | grep -c Traceback) EXCLUDED=$(cat $p.*.out | grep -c EXCLUDED) PRECHECK_FAILED=$pf"
     done
     df -h ~ | tail -1 | awk '{print "== disk: " $4 " free of " $2}'
     ;;
@@ -82,5 +88,15 @@ for f in sorted(glob.glob('no_runs3d/*/test.npz')):
     echo "$(echo "$F" | grep -c level_) level files, $(echo "$F" | grep -c surface_) surfaces, $(echo "$G" | grep -c .out) job logs"
     ls -la ~/ls_latest.tar.gz; md5sum ~/ls_latest.tar.gz
     ;;
-  *) echo "usage: bash ~/go.sh status | fetch | figs | figs3d | ls" ;;
+  lsd)
+    # round LSD: every json (samples, attempts, spot checks), the surfaces of test samples 0 and 1 and training sample 0
+    # of every body, the spot-check error maps and the job logs; the full samples (<split>_<k>.npz) stay on the cluster
+    cd $V
+    F=$(find ls_runs/data ls_runs/spot \( -name '*.json' -o -name 'surface_test_000.npz' -o -name 'surface_test_001.npz' -o -name 'surface_train_000.npz' -o -path 'ls_runs/spot/*/test_*.npz' \) ! -name '*.tmp.npz' 2>/dev/null | sort)
+    G=$(cd $P && ls lsd.*.out lsd.*.err lsds.*.out lsds.*.err 2>/dev/null)
+    tar czf ~/lsd_latest.tar.gz -C $V $F lsd_preregistration.json -C $P $G 2>/dev/null
+    echo "$(echo "$F" | grep -c 'data/[^/]*/t[a-z]*_[0-9]*\.json') sample files, $(echo "$F" | grep -c 'spot/[^/]*/test_[0-9]*\.json') spot files, $(echo "$G" | grep -c '\.out') job logs"
+    ls -la ~/lsd_latest.tar.gz; md5sum ~/lsd_latest.tar.gz
+    ;;
+  *) echo "usage: bash ~/go.sh status | fetch | figs | figs3d | ls | lsd" ;;
 esac

@@ -394,6 +394,9 @@ def main(argv):
     if what == "ls":                                                      # 30 Dec: round LS pilot (round_ls_figures)
         from omar_pfem.verification_agent import round_ls_figures as RLS
         RLS.main()
+    if what == "lsd":                                                     # 31 Dec: round LSD data (round_lsd_figures)
+        from omar_pfem.verification_agent import round_lsd_figures as RLSD
+        RLSD.main()
 
 
 if __name__ == "__main__":

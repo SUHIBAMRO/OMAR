@@ -1,0 +1,71 @@
+#!/bin/bash
+# Round LSD bundle (31 Dec 2026, LS phase 2: data at the verified level). Run in the folder the bundle was extracted
+# to (~/lsd), in the DCV terminal:
+#   bash ~/lsd/lsd_setup.sh check     read-only: md5 of the bundle, of the cluster files LSD uses (the pilot's code,
+#                                     unchanged since LS fix 1), SAME/DIFFERENT for five more imported files (information
+#                                     only: the precheck compares the functions LSD uses from them), of the new files
+#                                     and of ~/go.sh; pyamg. Changes nothing.
+#   bash ~/lsd/lsd_setup.sh install   (Omar's OK) only if check is OK: copies the 4 new files into
+#                                     ~/OMAR_z/Practical_Examples, replaces ~/go.sh (old one kept as ~/go.sh.before_lsd),
+#                                     then runs LSD's precheck on this node (CPU solve check, mesh against the pilot, disk).
+set -u
+B=$(cd "$(dirname "$0")" && pwd)
+P=~/OMAR_z/Practical_Examples
+OLD_GO=@OLD_GO@
+NEW_GO=@NEW_GO@
+NEW="@NEW@"
+
+check() {
+  ok=1
+  echo "== 1. bundle files"
+  if (cd "$B" && md5sum -c MD5SUMS --quiet); then echo "bundle md5: OK"; else echo "bundle md5: FAILED"; ok=0; fi
+  echo "== 2. cluster files LSD uses (must be identical to the tested ones)"
+  while read -r m f; do
+    if [ ! -f "$P/$f" ]; then echo "MISSING   $f"; ok=0
+    elif [ "$(md5sum < "$P/$f" | cut -c1-32)" = "$m" ]; then echo "OK        $f"
+    else echo "DIFFERENT $f"; ok=0; fi
+  done < "$B/DEPS.md5"
+  echo "== 2b. more imported files (information only, not a stop: the cluster's copies may differ from the repository's;"
+  echo "       the precheck of every job compares the functions LSD uses from them, e.g. no_zoo.boundary_flags, and decides)"
+  while read -r m f; do
+    if [ ! -f "$P/$f" ]; then echo "MISSING   $f (information only)"
+    elif [ "$(md5sum < "$P/$f" | cut -c1-32)" = "$m" ]; then echo "SAME      $f"
+    else echo "DIFFERENT $f (information only: the precheck's function check decides)"; fi
+  done < "$B/INFO.md5"
+  echo "== 3. new files (must not exist yet, or be identical)"
+  for f in $NEW; do
+    if [ -f "$P/$f" ]; then
+      if cmp -s "$P/$f" "$B/files/$f"; then echo "SAME      $f"; else echo "EXISTS, DIFFERENT $f"; ok=0; fi
+    else echo "new       $f"; fi
+  done
+  [ -d "$P/omar_pfem/verification_agent/ls_runs/data" ] && echo "note: ls_runs/data already exists (LSD ran before; install keeps it)"
+  echo "== 4. ~/go.sh"
+  g=$(md5sum < ~/go.sh 2>/dev/null | cut -c1-32)
+  if [ "$g" = "$OLD_GO" ]; then echo "old version: OK (install replaces it, keeps ~/go.sh.before_lsd)"
+  elif [ "$g" = "$NEW_GO" ]; then echo "already the new version"
+  else echo "another version ($g): install keeps it as ~/go.sh.before_lsd and puts the new one in place"; fi
+  echo "== 5. python env omar"
+  source ~/miniconda3/etc/profile.d/conda.sh && conda activate omar
+  python -c "import pyamg, gmsh; print('pyamg', pyamg.__version__, 'gmsh', gmsh.__version__)" 2>/dev/null || { echo "pyamg or gmsh not importable"; ok=0; }
+  if [ $ok = 1 ]; then echo "CHECK RESULT: OK"; else echo "CHECK RESULT: STOP (nothing changed; send this output)"; fi
+  [ $ok = 1 ]                                              # status 0 for OK, 1 for STOP (install reads the last line)
+}
+
+case "${1:-}" in
+  check) check || exit 1 ;;
+  install)
+    out=$(check)
+    echo "$out" | tail -1
+    echo "$out" | tail -1 | grep -q "CHECK RESULT: OK" || { echo "$out"; echo "STOP: check failed, nothing changed"; exit 1; }
+    for f in $NEW; do mkdir -p "$P/$(dirname "$f")"; cp "$B/files/$f" "$P/$f"; echo "copied    $f"; done
+    if ! cmp -s ~/go.sh "$B/go.sh"; then cp ~/go.sh ~/go.sh.before_lsd 2>/dev/null; cp "$B/go.sh" ~/go.sh; echo "go.sh replaced (old: ~/go.sh.before_lsd)"; fi
+    source ~/miniconda3/etc/profile.d/conda.sh && conda activate omar
+    cd "$P" && python -m omar_pfem.verification_agent.round_lsd precheck 2>&1 | grep -v -i "warn\|torch.jit"
+    rc=${PIPESTATUS[0]}
+    [ $rc -ne 0 ] && { echo "STOP: precheck failed (rc=$rc); send this output"; exit 1; }
+    python -m omar_pfem.verification_agent.round_lsd map
+    echo "lsd_job.sh md5: $(md5sum < lsd_job.sh | cut -c1-8), lsds_job.sh md5: $(md5sum < lsds_job.sh | cut -c1-8)"
+    echo "INSTALL DONE"
+    ;;
+  *) echo "usage: bash lsd_setup.sh check | install" ;;
+esac
