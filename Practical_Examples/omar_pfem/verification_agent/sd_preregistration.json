@@ -43,6 +43,12 @@
    "utc": "2026-12-31T15:55:53Z",
    "before_any_computation": true,
    "text": "AMENDMENT 1: with the registered limit (cluster peak_rss_GB <= 9.0) no level with at least 1e5 unknowns that was NOT slowed can be computed, so SD1 would have no comparison group. The limit is raised to 11.5 GB, which adds C3 L24 (563k unknowns, not slowed), C5 L16 (510k, not slowed) and C2 L24 (477k, slowed); C6 L24 (13.0 GB) stays out. A level that runs out of memory here is reported as not computed. SD1 is then decided on two non-slowed levels only, which the score must state."
+  },
+  {
+   "utc": "2026-12-31T15:58:19Z",
+   "before_any_hypothesis_result": true,
+   "seen": "one test call of `one T1_plate_hole_tension 4` stopped at the checksum guard; a mesh-only comparison at level 4 (no AMG computed): local unknowns / pilot unknowns T1 3,015/3,015 (other node order), C2 4,620/5,316, C4 17,595/20,364, C5 11,862/14,127 (the cluster's gmsh build gives finer meshes; known before as the factor 1.199 of LSD's size survey).",
+   "text": "AMENDMENT 2: the pilot's exact systems cannot be rebuilt on this machine. Each planned pilot level (body, n) is replaced by the local level n' of the same body whose number of unknowns is closest to the pilot's n_dof (candidates round(n * f^(1/3)) - 1 ... + 1, f = pilot/local unknowns at level 4 of that body; ties to the smaller n'); the memory rule stays the pilot's peak_rss_GB <= 11.5. The checksum guard is replaced by recording n', the local unknowns and their ratio to the pilot's (STOP if a ratio is outside 0.85-1.15). SD1-SD3 are decided on these size-matched systems, which the score must state; SD4 (CG iterations equal to the pilot's within 2) needs the identical system and is NOT TESTABLE here: it is reported as not testable, neither confirmed nor refuted. The exact test (the pilot's own systems, on the cluster's gmsh build) is prepared as a small cluster job that waits for Omar's OK."
   }
  ]
 }
