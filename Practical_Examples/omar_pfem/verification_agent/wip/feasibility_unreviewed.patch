@@ -1,8 +1,17 @@
 diff --git a/Practical_Examples/omar_pfem/verification_agent/round_figures.py b/Practical_Examples/omar_pfem/verification_agent/round_figures.py
-index fbe52d7f..7b353bf7 100644
+index fbe52d7f..ab889b57 100644
 --- a/Practical_Examples/omar_pfem/verification_agent/round_figures.py
 +++ b/Practical_Examples/omar_pfem/verification_agent/round_figures.py
-@@ -397,6 +397,9 @@ def main(argv):
+@@ -10,6 +10,8 @@
+     python -m omar_pfem.verification_agent.round_figures ggh                    # 27 Dec (round_agent3_figures)
+     python -m omar_pfem.verification_agent.round_figures vb                     # 29 Dec (round_vb_figures)
+     python -m omar_pfem.verification_agent.round_figures nb                     # 30 Dec (round_nb_figures, operators)
++    python -m omar_pfem.verification_agent.round_figures ls|lsd                 # 30-31 Dec (round_ls_figures, round_lsd_figures)
++    python -m omar_pfem.verification_agent.round_figures feasibility            # 31 Dec (scale_feasibility; not part of all)
+     python -m omar_pfem.verification_agent.round_figures all
+ 
+ Output: figures/<round>/<name>.png (150 dpi) and .pdf. Nothing is recomputed except where a docstring says so.
+@@ -397,6 +399,9 @@ def main(argv):
      if what == "lsd":                                                     # 31 Dec: round LSD data (round_lsd_figures)
          from omar_pfem.verification_agent import round_lsd_figures as RLSD
          RLSD.main()
@@ -14,10 +23,10 @@ index fbe52d7f..7b353bf7 100644
  if __name__ == "__main__":
 diff --git a/Practical_Examples/omar_pfem/verification_agent/scale_feasibility.py b/Practical_Examples/omar_pfem/verification_agent/scale_feasibility.py
 new file mode 100644
-index 00000000..ade4f843
+index 00000000..282d15ad
 --- /dev/null
 +++ b/Practical_Examples/omar_pfem/verification_agent/scale_feasibility.py
-@@ -0,0 +1,354 @@
+@@ -0,0 +1,382 @@
 +"""Can the platform solve and verify one billion unknowns? Feasibility from the measured LS pilot (31 Dec 2026).
 +
 +Professor Rabczuk, 27 Nov 2026 (advisor_feedback/2026-11-27_reply_from_Rabczuk.txt): "The agent should determine
@@ -65,15 +74,27 @@ index 00000000..ade4f843
 +    raise SystemExit("STOP: " + msg)
 +
 +
++def _read_json(path):
++    try:
++        return json.load(open(path))
++    except (OSError, ValueError) as e:
++        _stop(f"cannot read {path}: {e!r}")
++
++
 +def _audit():
-+    A = {c["id"]: c for c in json.load(open(AUDIT))}
++    A = {c["id"]: c for c in _read_json(AUDIT)}
 +    for k in ("ls.exp", "ls.clean", "ls.fail", "ls.slowdef"):
 +        if not A.get(k, {}).get("ok"):
 +            _stop(f"audit check {k} missing or failing in {AUDIT}")
-+    reg = float(re.search(r"N\^\{([\d.]+)\}", A["ls.exp"]["expected_text"]).group(1))
-+    clean, upper = map(float, re.findall(r"N\^\{([\d.]+)\}", A["ls.clean"]["expected_text"]))
-+    fails = [float(x.replace(",", "")) for x in re.findall(r"([\d,]+) s on C", A["ls.fail"]["expected_text"])]
-+    n_slow = int(re.search(r"The (\d+) levels", A["ls.slowdef"]["expected_text"]).group(1))
++    try:
++        reg = float(re.search(r"N\^\{([\d.]+)\}", A["ls.exp"]["expected_text"]).group(1))
++        clean, upper = map(float, re.findall(r"N\^\{([\d.]+)\}", A["ls.clean"]["expected_text"]))
++        fails = [float(x.replace(",", "")) for x in re.findall(r"([\d,]+) s on C", A["ls.fail"]["expected_text"])]
++        n_slow = int(re.search(r"The (\d+) levels", A["ls.slowdef"]["expected_text"]).group(1))
++    except (AttributeError, ValueError, TypeError, KeyError) as e:
++        _stop(f"audit texts of ls.exp, ls.clean, ls.fail or ls.slowdef no longer have the expected form: {e!r}")
++    if len(fails) != 2:
++        _stop(f"audit text of ls.fail gives {len(fails)} failed-attempt times, expected 2 (C3, C6)")
 +    return {"registered_all_levels": reg, "without_slowed_levels": clean, "without_slowed_with_failed_attempts": upper,
 +            "failed_attempt_s_C3_C6": fails, "n_slowed": n_slow}
 +
@@ -84,8 +105,11 @@ index 00000000..ade4f843
 +    for b in P:
 +        L = {}
 +        for f in glob.glob(os.path.join(HERE, "ls_runs", "pilot", b, "level_*.json")):
-+            r = json.load(open(f))
++            r = _read_json(f)
 +            L[r["level"]] = r
++        missing = [n for n in P[b]["levels"] if n not in L]
++        if missing:
++            _stop(f"{b}: level files {missing} listed in the score are missing")
 +        out[b] = [L[n] for n in P[b]["levels"]]
 +        if [r["n_dof"] for r in out[b]] != P[b]["n_dof"]:
 +            _stop(f"{b}: level files and score differ")
@@ -133,23 +157,29 @@ index 00000000..ade4f843
 +    return rat, guard.pop()
 +
 +
-+def _node_memory():
++def _node_memory(measured_peak_GB=None):
++    """Largest node memory from cluster_nodes.json (Omar's read-only lshosts), or None if the file is absent.
++    It must be at least the pilot's measured peak of one process, which ran on one node."""
 +    f = os.path.join(HERE, "cluster_nodes.json")
 +    if not os.path.exists(f):
 +        return None
++    form = '{"largest_node_GiB": <number, lshosts maxmem in GiB>, "source": <text>}'
 +    try:
 +        d = json.load(open(f))
-+        gib = float(d["largest_node_GiB"])
-+        src = str(d["source"])
++        v, src = d["largest_node_GiB"], d["source"]
++        if isinstance(v, bool) or not isinstance(v, (int, float)) or not isinstance(src, str) or not src.strip():
++            raise TypeError(f"largest_node_GiB {v!r}, source {src!r}")
++        gib = float(v)
 +    except (ValueError, KeyError, TypeError) as e:
-+        _stop(f"cluster_nodes.json must be {{\"largest_node_GiB\": <number, lshosts maxmem in GiB>, \"source\": <text>}}: {e!r}")
-+    if not 1 <= gib <= 1e5:
-+        _stop(f"cluster_nodes.json: largest_node_GiB {gib} is not plausible")
-+    return {"largest_node_GB": gib * GIB, "source": src}
++        _stop(f"cluster_nodes.json must be {form}: {e!r}")
++    if not (gib == gib) or not 1 <= gib <= 1e5 or (measured_peak_GB and gib * GIB < measured_peak_GB):
++        _stop(f"cluster_nodes.json: largest_node_GiB {gib} is not plausible (the pilot alone used "
++              f"{measured_peak_GB or 0:.0f} GB on one node)")
++    return {"largest_node_GB": gib * GIB, "largest_node_GiB": gib, "source": src}
 +
 +
 +def compute(write=True):
-+    S = json.load(open(os.path.join(HERE, "ls_pilot_score.json")))
++    S = _read_json(os.path.join(HERE, "ls_pilot_score.json"))
 +    P = S["per_body"]
 +    ax = _audit()
 +    R = _levels(P)
@@ -198,7 +228,7 @@ index 00000000..ade4f843
 +    eff = {"Batch72": [min(QUEUES["Batch72"]["run_min"] / 60, QUEUES["Batch72"]["cpu_min"] / 60 / r) for r in (max(rat), min(rat))],
 +           "Batch24": [QUEUES["Batch24"]["cpu_min"] / 60 / r for r in (max(rat), min(rat))],
 +           "BatchGPU": [QUEUES["BatchGPU"]["run_min"] / 60] * 2}
-+    node = _node_memory()
++    node = _node_memory(max(v["finest_peak_GB"] for v in V))
 +
 +    def hours(n_unknowns):                # [lowest, highest] solve hours over the bodies and the exponent band
 +        tt = [v["finest_solve_s"] * (n_unknowns / v["finest_unknowns"]) ** a for v in V for a in (1.0, a_hi)]
@@ -240,7 +270,7 @@ index 00000000..ade4f843
 +                     "kB_per_unknown_range_SI": [kb_lo, kb_hi], "time_exponents_audited": ax, "threads": 8,
 +                     "lsf_cpu_over_run_time": [min(rat), max(rat)], "ladder_memory_guard_GB": guard * KIB,
 +                     "elements_per_unknown_C3_finest": c3["elements"] / c3["n_dof"]},
-+        "queues": QUEUES, "effective_hours_for_this_code": eff,
++        "queues": QUEUES, "effective_hours_for_this_code": eff, "cluster_nodes": node,
 +        "gpu_queue_memory_cap_holds_unknowns": n_cap,
 +        "assumptions": [
 +            "memory grows linearly with the unknowns at 17-20 kB per unknown: between the two finest levels of each body "
@@ -289,8 +319,11 @@ index 00000000..ade4f843
 +        f"{kb_lo:.1f}-{kb_hi:.1f} kB of memory per unknown at the finest levels, growing about linearly there), one billion "
 +        f"unknowns would need {m9[0] / 1e3:.0f}-{m9[1] / 1e3:.0f} TB of memory in one process, and verifying that solution "
 +        f"with the reference criterion one solve of {v9[0] / 1e3:.0f}-{v9[1] / 1e3:.0f} TB. One job on the cluster's GPU queue "
-+        f"may use at most {cap:.0f} GB, enough for {n_cap[0] / 1e6:.0f}-{n_cap[1] / 1e6:.0f} million unknowns; the memory "
-+        "limit of the CPU queue and the node memories are being checked. The solve time would be "
++        f"may use at most {cap:.0f} GB, enough for {n_cap[0] / 1e6:.0f}-{n_cap[1] / 1e6:.0f} million unknowns; "
++        + ("the memory limit of the CPU queue and the node memories are being checked. " if not node else
++           f"the largest node has {node['largest_node_GB']:,.0f} GB ({node['source']}); the memory limit of the CPU queue is "
++           "being checked. ")
++        + "The solve time would be "
 +        f"{t9[0] / 24:.0f}-{t9[1] / 24:.0f} days on 8 threads (time growing as N^1 to N^{a_hi:g}, the upper value a post-hoc "
 +        f"fit; on two bodies time grew faster), against at most {eff['BatchGPU'][0] / 24:.0f} days per job on the GPU queue (its "
 +        "run limit; its CPU-time limit is not recorded) and "
@@ -335,14 +368,18 @@ index 00000000..ade4f843
 +    ax[1].fill_between(N, lo, hi, color="0.6", alpha=0.35, label=f"extrapolated, N^1 to N^{a_hi:g} (post hoc)")
 +    cap = r["queues"]["BatchGPU"]["mem_GB"]
 +    ax[0].axhline(cap, ls="--", color="k", lw=0.8)
-+    ax[0].text(2.5e3, cap * 1.3, f"memory limit of one job, GPU queue ({cap:.0f} GB)", fontsize=7)
++    ax[0].text(2.5e3, cap * 0.55, f"memory limit of one job, GPU queue ({cap:.0f} GB)", fontsize=7)
 +    g = r["measured"]["ladder_memory_guard_GB"]
 +    ax[0].axhline(g, ls=":", color="0.4", lw=0.8)
 +    ax[0].text(2.5e3, g * 1.3, f"pilot ladder guard ({g:.0f} GB)", fontsize=7, color="0.3")
-+    if isinstance(r.get("estimates", {}).get("1e+07", {}).get("solve_fits_largest_node"), bool):
-+        gb = _node_memory()["largest_node_GB"]
++    if r["cluster_nodes"]:
++        gb = r["cluster_nodes"]["largest_node_GB"]
 +        ax[0].axhline(gb, ls="-.", color="#d1492e", lw=1)
-+        ax[0].text(2.5e3, gb * 1.3, f"largest node ({gb:,.0f} GB)", fontsize=7, color="#d1492e")
++        ax[0].text(2.5e3 if gb > cap else 1.5e5, gb * (1.3 if gb > cap else 0.55), f"largest node ({gb:,.0f} GB)", fontsize=7,
++                   color="#d1492e")
++    vf = [r["estimates"]["1e+07"]["verification_memory_GB"][i] / r["estimates"]["1e+07"]["memory_GB"][i] for i in (0, 1)]
++    ax[0].fill_between(N, N * kb_lo / 1e6 * vf[0], N * kb_hi / 1e6 * vf[1], color="#8a5cc2", alpha=0.3, lw=0,
++                       label="verification solve, one level finer (6-8x)")
 +    e = r["effective_hours_for_this_code"]
 +    ax[1].axhline(e["BatchGPU"][0], ls="--", color="k", lw=0.8)
 +    ax[1].text(2.5e3, e["BatchGPU"][0] * 1.3, f"run limit, GPU queue ({e['BatchGPU'][0]:.0f} h)", fontsize=7)
@@ -374,10 +411,10 @@ index 00000000..ade4f843
 +                      for k, v in r["estimates"].items()}, indent=1))
 diff --git a/Practical_Examples/omar_pfem/verification_agent/scale_feasibility.json b/Practical_Examples/omar_pfem/verification_agent/scale_feasibility.json
 new file mode 100644
-index 00000000..4c60b159
+index 00000000..aeadaabe
 --- /dev/null
 +++ b/Practical_Examples/omar_pfem/verification_agent/scale_feasibility.json
-@@ -0,0 +1,332 @@
+@@ -0,0 +1,333 @@
 +{
 + "label": "EXTRAPOLATION of the LS pilot's measurements (not a measurement); written 31 Dec 2026",
 + "request": "Professor Rabczuk, 22 Dec 2026: large-scale problems from millions to billions of unknowns",
@@ -530,6 +567,7 @@ index 00000000..4c60b159
 +   168.0
 +  ]
 + },
++ "cluster_nodes": null,
 + "gpu_queue_memory_cap_holds_unknowns": [
 +  39949399.162397064,
 +  45578378.14707157
