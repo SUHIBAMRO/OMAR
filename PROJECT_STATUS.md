@@ -28923,3 +28923,6 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   answer's earlier decisions (earlier_decisions_in_this_answer) and the page shows the latest; rule 3 says when to call
   again; test_chat.js +8 checks (PASS), 6 broken page copies each caught. Unreviewed: wip/S3_unreviewed.patch
   (md5 5290de20). Reviewer running; live files stay uncommitted until ALL CONFIRMED.
+- 31 Dec 09:07 UTC Dashboard check in the real viewer: data/users/<id>/check version 4 = {"status":"passed"} at
+  2026-12-31T08:55:50Z (Omar opened the page). The page's own layout check passes with files/index.html v7, so the D1 fix
+  (labels_overlap in nb-l2-chart / nb-h1-chart) is confirmed in the real viewer, not only locally.
