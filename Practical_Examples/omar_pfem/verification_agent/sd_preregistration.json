@@ -1,0 +1,25 @@
+{
+ "round": "SD",
+ "title": "Cause of the early CPU slow-down of round LS (pilot): the dense coarse-grid solve of the multigrid hierarchy",
+ "frozen_utc": "2026-12-31T15:55:23Z",
+ "label": "POST HOC with respect to the LS pilot (its rates, its 15 slowed levels and the paper's text 'the cause has not been identified' are known). The mechanism was proposed by the reviewer of 31 Dec after a local probe; the analyses and predictions below are fixed here before any of them is computed.",
+ "seen_before_freezing": [
+  "ls_pilot_score.json and ls_runs/pilot/*/level_*.json: n_dof, solve_s, krylov_iters, predictor_krylov, newton_iters, peak_rss_GB; the 15 slowed levels (scale_feasibility._slowed, the paper's definition: rate above 1.69 us before each body's drop)",
+  "reviewer's local probe (C5, MID parameters, not the pilot's corner parameters, linear elasticity at u = 0): AMG level sizes L8 [52,569, 1,482], L12 [151,959, 4,086], L16 [332,082, 8,094], L20 [617,409, 14,214, 198]; first coarse pinv 1.38 s (L8) and 19.2 s (L12), second call 0.0005 s and 0.005 s; first V-cycle at L16 473 s; local rates 2.01 / 4.07 / 14.51 / 1.64 us; 16 after 20 in one process 30.23 us",
+  "own local check (same C5 mid-parameter matrices, CG tol 1e-10): L8 solve 4.36 s (pinv) vs 4.83 s (splu), L12 38.24 s vs 17.99 s, same iterations (44, 40), solutions equal to 3.7e-13 and 2.5e-13",
+  "pyamg 5.4.1 source: MultilevelSolver default coarse_solver 'pinv' builds pinv(A.toarray()) lazily on the first coarse solve; coarsening stops when int(n / blocksize) <= max_coarse; ls_solver._amg_solve uses max_coarse=2000 and rebuilds the hierarchy for every linear solve (each Newton iteration and each predictor), and books the first solve, including the pinv, as solve_s"
+ ],
+ "protocol": {
+  "systems": "For each pilot level that fits this machine (cluster peak_rss_GB <= 9.0; the order: bodies T1, C2, C3, C4, C5, C6, levels ascending), the FIRST linear system the pilot solved at that level, rebuilt with the pilot's own code: prob = round_ls.problem(body) (corner parameters), grading = round_ls.grading_of(prob), S = round_ls.setup(prob, n, grading), D = fem_fast3d.Discretisation3D(S, 'cpu'), K = ls_solver._assemble(D, u = 0, fr = 0), B = ls_solver._rbm(D, S), b = ls_solver.predictor_rhs(D, 0, 0, 1) (the predictor of the single load step, tol 1e-6). The node/element checksum of S must equal the pilot's level json (checksum), else STOP.",
+  "per_system": "pyamg.smoothed_aggregation_solver(K, B=B, symmetry='symmetric', max_coarse=2000) exactly as ls_solver._amg_solve, once with the default coarse solver ('pinv') and once with coarse_solver='splu'. Recorded: level sizes, setup seconds, first solve seconds (CG, tol 1e-6, maxiter 1000), CG iterations, the coarse solve alone (first call and second call on a random right-hand side), relative difference of the two solutions. One process per system (no warm state carried between levels). 4 threads (OMP/OPENBLAS/MKL_NUM_THREADS=4).",
+  "cluster_excess": "For each pilot level: n_solves = sum(newton_iters) + len(predictor_krylov) + gmres_fallbacks; baseline rate r0 = 1.69e-6 s (the paper's threshold, the highest rate after the drop); excess per solve = (solve_s - r0 * total_krylov_iters * n_dof) / n_solves (may be negative for fast levels)."
+ },
+ "hypotheses": {
+  "SD1": {"statement": "Separation: among the computed levels with at least 1e5 unknowns, the coarsest AMG level is larger at every slowed level than at every level that was not slowed (at most one exception).", "prediction": true, "p": 0.75},
+  "SD2": {"statement": "Over the computed slowed levels, the Spearman rank correlation between the cluster's excess time per linear solve and the local first-call coarse-solve time (pinv) is at least 0.8.", "prediction": true, "p": 0.7},
+  "SD3": {"statement": "At every computed slowed level whose coarsest AMG level has at least 4,000 unknowns, the local first solve with coarse_solver='splu' takes at most half the time of the default, with the same CG iteration count (+-1) and solutions equal to 1e-8 (relative).", "prediction": true, "p": 0.8},
+  "SD4": {"statement": "Consistency of the rebuilt systems: at least 80% of the computed levels have a local CG iteration count (default coarse solver) within 2 of the pilot's first predictor solve (predictor_krylov[0]).", "prediction": true, "p": 0.7}
+ },
+ "what_follows": "If SD1 and SD3 hold, the paper's sentence 'The cause has not been identified' is replaced by the mechanism (labelled post hoc, with these numbers), the slowed levels stay excluded from the fits as before, and ls_solver gets coarse_solver='splu' for future rounds only, after an output-identity proof on full Newton solves (round LSD, already running with the old code, is not changed). If they fail, the paper says that this explanation was tested and not confirmed.",
+ "figures": "figures/sd/: rate against unknowns per body with the coarsest-level size marked; cluster excess per solve against local pinv time; first-solve time default vs splu per level; AMG level sizes per level."
+}
