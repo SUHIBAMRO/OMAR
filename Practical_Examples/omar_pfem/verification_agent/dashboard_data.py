@@ -6,7 +6,7 @@
   nb_predictions.csv         round NB: the 11 pre-registered predictions, prediction and verdict (nb_score.json)
   nb_memory.csv              round NB: the memory's choice of mesh level on 4,082 new classes, miss rate and extra cost per
                              quantity, target and agent (knowledge_experiment_nb.json)
-  ls_bodies.csv              round LS pilot (31 Dec): finest level of each 3D body, its unknowns, d(n/2, n), first pair of
+  ls_bodies.csv              round LS pilot (30 Dec): finest level of each 3D body, its unknowns, d(n/2, n), first pair of
                              levels that passes 1e-4, registered CPU Newton time (without failed load-step attempts), peak
                              memory (SI GB), largest Krylov count of a Newton step, largest GPU solve (ls_pilot_score.json)
   ls_predictions.csv         round LS pilot: the 10 pre-registered predictions, prediction and verdict (ls_pilot_score.json)
@@ -18,14 +18,15 @@ Checks (the script stops at the first one that fails):
   - read from the paper (main.tex) and compared, rounded as written there: the Total row of Appendix A (the sum of its
     rows); round NB's medians (DeepONet L2 at 100, 250, 500, 1,000 samples and H1 at 100 and 1,000; Transolver-FiLM L2
     at 100 and 1,000 and H1 at 1,000), class counts (400, 200), Transolver-FiLM's training and generation times, the
-    break-even (grew in all classes, the two medians, also where the abstract and the conclusions repeat them, the
-    upper bounds at 1,000 samples), the column "4,082 classes (48,984)" of the memory table (misses of the four agents,
-    mean cost regret of two) and the abstract's "4.9% of 48,984 decisions on 4,082 further verified classes";
+    break-even (grew in all classes, the two medians, also where the abstract repeats both and the conclusions the one
+    at 1,000 samples, the upper bounds at 1,000 samples), the column "4,082 classes (48,984)" of the memory table
+    (misses of the four agents, mean cost regret of two) and the abstract's "4.9% of 48,984 decisions on 4,082 further
+    verified classes";
   - against the stored files: the memory's overall misses against nb_score.json (NBK2, NBK4, NBK5), and its overall
     misses, mean extra cost and feasible count against the summary stored in knowledge_experiment_nb.json;
   - round LS: every row of ls_bodies.csv against the paper's Table tab:ls (formatted as written there), and the counts of
     ls_predictions.csv against the paper's Appendix A row of round LS;
-  - pinned at their 31 Dec values, typed in this file: the totals 253/173/76/4 (also written in the report and the
+  - pinned at their 30 Dec values, typed in this file: the totals 253/173/76/4 (also written in the report and the
     email draft, which this script does not read; 243/165/74/4 until round LS was scored), the 23 upper bounds at 100 samples and the median growth 9.9 of the
     break-even (written in none of the paper, report or email draft), 2,412 misses, 22,624 feasible decisions, and
     10 of 11 predictions confirmed.
@@ -79,7 +80,7 @@ def predictions_by_study():
     sums = [sum(r[i] for r in rows) for i in range(3, 7)]
     assert sums == [int(t) for t in tot], (sums, tot)
     assert all(r[3] == r[4] + r[5] + r[6] for r in rows)
-    # pinned: the totals of 31 Dec (round LS added), as written in the report and the email draft (typed here; the
+    # pinned: the totals of 30 Dec (round LS added), as written in the report and the email draft (typed here; the
     # paper's row is read above)
     assert sums == [253, 173, 76, 4], sums
     _write("predictions_by_study.csv", ["order", "study", "round", "predictions", "confirmed", "refuted", "inconclusive"], rows)

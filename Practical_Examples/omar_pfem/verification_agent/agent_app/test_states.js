@@ -1,5 +1,5 @@
 // S4: what the agent app does when something fails or is slow, and its keyboard use, end to end in Chromium.
-// Serve agent_app (python3 -m http.server 8765) and run: node test_states.js   (about 40 s; URL in the environment
+// Serve agent_app (python3 -m http.server 8765) and run: node test_states.js   (about 30 s; URL in the environment
 // variable APP_URL overrides the default, for running it against another copy of the page)
 // Exits 1 with the list of failures. Claude is replaced by a stand-in (window.claude.use('sample') is stubbed).
 const { chromium } = require('playwright');
@@ -43,16 +43,20 @@ const expectClass = (names, v) => {
 (async () => {
   const b = await chromium.launch();
 
-  // 1-2. at the same time: A fails with 404 (and later retries), B is slow (17 s), C gets a file it cannot read
+  // 1-2. at the same time: A fails with 404 (and later retries), B is slow (17 s), C, D and F get a file they cannot read,
+  // E fails with 500
   {
-    const A = await page(b), B = await page(b), C = await page(b), D = await page(b);
+    const A = await page(b), B = await page(b), C = await page(b), D = await page(b), E = await page(b), F = await page(b);
     let failA = true;
     await A.route(/memory\.json$/, (r) => (failA ? r.fulfill({status: 404, body: 'not found'}) : r.continue()));
     await B.route(/memory\.json$/, async (r) => { await new Promise((s) => setTimeout(s, 17000)); await r.continue(); });
     await C.route(/memory\.json$/, (r) => r.fulfill({status: 200, contentType: 'application/json', body: '{"bad": 1}'}));
     await D.route(/memory\.json$/, (r) => r.fulfill({status: 200, contentType: 'application/json', body: 'not json {'}));
+    await E.route(/memory\.json$/, (r) => r.fulfill({status: 500, body: 'server error'}));
+    await F.route(/memory\.json$/, (r) => r.fulfill({status: 200, contentType: 'text/html',          // e.g. a sign-in page
+      body: '<!doctype html><html><head><title>Sign in</title></head><body><p>Please sign in.</p></body></html>'}));
     const t0 = Date.now();
-    await Promise.all([A.goto(URL), B.goto(URL), C.goto(URL), D.goto(URL)]);
+    await Promise.all([A.goto(URL), B.goto(URL), C.goto(URL), D.goto(URL), E.goto(URL), F.goto(URL)]);
     await A.waitForSelector('#retry:not([hidden])', {timeout: 15000});
     const msg = await A.textContent('#load-msg');
     check(/could not be loaded \(the server answered 404/.test(msg) && /try again/i.test(msg), '404: message', msg);
@@ -63,8 +67,12 @@ const expectClass = (names, v) => {
       slow: document.getElementById('slow').getAttribute('role')}));
     check(live.box === null && live.bytes === 'true' && live.msg === 'status' && live.slow === 'status',
       'loading: only the message and the slow note are live; the byte counter is hidden from screen readers', live);
-    for (const [P, name] of [[C, 'wrong structure'], [D, 'not JSON']]) {
-      await P.waitForFunction(() => /could not be read/.test(document.getElementById('load-msg').textContent), null, {timeout: 15000});
+    await E.waitForFunction(() => /could not be/.test(document.getElementById('load-msg').textContent), null, {timeout: 15000});
+    const m500 = await E.textContent('#load-msg');
+    check(/could not be loaded \(the server answered 500/.test(m500) && /try again/i.test(m500), '500: message', m500);
+    check(await E.isVisible('#retry'), '500: Try again shown');
+    for (const [P, name] of [[C, 'wrong structure'], [D, 'not JSON'], [F, 'an HTML page']]) {
+      await P.waitForFunction(() => /could not be/.test(document.getElementById('load-msg').textContent), null, {timeout: 15000});
       check(/arrived but could not be read .*Trying again will not help/.test(await P.textContent('#load-msg')), name + ': says trying again will not help', await P.textContent('#load-msg'));
       check(await P.isHidden('#retry'), name + ': no Try again button');
     }
@@ -80,7 +88,7 @@ const expectClass = (names, v) => {
     check(await A.isHidden('#loading'), 'retry: loading box hidden after success');
     check(await A.evaluate(() => document.activeElement.id) === 'm-new', 'retry: focus on the first control, not lost');
     check(await A.evaluate(() => document.querySelectorAll('#cls-list option').length) === 5000, 'retry: 5,000 classes, listeners once');
-    for (const P of [A, B, C, D]) await P.close();
+    for (const P of [A, B, C, D, E, F]) await P.close();
   }
   {
     const p = await page(b), seen = [];
@@ -109,12 +117,17 @@ const expectClass = (names, v) => {
     check(await st() === '', 'empty-box message cleared when typing', await st());
     await p.fill('#say', '');
 
-    await p.fill('#say', 'first question'); await p.click('#send');
-    await p.waitForFunction(() => window.__calls === 1);
+    await p.fill('#say', 'first question'); await p.focus('#say'); await p.keyboard.press('Control+Enter');
+    const sent = await p.waitForFunction(() => window.__calls === 1, null, {timeout: 3000}).then(() => true, () => false);
+    check(sent, 'Ctrl+Enter sends when no answer is running');
+    if (!sent) { await p.click('#send'); await p.waitForFunction(() => window.__calls === 1); }
     check(await p.isDisabled('#send'), 'busy: Ask disabled');
     await p.fill('#say', 'second question'); await p.focus('#say'); await p.keyboard.press('Control+Enter');
     check(/still being written/.test(await st()), 'busy Ctrl+Enter: status says why', await st());
     check(await p.evaluate(() => window.__calls) === 1, 'busy Ctrl+Enter: no second call');
+    const kept = await p.inputValue('#say');
+    check(kept === 'second question', 'busy Ctrl+Enter: the typed text stays in the box', kept);
+    if (kept !== 'second question') await p.fill('#say', 'second question');
     await p.evaluate(() => window.__release(0, 'FIRST ANSWER'));
     await p.waitForFunction(() => document.getElementById('chat').textContent.includes('FIRST ANSWER'));
     check(!(await p.isDisabled('#send')), 'first answer done: Ask enabled');
@@ -141,6 +154,11 @@ const expectClass = (names, v) => {
     await p.evaluate(() => window.__release(2, 'NEW ANSWER'));
     await p.waitForFunction(() => document.getElementById('chat').textContent.includes('NEW ANSWER'));
     check(!(await p.isDisabled('#send')), 'new answer done: Ask enabled');
+    await p.fill('#say', 'line one'); await p.focus('#say'); await p.keyboard.press('Enter'); await p.keyboard.type('line two');
+    await p.waitForTimeout(200);
+    const enter = {value: await p.inputValue('#say'), calls: await p.evaluate(() => window.__calls)};
+    check(enter.value === 'line one\nline two' && enter.calls === 3, 'plain Enter adds a new line and does not send', enter);
+    await p.fill('#say', '');
 
     await p.focus('#say'); await p.keyboard.press('Tab');
     const t1 = await p.evaluate(() => document.activeElement.id); await p.keyboard.press('Tab');
@@ -185,8 +203,10 @@ const expectClass = (names, v) => {
       return {k, over: d.scrollWidth > d.clientWidth + 1, tab: d.getAttribute('tabindex'), hint: !document.getElementById(k + '-hint').hidden,
               role: d.getAttribute('role'), name: d.getAttribute('aria-label')}; }));
     let anyOver = false;
-    for (const w of [360, 400, 621, 870, 1200]) {
+    for (const w of [360, 380, 400, 621, 870, 1200]) {
       await p.setViewportSize({width: w, height: 800}); await p.waitForTimeout(150);
+      const pg = await p.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+      check(pg[0] <= pg[1], `${w} px: the page does not scroll sideways (scrollWidth <= clientWidth)`, pg);
       for (const x of await boxes()) {
         anyOver ||= x.over;
         check(x.hint === x.over && (x.tab === '0') === x.over, `${w} px, ${x.k} table: hint and tab stop exactly when it overflows`, x);
@@ -197,6 +217,9 @@ const expectClass = (names, v) => {
     await p.setViewportSize({width: 380, height: 800}); await p.waitForTimeout(150);
     await p.keyboard.press('Shift'); await p.evaluate(() => document.getElementById('near-box').focus());
     check(await p.evaluate(() => getComputedStyle(document.activeElement).outlineStyle) === 'solid', 'keyboard focus on a scroll box shows a ring');
+    await p.evaluate(() => document.getElementById('rec-box').focus());
+    const recRing = await p.evaluate(() => ({id: document.activeElement.id, o: getComputedStyle(document.activeElement).outlineStyle}));
+    check(recRing.id === 'rec-box' && recRing.o === 'solid', 'keyboard focus on the record table box shows a ring', recRing);
     await p.click('#m-say');
     await p.focus('#send'); await p.keyboard.press('Shift+Tab');
     const ring = await p.evaluate(() => ({id: document.activeElement.id, o: getComputedStyle(document.activeElement).outlineStyle}));
@@ -207,6 +230,26 @@ const expectClass = (names, v) => {
     await d.goto(URL); await ready(d);
     check(await d.evaluate(() => getComputedStyle(document.querySelector('.scroll')).backgroundImage.includes('rgba(255, 255, 255')), 'scroll shadow, dark theme');
     await d.close();
+  }
+  // 8b. a table wider than its box has a scrollbar. Headless Chromium hides scrollbars unless it is started without
+  // --hide-scrollbars, so this check has its own browser; the scrollbar's height is the box's height minus its inner height
+  {
+    const b2 = await chromium.launch({ignoreDefaultArgs: ['--hide-scrollbars']});
+    try {
+      const p = await page(b2, {viewport: {width: 360, height: 800}});
+      await p.goto(URL); await ready(p);
+      let over = 0;
+      for (const w of [360, 380, 400]) {
+        await p.setViewportSize({width: w, height: 800}); await p.waitForTimeout(150);
+        const r = await p.evaluate(() => ({page: [document.documentElement.scrollWidth, document.documentElement.clientWidth],
+          boxes: ['near', 'rec'].map((k) => { const e = document.getElementById(k + '-box'), cs = getComputedStyle(e);
+            return {k, over: e.scrollWidth > e.clientWidth + 1, bar: e.offsetHeight - e.clientHeight - parseFloat(cs.borderTopWidth) - parseFloat(cs.borderBottomWidth)}; })}));
+        check(r.page[0] <= r.page[1], `${w} px, scrollbars shown: the page does not scroll sideways`, r.page);
+        for (const x of r.boxes) if (x.over) { over++; check(x.bar >= 4, `${w} px, scrollbars shown: the ${x.k} table is wider than its box and has a scrollbar`, x); }
+      }
+      check(over > 0, 'scrollbars shown: some table is wider than its box at 360-400 px', over);
+      await p.close();
+    } finally { await b2.close(); }
   }
 
   // 10. visible focus on the three mode buttons, judged from pixels: the group clips whatever is drawn outside a button,
@@ -360,6 +403,23 @@ const expectClass = (names, v) => {
       }
       await g.close();
     } finally { srv.closeAllConnections(); srv.close(); }
+
+    // a download cut off in the middle (the connection drops after 1 MB of the 3 MB): a message and Try again
+    const cut = http.createServer((req, res) => {
+      res.writeHead(200, {'Content-Type': 'application/json', 'Content-Length': mem.length, 'Cache-Control': 'no-store'});
+      res.write(mem.subarray(0, 1000000), () => setTimeout(() => res.destroy(), 300));
+    });
+    await new Promise((r) => cut.listen(0, '127.0.0.1', r));
+    try {
+      const g = await page(b);
+      await g.route(/memory\.json$/, (r) => r.continue({url: `http://127.0.0.1:${cut.address().port}/memory.json`}));
+      await g.goto(URL);
+      const ok = await waitOk(g, () => /could not be/.test(document.getElementById('load-msg').textContent), null, 20000);
+      const st = {msg: await g.textContent('#load-msg'), retry: await g.isVisible('#retry')};
+      check(ok && /could not be loaded \(.+\)\. Check the connection and try again/.test(st.msg) && st.retry,
+        'download cut off after 1 MB: "could not be loaded" and Try again', st);
+      await g.close();
+    } finally { cut.closeAllConnections(); cut.close(); }
   }
 
   await b.close();

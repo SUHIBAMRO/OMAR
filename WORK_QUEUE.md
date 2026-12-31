@@ -40,8 +40,11 @@ useful is left, say so and do nothing.
 - [x] S8 Tests in one command. DONE 31 Dec: `cd Practical_Examples && python -m omar_pfem.verification_agent.interface_tests`
       runs dashboard_data.py, test_core.js, test_chat.js, test_states.js; one PASS/FAIL line each, exit 1 on any FAIL
       (node missing, timeout, syntax error each give a FAIL line). Verified with deliberate breaks.
-- [ ] S9 INTERFACES.md matches the pages and tests exactly (now missing: test_states.js, interface_tests.py, 7 CSV
-      files not five, state checks 10-13; test_states.js header says about 40 s, takes about 25 s).
+- [x] S9 INTERFACES.md matches the pages and tests exactly. DONE 31 Dec: every statement checked against code, data and
+      git log; test_states.js got 9 more checks (memory.json 500 / HTML / cut off, Ctrl+Enter sends, plain Enter, typed
+      text kept, record-box ring, no sideways page scroll, table scrollbars), each caught by mutants; test_chat.js and
+      test_core.js descriptions completed; dates and wording fixed (dashboard_data.py comments, output-identical).
+      Reviewer (1 important, 10 minor, 6 nits), fixer, tester, verifier ALL CONFIRMED.
 - [x] S10 (done 30 Dec) "What Claude understood": one collapsed card per tool call in the chat (corner look-up or decision, a
       one-line summary, states running / finished / error, expand for an inputs-and-result table, no raw JSON), and a
       button "Edit in By features" that fills the form. Sources: R1 (FEABench; Upadhyay and Reinhart 2026); R5

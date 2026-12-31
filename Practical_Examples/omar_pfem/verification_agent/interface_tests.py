@@ -3,8 +3,9 @@
     cd Practical_Examples && python -m omar_pfem.verification_agent.interface_tests
 
   * dashboard_data   regenerates the dashboard's CSV files from the paper and the stored results; PASS if it exits 0
-                     and every CSV is byte-identical to the one before the run (the committed data still follow the
-                     paper). A changed CSV is put back as it was and named, so the run never leaves the tree changed.
+                     and every CSV is byte-identical to the file in the working tree before the run (with a clean tree:
+                     the committed data still follow the paper) and no new CSV appeared. A changed CSV is put back as it
+                     was and named; a new CSV file is named and left in place.
   * test_core.js     agent_core.js against the stored round NB decisions (node).
   * test_chat.js     the "In words" chat mode in Chromium with a stand-in for Claude.
   * test_states.js   load failures, slow network, busy chat, New conversation, keyboard, narrow screen (Chromium).

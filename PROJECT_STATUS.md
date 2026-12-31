@@ -28913,3 +28913,9 @@ NEXT IDEA (not started): share-weighted grading (trade each corner's grading aga
   HEAD (prompts, tools, numbers; test_core 60000/60000, 720/720, NBK2 0.0492405683488486). Artifact 'Ask the agent'
   updated to v 1798701033-cba2 (index.html only). The WIP patch is removed from the repo (copy in the scratchpad).
   Not checked: the real claude.ai runtime's refusal/consent behaviour, Firefox/WebKit, screen readers. Next: S9 docs.
+- 31 Dec 08:45 UTC S9 DONE (review team ALL CONFIRMED): INTERFACES.md (md5 a3f25358) now matches the pages and tests;
+  the verifier checked every statement (table of ~40 claims, none false) and two-way coverage between the doc and
+  test_states.js. test_states.js (af503ff2, ~27 s) has 9 new checks, each caught by the fixer's and the tester's own
+  mutants (16 mutants in all). dashboard_data.py (f973301d) and interface_tests.py (2bff08aa) changed in comments and
+  docstrings only (AST without docstrings identical; 7 CSV md5s identical). interface_tests 4 of 4 PASS (~2 min).
+  WIP patch removed from the repo (copy in the scratchpad). No artifact change (docs and tests only).
